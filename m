@@ -1,88 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795930705;
-	b=DxIzpKuBe75BNBRoin9ZnofxousH4qUzR+GhSfvXv52RFBkQrfQdLIlwuSiDQsy0Xt5U
-	 KijXH3LuPvxqw/nrym15tMiIBB9RvfwJIvNpqLQmQH6kl6yy8VNMmuB3zn9DadBOFa36X
-	 gKMC5cfwsBNb3zIXe4u3GViRJNP6cn7DAwld0resEcyL4ZFMoT38NOEgHULCLW6hd8fmc
-	 ol6si9f2ZA4w7x6ugE4sZ74G0dFeCc8xY7ioBNdGhiyqtKZvyxixBUkAlDygovUNCy8ZQ
-	 Qw7mD004njl/U9jPYFZHZpCw/Bpi6NTXJeJOWoOSHSUceKWei2otGcvc2gUxJfZEs/w==
+	t=1795930708;
+	b=rJrulpb1raS1ZKMlun6rhSQ8FsNWT9toj9xRqlsNgMZAwA2RdJJRXWT0ASGso54+HEzQ
+	 r63ZCHArMzgG7biULa8K7VYIMCsRmDC8WObWhgVgCW6EwsMgucPDi91P2oUAzUGPMd2/r
+	 oqzrFyHveDbtww2CwczlWMDZheVkdnfP7cMuXNNhcU/0zQ4hQOvy8FFNkvrQ+5w3ITep7
+	 Ah1PJUUBcStJ/MZWZX+29fP65rdslgqxIuRiwR5YEI1U25fP14oD79tkaZ6ixFWryErce
+	 sw7R+zgp7zEJv7PCS4UUcNo4xceJ/KTW8PJJKNRmZtM5mc5OycihXlIpFCbELic7yMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930708;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
-	b=Y2Q/vuyVhyXwItyWSeXbuyuQdKTBpCc0/tvw8MokSgO9BwFlSm2hPmuhcDa0SaituGzE
-	 VNDTZ0k/mPZJXzwV7U8jUiCfThSjOdaYJ93lkVuaGO7p5fQEWm66q/LAmAUKy44S73Zbb
-	 zww/9WOU6O/lDNn5awPS/KzVAANirljvWKBwB82WL/lvkp6XL0ZYbzTeP6Yh721NOI9S/
-	 WP4DSZ9x4G388MLil2a5H8ZzRIn5StrH2VxYAqRsxjcHEjRPD5AX9eDfczIKajtq6U0ZP
-	 JaNCkqoxjpT/goASTMreDgzgnWJz12Dy7oQysZY6Av1EfVxw3bSYMzk0EhseVdrCWgw==
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=Y0KbF1xkxFwII8M/DALrErGWYq1KTCLz+S/am5Yepts=;
+	b=4NzEgSOQGIx9ya5B6/rG5KmYFd/3QaroOqFFoG4X1VsKLTlsTHGgjx5lUP4D+Qu9XJX+
+	 +Ui7v3ex+Fk6mOszlabpMhdvLFTFRE/ngQ0nfKosv9f16oVWcCfNln6y/ahd1HJ+NuXzg
+	 vzsOY/KKM/rlToA827PVJLOLU0PsfplIUNt0OV+yplgUNwqM9d2FTUylj7fbwLaInJnZO
+	 GJCKjna+ip9RncgHI6iySDwsqW8oQQwLmhtXq+BKy876hJgC5GfLLhsFVK/2GpWYLd693
+	 0OANon+67CnetNCuH2Mq6bV2VogiPE09ZptIGEFB9o+rhRH/JvnT8DWS+LZMFlzFORQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=BRoI8kx7;
-	arc=none smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=NYxqXnME;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6481D606A325
-	for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 05:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6481D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEBD606A32E
+	for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 05:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BEBD606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=BRoI8kx7
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db8985419so11501037d50.1
-        for <cgroups@vger.kernel.org>; Sat, 28 Nov 2026 21:38:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=NYxqXnME
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dc7eb1442so10076672d50.0
+        for <cgroups@vger.kernel.org>; Sat, 28 Nov 2026 21:38:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795930703; x=1796535503; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1795930706; x=1796535506; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
-        b=BRoI8kx77Lje6oujHU8+iDtqGQcJ9jZniMvT069JYqb53LmlJtH2b/stn2+6xcRbXj
-         jxtSqsfIeRiFFMK/Tx8gkQZqUtOld/JyXEnJQyS3c+t1egs1o/HbXsufc1UFp67WnZVS
-         3v9jzusJZbxuzM78E2hT9XOt4ih9BqLl31HVo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795930703; x=1796535503;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
-        b=qrQW91W7H9ks0YWEMXtPoBQouLaQ6syB70MV3IivnZf3xmwmd6b77l+e8l4scDHC2M
-         zOVEguHQn3ihy/Vs6PfLT3T7CtVG7z+p3wUynZlIWGxtYTw8RS7wO0aVCbDUKMea+rrM
-         BKwUc2E1T+spfcJ+fjNu6645cHa+yMq2PdFqii1CsIQzDlxu9ogMRoIE1BMchBOwZgzv
-         yCKk4oowCRx94fcx475xB9SyVFXmD0HiDGJHMaTgikmth2i4TDpnMOKrDY5pxZ4KZiR+
-         2u41ePyAwXm8Fmcuz2FbX0BI2qliL6dyGi7MP5lx0XT8u1bL/WOZuO0fLnTFM9vHtiKO
-         qPlw==
-X-Forwarded-Encrypted: i=1; AL+hErHyt4T2S/Y42dElwxixfbxelwnp/5AUMAy5X3YTFFX6vPovazio3dodPjCK5BOHgZ4RzJPnoCcz@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PuKPaFZ741+ZemNSuJ6i/A4LUJ4bvxFcIHDCRa4Dr/lYQH1Ud
-	Sq5AVxx0RF1ox0Yfa5zSnWRx+KrOSQIzEMXdLStVoBRZyZaXiAMpE9633m0WA7uybdU=
-X-Gm-Gg: AZFdTZdsU0sFHo/2A7qECj6onycDDC3j2hSZWQqSi1jfPnD1gHFpvL1BB7HecB8Qkhh
-	GgT26gssP4Ny3Ro04bzxmtMJtP0uhL4nw2AVn6hN5l0RSSWNTfHJMofXuKAqg3HgHx3wBHvDmk0
-	9ZzwE7nMKWCkqZpP5gRgx9zbXY3XowWaLDxjaSz70CWgo4Etw3E0zOnXKX3ml3pKPRYPmEiZzpz
-	blqEfpgdVoQJ6nzG3ZIA3I4z6BUZJvrJNYizBlplaboVlvlUOB7G6/OpUHxYQ5dFuoHA2e2CRRi
-	5g/+ZLvhVxVHYnlKkLhXA+moHhRDA2aVxqe7kEt0dtZ537/F07QKlMfrt5V63yiuDx1x7ZFKGUv
-	/0WWr/KMKhwhBNjFrmGyyWeSkGWYeNBWXwCHotjHL20a1Rc5cB0hC/yEiF6vbQ8IdcmCqebDl/i
-	Bc4V7VyXsEoaCyLxvm/53+0/1fHtkhv2XYXlIqIKazNzYZ0evmtiJGUyeKJ05gDFN9ovGt1Cwjg
-	+IDZNwX+myTY5dNK8jk0/FADGMmoePssFzVSPef93B/JRjtvT5ES409usXTI+7MhKmQrw3I0sfN
-	XPyeQhiMIPFeUm/tZBCVvDzyjkb7kYZ9znFK5BYFPYMRryXxpxHOwBjnGJYl6EBMJei3fUiUDDQ
-	dPVNpyGV+SUDYY/M8mdrCqIqAzTf3oh2aAjaPyyOx22whtVHUsV5arooJKEOfhajuZmcCvLH0q/
-	bQYVvZDyZS1m2azje9AoFyOlhV3QgjY4z9/rC9g0X3pJzKkErgR/meEB4jfx/MEG02igGbXd14Z
-	8F96+CPgqRf6LqIx8MbJovnIWbLEK/BBrHgZAjOTNl0
-X-Received: by 2002:a05:690e:4505:10b0:67d:be72:879b with SMTP id 956f58d0204a3-67df44c230emr9163292d50.81.1795930703490;
-        Sat, 28 Nov 2026 21:38:23 -0800 (PST)
+        bh=Y0KbF1xkxFwII8M/DALrErGWYq1KTCLz+S/am5Yepts=;
+        b=NYxqXnMEFCfcVeMnguFsQAgfNLHPyLRa+KLjkVmDRZeFngFjxgqKKwImKvWqOX59sA
+         7yo5EHPtAH8mD5db823260jpxLqRYKVl+jrK7zQc4QSpbwPHIPvargT5BQ59eDiOnSwD
+         nW2ICwkBYC97zXBdtKnqyI8Yany3EbRcPzrOU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795930706; x=1796535506;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y0KbF1xkxFwII8M/DALrErGWYq1KTCLz+S/am5Yepts=;
+        b=yS+5fEing2grNpj0KLfqOpHqxZ3Mg8IwqcnNoUZyUwE4qyn7ntYPDWUgfb4s0SCEHl
+         anF/sDrJEm36jWzWHq2CsgPfX2WDTiWYFtAYqMaa+LhAnse73FRb/8EaDei1UHf8dfEQ
+         mmZSSGLiQoIbiMxhzBLgkRI5pNBPoGf5Zh6gOwZPe1w6zobL7Yln+zbIWwBoeE4gjIkz
+         aEvUiKrPARIJDmV7mr8tFlG/lwCAw6zVL/ruqblIruNLydGcziCQEsyy5qOJ9KnSbVqm
+         g9itOHVxD7+6Tm8gkgOV4x5dqc+ReO5NfCASYT2ipS4FE01AP+nFGfKedOmmO1yTe5g5
+         0hhQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhoAgy6Kj6JU7FtS4aa2ZF4StCYcfh/HbCVBr/a7LSD8JJlcL+hmCpD2opcf5aKrWABuRk1dqc@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zbxlTGd2zescj3fSeg+TFNfe19cgci/3Z3Q9nwUnHgyu/HxKK
+	Q3qxja8lDKwTKnqGvwP6dzJARwrS6MqlQdT11Uaa6e/Un0TNd97zKA2MjJM1dLWwvK0=
+X-Gm-Gg: AZFdTZdGsNDfyia8exKe2kyrqHhkrgjhI5ra1yUuqBggKbUV8EJ7V78NolDy6EVWRtv
+	ESbCXpckAUDILpqTsLSaer3z3sT5lbgK0azC1pkxut00ZQ+JBNHxQ96XAlQ1Fro1M110RNHODAi
+	xg1p4zMlZFtk+d1nHBVWWu//3B1bh94VNgNy9HcDhA+6CrHXzRlYrtTRWUHM5Pds8lHjs7AoWq5
+	PK52veEh8J2MrPsqcjzfTtC+WpJNvxm1rml8TmVqqtc7EwNROPvAFfzc1E0VegsEv0jVuRjl5Pc
+	5A1ZT9fQ7eCHjiCcDBERZv5u7xTRhSsPfar2rVQioWxkf6eQI8nniGwx3w0SIDrth8Pod9mhX8f
+	TpgIeiWBSHL47BOwMDOrXkUP+XZ/WiEhv74b3yzRN4QSvoUlz8JjjX6+MeOuTOUVH2wfkIL4Qjz
+	rC0z2QP117aWGIt1umebsZtz55nU72MykBdOo6Bfd6lRT7ReaBclfv45+GMiUbfbP8yrrI//aPG
+	yWTgCoYwgtKPB1x2xCKCHjkc5j+AnSQ3iqkQcWPN65QgqfGG4ToyiknIQeJVAUAkYMFdF0eh3o3
+	BL/Gk+q8OsQxfS1tfzCqqY06HMRlmnLjMtouovZD1ChbVxETy1IvFd1BCg/LVxFrg5j6+OQqSlQ
+	YDzpS3yHfim8ZRgKASzHowKzAiWQjaw4G/A5yi3NLWWaEQUtuiSVBZ0In2chJzLDFdw+WKGUCov
+	q3itK0YVslTWSJQ9AFJaKDTRsmy/LpYsxAOeUxV6My/IDs8OsIS2GZoe/lACLRqE7r7IuMPQfAt
+	TV2me22LCjQ4M9Wxge5L0VnX2xE3bMXWanOmZjvtTQ3
+X-Received: by 2002:a05:690e:1488:b0:67d:a7cb:7a1d with SMTP id 956f58d0204a3-67df444c6camr13539916d50.64.1795930706390;
+        Sat, 28 Nov 2026 21:38:26 -0800 (PST)
 Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3353258sm13785173d50.9.2026.11.28.21.38.20
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3378f59sm12904133d50.14.2026.11.28.21.38.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:38:22 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:38:19 -0800
-Message-ID: <cover.1795930577.git.chris@chrisdown.name>
+        Sat, 28 Nov 2026 21:38:24 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:38:22 -0800
+Message-ID: <585ed83ddec44c113953c0c42bcae759b3074e9b.1795930577.git.chris@chrisdown.name>
+In-Reply-To: <cover.1795930577.git.chris@chrisdown.name>
+References: <cover.1795930577.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 0/3] kernfs: Build paths in linear time with respect to
-	depth
+Subject: [PATCH v2 1/3] kernfs: Build paths in linear time with respect to
+ depth
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
     Tejun Heo <tj@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -122,56 +125,202 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-kernfs_path_from_node() walks back up from the leaf for each name in the
-path, so the work grows with the square of the depth, and reading
-/proc/<pid>/cgroup does that with IRQs off and css_set_lock held.
-Patch 1 builds the path in a single walk instead. As Tejun suggested on
-v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
-than its start. Reads of /proc/<pid>/cgroup, and of /proc/<pid>/mountinfo
-with a cgroup mount rooted at such a path, fail again as they did before
-v6.8, when the name loop stopped reporting truncation. Patches 2 and 3
-update sched/debug and cgroup_iter, which assumed that the start of the
-path would be kept or that nothing would be left in the buffer.
+kernfs nodes only point to their parent. To build a path top-down,
+kernfs_path_from_node_locked() walks back up from the leaf for each
+name, so the work grows with the square of the depth. Reading
+/proc/<pid>/cgroup does this with IRQs off and css_set_lock held, so a
+read from a deep delegated subtree can hold up fork and exit elsewhere
+on the machine, which is certainly suboptimal.
 
-Patches 2 and 3 depend on patch 1. Patch 2 will conflict with tip's
-sched/core, where acf8d1424c1a ("sched/fair: Use
-list_for_each_entry_rcu() in print_cfs_stats()") moves
-SEQ_printf_task_group_path() to kernel/sched/sched.h. The resolution is
-to make the same change to the macro there, since otherwise the path
-gets "..." at both ends.
+Nobody needs a hierarchy that deep, and it's up to whoever delegates a
+subtree to set cgroup.max.depth on it. But cgroup.max.depth defaults to
+max, so where that hasn't been done, anyone with a delegated subtree can
+make one. As an example, take a 4 CPU VM where one task reads
+/proc/self/cgroup in a loop from the bottom of a chain of cgroups. The
+median time for a fork() and exit on another CPU is:
 
-v2:
+    depth of reader    before    after
+    (no reader)        51us      52us
+    64                 56us      53us
+    256                363us     60us
+    1024               5.0ms     93us
+    2046               21.9ms    117us
 
-- Keep the end of the path and return -E2BIG when it doesn't fit,
-  instead of wrapping around the buffer to keep the start (Tejun)
-- Say which reads now fail when the path doesn't fit
-- Stop walking as soon as the buffer is full
-- Update the kernel-doc for the kernfs_path*() functions to match
-- Add patches to move sched/debug's "..." to the start of a truncated
-  path, and to update the comment in cgroup_iter's fdinfo
-- Add numbers for more realistic depths, and for the effect on fork and
-  exit on other CPUs (Tejun)
-- Say that it's up to the parent to set cgroup.max.depth when delegating
-  a subtree (Tejun)
-- Drop Fixes: and Cc: stable, since this now changes behaviour as well as
-  speed
-- Rebase onto driver-core-next
+The names are a single character, so at 2046 the path is just short of
+PATH_MAX.
 
-v1: https://lore.kernel.org/r/au_pnu4s141ylqHD@chrisdown.name
+Let's fill the buffer from the end as we walk up instead, and move the
+path to the front once it's complete.
 
-Chris Down (3):
-  kernfs: Build paths in linear time with respect to depth
-  sched/debug: Mark a truncated group path at the start
-  bpf: Describe cgroup_iter's fdinfo path for paths which don't fit
+This also changes what happens when the path doesn't fit: we now return
+-E2BIG and leave the end of the path in the buffer. Reads of
+/proc/<pid>/cgroup then fail with ENAMETOOLONG instead of getting the
+first 4095 bytes, and reads of /proc/<pid>/mountinfo fail with ERANGE
+once they reach a cgroup mount whose root is such a path. That's how
+both behaved until commit ff6d413b0b59 ("kernfs: Convert
+kernfs_path_from_node_locked() from strlcpy() to strscpy()"), which
+changed these callers to check for -E2BIG but copied the names with
+scnprintf(), so it was never returned. Callers which ignore the return
+value, like the tracepoints, print the end of the path, which is the
+more useful part.
 
- fs/kernfs/dir.c          | 70 ++++++++++++++++++++++++++--------------
- include/linux/kernfs.h   |  6 ++--
- kernel/bpf/cgroup_iter.c |  3 +-
- kernel/sched/debug.c     | 12 +++----
- 4 files changed, 55 insertions(+), 36 deletions(-)
+We also now return -E2BIG for a zero length buffer instead of writing to
+it, although no caller passes one.
 
+In the same VM, the median time for a read of /proc/self/cgroup from the
+bottom of the chain is:
 
-base-commit: f62fba71a846ebe59423bfd057af023b418935a0
+    depth    before    after
+    4        304ns     258ns
+    16       549ns     396ns
+    64       2.8us     1.0us
+    256      69us      4.2us
+    1024     2.5ms     20us
+    2046     12.0ms    43us
+    15000    3.3s      643us
+
+At 15000 the path doesn't fit. Before this change it is truncated, and
+after it the read fails.
+
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ fs/kernfs/dir.c        | 70 +++++++++++++++++++++++++++---------------
+ include/linux/kernfs.h |  6 ++--
+ 2 files changed, 48 insertions(+), 28 deletions(-)
+
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 800af10d9511..92270c9ac143 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -94,6 +94,21 @@ static struct kernfs_node *kernfs_common_ancestor(struct kernfs_node *a,
+ 	return a;
+ }
+ 
++/*
++ * Put @str in front of the path which starts at @buf + *@pos. If it doesn't
++ * all fit, keep the end of it and return false.
++ */
++static bool kernfs_path_prepend(char *buf, size_t *pos, const char *str,
++				size_t len)
++{
++	size_t copy = min(len, *pos);
++
++	*pos -= copy;
++	memcpy(buf + *pos, str + len - copy, copy);
++
++	return copy == len;
++}
++
+ /**
+  * kernfs_path_from_node_locked - find a pseudo-absolute path to @kn_to,
+  * where kn_from is treated as root of the path.
+@@ -120,9 +135,9 @@ static struct kernfs_node *kernfs_common_ancestor(struct kernfs_node *a,
+  *
+  * [3] when @kn_to is %NULL result will be "(null)"
+  *
+- * Return: the length of the constructed path.  If the path would have been
+- * greater than @buflen, @buf contains the truncated path with the trailing
+- * '\0'.  On error, -errno is returned.
++ * Return: the length of the constructed path.  If the path doesn't fit in
++ * @buf, -E2BIG is returned and @buf contains as much of the end of the path
++ * as fits, with the trailing '\0'.  On other errors, -errno is returned.
+  */
+ static int kernfs_path_from_node_locked(struct kernfs_node *kn_to,
+ 					struct kernfs_node *kn_from,
+@@ -130,9 +145,10 @@ static int kernfs_path_from_node_locked(struct kernfs_node *kn_to,
+ {
+ 	struct kernfs_node *kn, *common;
+ 	const char parent_str[] = "/..";
+-	size_t depth_from, depth_to, len = 0;
+-	ssize_t copied;
+-	int i, j;
++	size_t depth_from, pos, len, i;
++
++	if (!buflen)
++		return -E2BIG;
+ 
+ 	if (!kn_to)
+ 		return strscpy(buf, "(null)", buflen);
+@@ -147,29 +163,33 @@ static int kernfs_path_from_node_locked(struct kernfs_node *kn_to,
+ 	if (WARN_ON(!common))
+ 		return -EINVAL;
+ 
+-	depth_to = kernfs_depth(common, kn_to);
+ 	depth_from = kernfs_depth(common, kn_from);
+ 
+-	buf[0] = '\0';
+-
+-	for (i = 0; i < depth_from; i++) {
+-		copied = strscpy(buf + len, parent_str, buflen - len);
+-		if (copied < 0)
+-			return copied;
+-		len += copied;
+-	}
++	/*
++	 * We can only walk towards the root, so fill @buf from the end and
++	 * move the path to the front once it's complete. If the path is too
++	 * long, we stop and keep the end of it.
++	 */
++	pos = buflen - 1;
++	buf[pos] = '\0';
+ 
+-	/* Calculate how many bytes we need for the rest */
+-	for (i = depth_to - 1; i >= 0; i--) {
+-		const char *name;
++	for (kn = kn_to; kn != common; kn = rcu_dereference(kn->__parent)) {
++		const char *name = rcu_dereference(kn->name);
+ 
+-		for (kn = kn_to, j = 0; j < i; j++)
+-			kn = rcu_dereference(kn->__parent);
++		if (!kernfs_path_prepend(buf, &pos, name, strlen(name)) ||
++		    !kernfs_path_prepend(buf, &pos, "/", 1))
++			return -E2BIG;
++	}
+ 
+-		name = rcu_dereference(kn->name);
+-		len += scnprintf(buf + len, buflen - len, "/%s", name);
++	for (i = 0; i < depth_from; i++) {
++		if (!kernfs_path_prepend(buf, &pos, parent_str,
++					 sizeof(parent_str) - 1))
++			return -E2BIG;
+ 	}
+ 
++	len = buflen - 1 - pos;
++	memmove(buf, buf + pos, len + 1);
++
+ 	return len;
+ }
+ 
+@@ -217,9 +237,9 @@ int kernfs_name(struct kernfs_node *kn, char *buf, size_t buflen)
+  * path (which includes '..'s) as needed to reach from @from to @to is
+  * returned.
+  *
+- * Return: the length of the constructed path.  If the path would have been
+- * greater than @buflen, @buf contains the truncated path with the trailing
+- * '\0'.  On error, -errno is returned.
++ * Return: the length of the constructed path.  If the path doesn't fit in
++ * @buf, -E2BIG is returned and @buf contains as much of the end of the path
++ * as fits, with the trailing '\0'.  On other errors, -errno is returned.
+  */
+ int kernfs_path_from_node(struct kernfs_node *to, struct kernfs_node *from,
+ 			  char *buf, size_t buflen)
+diff --git a/include/linux/kernfs.h b/include/linux/kernfs.h
+index 73786b567ccd..056a61edfd62 100644
+--- a/include/linux/kernfs.h
++++ b/include/linux/kernfs.h
+@@ -608,9 +608,9 @@ static inline void kernfs_init(void) { }
+  *
+  * If @kn is NULL result will be "(null)".
+  *
+- * Returns the length of the full path.  If the full length is equal to or
+- * greater than @buflen, @buf contains the truncated path with the trailing
+- * '\0'.  On error, -errno is returned.
++ * Return: the length of the constructed path.  If the path doesn't fit in
++ * @buf, -E2BIG is returned and @buf contains as much of the end of the path
++ * as fits, with the trailing '\0'.  On other errors, -errno is returned.
+  */
+ static inline int kernfs_path(struct kernfs_node *kn, char *buf, size_t buflen)
+ {
 -- 
 2.56.1
 
