@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795870049;
-	b=rmWOQc04ZnqYFwP5HvWvyueiIIlYUesDDXKNhORREqBw1C+an6R/y1Vw5B4L/3mN+Kdh
-	 VGX1ybb+XVBilynzy08uJKDcVz21224DLz7V7ZAfxkezf7fVMcnUE+C3GN9Spv0rrkBJg
-	 syv4z0+lwiLVsX9uTj2XaJtBrC6O2SkMUpxq8doccRXwKs+4SJ59BnqxUYmenxOKlQ+/k
-	 d6M/6N2M22vhKD64ZbXvLkrwMgPfmrSvdl+NR51S2ylbGNgA8td6TJj2M1vYoFVMNQw20
-	 zLMgyDVkBgjsbUPEXS4RkjjJZwnciSxglCBCcmCa3yU1kWcvzb49F/0EtkQHCfb6IOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795870049;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795916496;
+	b=EqdJ4Ypux0TLn45sHaOpozYCbpk0gJzVp4W/xLqJKJLe96tcXHPDidVD5eWHFCZffbxs
+	 8s4L8ctj784y7qVJ7uVhkofa+UNqK200ebRVHt3pxuvVkDe5h/dP67NR3WsgZBuMh0aYz
+	 Tnbk2XGimQ2P4BaYsEPCtcJRtWM+8XdkiGGEcuwsXDBK+7HPfEdY6HbUAwX3PBDSVzS2T
+	 J+g6qGBwUU1s4Ne5XXyjsAo3g76gjRmGbl3HGdMQ0c2T3rEbsnKfOHClA53LseAAEB9ky
+	 ME8buGJlWZhpgelFJmcd1hIZ7eiXRaBvjcyJlxcNO/7poKXl3htjxzi35lWrKJHgcdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916496;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Neleil5nC8s9bt0MpU40WqwbR7w+O9HixUWBXPDe1yo=;
-	b=jK6c+/PX9RMh+lwmwenK+QvraiUZ7xuPB3HwiB7glPQ4j4GC+NFgBc1WxWzCym03wUwi
-	 SkIWowlPz8xHrj1EP+gLbDaVT/c+/DDbEq5YECqkxK4KjWDwylBu9JwLM6NwXnFVyVFoI
-	 2LdvjQma8EuXN29Mucus5vh2XkKn8BptLemYb2heiJ/iJiFCPshlSCcMhLiPs6EfKl4v/
-	 dMkC2Y8+Vzhf9c5MnHOzB7mm7lMJZYFsIT/HA8TW2D0BGJBd2HQSS7iuhCDrPYDsJLolu
-	 RnJgp3Ft4+EHszAkx6ZVOEJx9L7KHn6ifc5IT+W/4yr2Qa9559Kji/Hb0aBJqi5dBRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cfBY1u2KhQviX6/BAymVQyfq66p3rPlcFU5qnkppCxE=;
+	b=tqs3bvM3N6L4+8gZQA7s6Uc5V7V+MXmYf7KWYG9NGyKc4T8MZ4zRuA9bl/E2STEoXGQ/
+	 wzx/OEKLvXSBs38SSuiNUEKBHoX7wi+wmTFDqWa7jEnOcQJOtRwCsIAKg2M14nY22UiCg
+	 n9QjQQW+VqQw2lwnrZo5LgXQ2gRHHXpwWUI+WA9mpBXwJNGm/1yhrxxHMtBhi4KbxHTm7
+	 vcBUeOVEfqm5gJXzyIw0cJ9Q1C5wQ41MlnoK/roZRdDOE/uQ+AkXZ8nBRlG4Nb2KeUKRq
+	 AkOZ0VHhjkqYxYLtbUigKrWnXKCkdBM140JupLjMlfEz698kkdG1uFFdqPm6XLQk9vQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWTHYpLR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kY/jo6I6";
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8696C606A323
-	for <cgroups@vger.kernel.org>; Sat, 28 Nov 2026 12:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8696C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C93606A332
+	for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 01:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C93606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWTHYpLR
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so80720875e9.2
-        for <cgroups@vger.kernel.org>; Sat, 28 Nov 2026 04:47:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795870048; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PZ2DaGbgqUbzi0uIYg/B11dk11st+ckCHDhnhLoE7hkQhgf70INZPXo62VLEJ2mLmB
-         L+irdSv9VISy7Y4pWx2gs2NzTnVDvuKVpHKejbG52SLQf4GtydpbmKcluMmGF/j+O67t
-         brxonehER7GTZeqfxiZSzlbs1w4gPO0M/pwn/xfmqx9h+gihPSj4NBrRKsZoeFASdn6q
-         L0kggyGZZrO3mbRpuB4sT9f7hx+Q5W5AlvSF8z4kqueuXqRPD//LwUsmUS9y/LLEbk1i
-         0ky84WANgze/PXcLOsPWmpqBilIvUZLYxkp2ZidoioHXufTxJ6uiQN8hcWrflAs8utKE
-         2WIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Neleil5nC8s9bt0MpU40WqwbR7w+O9HixUWBXPDe1yo=;
-        fh=hJNXO6UEI7YuQIxkBZVaAwr2geUm/LYg+YAzH4zLDFA=;
-        b=Qb7QuTuMFbkFZB/4NU+NgkdOao1mjSSOSD81WIueMtFEVii9z5dqbRsW7d1I4r5gJD
-         PGDr/1GqTqXOsHmdCHUkxDQ6emhiBd2fOD6lhBnCgmzNajp9fAtNXIf3uLqDrWer6Le8
-         byibkKUIfvi5zL2H/UbNxyRe7zM+EM52rNJFHIgN3KZO9fBFpAYLj4M0PFXL4An/1j+w
-         7iA1ULsgM1ey4+tiMwtdXDg5aCYBut1XS9Ba5nZogfMZLvZn7zHjbyPwy2SmqPeKamcz
-         y5x7xMV57wFuHRpJ+t65PcToBqjLictrEL3ARLvUjEm20f6qWdqWbwtuPZEli7jfXBBX
-         bw0Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kY/jo6I6
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d2d380f6aso100068401cf.2
+        for <cgroups@vger.kernel.org>; Sat, 28 Nov 2026 17:41:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795870048; x=1796474848; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Neleil5nC8s9bt0MpU40WqwbR7w+O9HixUWBXPDe1yo=;
-        b=IWTHYpLRVilbZbTG6IWjaAeWqjgP+sIuMzicPDehF2Wq5ifxICQvgjljBm8aZsWWu5
-         P1q8lKSZZ+QzG675XjXJfggQKDEueR72g6RudWpuixtEeQZw1LXddzEnj6SQ8n2BH7iB
-         9IwGSfvyQzfs18CQQg1fwaPXLb9YvFHO4LhDP0wsIPcHPfDXlJ8B0dkg6X1O/mmnPbeA
-         BbNcH5SUZezaJyVEFk5BiFxs6Wd2DNbE3olZsiu8CWmqOzjeSSH9+jYRi0I1V+aWXNeW
-         MgqAY996GuJs1ONySZ6+Uc4vhosEiZ6vU+6xgLhoy5iOGx2+an5sUBNpf9lj+1snfvM2
-         UQAg==
+        d=gmail.com; s=20260707; t=1795916494; x=1796521294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cfBY1u2KhQviX6/BAymVQyfq66p3rPlcFU5qnkppCxE=;
+        b=kY/jo6I6f9pw0FpR3A37VBUoa5xVH2Q7KW6GF7U3qJU2pB2h/aN65cB3NLi/VbQGSs
+         PLAjxH4Pjoql22VlFHE/cWXUPuImNc30LRCI4aeKlCgDK8FHqj7/0kQNBsJhQLo0/o4U
+         SnFT0bHOebSeaEWBX2yVMt1pvTAFmL+w2rL5mHYmv1rnUg+L6SHg8vvS04RmLucpUP9x
+         EKaKmvm6LfZBaL+3Sr6bakYPtXSmrjHJ0nMc8DDXgkgjGajSzBw4FpW/tZEpryxn47ID
+         OHon1EUcPiHMKA1FzAlc2oTbYPgdawprpMIkeSPkN6fgDS3BWviTF6yGCOgxSpbIlhkC
+         9tqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795870048; x=1796474848;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Neleil5nC8s9bt0MpU40WqwbR7w+O9HixUWBXPDe1yo=;
-        b=ILfuzFHnq4OpyZE90/xZ90meyhJnrSBJ4kt9Z/dHGPhqU2+kv07H5WGh8yuuEYSHrW
-         7v2bXkSVbVIdIDKcfOjrYkWaYVtcN1BKNaYA1VIUk3xC+gmnkrsSJtBYSqEI3oD+LOZE
-         FphYX4WfAYqHINdbRXPuwFc0nNA+GXITvcYzOuSM1AiTO4clDU7CMzq3Coxnth9+7FIH
-         P8Y09VbTBYwJ3hC12K9W80o+AaxCiF8bggs7e3bvMZvG1KfNJkeqkfvhDFu0UgNKknM+
-         CNp3yVnxJqZjGoiDADMGozr7ks6FczrR+hx19rW7MIxaL+VB/NH2zi7R8A40ifZRFbu0
-         RGig==
-X-Forwarded-Encrypted: i=1; AL+hErHRBlNZ9MEOTOLEGvi0V3Ai5mrH3hkrsiWe6uGapTkYPEDl7trER1KAwAADNUQ85jQpCWF+Xzsb@vger.kernel.org
-X-Gm-Message-State: APuU4Z82c0TJWa1dPwnx9rybvUiAAXXI9UTSR1isSDKKlSI8DClYuaMm
-	TSPv8kyYK/hIwsbvQIFjWfu7qsSDnmip3yWd69QXnZLmUqP7v+bwCCip86He+MSoW8feI6mqKgZ
-	VBngKgSPR2bJxFpvroUcEXPv4/fftwOU=
-X-Gm-Gg: AZFdTZd1BBE0VC1jmGnO4dwR4fgGlO/J/CSrEtWMcaZVMLUU17DwzUhNZUFbFKZTwYj
-	3w5W0xCvgJ+bMHv74251FhgvKSNoxFs9luoWrycp8sHgU5gSkJT+4mv3CCjCawbzuLiMMnhgc8J
-	sdpCCSed9PJP/YjDBAB1rGYZflCMmpwXhOTugE6gUaA7Itz14BIP/T/9MZTCLBcSTlskEuQzl4+
-	pDbykXRk6ekXAtkfqB3EQu2SDdxDnyAc5ZDbyzpMVgcrLfM5mbB121V0mfHdvaAqctqvf9/LJrR
-	C4ry3HZzAW7E0rr+0krVWvj10BJyfF8jc8WZ2ggQTpVoUjn6jrpCMqCjlys1vb9eIbwbvreZjGT
-	bhU51F0Hlg1qK5ugXFZjWVd/G3PfJGpBDCJQeFJiO+li6NQP80h/HIXhrVoQ2FzJLOaKZoc4omT
-	JRGClggfVMrujS39bKo6N2mXfixtBaw2RoV2+UsOSi
-X-Received: by 2002:a05:600c:45d4:b0:4bb:6994:abf0 with SMTP id
- 5b1f17b1804b1-4bb88817d91mr585296145e9.23.1795870047116; Sat, 28 Nov 2026
- 04:47:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795916494; x=1796521294;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cfBY1u2KhQviX6/BAymVQyfq66p3rPlcFU5qnkppCxE=;
+        b=ILFnr+NDyezwjGAuqi9zQISf1AWgK4qyXAV99X8CNl0+kLEPDO1mXDflyMCL16+R0c
+         5ieCQ8AgBYiMT1tQExFzulO9f5CGEeXH2+BlZSXU9jBoZM6fP2JxAIVxhYmsQbpYkEUu
+         x2DMnlH22AhVl7CbhzPXHhZz0Z0qdvbglx6pz2AJhj4THpSQj1IjbmXjp/OQ1W6tnR6W
+         rkWuoeJxe6DsQiiHHiPfTNIVqWihHcCgaZwLs3tAppRLIu+bW0R/M7RjanVBLJz6fwFn
+         NuMQL6WrMdJXL2lLyjR+pxLFhRcSND3MSteYb6b1Shz0n+B638SZOziusWznQxX/2qIM
+         U+eQ==
+X-Forwarded-Encrypted: i=1; AL+hErGI0v+iiOUlFPZIzSSekIJgHkacVZ+zAuigMgFfD2WOB5j+94GaRFY8PRlgb6maP2nB+ziYZ3iX@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nHjBmRZ0+SpzwXu2ZTu/tR2HJV40WcAuMCamNXiMCT2ofKg7q
+	2LZRlW02UyMR97BSOw0hUwr3VnKeTULlVUwVgxP1eksxzp4HE4fnd4/e
+X-Gm-Gg: AZFdTZfAUMcWw/uWMVfAe2OhIlZc0lyMBBhEc8ysHwd+1PsoliNPPeTQajfJIeajZFj
+	yCEK9HdrsDRHnqn+WmXaJnRPUkh4doq5KECRmpZ+eXXtJANp+tDUjMj3LHI7zF/24qxnBTuDBwi
+	qw7XA5bMPMzIC7cB53Bi5J4FRmpytf2gxRn3QDFImcELACkku7A7j/A8bIfo03jHigac2YHr/0I
+	0p0RhL9qxmJfsdKuLLRGpEm/BzXCCf4k9AA36ofacjzw0F+PSqhq/lcnMKaXBfk4ZLQmr+L4fr+
+	s46ffCMTEnTIMS0gSV57oJYhES4lnnjFUCpZyzfLljWydas8eym7EwbJS7CAXRcbNrokWdD/McG
+	RcvJlD3+9LmLM/CLrGB7XJI2EHiXsMfGFsFZVuIma0P8EgiFzklpM99RgHHQzU3PVqZXK1uHs3z
+	T8fUB5zrUXNqBq9AbCmxWYh9hQ9XzXq8MNF63+VTCp564wMwatg2rnMuW/o6YCKCxohBnpObpXl
+	+4WysVNdi0b6UzKLK3DScfA9m3hUhI+5oYSUg0B9zHXnREwOouxGE+fUtXQI2NKSkf/YF38MDMG
+	Qhh1ftTJav5oh6taSVeYWK3/OAHJfwhPpC8nRpRtVGyNOdql1x4dvz05qGBBVhzOkugNvu8eAgK
+	oYHGe
+X-Received: by 2002:a05:620a:450e:b0:949:73f3:840 with SMTP id af79cd13be357-949ba965baamr5791244485a.27.1795916494602;
+        Sat, 28 Nov 2026 17:41:34 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9213514d20esm255951876d6.23.2026.11.28.17.41.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 17:41:34 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Cc: =?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH] cgroup: fix the css parameter names in the descendant iterator docs
+Date: Sun, 29 Nov 2026 04:41:32 +0300
+Message-ID: <20261129014132.57404-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -105,78 +98,43 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
- <20261124-mglru-fg-v6-8-8ffea39934a6@tencent.com> <e85a2666-9722-420b-9a60-9d4251fc3d4c@kernel.org>
- <awa30hwg6x82REoo@KASONG-MC4> <8ec3f3e2-5d3a-4bed-a571-88f7ba473b00@linux.dev>
- <CAMgjq7Ayu9H85wurRAUdmXEPWYi9BdLJW13BhK+LMYoBX_7fuw@mail.gmail.com>
- <CAMgjq7DwCNbke2G25Bxfj3bi5aRp3_qkGeYmCTGVGv+Y5XzKTw@mail.gmail.com>
- <60e890bf-d5c4-44db-9f90-ae7970b5de32@linux.dev> <CAMgjq7B9r17gQrOfxffRBiTSepitThjLAUbnraFFjze35t2P6w@mail.gmail.com>
-In-Reply-To: <CAMgjq7B9r17gQrOfxffRBiTSepitThjLAUbnraFFjze35t2P6w@mail.gmail.com>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Sat, 28 Nov 2026 20:47:14 +0800
-X-Gm-Features: Aa3M54oCldtT2Qc6Xyokk6e6N_BkN7eNxmqD5B8ZoTIPwfqT_iCVOdBBMSKp3p8
-Message-ID: <CAN_Opa-fUhr5cFDP8vr_47Zb3WOUnSX03LQyNo5c1uQtpyfBHw@mail.gmail.com>
-Subject: Re: [PATCH v6 08/18] mm/mglru: make folio lru referenced times count
- a generic API
-To: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Ridong Chen <ridong.chen@linux.dev>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
-	Baoquan He <baoquan.he@linux.dev>, Nico Pache <nico.pache@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
-	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org, 
-	cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
-	Tianyi Chen <hi@tychen.cc>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 3:41=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
-e:
->
-> On Fri, Nov 27, 2026 at 11:33=E2=80=AFAM Ridong Chen <ridong.chen@linux.d=
-ev> wrote:
-> > Thinking about it more, the header move is not urgent, while this
-> > series has been iterated for a long time and fixes real problems, e.g.
-> > the swappiness 200 regression you mentioned. Making it depend on a
-> > code shuffle would only delay it.
->
-> I also prefer to land the FG series first. It's not just a feature &
-> optimization, it covers several "bug"-level issues for MGLRU and fixes
-> regressions, which are hard to solve without a rework like this.
->
+css_for_each_descendant_pre() and css_for_each_descendant_post() take
+the css to walk as their second parameter, named css, but their
+kernel-doc tags and prose call it root. Rename it to css throughout;
+kernel-doc flags the tags as excess parameters otherwise.
 
-I'd also like to see FG go in first, with the header split as a
-follow-up.
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ include/linux/cgroup.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Thanks,
-Kunwu
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 2afb4cb2bb4f..f3c65991acac 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -235,9 +235,9 @@ void css_task_iter_end(struct css_task_iter *it);
+ /**
+  * css_for_each_descendant_pre - pre-order walk of a css's descendants
+  * @pos: the css * to use as the loop cursor
+- * @root: css whose descendants to walk
++ * @css: css whose descendants to walk
+  *
+- * Walk @root's descendants.  @root is included in the iteration and the
++ * Walk @css's descendants.  @css is included in the iteration and the
+  * first node to be visited.  Must be called under rcu_read_lock().
+  *
+  * If a subsystem synchronizes ->css_online() and the start of iteration, a
+@@ -298,7 +298,7 @@ void css_task_iter_end(struct css_task_iter *it);
+  * @css: css whose descendants to walk
+  *
+  * Similar to css_for_each_descendant_pre() but performs post-order
+- * traversal instead.  @root is included in the iteration and the last
++ * traversal instead.  @css is included in the iteration and the last
+  * node to be visited.
+  *
+  * If a subsystem synchronizes ->css_online() and the start of iteration, a
+-- 
+2.43.0
 
-> > So if David doesn't object, I would suggest landing MGLRU-FG first,
-> > and doing the mm_inline.h split as a follow-up on top of it. That also
-> > avoids rebasing this large series onto a moving header. I am happy to
-> > work on the follow-up then, keeping the folio refs helpers in a public
-> > header for the fs users as you said.
->
-> Let's see how others think about this :)
->
-> > David, would that work for you?
-> >
-> > --
-> > Best regards
-> > Ridong
-> >
