@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977368;
-	b=mNWEJixBgGUQZjSrl9IVxuXqiBx4SI+iD7J8H1yQtMT6GW/LQJjO1HNt1jjjzUFu7tJp
-	 OZVjmly6+ipdYo2aoIsSVov391umtycS9U8o1gDPNh5cwNRcAg5QJZT+wS2Q+2/LSKpM6
-	 3F/K4Qi2abcsN4GDa7sFj7c+1cCGhHl+SEiz/DpW9+9b7KkGIeIy7ZpH6MMJyEZnTvaKE
-	 4oLqX7GldSi63Ipon+vy1PrnTnIe5tbEOnjINC1GCfADm37CmeHKraGGHUN7DfGeFv6DL
-	 njkAKasnrVGCHZrbivlXqd7T9aESD1bd01CiAO5ml/JRrRetQpL5lyn3hD2CpI9PqrQ==
+	t=1795977370;
+	b=dn4L21/8Bth9gK1w9tdpmPIubqjkUhacOp6mt0dbC2o0FkngcCo9D+Ahwe1iUK1myO/Y
+	 6h/skFqyRS/Wa59y7wAtOIDUlKMqxIWdeWTzVEfK8W61RMX8N1KUZcVRgk3iAdDlSJj3m
+	 3ijlA3OUT35Hz1iWJ4SI911nA2TqIS3vzeu0hdTyCmeJjhMDTKMweXkx81kRPBug+8KIO
+	 jiJXaAZnGF+klb6LBtz/2mjARrXMSleGg1lu3k5amkqKL5ztJmI+1joLmuP631vCveptB
+	 ydnt1MCj8CSvwCyLnvnp0RrIx5zdm4nBMfOaXvToCO4azBVUIPXc5FG0rXbe3ldPbVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977370;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=m/TrDgPtn2Vb/ZrcRueOENnKfCuISyjdH3yP9CyOvmQ=;
-	b=rXhcciOU3xUBtUeE7Wh0SbYZ3AR1KgEJ5igqEIO+dlGHNEuysQwNVG3gSBOYiKHkJnJA
-	 RU2x7dt8Gp6TfX06gNtRnLwEFxpsB6RL8zXlFQEaHSy3q/oVldi1cmqeKCLNBhPBu6+Gj
-	 R1EqNC9qt3A24vzzGAXSdk5nSbuTGfc07HKdbV6dbveMWy1Zi5pY6H+p1ITC//oeVoL3f
-	 0yD3qgKUxCjvjrs4v93uv5dmOcvCKaTVIgJoK4UMT6a+r0cC9tgCWfcsL8gGdRYzfIgQx
-	 Aul5SOnOv3AYi805j14r1dxLrkjgvwQ9S2ImpvTzYo8s1G4kXRnESI3QCQQG9K0AnKA==
+	bh=GuULwu0bamGUo6VMjDfTFg4tlgQ4KatVdos6psQzCZU=;
+	b=b7SrcK02IxVpIKMcxPNS5EYB8yGP/o8O/MOO8RObYSpzgFsEqG8BRVA9VWT2RPRySOr1
+	 GcAoGzqMjxEFwCMyaPn9gjQyrCFtKBhbl7w/JIDLJjaNHdJkmB5Ma0Zd4wRyxN7IFg8jM
+	 N13H9kslwYVmfwDOl510dmksp2LzbjqE+wPpmR/VrqODkf9E9R8sIlcTrDORWCP+y7L3H
+	 Xenqr6XkG2b54JQ5dugxfFNexs5WtnlDw8QNhNA7D3IFD4dLLJxZQX5/TF0JNvAl5qZIy
+	 oDvXFgqwyNhoHfiLpER6KJaByEZie2+SNCmmwmgmwmJmW44Q/JracU9Uv0n3N8fBHdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I1q5T9AG;
-	arc=none smtp.remote-ip=95.215.58.188
-Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UgV3axVR;
+	arc=none smtp.remote-ip=91.218.175.231
+Received: from mta0.migadu.com (out-231.mta0.migadu.com [91.218.175.231])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29A8606A33B
-	for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 18:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C29A8606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F4D606A683
+	for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 18:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F4D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I1q5T9AG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UgV3axVR
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7m04owFZVwmaaDpFC/DNZeXMWgfkQOyrB+KCc5e2vQ8=;
+DKIM-Signature: a=rsa-sha256; bh=unSYRI+HoySjJ2HN0KFy5WLOeNtxVOnQFf04AHDIGck=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795977365; v=1; x=1796582165;
- b=I1q5T9AG/GnyAEimlrEF89OAo8Av4rPcqdx67gD6drh5YauLEXGX26Zzd/xfJaLPuw0Wao/2
- kYrjH69B70OMRq9lLu/P4TA5g+KHHnJi8dWUxCE0B7NMEMz+4QVsx9Wu46xmBG9OfqCNY2Gb/dK
- NwBmvR5SWxUPxRRqji+1rBdg=
+ t=1795977367; v=1; x=1796582167;
+ b=UgV3axVRTBnrTexJJLRSktw4TJW/XViUcIKHBAzm80u2cuBfmZWCSk/W1pP0JgU+zDcpgRtk
+ fOcPwmTdh5qCTcsgQZ1pO6Yh/Wy90LfgjaS3u7R9jS5zmUlXdbEBBWXfBHxx+4O6RYvDOUGaP9p
+ 9TV6/25W5mfBBOuy+ckpikSY=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 33b565edeed2a92b;
-	Sun, 29 Nov 2026 18:36:05 +0000
-X-Mizu-Trace-ID: 33b565edeed2a92b
+Received: by smtp.migadu.com with ESMTPS id 8062d3789f820df0;
+	Sun, 29 Nov 2026 18:36:07 +0000
+X-Mizu-Trace-ID: 8062d3789f820df0
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -64,9 +64,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 8/9] cgroup: don't hold cgroup_mutex for cgroup.kill
-Date: Sun, 29 Nov 2026 10:35:23 -0800
-Message-ID: <20261129183524.1052436-9-shakeel.butt@linux.dev>
+Subject: [PATCH 9/9] cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+Date: Sun, 29 Nov 2026 10:35:24 -0800
+Message-ID: <20261129183524.1052436-10-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261129183524.1052436-1-shakeel.butt@linux.dev>
 References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
@@ -81,438 +81,419 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cgroup.kill holds cgroup_mutex while it signals every task in the subtree.
-It is often used when the system is already in trouble, so it should not
-wait for other cgroup operations, and they should not wait for it.
+cgroup.freeze holds cgroup_mutex while it walks the subtree and its tasks.
+cgroup_mutex kept freeze writers apart, gave new cgroups a stable parent
+state, and blocked migrations. Replace it:
 
-cgroup_mutex kept the cgroup and its subtree stable, and blocked
-migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
-kill. Replace it:
+ - Serialize cgroup.freeze writers with a new cgroup_freeze_mutex. Nothing
+   else takes it.
 
- - Pin the cgroup with cgroup_kn_break_active(), which also drops the
-   kernfs active reference so that rmdir doesn't wait for the kill. rmdir
-   can now remove the cgroup during the kill. The reference keeps the
-   cgroup in memory, the walk skips removed cgroups, and kernfs lets the
-   write outlive the removal of its file. Commit 071d8e4c2a3b ("kernfs:
-   Relax constraint in draining guard") removed a warning that this
-   overlap could trigger. Walk the subtree under RCU, pin each cgroup
-   while its tasks are killed, and skip empty subtrees.
+ - Protect freeze and e_freeze with css_set_lock. cgroup_create() copies
+   the parent's e_freeze and links the new cgroup in one css_set_lock
+   section, so the walk either sees the new cgroup or the new cgroup sees
+   the new state. cgroup_freeze_show() reads freeze without a lock, so
+   mark its accesses.
 
- - Count the running kills in the top cgroup (nr_subtree_kills). When a
-   task leaves a css_set in a subtree being killed,
-   cgroup_migrate_execute() kills it. This covers moves out of the
-   subtree, moves inside it, and css_set changes from controller changes.
-   Tasks that move in are left alone. A global count of running kills
-   lets migrations skip the check when no kill runs.
+ - Check that the cgroup is alive in the section that changes freeze.
+   rmdir clears CSS_ONLINE under css_set_lock, so a write either takes
+   effect before the removal or fails with ENODEV, as before.
 
- - Kill a CLONE_INTO_CGROUP child if its parent's subtree was being killed
-   at any time during the fork.
+ - Set each task to the state of the cgroup it is in at that moment, under
+   css_set_lock, instead of the walk's direction. A task can move after
+   the walk picked it.
 
- - Several kills can now walk one cgroup at once. Instead of an odd
-   kill_seq, bump it when a walk starts and when it ends, and count the
-   walks in nr_killing.
+ - A task can also move before the walk reaches it, with
+   JOBCTL_TRAP_FREEZE still set from an earlier freeze.
+   cgroup_freezer_migrate_task() returned early for it, and the task froze
+   in a cgroup that isn't freezing. Don't return early while the bit is
+   set. All writers of the bit now hold css_set_lock.
 
- - Only an empty cgroup can switch to threaded, but threads from outside
-   could join it while a kill of it still runs, and the checks above
-   would kill their whole process. Make the kill and the switch exclude
-   each other with a CGRP_THREADED flag that changes under css_set_lock:
-   the switch fails with EBUSY while the cgroup is being killed, and
-   cgroup.kill fails with EOPNOTSUPP once a switch has started.
-   cgroup.kill checks for a removed cgroup in the same section.
+ - Read the clock for each cgroup when its state changes, under
+   css_set_lock. With one timestamp per walk, a cgroup created during an
+   unfreeze walk had its frozen time wrap around to a huge value.
 
-Document that a process moved out of the tree or inside it during a kill
-is killed, that a process moved in may or may not be, and the new EBUSY.
+ - A walk can now notify a new cgroup before its files are populated.
+   Publish cfile->kn after its timer and lock are set up.
+
+ - Walk the subtree under RCU, pin each cgroup while its tasks are walked,
+   and skip removed cgroups.
 
 Tested in a VM, with sleeps added by a debug patch that is not part of
-this series. Tasks moved inside or out of the subtree, and a
-CLONE_INTO_CGROUP child of a task in it, all died. With the matching check
-turned off, they survived. A switch to threaded during a kill failed with
-EBUSY. With that check turned off, an outside thread that joined and
-created a thread took its whole process down. The test_kill and test_core
-selftests pass with lockdep on.
+this series: cgroups created during a freeze come out frozen, tasks that
+move during a freeze or thaw end up in their new cgroup's state, and
+frozen_usec stays sane. The test_freezer selftest passes with lockdep on.
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- Documentation/admin-guide/cgroup-v2.rst |   9 +-
- include/linux/cgroup-defs.h             |  18 ++-
- include/linux/sched/task.h              |   1 +
- kernel/cgroup/cgroup.c                  | 199 +++++++++++++++++++-----
- 4 files changed, 187 insertions(+), 40 deletions(-)
+ include/linux/cgroup-defs.h |   7 ++
+ include/linux/cgroup.h      |   2 +-
+ kernel/cgroup/cgroup.c      |  64 +++++++++++-------
+ kernel/cgroup/freezer.c     | 128 ++++++++++++++++++++++++++----------
+ 4 files changed, 142 insertions(+), 59 deletions(-)
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff29425..a56903eba69b 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -1057,11 +1057,16 @@ All cgroup core files are prefixed with "cgroup."
- 	tree will be killed via SIGKILL.
- 
- 	Killing a cgroup tree will deal with concurrent forks appropriately and
--	is protected against migrations.
-+	is protected against migrations: a process that is moved out of the
-+	tree, or between its cgroups, while the tree is being killed is killed
-+	as well.  A process that is moved into the tree, or created in it with
-+	CLONE_INTO_CGROUP from outside, while the tree is being killed may or
-+	may not be killed.
- 
- 	In a threaded cgroup, writing this file fails with EOPNOTSUPP as
- 	killing cgroups is a process directed operation, i.e. it affects
--	the whole thread-group.
-+	the whole thread-group.  Writing "threaded" to "cgroup.type" fails
-+	with EBUSY while the cgroup is being killed.
- 
-   cgroup.pressure
- 	A read-write single value file that allowed values are "0" and "1".
 diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 0dae54b033e9..e06c5384be1d 100644
+index e06c5384be1d..0e109f017ea2 100644
 --- a/include/linux/cgroup-defs.h
 +++ b/include/linux/cgroup-defs.h
-@@ -72,6 +72,13 @@ enum {
+@@ -455,6 +455,13 @@ struct cgroup_rstat_base_cpu {
+ };
  
- 	/* Cgroup is frozen. */
- 	CGRP_FROZEN,
-+
+ struct cgroup_freezer_state {
 +	/*
-+	 * cgroup.type is threaded or is being switched to threaded.  Changed
-+	 * under css_set_lock, so that a kill of the cgroup and a switch to
-+	 * threaded exclude each other, see cgroup_enable_threaded().
++	 * freeze and e_freeze are protected by css_set_lock.  cgroup_freeze()
++	 * also holds cgroup_freeze_mutex when it changes them.  cgroup_create()
++	 * sets e_freeze of a new cgroup in the css_set_lock section that links
++	 * it to its parent.
 +	 */
-+	CGRP_THREADED,
- };
++
+ 	/* Should the cgroup and its descendants be frozen. */
+ 	bool freeze;
  
- /* cgroup_root->flags */
-@@ -528,11 +535,16 @@ struct cgroup {
- 	int nr_threaded_children;	/* # of live threaded child cgroups */
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 1fea62e5028c..9951b19a2e9b 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -931,7 +931,7 @@ static inline void cgroup_sk_free(struct sock_cgroup_data *skcd) {}
+ void cgroup_enter_frozen(void);
+ void cgroup_leave_frozen(bool always_leave);
+ void cgroup_update_frozen(struct cgroup *cgrp);
+-void cgroup_freeze(struct cgroup *cgrp, bool freeze);
++int cgroup_freeze(struct cgroup *cgrp, bool freeze);
+ void cgroup_freezer_migrate_task(struct task_struct *task, struct cgroup *src,
+ 				 struct cgroup *dst);
  
- 	/*
--	 * Sequence number for cgroup.kill, odd while a kill is walking the
--	 * cgroup's tasks. Incremented with both cgroup_mutex and css_set_lock
--	 * held. Readers hold either one.
-+	 * cgroup.kill state, protected by css_set_lock.  A kill bumps
-+	 * kill_seq when it starts and when it ends walking this cgroup's
-+	 * tasks, and nr_killing counts such walks in progress.
-+	 * subtree_kill_seq and nr_subtree_kills do the same for whole kills
-+	 * of the subtree rooted here.  See cgroup_kill().
- 	 */
- 	unsigned int kill_seq;
-+	unsigned int nr_killing;
-+	unsigned int subtree_kill_seq;
-+	unsigned int nr_subtree_kills;
- 
- 	struct kernfs_node *kn;		/* cgroup kernfs entry */
- 	struct cgroup_file procs_file;	/* handle for "cgroup.procs" */
-diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
-index 90ed5bc3c7af..bc1c17fcafea 100644
---- a/include/linux/sched/task.h
-+++ b/include/linux/sched/task.h
-@@ -45,6 +45,7 @@ struct kernel_clone_args {
- 	struct cgroup *cgrp;
- 	struct css_set *cset;
- 	unsigned int kill_seq;
-+	unsigned int subtree_kill_seq;
- };
- 
- /*
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index e16595905edf..d3407064b07b 100644
+index d3407064b07b..28fd9b642f5a 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -2606,6 +2606,35 @@ void cgroup_attach_unlock(enum cgroup_attach_lock_mode lock_mode,
- 	cpus_read_unlock();
- }
- 
-+/* cgroup.kill writes in progress, protected by css_set_lock */
-+static unsigned int cgroup_nr_kills;
-+
-+/**
-+ * cgroup_subtree_kill_seq - sample the cgroup.kill state of a cgroup's subtrees
-+ * @cgrp: cgroup of interest
-+ * @killing: if not %NULL, set to %true if a kill of @cgrp's subtree or of an
-+ *	     ancestor's subtree is in progress
-+ *
-+ * Returns a value that changes whenever such a kill starts or ends.  The root
-+ * can't be killed.
-+ */
-+static unsigned int cgroup_subtree_kill_seq(struct cgroup *cgrp, bool *killing)
-+{
-+	unsigned int seq = 0;
-+	int i;
-+
-+	lockdep_assert_held(&css_set_lock);
-+
-+	for (i = cgrp->level; i > 0; i--) {
-+		struct cgroup *anc = cgrp->ancestors[i];
-+
-+		seq += anc->subtree_kill_seq;
-+		if (killing && anc->nr_subtree_kills)
-+			*killing = true;
-+	}
-+	return seq;
-+}
-+
- /**
-  * cgroup_migrate_add_task - add a migration target task to a migration context
-  * @task: target task
-@@ -2787,10 +2816,19 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
- 	 */
- 	spin_lock_irq(&css_set_lock);
- 	list_for_each_entry(cset, &tset->src_csets, mg_node) {
-+		bool kill = false;
-+
-+		/* don't let tasks out of a subtree being killed, see cgroup_kill() */
-+		if (cgroup_nr_kills)
-+			cgroup_subtree_kill_seq(cset->dfl_cgrp, &kill);
-+
- 		list_for_each_entry_safe(task, tmp_task, &cset->mg_tasks, cg_list) {
- 			struct css_set *from_cset = task_css_set(task);
- 			struct css_set *to_cset = cset->mg_dst_cset;
- 
-+			if (unlikely(kill) && !(task->flags & PF_KTHREAD))
-+				send_sig(SIGKILL, task, 0);
-+
- 			get_css_set(to_cset);
- 			to_cset->nr_tasks++;
- 			css_set_move_task(task, from_cset, to_cset, true);
-@@ -3781,6 +3819,20 @@ static int cgroup_enable_threaded(struct cgroup *cgrp)
- 	    !cgroup_can_be_thread_root(dom_cgrp))
- 		return -EOPNOTSUPP;
- 
-+	/*
-+	 * cgroup.kill doesn't hold cgroup_mutex.  Threads that join @cgrp
-+	 * after the switch could be killed with their whole process by a kill
-+	 * of @cgrp that is still running, so don't switch during such a kill.
-+	 * Set the flag now, so that new kills of @cgrp fail, see cgroup_kill().
-+	 */
-+	spin_lock_irq(&css_set_lock);
-+	if (cgrp->nr_subtree_kills) {
-+		spin_unlock_irq(&css_set_lock);
-+		return -EBUSY;
-+	}
-+	set_bit(CGRP_THREADED, &cgrp->flags);
-+	spin_unlock_irq(&css_set_lock);
-+
- 	/*
- 	 * The following shouldn't cause actual migrations and should
- 	 * always succeed.
-@@ -3796,6 +3848,12 @@ static int cgroup_enable_threaded(struct cgroup *cgrp)
- 		parent->nr_threaded_children++;
- 
- 	cgroup_finalize_control(cgrp, ret);
-+
-+	if (ret) {
-+		spin_lock_irq(&css_set_lock);
-+		clear_bit(CGRP_THREADED, &cgrp->flags);
-+		spin_unlock_irq(&css_set_lock);
-+	}
- 	return ret;
- }
- 
-@@ -4320,18 +4378,16 @@ static void __cgroup_kill(struct cgroup *cgrp)
- 	struct css_task_iter it;
- 	struct task_struct *task;
- 
--	lockdep_assert_held(&cgroup_mutex);
--
- 	/*
--	 * kill_seq is odd while this walk is in progress.  The walk can signal
--	 * a forking parent after copy_process() passed its
--	 * fatal_signal_pending() check, and can pass the parent before the
--	 * child is linked.  cgroup_post_fork() therefore kills the child if
--	 * kill_seq was odd when cgroup_css_set_fork() sampled it, or if it
--	 * changed since.
-+	 * The walk below can signal a forking parent after copy_process()
-+	 * passed its fatal_signal_pending() check, and can pass the parent
-+	 * before the child is linked.  cgroup_post_fork() kills a child that
-+	 * is linked while a walk is in progress (nr_killing), or after one
-+	 * started or ended since cgroup_css_set_fork() sampled kill_seq.
- 	 */
- 	spin_lock_irq(&css_set_lock);
- 	cgrp->kill_seq++;
-+	cgrp->nr_killing++;
- 	spin_unlock_irq(&css_set_lock);
- 
- 	css_task_iter_start(&cgrp->self, CSS_TASK_ITER_THREADED, &it);
-@@ -4350,18 +4406,78 @@ static void __cgroup_kill(struct cgroup *cgrp)
- 
- 	spin_lock_irq(&css_set_lock);
- 	cgrp->kill_seq++;
-+	cgrp->nr_killing--;
- 	spin_unlock_irq(&css_set_lock);
- }
- 
--static void cgroup_kill(struct cgroup *cgrp)
-+/*
-+ * cgroup.kill doesn't hold cgroup_mutex, so tasks can migrate, the subtree can
-+ * grow and CLONE_INTO_CGROUP forks can run while it walks.  Tasks that are in
-+ * the subtree when the kill starts (nr_subtree_kills raised) can't get out:
-+ *
-+ * - a regular fork links the child next to the parent, see __cgroup_kill();
-+ * - cgroup_migrate_execute() kills a task leaving a css_set of a cgroup in the
-+ *   subtree, which covers moves out of the subtree, moves between its cgroups
-+ *   and css_set changes from controller changes;
-+ * - cgroup_post_fork() kills a CLONE_INTO_CGROUP child whose parent is in the
-+ *   subtree while it is being killed.
-+ *
-+ * Tasks that join the subtree from outside after the kill started may or may
-+ * not be killed.
-+ *
-+ * Killing is a process directed operation, i.e. the whole thread-group is
-+ * taken down, so act like we do for cgroup.procs and refuse threaded cgroups.
-+ * A cgroup can't switch to threaded while it is being killed, see
-+ * cgroup_enable_threaded(), so every process with a thread in the subtree is
-+ * entirely inside it.
-+ */
-+static int cgroup_kill(struct cgroup *cgrp)
+@@ -4343,7 +4343,7 @@ static int cgroup_freeze_show(struct seq_file *seq, void *v)
  {
- 	struct cgroup_subsys_state *css;
--	struct cgroup *dsct;
-+	int ret = 0;
+ 	struct cgroup *cgrp = seq_css(seq)->cgroup;
  
--	lockdep_assert_held(&cgroup_mutex);
-+	spin_lock_irq(&css_set_lock);
-+	if (cgroup_is_dead(cgrp))
-+		ret = -ENODEV;
-+	else if (test_bit(CGRP_THREADED, &cgrp->flags))
-+		ret = -EOPNOTSUPP;
-+	if (ret) {
-+		spin_unlock_irq(&css_set_lock);
-+		return ret;
-+	}
-+	cgrp->subtree_kill_seq++;
-+	cgrp->nr_subtree_kills++;
-+	cgroup_nr_kills++;
-+	spin_unlock_irq(&css_set_lock);
-+
-+	rcu_read_lock();
-+	css_for_each_descendant_pre(css, &cgrp->self) {
-+		/*
-+		 * A task that enters an empty subtree later comes from
-+		 * outside, or from the part being killed and is killed then.
-+		 */
-+		if (!cgroup_is_populated(css->cgroup)) {
-+			css = css_rightmost_descendant(css);
-+			continue;
-+		}
-+		if (!css_tryget_online(css))
-+			continue;
-+		rcu_read_unlock();
+-	seq_printf(seq, "%d\n", cgrp->freezer.freeze);
++	seq_printf(seq, "%d\n", READ_ONCE(cgrp->freezer.freeze));
  
--	cgroup_for_each_live_descendant_pre(dsct, css, cgrp)
--		__cgroup_kill(dsct);
-+		__cgroup_kill(css->cgroup);
-+		cond_resched();
-+
-+		rcu_read_lock();
-+		css_put(css);
-+	}
-+	rcu_read_unlock();
-+
-+	spin_lock_irq(&css_set_lock);
-+	cgrp->subtree_kill_seq++;
-+	cgrp->nr_subtree_kills--;
-+	cgroup_nr_kills--;
-+	spin_unlock_irq(&css_set_lock);
-+	return 0;
+ 	return 0;
  }
- 
- static ssize_t cgroup_kill_write(struct kernfs_open_file *of, char *buf,
-@@ -4378,21 +4494,17 @@ static ssize_t cgroup_kill_write(struct kernfs_open_file *of, char *buf,
- 	if (kill != 1)
+@@ -4362,15 +4362,20 @@ static ssize_t cgroup_freeze_write(struct kernfs_open_file *of,
+ 	if (freeze < 0 || freeze > 1)
  		return -ERANGE;
  
 -	cgrp = cgroup_kn_lock_live(of->kn, false);
 +	/*
-+	 * No cgroup_mutex, see cgroup_kill().  Still drop the active
-+	 * reference, so that removing the cgroup doesn't wait for a long walk.
++	 * No cgroup_mutex: cgroup_freeze() has its own writer mutex.  Still
++	 * drop the active reference, so that removing the cgroup doesn't wait
++	 * for a long walk or for another writer.
 +	 */
 +	cgrp = cgroup_kn_break_active(of->kn);
  	if (IS_ERR(cgrp))
  		return PTR_ERR(cgrp);
  
--	/*
--	 * Killing is a process directed operation, i.e. the whole thread-group
--	 * is taken down so act like we do for cgroup.procs and only make this
--	 * writable in non-threaded cgroups.
--	 */
--	if (cgroup_is_threaded(cgrp))
--		ret = -EOPNOTSUPP;
--	else
--		cgroup_kill(cgrp);
-+	ret = cgroup_kill(cgrp);
+-	cgroup_freeze(cgrp, freeze);
++	ret = cgroup_freeze(cgrp, freeze);
  
 -	cgroup_kn_unlock(of->kn);
 +	cgroup_kn_unbreak_active(of->kn, cgrp);
  
- 	return ret ?: nbytes;
+-	return nbytes;
++	return ret ?: nbytes;
  }
-@@ -7041,9 +7153,18 @@ static int cgroup_css_set_fork(struct kernel_clone_args *kargs)
- 		goto err;
+ 
+ static void __cgroup_kill(struct cgroup *cgrp)
+@@ -4692,7 +4697,12 @@ static int cgroup_add_file(struct cgroup_subsys_state *css, struct cgroup *cgrp,
+ 
+ 		timer_setup(&cfile->notify_timer, cgroup_file_notify_timer, 0);
+ 		spin_lock_init(&cfile->lock);
+-		cfile->kn = kn;
++		/*
++		 * A cgroup.freeze walk can notify a new cgroup before its
++		 * files are populated, see cgroup_create().  Publish the
++		 * initialized timer and lock with the node.
++		 */
++		smp_store_release(&cfile->kn, kn);
  	}
  
+ 	return 0;
+@@ -4950,7 +4960,8 @@ void cgroup_file_notify(struct cgroup_file *cfile)
+ 	unsigned long flags, last, next;
+ 	struct kernfs_node *kn = NULL;
+ 
+-	if (!READ_ONCE(cfile->kn))
++	/* pairs with smp_store_release() in cgroup_add_file() */
++	if (!smp_load_acquire(&cfile->kn))
+ 		return;
+ 
+ 	if (timer_pending(&cfile->notify_timer))
+@@ -6198,23 +6209,7 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
+ 	for_each_subsys(ss, i)
+ 		RCU_INIT_POINTER(cgrp->e_css[i], cgroup_e_css(parent, ss));
+ 
+-	/*
+-	 * New cgroup inherits effective freeze counter, and
+-	 * if the parent has to be frozen, the child has too.
+-	 */
+-	cgrp->freezer.e_freeze = parent->freezer.e_freeze;
+ 	seqcount_spinlock_init(&cgrp->freezer.freeze_seq, &css_set_lock);
+-	if (cgrp->freezer.e_freeze) {
+-		/*
+-		 * Set the CGRP_FREEZE flag, so when a process will be
+-		 * attached to the child cgroup, it will become frozen.
+-		 * At this point the new cgroup is unpopulated, so we can
+-		 * consider it frozen immediately.
+-		 */
+-		set_bit(CGRP_FREEZE, &cgrp->flags);
+-		cgrp->freezer.freeze_start_nsec = ktime_get_ns();
+-		set_bit(CGRP_FROZEN, &cgrp->flags);
+-	}
+ 
+ 	if (notify_on_release(parent))
+ 		set_bit(CGRP_NOTIFY_ON_RELEASE, &cgrp->flags);
+@@ -6233,6 +6228,27 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
+ 
+ 	/* allocation complete, commit to creation */
+ 	spin_lock_irq(&css_set_lock);
++
 +	/*
-+	 * cgroup.kill doesn't hold cgroup_mutex.  Sample the target, which the
-+	 * child joins, and the subtrees containing the parent, which the child
-+	 * leaves, see cgroup_post_fork().
++	 * New cgroup inherits effective freeze counter, and if the parent has
++	 * to be frozen, the child has too.  cgroup_freeze() doesn't hold
++	 * cgroup_mutex: inherit and become visible to its descendant walk in
++	 * the same css_set_lock section, so that the walk either sees the new
++	 * cgroup or the new cgroup sees the parent's new state.
 +	 */
-+	spin_lock_irq(&css_set_lock);
-+	kargs->kill_seq = dst_cgrp->kill_seq;
-+	kargs->subtree_kill_seq = cgroup_subtree_kill_seq(cset->dfl_cgrp, NULL);
++	cgrp->freezer.e_freeze = parent->freezer.e_freeze;
++	if (cgrp->freezer.e_freeze) {
++		/*
++		 * Set the CGRP_FREEZE flag, so when a process will be
++		 * attached to the child cgroup, it will become frozen.
++		 * At this point the new cgroup is unpopulated, so we can
++		 * consider it frozen immediately.
++		 */
++		set_bit(CGRP_FREEZE, &cgrp->flags);
++		cgrp->freezer.freeze_start_nsec = ktime_get_ns();
++		set_bit(CGRP_FROZEN, &cgrp->flags);
++	}
++
+ 	for (i = 0; i < level; i++) {
+ 		tcgrp = cgrp->ancestors[i];
+ 		tcgrp->nr_descendants++;
+@@ -6245,9 +6261,9 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
+ 		if (cgrp->freezer.e_freeze)
+ 			tcgrp->freezer.nr_frozen_descendants++;
+ 	}
+-	spin_unlock_irq(&css_set_lock);
+ 
+ 	list_add_tail_rcu(&cgrp->self.sibling, &cgroup_parent(cgrp)->self.children);
 +	spin_unlock_irq(&css_set_lock);
-+
- 	put_css_set(cset);
- 	kargs->cgrp = dst_cgrp;
--	kargs->kill_seq = dst_cgrp->kill_seq;
- 	return ret;
+ 	atomic_inc(&root->nr_cgrps);
+ 	cgroup_get_live(parent);
  
- err:
-@@ -7165,7 +7286,7 @@ void cgroup_post_fork(struct task_struct *child,
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index b905df5e416b..a5e3920f4ad2 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -167,27 +167,37 @@ static void cgroup_freeze_task(struct task_struct *task, bool freeze)
+ }
+ 
+ /*
+- * Freeze or unfreeze all tasks in the given cgroup.
++ * Set or clear CGRP_FREEZE on a cgroup whose effective freeze state changed.
++ * Read the clock here: a cgroup created during an unfreeze walk takes its
++ * freeze_start_nsec from the time it was created.
+  */
+-static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze, u64 ts_nsec)
++static void cgroup_set_freeze(struct cgroup *cgrp, bool freeze)
  {
- 	unsigned int cgrp_kill_seq = 0;
- 	unsigned long cgrp_flags = 0;
--	bool kill = false;
-+	bool kill = false, killing = false;
- 	struct cgroup_subsys *ss;
- 	struct css_set *cset;
- 	int i;
-@@ -7177,13 +7298,22 @@ void cgroup_post_fork(struct task_struct *child,
+-	struct css_task_iter it;
+-	struct task_struct *task;
++	u64 now = ktime_get_ns();
  
- 	/* init tasks are special, only link regular threads */
- 	if (likely(child->pid)) {
--		if (kargs->cgrp) {
--			cgrp_flags = kargs->cgrp->flags;
--			cgrp_kill_seq = kargs->cgrp->kill_seq;
--		} else {
--			cgrp_flags = cset->dfl_cgrp->flags;
--			cgrp_kill_seq = cset->dfl_cgrp->kill_seq;
--		}
-+		struct cgroup *cgrp = kargs->cgrp ?: cset->dfl_cgrp;
+-	lockdep_assert_held(&cgroup_mutex);
++	lockdep_assert_held(&css_set_lock);
+ 
+-	spin_lock_irq(&css_set_lock);
+ 	write_seqcount_begin(&cgrp->freezer.freeze_seq);
+ 	if (freeze) {
+ 		set_bit(CGRP_FREEZE, &cgrp->flags);
+-		cgrp->freezer.freeze_start_nsec = ts_nsec;
++		cgrp->freezer.freeze_start_nsec = now;
+ 	} else {
+ 		clear_bit(CGRP_FREEZE, &cgrp->flags);
+-		cgrp->freezer.frozen_nsec += (ts_nsec -
+-			cgrp->freezer.freeze_start_nsec);
++		cgrp->freezer.frozen_nsec +=
++			now - cgrp->freezer.freeze_start_nsec;
+ 	}
+ 	write_seqcount_end(&cgrp->freezer.freeze_seq);
+-	spin_unlock_irq(&css_set_lock);
++}
 +
-+		cgrp_flags = cgrp->flags;
-+		cgrp_kill_seq = cgrp->kill_seq;
-+		killing = cgrp->nr_killing;
++/*
++ * Freeze or unfreeze all tasks in the given cgroup after its CGRP_FREEZE
++ * changed.
++ */
++static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze)
++{
++	struct css_task_iter it;
++	struct task_struct *task;
++	struct cgroup *tcgrp;
+ 
+ 	if (freeze)
+ 		TRACE_CGROUP_PATH(freeze, cgrp);
+@@ -202,7 +212,17 @@ static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze, u64 ts_nsec)
+ 		 */
+ 		if (task->flags & PF_KTHREAD)
+ 			continue;
+-		cgroup_freeze_task(task, freeze);
 +
 +		/*
-+		 * A CLONE_INTO_CGROUP child leaves the parent's cgroup.  Don't
-+		 * let it out of a subtree that was being killed at any time
-+		 * during the fork.  @current's cgroup is pinned by the
-+		 * threadgroup lock.
++		 * Without cgroup_mutex, @task can have migrated since the
++		 * iterator returned it, and cgroup_freezer_migrate_task() has
++		 * already set it to its new cgroup's state.  Set it to the
++		 * state of the cgroup it is in now.
 +		 */
-+		if (kargs->cgrp &&
-+		    cgroup_subtree_kill_seq(task_dfl_cgroup(current),
-+					    &killing) != kargs->subtree_kill_seq)
-+			killing = true;
- 
- 		WARN_ON_ONCE(!list_empty(&child->cg_list));
- 		cset->nr_tasks++;
-@@ -7218,8 +7348,7 @@ void cgroup_post_fork(struct task_struct *child,
- 		 * child down right after we finished preparing it for
- 		 * userspace.
- 		 */
--		kill = kargs->kill_seq != cgrp_kill_seq ||
--		       (kargs->kill_seq & 1);
-+		kill = killing || kargs->kill_seq != cgrp_kill_seq;
++		spin_lock_irq(&css_set_lock);
++		tcgrp = task_dfl_cgroup(task);
++		cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &tcgrp->flags));
++		spin_unlock_irq(&css_set_lock);
  	}
+ 	css_task_iter_end(&it);
  
- 	spin_unlock_irq(&css_set_lock);
+@@ -232,11 +252,18 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
+ 
+ 	/*
+ 	 * It's not necessary to do changes if both of the src and dst cgroups
+-	 * are not freezing and task is not frozen.
++	 * are not freezing and task is not frozen, unless the task still has
++	 * the freeze trap set: an unfreeze clears CGRP_FREEZE before it gets
++	 * to the tasks.
+ 	 */
+ 	if (!test_bit(CGRP_FREEZE, &src->flags) &&
+ 	    !test_bit(CGRP_FREEZE, &dst->flags) &&
+-	    !task->frozen)
++	    !task->frozen &&
++	    /*
++	     * The trap bit is set and cleared under css_set_lock, but other
++	     * jobctl bits change under siglock alone.
++	     */
++	    !data_race(task->jobctl & JOBCTL_TRAP_FREEZE))
+ 		return;
+ 
+ 	/*
+@@ -257,55 +284,85 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
+ 	cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &dst->flags));
+ }
+ 
+-void cgroup_freeze(struct cgroup *cgrp, bool freeze)
++/*
++ * Serializes cgroup.freeze writers.  The freeze state is protected by
++ * css_set_lock, which cgroup_create() uses to inherit it, so cgroup_mutex is
++ * not needed.
++ */
++static DEFINE_MUTEX(cgroup_freeze_mutex);
++
++int cgroup_freeze(struct cgroup *cgrp, bool freeze)
+ {
+ 	struct cgroup_subsys_state *css;
+-	struct cgroup *parent;
+-	struct cgroup *dsct;
+ 	bool applied = false;
+-	u64 ts_nsec;
+-	bool old_e;
++	int ret = 0;
+ 
+-	lockdep_assert_held(&cgroup_mutex);
++	mutex_lock(&cgroup_freeze_mutex);
+ 
+ 	/*
+-	 * Nothing changed? Just exit.
++	 * rmdir clears CSS_ONLINE under css_set_lock, so the write takes effect
++	 * before the cgroup is removed or fails.  Nothing changed? Just exit.
+ 	 */
+-	if (cgrp->freezer.freeze == freeze)
+-		return;
+-
+-	cgrp->freezer.freeze = freeze;
+-	ts_nsec = ktime_get_ns();
++	spin_lock_irq(&css_set_lock);
++	if (cgroup_is_dead(cgrp))
++		ret = -ENODEV;
++	if (ret || cgrp->freezer.freeze == freeze) {
++		spin_unlock_irq(&css_set_lock);
++		goto out_unlock;
++	}
++	WRITE_ONCE(cgrp->freezer.freeze, freeze);
++	spin_unlock_irq(&css_set_lock);
+ 
+ 	/*
+-	 * Propagate changes downwards the cgroup tree.
++	 * Propagate changes downwards the cgroup tree.  New cgroups inherit
++	 * e_freeze from their parent under css_set_lock and become visible to
++	 * this walk in the same critical section, see cgroup_create().
++	 * Removed cgroups are skipped.  A cgroup removed during the walk only
++	 * has exiting tasks, and cgroup_update_frozen() leaves it alone.
+ 	 */
++	rcu_read_lock();
+ 	css_for_each_descendant_pre(css, &cgrp->self) {
+-		dsct = css->cgroup;
++		struct cgroup *dsct = css->cgroup;
++		bool e_freeze;
+ 
+-		if (cgroup_is_dead(dsct))
++		spin_lock_irq(&css_set_lock);
++		if (cgroup_is_dead(dsct)) {
++			spin_unlock_irq(&css_set_lock);
++			css = css_rightmost_descendant(css);
+ 			continue;
++		}
+ 
+ 		/*
+ 		 * e_freeze is affected by parent's e_freeze and dst's freeze.
+ 		 * If old e_freeze eq new e_freeze, no change, its children
+ 		 * will not be affected. So do nothing and skip the subtree
+ 		 */
+-		old_e = dsct->freezer.e_freeze;
+-		parent = cgroup_parent(dsct);
+-		dsct->freezer.e_freeze = (dsct->freezer.freeze ||
+-					  parent->freezer.e_freeze);
+-		if (dsct->freezer.e_freeze == old_e) {
++		e_freeze = dsct->freezer.freeze ||
++			   cgroup_parent(dsct)->freezer.e_freeze;
++		if (dsct->freezer.e_freeze == e_freeze) {
++			spin_unlock_irq(&css_set_lock);
+ 			css = css_rightmost_descendant(css);
+ 			continue;
+ 		}
++		dsct->freezer.e_freeze = e_freeze;
++		cgroup_set_freeze(dsct, e_freeze);
++		spin_unlock_irq(&css_set_lock);
++
++		if (!css_tryget_online(css))
++			continue;
++		rcu_read_unlock();
+ 
+ 		/*
+ 		 * Do change actual state: freeze or unfreeze.
+ 		 */
+-		cgroup_do_freeze(dsct, freeze, ts_nsec);
++		cgroup_do_freeze(dsct, e_freeze);
+ 		applied = true;
++		cond_resched();
++
++		rcu_read_lock();
++		css_put(css);
+ 	}
++	rcu_read_unlock();
+ 
+ 	/*
+ 	 * Even if the actual state hasn't changed, let's notify a user.
+@@ -320,4 +377,7 @@ void cgroup_freeze(struct cgroup *cgrp, bool freeze)
+ 				  test_bit(CGRP_FROZEN, &cgrp->flags));
+ 		cgroup_file_notify(&cgrp->events_file);
+ 	}
++out_unlock:
++	mutex_unlock(&cgroup_freeze_mutex);
++	return ret;
+ }
 -- 
 2.53.1-Meta
 
