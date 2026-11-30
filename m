@@ -1,82 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025539;
-	b=HH2ksTH0qhd7tgxagAR8V+QC5kyu71Pxmi7HKAnIYy56+LG7YCxQhkikQPuH6b1Q/0mY
-	 qsPWZBKh8kVqjqxA+0yM8GHczjlSEPhlFAWvb+RT1fpPqjeh2DDRuKoy8BVZ4LK+Gc7XI
-	 EHb83MRh/E1yobjX9coitsO8ca/p5JZxgGH4hCiOvddQWnq7bFI1mIqlS5as0EgicHk8L
-	 W37nicVr4KaztBcmhvq6czmtdhIarbAHiImHcHBha9nbV5Q9vJRb1g51yH66P3OUsG4lD
-	 EwmOQU1/AQvsBMriOM2IZRxN12dOswRclwCBjGTdHv6ZGanuMHgMJjxmdD2Vg6pOYrw==
+	t=1796027763;
+	b=bG4ZxkuuWeIwd7TOEEr1zRRHv3lePJLfqqgVc8jO1O8/J0RNyib1ujDI9iil7jTD274S
+	 cpTFZIHSycEmmSwrE8eCi4ToeDmmALPpC+NoyD0N26r7jt+rOwaLdjvtI8cv0KN7r79WY
+	 Od+dROWXcmbKbybLIUh9jASvxaIu39eCCVCfMAN7lWN3TrKS1MOS3+cfmwix1vHs3ohpC
+	 oX/stg1etTKLJit0StEa7PHU3fDaO2tfO0TEjqfMExVsi3DW3HmcaYcoM1kavrn5TpRTY
+	 5t9WquXuwn8yiWRHjSk73UQeVlnZJOLtLI4yf2+tdIea9TZOYJOtTQyHhSzgl+0U16w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025539;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=3vvdRBONTrbSjuEcC1RXcHZkHfPgjqiCOrbfbobesCU=;
-	b=F6SaphXopRXwrdrjvYpeP5gcr1JKR2GVIj77z8M+HyLb77qD/RGnicvVIt7eyOMBOTJg
-	 Tyq5EZ434Ws/89E/0b5D77RdfpSJrLdVqRLGYZzabkW3sKanWCtRxI6wDYJJJQW2o1Z93
-	 Avoimerc7YeibQjeNdzl0QDWERGSG6pL1dH1vRUqbgIsJF4Tpgr6Q+uwH4R3mpow/JZSc
-	 ZGOu0c9oyMQ99A1R5pugjBT48Fe/9x22zeLSTOG4IUuUlhVGLM3dqbykPskM3ByO6OvMH
-	 IaLNwg6ggV303KRBnWN4B4y+33R7UBj71jS9z+c1UAPDQon0qe8b6RLgz44sXetffJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027763;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Status:X-Anti-Virus-Server;
+	bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
+	b=LzCkUT9oFGSdldzyIiPbt0gZkE4OhDfP1UKjy7DnY/x4oSZq3nuMZGYW7br5wDOxInYd
+	 zg2uCZKGdYq08zwfahgzTDeZMOlDYTIoSAbbX5vIRZHab0Y0QJdiZA5VKUoO5xZLhxbbT
+	 0EUx6eX5MySD7aWE8yvpBLjQoMqcM/G4qpZ1SN/CJOEUiHtZR/5HUhtYvrO+Lm6Gsm6cS
+	 G5gLH8Y/vqiHLSicNrcTu5uVEikJ5/SekaAqmJOdE/QWuBaqNmzopfrKbrXtcs2OU3gUs
+	 Jo36uYRTBL+XQ8eof/G96LBClPRYWTQUCh8/5OCl9qHHD1rglD3fh7yHazp96HLLqJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=d9T0uKWZ;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pisnp.net;
+	spf=pass smtp.mailfrom=pisnp.net;
+	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=PyqJPP0z;
+	arc=none smtp.remote-ip=49.212.243.145
+Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADCA606A338;
-	Mon, 30 Nov 2026 07:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DADCA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC6F606A320;
+	Mon, 30 Nov 2026 08:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC6F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=d9T0uKWZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=3vvdRBONTrbSjuEcC1RXcHZkHfPgjqiCOrbfbobesCU=; b=d9T0uKWZ5JytocPkeWtAfnO809
-	t2lB9eypzxNcsR1w1nKSDvaEoMGwzUEsXB2pzwJz/Kg0KSvYwjR3hCFMflVuLyEeRMi3eRbV6blB5
-	EAZMN4zDRuCpOUmfQv4kf8Y+0jzfrC+/oTVXVubcn95yf/5K06m1Dl1SdQGTgKv7CFKAbVh3P6bB5
-	JKDmGuAu54wcyA4JNtC3sPclHUnlEfFSbVIl+U7wRw7MgB9TzQQiiHcfxpRJScU+C/19dl4PGgUhU
-	dHCqUg4RAJdU45vXXSueZAzlUSppug0jc8KShXQeLmToGyNolKkUcvNZxfxDz30yX4+n8bMsPNisC
-	zd3wsdhQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwHc-00000009e6d-2JP4;
-	Mon, 30 Nov 2026 07:58:44 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 6A041303045; Mon, 30 Nov 2026 08:58:42 +0100 (CET)
-Date: Mon, 30 Nov 2026 08:58:42 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Serge Hallyn <serge.hallyn@ubuntu.com>,
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	driver-core@lists.linux.dev, cgroups@vger.kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] sched/debug: Drop the "..." suffix from truncated
- group paths
-Message-ID: <20261130075842.GI2668804@noisy.programming.kicks-ass.net>
-References: <cover.1796009856.git.chris@chrisdown.name>
- <e862fbf44f8775897fde00c76fcf111f4ab87857.1796009856.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=PyqJPP0z
+Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YoM6026340;
+	Mon, 30 Nov 2026 17:34:50 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
+	(authenticated bits=0)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfN026202
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+	Mon, 30 Nov 2026 17:34:49 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+DKIM-Signature: a=rsa-sha256; bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
+        c=relaxed/relaxed; d=pisnp.net;
+        h=From:Message-ID:To:Subject:Date;
+        s=rs20260908; t=1796027690; v=1;
+        b=PyqJPP0zqwsOergsVkqEzlC8vae6iWPzHogSRQF/rARdehVuVS2PdWqJn3pzBC8n
+         LN6EKo17JxUPi6nqp4G4k+w3ax7so1cmQXsUYC/4JrABLLJQscGhPPBX2SdytS35
+         /73yplUChq0dEhcXVoN/nXb5v2vREhYNDy7ZUMYBuDS2cKEs738/DskNI2mmquH/
+         gbI5Slvq0U+GVRxZvxZ33ILh6SeNHaKKHPWDZiQnStMvHq/5tjNjF48/BVaKpAwH
+         G3Cub3d0FljpcLxQWY+A4g0IfC6jF38FNnSQDysax0g0dxGwcDmWvNOMSWxVPaee
+         JQz8ACCqzCYkEwI1ujQ6JA==
+From: Hirotaka Yamagata <hiro@pisnp.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
+        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+        Roman Gushchin <roman.gushchin@linux.dev>,
+        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+        Minchan Kim <minchan@kernel.org>,
+        Alexandre Marciano Gimenez <raging@google.com>,
+        Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Subject: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to v7.3-rc1
+Date: Mon, 30 Nov 2026 17:34:03 +0900
+Message-ID: <20261130083407.2669584-1-hiro@pisnp.net>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -86,57 +81,109 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e862fbf44f8775897fde00c76fcf111f4ab87857.1796009856.git.chris@chrisdown.name>
+Content-Transfer-Encoding: 8bit
+X-Virus-Status: clean
+X-Anti-Virus-Server: fsav415.rs.sakura.ne.jp
 
-On Sun, Nov 29, 2026 at 07:48:20PM -0800, Chris Down wrote:
-> When another reader holds sched_debug_lock,
-> SEQ_printf_task_group_path() builds the group path in a 128 byte buffer
-> on the stack, and writes "..." over the end of it in case the path
-> filled it. Since the previous commit, cgroup_path() keeps the end of a
-> path which doesn't fit and puts "..." at its start, so a long path now
-> prints with "..." at both ends, which suggests the end was cut off when
-> it wasn't.
-> 
-> Let's drop the suffix and leave marking the truncation to cgroup_path().
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+This RFC series revives and modernizes the volatile ranges patchset
+originally proposed by John Stultz and Minchan Kim [1].
 
-So truncated paths now look like: "...oo/bar", rather than "/foo/b..." ?
+Volatile ranges allow userspace caches holding regenerable data (such as
+decoded image bitmaps or other private caches) to mark private anonymous
+memory as safe for the kernel to discard under memory pressure,
+bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+which unmarks the range and returns 1 if any pages in the range were
+purged while volatile (or 0 if all pages remained intact).
 
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+calling MADV_NONVOLATILE before reuse gives userspace deterministic
+notification of whether cached data was lost without having to touch
+every page.
 
-> ---
->  kernel/sched/debug.c | 8 ++------
->  1 file changed, 2 insertions(+), 6 deletions(-)
-> 
-> diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
-> index e6a3b516c703..328db4809780 100644
-> --- a/kernel/sched/debug.c
-> +++ b/kernel/sched/debug.c
-> @@ -941,9 +941,7 @@ static void task_group_path(struct task_group *tg, char *path, int plen)
->  /*
->   * Only 1 SEQ_printf_task_group_path() caller can use the full length
->   * group_path[] for cgroup path. Other simultaneous callers will have
-> - * to use a shorter stack buffer. A "..." suffix is appended at the end
-> - * of the stack buffer so that it will show up in case the output length
-> - * matches the given buffer size to indicate possible path name truncation.
-> + * to use a shorter stack buffer.
->   */
->  #define SEQ_printf_task_group_path(m, tg, fmt...)			\
->  {									\
-> @@ -953,9 +951,7 @@ static void task_group_path(struct task_group *tg, char *path, int plen)
->  		spin_unlock(&sched_debug_lock);				\
->  	} else {							\
->  		char buf[128];						\
-> -		char *bufend = buf + sizeof(buf) - 3;			\
-> -		task_group_path(tg, buf, bufend - buf);			\
-> -		strcpy(bufend - 1, "...");				\
-> +		task_group_path(tg, buf, sizeof(buf));			\
->  		SEQ_printf(m, fmt, buf);				\
->  	}								\
->  }
-> -- 
-> 2.56.1
-> 
+If userspace instead accesses a purged page while the range is still
+volatile, the fault raises SIGBUS; after MADV_NONVOLATILE, the next
+access to it maps a zero page. Zero-filling on fault was considered,
+but this series chooses SIGBUS to catch missing MADV_NONVOLATILE calls
+and partially purged reads instead of silently seeing zeros, and to
+keep the optimistic read model from earlier series possible so readers
+can skip per-access MADV_NONVOLATILE/MADV_VOLATILE calls.
+
+Volatile pages share the regular anon LRU, so currently they are not
+purged when swap is disabled or full. Two alternatives were considered,
+but neither was satisfactory:
+- Keeping volatile pages on a separate LRU: changes eviction order and
+  creates balancing issues against page cache and swap.
+- Keeping a linked list of volatile pages only, in addition to the anon
+  LRU: allows scanning for volatile pages cheaply when swap is full, but
+  making pages volatile then requires scanning, which is expensive.
+
+As a future extension, finer-grained purge reporting could avoid
+regenerating an entire large buffer when only part of it was purged.
+Within madvise(2), up to 31 bits of a positive int return value could
+encode a coarse mask over N equal sub-ranges; configurable granularity
+or an arbitrary-length bitmap would instead call for a dedicated syscall
+taking an output bitmap pointer (similar to mincore(2)).
+
+Key changes from the earlier v14 series [1]:
+- Use PTE markers (PTE_MARKER_PURGED) instead of consuming a swap type.
+- Defer purging in shrink_folio_list() until after checking references
+  (immediately before folio_alloc_swap()), allowing frequently accessed
+  volatile pages to age normally via LRU/MGLRU.
+- Port VMA handling to Maple Tree and modern folio APIs.
+- Add a PGPURGE vmstat/memcg counter and a tracepoint.
+
+This series was evaluated with Chromium patched to back discardable
+memory with MADV_VOLATILE/MADV_NONVOLATILE, running the
+multiwindow-memory-stress benchmark from chromium/web-tests (30 tabs
+across 5 windows alongside 4 background Chromium instances in an 8 GiB
+VM with 8 GiB swap). Backing decoded image caches with volatile ranges
+reduced the software image decode count per run by 18.0% and total
+software image decode time per run by 24.9%
+(Renderer4.ImageDecodeTaskDurationUs.Software). Under slab_nomerge,
+VMA-related slab overhead (vm_area_struct, anon_vma_chain, anon_vma,
+maple_node) was +228 KiB mean (+1.55%, ~0.003% of ~7.2 GiB total
+Chromium PSS) and +76 KiB peak (+0.42%).
+
+[1] https://lore.kernel.org/lkml/1398806483-19122-1-git-send-email-john.stultz@linaro.org/
+    ("[PATCH 0/4] Volatile Ranges (v14 - madvise reborn edition!)")
+
+Hirotaka Yamagata (4):
+  mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA
+    handling
+  mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
+  mm/volatile: purge volatile anonymous folios during reclaim
+  mm/volatile: add PGPURGE vmstat counter and purge tracepoint
+
+ MAINTAINERS                            |   2 +
+ fs/proc/task_mmu.c                     |   1 +
+ include/linux/leafops.h                |  14 ++
+ include/linux/mm.h                     |  12 +
+ include/linux/mm_inline.h              |   5 +-
+ include/linux/mvolatile.h              |  48 ++++
+ include/linux/rmap.h                   |   1 +
+ include/linux/swapops.h                |  18 +-
+ include/linux/vm_event_item.h          |   1 +
+ include/trace/events/mmflags.h         |   7 +
+ include/trace/events/vmscan.h          |  24 ++
+ include/uapi/asm-generic/mman-common.h |   3 +
+ mm/Makefile                            |   2 +-
+ mm/khugepaged.c                        |  17 ++
+ mm/madvise.c                           |  29 +++
+ mm/memcontrol.c                        |   1 +
+ mm/memory.c                            |   5 +
+ mm/mprotect.c                          |   6 +-
+ mm/mseal.c                             |  20 ++
+ mm/mvolatile.c                         | 311 +++++++++++++++++++++++++
+ mm/rmap.c                              |  14 ++
+ mm/vmscan.c                            |  14 ++
+ mm/vmstat.c                            |   1 +
+ 23 files changed, 550 insertions(+), 6 deletions(-)
+ create mode 100644 include/linux/mvolatile.h
+ create mode 100644 mm/mvolatile.c
+
+
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+-- 
+2.56.0.611.g1030f0b940-goog
+
