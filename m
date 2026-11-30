@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035196;
-	b=bqOmmXu/cMT3cEiHMHZR2snYEzvvoFDO86CZf+WXyL+zhhQ0zLS3IchLtX6acZ5rInBk
-	 dQpPHBQPuHW2kaeoIZWuacgwOaGMrqZpglkThEatE+2rEImEQd9QMo4XNuQF1kvtVDi1S
-	 3nXqhoqXhoCaHZgoKKJLfQln9mTMK8zpvJh9YxDQYfqg+XkTt+JM2XWmZmJ/PH5HQsv6S
-	 hLy7GqEouBpNnpnkDPKzLr+2hMaawBi9CuOIYBoatC+F7Dxc7yxW7jRBVa/ljqqocAZiA
-	 TalUz2Hce41dHWWOPPoHO6VVlJO81K28ABSX/KytzuJzXHJPaHUQoO8pgUXHfEwpPzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035196;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
-	b=yWa01Q2gIWpiETT2+gLgyllFB6W3O6ToqWVS2881YgqhhcKlF5YtVXWQTwTR1ymzGGOY
-	 T5wIhgxtZ9eiDWWX+Ab73xUY7NVhS7ZyZ8cN0u+SI9Gu1cXERbwEOp+FJdHSUG+09olam
-	 HGxhR0AdWb927qmVjr3gqAqkO5Nh+TK/odvDolSqtYEkbE+p+mBWueTbOIWGi94XHkHbg
-	 Q75fe8QP8G3Rgt4ziHltTKpKtOgEVcpOeorNkJraE8EC+Qieta9Cv6frAZFAsFJYxU1QD
-	 nazqph/T6PxCn5QTv4q6vR+xxqtJHFY4O0U43UU6Q9yXOgZrbZ6yTEAbIFQGFjv+5PA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796041589;
+	b=On7NKJRGe15yNqNyrS8Zt3ihphxOkD3Nuk5pLRNub+/evEhc8LE+Dcz9tw7LbfAK59Zq
+	 aVHbMZ0SKApUBNKkG+zWHsux0SP50k5y3OQaqfwWUAE7dfm6TKrdv9X5OCUQ8X28h+vlw
+	 ixtqsQ0DgPvrkAag26mNS/zrt8P0l7U/NYxFLHRuYh2phVz2tIS+vlgz7DgcYwLMaM6fP
+	 e+ANcyBkAifwSb3oT8z3yI4UdOgb6V9FGu+xfcM5O+L6pta2B7wmOpJLoN06LuJXck1CI
+	 ALOjJv7Wwjp2AbbPv0L2I4kaGEFouIJtD4ksoJRxIMgsUB3FvD+B4oh4CrfdDNpM1aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
+	b=MdeQ0fwp+pGy323E8BhNnPaK86FF/+h3E/gfraPIGZX1Zth77HNNSQ4af1h/YB+BXfqP
+	 PArcKVLCegmC2/wYTDuFSr2melHLXiBXkPzk0zgDPImgb52zZCCHWL2tgFbFeijKvmZ6h
+	 j1GLUvxkpFsQo03V1gCuRnHW6fsxDNVMO9g4NUQyD4kZfPgrOO3j7sWQT95w9v7L33o5m
+	 pF+Ao/5+tLGIJJ/ARqHHXfrX5Cw/eXIVT++wiDen4NTCw/pqMbFetCOfJ7K91oIEBmnb3
+	 8p83vKC8LA6c17/UwUqjuW1WPwDS4K1ZKvJEb/iwa5PIECQlhdBSpAAhaWbfeLzlYrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jEtNYthQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0018C606A31C;
-	Mon, 30 Nov 2026 10:39:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9923A606A329
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 12:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9923A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A792B1F00897;
-	Mon, 30 Nov 2026 10:39:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035195;
-	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ejwfhOxd7AXFOOLaAYS/VTLGvCId1rWx1rZKl7eRO+wbS2U9CUfQ+R5JG+TnZClo8
-	 s1cZhwWqST5wXYjBAoYqRJ5zPTjWEtIsv1JonLZSX/8fZXDoU8k1svEQhv5x0b3smo
-	 yI9GUsAEJecXQZR7YU6lbKUNL8PZQqlzK6eznwA1D6WjSBH+U/L2cOYO9UsWTwmtxi
-	 +inZgAsRr461skY7ZQNEMs0rXI/XAUuWEYTrabO1EVf66ywZvlkhxxLW+BCFBRKlSf
-	 8vqhj7d5oYm7IhjI9UFUcSRknLwf4UAmCfxa5b/1sb/oejzTNeWvTuaBmhb+HhlQUD
-	 XACNrA4FsTs3Q==
-Message-ID: <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
-Date: Mon, 30 Nov 2026 11:39:45 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jEtNYthQ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so85070595e9.3
+        for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 04:26:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796041587; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nQU6+oPsc02gUxWe8/MzQK06oh6ICo/oh1q3jN7E7xk6emExZOKmzd+/GPTDPw8Zdl
+         rvpw0xNzOGQLeYojQuzFWveHcYRPO5LbXlv6KekM0pHIa3nHMoTFan5EggSy77mpQNtW
+         s6tK3DUT0k1fSQ2/k8Og6dD6Hb2TdXA53AT50+TO4D2fnofP+1wZM4VBFQB0mYHHk9s1
+         lRIN89E1GPD7XF80gIqGkjMB8WyA6G/bsns4wFhReVSt+FHK8ilU1s9RBBqp2PNkz26m
+         4NR2w1GvxQbydRTkrZJLRRrTyfiSiv+QsbWAidE6RaKG2aerqyYEzogJtZh0jOsA8LOk
+         4+Jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
+        fh=X303JmURgKzbZmUithhuAGG5SOI/FLC9rxjLYy+wqfg=;
+        b=cmQzUZPzDg2Ppt4zTLuZiL7222sV0vSrFaFB++Fs5hkbBzvqTzqLHpdwXGbTS3AfEs
+         xWUcHCsAH2CqoR8RLYAXQSct6dXXLyTXk+hPoxuWGBT2ZbbELn/9OeA8NHcZhJkRnwV+
+         kWVzVNjRWN86vbVC9I2ptTUHGudqOa5iOp8S34DU/9TYBUOBr7m8qBYA+vX3Zssz50/q
+         IQFYu37Q45FTkHZQJoQcXrI6JNorpNazK7P+GDIw/CrNSeD4pEmWWn6tsbRxM1D+JwyE
+         WCdmLOV77hB+W815EgI2OyHNkhqAGgGn+3Dv4pPd+RYVuFK9ZFGxCH98SpNdkVUJpW5J
+         BRWg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796041587; x=1796646387; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
+        b=jEtNYthQlUFwZqqUn4825AGAwIiVP2UnCaB6L6WrwHo9zCYW+lI8h04io2IbBrfikm
+         zv7SxCJ/fE044jnwL+K5UpgE/rUpT8tBTsIveEgvflkabLtkoIZv57czF5IofSbnz4ZS
+         iG83XvgMZEogH8Hpf6Fpq+tS5psArKMyM6MpFJsCwH+pFGPGHlgdlxrH2RsMefcL2Qjq
+         PcWSWEGHPQfFE1OlDYOCCuFhGtbMvsSKkXWZIV1ur3Zzg/cWpTxW/9L1kjGAOELoRHXx
+         mDDPg274uOZ2uOs2I2GWCh61t38vM1kJVLu/+VczTYFJtrX8o4P0+GVpUJpjrIkE1Jga
+         +NCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796041587; x=1796646387;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
+        b=F75dkFYF9Put9nyrV2oVvwkJ8e4o7rZYu7K7lukG4XZ8M6tpc0lm4oP0699CacGfGe
+         9jNHL2gzfmFc+nrEIzZEafSdk7XhkgFrfpgNHeEsYPyxJkSFCfH+Biw1Gdy75icNOSaI
+         ZeWJ1rKOz1WAqEsrETco3xTj9VvYtevsBcGB4nb52djHnlhmB20ODfKscNGuRvE7G15/
+         2YhNC/G3sI6yMSbWIB9MV0GEOA41BK+0bfywAhGmma7+kcMjKo/gW6dEOx4CkNg+Lgvh
+         zD71iiJQpM5Jy7aWrX7RYBx6vVoEQQZeNmVSSYW6gFfPOKETpy/vGxBGOX2IKeq92pDV
+         BvjA==
+X-Forwarded-Encrypted: i=1; AL+hErEbXzPvwYN8MvOGf4ZMt/zUtiXjtuBiWT99jzkU1CMDfIbu4Udgsplez+Ygxaowrxer6ytWWqnF@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zEOHAyZ2iY5dpKSQGm337pmxdAaHIHb9AhfxisEtU9nO6LAeo
+	75PTuw/hfhReIV4NenVDwMmxc1QLbQIZhuslgGiW8xQa/4XiNhFH9lt02WEAVXwa9HguV2jSGdw
+	szDXjU1Wp+ej8H0b1ngmgfsftsnaQGjE=
+X-Gm-Gg: AZFdTZc4aOiivQ1BerENKVy4uKiqL80a4+QatY7GbfAKxQt7d2jDG0qP5799iMqcVlF
+	z6QqvxX96Trusyy1SIXP0bWXJFkQrX2BPucuYEXilsVT9nshNdvskm/IwD93Z0dukG9jQLyA36F
+	QYFzeUjs/gyyz6izWxm3BibghxSWTx+S44UkYEZiYriiQQMqTrlhUOfmdteYh3aqfpA6LQjnzhD
+	nMP+4jfSQX7n8lWXHcXaBwfrga+3OyZaEGvsXP6kyucsE4L++y74xZuORcBD2H23io821I3Hwr2
+	+wk2z4tACDy2Mxusw0qDPF1unHqozFFoTw3lrMwHgXupZ+fWm5mySIGnNBvzeZQqNprhTOsjsH/
+	BBfwCe9jDHRUWxzYeaEE0QVHqxlMILllME4mZ6xQ5TLb2yMNJNArFqdaA8njP2ubtGo9ZpNrTGV
+	XvdZbMm4HlLhPXy+SoVdVH5RpDvK10GIj2EkrzFR4HUs7yEGMyuN0G
+X-Received: by 2002:a05:600c:4e48:b0:4bb:c507:3d74 with SMTP id
+ 5b1f17b1804b1-4bbc5073e19mr54482065e9.30.1796041586685; Mon, 30 Nov 2026
+ 04:26:26 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -51,105 +105,140 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to
- v7.3-rc1
-To: Hirotaka Yamagata <hiro@pisnp.net>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Chris Li <chrisl@kernel.org>,
- Kairui Song <kasong@tencent.com>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
- cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
- Minchan Kim <minchan@kernel.org>,
- Alexandre Marciano Gimenez <raging@google.com>,
- Tatsuyuki Ishi <ishitatsuyuki@google.com>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
+ <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com> <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
+In-Reply-To: <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Mon, 30 Nov 2026 05:26:13 -0700
+X-Gm-Features: Aa3M54qJCkmLK0C6hI3JjneNRVkUCDy3Z27Qn12-aMjC5nyFJ79O-MUZOyq2dTk
+Message-ID: <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
+Subject: Re: Virtual Swap Sync
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, 
+	Baoquan He <baoquan.he@linux.dev>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Barry Song <baohua@kernel.org>, YoungJun Park <youngjun.park@lge.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
+	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
+	Yosry Ahmed <yosry@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/30/26 09:34, Hirotaka Yamagata wrote:
+On Sun, Nov 29, 2026 at 9:40=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
+e:
+>
+> On Sun, Nov 22, 2026 at 11:32=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wr=
+ote:
+> >
+> > On Thu, Nov 5, 2026 at 2:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wr=
+ote:
+> > >
+> > > Hi folks,
+> > >
+> >
+> > Hi folks - thanks everyone for attending. :)
+> >
+> > I summarized the points we discussed below - please let me know if I
+> > missed anything or misunderstood a point.
+> >
+> > * Control interface: Google is interested in a knob to cease zswapping
+> > (which already exists and will still work in vswap world). Kairui has
+> > a use case for remapping all swapped-out pages.
+> >
+> > Vswap currently bypassed when zswap is off; per-cgroup selection could
+> > be added as concrete use case arises (for e.g migration/compaction).
+> >
+> > David objected that a virtual swap abstraction should not carry a
+> > swapoff interface per se. Folks also asked whether making vswap a
+> > mandatory layer would make the implementation cleaner (Nhat will
+> > explore this direction and follow up on this).
+> >
+> > * Virtual space sizing: We discussed using vm.overcommit_ratio and
+> > vm.overcommit_memory to limit the host's logical memory footprint. The
+> > exact sizing formula is still unclear - Nhat will follow up with
+> > Kairui on whether it is acceptable.
+> >
+> > (Kairui, if possible, can you respond here for your exact use case? Do
+> > you want to limit physical memory usage, or virtual? My understanding
+> > is you want to gate physical + swap, which would be closer to the
+> > latter).
+>
+> Hi, Sorry for the a bit late response, got too busy with many other
+> things recently...
+>
+> For this part, it's a bit tricky, it's the logical / virtual part,
+> basically like memsw but without cgroups. We need one host-global size
+> for the logical footprint, enforced by the OOM killer, I think it will
+> be easier to understand with the usage described below:
+>
+> Lightweight VMs are very common and we have a similar situation, and
+> nowadays they are increasingly even more popular for AI agent
+> sandboxes. Basically, these VMs run without components like user
+> space oom killer or cgroup layouts inside.
+>
+> In one of our use cases, we give the workload a fixed logical
+> footprint, e.g. on a 2G VM with 2G zram, so memset(region, 0xff, 4G)
+> will work, memset(region, 0xff, 4G + 2M) will OOM (NOTE, it's not
+> about same filled pages, just to demonstrate the usage, non same
+> filled pages with high compression rate are also very common. And yeah
+> it can't actually hold 4G that way but you know what I mean ;-) ).
+>
+> The underlying memory can be compressed or swapped. That's fine.
+> However, letting the app use a much larger logical memory size would
+> cause unexpected CPU time overcommitment or hangs. And leaking apps
+> (especially nowadays with AI agents :P) are very common too. We do
+> want to kill them.
+>
+> With cgroup v1 we have memsw. With lightweight VMs + zram, we set the
+> zram size + RAM size to a reasonable size to limit logical usage.
+> memory.swap.max stops being a logical limit anyway since vswap entries
+> aren't counted there. Alternative solutions like, reclaiming memory on
+> the host side, is not always doable, e.g., some hypervisors force
+> hugetlb, or we simply have no control on that side for some platform.
+>
+> Problem with overcommit_ratio is that it is limiting the mmap size,
+> not memset size. xswap provided a size option here.
 
-Hi,
+Ah I see. It's logical footprint, but enforced on an allocation/used
+basis rather than mapping (i.e address space reservation, which
+existing vm.overcommit modes regulate).
 
-> This RFC series revives and modernizes the volatile ranges patchset
-> originally proposed by John Stultz and Minchan Kim [1].
-> 
-> Volatile ranges allow userspace caches holding regenerable data (such as
-> decoded image bitmaps or other private caches) to mark private anonymous
-> memory as safe for the kernel to discard under memory pressure,
-> bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
-> Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
-> which unmarks the range and returns 1 if any pages in the range were
-> purged while volatile (or 0 if all pages remained intact).
+I think swap sizing is still the wrong interface for this. IMHO, it's
+a crude emulation, with some downsides:
 
-We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+Say the desired logical memory limit is 4GB. We have 2GB of physical
+memory limit, so we emulate that by setting swap size to 2GB. Now say
+I have a hot file cache of 1GB, and 3GB of cold anon. That should be
+allowed, but you'd thrash prematurely or OOM because you can only
+offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
+1GB of file cache does not fit in that 2GB limit. If we can just
+compressed a bit more all would be good, but this requires knowing
+apriori compression ratio to properly set this limit right.
 
-> 
-> Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
-> calling MADV_NONVOLATILE before reuse gives userspace deterministic
-> notification of whether cached data was lost without having to touch
-> every page.
+It also limits the offloading potential of the system. On a system
+that relies on proactive guest-side reclaim to overcommit VMs, we
+could have offloaded 3GB, but instead had to stop at 2. This adds up.
 
-We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
-build something based on that instead?
+Unironically host-wide memsw is correct semantics here: physical
+memory usage + anon offloaded ("swap"), but irregardless of split. I
+think this calls for a new interface. If we're going to design
+interfaces, why not go for the right one?
 
-We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
-case for it. Of course, you can also build it based on MADV_FREE instead.
+>
+> I really want to know more about the Android case here too, does
+> Android set a limited zram size for a similar reason?
 
--- 
-Cheers,
-
-David
+Zram just presents itself like a physical swapfile, so I don't think
+there's even an option to make it unlimited?
