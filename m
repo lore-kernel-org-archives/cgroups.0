@@ -1,67 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058246;
-	b=HKm1tXFux/IrpIEHu5WHTAP5XU+lUtiIRjO2Q/u673BtOIFOO8tg9mf0Ca1CgPwrIc+w
-	 2ad9DvQvZ/NTZUdoEcHc8aKK/0o659SXb9MPJ/lYJVv0lWMFk+61Sdoyk7r/vT33Gq8WW
-	 l60SM2ybvJCoiz3LzDPuOz/lsuqvVSQZi39MhmOdaC4rbTRxyIqoEGyyzb3ztXnGhphWW
-	 ClN39uiUXT62jXMFd+kcBz4Uicc72VLrCRG9S+OhEcrcwdfFXUWFvY3LdAYubuEG5hznG
-	 buTayMxICRAAYruszoxDaAVdkHsud+3l7ws4yx4fg2QJFGUChVw0Co5ni3hlHSz2/kQ==
+	t=1796058951;
+	b=jY6mr8sJV7C98v3PiY4rWC+HAZfOcqRfD2dQlqyqOMwJ908lkrwukTDMurMMinV2qX3L
+	 Wp9GXEM5e8d9rtB3ZT7bDvTfrpmqLS7Kx38BQIAhhzE4D2bQ34VN0KyRaXFag5DU173Sk
+	 VGMbD0TOybQOzGnzY+biJI5RO+7rFlViAMN0lzRZa0gAR13Sdhf+LfJVLMLVpMktRDm70
+	 0fe/ApjSq5hxc2HezxJkozu2lQlwXXRBbH4z0F9p37bwO/0zqf8RU4iZFnGu6ge3ft6i2
+	 ubgKdDW0oyY6YjxVrBbeiRj8aDzCg+DObKgx53haSzRhgAiX6iuLsv6hZwOSszDQamQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058246;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E7iHHBLi0X4NtJquKgp6wHCC4DcyIs7JTT3jPkI0xO0=;
-	b=adr65T9cfNE8nJ97n/M5ywoceb6OUDCq9OQNaGgcNfWdkiv1jAOwrgwXNDBAOpWpOtCW
-	 FJ067brECQKQY+gKMYgrudITv54KAckKCgAwXcSi//2z7k8delQyTkfT82gGpxGpFea/n
-	 jiIgzHSJfASxVmqYDBERVjndHK3KZlsEgTZU+T93ybjf5sia6AGR7qibYA/EaREybIcLy
-	 +os6eyEnCVzcOZWHmOy3DnYwDyxJomILNjnLF8Hq0GLEcwKWtmmFPzCI3w5UYwEFt7Lrp
-	 JX/P9F3O9jbBaEdrBZHRhewgOt6qc7uUXI+TtLLYPgqz8YBKa38eh9bvrsYd0p2oYUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058951;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CwY0tUux9J8uUgguELbMNT19WodwIIkGgSofnn0j9d8=;
+	b=itMZyr+/y1+Z/Xqs/vBeTa2HpM7cs+b10V9UQ/LD2PCskeynYHGPfVUobCwY+nVljUnh
+	 uWtfO8kDs8t73xXZOMqtf/GbHORdyZ2QCmCDErROviPal2gnYCuaV1e8tyK+wBNdK5l9X
+	 Fc26dXcud631Oj2pUJADFlrL0+6LXtQQyRzHqR21Shx1nS7FhRit/Ws9TO+FRtOJQWCAT
+	 VWQmGcJSGSM1mx5g2C5SoPtLyZn1pPslt1EnlQzccLrp5imnkJFC7qmaZ0ZSz6OoYOdcS
+	 zdVzi2c81pSLBcJG2ZAJyrU7MMnbzg7siiS/I3lRPZkNfCsJUXRxXTskavduSeHup8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=En0+82LW;
-	arc=none smtp.remote-ip=95.215.58.52
-Received: from mta1.migadu.com (out-52.mta1.migadu.com [95.215.58.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ekEnzYpa;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Bj23HJel;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED07606A338
-	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 17:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED07606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C96606A336
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 17:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C96606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=En0+82LW
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aotvP3sJVyajPlHFcO/7iO4QcdEbpQQ+0Nqu0Ep+3AY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796058243; v=1; x=1796663043;
- b=En0+82LW667MJQkdjyRDSaoJoKzFCN54Mbi8GsXo40bkZs0wn76wkUDbN4MnUaBECwKJlFWz
- lhDbnYfJ6Q6x2DzJQJ4cLEznRzsTUTE+xlRU9790vm36tmHEO68gBkbAN/0pxi7PjX3hc7pne8+
- kvlZLVaFnsmkWbbxHC8Y0vdo=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8c2adcc0e1a51ddd;
-	Mon, 30 Nov 2026 17:04:03 +0000
-X-Mizu-Trace-ID: 8c2adcc0e1a51ddd
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 09:04:01 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/9] cgroup: don't hold cgroup_mutex for cgroup.kill and
- cgroup.freeze
-Message-ID: <aw2hPgwq5Dl-JBMQ@linux.dev>
-References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
- <a6553d7921f3f47b7b890bfd232de644@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ekEnzYpa;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Bj23HJel
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796058950;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CwY0tUux9J8uUgguELbMNT19WodwIIkGgSofnn0j9d8=;
+	b=ekEnzYpaMS7X8RgAB5iFl7oyPlOhdMo6cEHiki/zewpSnbj0NVMv1nRTTqxlqF/gJG/DnV
+	rklc/dQtpJimmcBThkgIec7hrd2zFSZZEObDbGSCRhWR63nVX/gP5oy7a/bPjbGPfs6TLc
+	uXXBO5nLtIeUSW2yFAF1FSgxMuWAudE=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-49-VDb4aKqQN8qp45jShdH7tQ-1; Mon, 30 Nov 2026 17:15:47 +0000
+X-MC-Unique: VDb4aKqQN8qp45jShdH7tQ-1
+X-Mimecast-MFC-AGG-ID: VDb4aKqQN8qp45jShdH7tQ_1796058946
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso88600895e9.2
+        for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 09:15:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796058946; x=1796663746; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CwY0tUux9J8uUgguELbMNT19WodwIIkGgSofnn0j9d8=;
+        b=Bj23HJelmjkQ4wx+kkkuujXQSPxoEHjU8Q3eQNF5ZotBhXaL2rHi4Dp+bZ4bQ7tnLd
+         NLfiR/MwROM3ZJISc4XRBw0805srtFnKGMET3juRl6GnwJTeIdOMCaXxkcwyqobkvbA/
+         WLihgap/J6BfEls47WP6BJap1mqIhYKGi+zvl/ADfnzTNTdPwva547R1W6B9cyrQO60f
+         0bxESNboKrgl7EvCZAaEqSoUrZLookRRtaPGp9spqvNmoUoC2PKBAwXPhjamWPzHxY/G
+         s7J+c6Dyf+P4YzxbYy/zuguNJBwhxv0RkXvbVpzZRLuuiWMogsw+CWKzBy4oyL/5psgx
+         1gRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796058946; x=1796663746;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CwY0tUux9J8uUgguELbMNT19WodwIIkGgSofnn0j9d8=;
+        b=2Xo+8ytZnmyhvWH2OPA5oV+MvghIpMJe11xSuakix21XUzSNtBKFh9IviA4g/d9/Ld
+         ayaDMqScV4wNOdzrfbVTTU4cVU1opTRhmVjjRYJk9ZZV+PS3rIQ9pWE/faQsG8muhd/1
+         x6609B/7N7OBJ+U7t/OsaUMzxFZ3H1Q1DHKENINnPG2Ocg3ddsYwUMuOjM+o0O8WKkJ6
+         ToDCHNsnAUGKUoRn3pktMvO6tm4jvfCU7z9KGpDqcECqRY3Xe1KnlizVJyJickPSpgqw
+         LoMBRf3RWoXkllV6/RFJwTu7uP/CNuPZuyc4ukmRZ/8cnDNIx8h303/8Q2J2ap3GTp+G
+         FrJw==
+X-Forwarded-Encrypted: i=1; AL+hErHQ7b47eGN0TeUB2xqMCqXe5t8X7BzyT4x4zAH3rxcZL0xjyVaYcdZoXtHR4iwSizL1qCH2bpVa@vger.kernel.org
+X-Gm-Message-State: APuU4Z9B6wD+E9XZZIzcC97ft9D7mIsoU3H7UHVMOzBbaKeQkJnBkiQx
+	1tvKa/a8gJtMhom+tqfqWa/ZFIayWjBRadsFwybHoAxWXK2rUWfOykOZxCM0idg83adsCg3iKDv
+	x0E6ZCrI8rLQdgPLNlOgj5aPvtjWTVAEbZj5owSPiZq3wNuONhLW5sj8NfrM=
+X-Gm-Gg: AZFdTZcDcH9n7USmBcMSTwUxsnLcFG9R9mLQM8j2Z0PrsKMoSOoODY62o+15t6JUQvS
+	mRds3DKM0r/w9owuGL93DxnQu7V6SDMEDyeJxzqUlQrrN88cVfE+W6bpy3wokvV4amePfU5SyiZ
+	/OUY9EE8uRBrlz3okEcwzNPvww3asgzbXzWwPOiHpMZwcdTaS3kNdX41XB8bXopJcgvURAEnjfv
+	JcMQjqLgHZu971gjO+UTaNwBQ72LyULpJphX8tKgv2zqedH8M9pc0RjtEbi+X3MCS53guzAlaAe
+	NF3nv9oiLNlneorsOa5Uhc2J9BJiA0V71fyba/j74sLPM42+zbRTwBrqVMPfCNagnclDfCQqV+p
+	7HdbR7nPHfVNrWXSH8IP4lIDTT1YQVO3WDbqeUIOxRxRV2lElzt8Z6zND4seroFR7ZZdO8Lrdip
+	Uv/qUh
+X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr755571185e9.18.1796058945703;
+        Mon, 30 Nov 2026 09:15:45 -0800 (PST)
+X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr755570185e9.18.1796058945225;
+        Mon, 30 Nov 2026 09:15:45 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1009835245e9.12.2026.11.30.09.15.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:15:44 -0800 (PST)
+Date: Mon, 30 Nov 2026 18:15:42 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v12 00/43] sched/deadline: bandwidth accounting fixes and
+ selftests
+Message-ID: <aw2vPl8O-LffQ-33@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -73,62 +129,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a6553d7921f3f47b7b890bfd232de644@kernel.org>
+In-Reply-To: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
 
-On Sun, Nov 29, 2026 at 06:25:21PM -1000, Tejun Heo wrote:
-> Hello, Shakeel.
-> 
-> The following is a Claude-generated review.
-> 
-> Two problems were found, in 8/9 and 9/9. Both were reproduced in a VM
-> with delays added to widen the windows. The debug patch and the
-> reproducer are attached.
+Hello,
 
-Thanks a lot for taking a look.
+On 27/11/26 09:35, Mathieu Desnoyers wrote:
+> Hi Ingo, Juri,
+> 
+> This series fixes bugs of SCHED_DEADLINE in 35 patches. It applies on
+> top of the first series [1], with its updated patch 10 [2]. This is
+> v12. The changes since v11 are at the end.
 
-> 
-> 1. A migration that fails before it commits makes the task walk skip a
->    task (8/9 and 9/9).
-> 
->    cgroup_migrate_add_task() calls css_set_skip_task_iters() and moves
->    the task to cset->mg_tasks. When ->can_attach() then fails,
->    out_release_tset in cgroup_migrate_execute() splices mg_tasks back
->    onto cset->tasks. An iterator whose next task was that one has
->    already moved past the end of cset->tasks and never returns it. The
->    task didn't change css_set, so neither the kill in
->    cgroup_migrate_execute() nor cgroup_freezer_migrate_task() runs for
->    it. cgroup_mutex used to keep migrations out of the walks.
-> 
->    The task has to be the last one on its css_set that the iterator
->    hasn't returned, so a cgroup with one task is enough. With the failed
->    attach between css_task_iter_start() and the first
->    css_task_iter_next():
-> 
->    - cgroup.kill returns success and the task survives.
->    - A freeze leaves cgroup.freeze at 1 with the task running, and the
->      cgroup never reports frozen.
->    - A thaw leaves cgroup.freeze at 0 and "frozen 0" in cgroup.events
->      with the task still frozen.
+Thanks for the respin, and for the quick turnaround on 23 and 27!
 
-I think this failed migration issue is in css_task_iter and has been present
-since the commit 5ee01f1a7343. Will fix as a separate patch in v2.
+To set expectations: I have roughly a week's worth of work left before
+the holiday break :)), and I'll probably spend it on what looks highest
+priority, the crash and hang fixes (23, 27, and 20 with them) plus 25
+and 26 for the first series. I'm not sure I'll get to the rest before
+January, so feel free to keep iterating, but expect slower (or no :P)
+feedback from me until then. Having the pressing fixes at the top of the
+next version, as you plan for 23 and 27, already helps a lot!
 
-> 
-> 2. The SIGKILL sent from cgroup_migrate_execute() isn't forced (8/9).
-> 
->    send_sig(SIGKILL, task, 0) sends SEND_SIG_NOINFO, which
->    send_signal_locked() forces only when current is outside the target's
->    pid namespace. current is the migrator there, not the cgroup.kill
->    writer. A pid namespace init which writes its own pid to cgroup.procs
->    of a cgroup that the walk has already passed ignores the signal and
->    survives a kill written from the host. The same move made from the
->    host kills it.
-> 
->    The other direction follows from the code and wasn't run: a host
->    migration during a kill written inside the container kills an init
->    which that kill would have left alone.
+Some high level impressions on the rest, FWIW.
 
-Here I think we need to remember the writer and for the migration path, if the
-writer is outside the target's pid namespace, only then force the kill.
+The rtmutex/PI part makes me a bit nervous. Beyond the memory safety and
+hang fixes, it grows DEADLINE PI quite a bit (held boosts, donor
+periods, an irq_work calling rt_mutex_setprio() from hard irq context),
+while proxy execution is meant to replace this code. I'd rather keep
+changes there to what is needed for correctness and weigh the rest
+against that, and it will need Peter's and Thomas' eyes anyway. 22 also
+looks like an old RT priority bug that might be worth sending out
+separately?
 
-I will address the remaining points as well in v2.
+On the accounting side, I've been playing with a different approach:
+keep the bandwidth of each task in a per-CPU sum (on the CPU recorded
+with it), so that a rebuild only sums the CPUs of each root domain. It
+visits no tasks, keeps departed tasks for free, and seems to remove a
+good part of the departed list, dl_bw_gen and attach bookkeeping. It's
+still WIP; I'll try to post it as an RFC, most likely in January, so
+that we can compare, if you are up for it?
+
+...
+
+> Ingo, Juri, a question on patches 25 and 26. Would you rather have
+> them in the first series, after its patch 10?
+
+Either way works for me, as long as they come right after it: as I said
+on 25, at the top of the next version (with 23 and 27) is fine too. I
+think 26 first needs a fix for the race Sashiko reported (its first two
+findings on 26 look right to me).
+
+> Peter, Juri, a question on patch 37. Would you take a follow-up for
+> tasks with an implicit deadline?
+
+I think so, it's what the XXX in sched_dl_overflow() asks for.
+
+> Peter, Juri, a question on patch 37. It is large: it adds about 600
+> lines. It is one rule, applied in several places that depend on each
+> other, so I kept it whole. Would you like it split?
+
+I'd find it easier to review split, yes. The period_start /
+dl_next_period() part, for instance, looks like it could stand alone.
+
+Thanks a lot!
+Juri
