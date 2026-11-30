@@ -1,76 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046329;
-	b=Ra1FUTrYReSoz94HTDxZPO+n+6kZqxnOt3J/xuuZi+KTnFYNK/E7YHp8IvKXZmTzGYju
-	 uXTIf8Lrnuh55ygrSOCjMHAubFC8xOaCTTmHqk98JbVU4kxvpYVXUVyZTdDGOH8WoKSAn
-	 QiC9FyBu76X5HDWMuvnHDJFB2jqt7WEhR+UP69599l5bVnzubJsFwOXu51aC8PysKSxSu
-	 WTLXcLJP1aWeQxA90vDCZZ9eyKMAPK/SzgDXVWbDMVdh5duk7PHjkgfH+rl8R4mQRnir/
-	 WGHBQNbdoRPxRP2kA4FjJKGzkd1v/7nT3jb3l1vk0U+LXwPAe3mMqSM2kgBcnWfhoVQ==
+	t=1796047950;
+	b=s6Htpg8f6oDy82JeHCY6sMHmmuqJbTL203/z5zOLWd6j6PdywuxzOxALzMl10THCYVRX
+	 ZjFp77u3d1DYXcgzcTAXOTXnpSaWHPw2qiofHk9DqJtz1XT4zP152OHs7ZfFGe353sqwN
+	 JxfdnQXlPUIhnN3JpYld1K8BGXEIPRAwObVYcffyvfLx3H2gJc4OtY5wPQiQsICQ1ajnL
+	 3q1br9vvix8RYSyt2UZba1OdVEhxSeteicoGwSUT1dDF2QkbjpVUXemZ2lSgD0u7xTwES
+	 tUuQxItfVDK7v/Sbw+9bzv0TN5tghCAUoxwQ6r2TPP6tO+sYoujeVDSzsVrrJPBZuQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046329;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UaBAN1BvQ/xEXTmlSKDPZlGPssMoyzq8UTa/Z7iI2kY=;
-	b=kY6EF75Oaz9ciecaFwCnuovN5XN3wTIx+J1wEwzFomIq2zDZwuHlLdQY/SRVE/71UhZ+
-	 p8DCu4wjo8ucT3vDxJNM9SiO853knnmS37bJbiUSIM8K5TrP59ZB+6Z2yUI9v2a3pOjJo
-	 WnD15yu/ubg2OKYA9MTddlLbBhjTlJXaDcUKomoW/YJp7s5ZF+GjE16WNDwIgD1Slktrx
-	 pL2mw4AMCSjOBtjseeD2YU9QCx15ng7CaoPZHozmu5KK2unYV1Xpd9kC2sful9D//CMYn
-	 zRLxfNotQaaFBthwEo08yzLqJm1aE24rspY/rvYwFsdObT6XLBV4fmj58QHGvzYBpDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047950;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
+	b=5WuUD9gXlbRBlG15/pI8T0qbQ2dpohTIEyQ7O/+ra72Q8Le7GSsNvgJKayIP5ttvLhgT
+	 1aGaE0t2LlOKcz/tWIf5MtYTQcaRJRBq/MNyOlbqRO2aeHpdOq+Y8y6SUFl2z1pny0gP3
+	 E4H6ird8es+WLQNWEi7Xgg+2Jhs6Npbh44UfNu9FLRH4epbX6UoKnraz9cNuNkGFasu6j
+	 fLct5y3sR9f5M1+/7gmBZuZIoYdo2TskYOVZ+SjrBR6hRAIFLWt47aFYaMoZmFnZNYCJM
+	 QrKRKe5/a1xIAhj2QNPEY50C5KBawQhkfBHfaJaGUOF7PvusZ41pTvYTe1geLY+lvGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HKR3M9d8;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ree2+JV7;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E070606A329;
-	Mon, 30 Nov 2026 13:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E070606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA85606A329
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 14:12:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA85606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HKR3M9d8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=UaBAN1BvQ/xEXTmlSKDPZlGPssMoyzq8UTa/Z7iI2kY=; b=HKR3M9d8k+viN/JvPegtxBqAVn
-	rGo+6KUS9kRY7YljRdE/vYBkKnbo9O24XEEpNlco+cVxSc0aKpqaFRKfss2exR22KgGZ19TXsPSm8
-	KZDS6LXDkrvY/axYbzeRYgTdB/sFXRATO/HbAOE4ScDP0EgpP05rRkXVzOUG90uqp3+s0HR9B6buk
-	nYfVU7vpFrTJzv6xKGTLE1qdXdVZOf5OISs3lAUQtxDI1DPdQeThB8rxr0S1MJUrmiMT42KkT9dIm
-	olJJUjPBKy8j7c2R2Hp0V9zv/ljLRxsDyuVbgXq0jnKtz/UXQO+ujzergk/OHpfhQZcpKAulHy01h
-	P8C54g9A==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1h4-0000000ESN6-3yVB;
-	Mon, 30 Nov 2026 13:45:23 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 7FD093011E4; Mon, 30 Nov 2026 14:45:22 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:45:22 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: luca abeni <luca.abeni@santannapisa.it>
-Cc: Juri Lelli <juri.lelli@redhat.com>, Tejun Heo <tj@kernel.org>,
-	Yuri Andriaccio <yurand2000@gmail.com>, bsegall@google.com,
-	cgroups@vger.kernel.org, dietmar.eggemann@arm.com,
-	hannes@cmpxchg.org, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, mgorman@suse.de, mingo@redhat.com,
-	mkoutny@suse.com, rostedt@goodmis.org, vincent.guittot@linaro.org,
-	vschneid@redhat.com, yuri.andriaccio@santannapisa.it
-Subject: Re: [RFC PATCH v7 00/29] Hierarchical Constant Bandwidth Server
-Message-ID: <20261130134522.GF2668564@noisy.programming.kicks-ass.net>
-References: <20261119151416.33f90a64@linux.fritz.box>
- <471bf8d446becabfca00041fb2a78067@kernel.org>
- <20261120120659.2e902463@linux.fritz.box>
- <6fef47e08a37079c08806b3c57994778@kernel.org>
- <20261120212418.10221f2e@linux.fritz.box>
- <06f4c157677f99fc5386dba4c9d68cd2@kernel.org>
- <20261123084345.4e24e3ca@luca64>
- <awQTy09VbrDn9RpA@jlelli-thinkpadt14gen4.remote.csb>
- <20261127114828.GS49833@noisy.programming.kicks-ass.net>
- <20261127160926.20090712@linux.fritz.box>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ree2+JV7
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso94637315e9.3
+        for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 06:12:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796047948; x=1796652748; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
+        b=ree2+JV7B9dL0hA0/YjwsMQkJjXTTIbwRfD65rEkLDZjqgr6fUv02BVmc3zWsrNlt+
+         iTzz5AbhRSJVC73+Ix4fIwB7iaNT2baJNMlE+d/XlmoA8288kt7PSAeKEzFnUvYSIirv
+         5psP6mCQxaepHkH/9K0jpsqx0S9hKwKnEBEUbhQZHu55damfXV64YrvxwfzVHSW5Lqve
+         abD2PZ67meqYOWUAp0d8FZwwHY3j6SoDbECcZgR2dCaSlOaFI9+OiH80ARjyCu/FEXm6
+         tyT6GkYLgKffJa6inRfc7NZYAyvz0G63lgi7cUpBQyPtvlZqgejXJXVTNZnQ0sWaVfrO
+         NruA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796047948; x=1796652748;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
+        b=dMmvfinzX1eMKd4zZ7BYeVeAcWTiU6Ibjl8SXZ7RJYHV52yS9Mpqp+8bBvPhGz9kfg
+         H9kUXV2MH57Ka5gliVf7u82hxEcE7pmj4dFG+IQbRHcxaNCf340MYg0jBhmxAvZ/F6o/
+         kAgQUAP6Iy6Lnt5sa16jwClzV3PSQAt6JgXgBZan2N5WpgTraVTFCy009ctgZay+1Xfx
+         isI44jAZKXtSrCgBEC+OxKZr8vs43+U0+njbfXk93zr4KJxCj+Oier8RSGlNx/z23Fe9
+         eoEZ0oqALIQ/g5nXlaZGUS9JXh3vAJXIH5KhIRGjCBWl8eZo/3x09eHZZR/QPgtjgjtg
+         KLPQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+/Yk0/gCHAy2bMBcVR1bQY0Q/m1FTP8vNYtkaCEZUSiJOpTUoVh8g5yhBAuecKwiKSqI/8ttS@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TZ6STMM23KyJ5IY7GvhXRHjp1Fmr9WUFcV+b8Rl4h8yQ/5g7j
+	yzFmz8tlrTLtj7qMj6WfRdKyZLVEI0mdD5cgPTrWQGVnPvHREbFwL7Vq
+X-Gm-Gg: AZFdTZdIOBTguZpMUGXpdPUnhSQRzVEB8fv6OKvpu/TuL4FE5ZPg93NuiwJ9J3+u3x4
+	OaMWipaiM9spikhUATloCdOXSmD9g318O+MIXcDh+eUmvilOB7S6A2fxJIzfDt1KYTA9PgCQ4AJ
+	5rlaYCNZIG3KsGI2CYDE7KeKWebbo36MOh9DbunNJmU0/YqHqkFEt68wDd0M+5kIdbmDnc7sAl5
+	XdN2lSLfFwyWO3y/BRfnzTs5Ds594VG2jkrEztHvL0ZVnTaUsQyljbbb5rbe3hZazJL2vQaqd/i
+	Ewdd6yuKjdiXKzkJdTy6h6QCoZ9SNsMUvvrADLAmo6RGuAFpKotUkwYxGpgJzYxuIuGnoPSeM6f
+	bhAmUPsu7yzDBXihctbtLE5kYUjgxA1Xkz3OR/MCdeNH5nHRl58Ato4CUsS//PLHr846ruw/1di
+	cuiCvf3PeD90xxQGpfGhI4yd6bbVjHuMrE2t9dz/5edFk8DGgyZTpBF1ZD2N1pc5LCFXS1mCJiC
+	4mSplS3m0dEQxUHPC5obgSFtlFk9mDh1Ke2mbeGHlv+aCfQIpt3N843kZysBOICW2zDEbqYupk1
+	vJy8+1lcClShdvRR2rcqS6jt0/fTWqUFqUwEGNBx8ZItQ+7cT1PT5K+bkDWIba3GYA==
+X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr743644175e9.18.1796047947488;
+        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm259499355e9.0.2026.11.30.06.12.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:12:25 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
+ boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
+ longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
+ m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
+ to 32 bits in __dl_add/sub()
+Message-ID: <20261130141225.1e78e5f2@pumpkin>
+In-Reply-To: <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -80,41 +111,74 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127160926.20090712@linux.fritz.box>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 04:09:26PM +0100, luca abeni wrote:
+On Fri, 27 Nov 2026 09:35:47 -0500
+Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
 
-> > Without this, you get to account every cgroup to all CPUs, which is
-> > incredibly pessimistic; to the point of not actually being worth it.
+> __dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
+> of the active CPUs of the root domain. Commit daec57983670
+> ("sched/deadline: Reclaim bandwidth not used by dl tasks") added this,
+> for the bandwidth of one task. That is at most 1 << 20, the bandwidth
+> of one CPU.
 > 
-> Yes, this is the first part of Yuri's patchset. In the last patches,
-> however, it allows setting the dl server parameters per-core (so, it is
-> possible to set runtime=0 for all the cores we do not need, avoiding
-> the problem you mention - if I understand well)
-
-This makes no sense to me; we have this exact information in the
-cpuset's cpumask. Duplicating that information is wasteful and error
-prone.
-
-> > As to the whole max thing; am I understanding things right if I say
-> > this means the cgroup itself will not have a constraint? I saw talk
-> > about one cgroup having mixed constaint and no constraint CPUs?
-> > That's crazy talk and makes absolutely no sense. Please don't support
-> > this.
+> But cpuset_can_attach() reserves the sum of the bandwidths of all the
+> deadline tasks it moves, with dl_bw_alloc(). __dl_add() and __dl_sub()
+> cast the bandwidth to s32 before the division. Past S32_MAX, more than
+> 2048 CPUs of deadline bandwidth, the cast flips its sign. The extra_bw
+> of each CPU then moves the wrong way. GRUB lets reclaiming tasks run
+> more than the free bandwidth, or less. This was found by reading. It
+> needs a machine with more than 2048 CPUs, so no case tests it.
 > 
-> I do not like this mix, either. But I think the last example by Juri
-> shows that this kind of configuration might be needed (and we do not
-> want to end up with something that all the distributions will disable
-> because of some interface issue :)
+> Fix this by dividing on 64 bits, with div_u64().
 > 
-> From some discussion, I reached the conclusion that this kind of "mixed
-> configuration" might be needed only for non-leaf cgroups (and that
-> these cgroups should probably not directly contain any tasks), but I do
-> not know enough about cgroup-v2 to be sure...
+> The Sashiko AI review of the first series found this.
+> 
+> Fixes: daec57983670 ("sched/deadline: Reclaim bandwidth not used by dl tasks")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org
+> ---
+>  kernel/sched/deadline.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 3f02d150e15d..7a6057326611 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -205,7 +205,7 @@ void __dl_sub(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+>  {
+>  	dl_b->total_bw -= tsk_bw;
+>  	if (cpus)
+> -		__dl_update(dl_b, (s32)tsk_bw / cpus);
+> +		__dl_update(dl_b, div_u64(tsk_bw, cpus));
 
-I am not at all sure I understand. I see the need for the 'max' thing,
-eg not having a bandwidth constraint -- which then ends up running the
-tasks in the parent servers. But I feel very strongly a single cgroup
-must not have CPUs of mixed max and !max setting, that is lunacy.
+It looks like the casts were added to avoid an expensive 64bit divide.
+So I'm not at all sure it is sensible to remove them.
+Changing to (u32) is enough to stop the sign being flipped and requires
+4096 CPU before there is any overflow.
+
+The code seems to have loops across all the cpu - so I'm not sure how
+well it actually scales for large systems.
+
+I'm also not sure of the locking for the 'rq->dl_extra_bw += bw' in
+__dl_update().
+
+If this code runs every time a deadline process suspends it could
+get very expensive even without the divide.
+
+David 
+
+>  }
+>  
+>  static inline
+> @@ -213,7 +213,7 @@ void __dl_add(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+>  {
+>  	dl_b->total_bw += tsk_bw;
+>  	if (cpus)
+> -		__dl_update(dl_b, -((s32)tsk_bw / cpus));
+> +		__dl_update(dl_b, -(s64)div_u64(tsk_bw, cpus));
+>  }
+>  
+>  static inline bool
+
