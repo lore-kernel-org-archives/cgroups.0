@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010505;
-	b=IntdSrY6xhR9no83UBfxNhUKJp2UcTymbgeXuvP2/K+PH5FpE+JGXGfvneov+ihGfAek
-	 +DGmJ7g/gzChXFnKvwt5lnY2M5tc4d5u7esR2xDJzl2QjzrFoB0Hfv4JGdWm3YIjSvzXo
-	 kG8mplfW5Cf5u22ZhGwe4AK+nz/fLWlPb+FFElFvYRBi34+nAjvyYcm1caVCkFSj4pvfu
-	 aSQ954nHKplR9diLNE2cAFsMXmIcYZcGCrWQg7sYZLJsEo6vPiKAbH9oBiBv+BwidwZk7
-	 BYcI8Vww1ZphU9+sWvGP9ua+u/ROFM2uDp1+/p2aMOUjYbxQr6PvttJhFPPaUFG20xg==
+	t=1796010508;
+	b=wsI8BZhCHUsG1NRQqaKGhyK3v6chVw5ZdOaBycLmPd/Az2v/JT4UjGtgTkF4lMl42sIe
+	 NraewSTlz3WTtiq370SGS1oeMn0Pbs685hXBznno+PWr2t3g6vOtkC+CWvaibOR57cn5c
+	 tYMBz7RBvQIKwV+sa1i3k3JsOEqJMvz+MvQEQ/X2ePoc+ZD/3aN9U5e31EjOqcTSP1MTr
+	 oTgXscYhTctpyI3umsk/3HltSUoKAL4cwbs9L+5m4x6B3vyL6H329fBwF8PblnVn01DVS
+	 gEh9waTFe9QXdk0J+qKqFZ3VY1c1F2nf3dQjpveSxB/oOrUQvH3lXUZKrfuKcmuRt/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=DeLi+QXt0okG28buVrGSQd+bvV3qA1PMwKWbOSMOHHU=;
-	b=UYIveJeWzLMw1W4Q0TXhhVtHnNEA6OmRw+C6PSvxEyxWCGpw6zs69NO4Aq0zwUxwYZH8
-	 IFkA/pVQ9wrCZWBePQIFKJPVGR8IIRm3AkJgnbNm0+tsEq/eKIG5k3pRQrK9meyNqe64E
-	 y31ca+CUs1ZqRjRMPjOJmwVYXNpNtsbPXrsUURcIipW5euPpHSkZVOGuQSSelg+0hpr5f
-	 iXV4ns5PTjaGiaZjQehVaxvXHBzFdeeW0nQtg0/w+aNF53x/VrMkKMQd6rkwaGSUH06+u
-	 F4AXVrLX5N+cYy1mFz1QuOdSpApiE+nD0wLdvfeR1j/EY45nFOB4w6HWtz6NUdgosHA==
+	bh=g9GWdxdVxdIGkOxY5Tbk+lgGjO8eD0VHZafT5hWdJY8=;
+	b=eA9vJMRaeOg9SiCt5qXT/aKt6q51PS6vz6QFlE2sNBd5xkkDcjeRvrlcXi45tx0i4VTD
+	 gksXH2tfkhEGjwvUKmFegeW+P+phVffVHbFanHjOZLvQcsrJDZfIbIhUFv9JyPcwmdBti
+	 9mXskvK0tgDZoiCqUq/69YPM1s/DdFLWdtZdJccIQVpi6fFkxZTfqIodYXjg4Y6Fh7Cxd
+	 fOJR4kPyB5pOStKU9DcwbMv0r7jnEMcxtGsShosQg1YJJFOEwaTBrI0Y8ec5xdGJkhil8
+	 Sb4B9CzfWlhB91GKpQ8kWOaIYmnD2fJo36PwKiSZbFexdW15Y1XlgzrRzeQEmZbVpDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VzllPFP7;
-	arc=none smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hFnQZWSO;
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C37606A68F
-	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 03:48:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17C37606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E6D606A6A8
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 03:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E6D606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VzllPFP7
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db0791748so11185948d50.1
-        for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 19:48:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hFnQZWSO
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67c58f18765so7546443d50.1
+        for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 19:48:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796010504; x=1796615304; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796010507; x=1796615307; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=DeLi+QXt0okG28buVrGSQd+bvV3qA1PMwKWbOSMOHHU=;
-        b=VzllPFP74alCgi0zExQxxrJXVN95y2tfdUEgAt6sVVPF3hf+Jy15VjkLIirPTVDEV6
-         V9k2LNoFRYmkjvoDE+q7pGnKSYbbGbL82xM6z9ss1rNdRgROWxGJ83bdveiwu57nbGig
-         Tkwx2SiYEg1VDaB20QpdQOsi/zCYSe7hcoeS0=
+        bh=g9GWdxdVxdIGkOxY5Tbk+lgGjO8eD0VHZafT5hWdJY8=;
+        b=hFnQZWSO2yMFR5GJB1/tR2c1P9G6ABfngedHwZ3M0kavH5TLLEFMtMBbLLo7tGXgnN
+         Jp3AXnt4NO7cGBggOuF0XY2A3ktpcKqbqHVjxLlcdxnt7b4gqYC98S1eentMYxEAZVyl
+         Y2t4ANXPIrlGYA3qmpG3ZxkOvIBXXX7llh1g0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796010504; x=1796615304;
+        d=1e100.net; s=20260707; t=1796010507; x=1796615307;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DeLi+QXt0okG28buVrGSQd+bvV3qA1PMwKWbOSMOHHU=;
-        b=EZTeVFgj8PwYqNnOA128dQUBK/K/rGs0coDEL8lhW6na9gstkK9FjTXKY/P9Lo8ory
-         GTVv7jhGpAhL3+fJnpw/F3Zj0CkNgx7datk21gM2jzJNpMkK0141mLLoOm1GhSmu0oQJ
-         IG7GYLFI2HN81siMIu+zPu6cPwSxO41kZO3DjNTwH5q5Gq2Ao+CnCrYC6bmRKuPuCATj
-         xIDNoE7fKA629SCTEQDT87M+DfjlTbmK/WTYjSeyGBmb+oNF45y7gZ/tI72aHJ34rW2Q
-         NQPhc1CBwZQHcN23NxTF+ZHaM7Hm7pGm36kf4JFAMgqCObBK3fIylTmngWTvaQ6jxCd4
-         FtNg==
-X-Forwarded-Encrypted: i=1; AL+hErEiPbLgtdnpw9iO8BYOtdi20s7WDrhToSuInbc3wQOHxkP898LdmfFbkkEWt+iafgYU45PM+p+W@vger.kernel.org
-X-Gm-Message-State: APuU4Z8OVSnSZ/UaSTavpOxmwcU02x83sEjYeguxZFyyG1Xpg1bSW7l0
-	xtOVi7rNboLwM+2rBtdmzI13YpKT7t0vGzv2d3cLhRT2+PrWB0FCO7JSc8W5bNSLtcE=
-X-Gm-Gg: AZFdTZe8GXLNUqrei4iMKot7q7zvwtNbNpb23WFkT8LC3st/E5OPrxlNNbXeZcUC+I6
-	0MoJBR5mZ8pK77Ry3c+d8g18ezcPC/hXi9f0ljtXKtt7nYK3H8efKbYHGZB2jh8YXgHRxuBz1Zq
-	yKZUXCURxCttbozBv6Spp+U833yh9RXZcZeB109AFRy/BSvTnzY9ah8XaY9L4VULh4MYh2skHrp
-	/8MoY3LwvUcEmcxZplkcChZ7x0eiioR2LZgkZNn+TuFO4uZsSlkpN959Pba5T9ma0WZVmiiZdhh
-	RwHbUlCbaLwIEpK4CKraNNUSWYYDC9YNpc48qzTNpTZWtN21JLRS6SrIip4iH5IAoPH9kzbzUNL
-	Fe6I95Gs6tgbJhSs2KrbSpB+/tskCxBPMgBx0wGec7Ua0t4VvksinhfYfJp4+Zc6YCuJKw1ZvKP
-	PQU1FJfjSWaGP6hcut5vsfRoJdPMPiMA6wTwQWc5wQnC28H9G2b8AErDUwm8l2NYfoARHizQKj8
-	hLA8aojNApc4uCgw5R7hSSqDQMQu/dqVVLgjhZF35PP9RNZRChJwow3BBpWYsMh00A5zGuuQ9uH
-	HSLy1whamkMIPQQh/HzW+YmMgVRfh9NvxSMFmrNsJHvdYQ4yE2cg6EFyDloOeI0neWnUyjlXpg9
-	5Tl2FU36CXBy/e1+7MnK8MHjD6a/5/1ztPAmw8QDIaxy3huQrs/xHES31+iWbaRb7K1c93iTeMs
-	2i/3bBTUrfGCuBGrENq2XYFlfhRJi6wDvftEEKOIUlLqQDHbHWhLJ+6OTb/gpWUhChMPsM+k7Xz
-	5PrtHB0iA5nZat2yGUizD5Mu5peCrDdufh0JPPdzd/f
-X-Received: by 2002:a05:690e:1512:b0:67d:e867:89c5 with SMTP id 956f58d0204a3-67df447ea91mr10534581d50.92.1796010504166;
-        Sun, 29 Nov 2026 19:48:24 -0800 (PST)
+        bh=g9GWdxdVxdIGkOxY5Tbk+lgGjO8eD0VHZafT5hWdJY8=;
+        b=WRIoPLTj/ZEa73yZKtgSVG97MfEFql8foFf9MBmosgiJO878AVHdj5fNVxQP7LLMWV
+         O2xhTY65PjG2G8qco3mxZioiSIP6l0KNrfoqULv19OU7gI9yfFKIW81lwEeSIhawe2Ql
+         g3WzHhcw/TW5vVjHG3y1m0LiwdNsIuMUMXMQPSuGkDXnf9WA6+ZR+2bX1w2qZu7/oG1K
+         fEeEpJnmtnEselChEKhhK6/gulzAkcG/OtQLM7FsuiGq4h4jdg2TAn0yeChnf+9WsDy8
+         KRuLU55KouJQOsNygJpeG0WHPgYkdaaC0p74VQArz5yQJAhJYG4vILegGM4M4x5jYHdu
+         zjhA==
+X-Forwarded-Encrypted: i=1; AL+hErFY9X6NKdLtcnp5I5g0OOF81UpTpaQvMU0MKoyxNvyAX8KLz2M5zlYIQg38c5OK9YLJ94aepqto@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XqsPZRBAeQnfrzOXeLZezx6MymjKtFgCD1gOm4eW67GeC/5De
+	jM/OGDkvh/MDb1FtHEdO4BuaGANKRv/2H69xc/97t6bLkji8Ez9XNY3YO95wMwvutwQ=
+X-Gm-Gg: AZFdTZcWRp37/+uBZj32yPFHfZlxxu2hgqG31ZGGt+oU8nsZHbZje5ObdS6zL0mqzRj
+	0Pc7JJMK1YF/ByD0rBOVDpIU5mugHH86qMyvjiLesJd62iyjXKuIajnmlQJnhupJBthxO9lCBk6
+	Lv/Rh5hnAHuSYqNmBWrYm8O+ACgBl8jYzJ2PNU4/P++AUj36rK7Uu2TEJJG3Y/2o4PjTLAfq9BP
+	xBvOaGGdHmla6+cdTEefjaYT1mDQH4dzgGlXlUFKhmlmwEUEzz+qeClvXqBfhGlwNPO5BIOPIjZ
+	HFUhT9cLofgNySBWnQ34Xc8tf9xvq0yBj5l7B0jZlVBUg0AKtFBA/59nSMAjn3OaJn/hECFLFNG
+	Q/roN1/jgxDxTw527qFv5LrD174Lp1rqjHh8cOdpl5a751y15g0718RTgWtRSXt9ilCOeXcW4BV
+	7gHGnXQ3nmwakynCi6oxVIEzR9TGJjLG9IjQ3KI3K9AItE1JIq+15ASq1jc7aAfgVsakNDsKZ1R
+	rHdkWb5cfJ5BdLus/w4GLV8I3fAeBUKX7eAkj/ATilJEgbiXw4/WckT7ux/LoGhYdEairOUVBXa
+	0QFtX7zIE1TeTT6lk8Fe8IUqUHF2DPWygG51LTFPPwpgxuORHtG7G75529iIHp4ntMczpkp4kcG
+	mQKvj3DLLPSOU/uwSIiNSvC4bPqjCNgN95uyAkPUlfFnh5bvLqHy4xuLi/093XXbXfx1SGsSi5j
+	paQYcZVOVBsKMPs5aQtLL+P7b9K2eQNyAqMCsQTCIe2cjSnSpHe14P/ecwaboQJ2ockl9NYjUL6
+	j2ItUd8I1KKaVyAo/3ZcKw=
+X-Received: by 2002:a05:690e:134e:b0:67c:f0d:82d0 with SMTP id 956f58d0204a3-67df42c46c4mr12019104d50.11.1796010507100;
+        Sun, 29 Nov 2026 19:48:27 -0800 (PST)
 Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33105fesm14625602d50.7.2026.11.29.19.48.21
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df330d552sm14535974d50.5.2026.11.29.19.48.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:48:23 -0800 (PST)
-Date: Sun, 29 Nov 2026 19:48:20 -0800
-Message-ID: <e862fbf44f8775897fde00c76fcf111f4ab87857.1796009856.git.chris@chrisdown.name>
+        Sun, 29 Nov 2026 19:48:25 -0800 (PST)
+Date: Sun, 29 Nov 2026 19:48:23 -0800
+Message-ID: <2cda204956868bd5e655b10feeddf473c0034be0.1796009856.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796009856.git.chris@chrisdown.name>
 References: <cover.1796009856.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 2/3] sched/debug: Drop the "..." suffix from truncated
- group paths
+Subject: [PATCH v3 3/3] bpf: Describe cgroup_iter's fdinfo path for paths
+ which don't fit
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
     Tejun Heo <tj@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -126,47 +126,39 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-When another reader holds sched_debug_lock,
-SEQ_printf_task_group_path() builds the group path in a 128 byte buffer
-on the stack, and writes "..." over the end of it in case the path
-filled it. Since the previous commit, cgroup_path() keeps the end of a
-path which doesn't fit and puts "..." at its start, so a long path now
-prints with "..." at both ends, which suggests the end was cut off when
-it wasn't.
+bpf_iter_cgroup_show_fdinfo() says that if cgroup_path_ns() fails, buf
+is an empty string and nothing is printed. That isn't the case for a
+path which doesn't fit in PATH_MAX: cgroup_path_ns() now returns -E2BIG
+with "..." followed by the end of the path in buf.
 
-Let's drop the suffix and leave marking the truncation to cgroup_path().
+The end of the path is still useful to show, so let's update the comment
+to say so rather than change what is printed.
+
+(Also since we're here, let's make the comment BPF style to avoid the
+wrath of Sashiko.)
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- kernel/sched/debug.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ kernel/bpf/cgroup_iter.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
-index e6a3b516c703..328db4809780 100644
---- a/kernel/sched/debug.c
-+++ b/kernel/sched/debug.c
-@@ -941,9 +941,7 @@ static void task_group_path(struct task_group *tg, char *path, int plen)
- /*
-  * Only 1 SEQ_printf_task_group_path() caller can use the full length
-  * group_path[] for cgroup path. Other simultaneous callers will have
-- * to use a shorter stack buffer. A "..." suffix is appended at the end
-- * of the stack buffer so that it will show up in case the output length
-- * matches the given buffer size to indicate possible path name truncation.
-+ * to use a shorter stack buffer.
-  */
- #define SEQ_printf_task_group_path(m, tg, fmt...)			\
- {									\
-@@ -953,9 +951,7 @@ static void task_group_path(struct task_group *tg, char *path, int plen)
- 		spin_unlock(&sched_debug_lock);				\
- 	} else {							\
- 		char buf[128];						\
--		char *bufend = buf + sizeof(buf) - 3;			\
--		task_group_path(tg, buf, bufend - buf);			\
--		strcpy(bufend - 1, "...");				\
-+		task_group_path(tg, buf, sizeof(buf));			\
- 		SEQ_printf(m, fmt, buf);				\
- 	}								\
- }
+diff --git a/kernel/bpf/cgroup_iter.c b/kernel/bpf/cgroup_iter.c
+index fd51fe3d92cc..0d9c93d68325 100644
+--- a/kernel/bpf/cgroup_iter.c
++++ b/kernel/bpf/cgroup_iter.c
+@@ -250,8 +250,10 @@ static void bpf_iter_cgroup_show_fdinfo(const struct bpf_iter_aux_info *aux,
+ 		goto show_order;
+ 	}
+ 
+-	/* If cgroup_path_ns() fails, buf will be an empty string, cgroup_path
+-	 * will print nothing.
++	/*
++	 * If cgroup_path_ns() fails, buf will be an empty string, cgroup_path
++	 * will print nothing. The exception is a path which doesn't fit, where
++	 * buf holds "..." followed by as much of the end of the path as fits.
+ 	 *
+ 	 * Path is in the calling process's cgroup namespace.
+ 	 */
 -- 
 2.56.1
 
