@@ -1,102 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796042072;
-	b=Kac04r3HBCpiWebrO9kDVpATyP0NIX3bFrjY/hcTt/xyT5lEqkrG2LMRu1vGa13jd8O4
-	 WHhpnEeNz425bdKGLUObx73YmY546o0jeYbVhM4ukysnb9JnIsc8RivFvBcRENRt4WmEG
-	 t8Ne9M+iMJhq2e3W9cEkF7kHGsLNiZp/hnHbTWD+6kpkCyZsxCJAFlQGpP8sYt2tB8/k6
-	 ubeIwIg8e/DnBSZgieAiIL1gNkrs6zKM0XHb+Y8rvhq9CIk5SAjbcwwT98D/jXJVzBnT9
-	 QR5vPpYuRHnyMUcIiP9K5wpmBBn+RBg0ml+pt3SyRzaqLPHQx1zwTwSfVIRla/0Y/rA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796043416;
+	b=aKZYHyQZRy0M7nPHYuV8wdZVnkUM/MWkIYYA7e3ud5237lHia7SqPG4iyiCHC+6Yftd9
+	 JFEEBA5baEf2MiI+LUva5CD4cA2pziiVXrsPTIpJqAKazHBcqrSjG3ZAqQVnDthbhXYRp
+	 YzPNA7pLPmMablJQ1BAz4Vy7S1n4WFN6ktr+ryL0JRxn++/ckjAqwJZFx/lTmWefU/JkN
+	 Q2b58ft9iSeRkhgdjD+34LO4nG6Ki7OKrXAONphZnkY21G76PKvn7gSDP6CSBxJ1hlv6c
+	 gda0pwof+HJFUNYUfsKN6AwPDgBBlS4xeV8aP8IzKh8HSzTS2LBbYtk2tuYzHmYEKNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043416;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
-	b=hLkeFGOIAjmiscPKvl/2IuAwrk/l3FKsH0ONblIZKSMBWO8f43/XI+m48GMynv1yN/XP
-	 7oOJhAxYpeWswSWypJKbH64SQHOknjaTNRoZ1yk4EtNmrsxwNF/f7dG5fiSnckTo/WrvP
-	 XCnJquPqw5EImzlcLznNCTFMaoEhEEqc1gd5wyI5iFwXqb1Vo778qvLfiyach0Q74xAA5
-	 DB3QlG1vaRhPB8e04HUCc0xOhxK13/0VKnXjzNMoffEJypUI+bepBuvofznip714TQkTF
-	 ihZQL8RNdSu9BvrL1ylyo0Y9Ze3XOWMX49dtG3zjncROqlYBw3RK8gzbVoxR8m7vuCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CPCiVpKO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+	b=XygpRmm909ufSXHzGN6k71xMGPHokVskKFf/BgJXstlb0tWunGbjMpFjhIvMt8hz+9vw
+	 U4rkBkjmlh+kWqQvF6AOM0Q8uU21DvgJ2fspnghRWJOwxS+jiH/YWUGEyTGK0/LN2jOfZ
+	 m3GyCWktXS/+QAYFLMPy/KFUcA6iN6UPEBIdmJsGIeWtMNKb860bO+x1QUTWkUAf0uTxp
+	 qflvIxjBJ7nBb397e0R3TnJGxEwFf7jt256riMW3ieQqtk9E/c+P9/HbXXvOlvUOOG8/r
+	 lNzUIqtRaZWcBpeU4o67aoBCHvNOLh2rEGqSV3m0e771ctVIt/472vQ2AZUuzG/L/EQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WNq6liB0;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="cnrRS/SN";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E4B606A32E
-	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 12:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E4B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DEB606A327
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 12:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DEB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CPCiVpKO
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so86576335e9.1
-        for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 04:34:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796042071; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pSPvgslLLz4TB4MjqJd7QQlLmxxsQchl5fpqiEQED9w0m/MPzON5e3iDCBpClpUVR2
-         j3JjjMvsrs9OEF/ygsr/6DE18/T15KwdINHh48xyr+kD/uhLugfKmc+SfBNIHR97uRAN
-         1y423c/HpIAtJwniKpsGxE0D7fJ0d2SSTJ4UsMO7RyWcQsGAO4XjO9j4vPOvQJx/2PZ/
-         nLKWqRGU4PYSkFvchxgOF8fv/MEYO7Ee/uT7C3RZ9iiwx/xIXUr4hd/7tWLm5adzGoxN
-         ef5OnGdS0hAcwXwXbcDX6jzWErDL+4c72myJdoIYS4d8TCk4E+5RNRCfFFLbQm8YOk5e
-         Bp0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
-        fh=sFWGKB2ra395Lr/+ECHLz5zBcHrqB/9UowVaipcQPok=;
-        b=dpdY+WeU8o64nXw/455jN+sbmTPHZ/l9f9sZEiFQet4lLnsKVztGvwaWaG/uZVc68Z
-         gDUux3t/GptdTeCCLKESc0KAiS8DIUCwplLIA20A//nfkuHcrS877OsDx+Mhcbnymho7
-         B1cKYOlIhD2XC+JYeHI1/yVzzg46mmvJl/372yirkgxIG476EgUJfe/tZdoYaP+CZSNU
-         k5chw9PQ87T6bPpSFcuAj/0K58ku12sr9Doi9IJ/DmAkLWWm+c6cULYKs38PX8r1ycvm
-         Vk1R9bnh5XMyNiak7ZvI15LsTmst13wDZxDk34w+mhC/izTzmTZXpZDzJo+0lVjoIhhm
-         cisA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WNq6liB0;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cnrRS/SN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796043414;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+	b=WNq6liB06A24Z8vlYrKBXqx9dBclAjJ8q+g8vQ9YE1EH4eI6HeGowOqcXSjJmvgewou632
+	L+w7jG/027vYi00wY3e2aLIytO6KyugQySIZABGin8kfA223GB83vXDr54+SCnDNE9pbMF
+	8i/2SiHeawTfz6u1liwaeoVZocJ8cuk=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-606-7ukbjAKhNsC3huhAbvxAfw-1; Mon, 30 Nov 2026 12:56:53 +0000
+X-MC-Unique: 7ukbjAKhNsC3huhAbvxAfw-1
+X-Mimecast-MFC-AGG-ID: 7ukbjAKhNsC3huhAbvxAfw_1796043412
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb8da397aaso69578005e9.0
+        for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 04:56:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796042071; x=1796646871; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=redhat.com; s=google; t=1796043412; x=1796648212; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
-        b=CPCiVpKOTYV9W/YOepRFDWAMV//w8JBovYryUpl9X/b9ZlYl1i5mZll/7LzM7BFL/l
-         u58UHGZaf5cVq54sYn+CesFo3IBPFgSrGg24Rwee5cqa3M+yVsvT2pNRHpndQmB4WNM1
-         S5QGrkRvA0tnaO5axKUoisSiCz5a0IXJ+wBmjSySUdk3LOE0RFfzd8AEKK/9SedGacbE
-         HDzrg4fBHpx4m+HM3lED8s6pvO9ZahQ8tCQ/p5FWbPp2SF37OI/2N++AXSwpUiJRS1w6
-         17iB6ekmcvVU6j76KqGFfFy48X0RA9TrK8WyEnepEN4vhec0p+sV4TF4RP9YvvX4b7Yn
-         uVJg==
+        bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+        b=cnrRS/SNuIbh7y+dBB96T+tPu9nOb5YUkc++JHbSMcj96XTxX9CgFsGZZLluNLzM2B
+         6cCeltqVPyKMCuPfMQh1MAHNHvRkPa6RBxhgOfQhcBPo6pouM0TezSDgqNAgAj66qAUP
+         bTyXvzkesPyPeGNe0pqrwYL7jd0RNjZkIkH+RH9L/sgfLvQGbcCFcmSYygw9admaTB3K
+         P3Ssymvvn+W6siRQsRntxp21bZ/mv5H0wfAWPd+f8IHegiQt6TvISYZkBtKatrONvw6X
+         axSSVyQoJVvxXabbRqwt4VYCeBnCv1+i3JpXQGFiuyeJG3ck+Pb7F/stp2V865BgWsgJ
+         XZWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796042071; x=1796646871;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796043412; x=1796648212;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
-        b=QSgiMFLHT3L6a7HVkBseml0kgpUaHhbbo/SuN7B6EEFEcxpJqCli1EDdY3P/KwTB4X
-         C2SLKOLWl0er0N5UNsgS2dDUWlmZsYwjM6E7es/+TCaS3m/V1Y6GCYS2eIfs+I4h+79Y
-         vl3xbndL/dgM4t9+q8i2lOiY7cmDuCN0A/t7n8DuvQXeUcCvpLlEtQZCR62W93qo1+8y
-         YduOmExsA13UxQuTSmMMfxFplQoDCULi8O/+aVVjtCsF4FBYWaHVS3PCFhJmKKzx6Bc1
-         L4krSaxlc57GzqwzlQOuyH1EOBYxn93uI0jR+w+YP1l1/svTv2lgVurvlnzZk9+E4pO7
-         jRng==
-X-Forwarded-Encrypted: i=1; AL+hErEGvzHHVhkQcjamRNKgkNhs+XmroAywq1sHve1+UL4ToxZ01I0BeLYaleyXHD5YdGyLxYBvGwAM@vger.kernel.org
-X-Gm-Message-State: APuU4Z+cXb2OdSJ6unPwAvzhnrok0DBpQR5Kmjbcr6f/Lq3cq2xO358u
-	zHXLTFSq65civVY8EXMLfqwCg2y15nf8C1rx5rfQJ1ZFshbo+wZn8Dy5IVtxNPdcBNqXuTeOq8K
-	WzSsV0PhvwB84osvc5IaRgblkoq7TGfo=
-X-Gm-Gg: AZFdTZczNWD9Y57TF51HZm71BeMeKDKFH6I18yf+XFtil3via8Z/OqTRMUZiY/GG0I0
-	tnyx677/rdwgqt4fM/gNXHlJbU8W4EuCew+oUg5P1QL+bqHLZF+a30o5Az3Mj02/i/Yag34jNxu
-	/ZO3H8ZK8rezOfNsUcFJNRvaaRoKbkNJSUfJBqhuw1O2JCQdSG+tOuKpAP5WGMOiA+f0KS2fX5H
-	eCYISDwTRpBhcXvgnqGlCypnxG16tIJmqEiphcOlLBEpN0/f8Hqj0UGggPk79sTgljUTqturVbu
-	xQRqc4sAJFRWm2a0DIMi7B2jwtdub3sTUvNDOUv64df4B/UUrs+MAT9ppYNhPJSFFEAx69JbG+y
-	dx4SS9YwnoN/KXdy3IwJKu9VPncoypOwplgfaExChuuBJwFLmxran98B4HJY3/TNaQ5F0QeKXQv
-	g1cRA3kReNCCy54ICpaEHk1YHkksxIsCHGoeXfXb98Dt4J9MjnNc5iyCP9ITR1Zh0Js6zrB/a/3
-	0I=
-X-Received: by 2002:a05:600c:64c6:b0:4bb:6a75:d04f with SMTP id
- 5b1f17b1804b1-4bb88807d96mr638718205e9.8.1796042070524; Mon, 30 Nov 2026
- 04:34:30 -0800 (PST)
+        bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+        b=SJee9K1ocrZOhStlhFRXtIbHu/6GVa9JjIDsi/Lxe8n3OdKpNbMWmb6VrTnuORllpA
+         zsKFsg3MIA0iXqsAMMXQK1Kx7LYaxW+khxmHNYgl6sjIZiF2VitYGslrnSlAtX4KxBO1
+         HH4Y3ZYub0H8Y5Xlrl1VTZG5cfHIpZPj1jNwJZbgDQQWnyfp6OAZ+ATO3r/cmAKggRP6
+         2k9PZ293Wmd22OSvqJpT8JeC5Q0hzXoxWeV9FMHrmLEmzztzVMIaNVpdfk2dTgcT9QWP
+         NJba2Slz/5fTLi8WbOoZXMYgQWTqUnla+W7Quh1yvPpIvtLekFshcvJtIxAZbKLsKEND
+         aW0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEOcD6Zu7haI3YWWnu/gEyUCzX+QaEvDiOZqsEhHOuWP5NuDdaCrTZZUcXnoc9Xw7Kdvc8H2uzp@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SfSkQrj7owl2obQ7dGNQ1u7cEo+xRMVVBHXofR+mxSwWYdhzA
+	BHz0BgulvKIusjaO2cl/6yWPj3XxYkgy1hAkhhqmWuCyAc9Oi/4d7fmu5Hs+WC4Yekl4tIuwL1L
+	tRtCo02hjZnf05C1w0pYjFI3ioB02IVeBTZ5q2W+QeUhIgKU1Ol/Z1uyu9WI=
+X-Gm-Gg: AZFdTZd5DN9IuG6nFdezPOPhxCbPxuNKzNeBOrjcu85qWW0b1cM9/+aVk7sUnEPCOse
+	4ZQySds6kQnZSCQ3cvnB5dytFDxp1XjL8/EdvhvUojmG85u3ksqohEaglqVCw/568W/EvM3fTrw
+	MRKZ2zgm26YMDChxFeW4nUR5ZKA6RR0chOHq9w+4ao4+Gb/TkO7vEZZPlDLCJQisRxkS/DPW5A7
+	xU1QGrgITTz5ZWYUbmVzFXdtcyErQQG8d7J8Mlxh5QYAnhLVue78oVxdzwxfsYe6SJV5qI2ijVG
+	YsG2TPA7/x+j8aU0ef9Rj1U3hGFZPzkSbr/DAebnntFxOAtOJDZKvQY4axk9LmaBiDDthSXrsrj
+	nL/g5w0PSwcsvBCKPaVAaRbep2mSPpc7iHJFNUBxsPfHIZ92yQmIJNrw1KKz1SGhItZ7tnVDjmk
+	xoltZa
+X-Received: by 2002:a05:600c:a085:b0:4bb:85d9:156e with SMTP id 5b1f17b1804b1-4bb8880fe46mr670972835e9.11.1796043411873;
+        Mon, 30 Nov 2026 04:56:51 -0800 (PST)
+X-Received: by 2002:a05:600c:a085:b0:4bb:85d9:156e with SMTP id 5b1f17b1804b1-4bb8880fe46mr670972425e9.11.1796043411522;
+        Mon, 30 Nov 2026 04:56:51 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1144497855e9.6.2026.11.30.04.56.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:56:50 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:56:48 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth to
+ 32 bits in __dl_add/sub()
+Message-ID: <aw1ykItMlv6n3cmV@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+ <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -106,58 +128,37 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com> <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
-In-Reply-To: <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Mon, 30 Nov 2026 05:34:18 -0700
-X-Gm-Features: Aa3M54pOHMEaPFNi87v3n-LiMcjQpIuVhpYY_iveN19JBgbfKo2MvBtAr8fQgrw
-Message-ID: <CAKEwX=MzMm2sh=PQO29vA-jCE07TPA8-Gv57L4=T5zAykoG45w@mail.gmail.com>
-Subject: Re: Virtual Swap Sync
-To: Kairui Song <ryncsn@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, 
-	Baoquan He <baoquan.he@linux.dev>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Barry Song <baohua@kernel.org>, YoungJun Park <youngjun.park@lge.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
 
-On Mon, Nov 30, 2026 at 5:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote=
-:
->
-> I think swap sizing is still the wrong interface for this. IMHO, it's
-> a crude emulation, with some downsides:
+Hello,
 
-I read that again, and it seems like I'm using limit a bit too
-liberally. Let me clarify a bit:
+On 27/11/26 09:35, Mathieu Desnoyers wrote:
+> __dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
+> of the active CPUs of the root domain. Commit daec57983670
+> ("sched/deadline: Reclaim bandwidth not used by dl tasks") added this,
+> for the bandwidth of one task. That is at most 1 << 20, the bandwidth
+> of one CPU.
+> 
+> But cpuset_can_attach() reserves the sum of the bandwidths of all the
+> deadline tasks it moves, with dl_bw_alloc(). __dl_add() and __dl_sub()
+> cast the bandwidth to s32 before the division. Past S32_MAX, more than
+> 2048 CPUs of deadline bandwidth, the cast flips its sign. The extra_bw
+> of each CPU then moves the wrong way. GRUB lets reclaiming tasks run
+> more than the free bandwidth, or less. This was found by reading. It
+> needs a machine with more than 2048 CPUs, so no case tests it.
+> 
+> Fix this by dividing on 64 bits, with div_u64().
+> 
+> The Sashiko AI review of the first series found this.
+> 
+> Fixes: daec57983670 ("sched/deadline: Reclaim bandwidth not used by dl tasks")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org
+> ---
 
->
-> Say the desired logical memory limit is 4GB. We have 2GB of physical
-> memory limit, so we emulate that by setting swap size to 2GB. Now say
-> I have a hot file cache of 1GB, and 3GB of cold anon. That should be
-> allowed, but you'd thrash prematurely or OOM because you can only
-> offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
-> 1GB of file cache does not fit in that 2GB limit. If we can just
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
-limit here being physical memory capacity of the VM.
-
-> compressed a bit more all would be good, but this requires knowing
-> apriori compression ratio to properly set this limit right.
-
-limit here being the swapfile size.
+Thanks,
+Juri
