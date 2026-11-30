@@ -1,118 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010508;
-	b=wsI8BZhCHUsG1NRQqaKGhyK3v6chVw5ZdOaBycLmPd/Az2v/JT4UjGtgTkF4lMl42sIe
-	 NraewSTlz3WTtiq370SGS1oeMn0Pbs685hXBznno+PWr2t3g6vOtkC+CWvaibOR57cn5c
-	 tYMBz7RBvQIKwV+sa1i3k3JsOEqJMvz+MvQEQ/X2ePoc+ZD/3aN9U5e31EjOqcTSP1MTr
-	 oTgXscYhTctpyI3umsk/3HltSUoKAL4cwbs9L+5m4x6B3vyL6H329fBwF8PblnVn01DVS
-	 gEh9waTFe9QXdk0J+qKqFZ3VY1c1F2nf3dQjpveSxB/oOrUQvH3lXUZKrfuKcmuRt/g==
+	t=1796012723;
+	b=Vx5yzxRm2sqB7AyPA5b6D68n7NNJXkZTgjiCXIUmfnZVlOUqOOmv0mO3dT9k4jO1febm
+	 M48kuqNGfZmvKlS75iNFitaRsvuWHXLnCpb4PtW//PmBDWZBDw5n9NI0RK+0whZucQr3/
+	 VFbmkBHPcxndXLgJOBrPJYjlsBCJ9ROQxJlqBN35BrwtF+kZFW+gQMGiA5FnvzVR1htzX
+	 zbbgHnGJHaiv1g4bC7Kz5ffyJIw9+si+V2Cr11M5ZqU0l8wbcuSvhYLe1qNnyz5zJwcg1
+	 e8+2saCRtxmYlD0ztuIIrUsaKgPOnIEyG6RjTHgDFDf64hxZQ+pA/zHHj7bWVKLbfkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010508;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=g9GWdxdVxdIGkOxY5Tbk+lgGjO8eD0VHZafT5hWdJY8=;
-	b=eA9vJMRaeOg9SiCt5qXT/aKt6q51PS6vz6QFlE2sNBd5xkkDcjeRvrlcXi45tx0i4VTD
-	 gksXH2tfkhEGjwvUKmFegeW+P+phVffVHbFanHjOZLvQcsrJDZfIbIhUFv9JyPcwmdBti
-	 9mXskvK0tgDZoiCqUq/69YPM1s/DdFLWdtZdJccIQVpi6fFkxZTfqIodYXjg4Y6Fh7Cxd
-	 fOJR4kPyB5pOStKU9DcwbMv0r7jnEMcxtGsShosQg1YJJFOEwaTBrI0Y8ec5xdGJkhil8
-	 Sb4B9CzfWlhB91GKpQ8kWOaIYmnD2fJo36PwKiSZbFexdW15Y1XlgzrRzeQEmZbVpDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796012723;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type;
+	bh=7EL1pOYRUPpJNj0YS69B99XoB+wrFmh/14OWsz0Kjig=;
+	b=YSH9drYL/US/7pMB/3gzEKf1gHI0DIWW5qMhuXk2xwZmu+kcKXKAnV+nmnTGIgGCYupO
+	 TmjZJkiXgrwogOedKqVV0eUB6oB5iOBCwh3lHjXanYhrkPW29ibmBeyzGtnLq/u6T0ZA4
+	 saOeXokVlVIGrxKuKlD6H/9KM+z6m0JEN/GT5EizOUuY24ytd2ILewpDChl9LdeDuxRsg
+	 YZWvZIBB/GlvbbQIwkiSeLrJb2sYgQr7dCUve1/rbC4A3IyxvtNqZtq0mIYl8rRSn/u8e
+	 lVVhmvIER10eNDRCAPHcl/8/gfif+1avlCjp8LuQRPzf8/qBKSdPEuB+TnFyv5TYTVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hFnQZWSO;
-	arc=none smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOGIHnyS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E6D606A6A8
-	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 03:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E6D606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5822606A31C;
+	Mon, 30 Nov 2026 04:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hFnQZWSO
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67c58f18765so7546443d50.1
-        for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 19:48:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796010507; x=1796615307; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=g9GWdxdVxdIGkOxY5Tbk+lgGjO8eD0VHZafT5hWdJY8=;
-        b=hFnQZWSO2yMFR5GJB1/tR2c1P9G6ABfngedHwZ3M0kavH5TLLEFMtMBbLLo7tGXgnN
-         Jp3AXnt4NO7cGBggOuF0XY2A3ktpcKqbqHVjxLlcdxnt7b4gqYC98S1eentMYxEAZVyl
-         Y2t4ANXPIrlGYA3qmpG3ZxkOvIBXXX7llh1g0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796010507; x=1796615307;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g9GWdxdVxdIGkOxY5Tbk+lgGjO8eD0VHZafT5hWdJY8=;
-        b=WRIoPLTj/ZEa73yZKtgSVG97MfEFql8foFf9MBmosgiJO878AVHdj5fNVxQP7LLMWV
-         O2xhTY65PjG2G8qco3mxZioiSIP6l0KNrfoqULv19OU7gI9yfFKIW81lwEeSIhawe2Ql
-         g3WzHhcw/TW5vVjHG3y1m0LiwdNsIuMUMXMQPSuGkDXnf9WA6+ZR+2bX1w2qZu7/oG1K
-         fEeEpJnmtnEselChEKhhK6/gulzAkcG/OtQLM7FsuiGq4h4jdg2TAn0yeChnf+9WsDy8
-         KRuLU55KouJQOsNygJpeG0WHPgYkdaaC0p74VQArz5yQJAhJYG4vILegGM4M4x5jYHdu
-         zjhA==
-X-Forwarded-Encrypted: i=1; AL+hErFY9X6NKdLtcnp5I5g0OOF81UpTpaQvMU0MKoyxNvyAX8KLz2M5zlYIQg38c5OK9YLJ94aepqto@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XqsPZRBAeQnfrzOXeLZezx6MymjKtFgCD1gOm4eW67GeC/5De
-	jM/OGDkvh/MDb1FtHEdO4BuaGANKRv/2H69xc/97t6bLkji8Ez9XNY3YO95wMwvutwQ=
-X-Gm-Gg: AZFdTZcWRp37/+uBZj32yPFHfZlxxu2hgqG31ZGGt+oU8nsZHbZje5ObdS6zL0mqzRj
-	0Pc7JJMK1YF/ByD0rBOVDpIU5mugHH86qMyvjiLesJd62iyjXKuIajnmlQJnhupJBthxO9lCBk6
-	Lv/Rh5hnAHuSYqNmBWrYm8O+ACgBl8jYzJ2PNU4/P++AUj36rK7Uu2TEJJG3Y/2o4PjTLAfq9BP
-	xBvOaGGdHmla6+cdTEefjaYT1mDQH4dzgGlXlUFKhmlmwEUEzz+qeClvXqBfhGlwNPO5BIOPIjZ
-	HFUhT9cLofgNySBWnQ34Xc8tf9xvq0yBj5l7B0jZlVBUg0AKtFBA/59nSMAjn3OaJn/hECFLFNG
-	Q/roN1/jgxDxTw527qFv5LrD174Lp1rqjHh8cOdpl5a751y15g0718RTgWtRSXt9ilCOeXcW4BV
-	7gHGnXQ3nmwakynCi6oxVIEzR9TGJjLG9IjQ3KI3K9AItE1JIq+15ASq1jc7aAfgVsakNDsKZ1R
-	rHdkWb5cfJ5BdLus/w4GLV8I3fAeBUKX7eAkj/ATilJEgbiXw4/WckT7ux/LoGhYdEairOUVBXa
-	0QFtX7zIE1TeTT6lk8Fe8IUqUHF2DPWygG51LTFPPwpgxuORHtG7G75529iIHp4ntMczpkp4kcG
-	mQKvj3DLLPSOU/uwSIiNSvC4bPqjCNgN95uyAkPUlfFnh5bvLqHy4xuLi/093XXbXfx1SGsSi5j
-	paQYcZVOVBsKMPs5aQtLL+P7b9K2eQNyAqMCsQTCIe2cjSnSpHe14P/ecwaboQJ2ockl9NYjUL6
-	j2ItUd8I1KKaVyAo/3ZcKw=
-X-Received: by 2002:a05:690e:134e:b0:67c:f0d:82d0 with SMTP id 956f58d0204a3-67df42c46c4mr12019104d50.11.1796010507100;
-        Sun, 29 Nov 2026 19:48:27 -0800 (PST)
-Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df330d552sm14535974d50.5.2026.11.29.19.48.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:48:25 -0800 (PST)
-Date: Sun, 29 Nov 2026 19:48:23 -0800
-Message-ID: <2cda204956868bd5e655b10feeddf473c0034be0.1796009856.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796009856.git.chris@chrisdown.name>
-References: <cover.1796009856.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 3/3] bpf: Describe cgroup_iter's fdinfo path for paths
- which don't fit
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-    =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-    Serge Hallyn <serge.hallyn@ubuntu.com>,
-    Ingo Molnar <mingo@redhat.com>,
-    Peter Zijlstra <peterz@infradead.org>,
-    Juri Lelli <juri.lelli@redhat.com>,
-    Vincent Guittot <vincent.guittot@linaro.org>,
-    Dietmar Eggemann <dietmar.eggemann@arm.com>,
-    Steven Rostedt <rostedt@goodmis.org>,
-    Ben Segall <bsegall@google.com>,
-    Mel Gorman <mgorman@suse.de>,
-    Valentin Schneider <vschneid@redhat.com>,
-    K Prateek Nayak <kprateek.nayak@amd.com>,
-    Yonghong Song <yonghong.song@linux.dev>,
-    Alexei Starovoitov <ast@kernel.org>,
-    Daniel Borkmann <daniel@iogearbox.net>,
-    Andrii Nakryiko <andrii@kernel.org>,
-    Eduard Zingerman <eddyz87@gmail.com>,
-    Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-    driver-core@lists.linux.dev,
-    cgroups@vger.kernel.org,
-    bpf@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com,
-    sashiko-bot@kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOGIHnyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2A61F008A0;
+	Mon, 30 Nov 2026 04:25:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796012722;
+	bh=7EL1pOYRUPpJNj0YS69B99XoB+wrFmh/14OWsz0Kjig=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=AOGIHnySL2Q/j13S0AojjIehttJPxYg5aZNMqJuJrUWYDXiAqIyBgK0slN1zoX4+V
+	 Lp18NKapAa0XAfljxluVPWqD+TsJ4uX/cbpffD9JoXkGBgwyBEBIivpn36CxtcUGpY
+	 G6TO/V3KV+g9+p0LKudLI88PSAuIIp0rpexiJ36FXfAVUV8PUuvofzs9cHJWuXtCiN
+	 tnldu4/Fj8GZ+sFwJ/R1BLAHijpWDnJ4RJCfgJIqPG6SpYsrEBgP4p5gEHRuwMcS/N
+	 h7QI4DNudwxDxyhQEUgKNWt4KjAWOW96T2j0uVRJBF5eIO5BcnuzgkNEhyMdNuVPEa
+	 my36YG3Atp7ug==
+Date: Sun, 29 Nov 2026 18:25:21 -1000
+Message-ID: <a6553d7921f3f47b7b890bfd232de644@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/9] cgroup: don't hold cgroup_mutex for cgroup.kill and cgroup.freeze
+In-Reply-To: <20261129183524.1052436-1-shakeel.butt@linux.dev>
+References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -122,43 +56,291 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=-cgkf-review-1-=boundary"
+
+--=-cgkf-review-1-=boundary
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 7bit
 
-bpf_iter_cgroup_show_fdinfo() says that if cgroup_path_ns() fails, buf
-is an empty string and nothing is printed. That isn't the case for a
-path which doesn't fit in PATH_MAX: cgroup_path_ns() now returns -E2BIG
-with "..." followed by the end of the path in buf.
+Hello, Shakeel.
 
-The end of the path is still useful to show, so let's update the comment
-to say so rather than change what is printed.
+The following is a Claude-generated review.
 
-(Also since we're here, let's make the comment BPF style to avoid the
-wrath of Sashiko.)
+Two problems were found, in 8/9 and 9/9. Both were reproduced in a VM
+with delays added to widen the windows. The debug patch and the
+reproducer are attached.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- kernel/bpf/cgroup_iter.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+1. A migration that fails before it commits makes the task walk skip a
+   task (8/9 and 9/9).
 
-diff --git a/kernel/bpf/cgroup_iter.c b/kernel/bpf/cgroup_iter.c
-index fd51fe3d92cc..0d9c93d68325 100644
---- a/kernel/bpf/cgroup_iter.c
-+++ b/kernel/bpf/cgroup_iter.c
-@@ -250,8 +250,10 @@ static void bpf_iter_cgroup_show_fdinfo(const struct bpf_iter_aux_info *aux,
- 		goto show_order;
- 	}
+   cgroup_migrate_add_task() calls css_set_skip_task_iters() and moves
+   the task to cset->mg_tasks. When ->can_attach() then fails,
+   out_release_tset in cgroup_migrate_execute() splices mg_tasks back
+   onto cset->tasks. An iterator whose next task was that one has
+   already moved past the end of cset->tasks and never returns it. The
+   task didn't change css_set, so neither the kill in
+   cgroup_migrate_execute() nor cgroup_freezer_migrate_task() runs for
+   it. cgroup_mutex used to keep migrations out of the walks.
+
+   The task has to be the last one on its css_set that the iterator
+   hasn't returned, so a cgroup with one task is enough. With the failed
+   attach between css_task_iter_start() and the first
+   css_task_iter_next():
+
+   - cgroup.kill returns success and the task survives.
+   - A freeze leaves cgroup.freeze at 1 with the task running, and the
+     cgroup never reports frozen.
+   - A thaw leaves cgroup.freeze at 0 and "frozen 0" in cgroup.events
+     with the task still frozen.
+
+2. The SIGKILL sent from cgroup_migrate_execute() isn't forced (8/9).
+
+   send_sig(SIGKILL, task, 0) sends SEND_SIG_NOINFO, which
+   send_signal_locked() forces only when current is outside the target's
+   pid namespace. current is the migrator there, not the cgroup.kill
+   writer. A pid namespace init which writes its own pid to cgroup.procs
+   of a cgroup that the walk has already passed ignores the signal and
+   survives a kill written from the host. The same move made from the
+   host kills it.
+
+   The other direction follows from the code and wasn't run: a host
+   migration during a kill written inside the container kills an init
+   which that kill would have left alone.
+
+A few smaller points, from reading the code only:
+
+- 3/9 is only right on top of 2/9, and its stable tag doesn't name 2/9
+  as a prerequisite.
+
+- 8/9: a CLONE_INTO_CGROUP child placed outside the tree by a parent
+  inside it is now killed. The cover letter says so but the
+  documentation update doesn't. cgroup.kill can also fail with
+  EOPNOTSUPP on a domain cgroup while a "threaded" write that later
+  fails is in progress.
+
+- 9/9: a task frozen by a freeze that is still in progress runs again
+  when it is moved to a cgroup that the walk hasn't reached, until the
+  walk gets there. Maybe worth documenting?
+
+Thanks.
+
+--
+tejun
+
+--=-cgkf-review-1-=boundary
+Content-Type: text/x-patch; charset=us-ascii; name="debug-delays.diff"
+Content-Disposition: attachment; filename="debug-delays.diff"
+Content-Transfer-Encoding: 7bit
+
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 28fd9b642f5a..d1be3b3c74bc 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -2609,6 +2609,13 @@ void cgroup_attach_unlock(enum cgroup_attach_lock_mode lock_mode,
+ /* cgroup.kill writes in progress, protected by css_set_lock */
+ static unsigned int cgroup_nr_kills;
  
--	/* If cgroup_path_ns() fails, buf will be an empty string, cgroup_path
--	 * will print nothing.
-+	/*
-+	 * If cgroup_path_ns() fails, buf will be an empty string, cgroup_path
-+	 * will print nothing. The exception is a path which doesn't fit, where
-+	 * buf holds "..." followed by as much of the end of the path as fits.
- 	 *
- 	 * Path is in the calling process's cgroup namespace.
- 	 */
--- 
-2.56.1
++/* REVIEW DEBUG: widen race windows */
++#include <linux/delay.h>
++static unsigned int cgkill_dbg_iter_ms;
++core_param(cgkill_dbg_iter_ms, cgkill_dbg_iter_ms, uint, 0644);
++static unsigned int cgkill_dbg_cg_ms;
++core_param(cgkill_dbg_cg_ms, cgkill_dbg_cg_ms, uint, 0644);
++
+ /**
+  * cgroup_subtree_kill_seq - sample the cgroup.kill state of a cgroup's subtrees
+  * @cgrp: cgroup of interest
+@@ -4396,6 +4403,8 @@ static void __cgroup_kill(struct cgroup *cgrp)
+ 	spin_unlock_irq(&css_set_lock);
+ 
+ 	css_task_iter_start(&cgrp->self, CSS_TASK_ITER_THREADED, &it);
++	if (cgkill_dbg_iter_ms)
++		msleep(cgkill_dbg_iter_ms);
+ 	while ((task = css_task_iter_next(&it))) {
+ 		/* Ignore kernel threads here. */
+ 		if (task->flags & PF_KTHREAD)
+@@ -4470,6 +4479,8 @@ static int cgroup_kill(struct cgroup *cgrp)
+ 		rcu_read_unlock();
+ 
+ 		__cgroup_kill(css->cgroup);
++		if (cgkill_dbg_cg_ms)
++			msleep(cgkill_dbg_cg_ms);
+ 		cond_resched();
+ 
+ 		rcu_read_lock();
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index a5e3920f4ad2..4367cb3e3fc1 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -6,6 +6,12 @@
+ 
+ #include "cgroup-internal.h"
+ 
++/* REVIEW DEBUG: widen race windows */
++#include <linux/delay.h>
++#include <linux/moduleparam.h>
++static unsigned int cgfreeze_dbg_iter_ms;
++core_param(cgfreeze_dbg_iter_ms, cgfreeze_dbg_iter_ms, uint, 0644);
++
+ #include <trace/events/cgroup.h>
+ 
+ /*
+@@ -205,6 +211,8 @@ static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze)
+ 		TRACE_CGROUP_PATH(unfreeze, cgrp);
+ 
+ 	css_task_iter_start(&cgrp->self, 0, &it);
++	if (cgfreeze_dbg_iter_ms)
++		msleep(cgfreeze_dbg_iter_ms);
+ 	while ((task = css_task_iter_next(&it))) {
+ 		/*
+ 		 * Ignore kernel threads here. Freezing cgroups containing
 
+--=-cgkf-review-1-=boundary
+Content-Type: text/x-shellscript; charset=us-ascii; name="cgroup-kill-freeze-repro.sh"
+Content-Disposition: attachment; filename="cgroup-kill-freeze-repro.sh"
+Content-Transfer-Encoding: 7bit
+
+#!/bin/bash
+#
+# Reproducers for two problems in "cgroup: don't hold cgroup_mutex for
+# cgroup.kill and cgroup.freeze":
+#
+#  1. A migration that fails before it commits makes the task walk of
+#     cgroup.kill and cgroup.freeze skip a task.
+#  2. A pid namespace init that moves itself during a cgroup.kill written
+#     from an ancestor pid namespace survives the kill.
+#
+# Needs a kernel with debug-delays.diff applied, cpuset enabled, and root.
+# Run it in a scratch VM. Each case has a control run that must behave.
+
+P=/sys/module/kernel/parameters
+CG=/run/cgtest
+mkdir -p $CG
+mount -t cgroup2 none $CG || exit 1
+
+alive() { [ -d /proc/$1 ] && ! grep -q '^State:.*Z' /proc/$1/status; }
+utime() { awk '{print $14}' /proc/$1/stat; }
+runs() {
+	local a=$(utime $1)
+	sleep 1
+	local b=$(utime $1)
+	[ "$b" -gt "$a" ] && echo "running" || echo "not running"
+}
+
+# D/e is a cgroup that every attach fails on with ENOSPC: its cpuset has no
+# effective CPUs because the sibling partition D/p took all of D's.
+echo +cpuset > $CG/cgroup.subtree_control
+mkdir $CG/D
+echo 0-1 > $CG/D/cpuset.cpus
+echo root > $CG/D/cpuset.cpus.partition
+echo +cpuset > $CG/D/cgroup.subtree_control
+mkdir $CG/D/p $CG/D/e
+echo 0-1 > $CG/D/p/cpuset.cpus
+echo root > $CG/D/p/cpuset.cpus.partition
+sleep 1000 &
+probe=$!
+if echo $probe > $CG/D/e/cgroup.procs 2>/dev/null; then
+	echo "SETUP: attaching to D/e did not fail, case 1 is void"
+fi
+kill -9 $probe
+
+echo "=== 1a. cgroup.kill, failed migration during the task walk"
+for with_mig in 0 1; do
+	mkdir -p $CG/S/x
+	sleep 1000 &
+	t=$!
+	echo $t > $CG/S/x/cgroup.procs
+	echo 2000 > $P/cgkill_dbg_iter_ms
+	echo 1 > $CG/S/cgroup.kill &
+	w=$!
+	sleep 3		# the walk of S is done, the iterator of S/x has started
+	[ $with_mig = 1 ] && echo $t > $CG/D/e/cgroup.procs 2>/dev/null
+	wait $w
+	echo 0 > $P/cgkill_dbg_iter_ms
+	sleep 0.5
+	if alive $t; then
+		echo "failed migration=$with_mig: task SURVIVED, S $(grep populated $CG/S/cgroup.events)"
+	else
+		echo "failed migration=$with_mig: task killed"
+	fi
+	kill -9 $t 2>/dev/null
+	sleep 0.3
+	rmdir $CG/S/x $CG/S
+done
+
+echo "=== 1b. cgroup.freeze, failed migration during the task walk"
+for with_mig in 0 1; do
+	mkdir -p $CG/G/x
+	bash -c 'while :; do :; done' &
+	t=$!
+	echo $t > $CG/G/x/cgroup.procs
+
+	echo 2000 > $P/cgfreeze_dbg_iter_ms
+	echo 1 > $CG/G/cgroup.freeze &
+	w=$!
+	sleep 3
+	[ $with_mig = 1 ] && echo $t > $CG/D/e/cgroup.procs 2>/dev/null
+	wait $w
+	echo 0 > $P/cgfreeze_dbg_iter_ms
+	sleep 5
+	echo "failed migration=$with_mig: freeze=$(cat $CG/G/cgroup.freeze), G $(grep frozen $CG/G/cgroup.events), task $(runs $t)"
+
+	# freeze it fully, then the same for the thaw
+	echo 0 > $CG/G/cgroup.freeze
+	sleep 0.5
+	echo 1 > $CG/G/cgroup.freeze
+	sleep 1
+	echo 2000 > $P/cgfreeze_dbg_iter_ms
+	echo 0 > $CG/G/cgroup.freeze &
+	w=$!
+	sleep 3
+	[ $with_mig = 1 ] && echo $t > $CG/D/e/cgroup.procs 2>/dev/null
+	wait $w
+	echo 0 > $P/cgfreeze_dbg_iter_ms
+	sleep 5
+	echo "failed migration=$with_mig: freeze=$(cat $CG/G/cgroup.freeze), G/x $(grep frozen $CG/G/x/cgroup.events), task $(runs $t)"
+
+	kill -9 $t 2>/dev/null
+	sleep 0.3
+	rmdir $CG/G/x $CG/G
+done
+
+echo "=== 2. cgroup.kill, pid namespace init moved during the kill"
+for mover in host init; do
+	mkdir -p $CG/C/a $CG/C/b
+	sleep 1000 &
+	echo $! > $CG/C/a/cgroup.procs
+	if [ $mover = init ]; then
+		( echo $BASHPID > $CG/C/b/cgroup.procs
+		  exec unshare -fp bash -c "sleep 4.5; echo 1 > $CG/C/a/cgroup.procs; sleep 1000; true" ) &
+	else
+		( echo $BASHPID > $CG/C/b/cgroup.procs
+		  exec unshare -fp bash -c "sleep 1000; true" ) &
+	fi
+	sleep 0.5
+	init=
+	for p in $(cat $CG/C/b/cgroup.procs); do
+		grep -q -P '^NSpid:\t\d+\t1$' /proc/$p/status && init=$p
+	done
+	# sleep after each cgroup of the walk: C, then C/a, then C/b
+	echo 3000 > $P/cgkill_dbg_cg_ms
+	echo 1 > $CG/C/cgroup.kill &
+	w=$!
+	if [ $mover = host ]; then
+		sleep 4
+		echo $init > $CG/C/a/cgroup.procs
+	fi
+	wait $w
+	echo 0 > $P/cgkill_dbg_cg_ms
+	sleep 0.5
+	if alive $init; then
+		echo "moved by $mover: init SURVIVED in $(cat /proc/$init/cgroup), C $(grep populated $CG/C/cgroup.events)"
+	else
+		echo "moved by $mover: init killed"
+	fi
+	echo 1 > $CG/C/cgroup.kill
+	sleep 0.5
+	rmdir $CG/C/a $CG/C/b $CG/C
+done
+
+--=-cgkf-review-1-=boundary--
