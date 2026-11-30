@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060110;
-	b=mvuDJelklIHdGOafCXWz86poZj3y1BcCNPIIn1KEQKD0RzFfKsuvcyuk+V4GIPYqGPqu
-	 7Y1TTvmpyf6txpJzhFzjFJJxxSBdXqkWUXfWIknpmP61kKrC4kCndb9mrl/+BrtzMtKqK
-	 hKmMmJ7H7yQM2ludGlF0P9/HZi9IulWOq/+dbOIOnnsX07unLoBVNm5ERqU1wd2SW8sb5
-	 l5ZnAxL++WGlS4PehppOIYmTRaDdRkX6rtohLbeDoyAdMlmaxmQnqUFUJwsupswMoXvAD
-	 gUgVOwNbj18C2S1AgW6bgkfxE3d2PtErLgHyeX92iqG7r9cjHBDaQKVQJzOkwF4WKdg==
+	t=1796060113;
+	b=hOm9SXNjsvf6WuUe5m/SM+Q+/adh5UnSPec/vFHXOIALiqnvGgndhw9RFn3jZLykqPSO
+	 +AYaolYn4/qsHera9btRtjsqSMICcHpSB5sLFPDUOG7xuz5Z62xnj2gYoP+9bFaQ1B6AP
+	 FVXadiqsqyECd0o7RcTLMy4/h7AVEijqs55vHajEKGDHIS2RY7HCEbJ4QyRr9Joq+NYGz
+	 Ix7Lfh/oKD0YVtdHAPlutUKYFE2xT1EK+wTx8yfqgiKHYO1U68jwOSQ9OnDVaZHjYRrxc
+	 iPQSAK1uNVnE3DEgTBKVyC+edNJVBzq8i2XI3K5Cv06mmNmGaX7no5bRbgdTx42anSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060113;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JI5Waw7/DBJOzedaq3/tzbkzyliyfv8bJhb/He+gPuA=;
-	b=zSdq8k4kVIKUZsR+MbtDyya6LjbL27u2egGX1M6AYQ9zHuxEneOSt7lcXYMT1wP4EaTa
-	 HWZUegNBerZkoetx0exyXHcde07d7VgiOSWk4/25YGA4yaKrnBIrhI7amLzFRwbuV4R2q
-	 6Z71MgkIZdk/bZrMW73+f7SCuY8bQsb0DxDc37Zv4XeJZHBlH6XwGGNF1xnF13fdcduRP
-	 0D0xC+7rrAiZrzVNj5Ui9hfxQhTMqrhsCf95fPNDrDP5qzYaFzjjFtaHnXXKqitkZyNJV
-	 uBbZR7o6WmskWv/dBD2RwIx29L/Dil3fLZNNaVmxejokh24yiv9drFzVMN13CM4a9og==
+	bh=82XkjXwNQd/v52rND+7jwhyCxoaOHdRbd9J3MEkxXo0=;
+	b=M0aGXqpnD3HnAYebdBY3dzb8jkr9YQ/cSYpUStfZ6p9/1L2G5vGdpQiSsvYGzfoXXt6t
+	 RUsFvrfLRw3URh8ncYCA0CDabyjLsilQn+JHR9pJYi31vrLBdYPcR+zrCSRuIqdDzoGua
+	 Yr0r27gQ+ArIMCCP3yFHa50WDfT3h+TACefhPu9PHeKPpD7L9wyrHNABbjHHP8JWvMkd8
+	 8edtaswz00YyNh2vGcCb1hHsE8wVclvvvR9V3f4laz2q6/dwcFSoQw0lG5zhee9YP+Oru
+	 3+ie4ELX6yGULia/lnW/uSD/5m1LJyGKMzY+b4lH/3N/K3bb9KzAjyl6NzxAyxRj5BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rc4XLDMC;
-	arc=none smtp.remote-ip=95.215.58.147
-Received: from mta1.migadu.com (out-147.mta1.migadu.com [95.215.58.147])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BwDXry5R;
+	arc=none smtp.remote-ip=95.215.58.152
+Received: from mta1.migadu.com (out-152.mta1.migadu.com [95.215.58.152])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44693606A334
-	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 17:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44693606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47BEC606A337
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 17:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47BEC606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rc4XLDMC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BwDXry5R
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pPFU0P2Rd8ijkpHpUVKzfZ3phwflJr1gsBxbZqnEZ7M=;
+DKIM-Signature: a=rsa-sha256; bh=hGbp1/bCLuGOaZWmHRht02IlWIvPYmFl4DPbgSqxcpA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796060107; v=1; x=1796664907;
- b=rc4XLDMCLWaS9DoxqQ125kh7i5iYnNTJ3Xyn1nXlU+v/6WOtZBPH/z+ft9vynJw90ryW277g
- /cYLL9WGZlYMkoNal1eLjcYJ2RkqUlRBj8Wfd4VGUK1UH/gtzma76b43LWISyKb3KxxF5dbc9y0
- 5DIVq5Xxprg/3KNO9wILVlLY=
+ t=1796060111; v=1; x=1796664911;
+ b=BwDXry5RBPWowBPWMdcreN7ZmHyTtgHSMtkpaOjPP/TbXdC0wATCwK3M8O/ULg87g8lvMaCl
+ uV8t75pjHDPQbno7SB9RM9W1A+kh2K7H0TM8K6IxbSEsfaNLxx0EdBg+1sPGqXQrGW4Dfe3t3Ij
+ rDgLuMRIPQl0YaExtPNq4Ewk=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fab6fb6718ea6070;
-	Mon, 30 Nov 2026 17:35:04 +0000
-X-Mizu-Trace-ID: fab6fb6718ea6070
+Received: by smtp.migadu.com with ESMTPS id 3404a2271a4bc3ea;
+	Mon, 30 Nov 2026 17:35:09 +0000
+X-Mizu-Trace-ID: 3404a2271a4bc3ea
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -65,9 +65,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 03/11] cgroup/freezer: check own tasks and descendants for the frozen state
-Date: Mon, 30 Nov 2026 09:34:17 -0800
-Message-ID: <20261130173425.4117363-4-shakeel.butt@linux.dev>
+Subject: [PATCH v2 04/11] cgroup/freezer: don't update the frozen state of removed cgroups
+Date: Mon, 30 Nov 2026 09:34:18 -0800
+Message-ID: <20261130173425.4117363-5-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
 References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
@@ -82,124 +82,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A cgroup with its own tasks and child cgroups can report frozen=1 while
-part of its subtree still runs. cgroup2 allows this layout in threaded
-cgroups, and in domain cgroups that don't enable a domain controller for
-their children.
+Since commit 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir
+until cgroup is depopulated"), rmdir can remove a cgroup while an exiting
+task is still linked to it. The task is unlinked later, in
+cgroup_task_dead(). This breaks the freezer counts:
 
-cgroup_update_frozen() only looks at the cgroup's own tasks, and
-cgroup_propagate_frozen() only looks at its descendants. So a parent can
-become frozen when only one of the two is frozen. The wrong state can also
-stay after a thaw: cgroup_do_freeze() skips the update while a descendant
-is unfrozen, and a stopped task is not woken to fix it.
+ - rmdir takes the cgroup out of the ancestors' nr_frozen_descendants only
+   if it is frozen, and a cgroup with an exiting task is not. When the task
+   is unlinked, cgroup_update_frozen() marks the dead cgroup frozen and
+   counts it again in every ancestor. The count stays one too high, so a
+   freezing ancestor reports frozen=1 too early or never.
 
-Use one test everywhere: CGRP_FREEZE is set, all own tasks are frozen and
-all descendants are frozen. Merge cgroup_propagate_frozen() into
-cgroup_update_frozen() and always call it from cgroup_do_freeze().
+ - If the removed cgroup was the parent's last unfrozen descendant, the
+   parent is not checked again and stays at frozen=0.
 
-Reproduced in a VM with a task stuck in D state, writing to an fsfreeze'd
-filesystem. With the stuck task in the child or in the parent, the parent
-reported frozen=1. With a stopped task moved into the parent, the parent
-still reported frozen=1 after the thaw. With this patch it reports
-frozen=0 in all three cases.
+Clear CSS_ONLINE, fix the ancestors' counts and check the parent again in
+one css_set_lock section, and make cgroup_update_frozen() skip dead
+cgroups. cgroup_is_dead() can now run with only css_set_lock held, while
+other bits of the same flags word change under cgroup_mutex, so use
+READ_ONCE() and WRITE_ONCE() for CSS_ONLINE.
 
-Fixes: 76f969e8948d ("cgroup: cgroup v2 freezer")
-Cc: stable@vger.kernel.org # v5.2+
+The parent's check needs the frozen state to cover descendants, so a
+backport needs "cgroup/freezer: check own tasks and descendants for the
+frozen state" first.
+
+Reproduced in a VM: freeze G/P, kill the only task in G/P/C while its exit
+is held on an fsfreeze'd filesystem, remove G/P/C, and let the task finish.
+G/P, empty and freezing, reports frozen=0, and a later freeze of G never
+completes. This patch fixes both.
+
+Fixes: 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir until cgroup is depopulated")
+Cc: stable@vger.kernel.org # v7.0+, needs "cgroup/freezer: check own tasks and descendants for the frozen state"
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- kernel/cgroup/freezer.c | 63 ++++++++++++++++-------------------------
- 1 file changed, 24 insertions(+), 39 deletions(-)
+ include/linux/cgroup.h  |  2 +-
+ kernel/cgroup/cgroup.c  | 33 +++++++++++++++++++--------------
+ kernel/cgroup/freezer.c |  8 ++++++++
+ 3 files changed, 28 insertions(+), 15 deletions(-)
 
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index f3c65991acac..7279613d6804 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -462,7 +462,7 @@ static inline bool css_is_self(struct cgroup_subsys_state *css)
+ 
+ static inline bool cgroup_is_dead(const struct cgroup *cgrp)
+ {
+-	return !(cgrp->self.flags & CSS_ONLINE);
++	return !(READ_ONCE(cgrp->self.flags) & CSS_ONLINE);
+ }
+ 
+ static inline void cgroup_get(struct cgroup *cgrp)
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 0fcd2c1b0da9..3972cf413797 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -6426,25 +6426,17 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
+ 	 * further task migration and child creation by disabling
+ 	 * cgroup_kn_lock_live().  The latter makes the csets ignored by
+ 	 * the migration path.
++	 *
++	 * Exiting tasks can stay linked to @cgrp until cgroup_task_dead().
++	 * Take @cgrp out of its ancestors' descendant counts in the same
++	 * css_set_lock section, so that cgroup_update_frozen() for those
++	 * tasks sees @cgrp dead and leaves the counts alone.
+ 	 */
+-	cgrp->self.flags &= ~CSS_ONLINE;
+-
+ 	spin_lock_irq(&css_set_lock);
++	WRITE_ONCE(cgrp->self.flags, cgrp->self.flags & ~CSS_ONLINE);
+ 	list_for_each_entry(link, &cgrp->cset_links, cset_link)
+ 		link->cset->dead = true;
+-	spin_unlock_irq(&css_set_lock);
+-
+-	for_each_css(css, ssid, cgrp)
+-		kill_css_sync(css);
+-
+-	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
+-	css_clear_dir(&cgrp->self);
+-	kernfs_remove(cgrp->kn);
+-
+-	if (cgroup_is_threaded(cgrp))
+-		parent->nr_threaded_children--;
+ 
+-	spin_lock_irq(&css_set_lock);
+ 	for (tcgrp = parent; tcgrp; tcgrp = cgroup_parent(tcgrp)) {
+ 		tcgrp->nr_descendants--;
+ 		tcgrp->nr_dying_descendants++;
+@@ -6455,8 +6447,21 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
+ 		if (test_bit(CGRP_FROZEN, &cgrp->flags))
+ 			tcgrp->freezer.nr_frozen_descendants--;
+ 	}
++
++	/* @cgrp may have been the last unfrozen descendant of a freezing parent */
++	cgroup_update_frozen(parent);
+ 	spin_unlock_irq(&css_set_lock);
+ 
++	for_each_css(css, ssid, cgrp)
++		kill_css_sync(css);
++
++	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
++	css_clear_dir(&cgrp->self);
++	kernfs_remove(cgrp->kn);
++
++	if (cgroup_is_threaded(cgrp))
++		parent->nr_threaded_children--;
++
+ 	cgroup1_check_for_release(parent);
+ 
+ 	ret = blocking_notifier_call_chain(&cgroup_lifetime_notifier,
 diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 35112d62318a..6ecb42084ecc 100644
+index 6ecb42084ecc..a85f8897ffa2 100644
 --- a/kernel/cgroup/freezer.c
 +++ b/kernel/cgroup/freezer.c
-@@ -28,53 +28,39 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
- }
+@@ -53,6 +53,14 @@ void cgroup_update_frozen(struct cgroup *cgrp)
  
- /*
-- * Propagate the cgroup frozen state upwards by the cgroup tree.
-+ * A cgroup is frozen when it has to be frozen (CGRP_FREEZE bit set), all of
-+ * its own tasks are frozen and/or stopped, and all of its descendants are
-+ * frozen.  A non-leaf cgroup can have tasks of its own: threaded cgroups always
-+ * can, and domain cgroups can while no domain controller is enabled in their
-+ * subtree_control.
-  */
--static void cgroup_propagate_frozen(struct cgroup *cgrp, bool frozen)
-+static bool cgroup_frozen_state(struct cgroup *cgrp)
- {
--	int desc = 1;
--
--	/*
--	 * If the new state is frozen, some freezing ancestor cgroups may change
--	 * their state too, depending on if all their descendants are frozen.
--	 *
--	 * Otherwise, all ancestor cgroups are forced into the non-frozen state.
--	 */
--	while ((cgrp = cgroup_parent(cgrp))) {
--		if (frozen) {
--			cgrp->freezer.nr_frozen_descendants += desc;
--			if (!test_bit(CGRP_FREEZE, &cgrp->flags) ||
--			    (cgrp->freezer.nr_frozen_descendants !=
--			    cgrp->nr_descendants))
--				continue;
--		} else {
--			cgrp->freezer.nr_frozen_descendants -= desc;
--		}
--
--		if (cgroup_update_frozen_flag(cgrp, frozen))
--			desc++;
--	}
-+	/* __cgroup_task_count() walks the css_sets, test it last */
-+	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
-+	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
-+	       cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
- }
+ 	lockdep_assert_held(&css_set_lock);
  
- /*
-- * Revisit the cgroup frozen state.
-- * Checks if the cgroup is really frozen and perform all state transitions.
-+ * Revisit the frozen state of @cgrp and propagate a change to the ancestors.
-+ * delta counts the cgroups below the one being looked at whose frozen state
-+ * changed in this update, negative if they were unfrozen.
-  */
- void cgroup_update_frozen(struct cgroup *cgrp)
- {
--	bool frozen;
-+	int delta = 0;
- 
--	/*
--	 * If the cgroup has to be frozen (CGRP_FREEZE bit set),
--	 * and all tasks are frozen and/or stopped, let's consider
--	 * the cgroup frozen. Otherwise it's not frozen.
--	 */
--	frozen = test_bit(CGRP_FREEZE, &cgrp->flags) &&
--		cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
-+	lockdep_assert_held(&css_set_lock);
++	/*
++	 * An exiting task can stay linked to a cgroup after rmdir.
++	 * cgroup_destroy_locked() took the cgroup out of its ancestors' counts
++	 * when it cleared CSS_ONLINE.  Leave its state alone from then on.
++	 */
++	if (cgroup_is_dead(cgrp))
++		return;
 +
-+	do {
-+		bool frozen;
- 
--	/* If flags is updated, update the state of ancestor cgroups. */
--	if (cgroup_update_frozen_flag(cgrp, frozen))
--		cgroup_propagate_frozen(cgrp, frozen);
-+		cgrp->freezer.nr_frozen_descendants += delta;
-+		frozen = cgroup_frozen_state(cgrp);
-+		if (cgroup_update_frozen_flag(cgrp, frozen))
-+			delta += frozen ? 1 : -1;
-+	} while (delta && (cgrp = cgroup_parent(cgrp)));
- }
- 
- /*
-@@ -210,8 +196,7 @@ static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze, u64 ts_nsec)
- 	 * and cgroups which descendants are already in the desired state.
- 	 */
- 	spin_lock_irq(&css_set_lock);
--	if (cgrp->nr_descendants == cgrp->freezer.nr_frozen_descendants)
--		cgroup_update_frozen(cgrp);
-+	cgroup_update_frozen(cgrp);
- 	spin_unlock_irq(&css_set_lock);
- }
+ 	do {
+ 		bool frozen;
  
 -- 
 2.53.1-Meta
