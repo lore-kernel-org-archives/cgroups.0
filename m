@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796041589;
-	b=On7NKJRGe15yNqNyrS8Zt3ihphxOkD3Nuk5pLRNub+/evEhc8LE+Dcz9tw7LbfAK59Zq
-	 aVHbMZ0SKApUBNKkG+zWHsux0SP50k5y3OQaqfwWUAE7dfm6TKrdv9X5OCUQ8X28h+vlw
-	 ixtqsQ0DgPvrkAag26mNS/zrt8P0l7U/NYxFLHRuYh2phVz2tIS+vlgz7DgcYwLMaM6fP
-	 e+ANcyBkAifwSb3oT8z3yI4UdOgb6V9FGu+xfcM5O+L6pta2B7wmOpJLoN06LuJXck1CI
-	 ALOjJv7Wwjp2AbbPv0L2I4kaGEFouIJtD4ksoJRxIMgsUB3FvD+B4oh4CrfdDNpM1aQ==
+	t=1796042072;
+	b=Kac04r3HBCpiWebrO9kDVpATyP0NIX3bFrjY/hcTt/xyT5lEqkrG2LMRu1vGa13jd8O4
+	 WHhpnEeNz425bdKGLUObx73YmY546o0jeYbVhM4ukysnb9JnIsc8RivFvBcRENRt4WmEG
+	 t8Ne9M+iMJhq2e3W9cEkF7kHGsLNiZp/hnHbTWD+6kpkCyZsxCJAFlQGpP8sYt2tB8/k6
+	 ubeIwIg8e/DnBSZgieAiIL1gNkrs6zKM0XHb+Y8rvhq9CIk5SAjbcwwT98D/jXJVzBnT9
+	 QR5vPpYuRHnyMUcIiP9K5wpmBBn+RBg0ml+pt3SyRzaqLPHQx1zwTwSfVIRla/0Y/rA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
-	b=MdeQ0fwp+pGy323E8BhNnPaK86FF/+h3E/gfraPIGZX1Zth77HNNSQ4af1h/YB+BXfqP
-	 PArcKVLCegmC2/wYTDuFSr2melHLXiBXkPzk0zgDPImgb52zZCCHWL2tgFbFeijKvmZ6h
-	 j1GLUvxkpFsQo03V1gCuRnHW6fsxDNVMO9g4NUQyD4kZfPgrOO3j7sWQT95w9v7L33o5m
-	 pF+Ao/5+tLGIJJ/ARqHHXfrX5Cw/eXIVT++wiDen4NTCw/pqMbFetCOfJ7K91oIEBmnb3
-	 8p83vKC8LA6c17/UwUqjuW1WPwDS4K1ZKvJEb/iwa5PIECQlhdBSpAAhaWbfeLzlYrw==
+	bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
+	b=hLkeFGOIAjmiscPKvl/2IuAwrk/l3FKsH0ONblIZKSMBWO8f43/XI+m48GMynv1yN/XP
+	 7oOJhAxYpeWswSWypJKbH64SQHOknjaTNRoZ1yk4EtNmrsxwNF/f7dG5fiSnckTo/WrvP
+	 XCnJquPqw5EImzlcLznNCTFMaoEhEEqc1gd5wyI5iFwXqb1Vo778qvLfiyach0Q74xAA5
+	 DB3QlG1vaRhPB8e04HUCc0xOhxK13/0VKnXjzNMoffEJypUI+bepBuvofznip714TQkTF
+	 ihZQL8RNdSu9BvrL1ylyo0Y9Ze3XOWMX49dtG3zjncROqlYBw3RK8gzbVoxR8m7vuCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jEtNYthQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CPCiVpKO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9923A606A329
-	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 12:26:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9923A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E4B606A32E
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 12:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E4B606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jEtNYthQ
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so85070595e9.3
-        for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 04:26:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796041587; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CPCiVpKO
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so86576335e9.1
+        for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 04:34:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796042071; cv=none;
         d=google.com; s=arc-20260327;
-        b=nQU6+oPsc02gUxWe8/MzQK06oh6ICo/oh1q3jN7E7xk6emExZOKmzd+/GPTDPw8Zdl
-         rvpw0xNzOGQLeYojQuzFWveHcYRPO5LbXlv6KekM0pHIa3nHMoTFan5EggSy77mpQNtW
-         s6tK3DUT0k1fSQ2/k8Og6dD6Hb2TdXA53AT50+TO4D2fnofP+1wZM4VBFQB0mYHHk9s1
-         lRIN89E1GPD7XF80gIqGkjMB8WyA6G/bsns4wFhReVSt+FHK8ilU1s9RBBqp2PNkz26m
-         4NR2w1GvxQbydRTkrZJLRRrTyfiSiv+QsbWAidE6RaKG2aerqyYEzogJtZh0jOsA8LOk
-         4+Jw==
+        b=pSPvgslLLz4TB4MjqJd7QQlLmxxsQchl5fpqiEQED9w0m/MPzON5e3iDCBpClpUVR2
+         j3JjjMvsrs9OEF/ygsr/6DE18/T15KwdINHh48xyr+kD/uhLugfKmc+SfBNIHR97uRAN
+         1y423c/HpIAtJwniKpsGxE0D7fJ0d2SSTJ4UsMO7RyWcQsGAO4XjO9j4vPOvQJx/2PZ/
+         nLKWqRGU4PYSkFvchxgOF8fv/MEYO7Ee/uT7C3RZ9iiwx/xIXUr4hd/7tWLm5adzGoxN
+         ef5OnGdS0hAcwXwXbcDX6jzWErDL+4c72myJdoIYS4d8TCk4E+5RNRCfFFLbQm8YOk5e
+         Bp0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
-        fh=X303JmURgKzbZmUithhuAGG5SOI/FLC9rxjLYy+wqfg=;
-        b=cmQzUZPzDg2Ppt4zTLuZiL7222sV0vSrFaFB++Fs5hkbBzvqTzqLHpdwXGbTS3AfEs
-         xWUcHCsAH2CqoR8RLYAXQSct6dXXLyTXk+hPoxuWGBT2ZbbELn/9OeA8NHcZhJkRnwV+
-         kWVzVNjRWN86vbVC9I2ptTUHGudqOa5iOp8S34DU/9TYBUOBr7m8qBYA+vX3Zssz50/q
-         IQFYu37Q45FTkHZQJoQcXrI6JNorpNazK7P+GDIw/CrNSeD4pEmWWn6tsbRxM1D+JwyE
-         WCdmLOV77hB+W815EgI2OyHNkhqAGgGn+3Dv4pPd+RYVuFK9ZFGxCH98SpNdkVUJpW5J
-         BRWg==;
+        bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
+        fh=sFWGKB2ra395Lr/+ECHLz5zBcHrqB/9UowVaipcQPok=;
+        b=dpdY+WeU8o64nXw/455jN+sbmTPHZ/l9f9sZEiFQet4lLnsKVztGvwaWaG/uZVc68Z
+         gDUux3t/GptdTeCCLKESc0KAiS8DIUCwplLIA20A//nfkuHcrS877OsDx+Mhcbnymho7
+         B1cKYOlIhD2XC+JYeHI1/yVzzg46mmvJl/372yirkgxIG476EgUJfe/tZdoYaP+CZSNU
+         k5chw9PQ87T6bPpSFcuAj/0K58ku12sr9Doi9IJ/DmAkLWWm+c6cULYKs38PX8r1ycvm
+         Vk1R9bnh5XMyNiak7ZvI15LsTmst13wDZxDk34w+mhC/izTzmTZXpZDzJo+0lVjoIhhm
+         cisA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796041587; x=1796646387; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796042071; x=1796646871; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
-        b=jEtNYthQlUFwZqqUn4825AGAwIiVP2UnCaB6L6WrwHo9zCYW+lI8h04io2IbBrfikm
-         zv7SxCJ/fE044jnwL+K5UpgE/rUpT8tBTsIveEgvflkabLtkoIZv57czF5IofSbnz4ZS
-         iG83XvgMZEogH8Hpf6Fpq+tS5psArKMyM6MpFJsCwH+pFGPGHlgdlxrH2RsMefcL2Qjq
-         PcWSWEGHPQfFE1OlDYOCCuFhGtbMvsSKkXWZIV1ur3Zzg/cWpTxW/9L1kjGAOELoRHXx
-         mDDPg274uOZ2uOs2I2GWCh61t38vM1kJVLu/+VczTYFJtrX8o4P0+GVpUJpjrIkE1Jga
-         +NCw==
+        bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
+        b=CPCiVpKOTYV9W/YOepRFDWAMV//w8JBovYryUpl9X/b9ZlYl1i5mZll/7LzM7BFL/l
+         u58UHGZaf5cVq54sYn+CesFo3IBPFgSrGg24Rwee5cqa3M+yVsvT2pNRHpndQmB4WNM1
+         S5QGrkRvA0tnaO5axKUoisSiCz5a0IXJ+wBmjSySUdk3LOE0RFfzd8AEKK/9SedGacbE
+         HDzrg4fBHpx4m+HM3lED8s6pvO9ZahQ8tCQ/p5FWbPp2SF37OI/2N++AXSwpUiJRS1w6
+         17iB6ekmcvVU6j76KqGFfFy48X0RA9TrK8WyEnepEN4vhec0p+sV4TF4RP9YvvX4b7Yn
+         uVJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796041587; x=1796646387;
+        d=1e100.net; s=20260707; t=1796042071; x=1796646871;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6XhfSs/dFL4395imBk4YwENzOA1FDVRFW4wb+onuz/s=;
-        b=F75dkFYF9Put9nyrV2oVvwkJ8e4o7rZYu7K7lukG4XZ8M6tpc0lm4oP0699CacGfGe
-         9jNHL2gzfmFc+nrEIzZEafSdk7XhkgFrfpgNHeEsYPyxJkSFCfH+Biw1Gdy75icNOSaI
-         ZeWJ1rKOz1WAqEsrETco3xTj9VvYtevsBcGB4nb52djHnlhmB20ODfKscNGuRvE7G15/
-         2YhNC/G3sI6yMSbWIB9MV0GEOA41BK+0bfywAhGmma7+kcMjKo/gW6dEOx4CkNg+Lgvh
-         zD71iiJQpM5Jy7aWrX7RYBx6vVoEQQZeNmVSSYW6gFfPOKETpy/vGxBGOX2IKeq92pDV
-         BvjA==
-X-Forwarded-Encrypted: i=1; AL+hErEbXzPvwYN8MvOGf4ZMt/zUtiXjtuBiWT99jzkU1CMDfIbu4Udgsplez+Ygxaowrxer6ytWWqnF@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zEOHAyZ2iY5dpKSQGm337pmxdAaHIHb9AhfxisEtU9nO6LAeo
-	75PTuw/hfhReIV4NenVDwMmxc1QLbQIZhuslgGiW8xQa/4XiNhFH9lt02WEAVXwa9HguV2jSGdw
-	szDXjU1Wp+ej8H0b1ngmgfsftsnaQGjE=
-X-Gm-Gg: AZFdTZc4aOiivQ1BerENKVy4uKiqL80a4+QatY7GbfAKxQt7d2jDG0qP5799iMqcVlF
-	z6QqvxX96Trusyy1SIXP0bWXJFkQrX2BPucuYEXilsVT9nshNdvskm/IwD93Z0dukG9jQLyA36F
-	QYFzeUjs/gyyz6izWxm3BibghxSWTx+S44UkYEZiYriiQQMqTrlhUOfmdteYh3aqfpA6LQjnzhD
-	nMP+4jfSQX7n8lWXHcXaBwfrga+3OyZaEGvsXP6kyucsE4L++y74xZuORcBD2H23io821I3Hwr2
-	+wk2z4tACDy2Mxusw0qDPF1unHqozFFoTw3lrMwHgXupZ+fWm5mySIGnNBvzeZQqNprhTOsjsH/
-	BBfwCe9jDHRUWxzYeaEE0QVHqxlMILllME4mZ6xQ5TLb2yMNJNArFqdaA8njP2ubtGo9ZpNrTGV
-	XvdZbMm4HlLhPXy+SoVdVH5RpDvK10GIj2EkrzFR4HUs7yEGMyuN0G
-X-Received: by 2002:a05:600c:4e48:b0:4bb:c507:3d74 with SMTP id
- 5b1f17b1804b1-4bbc5073e19mr54482065e9.30.1796041586685; Mon, 30 Nov 2026
- 04:26:26 -0800 (PST)
+        bh=MsOl4LqrqtYbbt1ycjycxOCQitHRWcCqidNTjXehg10=;
+        b=QSgiMFLHT3L6a7HVkBseml0kgpUaHhbbo/SuN7B6EEFEcxpJqCli1EDdY3P/KwTB4X
+         C2SLKOLWl0er0N5UNsgS2dDUWlmZsYwjM6E7es/+TCaS3m/V1Y6GCYS2eIfs+I4h+79Y
+         vl3xbndL/dgM4t9+q8i2lOiY7cmDuCN0A/t7n8DuvQXeUcCvpLlEtQZCR62W93qo1+8y
+         YduOmExsA13UxQuTSmMMfxFplQoDCULi8O/+aVVjtCsF4FBYWaHVS3PCFhJmKKzx6Bc1
+         L4krSaxlc57GzqwzlQOuyH1EOBYxn93uI0jR+w+YP1l1/svTv2lgVurvlnzZk9+E4pO7
+         jRng==
+X-Forwarded-Encrypted: i=1; AL+hErEGvzHHVhkQcjamRNKgkNhs+XmroAywq1sHve1+UL4ToxZ01I0BeLYaleyXHD5YdGyLxYBvGwAM@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cXb2OdSJ6unPwAvzhnrok0DBpQR5Kmjbcr6f/Lq3cq2xO358u
+	zHXLTFSq65civVY8EXMLfqwCg2y15nf8C1rx5rfQJ1ZFshbo+wZn8Dy5IVtxNPdcBNqXuTeOq8K
+	WzSsV0PhvwB84osvc5IaRgblkoq7TGfo=
+X-Gm-Gg: AZFdTZczNWD9Y57TF51HZm71BeMeKDKFH6I18yf+XFtil3via8Z/OqTRMUZiY/GG0I0
+	tnyx677/rdwgqt4fM/gNXHlJbU8W4EuCew+oUg5P1QL+bqHLZF+a30o5Az3Mj02/i/Yag34jNxu
+	/ZO3H8ZK8rezOfNsUcFJNRvaaRoKbkNJSUfJBqhuw1O2JCQdSG+tOuKpAP5WGMOiA+f0KS2fX5H
+	eCYISDwTRpBhcXvgnqGlCypnxG16tIJmqEiphcOlLBEpN0/f8Hqj0UGggPk79sTgljUTqturVbu
+	xQRqc4sAJFRWm2a0DIMi7B2jwtdub3sTUvNDOUv64df4B/UUrs+MAT9ppYNhPJSFFEAx69JbG+y
+	dx4SS9YwnoN/KXdy3IwJKu9VPncoypOwplgfaExChuuBJwFLmxran98B4HJY3/TNaQ5F0QeKXQv
+	g1cRA3kReNCCy54ICpaEHk1YHkksxIsCHGoeXfXb98Dt4J9MjnNc5iyCP9ITR1Zh0Js6zrB/a/3
+	0I=
+X-Received: by 2002:a05:600c:64c6:b0:4bb:6a75:d04f with SMTP id
+ 5b1f17b1804b1-4bb88807d96mr638718205e9.8.1796042070524; Mon, 30 Nov 2026
+ 04:34:30 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -106,12 +107,13 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com> <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
-In-Reply-To: <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
+ <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
+ <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com> <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
+In-Reply-To: <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
 From: Nhat Pham <nphamcs@gmail.com>
-Date: Mon, 30 Nov 2026 05:26:13 -0700
-X-Gm-Features: Aa3M54qJCkmLK0C6hI3JjneNRVkUCDy3Z27Qn12-aMjC5nyFJ79O-MUZOyq2dTk
-Message-ID: <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
+Date: Mon, 30 Nov 2026 05:34:18 -0700
+X-Gm-Features: Aa3M54pOHMEaPFNi87v3n-LiMcjQpIuVhpYY_iveN19JBgbfKo2MvBtAr8fQgrw
+Message-ID: <CAKEwX=MzMm2sh=PQO29vA-jCE07TPA8-Gv57L4=T5zAykoG45w@mail.gmail.com>
 Subject: Re: Virtual Swap Sync
 To: Kairui Song <ryncsn@gmail.com>
 Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, 
@@ -136,109 +138,26 @@ Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Johannes Weiner <hannes@cmpxch
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 9:40=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
-e:
+On Mon, Nov 30, 2026 at 5:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote=
+:
 >
-> On Sun, Nov 22, 2026 at 11:32=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wr=
-ote:
-> >
-> > On Thu, Nov 5, 2026 at 2:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wr=
-ote:
-> > >
-> > > Hi folks,
-> > >
-> >
-> > Hi folks - thanks everyone for attending. :)
-> >
-> > I summarized the points we discussed below - please let me know if I
-> > missed anything or misunderstood a point.
-> >
-> > * Control interface: Google is interested in a knob to cease zswapping
-> > (which already exists and will still work in vswap world). Kairui has
-> > a use case for remapping all swapped-out pages.
-> >
-> > Vswap currently bypassed when zswap is off; per-cgroup selection could
-> > be added as concrete use case arises (for e.g migration/compaction).
-> >
-> > David objected that a virtual swap abstraction should not carry a
-> > swapoff interface per se. Folks also asked whether making vswap a
-> > mandatory layer would make the implementation cleaner (Nhat will
-> > explore this direction and follow up on this).
-> >
-> > * Virtual space sizing: We discussed using vm.overcommit_ratio and
-> > vm.overcommit_memory to limit the host's logical memory footprint. The
-> > exact sizing formula is still unclear - Nhat will follow up with
-> > Kairui on whether it is acceptable.
-> >
-> > (Kairui, if possible, can you respond here for your exact use case? Do
-> > you want to limit physical memory usage, or virtual? My understanding
-> > is you want to gate physical + swap, which would be closer to the
-> > latter).
->
-> Hi, Sorry for the a bit late response, got too busy with many other
-> things recently...
->
-> For this part, it's a bit tricky, it's the logical / virtual part,
-> basically like memsw but without cgroups. We need one host-global size
-> for the logical footprint, enforced by the OOM killer, I think it will
-> be easier to understand with the usage described below:
->
-> Lightweight VMs are very common and we have a similar situation, and
-> nowadays they are increasingly even more popular for AI agent
-> sandboxes. Basically, these VMs run without components like user
-> space oom killer or cgroup layouts inside.
->
-> In one of our use cases, we give the workload a fixed logical
-> footprint, e.g. on a 2G VM with 2G zram, so memset(region, 0xff, 4G)
-> will work, memset(region, 0xff, 4G + 2M) will OOM (NOTE, it's not
-> about same filled pages, just to demonstrate the usage, non same
-> filled pages with high compression rate are also very common. And yeah
-> it can't actually hold 4G that way but you know what I mean ;-) ).
->
-> The underlying memory can be compressed or swapped. That's fine.
-> However, letting the app use a much larger logical memory size would
-> cause unexpected CPU time overcommitment or hangs. And leaking apps
-> (especially nowadays with AI agents :P) are very common too. We do
-> want to kill them.
->
-> With cgroup v1 we have memsw. With lightweight VMs + zram, we set the
-> zram size + RAM size to a reasonable size to limit logical usage.
-> memory.swap.max stops being a logical limit anyway since vswap entries
-> aren't counted there. Alternative solutions like, reclaiming memory on
-> the host side, is not always doable, e.g., some hypervisors force
-> hugetlb, or we simply have no control on that side for some platform.
->
-> Problem with overcommit_ratio is that it is limiting the mmap size,
-> not memset size. xswap provided a size option here.
+> I think swap sizing is still the wrong interface for this. IMHO, it's
+> a crude emulation, with some downsides:
 
-Ah I see. It's logical footprint, but enforced on an allocation/used
-basis rather than mapping (i.e address space reservation, which
-existing vm.overcommit modes regulate).
-
-I think swap sizing is still the wrong interface for this. IMHO, it's
-a crude emulation, with some downsides:
-
-Say the desired logical memory limit is 4GB. We have 2GB of physical
-memory limit, so we emulate that by setting swap size to 2GB. Now say
-I have a hot file cache of 1GB, and 3GB of cold anon. That should be
-allowed, but you'd thrash prematurely or OOM because you can only
-offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
-1GB of file cache does not fit in that 2GB limit. If we can just
-compressed a bit more all would be good, but this requires knowing
-apriori compression ratio to properly set this limit right.
-
-It also limits the offloading potential of the system. On a system
-that relies on proactive guest-side reclaim to overcommit VMs, we
-could have offloaded 3GB, but instead had to stop at 2. This adds up.
-
-Unironically host-wide memsw is correct semantics here: physical
-memory usage + anon offloaded ("swap"), but irregardless of split. I
-think this calls for a new interface. If we're going to design
-interfaces, why not go for the right one?
+I read that again, and it seems like I'm using limit a bit too
+liberally. Let me clarify a bit:
 
 >
-> I really want to know more about the Android case here too, does
-> Android set a limited zram size for a similar reason?
+> Say the desired logical memory limit is 4GB. We have 2GB of physical
+> memory limit, so we emulate that by setting swap size to 2GB. Now say
+> I have a hot file cache of 1GB, and 3GB of cold anon. That should be
+> allowed, but you'd thrash prematurely or OOM because you can only
+> offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
+> 1GB of file cache does not fit in that 2GB limit. If we can just
 
-Zram just presents itself like a physical swapfile, so I don't think
-there's even an option to make it unlimited?
+limit here being physical memory capacity of the VM.
+
+> compressed a bit more all would be good, but this requires knowing
+> apriori compression ratio to properly set this limit right.
+
+limit here being the swapfile size.
