@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.83.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990376;
-	b=5LLDdfHbzxrPTP66/DmdvweURrf6HtF5Wwq/wW47mCBwkde2V3rInLuc+suPWH8Wi1Ij
-	 59Pp2RL98ZA9Y7c3ErCh0jBzqi2HR9IlkqlHLJpTP9iBShcwyOIyKgkJiP2wrl438EenO
-	 sHTlEDruVf1SYSRcxgcxbhUUuGGVJnJvYAJROPT2HKa0PunaXmWn+sc8AE4/GMSAE7gzA
-	 +A/34UN7RC62wq1bUPCVxjj7szWyERno3ZfdpxHOtAdxZu84htozvKmprOxrQRr0OgPch
-	 XGxerVhewAoXJaKlMQreXldHv0XEa7Ra/qBsOVusfJPQgq1L4npqBeMskOFlzJGEbBA==
+	t=1796003635;
+	b=e744Ip6F5YJGWLZQyW0ZzwLnyVfV8xT0jGVlxfenLKkt1NqhEjCo1DwoJmMrVhsKQiXd
+	 v8qw35CjdPtfWeXnXg6pCJTQAVmHqaUrE85HoeRWxj6VAytce22LpYQlaQOIckgQsK3lY
+	 Cs46WwnNzTw3v/q5gbbwI5iDrkdsA6YuGBauD36Gsl3zInv+rUeqNzOHuiO+TuUZS88oW
+	 KN8I2onfVAE4a1XBzGIAI9UgP9QB5aFuNoDmFUvczVpQraC9/chHhwIwpsBSJa0IHZ5gr
+	 b2EAmPRJm2MGxvU/VrEN1JtBOJdXX2u7oOihR/769BisRQvQV6Pe+uAULdhmLdw7tiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990376;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2py5Grriz8RKgUnBY+fkVBBh4YEi9cu14eJThwGtTDo=;
-	b=4AsX2Hlg37YGFzXA8IfFi3O+7bF8Qtle3tk4pP18FGuOAqy3OSUnZXlhbNbX0UmReKg5
-	 F0YXv/ujLJHQvweJmJgae/ctQBm4DXEMS4F7pRWfZ3cTti2vrmPpFojL/s1IUIYxxgH4G
-	 5zwnWlKzBhCVrrmMBxd/C9mk0y4B6ljlGc/T/t1RhiG4pfsI3SQW+KDcjzzT9I947XYPd
-	 mCpwZCnZPBPG5N3KtXaw3PVo9Vc8JP11LQPghIGclSlGQ3JXTg4EEvKGL0KLBEsWn7Qho
-	 fCK2TFNtJdqjBc05GRqd3k7KA9G8fqJcdbFMqv5YiMztTeUfEIKN1ZmklpdSjTekLpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003635;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d0VOfFtR4xDz+wzIceKC/NUyQQYHIwfrof5sgjTXHUs=;
+	b=RedNCGbLHO2+GhjNcS1SVNkObVH/nfqVvsk70ukIyVYvqoOq+wfauwMa7hg9Cyl2kCq6
+	 wR1bAqazvP5R5vFahMC1Vailt3bqigpcKp1IXJ1PFPgORLcDAWai/5FZtCuLKUTROL8Km
+	 0G7MT3wxOabAkn962QsYScBDLtQ6jcpmUMjlvW35BRyM3ZRylmYV7EBzgPlO1WIXfTXWk
+	 OjLpz2X6mgSjZYV4NZXN4Ed9cLY1lFZHKDxsqnIY7uSCNm7CglmOs5wcoYR62d6flL0kj
+	 FEODKsjfFVDnXpavpuGPMPWZ45W0yW3YKZpvJMxQat+jHGtZnB7wt3V/CLwj9poKiFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmwkdqnF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hitachi.com;
+	spf=pass smtp.mailfrom=hitachi.com;
+	dkim=pass header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=hAR4+kXN;
+	arc=none smtp.remote-ip=207.54.83.18
+Received: from esa.hc514-86.ap.iphmx.com (esa.hc514-86.ap.iphmx.com [207.54.83.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3031E606A31C
-	for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 22:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF2F606A325
+	for <cgroups@vger.kernel.org>; Mon, 30 Nov 2026 01:53:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF2F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hitachi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitachi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmwkdqnF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B224F1F0089B
-	for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 22:12:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795990375;
-	bh=2py5Grriz8RKgUnBY+fkVBBh4YEi9cu14eJThwGtTDo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dmwkdqnFrjVWWkQU34zyB3mg/9AIXO42dZjtJootEW8yWJgLVTZl+9OHmv6puYqUp
-	 L4Wgk7eNP9BiQrB7TzmLa0fQkGvhmXOgG2M8rTUvr++Q+LLW7lpmmfwkE8T8Vj/i5N
-	 oWlBehthzBGieMxgzqApvgwo0ckrjc76IHQL/9EvePrBESyCv4VTIgUjVERL+NmO2F
-	 HRz8BpOu13o2xQFIl3ztSMkOH18v/pmZSk80+dMZpbnDv2f8l+XNU98Bkf4BzJ1B17
-	 fuWAW63Mo2gyNHSDUrdXkYtpuBJP989KZEUE/hFKwH9GMDUPfdMyMdObcTi+e6FNJK
-	 vUJIevpl2lyew==
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso11628143a12.2
-        for <cgroups@vger.kernel.org>; Sun, 29 Nov 2026 14:12:55 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHC9Iq5HKj3P5y/S1Gq2oD5xEqlq01N1Xcfs4D5xwRNCdrK8KMl7fSp2uwWSoU+tDns6/miXG6U@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7qluXiQhDnu5WaEhWFWYjOMWI3RWw+QFtBOspDxXXyEOamFQl
-	k9VGdM9OJVDAfSIsY04z1VausitEoRQbZjhkV6BLJ+dLKFBCHk0oaXZCrSOecjxMxfsAP9BtsWb
-	x6uCZu+grkCBOVPxXKXSh1ruTl/WAvtgrVLdK5P1S2A==
-X-Received: by 2002:a17:906:1103:b0:c41:1e13:4ba9 with SMTP id
- a640c23a62f3a-c513a52dc83mr1835465466b.6.1795990374614; Sun, 29 Nov 2026
- 14:12:54 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=hitachi.com header.i=@hitachi.com header.a=rsa-sha256 header.s=hitachi-com-20240118 header.b=hAR4+kXN
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=hitachi.com; i=@hitachi.com; q=dns/txt;
+  s=hitachi-com-20240118; t=1796003634;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=d0VOfFtR4xDz+wzIceKC/NUyQQYHIwfrof5sgjTXHUs=;
+  b=hAR4+kXNvr68QJBfaRdxWJxES1VVIggRq4i4Zi8cseBrtj7VVnnD5mdN
+   Eq7GlsElll9w0uWbcFimj20XSY3umw1iHrdz+XrJIzo679V2Icd0RQ+91
+   W9hDN6fNy/8lM18axah6SQZA2j1bgzfLcvPnGqCCaaPvg5qPsUgqLY+7N
+   c=;
+X-CSE-ConnectionGUID: TnTVHk0bTJCacY9L0TEspg==
+X-CSE-MsgGUID: sacVV4miRFm2eJiYavZgew==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="23730721"
+Received: from unknown (HELO mlsv1.hitachi.co.jp) ([20.18.96.99])
+  by ob1.hc514-86.ap.iphmx.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 30 Nov 2026 01:53:44 +0000
+Received: from mfgw12.hitachi.co.jp (unknown [10.178.97.249])
+	by mlsv1.hitachi.co.jp (Postfix) with ESMTP id 9E9C1405C0F;
+	Mon, 30 Nov 2026 10:53:42 +0900 (JST)
+Received: from bandara-OptiPlex-5070.yrl.intra.hitachi.co.jp
+ ([133.144.234.40])
+	by mfgw12.hitachi.co.jp with ESMTP
+	id XqaMxHHC59Y0LXqaMxFT3I; Mon, 30 Nov 2026 10:53:42 +0900
+From: Takuo Koguchi <takuo.koguchi.sw@hitachi.com>
+To: Harry Yoo <harry@kernel.org>
+Cc: cip-dev@lists.cip-project.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [PATCH] memcontrol: protect drain_local_stock() with get_cpu_var()
+Date: Mon, 30 Nov 2026 11:15:08 +0900
+Message-Id: <20261130021508.2135388-1-takuo.koguchi.sw@hitachi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <awb6bJ1-_8zeyTYQ@thinkstation>
+References: <20261125043900.3618611-1-takuo.koguchi.sw@hitachi.com> <awb6bJ1-_8zeyTYQ@thinkstation>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,71 +81,26 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <awfLp4H_pyefSM5v@fedora> <CAKEwX=O2d4KKzvmReuv3x4TPX+NGSN4WUmuWY-OtANse+=sNVg@mail.gmail.com>
- <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
-In-Reply-To: <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Sun, 29 Nov 2026 14:12:42 -0800
-X-Gmail-Original-Message-ID: <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
-X-Gm-Features: Aa3M54p4CoYpzCWzttfelWIfC5jkfsYxWoUPiYA9WWfDHsSgcaMxhkmLqxVAbnQ
-Message-ID: <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
-Subject: Re: Virtual Swap Sync
-To: Kairui Song <ryncsn@gmail.com>
-Cc: Nhat Pham <nphamcs@gmail.com>, Luka Bai <lukafocus@icloud.com>, 
-	Baoquan He <baoquan.he@linux.dev>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Barry Song <baohua@kernel.org>, YoungJun Park <youngjun.park@lge.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 9:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
-e:
->
-> On Fri, Nov 27, 2026 at 1:30=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wro=
-te:
-> > Hmm maybe I missed that notifications? Apologies if that's the case -
-> > I do remember letting you in but I wasn't sure at which time. But you
-> > were eventually in right? I remember you commenting on some
-> > overcommiting stuff.
+Hi Harry,
 
-He was admitted to the meeting late, and the same thing happened with
-his rejoining attempt from the waiting room.
+> This doesn't look like a patch for the latest mainline.
+> Which kernel version is it based onto?
 
-> TBH It's unfortunate that Baoquan missed about half of the meeting :(
-> , a lot of shared context was lost there. We can have another sync to
-> get everyone back on the same page.
+Sorry, I should have put that in the subject. It is against
+linux-4.4.y-cip-rt, v4.4.302-cip115-rt63 (4550c560d01f).
 
-I took the liberty of sending an invite for this coming Thursday
-Pacific time. Let's put some discussion there. I would also like to
-discuss some other swap-related topics there as well. Sorry for the
-repeated event spam. I will set an end date properly next time.
+Mainline and v4.19-rt are not affected: there drain_local_stock() runs
+with interrupts disabled since db2ba40c277d (v4.8). In 4.4-rt only
+get_cpu_light() protects it (6026be2f750c), which disables migration
+but not preemption (on !CONFIG_SMP it is just barrier()). We reproduced
+the problem on 4.4.62-rt73, v4.4.302-rt232 and v4.4.302-cip115-rt63
+(ARM, !SMP, PREEMPT_RT_FULL). With the patch, our reproducer shows no
+drift on v4.4.302-cip115-rt63.
 
-> On the tiering topic, we've recently seen an increasing growing demand
-> for swap tiering, due to LLM sandboxes. This is fairly new to me too,
-> I mean the underlying tech stack itself is nothing new, but the
-> requirements are quite different, and tiering fits really well there.
->
-> I do hope we can collaborate better on this.
+I will send a v2 tagged [PATCH 4.4.y-cip-rt] with a changelog that
+explains the race, and answer Sebastian in that thread.
 
-Yes, the VM usage and the LLM sandboxes are something I am very
-interested in supporting as well. Let's see some proposals.
-
-Chris
+Thanks,
+Takuo
