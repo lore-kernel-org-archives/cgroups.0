@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132397;
-	b=HcKoED9U80Pv8X5st+LvWXTbK8XH1jxdlzhLKgplrGqBGmqxI/QW/90Q29H7KY2jFbao
-	 pv5BdPHcotBFp03JbS0HDLtsQFjXi2RhsWUhACQwwZ8r3wMQeys+hUdH6gVQoQiiJ9/cM
-	 sV2iLxIhfppvxCJIkcRt6x101jF7T31Gh/iFuUEb2drGp/KEqMeogJSrVetcfOU3+xl08
-	 QZOyA7/xmOkLibJQRbIGfgMHvIz/ZjmJ7YxsbuEiTfIZzBBUMug2Tl7O1GxgW+3h0sQkn
-	 D7B/HMMRXwBUq5UAyfc8WOx6s/9f48dMdIlicqF1EgoFh0ofIv5HMRgbc68U8b8C3oA==
+	t=1796134513;
+	b=auyf1v39QBYoxRAmBXd1YQvO0OfiMMypmRlAVoDl/f00JjctIEyuWrWf+Laz5AUalJLs
+	 eKAMWauz/phl49T8PAtBdgL5QMmdS9PJZ/BUx+9qx41AqSeOzbyA2jgpXPwRk/tPS3paO
+	 3mjnnFuTHvFYO2bT4P1rnBh9QqtJcOn/lx+Ag5sk66MwMd78Wi60bNvAzhM2bFNkFfJ4v
+	 RxwzS5TPWHAWHwGlkDA9SHcjkFeTwHjbJKxx4ip91xqMGmrP45RNRNbtrJ4hxVQ7Uf4H+
+	 6tHKmJ26J64jOut8v73K57hV/FLm1aoBoZQJMvZBqSsr1H5XMUkvrBnTCgmABMy4+KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132397;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134513;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=T9mfYd0iZEv1ioqtEZtexadwg4xYjeIAoeN/CJpS3xQ=;
-	b=BHDy8fba0YSyOTUuFO2w5pUB5oaigD0UFt+v6aRwFOAyXgJnJRxMBHLOMKH5feM+c5H+
-	 uWu01ZaRisFqw4C89ZHYWKXyHwBdmzdARErHXbf5vuYqe+cn8n+3WLsT2RyGHqXcTad+0
-	 8RAZ3iCyX3Zup8Brw9wYJVhS4iRTaiO2mRkPnn6MylrKIG7g4fn0chl1LjlyegonuIjK3
-	 H74Qn1duK1xbkWfYNhcxlsUkRpVSvXABaAijZ/iNC3j1Lb/ljlYJVz8fTwPbcLCpnQcbC
-	 25x9G9mH4xhesX6EUG6SY7qRFCy9yrOpzUtztywPy1x3Y+Ac7c6iWab+ivuDfIbV36A==
+	 Content-Transfer-Encoding;
+	bh=LmrlpQR+GkV6fGbhzlJ0yD8Cu2uyMURFut1dSLcpI4o=;
+	b=WxCreS96PbQIVbyBrvFiZ5YQ4XZfOMGHA6XdudyYRcFQ/P5YBJGxVxGqFbd4jgVTEo20
+	 ocVPAt8GkxXV2G6Dac06sTHnx6mzpb61Jjqi4Vwmb56BfY5G5dhb3zb+qB33MsA2KWm2H
+	 TS93ztf67qOg5r67V91WOEqtfZN/rC448yLUnPv751JV3iLqhnl+eK2LyBdIZjswDJxre
+	 vAublszHpOtHq9JZwOb03x9nVNiDmTugzR5zDyCY+I2Y6/s1ftZOq0EzcfFV9XOfP1rQ3
+	 4bJD2LroJIVW+Yhr4hJKf9zReeSmJhBJCoi+gwSSPp210dVR+JYlpDrG5V+lFPNxyVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtosHI0r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvLeTOB6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1F5606A31A;
-	Tue,  1 Dec 2026 13:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FCA606A32D;
+	Tue,  1 Dec 2026 14:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtosHI0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8A41F000C1;
-	Tue,  1 Dec 2026 13:39:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvLeTOB6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57841F00893;
+	Tue,  1 Dec 2026 14:15:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796132397;
-	bh=T9mfYd0iZEv1ioqtEZtexadwg4xYjeIAoeN/CJpS3xQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HtosHI0rCXPbE4j4OHVme3zAkrGD0ARCingtYoItMLeX/eXAmLJXxTeKwL1J0sMXg
-	 l6mec2m483yjQx+VMP93Uk31BPljZISBhEtd7AH8cP7NYdNH72B8nVTZY7x526zG1o
-	 CNf/nqmKkq9EFdZhHUB153dbPO0I0iAWAwNZOdXF3g8wPVpD6/hZShOUq8iwQ0U1ZM
-	 KNbYjL6FzJCyNSHGe078xTtar1oNZCmvAXgHHjjlkZ4Ksl9v2uLzMe75WciD6g2X4k
-	 9jkQ0VqdOG90yKclqritVJSEFeKSzRYDqvv2Oc4E63YPvOfYm6wVXryxdDC0MQZHD5
-	 qAnGbd48k9ltw==
-From: Christian Brauner <brauner@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kernfs: allocate in open before taking the active reference
-Date: Tue,  1 Dec 2026 14:39:49 +0100
-Message-ID: <20261201-atomkraftgegner-hausgemacht-leinen-269ed042978e@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261119191923.2223993-1-shakeel.butt@linux.dev>
-References: <20261119191923.2223993-1-shakeel.butt@linux.dev>
+	s=k20260515; t=1796134513;
+	bh=LmrlpQR+GkV6fGbhzlJ0yD8Cu2uyMURFut1dSLcpI4o=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WvLeTOB63p6VL3PMB0ClF/M9yshdxJ1an+Hbm1Du4QQKi1VBOlfvZtODeD+d4KqGf
+	 U8K9lFp5XQP45+nt6LLg/LpnyeIg6xOFYOOqHuuxMczy4ClR/PLzF8UmKJ53PWbq2J
+	 BXJcdHCooIq3Yxju93gjWYBWusNW6O3eVbN8dsLycVIFdlOJpXgnw1C+u2NBMZRI2G
+	 SBQdTwB0miBKEPjVATdDULDfHy+bAxJ6rnUgzKB0JhUpar64UiKmrP8rFmX4K5ucwe
+	 mIX5uzSrstzYfCCLUg7rVfFSHV4uQXljuxl17wg6J/ZXdcqXf9qbucZbyOvUkpWjRS
+	 D6HemB66Yh1Fw==
+Date: Tue, 01 Dec 2026 04:15:12 -1000
+Message-ID: <d9264c1dcd5bdd55b693a050aeea1b33@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Hu Xinyao <huxinyao@kylinsec.com.cn>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] cgroup: Publish css ID after online_css() succeeds in css_create()
+In-Reply-To: <25ABE1D5225B64B1+1796116222.35099.6566-huxinyao@kylinsec.com.cn>
+References: <25ABE1D5225B64B1+1796116222.35099.6566-huxinyao@kylinsec.com.cn>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -66,40 +57,30 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1387; i=brauner@kernel.org; h=from:subject:message-id; bh=nbLCgFc49HN+Dbpd6LYP+iQgGDrvD5Yls10vbG3Z3YE=; b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTznVNdeeR0ptH7stZv7wLdvGafPN/EJzZ5Wrb0njsyg TNMEmM/dJSyMIhxMciKKbI4tJuEyy3nqdhslKkBM4eVCWQIAxenAEzkjhAjw5Wv4o7irgcPfjyj dm42T8NqPoV3HxRfqT94uVrDnfOwWx0jw5GXqRtTJe3+v7v63ypNZEfsqoN6216p/etgKD4d/pr fnxUA
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 11:19:22 -0800, Shakeel Butt wrote:
-> kernfs_fop_open() allocates the open file, its seq_file and the open
-> node while holding the file's active reference.  The seq_file is
-> charged to the opener's memory cgroup, so in a cgroup at its limit the
-> allocation reclaims.  Removing the file waits for active references.
-> cgroup rmdir does that with cgroup_mutex held, so every cgroup
-> operation on the host waits for that reclaim.  Deleting a netdev waits
-> the same way with rtnl_lock held.
-> 
-> [...]
+Hello, Xinyao.
 
-Heh, that's in the same spirit as my procfs rework. :)
+On Tue, Dec 01, 2026 at 06:10:22PM +0900, Hu Xinyao wrote:
+> None of the subsystem ->css_online() callbacks look up the new css via
+> ss->css_idr, and css->id itself is already assigned by
+> cgroup_idr_alloc(). Move cgroup_idr_replace(&ss->css_idr, css, css->id)
+> to after online_css(css) succeeds so a failed css_create() keeps the
+> IDR slot as NULL until css_free_rwork_fn() removes the ID reservation.
 
----
+The ordering is intentional. A css should become visible to iteration and
+ID lookups before it goes online and stay visible while it's online. With
+this change, a css which is already online can't be found by its ID for a
+while.
 
-Applied to the vfs-7.5.kernfs branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.kernfs branch should appear in linux-next soon.
+This means that both iteration and ID lookups can yield a css which isn't
+online, and the users need to be able to handle that. AFAICS, the problem
+here is that the failure path of css_create() frees the css without
+honoring its refcnt. Maybe the failure path should honor the refcnt like
+the regular destruction path does?
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Thanks.
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.kernfs
-
-[1/1] kernfs: allocate in open before taking the active reference
-      https://git.kernel.org/vfs/vfs/c/8900b8b7e0d8
+--
+tejun
