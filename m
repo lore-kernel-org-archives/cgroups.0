@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141073;
-	b=N/FNkD21500tDsiLloqTUts9fZNS4FHTZdbLFxkc4GS2YSZSLzm0ZNFxmzrxkXEs0g09
-	 u/v0q9jxZReJIKxbMn5unA7x7tA9tg2KRW0Ks+9lAHVllCvyx3wxVHKLuR9eXG1B9XRpp
-	 6W1g7YwY6PPz39b+Zqsa6shOsJWkm4OR3KxZFXm088kHlBRbha+CQqfWd5fbPMD2uDD1x
-	 n3eb6gaInMLbB+IDbW/H/G4/UraV3j8JR6l8UXo7UiBdFOGQqQA4alpkncN6dZDlU8+cu
-	 6iZBk8gTt+XZ28i9lpCVPqoc1phOELxw/dRDd0mUmJ3RlAYd/VMsbWikkk1u7QRjswA==
+	t=1796141077;
+	b=o6fehmFRSIxAEBmsJoY2aH3SKRnRTNJ4tec7MEjnpPNSaLjiUReJ/0mRHzgWMVPyen5x
+	 raNdbI0bMIyPx/QFt8ro55rZ4/t60z+0YcjVchUZ/8L2sZkNN48ob3R69J8SnF+rrVJ/A
+	 quK/ZiZMyPmnnVC7lwLM4p5s8C6RgI4y7v2smZz9PoCgdNtenDWYpJhLeXiC8E9dutiqh
+	 n9ithGLyMID+e7cYs3HYop8RorexqEqGnJiaB0p8hGoCiWrY5UZ3VMNJH21TFawy6SMwo
+	 qlfP5z4g5Bg/fQR3vtCLneF07er27A6jLJCiNrQzxZeYOnYzKJNaVo2klf9BKfnl8aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141077;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=gjjQfBvN84J4crQUBW4lsjpxgyO8CxmZj67N+Qo+0e8=;
-	b=LBzwovrWPHmmDjgXB8eQ0cvbMjwbLp2SGi2eCfLSJrDK9JeVeACE7CB+XNmM46QfZrpQ
-	 HktjkgJgeFjlVd5v+aJvYTWgrdBeSp0typdaMATFVPLNac7dgnMhapHNLYvRpL3xgQClC
-	 lWRNHTwSNXUjjVR44o6eUCEx3L3GvQw4hosyRWaBOae7DT7NPnVw5dZ432+v9qCIW8Vk1
-	 L7C3JAZADX+p26EfaHiI4KMRFMMf58W+PwfaqoZwaXposZVxRDV5Bjx2/ayVAiagz9BEu
-	 HW3OrV54PauvW3q02Z/MZljprWRTDHTcxDR/cLWR5nDJMPEa8LebqgC6yffPwlRBEzg==
+	bh=S4RMP67kPkZOvsAMQrNvIIrWMOHqnKrh8JbsdVYAFHE=;
+	b=axA4QmE9psZqL8zl7nALDD9jWEFK6bvETxd1mduGUn8na4eMd/PggBqq0S8d+DQOESJy
+	 B5lYg2ckFrWzxhOfuGc4pwD+rJOlHMt0oV8GrWrjNQdlC/tFw+UnV7FM58Z5eHVwtSl5l
+	 I9NKcshPW9g3NtW949im2WESEJoIgDba1JWeVtJYsKBcRtFhARzTuke+zmz7TJPVQCB3S
+	 InM+SKSvM8T4Fovtjh4dTGcGS2p4tsguj9lj0BMFJJeXj1iHucHIbPjLYd8Z8lSffMp6b
+	 W9AZc8T32EsKjq0BpwYkK0cb7UA5nPf6/4Sajw0fySFvytZT0ZhVsCql9o6Ki+ll/Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwTIL6sC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPSvJkOf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F64606A31A;
-	Tue,  1 Dec 2026 16:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE463606A320;
+	Tue,  1 Dec 2026 16:04:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwTIL6sC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB61C1F00923;
-	Tue,  1 Dec 2026 16:04:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPSvJkOf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0611F00931;
+	Tue,  1 Dec 2026 16:04:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141073;
-	bh=gjjQfBvN84J4crQUBW4lsjpxgyO8CxmZj67N+Qo+0e8=;
+	s=k20260515; t=1796141076;
+	bh=S4RMP67kPkZOvsAMQrNvIIrWMOHqnKrh8JbsdVYAFHE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LwTIL6sC2rymDgOhz9eIOCeq6SdT0UvHq667Uvauph3wV/pM7ZAAMOnudflE4v7p9
-	 ltvYyMHkk65w917+l5Ngo6CzO10zWp2MKsyQceMKmxlILcaIi5bRgvBY4RAsZI1Txx
-	 ADLYDxyriS9dm2y9hPTWrcIhjubht80sxzl9CNcpHSRdUzj6zLRFmnlVlNBw/h4KOG
-	 lI0MQavW1ocT+o3WIdN6vEJyLwO6IXiYFeLcE+SmwkTM9Od3za3kLGyrNDYzNvXxkZ
-	 dOvIA2fooxup0JwlhMscYu4uyNvGRGhv/H/nTgxqdqr+T0oQqRtRYVneVoWgsVWxI6
-	 uDYBPw1gc9pKw==
+	b=RPSvJkOfumobNOWAGwlMc3Mdlbj/ERQLdtOAk6ZDFJLvPpkHaRmKcJlpgk5gq0Zzr
+	 uwzu3aiaUf0Pc/yiReIU2IVOxKFj4YiLGwpARsVPxY8ujE70DvHZ55/5DAMf3n9rtO
+	 BM/c4WsEWAHy+cEVID8IXYhh5929ly03nZP9HNaKsswEijiAk1Q7k+P0S9MvsrvGmQ
+	 Xfil3KkjWWPwkk9lNxsw3EHN0lztDPPb5n6X4kQVeCbea1rzvPqJJbvZegjWVvYkCK
+	 YiBIy2K/FFCAwZv/HcldfwTgjLQzLipBgZwJJOUI4o15RwSHiPOavRsQU367pgL8jQ
+	 TNcUTybWI/d9A==
 From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Tue, 01 Dec 2026 16:04:18 +0000
-Subject: [PATCH 1/2] MAINTAINERS: add myself as reviewer for the page
- allocator
+Date: Tue, 01 Dec 2026 16:04:19 +0000
+Subject: [PATCH 2/2] MAINTAINERS: add myself as reviewer for memcg
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
+Message-Id: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-2-afaab853ab3a@kernel.org>
 References: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
 In-Reply-To: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -75,17 +74,17 @@ Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
  1 file changed, 1 insertion(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 895c33a99acb..4eb8aebad2ce 100644
+index 4eb8aebad2ce..1607165b4c23 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17767,6 +17767,7 @@ R:	Suren Baghdasaryan <surenb@google.com>
- R:	Michal Hocko <mhocko@suse.com>
- R:	Brendan Jackman <brendan.jackman@linux.dev>
- R:	Zi Yan <ziy@nvidia.com>
+@@ -6866,6 +6866,7 @@ M:	Michal Hocko <mhocko@kernel.org>
+ M:	Roman Gushchin <roman.gushchin@linux.dev>
+ M:	Shakeel Butt <shakeel.butt@linux.dev>
+ R:	Muchun Song <muchun.song@linux.dev>
 +R:	Harry Yoo <harry@kernel.org>
+ L:	cgroups@vger.kernel.org
  L:	linux-mm@kvack.org
  S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/page_alloc.git page_alloc/for-next
 
 -- 
 2.54.0
