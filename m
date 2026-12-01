@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796147077;
-	b=QwheoZDiplPTH0fqTF8XPDUm1FFly3+G59ommW5irPUsMj/pFxZpXS6scNUj2ZMclN3h
-	 fN6Zaam61I7I2tKO3B8HgMECG71qJEWyI2FqzADZlXz4TkvdYp6i5dfk3jwwRlpgtN8pd
-	 HS0EG41RzUYVZLeiT5T3NcPuaBPi4qpW4Ax1cbiotKEn4vi2DtD88XETU88DHnwiTlg06
-	 pTws++zoQu6QrItLoaQwIcF2apGXWjHC9tIx+6p9FkQYZcNKlRM7cU3ywaSKwHeCnBfPB
-	 su4aZWfdO2ZkYwXoMvzwfCos9JRvjXI+BHZdxByUo8yrsxMbnSWti/SnXh4MJRpBn+g==
+	b=ltmRp3kugJ+qGoazW5K54Q4dTtHTWL/uqQZ3ryHx1ZzJ5hU7Xfq3FZohI94ILNQDBDL7
+	 5JGMpX1ZZhk2UzPd7pa6nZvCmxTjZ1dL/EDvfCI5CFGXHgCNVm5MrV0oVs1xmz/k/R26R
+	 VZzwaUmEVv5AgRbG4ZwcoHa/PtSPZgJIgWeSvxkGbwHxITNrOE6U1KvRs/XNFlCE2Fx63
+	 rIoPPCCw1Bg5hTJfX9ZQdJxulbp3md0hieY8kTAby7N3ynBAnxN5wdKWIUPhwKWrMKisB
+	 TVKbw/PdPA4t35yu/XCQrLbaFn3hTPAxDc33L80RK4YuZfFuQFG4IoNLJW6gxOoNHhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796147077;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SBpyWOivb/pn+vkZQidMEyN1IJfAABAEcUGR01g+oEE=;
-	b=27UIulS2Sqhj/KoQyPc2xLpT/GGHAETvqapjufcEz694vcckC9YODUoB+cLuv97wMxwz
-	 qsS6Cf9pJfAzVmnpr1MEqpxE8Rg1W6uEFMh3QFHh2WrdTCgeCBpMjJ4cjFtkoWOoBMy1W
-	 ghKR8cea/auFBXjFrfV6liMz19SODFVm0WHbUd7NibtKPKc//JyOaNI06uzjWqSFbep48
-	 rb7Kcnhj9Of3+6ZQTPHInUwXhitlmcscAf2ws+MpQORamdgnXDMsE8nyYvlwIECf3I+fG
-	 yr2iShlvUJCHDjr9T37f7nieY3+MVLwyEopT1sDtivRaAG4VkJfJ+iUQ2w1L6o6brmA==
+	bh=YHg0RSkp6rv43zSMGCvkJFmKSujUoZgZ5+ECAqiyJcM=;
+	b=zqHFvJ2ootGSA0ELkEonxfiGZLlmd3EwlcT4X0LI8ZFlxisJkAMbK58ObWzM+8ApE/ny
+	 pj8hhKmeMTPpUMnLPt7rZ/V9DcwcljhLBUKXUawCD9oxkB3MqjcpukKVdM0TpPYcQYv1d
+	 Wjv2tNjFsHY5E3x1NZD0kFGNhihdA4xl1ZEmZslgpgR2MkHiv32qq4yUd6q8Mwt4uGUtC
+	 2UKjtfwFOyAfszZrV+5p3EVo3/s9UFpqSMUzkMfsEGEHmXt5WT8wqnrBqA+3Z6sHpaJNz
+	 cfQ/cp1GOCVyxPgDxf/WkyzTHNsTjiGY7Qu/q27jC3g0L1olz6n1hp1fEASQNrDviMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=tqB7W8C6;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=PGymvlmu;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579AB606A6A8;
-	Tue,  1 Dec 2026 17:44:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 579AB606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7549C60A260B;
+	Tue,  1 Dec 2026 17:44:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7549C60A260B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=tqB7W8C6
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=PGymvlmu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147074;
-	bh=SBpyWOivb/pn+vkZQidMEyN1IJfAABAEcUGR01g+oEE=;
+	s=smtpout1; t=1796147075;
+	bh=YHg0RSkp6rv43zSMGCvkJFmKSujUoZgZ5+ECAqiyJcM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=tqB7W8C60aLkjNMZPZEGdBK8WoYGjWe9/UYQtwIdG4n0VyaH2GMpA+SSqiEzzmKJv
-	 Y9UVGzY3rXKVFKLfQLGLtLVYApp6HY6MCMRsr4/wPwSLhalBF9W0PHEnFoF4tU7cK5
-	 kz7IqvhKPK8oa1L+6x28aQJjzt74FkEfvWKvRAAZp41VKfJX8vDfqQZZceZLyk+6Kt
-	 DJ4g2sJl2EUNpmI8ASbj3IvxgOjxRqjGr7sA7O+OmYnogzxKB41AGFi4cUp0ETOBIM
-	 F3MyS3cUSwf/wUTGMnKiGDPhn2JrWyP7aAqr93WzjP4Hg27XDCUdifG3bBDFxGeIPe
-	 XZOZ71ZGIgzJA==
+	b=PGymvlmuJC+ItR3KDGaSkdiv5tSFCiLE1qdUytO/nV0HAKX7w/6IrYFhXrbkt8vkt
+	 3skHGrrDkBsMtzO4G5zZmml7s9UlfOo1MHpH+BLlS8FmGkuGVgE/VSi8bBO9lUeYcI
+	 sIJ2AKpRyGegsSstKi3PVSAbl/o5iNP09RI+HgMgmpIBhd/KMIbya5A+pIYeli5Xgz
+	 oZBZvHimqjLkyiRqxoGqfCl6q5YIkYC9FgaL6fw/x4kMoHdX+QopRj7qY9wqIp6G+S
+	 aMTkI53PfY/cpN6T6x6BytzEiE7vxSI+XNaxSXsz2YYW9d3aImUnm9re9uN2uLT2ql
+	 Vv8sbLPl+xc+w==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yt687VzYgW;
-	Tue, 01 Dec 2026 12:44:34 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yv48Y9zXZ6;
+	Tue, 01 Dec 2026 12:44:35 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -83,9 +83,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v13 09/36] sched/deadline: Leave a dying task out of a rebuild of the accounting
-Date: Tue,  1 Dec 2026 12:44:03 -0500
-Message-ID: <a98b5e4ccfcba8a20bb090138a2b581fa8e01973.1796146461.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v13 13/36] cgroup/cpuset: Wait for an attach before rebuilding the sched domains
+Date: Tue,  1 Dec 2026 12:44:07 -0500
+Message-ID: <323c8cfe247081e34a21edb657d14cda1369e855.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -100,87 +100,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the root domains' accounting takes the pi_lock of each
-deadline task, not its rq lock. A dying task past its 0-lag time
-releases its bandwidth at its last schedule. It holds its rq lock there,
-not its pi_lock. Then it clears dl_bw. The rebuild can find the task
-between the two steps.
+Since commit 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case
+can_attach() fails"), cpuset_can_attach() reserves the bandwidth of the
+deadline tasks it moves in the destination root domain. cpuset_attach()
+moves their bandwidth later, on the strength of that reservation. A
+rebuild of the sched domains in between counts the deadline bandwidth
+again from the task list. That count drops the reservation, since the
+tasks have not moved yet.
 
-In this diagram, T is a deadline task that exits on CPU 0 past its 0-lag
-time. bw is its dl_bw. CPU 1 rebuilds the accounting:
+Commit 75f7a25ec6bb ("cgroup/cpuset: Prevent race between task attach
+and cpuset state change") lets cpuset_attach() rely on what
+cpuset_can_attach() set up. The writes of cpus, mems and cpus.partition
+wait for an attach in progress, in wait_attach_done_lock(). CPU hotplug
+cannot run in between either: it takes cpus_write_lock, and the attach
+holds cpus_read_lock throughout.
 
-  CPU 0 (T)                                  CPU 1 (rebuild)
+But a rebuild of the sched domains does not wait. Two kinds of callers
+rebuild them:
+- the callers of rebuild_sched_domains(), for example a write of
+  sched_rt_runtime_us or the energy model;
+- the callers of cpuset_full_lock(): the cgroup v1 writes of
+  sched_load_balance and sched_relax_domain_level, and hk_sd_workfn().
 
-  do_task_dead(): TASK_DEAD, under pi_lock
-  __schedule(): T's rq lock taken
-    task_non_contending(T)
-      dl_task_release_bw(T)
-        total_bw -= bw
-        dl_bw_gen recorded
-        record cleared
-                                             dl_rebuild_rd_accounting()
-                                               dl_clear_root_domains()
-                                                 dl_bw_gen++
-                                                 total_bw reset
-                                               dl_add_task_root_domain(T)
-                                                 T's pi_lock taken
-                                                 dl_bw != 0, dl_bw_gen old
-                                                 total_bw += bw
-      __dl_clear_params(T): dl_bw = 0
+In this example, T is a deadline task asleep in root domain R. Thread A
+moves T to a partition root P, which has a root domain of its own.
+Thread B writes sched_rt_runtime_us:
 
-dl_bw_gen does not help, since the release came before the rebuild. The
-rebuild would count a bandwidth that nothing releases again. The root
-domain would then refuse deadline tasks it has room for, until the next
-rebuild.
+  A                                      B
 
-Fix this with the record of the bandwidth, dl_bw_cpu. The release
-clears it under dl_departed_lock, which the walk holds. So leave out a
-dead task with no record. A dead task with a record has not reached its
-last schedule. The walk counts it as a live task. That schedule then
-releases the bandwidth, or puts the task on the departed list. A dead
-task on the departed list keeps its bandwidth until its timer, and the
-rebuild counts it as before.
+  cpuset_can_attach()
+    takes cpuset_mutex
+    cpuset_reserve_dl_bw()
+      P's total_bw += T's bandwidth
+    drops cpuset_mutex
+                                         rebuild_sched_domains()
+                                           takes cpuset_mutex
+                                           dl_rebuild_rd_accounting()
+                                             clears R's and P's total_bw
+                                             counts T in R (not moved yet)
+                                           drops cpuset_mutex
+  cpuset_attach()
+    takes cpuset_mutex
+    cpuset_attach_task(T)
+      set_cpus_allowed_dl(T)
+        R's total_bw -= T's bandwidth
+        records a CPU of P
 
-This patch completes "sched/deadline: Rebuild the root domains'
-accounting from the task list". The walk of that patch finds exiting
-tasks, which the cpuset iterator skipped. The fix needs the record
-that "sched/deadline: Record the root domain holding a task's
-bandwidth" adds. The three go to stable together.
+P now lacks the bandwidth of T, and admits deadline tasks beyond its
+capacity. When T leaves P, P's total_bw underflows. In testing, the
+race left a destination admitting 3 tasks of 10% too many, or P
+admitting no task at all.
 
-The Sashiko AI review of this series found this window. It also found a
-gap in the first version of this fix. That version also left out a task
-between TASK_DEAD and its last schedule, with its 0-lag time ahead.
+Fix this by waiting for an attach in progress in
+rebuild_sched_domains_cpuslocked() and in cpuset_full_lock(). The
+latter then takes its locks in the order of the writes of cpus and
+cpus.partition. Two kinds of callers never wait:
+- a rebuild from CPU hotplug finds no attach in progress;
+- the online, offline and kill of a cpuset hold cgroup_mutex, which the
+  attach holds throughout.
 
-Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
+The move_vs_rebuild case, added to deadline_bw_test later in this
+series, tests this race. It fails in 5 of 8 VMs with 8 CPUs without
+this patch, and passes in all 8 with it.
+
+A later patch of this series needs this wait too. It is
+"cgroup/cpuset: Give back the bandwidth an attach did not move".
+Without the wait, it would give back a reservation that a rebuild
+dropped already.
+
+The Sashiko AI reviews of this series found the race and the cgroup v1
+writes.
+
+Fixes: 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case can_attach() fails")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ kernel/cgroup/cpuset.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index d439b0a08ffb..829abed03bed 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -3937,6 +3937,17 @@ void dl_add_task_root_domain(struct task_struct *p)
- 		if (recorded < 0 || !cpu_active(recorded))
- 			goto unlock;
- 		cpu = recorded;
-+	} else if (READ_ONCE(p->__state) == TASK_DEAD && p->dl.dl_bw_cpu < 0) {
-+		/*
-+		 * Count nothing for a dead task with no record. Its last
-+		 * schedule released the bandwidth under its rq lock, and has
-+		 * not cleared dl_bw yet. The release clears the record under
-+		 * dl_departed_lock, which this walk holds. A dead task with a
-+		 * record has not reached its last schedule. Count it as a
-+		 * live task. That schedule then releases what the walk
-+		 * counted, or puts the task on the departed list.
-+		 */
-+		goto unlock;
- 	}
- 	rq = cpu_rq(cpu);
- 	dl_b = &rq->rd->dl_bw;
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 194a438e25c3..51b6be460794 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -296,17 +296,20 @@ void lockdep_assert_cpuset_lock_held(void)
+ 	lockdep_assert_held(&cpuset_mutex);
+ }
+ 
++static void wait_attach_done_lock(void) __acquires(&cpuset_mutex);
++
+ /**
+  * cpuset_full_lock - Acquire full protection for cpuset modification
+  *
+  * Takes both CPU hotplug read lock (cpus_read_lock()) and cpuset mutex
+- * to safely modify cpuset data.
++ * to safely modify cpuset data. Waits for an attach in progress before
++ * it takes cpuset mutex.
+  */
+ void cpuset_full_lock(void)
+ {
+ 	mutex_lock(&cpuset_top_mutex);
+ 	cpus_read_lock();
+-	mutex_lock(&cpuset_mutex);
++	wait_attach_done_lock();
+ }
+ 
+ void cpuset_full_unlock(void)
+@@ -1005,7 +1008,14 @@ void rebuild_sched_domains_locked(void)
+ 
+ static void rebuild_sched_domains_cpuslocked(void)
+ {
+-	mutex_lock(&cpuset_mutex);
++	/*
++	 * Wait for an attach in progress. cpuset_can_attach() has reserved
++	 * the deadline bandwidth of the moving tasks in their new root
++	 * domain, and cpuset_attach() moves it on the strength of that
++	 * reservation. A rebuild of the accounting in between would drop
++	 * the reservation.
++	 */
++	wait_attach_done_lock();
+ 	rebuild_sched_domains_locked();
+ 	mutex_unlock(&cpuset_mutex);
+ }
 -- 
 2.47.3
 
