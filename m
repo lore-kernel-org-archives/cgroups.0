@@ -1,43 +1,43 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147748;
-	b=UaGRmZEZK4OHHgj5d6081wz6JzobiXo9uiVVovVbxcRbKAkFciKiRM2Y6qpZ7CpHURne
-	 9eouTydduXiOXnUUCMkL4VhTBtmvr7U9Nqw377ieWNSkDgiZkOGeD5p5DVtGG3tmKhut5
-	 NWznw0E7a9Ptp7Y8snvi8g7n7ZgJnIykjw4Vmpili9yH4ApCT5CRhQcHwZlM54wYsuIh5
-	 DkToiGRNvA2v2a0OAP1fp8IBm6UDmhAEfC/D+bhGtic/vESuzDupJeczytxoMuRX7N3CP
-	 16JmSU3VVYX49xsb54SN7tuEPQ2YyoOLOgvn+ktTFql+jCzvvJVwNuZKdkUKGjId93A==
+	t=1796147756;
+	b=xpRndQfsi2St37I4+GevutOwPH48HWw5EwqvUWBHfnc0/Mfu+8CXH+GU7W71E5p18+Mm
+	 cxAP1yG04gKkbndOpwT5yKS1usQnE3V1TYnBDuSBjnRftlPAwViy6wuP6/x46cP67RI0D
+	 HSXfzqZGFGy69UUVDdHZf/HuZeokvqKxC/2NhUh45Btkr29twDvx7uKYKbdm+HOoRGQTX
+	 PbdTX0FxawlXAGeXHz7ze0LOidoD6O3o5voGdZXEQWKwShPfQ3o21bWiAdsvpnAajZoHQ
+	 UX3LZi0llF9MbNyG/98yFuTFZFHaO+m2t8aWfexMtoSKZ4OXe5XaorzG2bNYeSjbGHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147756;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
 	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2GjZvd2gJypJESYdqQ1Kn3GAvdQiHpAA9xcqApvdX/Q=;
-	b=pg5CyDiEBf7d0Z6J6Eg4GdFbYsJP17OukZuPVTTNhEkYYXkrIyhTRY2BSBfbalOvqe8E
-	 ylCrGXsw/jXLsiWcKxBu20YJJWO/7dTNVM4Bz9OVZhxBgutieRJmiVqe0GqW4zaDm3AJN
-	 HuRyJ8DG/VnjGVISZqiLD0T8pRPM9ukqlgBrM7KWYe1NAl+cnLE0CEuE5cOQtN/9rA9zn
-	 LxSMyHXbyH4ix1jSKq+xYBVb6hOqgNe5zVV7CXiw6yinA+i/UCX6eEprNYjAdPmRebklz
-	 SNi7vaGrQEtGuaFbYTqpuooDNC3UOaOU3sjvoC0gap9tV1jP8igPuMB9cudk6ZaiAoA==
+	bh=+viV9IKVgtNVk9aM1uel7H9tOHgghJ/dnPf4Hf4RNUw=;
+	b=ycTg0hC4nOo6yqX6qhDbJ8CzrHfig5SMfN6RMBSrrhVNH8yx60PQgU9CIaOMM5/+Kc21
+	 N3BtdKKRwMgo0GhGeecea2Wkllw3FQoInUDiu2SvtunPKinT0C79aZwpBjAS7eiRbueRn
+	 WmDQCp8YApcphbJLZdqUsvuVVXLmiivxrWPPcpId3LVGNVAsPK5I10DP++QoDsAJydUOx
+	 Ek7iprTBJ1HR8Cql5mZUK+yTu6fY1J4TaL9tRpRhhOX1eF2x6yzIPHkoz6ImD5I5DiAVY
+	 Z9/UtpuSFQANC3RF+Op6/yDdqCO1fDyrc8wXJLyOjh25qDR/aK/K5gz/nkzHrhNUbVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=I84nmXpC;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rx2t+4p8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C59606A320;
-	Tue,  1 Dec 2026 17:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1072A606A330;
+	Tue,  1 Dec 2026 17:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=I84nmXpC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7179E1F000C1;
-	Tue,  1 Dec 2026 17:55:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rx2t+4p8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28FB31F000C1;
+	Tue,  1 Dec 2026 17:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796147748;
-	bh=2GjZvd2gJypJESYdqQ1Kn3GAvdQiHpAA9xcqApvdX/Q=;
+	d=linux-foundation.org; s=korg; t=1796147755;
+	bh=+viV9IKVgtNVk9aM1uel7H9tOHgghJ/dnPf4Hf4RNUw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=I84nmXpCd9qfjicOAcyUKBVZBfOWQjAXe8OYghdTrlhktKpz0rB3LuvEeeYeskar9
-	 UMr4TQvNomIZy4Mjknl0ijgn0lTdqbFFu4as8l6E7fDpWKKkIPDf+EhV47Nh/HsmN5
-	 GuRes5CpLytAepx/G6tUI4RLEd+J97CvYTCGE+fM=
-Date: Tue, 1 Dec 2026 09:55:47 -0800
+	b=Rx2t+4p8o8IQPrsqtj6Pzi/GyKLDmjjrd1CznoX4LXWkxG2qqeVlgBdLCHI6XFz+J
+	 l0/sDkZScvzI6y+OFs5jNTKWAAipk+osnnXS9gE8ukuiG/AeOQ1fubWcHwS/YVXC9U
+	 mY8iPjl7OBXi2Qh6QG2BoM6WJ7nAOWb1pN/sinf0=
+Date: Tue, 1 Dec 2026 09:55:54 -0800
 From: Andrew Morton <akpm@linux-foundation.org>
 To: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal
@@ -48,12 +48,12 @@ Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal
  "T . J . Mercier" <tjmercier@google.com>, Usama Arif
  <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>,
  cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 07/11] selftests/cgroup: test the frozen state of a
- cgroup with tasks and children
-Message-Id: <20261201095547.b8a2bdff190875397cf62a0a@linux-foundation.org>
-In-Reply-To: <20261130173425.4117363-8-shakeel.butt@linux.dev>
+Subject: Re: [PATCH v2 10/11] cgroup: don't hold cgroup_mutex for
+ cgroup.kill
+Message-Id: <20261201095554.faf34ccb08077ff486e74cb9@linux-foundation.org>
+In-Reply-To: <20261130173425.4117363-11-shakeel.butt@linux.dev>
 References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
-	<20261130173425.4117363-8-shakeel.butt@linux.dev>
+	<20261130173425.4117363-11-shakeel.butt@linux.dev>
 X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -67,69 +67,88 @@ Mime-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 09:34:21 -0800 Shakeel Butt <shakeel.butt@linux.dev> wr=
+On Mon, 30 Nov 2026 09:34:24 -0800 Shakeel Butt <shakeel.butt@linux.dev> wr=
 ote:
 
-> Add a test for a cgroup that has tasks of its own and a child cgroup. It
-> must report frozen only when its own tasks and the child are all frozen,
-> and it must not stay frozen after a thaw.
+> It is often used when the system is already in trouble, so it should not
+> wait for other cgroup operations, and they should not wait for it.
 >=20
-> To get a task that the cgroup2 freezer can't stop, freeze it in a cgroup
-> v1 freezer hierarchy. It then sleeps in the refrigerator, where the
-> cgroup2 freezer can't trap it. A stopped task counts as frozen, and a
-> thaw doesn't wake it. The test is skipped if the v1 freezer can't be
-> mounted.
->=20
-> Without "cgroup/freezer: check own tasks and descendants for the frozen
-> state", the parent reports frozen=3D1 while its child is not frozen.
+> cgroup_mutex kept the cgroup and its subtree stable, and blocked
+> migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
+> kill. Replace it:
 
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/cgroup: check the nonleaf parent path allocation
-Date: Tue, 01 Dec 2026 01:38:45 -0800
+Subject: cgroup: reject a threaded switch during a descendant kill
+Date: Tue, 01 Dec 2026 01:35:32 -0800
 
-The new nonleaf freezer test builds its child path from parent before
-checking whether cg_name() allocated parent.  If that allocation fails,
-cg_name() calls strlen(NULL) and the entire test process segfaults before
-it can unmount the v1 freezer hierarchy or report a failed test.
+A kill of a descendant can outlive its last task.  The ancestor then
+looks empty, and cgroup_enable_threaded() checks only the ancestor's own
+nr_subtree_kills.  It can switch the ancestor to threaded while the
+descendant kill is still active.  The switch changes the domain of
+threaded descendants, allowing threads from outside the killed subtree
+to enter it during the kill.
 
-This fixes Shakeel Butt's "selftests/cgroup: test the frozen state of a
-cgroup with tasks and children" patch.
+This fixes Shakeel Butt's "cgroup: don't hold cgroup_mutex for cgroup.kill"
+patch.
 
-Check parent immediately after allocating it.  The cleanup path already
-accepts a NULL cgroup path, so the test reports failure and unmounts the
-v1 hierarchy.
+Check the active kill list for the cgroup and all its descendants under
+css_set_lock.  cgroup_mutex keeps the ancestry stable.  Once the empty
+ancestor passes the check, migrations cannot populate it until the
+switch finishes, and a new kill of an empty subtree returns immediately.
 
-A source edit that forced the first cg_name() result to NULL made the v2
-selftest segfault after TAP case 10.  The fixed, injected selftest
-reports case 11 as failed and runs the remaining cases.
+A 64 CPU KASAN/lockdep test held a descendant kill open for one second
+after its last task exited.  The v2 kernel accepted the ancestor's
+cgroup.type=3Dthreaded write during that interval.  With this change the
+write returns EBUSY.
 
-Link: https://lore.kernel.org/r/20261130173425.4117363-8-shakeel.butt@linux=
-.dev
+Link: https://lore.kernel.org/r/20261130173425.4117363-11-shakeel.butt@linu=
+x.dev
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Tejun Heo <tj@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Koutn=FD <mkoutny@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
 
- tools/testing/selftests/cgroup/test_freezer.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/cgroup/cgroup.c |   20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
---- a/tools/testing/selftests/cgroup/test_freezer.c~selftests-cgroup-test-t=
-he-frozen-state-of-a-cgroup-with-tasks-and-children-fix
-+++ a/tools/testing/selftests/cgroup/test_freezer.c
-@@ -832,10 +832,12 @@ static int test_cgfreezer_nonleaf(const
- 	mounted =3D true;
+--- a/kernel/cgroup/cgroup.c~cgroup-dont-hold-cgroup_mutex-for-cgroupkill-f=
+ix
++++ a/kernel/cgroup/cgroup.c
+@@ -3865,6 +3865,7 @@ static int cgroup_enable_threaded(struct
+ 	struct cgroup *dom_cgrp =3D parent->dom_cgrp;
+ 	struct cgroup *dsct;
+ 	struct cgroup_subsys_state *d_css;
++	struct cgroup_kill_ctx *kill;
+ 	int ret;
 =20
- 	parent =3D cg_name(root, "cg_test_nonleaf");
-+	if (!parent)
-+		goto cleanup;
- 	child =3D cg_name(parent, "child");
- 	staging =3D cg_name(root, "cg_test_nonleaf_staging");
- 	v1cg =3D cg_name(v1root, "cg_test_nonleaf");
--	if (!parent || !child || !staging || !v1cg)
-+	if (!child || !staging || !v1cg)
- 		goto cleanup;
+ 	lockdep_assert_held(&cgroup_mutex);
+@@ -3889,15 +3890,20 @@ static int cgroup_enable_threaded(struct
+ 		return -EOPNOTSUPP;
 =20
- 	if (cg_create(parent) || cg_create(child) || cg_create(staging) ||
+ 	/*
+-	 * cgroup.kill doesn't hold cgroup_mutex.  Threads that join @cgrp
+-	 * after the switch could be killed with their whole process by a kill
+-	 * of @cgrp that is still running, so don't switch during such a kill.
+-	 * No new kill of @cgrp can start until we're done: @cgrp is empty,
+-	 * nothing can enter it while we hold cgroup_mutex, and cgroup_kill()
+-	 * returns right away for an empty subtree.
++	 * A kill of @cgrp or a descendant may still be running after its last
++	 * task exits.  Switching now changes threaded descendants' domains and
++	 * can let outside threads enter a subtree whose kill is still active.
++	 * No new kill can start after this check: @cgrp is empty, migrations
++	 * wait for cgroup_mutex, and cgroup_kill() skips empty subtrees.
+ 	 */
+ 	spin_lock_irq(&css_set_lock);
+-	ret =3D cgrp->nr_subtree_kills ? -EBUSY : 0;
++	ret =3D 0;
++	list_for_each_entry(kill, &cgroup_kills, node) {
++		if (cgroup_is_descendant(kill->cgrp, cgrp)) {
++			ret =3D -EBUSY;
++			break;
++		}
++	}
+ 	spin_unlock_irq(&css_set_lock);
+ 	if (ret)
+ 		return ret;
 _
 
