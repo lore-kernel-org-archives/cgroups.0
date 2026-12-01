@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796156398;
-	b=xDgvaXop5zcAxGZ7VDfTLy/F2rlQOZ7Uxl61KDuHmhe/6loglKLMSC/82R0NqbaPqnNh
-	 1RpnkjR0bv0CLJkiZyY7HGQwf/fIFkOnwzGAdQ4lP+KFr52xc1yW2avBx1+eyimEeBEuh
-	 oaqpgSGAZRF5lhePe+Ep4+4bLY2VL8oazAWIachkjpyhEL82P1VwEdeF20cKs/nuYowwK
-	 QiQ9XiAY4RLpcPzinFADV6u3qKpht1r5LsnxE4ZJG6KPn8XOsZ+/3FEbHv5SfUZe1ALUm
-	 HMIXzHC8PF72aUinORDKmutTJc0/iNubSwNgAcxNHdosS525T1/oFpHrQ+JhedIhxJA==
+	b=vTDdsRyaFJdFKsY0AI4k//B9kR84mKfusLjfTSjvD+kL0qQepfyemg30AJndKmwyru6a
+	 Rf0njObbzlEUXQ/ZqeoiRaD9H6UdE3GjMpcZHbdSh1QHgbAnpFazlEklrOn1h0GbO2ttQ
+	 4kTYOuqhyBOgKivPsbQ/pJBaRjhuiGFrWpylk56axhl/MzQ7N/VhHDXqimvYR0x/ex0r8
+	 TKdBOA9bKtkBoqtYZkfnrSUABfMCkWjnPeLtrLMoWOyXd/dQUiIs/xnBWrvfqQU42Hyg3
+	 aawujOP1ZIdzGGYT+S2nPwfZHN9AYk+jMyOaf8ESSYDvSBtj7C+ihwO18dFOh62qfww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796156398;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YCt9Mjl2wYLFCznV8NAOGsiDJpFJXsD7PhiEAfRz8zg=;
-	b=M4a3oZuXRSL+6BMBnAHTbS8CvmvRShPDMrxa1NN4oqDVPZ8JBxlfrT/AFvxWG3a3HMMt
-	 9ACyUe8p9c6jXgchb2aGpfRTkZGPfm1Go1bCrwmUjIwTehcVoPCsFokJ1E5MgottCJUIB
-	 ldplv69fA4GqXig3NqhGXVlJDYlKMQz6oi7aXX0huf15PJIXZ6WoqhJMvPjqYdUV19e1h
-	 iByOeAMx67iyKX9Yzhmj6cbyWGyV/EIBsFuuW8HZ24wQMol11VFe/C+vsOoWQEhNZ6MRa
-	 FmTid3FAZTCtuxzZ+AV4L7iqLPYLkJ6D14pXCGLIAv1gaoD7viWsrbn9VTZMquNG2Nw==
+	bh=lGbBq3KmRkuJOhF1SkH9uL6EyD+gpX2wc4rtnrcEcFc=;
+	b=E/Zp09pZ5GibMDkB743XqV/yuB+P2MXoAml+5VUl92WKSBkwKwdja+fDgEZefjnMhvpm
+	 ENUkmmeALc4QRMqzJJs9FfZcLwmM2iSsZ4pyz+JUvxTZMGeF7J7LTzPDNfY2NhFUJuCcj
+	 1AJQWIpmuAN0i2kk5rNOMlAgdV/3HJRgXumtC8vjAJyC0bzNTBCkMfPpULRIxpk2D3tjQ
+	 e66dN2oQ3e24tZ/OG4E5i0ph9EnqbI9DQb0FArvsoloOtlxlUgWsd8iINjxsw44ji2hGm
+	 HQFB1URGw9iv3QhC6IYmTumAH36qRc/WMKp0zsMysp9hR5z2KP4XCQc50wtn1fHOiDg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDBruf+I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHIJo6nU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4106E60A261E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA94606A6B9;
 	Tue,  1 Dec 2026 20:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDBruf+I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHIJo6nU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156397;
-	b=KkSUH/wsPUJEmLfyT7It2tjQ1G2Cu1fMbZTk2kCXdNUAcQVkFgxWQnj2IE09Ez+xFTA3
-	 23QoNOXMwa0r4tzAerhqEOrTyUR0eTXeqm4Gdyqn//USGzUkk3jPS0mhT9ICBhxFRfQJz
-	 AwXTaVtrzVGEQA9+n8nfwBb6QytjEapomRIHqpXKCcVp3rjCcvP8HoyYJdl12ktxn2uby
-	 aAfZiN6tXs8mCmoRw/aEbY200HiHfEZaNeQxCAp07k8f177Q/NgRcWsDNKl4YgquJnc8y
-	 HSPhlb53zmYxf6OxZ2s/fom0xCk89Joibghw0+m4uU3preA1Fxk9C+loDogpsKno5+A==
+	t=1796156398;
+	b=Ne8RhfEnLkvxB/G2S/unvglXg9cjnxfcrXtsnfQOEm+vfWxS8LdrXPO/+Ph2P2bgQoun
+	 Az7e0djcOvVMeVw8flZTDvdacwg5iZmX5MEg+hg+l3E5X6L4aSagCdifhXx4RZ+8thlZX
+	 A0292NQcXBnjflYIjdRHuVxem3yGv5RgVexvwcr5N6+A9j6p8M7JHI9IKqA74zsVU/Zno
+	 ha5pfnAYpS0RVyzWhuUTpi407dSLpu5IG5f9gUGHLomKtemjtn54RMc5coML/1tJH80+n
+	 6mpDu54PpdkrnzqZqKSc7EGbT+1FuyjzAblvrWX+V6N9LgEjtRRha4g/Sl6eZRe54LA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156397;
+	c=relaxed/relaxed; t=1796156398;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YCt9Mjl2wYLFCznV8NAOGsiDJpFJXsD7PhiEAfRz8zg=;
-	b=tU9rRc5UXRnLfhS1/h7Bu2lM8PFkyWd+NSVTXQ/r80jek7japbF0C9rwklboHs1FaKKs
-	 BGUFm2/Q6nKn4r6GwV/a5IbK1Tay7EeHrOULY2KuA1P1k3gyS+Y7mq6o3NW1DSA0/wpPH
-	 xaAAdOg4jx18IE6KGSzsNpjJegdORJBVhbriWiRGcGPKS4e7iKCYyEi8IgWsp+ks+ENyT
-	 FwuWww/vehOTeH5d213ikKFwP91XcQmK5URgtk0rvPM4LsrEwDkp1GQNiPKbsPfV8csU4
-	 E3zvOR1gJ0msP8HeGOfzjuDCYOtGwnA1aUSw4lcYwK+xDweZ8uBX9EByGVHc959UAug==
+	bh=lGbBq3KmRkuJOhF1SkH9uL6EyD+gpX2wc4rtnrcEcFc=;
+	b=no4CGsT42UswNliFe+tCXlX4fVYUdOrpd4at4DXkia0LMjUmdLX77juMpea0rX/YI0Wu
+	 Rylo3NcYbNenE8SiXCSTlEm+OhrFFGncZiTeJOEqOv3IEgtKYxgDNSQFNXwW/+D4nN9Qk
+	 BHFRKTX9czbioe+V1HCZVozS36MBH8+xVw3VJWvu6ivZ/r7QZTlG4Gsf3Eyluu1dpSuDS
+	 ZiL/uRIOiNOGIQmQtSLSnIpcNM6or4SjjrJP3qzZ44vxqdECh6mmGoUd6ryMpXWnFL9du
+	 hUHrAE8nDzGQlOujKCxKs72QK/0npmkD078jpwh83WqNrrdKVVgKYP3UoUdrCibpPBQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C78651F0092F;
-	Tue,  1 Dec 2026 20:19:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1DD0F1F00939;
+	Tue,  1 Dec 2026 20:19:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796156397;
-	bh=YCt9Mjl2wYLFCznV8NAOGsiDJpFJXsD7PhiEAfRz8zg=;
+	bh=lGbBq3KmRkuJOhF1SkH9uL6EyD+gpX2wc4rtnrcEcFc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XDBruf+IhpUNkIL+JGRmgblDH0puJjgrePWEUnpdr6hNTPwkguNeu9mcNB2YNU8qF
-	 N9BUtQ7r+CrwKwKJIj+JBLV/VlYEjKSzlslX/MKzYSai/w99qmdhjRwMpe0XpC6TRS
-	 r9q+z9Hfnfwo3mX0PPmzavRMSwDDHMMf6vXTq6e5l6riXT41DbUdAWAin/9codC/bS
-	 WyzzT3EUPOlHQuiEUirc5+xzZ72H0k1eM/e/jpNFOLYcOFS+OyjwlZYTy2h1c/kGPC
-	 keNbGfBp5WFYu9DxpG8a7QyON85HchCpLVs/uCrwAlS0wvYdgLLIO1Hy+yd/8IU3Tc
-	 7qBb2rj6nv8cQ==
+	b=lHIJo6nU8JJs57kW3f9ofjoVe8JAEyaq0biQzb/Jw1SqHkSzKI8z9mV/kA9khBTKJ
+	 9inNrBzyJ+r4NnQDxmKLdMEN54dmsfotyoy2VwQBsmM1aVGtrtd1yD/0vzXhd/AnVc
+	 9qM3kxBatT+MtDmVt1UUwNK7+oGlENkFGN2QuKyu1OqVg43ZqbbaqtbWtM3booLwAh
+	 JuYPNdfUxxQkATE3RvMT+aEPWD4Nipr4K2vkaffDPZQcepcs5ZvVINXkbzIePwFDIh
+	 PXVHDd2enCst6BNNFuTaOd8s1b0j/txQaYHl/oy4xJSI6K0fszI4Pg+R676aOLmttB
+	 BEZk4MRu8wbrg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F7E14F0CA;
+	by lkml.kernel.org (Postfix) with ESMTP id E6EEE4F0D5;
 	Tue,  1 Dec 2026 20:19:22 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 02 Dec 2026 04:18:54 +0800
-Subject: [PATCH v7 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
+Date: Wed, 02 Dec 2026 04:18:57 +0800
+Subject: [PATCH v7 17/19] mm/mglru: make PG_workingset helpers work based
+ on folio LRU refs
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-mglru-fg-v7-14-5965a96d86d0@tencent.com>
+Message-Id: <20261202-mglru-fg-v7-17-5965a96d86d0@tencent.com>
 References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
 In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
 To: linux-mm@kvack.org
@@ -118,11 +118,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  damon@lists.linux.dev, linux-doc@vger.kernel.org, 
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=4183;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=5756;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=Rtt4TZ0m28dwX5GtIjEc/P3wlkAwBd7EBux4f2L1vpo=;
- b=Mt+1NWYbolHdkZBa/vLuqKdv7R8ZKIRUqmC6bh7xgj5NXFQLJl0yX3tju8J3epXH95c3/0wgP
- ZFmTqfsb++PAD431DwOJHhd6xAE2rLvqRqbuDOp4Z4EUY7nmR/5XQxp
+ bh=qQBip4wlvG2QycG1sExP6gtYB6m34x8a1MnklJ10Xgw=;
+ b=yBlpIXmjUR3ttUCJYyiFdN25XUL8ktxQKDA6AVMJGSKNjj2WWMD0dDaRDRwBbnJnnCD6Vp2Ra
+ R+I+vOERXHpBlmO/cUJNxn0N+RCGdMmplfepb/3Ke9+1wFu7P+GNQpV
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -133,115 +133,162 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-For the active/inactive LRU, madvise clears PG_referenced so that one more
-access is not enough to reactivate a folio, and keeps PG_workingset on a
-folio demoted out of the active list so its refault is still accounted as
-a workingset refault (PSI).
+folio_test_workingset() currently tests the PG_workingset bit, which
+is only the second lowest access bit of the folio LRU refs count now.
+Folios with refs 4 or 5 carry it in the LRU_REFS_MASK field
+and no longer have PG_workingset set, so the bit test misses them.
 
-MGLRU keeps that history in the folio's refs count instead, which now
-lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-those bits directly corrupts the count. The two hints want different
-things:
+folio_set_workingset() currently sets the PG_workingset bit with a
+plain set_bit(), which also over-promotes folios at a higher refs
+count: e.g. a folio at refs 4 is bumped to refs 6, advancing it
+toward LRU_REFS_MAX and an earlier generation promotion.
 
-- MADV_COLD resets the count in folio_deactivate(), which also requests
-  deactivation.
-- MADV_PAGEOUT clears non-workingset refs and caps the rest at
-  LRU_REFS_WORKINGSET after isolation, before handing the folio to
-  reclaim_pages(). The hint marks the folio as cold, so the
-  eviction shadow records the capped count and does not inflate the
-  eviction/refault counters of the hot tiers that drive aging, while
-  folios at or above the workingset threshold keep their PSI
-  classification.
+Move both helpers into mm_inline.h, the test as an inline helper based
+on folio_lru_refs(), checking refs >= LRU_REFS_WORKINGSET.
 
-PG_young is cleared for both LRUs as before, so the referenced walk does
-not count stale history as a recent access.
+The set stays reserved for the classical LRU, as under MGLRU the refs
+count is maintained by folio_inc_lru_refs(): it now warns when the folio
+is on a gen list, where the raw bit would corrupt its refs count.
 
+The one PageWorkingset() user in erofs is converted to the folio helper.
+
+There is no behavior change for the classical LRU: it does not maintain
+the refs count, so for a folio that was never on a gen list the test is
+equivalent to the PG_workingset bit test.
+
+This prepares the convention for follow up MGLRU change.
+
+Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- mm/madvise.c | 50 ++++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 36 insertions(+), 14 deletions(-)
+ fs/btrfs/compression.c     |  1 +
+ fs/erofs/zdata.c           |  3 ++-
+ include/linux/mm_inline.h  | 30 ++++++++++++++++++++++++++++++
+ include/linux/page-flags.h |  2 --
+ mm/filemap.c               |  1 +
+ mm/page_io.c               |  1 +
+ 6 files changed, 35 insertions(+), 3 deletions(-)
 
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 66600e82605c..c6c2e8189f4b 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -359,6 +359,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
- 				     FPB_MERGE_YOUNG_DIRTY);
+diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
+index ad90e14032db..127c5ee38979 100644
+--- a/fs/btrfs/compression.c
++++ b/fs/btrfs/compression.c
+@@ -8,6 +8,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/pagemap.h>
++#include <linux/mm_inline.h>
+ #include <linux/folio_batch.h>
+ #include <linux/highmem.h>
+ #include <linux/kthread.h>
+diff --git a/fs/erofs/zdata.c b/fs/erofs/zdata.c
+index e981e371d6c2..34ee41e1ccdc 100644
+--- a/fs/erofs/zdata.c
++++ b/fs/erofs/zdata.c
+@@ -6,6 +6,7 @@
+  */
+ #include "compress.h"
+ #include <linux/psi.h>
++#include <linux/mm_inline.h>
+ #include <linux/cpuhotplug.h>
+ #include <trace/events/erofs.h>
+ 
+@@ -1713,7 +1714,7 @@ static void z_erofs_submit_queue(struct z_erofs_frontend *f,
+ 				DBG_BUGON(bvec.bv_len < sb->s_blocksize);
+ 			}
+ 
+-			if (unlikely(PageWorkingset(bvec.bv_page)) &&
++			if (unlikely(folio_test_workingset(page_folio(bvec.bv_page))) &&
+ 			    !memstall) {
+ 				psi_memstall_enter(&pflags);
+ 				memstall = 1;
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index 65bf16503b8b..4dac237f5f57 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -306,6 +306,21 @@ static inline void folio_migrate_lru_refs(struct folio *new, const struct folio
+ 	folio_set_lru_refs(new, folio_lru_refs(old));
  }
  
-+static void madvise_cold_prep_folio(struct folio *folio)
++/**
++ * folio_test_workingset - Test if a folio is in the workingset.
++ * @folio: the folio
++ *
++ * A folio is workingset when its LRU refs count reaches
++ * LRU_REFS_WORKINGSET. Under the classical LRU flag encoding,
++ * this is just testing the PG_workingset bit.
++ *
++ * Return: true if the folio is workingset.
++ */
++static __always_inline bool folio_test_workingset(const struct folio *folio)
 +{
-+	/*
-+	 * For the active/inactive LRU, a folio demoted out of the active
-+	 * list should have PG_workingset so its refault is still accounted
-+	 * as a workingset refault, and the referenced bit always needs to
-+	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-+	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
-+	 */
-+	if (!lru_gen_enabled()) {
-+		folio_clear_lru_refs(folio);
-+		if (folio_test_active(folio))
-+			folio_set_workingset(folio);
-+	} else {
-+		folio_test_clear_young(folio);
-+	}
++	return lru_refs_is_workingset(folio_lru_refs(folio));
 +}
 +
-+static void madvise_pageout_prep_folio(struct folio *folio)
+ #ifdef CONFIG_LRU_GEN
+ static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
+ {
+@@ -559,6 +574,21 @@ static inline void folio_clear_lru_refs(struct folio *folio)
+ 		folio_clear_referenced(folio);
+ }
+ 
++/*
++ * For the classical LRU or isolated folios only: with MGLRU the PG_workingset
++ * bit is part of the folio refs count maintained by folio_inc_lru_refs(),
++ * a raw set would corrupt it.  The warning below catches folios still on a
++ * gen list, the classical paths in the switching window only see off-list ones.
++ */
++static __always_inline void folio_set_workingset(struct folio *folio)
 +{
-+	unsigned int refs = folio_lru_refs(folio);
++	unsigned long flags;
 +
-+	/*
-+	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-+	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
-+	 * should not record its hotness in the high tier counters, but
-+	 * the workingset classification is preserved for PSI.
-+	 */
-+	if (lru_gen_enabled())
-+		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
++	flags = set_mask_bits(folio_flags(folio, 0), BIT(PG_workingset),
++			      BIT(PG_workingset));
++	VM_WARN_ON_ONCE(lru_get_gen_flags(flags) != -1);
 +}
 +
- static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
- 				unsigned long addr, unsigned long end,
- 				struct mm_walk *walk)
-@@ -433,12 +465,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
- 			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
- 		}
+ static __always_inline
+ void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
+ {
+diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+index b0ddc652e76c..f6625dc042da 100644
+--- a/include/linux/page-flags.h
++++ b/include/linux/page-flags.h
+@@ -549,8 +549,6 @@ PAGEFLAG(LRU, lru, PF_HEAD) __CLEARPAGEFLAG(LRU, lru, PF_HEAD)
+ FOLIO_FLAG(active, FOLIO_HEAD_PAGE)
+ 	__FOLIO_CLEAR_FLAG(active, FOLIO_HEAD_PAGE)
+ 	FOLIO_TEST_CLEAR_FLAG(active, FOLIO_HEAD_PAGE)
+-PAGEFLAG(Workingset, workingset, PF_HEAD)
+-	TESTCLEARFLAG(Workingset, workingset, PF_HEAD)
+ PAGEFLAG(Checked, checked, PF_NO_COMPOUND)	   /* Used by some filesystems */
  
--		folio_clear_referenced(folio);
--		folio_test_clear_young(folio);
--		if (folio_test_active(folio))
--			folio_set_workingset(folio);
-+		madvise_cold_prep_folio(folio);
- 		if (pageout) {
- 			if (folio_isolate_lru(folio)) {
-+				madvise_pageout_prep_folio(folio);
- 				if (folio_test_unevictable(folio))
- 					folio_putback_lru(folio);
- 				else
-@@ -543,18 +573,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
- 			tlb_remove_tlb_entries(tlb, pte, nr, addr);
- 		}
- 
--		/*
--		 * We are deactivating a folio for accelerating reclaiming.
--		 * VM couldn't reclaim the folio unless we clear PG_young.
--		 * As a side effect, it makes confuse idle-page tracking
--		 * because they will miss recent referenced history.
--		 */
--		folio_clear_referenced(folio);
--		folio_test_clear_young(folio);
--		if (folio_test_active(folio))
--			folio_set_workingset(folio);
-+		madvise_cold_prep_folio(folio);
- 		if (pageout) {
- 			if (folio_isolate_lru(folio)) {
-+				madvise_pageout_prep_folio(folio);
- 				if (folio_test_unevictable(folio))
- 					folio_putback_lru(folio);
- 				else
+ /* Xen */
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 64eefcdb24b3..b529d7511cbd 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -21,6 +21,7 @@
+ #include <linux/gfp.h>
+ #include <linux/mm.h>
+ #include <linux/swap.h>
++#include <linux/mm_inline.h>
+ #include <linux/leafops.h>
+ #include <linux/syscalls.h>
+ #include <linux/mman.h>
+diff --git a/mm/page_io.c b/mm/page_io.c
+index a57cdcf2892d..12deab296718 100644
+--- a/mm/page_io.c
++++ b/mm/page_io.c
+@@ -16,6 +16,7 @@
+ #include <linux/gfp.h>
+ #include <linux/pagemap.h>
+ #include <linux/swap.h>
++#include <linux/mm_inline.h>
+ #include <linux/bio.h>
+ #include <linux/swapops.h>
+ #include <linux/writeback.h>
 
 -- 
 2.56.1
