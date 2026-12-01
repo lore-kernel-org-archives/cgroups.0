@@ -1,113 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145626;
-	b=dmN7z7Fbss1HSsLXQfRBiQNcsnQOZ1Uy78qk6mq8XLHNI6bEbAvGG3Q+hbIJQ/KHtauj
-	 oV9PXXTGcdTwahn6nUzkBCFNflcSsmt2QAlyof+trPDAby1Xk+vuEoM9ZUoz1a05WZMgd
-	 dB/H53AWjHnc1emIVFNFaMfi3oFZPPK01fbTwKsPtJjuDgXKkiq/H0FqaTFMh0PO5AmhV
-	 lIgsyZznm+9HF1bWbi4++BzyP3xhFWgj3JynxVGKFKdkDxk/KcgZ8BGEkWBYKJB+EmaeP
-	 ArWbXW212Vwe/Zgcl2UkjU+tlyyCPYdT261XANBewu/EOKtIthsVpchH+Mvr/bs4TEw==
+	t=1796147033;
+	b=P9v8H0ZNOBSyrh/hWfnrzfAq0O1d9yCFzgD0aey43OaOSEkw2oMl0JVoht5jSYk8a/6V
+	 6NxukbC0wNBPnO0sY4P/txZMHDziNsBMa+hFaKSvJUB+A8Y5OL9Wy2NTvaqvG+w1Fpg6U
+	 d0i+XXlKbMf4nfC0WFVA/I9nH+GBVZVMeY5LGrnoyY22djOpuA551TMzecAwdd9RjqwLD
+	 X0TzH9oxMX+gPpE2WpE+SJGuVHNc2VharLRhcsJClxGOzc8T6hANIIcUKw1aZ8Cl63rVF
+	 ZbfV7BiNwVcPS6CTgyKl4POPGWIBWZXJUUajTfW6SGOlFG7WvZw/6WcxitoB1v1zidw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145626;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
-	b=hqEWBKcdin9qKI84TvbBSYsxuSfHkG2ry6fJO+Qv3aIJ7P7nxYRhFsh2f8GQm0ahbH4K
-	 KSIN/hd7JyzeuS4M30l43+kxaZzJTiPbTLUtPM49nENbkempK2+66L0bA6apRvzYbsiYN
-	 AQFAIx7AKMymESJ4lbf2uzWfo7GmREFvf8jrgZKDGLl1NXN7z55jx8XfP0vV/zx0LefKn
-	 f9R1g4nPq7e51I/E8V9mQBYW3UgFHSOYBTN8LDV8t3LMUBzc4qhuijzx38mGnPJ4mo90c
-	 /mNgCt2lqjRezf1GGuWJgJx6h+hxRYHny3rxV4UZWqOsP5r0iKebGCtidfmuwjKvhZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147033;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kJC9CGKSQNDc2IQz6BePBShdXX2cmdXHgxd9pbbnP8I=;
+	b=D2FypUoevYI/ihOqMzP0C9+Oyqaacr/iNzG+e+s9W0Lq/rZ1GzcLPGA5oHOX09myJ+HW
+	 iXLBj1kDzjhXvB/4QLkjR8m+0Ikt+Jj4lqMcfsnteTlhtRUXwS5GcEj2VnXSZuif8EnUi
+	 bnDkiOQHSy4EUx90lnc56ZkDCVLvYqsebuYl/QENbHiN8jQQMtalixiXNAgIAvWSQPXxl
+	 Sdbm3nWbiw4jSF/PQYZ+b19wtwf7KK0vBb8/veKYFkBPl6Os6+T5kVPfSkDEQcUsXeIF4
+	 qGhUI/6W5ry/2Gj5B+taKum4qVyayOehSM/OKAn0jrwTTyiBb+NdYXGVj98I8h38nYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sOp/4dmq";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmtQpmvh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5061606A32E
-	for <cgroups@vger.kernel.org>; Tue,  1 Dec 2026 17:20:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5061606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C10606A31A;
+	Tue,  1 Dec 2026 17:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sOp/4dmq
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492690dd5daso9352848f8f.1
-        for <cgroups@vger.kernel.org>; Tue, 01 Dec 2026 09:20:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796145624; x=1796750424; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
-        b=sOp/4dmq1H4YndczQI0VU4c+vB5Enq2t/BSfxbLHTWpGjCePquF5cUNiGOQxbJikIT
-         xyX7HmhFimys6pLkM4BA+ezTmBeiIhzO/7REBPOdu/XIE7ugURVvcp1A1nSpyhQDHYcU
-         PMsFf564nFpMUNkr+Sra6roxrkfF48ypDFvbLVuCFACEkjl8UsjsEq2E9Vk9awtKBsHs
-         i2bXlUC3MTbBpPC8xmlzhnPabs8ALWz6xRt6wo1CHEK2eUGov/BXpPUsTzoUvsYtfOdq
-         zxwHVrZS3Y76GRtRazW9Qeb1ALw8nF2A3upBEThZpPB0dEtryOvXkQABHcoxqrV8Alqp
-         O4sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145624; x=1796750424;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
-        b=DVgJhIBZ4M0S+vO3wFyG7S87nUEybP3l0z88QfP0QjJ8E9tHAO2CB1Nv4Myv+PbDJL
-         t/4FtRiWBh7NyFcG/YeVqwO0rtmdbdrB57yMsH3rnAMq4bGeCNp5BqQRvGi+STmZcofR
-         KnXZ8V7wP1Tyr7foLgVf/E4ojIa+5uMFm+7kQ8ZDFTeLuH8rZ+/NvUYXiC62+uACyI9l
-         ImecxyhLNLT+CNVjrnRhsaHTeKVYaBW1a3CWrb4/hOxI+7CYnoowipZcysl+Yo6Xj9r8
-         SvQm6L2J3SUVHRirX3gOL79hDSaGuZLminFQk5djxd+YS22awjsbFXuhjCAmdrv3ycRM
-         zHZA==
-X-Forwarded-Encrypted: i=1; AL+hErFaZyus8GhcFbHzfYgD0PdH3TaXViRI88/7/rrcO2cyoVYTRStdEAPH67IqTnUTS8U/XeyvRk9g@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Uuw6uqCJWhUN7QNXG4uTvIqbUWQspG9dfUFm1jQwl3cE/7Jxk
-	DG5lcd3SBd2E589IiK9si5br/8968xCkju1j+OYMxadEqB+4Ie7UjWlB
-X-Gm-Gg: AZFdTZeduXaufW2x/Fp95ut1EIddNFf4e3P9f19nzTesfyte/7uEfNtX2frEc1it94G
-	30l7dOgyFClNGcXoln3A22DmliA51I68GotMEXYBp7buTIdL4I8+AFSsyrpz8yInZz7smQSnecy
-	VYSU+KnXalY7bqJfvUU8C2eClGs0C2HKahhEH0eOVryNN54mdVFw4n82eaJmjnm1XuSUdHMsl0E
-	bbctoHiR+a8lYHVxGNZHSB7HFNf5uC3K/NXNG9hCdDnZR+jK9UqoLSvgO+ivfqS6aqWWnQLfHqK
-	C6YrUX5G6XdnVLvnoQje9EuUCS1jY7oP2p65INw6mFqC3R7Jrew9VenDa8lSSWqaKXYYW7oRCt4
-	A2sMvi9yVSONGHZJyjwNMwzTMmHj4Fl5rwHGe3TNl8omKeZ+64eHl2Xe1m9y2ZBK5mQNeZ15at+
-	ofyKpH6zjoEjUhF8QtQCyun6xhlEc+uVcs1IpGpTpPUG3mZqWxC5bFsf6kAVMhLjnDcyVqM5wA+
-	IapVnACu6Nbn7eGcTU+lcS4evmF9btca/GKNdo0hP6+u46K6CYK06b6aNCHitfHVy39HUL2nI7d
-	6g2hcOu50AemlNCBLbgZ3uyoFO+1hIQ6JJP4i598sr/ZdXhAbb8eSu92gIY2W7SQ
-X-Received: by 2002:a05:600c:3103:b0:4bb:69d8:3e92 with SMTP id 5b1f17b1804b1-4bb8881f095mr784553825e9.29.1796145624154;
-        Tue, 01 Dec 2026 09:20:24 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm74503265f8f.31.2026.12.01.09.20.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:20:22 -0800 (PST)
-Date: Tue, 1 Dec 2026 17:20:20 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
- boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
- longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
- to 32 bits in __dl_add/sub()
-Message-ID: <20261201172020.6e28cf8c@pumpkin>
-In-Reply-To: <3afce978-6ba3-4583-8a6c-181c0a8edf70@efficios.com>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
-	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
-	<20261130141225.1e78e5f2@pumpkin>
-	<777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
-	<20261130181642.23d46e0a@pumpkin>
-	<f05cca75-04e1-4b54-973d-fa4eb5e9dbaa@efficios.com>
-	<20261201161454.61083505@pumpkin>
-	<3afce978-6ba3-4583-8a6c-181c0a8edf70@efficios.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmtQpmvh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0F121F000C1;
+	Tue,  1 Dec 2026 17:43:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796147033;
+	bh=kJC9CGKSQNDc2IQz6BePBShdXX2cmdXHgxd9pbbnP8I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lmtQpmvhwq9edXxg5EsEMmJHzuZWjjRuC/lt65SwW7nW1MVrZ6MRXxdxN7zRPKK1Z
+	 8Pz/QhAYgt2TRPfbtChOt6ogTdNdhpglaBIsiuJNNbJQ5TuoWjhXTSYcf7nio+PVQp
+	 HwkGPDA1Q2N/VWWgw3p9367YwBi3XdVADCU+blHYEuXQC6TskttjZHhh0X7MhqMjLI
+	 EkZTf95YdMnRkPWt71zCXSuIKZUXfJA6OvTmvZlOG1Y2I7LGKQxTLC5oz3quzaWHYf
+	 y/KjES8u101EGAdd34Y/ezqkUFynjrtZWOvULTa9udBTAqpI0Yct9w/2H+ffJ2BFOH
+	 iFAMXIubDQZGA==
+Message-ID: <16696177-9351-4c36-8f32-23e92c08b736@kernel.org>
+Date: Tue, 1 Dec 2026 18:43:48 +0100
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -117,60 +51,98 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] page_alloc,memcg: add myself as reviewer
+To: "Harry Yoo (Meta)" <harry@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Muchun Song <muchun.song@linux.dev>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+References: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Tue, 1 Dec 2026 11:27:55 -0500
-Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
-
-> On 2026-12-01 11:14, David Laight wrote:
-> > You need to get the casts in the right order.
-> > The quotient needs zero extending to 64bits before being negated.
-> > eg -(s64)((u32)task_by / cpus)
-> > or 0LL - (u32)task_bw / cpus.
-> >
-> > Although that is still only right for 4096 cpu.  
+On 12/1/26 17:04, Harry Yoo (Meta) wrote:
+> Looks like I have decent amount of interest (both personally, and at
+> work) and some grasp of the page allocator and the cgroup memory
+> controller.
 > 
-> Right, with that order the negation is correct. The patch already
-> negates in that order, after a 64-bit divide:
-> 
->         -(s64)div_u64(tsk_bw, cpus)
-> 
-> It divides on 64 bits because of the limit of 4096 CPUs. A cpuset
-> attach reserves the sum of the bandwidths of the tasks it moves. That
-> sum can pass U32_MAX on a machine with more than 4096 CPUs. v13 will
-> keep this code as it is.
+> Let me add myself as a reviewer to help reduce the burden of reviewing
+> them. I'm pretty sure I can't review everything as my capacity could
+> easily be saturated but guess I should to keep trying ;-)
 
-I should stop arguing :-)
-That is only a 64 by 32 divide.
-My brain flags up people adding 64 by 64 divides because one of the
-build bots doesn't like a type and they haven't even considered the
-domain of the value.
+Great, thanks!
 
-David
+> b4 prep --check complains that I didn't write proper commit descriptions
+> but frankly I don't have much to add in the changelog, sorry about that.
+
+Ah well could be also a single patch with the first 2 paragraphs as commit log.
+
+> Thanks!
+> 
+> ---
+> Harry Yoo (Meta) (2):
+>       MAINTAINERS: add myself as reviewer for the page allocator
+>       MAINTAINERS: add myself as reviewer for memcg
+
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 
 > 
-> > There is also the RCU_LOCKDEP check.
-> > rcu is usually used lists (or similar) that are followed often but
-> > relatively rarely modified.
-> > I've not even tried to see what that is about.  
+>  MAINTAINERS | 2 ++
+>  1 file changed, 2 insertions(+)
+> ---
+> base-commit: d2e5fd43304200927d92c50ffa8bbe8420753f88
+> change-id: 20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-cb44bea67d40
 > 
-> The check asserts that the caller is in an RCU-sched read section. That
-> keeps the root domain alive while __dl_update() walks its span. It does
-> not stop two CPUs from writing the same extra_bw at once.
-> 
-> > If this code is only executed when cpu 'move' then I'd have thought
-> > there would be minimal contention from a single global lock.
-> > This code would then hold the lock.  
-> 
-> __dl_update() runs at each change of total_bw, not only at a CPU move.
-> It runs from __dl_add() and __dl_sub(), on the paths listed in my
-> first reply. Two calls of __dl_update() can only meet on a CPU that
-> moves to another root domain. v13 will not fix this race.
-> 
-> Thanks,
-> 
-> Mathieu
-> 
+> Best regards,
+> --  
+> Cheers,
+> Harry / Hyeonggon
 > 
 
