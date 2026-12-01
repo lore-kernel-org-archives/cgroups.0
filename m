@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.136
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.142
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137879;
-	b=xAuivOf3MJAviS+4Qkbxob8xYmpb0kKDuv+U+xs4VQeWXiX3WLnRR3VTXHnPUzHh1vJQ
-	 caP50J8aogon7Mztfu2q3OGd/+iZwJlHZP6snfwJdlYKsSAnWnSs8XZfNx82yw22w6d3c
-	 weCOmaQpNkbjaB+doW529+HQuHLXKjxN5HzUSythhelAJIlXNVmECBqHhGyQca/Arz/k1
-	 g+JABCXcNiteY2l8G/DE0HSlMHI6JH/ZGgwfXawlicVIyZEXj1EcO4NzikYb6efLTMCeN
-	 oU5iE3TnuJvzuzW/bhBzO76hoZbELSYsOYjeKQXqzmUBqPSo6suWZaWug3LhqiNKCrA==
+	t=1796137929;
+	b=XVCjVRIk6OqHHy5OLfwV/v7cTuFjDnKurOEWbLBR+gXRDaKKoyHu5hue6j5jSj5qsRtb
+	 YrNS7mRbaz+7ueCJWWrG2dtR4d42WXn6pqOUeMykPDAwR9hY5I4cjBW+bE4lc+YNkqozd
+	 /7yXo0HOmFLdSUDwdYjz1ef70Mc2Jrr/0NzP5wPbyt0uyLDdxHTcCpcJYSfmqQTlDZV02
+	 U6JFtbnaIVjjLxSI2Vex2qx3LFuQA/Gj/AW+Pp4fZTovPHXwqaEJYDuExeySDrEBPop7h
+	 sJRCiedzdyv1fl7n8R3AUE8BtUXSSHQkD1T5FSm/yD3pxCBIERaSQ05bv48RHX441vg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137929;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,84 +24,82 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ajRtsv9TRSY1O8D38cHd2CRXu8igpbq7tDxcudRzYwk=;
-	b=3hA9JydrcrS+3OAsW0aUAUPx1YDXyYI6+bV5UazBNnixQgeNRr0Y6tl431of+6BInRM5
-	 3BjsByrjpuqjFb7t9PlSNyKCN8n6IWBk123DVGUqfm9fDUOrBMpT4vx4QGclM+/yk3jP4
-	 jyk0bas8+IjjgObPJAAD9W/SHCX8IY2spfsBgG+dImzEc+NI0Ij68E8r/Rgu6SeWBSfpF
-	 qL+rQtC/8tDRPmiCncizKCecsbM3H7C0ulbFOm4NS1fvJ0sbnaz61C7MLKkItX3z6feeD
-	 K/efM2i1/xjEUGKV60rHKsQC09sBwvGWdjKgRSvrmfBqK30jvA7m1/eCCl0q6tEyOBQ==
+	bh=gPAoYstzdTMkrF2hF+mh7r+ePcJv/7L9srWQIL9nBp4=;
+	b=a+isu2M1Bb3WutVOxGIVJiRndS3JNKsWk5VC8NocvP40mnFK9H6lQdBtCXFUIUDJ1zqF
+	 Rl6tzM7N53XJ8Jl/s8pzz/O+EW6rlmnsVndTpwl1CY4CQJdWA2WbVDgF0umHqZeuC2Mm/
+	 Q4uUsgDsGRkXxXkcNW5qbITpX1nyJOh6zsD9Qi6KT62oXfgLL19FO+wrXGuHJwc5HC+ON
+	 elk1Q/0cDVZQXuPCH634fs7GA0sh/uhwfsYWVicpLl1lSKrWFMl/ZyXnkE42z9WvPBmy3
+	 oXWDPk2L9gXOh+PMsTZpBVC5gFSEZWKw7CMmQtq4tHkbzcV2DGyvQfIP9MmyUZRadWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=BGTWdARW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.136
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020136.outbound.protection.outlook.com [52.101.189.136])
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=JSRST4IF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.142
+Received: from YT6PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11022142.outbound.protection.outlook.com [40.107.193.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DF8606A31A;
-	Tue,  1 Dec 2026 15:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73DF8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2952606A332;
+	Tue,  1 Dec 2026 15:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2952606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=BGTWdARW
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=JSRST4IF
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l5RUctaLPGf7bwRl1hpnRrSftFDj6pxBbHNT3UbnTBMuKvXA3spKDUrs9coeUsxQYHK+BN9ba4xWZcXVYL4MOFikVKXpl+Wi5/rV1n4t35s85su7KRYqeBwYtbNF1qzVd9YlhidgUB70R/EtzZn0/PdHtqcLeLzKywe6RF3Bmo6bzHsOsWYDBJOVl6K19PXshSf8JoJIQ6fhXZBB1o+gqWVzKOIhuOfVze41tONq79MsQYSRvwCr6vbA9Xq7WJz+PuLh6N/kqEiMpNYSTuO/29FayETy4Ys6B7gFUBQ04ykQKEbeevwIFDMH0D4vHlq9D59u9jGJf6qp4XW6dMROPw==
+ b=e982F99ikaB1p2cvnRmjZ4o2yUQ0vLQwl4dtU55ESwkqNL2gTDqxfs3cPnBiCM2JLqpRWbSjUOHbSafLvZgO1TAMFGXQpIjzRVG/iMijwmEqz4/TMrcEtv5iaTC4M5HYAuiBnIlccvM12HUseAsubBL/hWmhEGnORSC8FOfXm4XKkx2sZnTTaX79wBygzqrY7zjae0tGFpIJk1BA6bZMxzkFooFFTASFymanaxW1wfRjSc9nFUXwVtiJKmUTFBGFYa2rEzlT8EYdpEgsGhQIkW0T79UdPXrfNcGbFzu4GKzWFdp0gk5jqplI8fNNfeaKyFB1g/ewujQhKiOSaQ/TLA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ajRtsv9TRSY1O8D38cHd2CRXu8igpbq7tDxcudRzYwk=;
- b=SFLVCLs+FxZAmA3BwS1dR+xT3hsVWKq6ZitRBfk3k6JXOvYv2s0M9SvOjYGuYc+27huclt+TrI8V9HqQwVaxSIo/JrQx8ZCCB17AzRAzpBHtEdv5Nezxgf/Zj/Tlk1rVSNqgacO1CI5pfY2VGVrDB7M7+nTgb3KV8ecx+IHtdSO98xvmNSBamKjYsdIWjVA8UY4Y/0+KJGhm47LQXGPgsA5ZUQtwbXklnanVa+cDZHOA6LHOFXQG+EY+cgujfAtXGrLFKrB32NqNYucLn58fg1/YGXF38bmT82pp5YaeDzzCe9RctJ9v+n7WlEchrjRr/Gpm7vXz90OmPzLM/Cozwg==
+ bh=gPAoYstzdTMkrF2hF+mh7r+ePcJv/7L9srWQIL9nBp4=;
+ b=j47THkdAQdpKIDLE9YXdkDg08rAKnD44aYFGUyUC4dZuvEvhFXWfkV7khVXRV9+ZNVdshhXWlsaNU48UX2m5D2y/VqGc2WxVotRSfmRnHq70JEuYuMSLbZwEkSqrmVYHqJMs76zzdJVMmPS7w9FZyZSikeqWUnIEpKufHGNWt+WEfOoSYtBY8KPWrlnwmZH79jjJkurceOjTPJDejO3W4gJwv9fPu26MgUca5E8uaPRKj88qAhJ7MvlrGB58aRUZKhuYpMYJP3STVvzKHGiNRIhi2Ve1ulF0AFgeuBk5eGGUzRrXwA2+cV3ThMfthUygJRulAzlO0zozpHAQmtFgtw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
  dkim=pass header.d=efficios.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ajRtsv9TRSY1O8D38cHd2CRXu8igpbq7tDxcudRzYwk=;
- b=BGTWdARWqRaEt1niDGLgoQfTvarYY9KldRejbLfwkw1Yl8n5jKLhTa/yXvbelaNgK+9qvRmpnyrsZsR/jF6d1M4RTqFMCRQ0XxfS1dFS8lHIob/mZs/eH1DOL5WQCRK2iRnF6fAhGrHD++e90pjsmlB9usoFDrcOPRQv/UtElvAA8LJXy1t6hX65g8vSeXOi7Bwtf2qM2bXKxztttGWypFXFNynxzzk4Qq7dL+UxE77OKQzb1RcoSuToLPwjmYtVJoJfSdQD6imqSJUcrGmhl7r00WahxoeGf210f6JCcsX7tNOM6MrUCnDeggX7MCkw8n8jfITHZBsACwVZJejK5A==
+ bh=gPAoYstzdTMkrF2hF+mh7r+ePcJv/7L9srWQIL9nBp4=;
+ b=JSRST4IFNqF2BaAXx5rg7R5NM7cQu1YSmWT0wcVuQBmwuo6xl2HAdH7RcaKcryqP8HzvXf1tUV2eAHimzUP3d4O4cD2o8/X8MjA3BVeRnYkEYGs5aFCloImTwZftSArlKPGHg+1yO4jtcgo9KtenracpX58+Wp60r6a0FhciXJoztyW8bGd7G7V6huZJ6hQZ821Q+M7H3CmuLPQwSN7MC7v048fck31NY4uks8+FczG29JvdjdQFpOJYDsnB9CXlp1oJYJIwuFHfPK6z00p32uYPKWQGAhP6GLC6eRNdYGrfO27pLmxo9An+VGVCvcQAOcSs7goayBxkNZ/7mAeuMQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=efficios.com;
 Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
  (2603:10b6:b01:1d0::10) by YQ1PR01MB714592.CANPRD01.PROD.OUTLOOK.COM
  (2603:10b6:c01:c4::7) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 15:11:15 +0000
+ 2026 15:12:07 +0000
 Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
  ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
  ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 15:11:15 +0000
-Message-ID: <f05cca75-04e1-4b54-973d-fa4eb5e9dbaa@efficios.com>
-Date: Tue, 1 Dec 2026 10:11:14 -0500
+ 15:12:07 +0000
+Message-ID: <b0e03d9a-86ab-4af2-abd3-c15ddc04b9bd@efficios.com>
+Date: Tue, 1 Dec 2026 10:12:05 -0500
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth to
- 32 bits in __dl_add/sub()
-To: David Laight <david.laight.linux@gmail.com>
-Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
- boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v12 25/43] sched/deadline: Count the 0-lag time from the
+ next period
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+ tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+ mathieu.poirier@linaro.org, longman@redhat.com, ridong.chen@linux.dev,
+ tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
+ m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ stable@vger.kernel.org
 References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
- <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
- <20261130141225.1e78e5f2@pumpkin>
- <777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
- <20261130181642.23d46e0a@pumpkin>
+ <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
+ <aw2oiW0VDlbUiq7N@jlelli-thinkpadt14gen4.remote.csb>
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Content-Language: en-US
-In-Reply-To: <20261130181642.23d46e0a@pumpkin>
+In-Reply-To: <aw2oiW0VDlbUiq7N@jlelli-thinkpadt14gen4.remote.csb>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQZPR01CA0008.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:85::23) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-ClientProxiedBy: YQZPR01CA0092.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:84::11) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
  (2603:10b6:b01:1d0::10)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -114,142 +112,120 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQ1PR01MB714592:EE_
-X-MS-Office365-Filtering-Correlation-Id: 219aebc1-71f8-4a2b-b749-08df4fbd582e
+X-MS-Office365-Filtering-Correlation-Id: f929c4bd-f43a-4eea-ff24-08df4fbd76d7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|260925021311599003|260925022911599003|260925021911599003|10067099003|56012099006|261028144727099003|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261022105027099003|22082099003|18002099003;
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|10067099003|56012099006|261028144727099003|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261022105027099003|22082099003|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	72xsXnly1fATSjYPbDvnKkp6BKrJjYJWb80WafL+XrvwMTuvHmezX6SeIFs9colkerKRStWUPsMIWvZNfso/cEAUAzf7mljNUiDipTEAgGF7/+cyqLXt1e+h7VvYipu6GAWVUZyznAXAs6ou736dMbQtdHRfnfVqzSTD3whF3fgNksCLtB0DVMOBgr8UGtsOJZk8tfj8X3FaIpr14ajC7Xt6kglstD8mL6ElXZvJMxrrsikw0JYUfUmZzcZJ8GJ64mU58ziFN6oFQFuN9CSaFnglazjB52/J3dk4WuJEUNn97kGHl6k/2Nr9uQbposcvXwk5oSi318NM9Vaw+Yv6goFuRBMXhnoXL2Zft7O25tiABLPfnng+YfTeDIMzj7Jcl24nKfcROXCCdqdziOi9qgXTEVz7OHopvytPlIAxVsEu34ovlY/fjjj8DCbqiF1G7qCz6KeLDIpKh5TE6SXpH9auaA5hfxOEtHmFvQwApv1cxkhBpIHnuT7Bnz3J9n+7Uy1E0H/LTTo5PYXISoeh6ttKeqjiW8snJhrDx1HOH0Awo1KqbKHS5bOLaZIZbp6I7Q2WNIVROzMUZ+H6QvY0A/F4e2fWUbfZMwpKvHv8T+M=
+	oUhES/iIVN1K06NyR6jgv6sPskQJ6NcJUZdrNUHrkomPW38Pe6qdH9QJHt8jpcpWnXLKpYSSfzrk8G92fUI1OBBLTBhQ2jyJu1jHlYD/l4eYm+oiR5w2wxWKJFsUe0Vj+aTTf0LxJs/ew6t9fvA0PI3U9WZzcjMFG2AVkg+7hLvBoVdCnqt1wjzAxP5jiFpRCnuVGzWO52RrDB7Zm2SeSZ4LtsyJZIJZBvRf8ky1JIdY9F9hZcPv/VSQHdBs5uf0hVpmek3mXT2AwtpZPsc83VKJx8Q5JjX0tXnIQMgmMJFPVaYQu7u1eydhijuB/eV6jRUV95ZDc3FYTrgK+2Y3o1WP9cbOyd+ycfIGV8ZzMXGQrjXQs810bPyCkLLywKMzJHcygxZqCSnSFVQEdC6Wa8bUHvfYDm+HBXm5xMhnq/nmOPNFevz/sg3r6tCvXxd9f1Iu/TriEdAE4KfZw+nGZUuLP6hY2bAEXQA8q2UN6QiUAlc7KszAVsWwewlrOa/0Kbxi32Og6aOHZFN7/jDQJFexs7bdsHtK2gh8mzmnoxhQkqL0ripYkcaLzGzsxfdFZyJvuu12BNigpHsuzX8vfhN3pFtuD9WS6QgS+xAVML4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(260925021311599003)(260925022911599003)(260925021911599003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261022105027099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261022105027099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?c3VRYmJPckpvYnRuSXNFc25lUldDdW83czd2WnAxR1FjekdsNmZSbnVGdUlR?=
- =?utf-8?B?UkFWRTNGNGpFTmZxU3NLcWI1Y1JCU0hPWjhzblJQYk1zN3AxNE1QWUJIUGhF?=
- =?utf-8?B?eFYydE9qTStRQUN6UHlDUFRnV09QRkExYVZ5R08vQm8xUUwrd2NXNnVxbmow?=
- =?utf-8?B?L2pxT0tyd2FKUzcwRSttTEE4QnRPZVhLenpRL1pJOFRaWjVKV1RnbCsyMHFF?=
- =?utf-8?B?TnRBTVNOUFBJQWtRU1Y2dkFpTlF4ck1kMEd6QVNRZ051VWRyNE1tbVJZT0hn?=
- =?utf-8?B?VU43bkRtOXhJc1RwWFdRTGF6WmNZQ3FZN1NFM1hwckdkcFpEZUU3bXlHTGJs?=
- =?utf-8?B?Q0FPb0w4OFF6ZlgwVnQzV3NZbzVMRFFJb0Q5OGF1WisvcDAxRXBTTGRBUWV3?=
- =?utf-8?B?MUxQSU9NbG5QN0dIUFUvU3FGNlpCQVBwNDZIalhPWkdFUWhVY0NtYkl6enhx?=
- =?utf-8?B?WmFvVjIwMjQ5M2Z1Q2o5Z0xFQW5LOHg5c3NST1hyeHVVY3ZUdnZJcy9iY0kv?=
- =?utf-8?B?ZnJuSWp6Y1VSRVAva2hpV0ZSem9oM2FXV1k3dkRYY3NEYmk4WUgwOEpJSWU5?=
- =?utf-8?B?WjY0SmFodStpN3hLemRFNTJVTlY1NVB4azUrTXZlL0FiK1F1dG1ZS2E5TlBJ?=
- =?utf-8?B?STh6VERjRG93dzlmMEU5ME1BRjJFSi9SY1dLbS9jdEROVFREU1dnNXlYay9S?=
- =?utf-8?B?VmVTNWk2dXE0TEtaQUs4QWtMcFJqQS8waU1vcTU3aytBN3dhcUFuNTdJeERH?=
- =?utf-8?B?VDl2S1JvcEZkQ1o3T0xIUG13UUpqM0VsTmRPL2lSbUpLaVdpRExmZXJYblNW?=
- =?utf-8?B?bko4N1I1RE5ORXFFZHpDRDlONEZRaWsySDVuUUV6b3lYNGkwcEdUYVB3Smxm?=
- =?utf-8?B?VW5ocVBjYjFjcW54bkp4TE5oZnZtVXRSL3RpbU81eUNSL1RqODB0ZFVyNVVn?=
- =?utf-8?B?M0V3ZCs2VkwyRjloeWpyc245QVVYZDhpN0ZUbzNzOVdXSkVzTFEraGU1RTcx?=
- =?utf-8?B?K1Z3UmtpdVBkZWl3M3RrZlNpdUZST096aTFIVzVTeUFhTm16QkVjcmRiL1A4?=
- =?utf-8?B?My9LZ05HWHBzeURoTUhPRm91WTROMDQwRFVEL0hHK0JTbldZOVZYak9HVFQy?=
- =?utf-8?B?S280cFNuZWJaZHFvWk5jclNpTVVLSTVITE5YKzNNWGdUMlJ3R3IwVEdUVEFz?=
- =?utf-8?B?Zmh0RGxQQ3ZJRU4wbVNIdjZ5WHVFdEwxWnpoc04wQ3k3SGROVVlVMmFENjVO?=
- =?utf-8?B?eVVUbFJ5Rno5WSs4VVl5UUw2Tmg1dWVrcmVKd3FCc3BnZk1tS1RKUDB3azBt?=
- =?utf-8?B?bDMvWDZOb1ZwUWpvRlFjbGJEU1V1T29LWjhhVm4yMFRrNVVWVXFNZzBqZ0dm?=
- =?utf-8?B?UFpJVUZjNFptc3o5QkpwdTN1M21xRWlXaVk2b01ramlhdUlnaCs4UXVma2lK?=
- =?utf-8?B?R2lsNFJ0Z3JpdEpleEZhUTRkNTZTY2hSMXFIZnVRSVdrN0IyVlBRUnZoTFlL?=
- =?utf-8?B?ZENFRm1JeEdtbkRTYkRoUjhaQkxhYXk0RyttV0hvcC9tZEZ3bFNrK3BWTkxY?=
- =?utf-8?B?TGtETWhLZ1A4VkdWVzB0YU50MStoYzREUmZmNndnMDk5SElKUitXOVpvZFZZ?=
- =?utf-8?B?ZkhNdktHbjQvM29EZFVDRUN1Yi9OSHhrVzlLRW14c3N3dVZrZ0ovWTQ5empl?=
- =?utf-8?B?NDBFR1QzSGdOdlZva3VsSmJhK1BKVGdidVpuaHBsQVkyV3pUYmpQNWJ5c0Vv?=
- =?utf-8?B?dFk4bUxlcCsvaE1MMEhKQ1F5Y1hNU1F5WWdIRDFNWDFIRDdyOXRaWm9pU3RZ?=
- =?utf-8?B?WEdaczJQdjJPV0M1WFJaRzNVenlUdEJRMUlPUklITVRqdjY3QVo1ZTBrc003?=
- =?utf-8?B?T0ZidU5ZOEVLN2NIaEhzUlpHZys5NGEvSzlld0FGbEFlQTZRWWFoZ2FpWHpC?=
- =?utf-8?B?Rit1cGJrWmYyRkEyTzB3VXZXR3RRN0xGNEpkWXRPVm9BTG5EUDdMb09SakxC?=
- =?utf-8?B?eVZtQWRuYklHSW9CWERiMEdFSUlGa1Nya1pHQ0wzZ3FUZTRuWGZkK2pYcDEr?=
- =?utf-8?B?VExNL0dSRnhuSklYdjRxQS9pbCtaNER5RHVTQ1JXUGVZVmNtU2V2czRQakVH?=
- =?utf-8?B?dVArUmZNNGZYK29hbXM0cUZYZVo3M3BMQ2FZajVXVm55L1R3bE9zbnF6YU9C?=
- =?utf-8?B?My9waDR3S2xFUHoxMFZKTWpXajI5TlIrYXJyZDhHZDZmanR3dHVXTm5pQjR0?=
- =?utf-8?B?eVRrOTZXZkVBZWFCK2UwN0NvK3A5MThhVmQ2dXFWQ0lLbUZqdjNLcUZEYUVx?=
- =?utf-8?B?OW00WXJwWUd4V3RQUWs1WHVWSDNsM29jWjZCNW1RVTNIbXdKUnZ4VHhPSHZY?=
- =?utf-8?Q?oVaKc4MvSka0W25o=3D?=
+	=?utf-8?B?WjRFWHJRemdCejUvR2VpZ09sa3YyaGtRMnUyTktnVHEzbjlaQVFsTU9sb0hF?=
+ =?utf-8?B?RUxtaVJ6ZXFnSzliT0NZVDlES0pWWENEcy9ZajZmSjdZTlR3eUo2bUpEMHpl?=
+ =?utf-8?B?czhzZDRxdWc1ZzNkdHoyVEd2YkVUcGZ4UC8zVFJHTGRpcmIxa0YxazNtNnlD?=
+ =?utf-8?B?Q3pOK25raFpYSlFrd3VIVHE2Z0FaTVVBSElMaURxUE9JemVyT0p6TXBSTzNE?=
+ =?utf-8?B?L084T1RJWEFUcXNMOVR0MEl4OUdhY3ZuUFFRSlV2dDFWRmVXeUZFVWlmLzFq?=
+ =?utf-8?B?dFVTQ290MFdKNTNzaFVHY3lYSEY1NHhWQUF1RHF4dkx3YVF0aEd4ZDlXbWk2?=
+ =?utf-8?B?dW5tWjU0aDgyejhZaTBQYlpDZFhSTGQ5MjRhWHYzQjlBYjI3d2gyOTZvaUl2?=
+ =?utf-8?B?TEtGSnVYbmNiT3l4QkEreWl6ZEJKUDBlM2hDMWdTMFpvQ09DdGpUeFExSnB4?=
+ =?utf-8?B?NElPZEpYUVhHaHdEd2pINmRpeXlEZVZVdnduRnhQbEI4eWcwQnFtR2ZHYmo0?=
+ =?utf-8?B?ZVZOcXRROE1hNDI5emtOMEc5NjlFVU5rcDU4MzJRc0VSWHpxM3JyaXZkOW5S?=
+ =?utf-8?B?R3hLR0E3TTYwRmh3U25zb0NkeElEVWswRzRsY2s3M2N3ZHc3NUREWjc3SFY4?=
+ =?utf-8?B?NU9VZDE2dmlPS1crWDVzRkFoekJEVDNoVWlJSDFmaXpiMDJwQ0J6bFBON2ps?=
+ =?utf-8?B?OFFxTDlEM0hWS2RucUdtbFlQZWFWeitnN1RCdU1hVm44S2lqNmIyWVoxT3dq?=
+ =?utf-8?B?UHVIWGJnYlM2MFljVHdVOXBaZko1TENLV0xoYWRBQWFsWUV5NldYZmJZRUNt?=
+ =?utf-8?B?aVBsc2hQM0Vxa0tiZFc2dEdPOTIwT1FRMG5zOHp6am42Y24xSTNkRjUxODdW?=
+ =?utf-8?B?NzlWWGVCMS9MOWFBZFZGaW5XMDZ5eENBeVg4bHVCNVRaa09jVm1PZGZQWkdW?=
+ =?utf-8?B?enhwUDFTRGZCaThldW40YkwvdlZIdGtmZUx3bExsWklxMXhhLzJEVTNYTk1Q?=
+ =?utf-8?B?QmI3d2p3d3FNTlNLUGd6N2lFdloxZHBjdW5UUEhkSTIrMkJnMFAwbVYwZHBr?=
+ =?utf-8?B?cFVFVHM3RVkvaXFMU0hqSFY5NmNWdUdMRjY1UnNDbjVFUEFndGs1L2dmWWls?=
+ =?utf-8?B?elhtampEMTdWbUE4N2pFemxidWE2NW1NcU9HV2FCREVuUWxDMlFQN1AyL1VW?=
+ =?utf-8?B?NHc2SUhyd1lKYkFJWUl5VUI4dG1XUDBqNjR3WU9ISi9VOW90VXpsUmF6UElh?=
+ =?utf-8?B?a0VUdGJZZSsxRnNUcnQ4NTk2TlptcWNFMWVLZlBFZ2x0S3gwdTNqOXpPQUZI?=
+ =?utf-8?B?Z3R1Q2prMXg0bm5CMDFidmY5ZWEwWXdMa2JDV01WR3gwNnlRckhDaDhLdGh1?=
+ =?utf-8?B?WDYvazhEUHRQbFF6emJ5d1FlZFhMa0IrWmNaWjR0RmtBU25HZkJOZUpNVUlx?=
+ =?utf-8?B?N2xNWTd3RklEMHNjMjVvdklpNHlpRWNuYmU5b0J1T3FPcTZ1KzkrU3RSd2Q0?=
+ =?utf-8?B?TlNEdHJMMElEazRucFpPbGpKLzk2THhKYURvbW5EeGpwUFBTNHVPNVRuWXps?=
+ =?utf-8?B?ek9UdGxYYlMyR3IvdTBqMS9qUnVsQVc0R0E0c050QTZURFAwQ1Q1Wm9zYzMz?=
+ =?utf-8?B?dmpPZEErS3lIMS8yZXB5RG05VnNQUW5DNU5KMUsrTGZhcGFuTDNDK212Y0tZ?=
+ =?utf-8?B?QUZNcE45RG5qV2hmcVJoMUdDYUY3eUM3d1AxdmMwY3J2Mit1b21QK0gwekcx?=
+ =?utf-8?B?bUJUQVFlZmNsNXdadnNjczRlaURNTkQxMUhGTFV4RWVESGtSV1I0aHBVY25K?=
+ =?utf-8?B?bU9xV05vemtIRnFEOTM5dTBqb0lYMFNwWVc1UTJEbUp4UHZHZzNJbVhiNjBi?=
+ =?utf-8?B?RmVTRUgyQ0Z1SWZHY2s3bGZjSVlmVmlJT3BJT2VpeFVtcjkxSHRMbENmZUpu?=
+ =?utf-8?B?MkYzVVhGQkd3WkFuR25ROHJ5bVJQVWNVamRhZFRxZlc0WHk3WDdhc0tRbTVV?=
+ =?utf-8?B?QUZiazdCTmNkcTBWT1UrZ09zOXNVZCsyT1RUNGIvVlA4WEhqL1BkbzAzTUdI?=
+ =?utf-8?B?bnJtZzJDcG9EWmJGSE8zOVAycW8rblF1RTRvV1MvZ0dhQ3AvZUc2RndQc0lp?=
+ =?utf-8?B?cUt5UHNFalNHdFhPdjNVTTRNVTRtUXV3aEF0NnQ2Q0FTS3FsMG5pb3JGbXFu?=
+ =?utf-8?B?N0ZncFI3S3Y4SHdVSG1rWmFobktnNGxSa1pLVVVkaStWV0N5b2NPN29zZWp5?=
+ =?utf-8?B?eXdtRDdnUDZBRXp3d0ZTZGg4R2Q4OHVDNWNFWjF0T01zemZCbXFJemlJcXJI?=
+ =?utf-8?B?c2t6bHpDOUcrK0RoeXRxdnc1eUs5dkVRd2lBU1FqY2J1OENZYjRnUllQaUhj?=
+ =?utf-8?Q?PXxR77PsI82rCi0U=3D?=
 X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 219aebc1-71f8-4a2b-b749-08df4fbd582e
+X-MS-Exchange-CrossTenant-Network-Message-Id: f929c4bd-f43a-4eea-ff24-08df4fbd76d7
 X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:11:15.7701
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:12:07.2068
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: P28yYVv9Tdl81N6ZkkDvT/7QEFrOggmpGIKUYmu9d3aiSuaT2fy5NxEBJtGobXl3oi1nVdaY0JubDTAwloQdvjRniZnzI586T30KFTNjQWY=
+X-MS-Exchange-CrossTenant-UserPrincipalName: qmpwWsvbU/yOyBGUowEC2L+j48bKINz0vlYuOXfCSJ5R2m8p5I572wrYsNakMm5RuEXk5LyBy6jbJdIgopuMT0a4/SrpHYekCXaRiKDr1/Y=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQ1PR01MB714592
 
-On 2026-11-30 13:16, David Laight wrote:
->> Two problems with (u32):
->> - In __dl_add(), -((u32)tsk_bw / cpus) is an unsigned int. The s64
->>   argument of __dl_update() then gets a large positive value.
->
-> Nope, the unsigned int is converted to u64 before being converted to s64.
+On 2026-11-30 11:47, Juri Lelli wrote:
+> Nit: the patch also makes dl_check_constrained_dl() skip a task with no
+> period yet (deadline of 0), which could otherwise be taken for one in
+> its constrained gap right after boot. That isn't obvious from the code,
+> so maybe a comment before the check, something like
+[...]
+> and a sentence in the changelog?
 
-The u64 step does not change the result. The negation is done on 32
-bits: -(u32)x is 2^32 - x, a positive unsigned int. Its conversion to
-s64 keeps that value. Take a task with 10% of a CPU (104857), in a root
-domain of 4 active CPUs. __dl_update() gets 4294941082 instead of
--26214. I checked this with a small user-space program.
+Yes, I added both. The comment is yours, with one change. The task is
+throttled only while rq_clock is below dl_period - dl_deadline, not
+below dl_period. That is where dl_next_period() puts the next period
+for a deadline of 0. The comment now reads:
 
-> The existing code is doing a signed divide so can generate 'very large
-> positive values'; just changing 'int cpus' to 'unsigned int cpus'
-> would also have the same effect.
+	/*
+	 * A deadline of 0 means the task has no period yet: this enqueue
+	 * starts one. Skip it, or the check below would see a deadline in
+	 * the past. While rq_clock is still below dl_period - dl_deadline
+	 * (right after boot), it would then throttle the task until a next
+	 * period computed from that 0.
+	 */
 
-Not quite. Once the sum passes S32_MAX, the existing code flips the
-sign of the value, as the changelog says. It does not make the value
-large. That is the bug this patch fixes. With an unsigned cpus, the
-division and the negation would be unsigned, as with (u32). So
-__dl_add() would pass 2^32 minus the quotient to __dl_update() for
-every bandwidth, even that of one small task.
+The changelog now has these two paragraphs:
 
-> That probably means that a lot of the '<< 20' should be '<< 19'.
+  A task with no period yet has a deadline of 0. dl_next_period() then
+  returns dl_period - dl_deadline, which is above 0 for a constrained
+  deadline. Right after boot, rq_clock can still be below that value.
+  Counted from that next period, the 0-lag time would be ahead. Make
+  dl_time_to_zerolag() return no 0-lag time for such a task.
 
-BW_SHIFT sets the precision of every bandwidth ratio. With a 64-bit
-divide, a sum needs no smaller shift. I would rather not change it in
-a fix.
+  dl_check_constrained_dl() has the same problem since
+  commit df8eac8cafce ("sched/deadline: Throttle a constrained deadline
+  task activated after the deadline"). It sees a deadline of 0 as passed,
+  and the next period as ahead. So a task that enters the class with a
+  constrained deadline right after boot would be throttled until rq_clock
+  reaches dl_period - dl_deadline. Make dl_check_constrained_dl() skip a
+  deadline of 0 too.
 
->> Each caller first counts the active CPUs of the root domain, with
->> dl_bw_cpus().
->
-> From the above it seems like that is 'almost constant' so doesn't
-> need recalculating all the time.
+That hunk fixes an older bug, so the patch now has a second Fixes: tag,
+for df8eac8cafce.
 
-Right. It changes only at CPU hotplug and at a rebuild of the root
-domains. The root domain could keep it.
+> Apart from that, this fix maybe should go at the top of the series so
+> that it can be picked up more easily?
 
->> Those loops are already in v7.4-rc2, and this patch does not change
->> them. They run only on the paths listed above.
->
-> Indeed - that doesn't mean it is a good idea...
+Done. It is now v13 patch 4, after 23, 27 and 20. It does not need
+them: it applies with plain git am on the first series alone.
 
-Agreed. They are worth a look on large machines. That is outside this
-series.
+> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
-> Are you saying that either there is only one rd->span, or that they are
-> all disjoint.
-> Otherwise there can be two updates of the field under different locks.
+Added.
 
-Yes, they are disjoint. Each CPU is in one span only, the span of its
-rq->rd. But partition_sched_domains() moves CPUs between root domains.
-Through cpu_attach_domain(), it calls rq_attach_root(), which moves a
-CPU under its rq lock only.
-
-rq_attach_root() clears the CPU in the old span, then sets it in the
-new one. The callers of __dl_update() hold the dl_bw lock of their
-root domain, not the rq lock. So two updates can see the moving CPU:
-- task_non_contending(), on another CPU of the old root domain,
-  releases the bandwidth of a task that leaves the class. It read the
-  old span before the clear.
-- rq_attach_root() itself adds the bandwidth of the fair server to the
-  new root domain, with __dl_server_attach_root().
-Both then write the extra_bw of that CPU under different locks, and one
-update could be lost. At its end, partition_sched_domains() rebuilds
-the accounting. dl_clear_root_domain() then sets extra_bw again. So
-the loss lasts only until the end of the rebuild.
-
-This is also in v7.4-rc2, and I have only checked it by reading. v13
-does not fix it.
-
-Thanks,
+Thanks!
 
 Mathieu
 
