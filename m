@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.142
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137929;
-	b=XVCjVRIk6OqHHy5OLfwV/v7cTuFjDnKurOEWbLBR+gXRDaKKoyHu5hue6j5jSj5qsRtb
-	 YrNS7mRbaz+7ueCJWWrG2dtR4d42WXn6pqOUeMykPDAwR9hY5I4cjBW+bE4lc+YNkqozd
-	 /7yXo0HOmFLdSUDwdYjz1ef70Mc2Jrr/0NzP5wPbyt0uyLDdxHTcCpcJYSfmqQTlDZV02
-	 U6JFtbnaIVjjLxSI2Vex2qx3LFuQA/Gj/AW+Pp4fZTovPHXwqaEJYDuExeySDrEBPop7h
-	 sJRCiedzdyv1fl7n8R3AUE8BtUXSSHQkD1T5FSm/yD3pxCBIERaSQ05bv48RHX441vg==
+	t=1796138936;
+	b=a3ohh6q42UujAktJ8yZ8P3QZreJYoowOzVvc28sv1EGNIgsMmW07hPpdjTyg0uaHA6uj
+	 8JkHlttdHieEtELANELIzRDLhSuFbx0MwP2sL/r3HTO7b6tJozACLL7MZoWEB3Pv+hg8A
+	 +oTFB4v4EaI58JzPLE+RnF9nQ3ZqiqUJU250P/kRWCjY5aveBa+wf/a/k4dab2pfOyWh2
+	 voPiq/vTcYBOQJ82ATgkQF+Fpqd4Be3PzeywY6PnvkDhyAbODgTgS0lPd8aAwSam3t/JS
+	 vYhwZs1LOG8lOznctosOqexHrBlq8EFt10Dc1ptmsbHdSE8Gvx1zaOxZBC4PAFG/21g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137929;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gPAoYstzdTMkrF2hF+mh7r+ePcJv/7L9srWQIL9nBp4=;
-	b=a+isu2M1Bb3WutVOxGIVJiRndS3JNKsWk5VC8NocvP40mnFK9H6lQdBtCXFUIUDJ1zqF
-	 Rl6tzM7N53XJ8Jl/s8pzz/O+EW6rlmnsVndTpwl1CY4CQJdWA2WbVDgF0umHqZeuC2Mm/
-	 Q4uUsgDsGRkXxXkcNW5qbITpX1nyJOh6zsD9Qi6KT62oXfgLL19FO+wrXGuHJwc5HC+ON
-	 elk1Q/0cDVZQXuPCH634fs7GA0sh/uhwfsYWVicpLl1lSKrWFMl/ZyXnkE42z9WvPBmy3
-	 oXWDPk2L9gXOh+PMsTZpBVC5gFSEZWKw7CMmQtq4tHkbzcV2DGyvQfIP9MmyUZRadWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138936;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+	b=oFGK76fL8CnSbYiU3oBG46SH1Vzxfmxab+5fvI30FnzooW/Way/097bONaTzugnWUlI7
+	 g5r3NvGN0EfHA04VPoHRdnyzhmDuhqk4/ANvn1ew1TNRc2tNWffIpT9o5k0BJwnONxcx9
+	 t3R2EHbzD6JXQW6WTpnAXhFwuW5+S9SO2UviJ44PGaLqaGJ999vJvnubhY6MhESqsO3Ef
+	 ZrPmT9YRy437v0wveNrOszsA2JvuFcyXH5++CEmzsvj/Qx1JjqdKk7PnzsjrQ1Vnir/Lh
+	 TkllyQGv1OG2IEWWBjkTlfi70zUW/uFeyKOa7AJyxFc8k3Fo1qTmVOkwPq78zZ9uE4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=JSRST4IF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.142
-Received: from YT6PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11022142.outbound.protection.outlook.com [40.107.193.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=jJV9mCwC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2952606A332;
-	Tue,  1 Dec 2026 15:12:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2952606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459CB606A329
+	for <cgroups@vger.kernel.org>; Tue,  1 Dec 2026 15:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 459CB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=JSRST4IF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e982F99ikaB1p2cvnRmjZ4o2yUQ0vLQwl4dtU55ESwkqNL2gTDqxfs3cPnBiCM2JLqpRWbSjUOHbSafLvZgO1TAMFGXQpIjzRVG/iMijwmEqz4/TMrcEtv5iaTC4M5HYAuiBnIlccvM12HUseAsubBL/hWmhEGnORSC8FOfXm4XKkx2sZnTTaX79wBygzqrY7zjae0tGFpIJk1BA6bZMxzkFooFFTASFymanaxW1wfRjSc9nFUXwVtiJKmUTFBGFYa2rEzlT8EYdpEgsGhQIkW0T79UdPXrfNcGbFzu4GKzWFdp0gk5jqplI8fNNfeaKyFB1g/ewujQhKiOSaQ/TLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gPAoYstzdTMkrF2hF+mh7r+ePcJv/7L9srWQIL9nBp4=;
- b=j47THkdAQdpKIDLE9YXdkDg08rAKnD44aYFGUyUC4dZuvEvhFXWfkV7khVXRV9+ZNVdshhXWlsaNU48UX2m5D2y/VqGc2WxVotRSfmRnHq70JEuYuMSLbZwEkSqrmVYHqJMs76zzdJVMmPS7w9FZyZSikeqWUnIEpKufHGNWt+WEfOoSYtBY8KPWrlnwmZH79jjJkurceOjTPJDejO3W4gJwv9fPu26MgUca5E8uaPRKj88qAhJ7MvlrGB58aRUZKhuYpMYJP3STVvzKHGiNRIhi2Ve1ulF0AFgeuBk5eGGUzRrXwA2+cV3ThMfthUygJRulAzlO0zozpHAQmtFgtw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gPAoYstzdTMkrF2hF+mh7r+ePcJv/7L9srWQIL9nBp4=;
- b=JSRST4IFNqF2BaAXx5rg7R5NM7cQu1YSmWT0wcVuQBmwuo6xl2HAdH7RcaKcryqP8HzvXf1tUV2eAHimzUP3d4O4cD2o8/X8MjA3BVeRnYkEYGs5aFCloImTwZftSArlKPGHg+1yO4jtcgo9KtenracpX58+Wp60r6a0FhciXJoztyW8bGd7G7V6huZJ6hQZ821Q+M7H3CmuLPQwSN7MC7v048fck31NY4uks8+FczG29JvdjdQFpOJYDsnB9CXlp1oJYJIwuFHfPK6z00p32uYPKWQGAhP6GLC6eRNdYGrfO27pLmxo9An+VGVCvcQAOcSs7goayBxkNZ/7mAeuMQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YQ1PR01MB714592.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:c4::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 15:12:07 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 15:12:07 +0000
-Message-ID: <b0e03d9a-86ab-4af2-abd3-c15ddc04b9bd@efficios.com>
-Date: Tue, 1 Dec 2026 10:12:05 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 25/43] sched/deadline: Count the 0-lag time from the
- next period
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, will@kernel.org, boqun@kernel.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
- mathieu.poirier@linaro.org, longman@redhat.com, ridong.chen@linux.dev,
- tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- stable@vger.kernel.org
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
- <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
- <aw2oiW0VDlbUiq7N@jlelli-thinkpadt14gen4.remote.csb>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <aw2oiW0VDlbUiq7N@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQZPR01CA0092.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:84::11) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=jJV9mCwC
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so10062997f8f.1
+        for <cgroups@vger.kernel.org>; Tue, 01 Dec 2026 07:28:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796138934; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AVV55h5J+c+61/vjXM0/YSPGQRWXaRERwiUmYoCav8oi+x09e03A8xiXja+JZCG4c9
+         a5SivSUplu3af7lx68wh3SM0g1NoXqZORXTvRwjcRhJNX/cwEKmfPXFBfFOA2yDVNBv5
+         ttLfmRTnpJ1XF1oWg88MyCZOqdlZt2OWAU39juELjLBC8/CB3eu+bmaR+CpWrjVT3V8K
+         JbGdbHAt3WHBi3cGZKz2RCnpZdAJTHZ3GJIMuefbs54TLUfjGIEMgr+vl5Mogbp66M/B
+         ul7xfaY/CShc1888eKhCWaBE+1OsTOxcKh2665j7Ahd4UDXptmxdsakBXw5s8JvcBdYs
+         O+zA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+        fh=WV4A3V6hIVXt1zXIYX/PqgF7AsummImM5bIzeG9op4g=;
+        b=kGvYUVfO3R9R65+tFVzIhjzFARGX3VM/wQ41Yt9nJNQauVLuNyPcUjXjjSD+L3LohM
+         qo/iW3BX/uPfRPm9EL2LGIb0J/FHj5vu9ntheawxJWE0et0WfTcVPR37hy0j5+/EbXte
+         YY7IIfog/pAYDIsAiwIQPKnENqmrvOTX35cQa6r/IpcozkrOE/6a/+uDryDjttjUJMvv
+         CEvO35+LB8tfn8vMD47ZwqWGjVbO3JT547ms7hpVAoYK49IUFbIVx+aZ0QzmbkL2ybGZ
+         gXEgPNQMrKmoMWZ7ccxpFcL9AVfOy20KEPs2B+g78/yAqBPBOrxvDSQXTrHALop+Rr+T
+         J8tA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1796138934; x=1796743734; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+        b=jJV9mCwC4YC5EYeYyTeyYlTDvxT/nq49+gjyKx21OPL+gKyOvX0Nuo8y6KEtiipk2D
+         Gf8258kiczZU1o73hq9UPOTTu2JAdjj+y54t4fnIwIqv5oLaHq3EB+UFcgf6cU15/Ebl
+         g7zUvPciYtYv3MPlzuX/4Od5aY+lcboU2X3UrbkbXgv2MOiB7y91V7M1qMlGWdsim7CL
+         A5tvBFUZVu7KSaEESCdeYqVp9CxtFyMoZ53Z1YXYDQpPXLwXFW6L7M1UkgjQWaRC9dF9
+         7WP6+Ryfa1kXGMeLyj2L/T+JKwvRF6gk2izC5w1httgjcFOWsWX40NOE2Lu/7CcTzErr
+         8+jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138934; x=1796743734;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+        b=QWhm4/gBC4yxfeq5M0ENsLe9770DnLN5ryIMBCLL5AaZBQVO7b/F1RHGWWOJKolfYU
+         u37WdlxllTQxgEgEa6OAXT4fqnLSpeskha7h7aKqHVSR19+kL6w/IW3ifEFiDgCDPfAq
+         r8p6jc3GpVOp96f4kidGMTczkzTjEHn1XJihR7iG9fXdfL2SZbIp9mE+zmvZ4SEi4KNg
+         C3cucrOayhtOo/SvwrhJMW8aCImInVpB4bJZNDjoyAST66UacfmvF1mAHel9m2hqrGbb
+         OsSjNsRznsoP/NejGF7lUKnNqkShgjr6yg1adZ31al+NcqARteW8I8IhYRfZ9b1JUqiX
+         AKlA==
+X-Forwarded-Encrypted: i=1; AL+hErERUUCwxhQimqzCirrIA8jZu83rhVHkqFV5HtLs4OtWV7dpmp1ciG9ygZl5q+ecfshpZghyGoWO@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fEe1Nyr1svSaYmbmwaZnqxx+Y+BvGaPGnEZxXDSBX5px440Hc
+	cwSeYGC3iYyck4LeaMOPZFLf/HY2Ax0mw1uD92wVlZ6hftZa/BDjhzwywqkToGbmIQeAujzAn68
+	4m4D5l61EdHYlYZOXEbZK8O4Io+FsuNc3DSpETT8WRA==
+X-Gm-Gg: AZFdTZcZhau1DwJyEWizxez8txujuiNkK64PZz41WSgzaet5HvB3tivcH/5ei2urw+W
+	PXVLqtT5I9Dr0nTPnRPc/gm0Ilg8yQRgI8NMKdUG5YSBn9c1ZeG9D3ntrnksKwmKOO6xOXw752y
+	hlEaruQMgbGjKTdLx96h8rmkHKCF99rFmXsya9F6CC21bKDlG5BCDhrguyswU+AoBtmfi15CPUG
+	lD/iovvpUTFfMZNnGrBzZ1pCkhYPLi8rYN2Qc5KopdejjzpkWzq11lVkfxKZ6oTkcId57NYxiBG
+	U4KiTlSX/F4jE4gx13K+F/N8KdxunaB3G8OUp2rTdgVSv0K7f1FaReQPo9JOxzMaoMtfjd3OZED
+	hG45XGkrcTuS4mzDaY7f5Quh4zbOtNvV53Vtb6fKmfQBPiH9S+K7iVTd9zHh/yzZoG5F8DFZJLn
+	S6x/O3Aupc4TDybfdTGt/qAcJIcnjRehstYAOgte3sl1efErJMSwYowVA=
+X-Received: by 2002:a05:6000:4b15:b0:4bc:ae6f:3b64 with SMTP id
+ ffacd0b85a97d-4bcae6f3c91mr30948534f8f.13.1796138934058; Tue, 01 Dec 2026
+ 07:28:54 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -110,126 +105,196 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQ1PR01MB714592:EE_
-X-MS-Office365-Filtering-Correlation-Id: f929c4bd-f43a-4eea-ff24-08df4fbd76d7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|10067099003|56012099006|261028144727099003|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261022105027099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	oUhES/iIVN1K06NyR6jgv6sPskQJ6NcJUZdrNUHrkomPW38Pe6qdH9QJHt8jpcpWnXLKpYSSfzrk8G92fUI1OBBLTBhQ2jyJu1jHlYD/l4eYm+oiR5w2wxWKJFsUe0Vj+aTTf0LxJs/ew6t9fvA0PI3U9WZzcjMFG2AVkg+7hLvBoVdCnqt1wjzAxP5jiFpRCnuVGzWO52RrDB7Zm2SeSZ4LtsyJZIJZBvRf8ky1JIdY9F9hZcPv/VSQHdBs5uf0hVpmek3mXT2AwtpZPsc83VKJx8Q5JjX0tXnIQMgmMJFPVaYQu7u1eydhijuB/eV6jRUV95ZDc3FYTrgK+2Y3o1WP9cbOyd+ycfIGV8ZzMXGQrjXQs810bPyCkLLywKMzJHcygxZqCSnSFVQEdC6Wa8bUHvfYDm+HBXm5xMhnq/nmOPNFevz/sg3r6tCvXxd9f1Iu/TriEdAE4KfZw+nGZUuLP6hY2bAEXQA8q2UN6QiUAlc7KszAVsWwewlrOa/0Kbxi32Og6aOHZFN7/jDQJFexs7bdsHtK2gh8mzmnoxhQkqL0ripYkcaLzGzsxfdFZyJvuu12BNigpHsuzX8vfhN3pFtuD9WS6QgS+xAVML4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261022105027099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WjRFWHJRemdCejUvR2VpZ09sa3YyaGtRMnUyTktnVHEzbjlaQVFsTU9sb0hF?=
- =?utf-8?B?RUxtaVJ6ZXFnSzliT0NZVDlES0pWWENEcy9ZajZmSjdZTlR3eUo2bUpEMHpl?=
- =?utf-8?B?czhzZDRxdWc1ZzNkdHoyVEd2YkVUcGZ4UC8zVFJHTGRpcmIxa0YxazNtNnlD?=
- =?utf-8?B?Q3pOK25raFpYSlFrd3VIVHE2Z0FaTVVBSElMaURxUE9JemVyT0p6TXBSTzNE?=
- =?utf-8?B?L084T1RJWEFUcXNMOVR0MEl4OUdhY3ZuUFFRSlV2dDFWRmVXeUZFVWlmLzFq?=
- =?utf-8?B?dFVTQ290MFdKNTNzaFVHY3lYSEY1NHhWQUF1RHF4dkx3YVF0aEd4ZDlXbWk2?=
- =?utf-8?B?dW5tWjU0aDgyejhZaTBQYlpDZFhSTGQ5MjRhWHYzQjlBYjI3d2gyOTZvaUl2?=
- =?utf-8?B?TEtGSnVYbmNiT3l4QkEreWl6ZEJKUDBlM2hDMWdTMFpvQ09DdGpUeFExSnB4?=
- =?utf-8?B?NElPZEpYUVhHaHdEd2pINmRpeXlEZVZVdnduRnhQbEI4eWcwQnFtR2ZHYmo0?=
- =?utf-8?B?ZVZOcXRROE1hNDI5emtOMEc5NjlFVU5rcDU4MzJRc0VSWHpxM3JyaXZkOW5S?=
- =?utf-8?B?R3hLR0E3TTYwRmh3U25zb0NkeElEVWswRzRsY2s3M2N3ZHc3NUREWjc3SFY4?=
- =?utf-8?B?NU9VZDE2dmlPS1crWDVzRkFoekJEVDNoVWlJSDFmaXpiMDJwQ0J6bFBON2ps?=
- =?utf-8?B?OFFxTDlEM0hWS2RucUdtbFlQZWFWeitnN1RCdU1hVm44S2lqNmIyWVoxT3dq?=
- =?utf-8?B?UHVIWGJnYlM2MFljVHdVOXBaZko1TENLV0xoYWRBQWFsWUV5NldYZmJZRUNt?=
- =?utf-8?B?aVBsc2hQM0Vxa0tiZFc2dEdPOTIwT1FRMG5zOHp6am42Y24xSTNkRjUxODdW?=
- =?utf-8?B?NzlWWGVCMS9MOWFBZFZGaW5XMDZ5eENBeVg4bHVCNVRaa09jVm1PZGZQWkdW?=
- =?utf-8?B?enhwUDFTRGZCaThldW40YkwvdlZIdGtmZUx3bExsWklxMXhhLzJEVTNYTk1Q?=
- =?utf-8?B?QmI3d2p3d3FNTlNLUGd6N2lFdloxZHBjdW5UUEhkSTIrMkJnMFAwbVYwZHBr?=
- =?utf-8?B?cFVFVHM3RVkvaXFMU0hqSFY5NmNWdUdMRjY1UnNDbjVFUEFndGs1L2dmWWls?=
- =?utf-8?B?elhtampEMTdWbUE4N2pFemxidWE2NW1NcU9HV2FCREVuUWxDMlFQN1AyL1VW?=
- =?utf-8?B?NHc2SUhyd1lKYkFJWUl5VUI4dG1XUDBqNjR3WU9ISi9VOW90VXpsUmF6UElh?=
- =?utf-8?B?a0VUdGJZZSsxRnNUcnQ4NTk2TlptcWNFMWVLZlBFZ2x0S3gwdTNqOXpPQUZI?=
- =?utf-8?B?Z3R1Q2prMXg0bm5CMDFidmY5ZWEwWXdMa2JDV01WR3gwNnlRckhDaDhLdGh1?=
- =?utf-8?B?WDYvazhEUHRQbFF6emJ5d1FlZFhMa0IrWmNaWjR0RmtBU25HZkJOZUpNVUlx?=
- =?utf-8?B?N2xNWTd3RklEMHNjMjVvdklpNHlpRWNuYmU5b0J1T3FPcTZ1KzkrU3RSd2Q0?=
- =?utf-8?B?TlNEdHJMMElEazRucFpPbGpKLzk2THhKYURvbW5EeGpwUFBTNHVPNVRuWXps?=
- =?utf-8?B?ek9UdGxYYlMyR3IvdTBqMS9qUnVsQVc0R0E0c050QTZURFAwQ1Q1Wm9zYzMz?=
- =?utf-8?B?dmpPZEErS3lIMS8yZXB5RG05VnNQUW5DNU5KMUsrTGZhcGFuTDNDK212Y0tZ?=
- =?utf-8?B?QUZNcE45RG5qV2hmcVJoMUdDYUY3eUM3d1AxdmMwY3J2Mit1b21QK0gwekcx?=
- =?utf-8?B?bUJUQVFlZmNsNXdadnNjczRlaURNTkQxMUhGTFV4RWVESGtSV1I0aHBVY25K?=
- =?utf-8?B?bU9xV05vemtIRnFEOTM5dTBqb0lYMFNwWVc1UTJEbUp4UHZHZzNJbVhiNjBi?=
- =?utf-8?B?RmVTRUgyQ0Z1SWZHY2s3bGZjSVlmVmlJT3BJT2VpeFVtcjkxSHRMbENmZUpu?=
- =?utf-8?B?MkYzVVhGQkd3WkFuR25ROHJ5bVJQVWNVamRhZFRxZlc0WHk3WDdhc0tRbTVV?=
- =?utf-8?B?QUZiazdCTmNkcTBWT1UrZ09zOXNVZCsyT1RUNGIvVlA4WEhqL1BkbzAzTUdI?=
- =?utf-8?B?bnJtZzJDcG9EWmJGSE8zOVAycW8rblF1RTRvV1MvZ0dhQ3AvZUc2RndQc0lp?=
- =?utf-8?B?cUt5UHNFalNHdFhPdjNVTTRNVTRtUXV3aEF0NnQ2Q0FTS3FsMG5pb3JGbXFu?=
- =?utf-8?B?N0ZncFI3S3Y4SHdVSG1rWmFobktnNGxSa1pLVVVkaStWV0N5b2NPN29zZWp5?=
- =?utf-8?B?eXdtRDdnUDZBRXp3d0ZTZGg4R2Q4OHVDNWNFWjF0T01zemZCbXFJemlJcXJI?=
- =?utf-8?B?c2t6bHpDOUcrK0RoeXRxdnc1eUs5dkVRd2lBU1FqY2J1OENZYjRnUllQaUhj?=
- =?utf-8?Q?PXxR77PsI82rCi0U=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f929c4bd-f43a-4eea-ff24-08df4fbd76d7
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:12:07.2068
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qmpwWsvbU/yOyBGUowEC2L+j48bKINz0vlYuOXfCSJ5R2m8p5I572wrYsNakMm5RuEXk5LyBy6jbJdIgopuMT0a4/SrpHYekCXaRiKDr1/Y=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQ1PR01MB714592
+References: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
+In-Reply-To: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
+From: Anup Patel <anup@brainfault.org>
+Date: Tue, 1 Dec 2026 20:58:42 +0530
+X-Gm-Features: Aa3M54oRqz7lTT9KTIjfc3-ifEG_InMJwvnD6k34IeNWLAYRof6KJXaEONdaBbg
+Message-ID: <CAAhSdy1kUxK2_LQYN1pDj6QnnsnL=2BKGRuzroMCKOBp=MG2pQ@mail.gmail.com>
+Subject: Re: [PATCH v3] RISC-V: KVM: Account G-stage page table memory
+To: Tan Chi <tanchi25@mails.ucas.ac.cn>
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, tj@kernel.org, hannes@cmpxchg.org, 
+	mkoutny@suse.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, yosry@kernel.org, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, lkp@intel.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-11-30 11:47, Juri Lelli wrote:
-> Nit: the patch also makes dl_check_constrained_dl() skip a task with no
-> period yet (deadline of 0), which could otherwise be taken for one in
-> its constrained gap right after boot. That isn't obvious from the code,
-> so maybe a comment before the check, something like
-[...]
-> and a sentence in the changelog?
+On Mon, Nov 30, 2026 at 8:06=E2=80=AFPM Tan Chi <tanchi25@mails.ucas.ac.cn>=
+ wrote:
+>
+> RISC-V KVM currently does not account G-stage page table memory
+> in NR_SECONDARY_PAGETABLE.
+>
+> Use kvm_account_pgtable_pages() to account for the allocation and
+> freeing of the root and lower-level page tables, including those
+> allocated when splitting huge page mappings.
+>
+> This makes G-stage page table memory usage visible through
+> SecPageTables in /proc/meminfo and sec_pagetables in the cgroup
+> memory.stat interface.
+>
+> Update the documentation accordingly.
+>
+> Tested on a RISC-V KVM host running under QEMU TCG with Sv57x4.
+> The observed G-stage page table memory usage was:
+>
+>   100 empty VMs:                         1600 KiB
+>   8 GiB sparsely mapped with 4 KiB pages: 16448 KiB
+>   256 MiB mapped with 2 MiB pages:          36 KiB
+>   After enabling dirty logging:           548 KiB
+>
+> The accounting in /proc/meminfo, /proc/vmstat and cgroup
+> memory.stat matched the expected values and returned to zero
+> after destroying the VMs.
+>
+> This reimplements the work originally proposed by Yosry Ahmed
+> in 2022, adapted to the current G-stage MMU code.
+>
+> Link: https://lore.kernel.org/r/20220426053904.3684293-6-yosryahmed@googl=
+e.com
+>
+> Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
 
-Yes, I added both. The comment is yours, with one change. The task is
-throttled only while rq_clock is below dl_period - dl_deadline, not
-below dl_period. That is where dl_next_period() puts the next period
-for a deadline of 0. The comment now reads:
+LGTM.
 
-	/*
-	 * A deadline of 0 means the task has no period yet: this enqueue
-	 * starts one. Skip it, or the check below would see a deadline in
-	 * the past. While rq_clock is still below dl_period - dl_deadline
-	 * (right after boot), it would then throttle the task until a next
-	 * period computed from that 0.
-	 */
+Reviewed-by: Anup Patel <anup@brainfault.org>
 
-The changelog now has these two paragraphs:
+Queued this patch for Linux-7.5
 
-  A task with no period yet has a deadline of 0. dl_next_period() then
-  returns dl_period - dl_deadline, which is above 0 for a constrained
-  deadline. Right after boot, rq_clock can still be below that value.
-  Counted from that next period, the 0-lag time would be ahead. Make
-  dl_time_to_zerolag() return no 0-lag time for such a task.
+Thanks,
+Anup
 
-  dl_check_constrained_dl() has the same problem since
-  commit df8eac8cafce ("sched/deadline: Throttle a constrained deadline
-  task activated after the deadline"). It sees a deadline of 0 as passed,
-  and the next period as ahead. So a task that enters the class with a
-  constrained deadline right after boot would be throttled until rq_clock
-  reaches dl_period - dl_deadline. Make dl_check_constrained_dl() skip a
-  deadline of 0 too.
-
-That hunk fixes an older bug, so the patch now has a second Fixes: tag,
-for df8eac8cafce.
-
-> Apart from that, this fix maybe should go at the top of the series so
-> that it can be picked up more easily?
-
-Done. It is now v13 patch 4, after 23, 27 and 20. It does not need
-them: it applies with plain git am on the first series alone.
-
-> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-
-Added.
-
-Thanks!
-
-Mathieu
-
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+> ---
+> Changes in v3:
+> - Rebase on riscv_kvm_queue.
+> - Move page table unaccounting to the RCU callbacks to match
+>   the deferred freeing of G-stage page tables.
+>
+> Changes in v2:
+> - Use the allocation order to calculate the number of root page
+>   table pages, fixing a Clang warning reported by the kernel test
+>   robot.
+>   https://lore.kernel.org/oe-kbuild-all/20261126015340.s7bzBtEB-lkp@intel=
+.com/
+>
+>  Documentation/admin-guide/cgroup-v2.rst | 4 ++--
+>  Documentation/filesystems/proc.rst      | 2 +-
+>  arch/riscv/kvm/gstage.c                 | 7 ++++++-
+>  arch/riscv/kvm/mmu.c                    | 9 ++++++---
+>  4 files changed, 15 insertions(+), 7 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admi=
+n-guide/cgroup-v2.rst
+> index 9e3c67b02ae2..c79d6432ecc3 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1591,8 +1591,8 @@ The following nested keys are defined.
+>
+>           sec_pagetables
+>                 Amount of memory allocated for secondary page tables,
+> -               this currently includes KVM mmu allocations on x86
+> -               and arm64 and IOMMU page tables.
+> +               this currently includes KVM mmu allocations on x86,
+> +               arm64 and riscv and IOMMU page tables.
+>
+>           percpu (npn)
+>                 Amount of memory used for storing per-cpu kernel
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesyste=
+ms/proc.rst
+> index fa7a468e8edf..cd1a74da287c 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -1208,7 +1208,7 @@ PageTables
+>                Memory consumed by userspace page tables
+>  SecPageTables
+>                Memory consumed by secondary page tables, this currently i=
+ncludes
+> -              KVM mmu and IOMMU allocations on x86 and arm64.
+> +              KVM mmu and IOMMU allocations on x86, arm64 and riscv.
+>  NFS_Unstable
+>                Always zero. Previously counted pages which had been writt=
+en to
+>                the server, but has not been committed to stable storage.
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index 66e25b6b4743..241f4c19ca18 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -24,7 +24,10 @@ unsigned long kvm_riscv_gstage_max_pgd_levels __ro_aft=
+er_init =3D 2;
+>
+>  static void gstage_free_page_table_rcu(struct rcu_head *head)
+>  {
+> -       put_page(container_of(head, struct page, rcu_head));
+> +       struct page *page =3D container_of(head, struct page, rcu_head);
+> +
+> +       kvm_account_pgtable_pages(page_to_virt(page), -1);
+> +       put_page(page);
+>  }
+>
+>  /*
+> @@ -182,6 +185,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstag=
+e,
+>                                 return -ENOMEM;
+>                         set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>                                               __pgprot(_PAGE_TABLE)));
+> +                       kvm_account_pgtable_pages(next_ptep, 1);
+>                 } else {
+>                         next_ptep =3D (pte_t *)gstage_pte_page_vaddr(pte)=
+;
+>                 }
+> @@ -379,6 +383,7 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *g=
+stage,
+>
+>                 set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>                                 __pgprot(_PAGE_TABLE)));
+> +               kvm_account_pgtable_pages(next_ptep, 1);
+>
+>                 if (flush)
+>                         gstage_tlb_flush(gstage, current_level, addr);
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index dee36dc77c8b..e92d564f9c77 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -802,17 +802,18 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu=
+ *vcpu,
+>  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+>  {
+>         struct page *pgd_page;
+> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
+>
+>         if (kvm->arch.pgd !=3D NULL) {
+>                 kvm_err("kvm_arch already initialized?\n");
+>                 return -EINVAL;
+>         }
+>
+> -       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
+> -                              get_order(kvm_riscv_gstage_pgd_size));
+> +       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
+>         if (!pgd_page)
+>                 return -ENOMEM;
+>         kvm->arch.pgd =3D page_to_virt(pgd_page);
+> +       kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
+>         kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
+>         kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
+>         kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
+> @@ -823,8 +824,10 @@ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+>  static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
+>  {
+>         struct page *page =3D container_of(head, struct page, rcu_head);
+> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
+>
+> -       __free_pages(page, get_order(kvm_riscv_gstage_pgd_size));
+> +       kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
+> +       __free_pages(page, order);
+>  }
+>
+>  void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+>
+> base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
+> --
+> 2.53.0
+>
