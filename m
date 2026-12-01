@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796150373;
-	b=I133/MpSwQrN2fUa99lU99EewnSRGOuhpg7bLEjzJtTXCGUgBwDeAYcat8JjsZ9OTA8S
-	 q2ZJVZhwHGPVZWhQYrMTiT9m2zDBoSdqB7/Hkk+CYTrOnRGvQx5soG8J1ReqvJCJtQH87
-	 2o0Hb61Xc/Kf7MtzpDbRRs2onmjI5QQWfCCYqmcrPZjmZbVww7DLFhLmsP5ZaJQHWX3qL
-	 HYMN+xIAVGhtByLrc7eBxzEQDt59sM6ZtG/JU4+tquujQMLvWeGvMqwNSIRgKOvR+0awL
-	 uvo+m0GMfB0HIXqokzkv/jE1Jt6GZNH8fWk7WRVbph1e5PajV1jizMxBp4ixJXOjfPA==
+	t=1796156362;
+	b=Ccxk71WSw91tfLPb6u9aK4RFEg57ETqhO8/+fLTwVEPGtTphMGt5Iz7XpN9Aw0LdIUd/
+	 YGqH1yzWt1bahknRsVEMNEeCKepVYFPsMzGlRL/Vtw3GBecbmRB2gDgipKveRLHWgtsB2
+	 TmRrbb6Tt95kalvTGprYhBTpvLUAENyM10Ehng798ii+BP2YgZu5D1QCDFFkM2/5ESSYE
+	 E4ieECVVGAu/DLbkZHE1kbr/CuexZcRGiqPQNPudHYTKhoFdQF4gjISEZW9qC9c4Xrcnf
+	 RTYKXiyo8QurzXu+6o9JJu/MAix8A95K8OEvZvw2zPrO6JSqmDt3qigOrKwPENH0Rbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=aqDLgwVCUHLR/x4PepRDKHCE2o1Mlb00uJUmWcFod5o=;
-	b=RtT03VZj6ymJWgLgmwM3Bbc3SiSVh/CJpHjfMz5Ta6yrjdYHQ1in4mFDYrHt69Mv67mr
-	 BdJ/ujCP5aZbumKsnw8/tllv0wq8q9Jrhw6RFqdYwnI7DtdWXkLNxAWNblAFuP5DS0c2F
-	 ZtIT3Wf9zaQWx3tUO3KHDS9pbXwwdz0e+NiCRpCaGLXPZgBS1Yp6eyT7AGF2T54FIfmBM
-	 q8R/og6keW6Lf7DWp0/6SbRECIwmprlxvpXzOlDm8Vis1sV7/3T9hU5SWs8cdD/89ZLNd
-	 9QElCJB9bTcOufpssKqhwbOkhxvpQLUYyTjUp1OzLRaMU8CnQesfNfqHzawug4ZBNfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156362;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=uaamTSicmdKYHN+AODa2bR8pUOr8XnCIYuEPLAWayHk=;
+	b=kNR/MDQvADsgUQuaVxHXAmy+wl3rMIZq6Rp6bgZrscrMepBLLlcQPGfyG4KlpyKOH5pk
+	 NJUIlYDXuXwGDGze7f1jFq/3cCTXlzaEFKBXGTQdeWQfXtFAOYoj+rk9oerkkqNqSyMcq
+	 4NyRFEz0bZwCanwJD7NMIdAqLOquseW9IBCQOsC95p1sJSJC9+/+0t77TXptQSYuf62V9
+	 GUJFJZR+DDCrpy81sSZrNS1hAqXG2wryv3WiaGVwKCcxbqcAVv2XmkMcsS78uSaTAf+m0
+	 Up9fXoU6lBAWRX2VwaXX0IhF/1ZdZQjKp7E/kaEZoOoKfBiv9jefeF1Ok5lAZxQLfGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0V2Hw0v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEF5hczc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77048606A31A;
+	Tue,  1 Dec 2026 20:19:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEF5hczc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796156362;
+	b=tNxl9thKId+l5pdEUxXeR0apLndy5LgohP1I4uMaJ5E03miw2YodPM0G0Jf4wiGJWKPK
+	 RML02tvEuvN9sWvS9LaVcQB0IXcWjNZ5g5dgzPSmVqBSRtgA//P0p2TKvID1VY0S3YbxY
+	 F6vcMBa0zrUVmv4Si/7NxPC2pS/2xt+XoqmQ6W0pU4pK0xJFZgUgOct90EgIK4b/JSHY4
+	 dNnkOlwOpdivlxXA5o1kDlN2eTMEA7feE/9v4pvKWAYbuVY3b+LHFgj4+JAXSFn//kS5S
+	 HgDaRFd7Uxhxe3yBfPO/Mkus+KPi6/NMto1dyXPNn2a8fiIt709F6CDh0RD3XNKtZHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796156362;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=uaamTSicmdKYHN+AODa2bR8pUOr8XnCIYuEPLAWayHk=;
+	b=UVhRsUYmhvXSjfkorFd07MMQuUBMyDt/T5h8WyICTpl9feStin7mV7h49sW2gX0yNucc
+	 wqUNC6EOmAYr6L7XtUzbgYwSeIfHxCQSCNVt/fBcnh33cl5g3C5rM42VHQN/oiBOlhZ0y
+	 EHgy1oPo39eoK8Oj8H1L4bf0mPuTkax5aOuLuI6K1UqoWOUzye/SKdj+Ym44F1boik6Jo
+	 X96qT+3uRvplX6a2Vtn7PpIPKEgWvLBB8MiJuj0tL4m2V1JZQPDaMsmyQ+EzjLpcHi115
+	 bRYEFySAyOXGAwgIMoox765B9pA60D/NjbN5+24FqVvZGg/YCd95QHI3sIOjvR6wDew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52B2606A31A
-	for <cgroups@vger.kernel.org>; Tue,  1 Dec 2026 18:39:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0V2Hw0v
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f05b465cd1so27508555ad.3
-        for <cgroups@vger.kernel.org>; Tue, 01 Dec 2026 10:39:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796150372; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Lk+KTwff7F4VZvSsIMseBBSqHdN6xOrIdL/+HKRFTGqsyn8aD8ngKdk44e/aa9LHgn
-         DpQyjQM2m44QvhBCfUqbkwoXsBsVSKuv4+hyudH1+HhDWYuN6nj/KQcZMqjBGhHD4Ar3
-         S2l/b+EM/0PcdoBjIbmyML0Y19ZxSfINx6yI426WTJpDuZIVl6CeJdoksSZH4ZkwuicT
-         YTFKBr+jnvZNOVM9I24Giu/KvAtzxRoe8wwVbYwY9p7bZdegdumi0j7gds1WvG+ZvrVG
-         VLTPf1d78rrfJwO/uC2KhFdeA/VxOK6YeCWj80XOgfqH7mAENw0rgrzkRcfqWDAYuF0V
-         EuOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=aqDLgwVCUHLR/x4PepRDKHCE2o1Mlb00uJUmWcFod5o=;
-        fh=YoeXAvjafExkpksgFkjF7Y3incza32sd/GmDLtPSz7s=;
-        b=J5ruuOGhSVbd8egvzXyIs+bIndLlIxXYLiQ0SrxhYH5AYHqaE3pq6t1Gpv/jjnqueq
-         bli0FDixGQjuO2j3xDPMxHWZwPSzqFeclakgrD1OpJyaa/cIJS93+RvfE1v83k9JX9GT
-         fr71Aiq3oKDneBNIHqz9m4DenkEmUKaWIW9fwV3JKGKxMGQxUAfKlNc5sSAFIJb1Bzx/
-         PWOxQWyU4RSF2Z887dPdAfsk1nXmZXenXVZVZFAM7lfQ9v06tIMTNpD8S1JawYf5JQix
-         ICJwX/jLDfs1y6koAKhJO/YS71t7pUWiP69Lrd4hyJtzgR5tpJv/s+ZtPrnqffnqPYn4
-         rNUQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796150372; x=1796755172; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=aqDLgwVCUHLR/x4PepRDKHCE2o1Mlb00uJUmWcFod5o=;
-        b=f0V2Hw0vrA35PCoJ+9DK+NSESewBIHJb6nwkRuD5GB7/HSzoNE6Imfrg4vvhjD2cFE
-         zAUkkCimOSJmvzBxzdRiU1fc2bvDs66A2BvxMDisNoOQYxXexwXBzver8pHLHLqW6BbJ
-         PdAPNPSpFzrEHGnXEKxmXrWddHhOog5spsUOej0TQBvkz8YWRaWrojRZ2zFi/uBRYFko
-         XyNvlzlxhya+PwILHLmzPF/T+56qasVPNwpca5XOLLXF9bN3zDglDYi5Nw03KKB0kp6Z
-         3QaOXUS4LAc8bJ/EX8KvNRKqbRzU/Co3MfgsZq2yVfXtsqGs7dem3Jk6Er5cS2PcMZx+
-         unzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796150372; x=1796755172;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aqDLgwVCUHLR/x4PepRDKHCE2o1Mlb00uJUmWcFod5o=;
-        b=12jdhEV3PUTG8fnPlVYGZrUgXaY9e4hox6dBYfsQEqsRJyZdFMcZCNk8+aViIl4awr
-         vD7jZw6CjW5Owu0lD+t39pThwerOwvVzM0IOHr8Yl7gXz0zQ7tgeNh006nOiT2OCdFfX
-         Y20ZlmdrLNoSIjnJVu2GWcJURWXKhRMyv3zuuZpzyL8hvZaH8LvuwrOoWpalS8bDH9VS
-         vsxUWeE+8T+Eq8Oa54WLkp1OT9U0YSlZvaVCuwLf+JgpQIor4s+bY/fZ8ppCRXUo3oMG
-         KZDgcTcys7QNGl0EGizsX3UBf4LYti4p6gQAUVPP1xDzTM98qwYBl1cJnR6xbIjZu98/
-         w14A==
-X-Gm-Message-State: APuU4Z/tKVKbWQ9TjiUh0yMWcNlx2Bb2+vrZmyr2lO2m6hk/4QspffnK
-	rHBXR7rjt0dhZd4zdztGgVbBDCunlagqKm3167aQBJ63Z5S4H46t9UhpZzR5BbXhGoN1ey6Lsge
-	a3owJIH53naMAAIH1pSerHBQtG/+Pnm3r2w==
-X-Gm-Gg: AZFdTZdxEmu5/ox8EcFmvNYOWuQ5p9V8h7UYt8L5R/tUVcewe0b2Wgob6heMNfmESP/
-	y+Q2OCcklgP9otfVsSp+2C0CJkW+6WC5E51EzLZWFMJT7xPJioRHFybyxLU/e57WimV57OeJTIS
-	UlNaPKnXLBygAYrm+gDSaLH87JFUW2GUdw9rLNEaUt9ECqn4UfG+vSy76JpEZojDRJLj0kQBQsx
-	E0drn17QxM46QhxFm8p+tBp+D6BVk16V7jEJ9Lto+H7AqIY0k7SGR4mcz9KLJJYGqnE0uXPnUjn
-	9qjYQIQAA61Z+VcMBuXyIn7SoF/ZYk6gDTESEQHS9VQ26Q9PNCsO7eM+iOpCrmWKytC4qIfyIy8
-	cd8CdGRI4Q4u7NzKSoXUfpqMcCyBmU49I4vo=
-X-Received: by 2002:a17:903:32ce:b0:2ef:ed25:514a with SMTP id
- d9443c01a7336-2f03f16ac68mr386245615ad.44.1796150371924; Tue, 01 Dec 2026
- 10:39:31 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 10:39:31 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id E02BE1F00899;
+	Tue,  1 Dec 2026 20:19:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796156362;
+	bh=uaamTSicmdKYHN+AODa2bR8pUOr8XnCIYuEPLAWayHk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=UEF5hczc0yAAPpWqCAVOcjUNALUyrmcABLb1SeM0CUhGVqVRucdp5OL+n8QJmPXhI
+	 DQGjqCh1cT8Jdah5EMRxziq3VknRUZnk3C998f+rhySfM52crDhLMA6h7kGbqmpDdZ
+	 MfjHsCo064tuFd86ZaRuoBFFNaNjjYC+PpRbcePllcPcOnJXjAL0EPx/Z0rhDWT9t/
+	 37AUMgFOt9YJX7xlTmoj7j8ljfAV5rWmmUGe21nobah5Q/y5WhkRuEEv/WjqqY/s3x
+	 DwYBhMfqfh6Y9FIT6uk+1kgpcdL99Qs7LZeEUjmHvuFeU2pvB1/ZnRcT18Heu+Hx+I
+	 9WS+BlG7yzE+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 667C44F084;
+	Tue,  1 Dec 2026 20:19:20 +0000 (UTC)
+From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
+Date: Wed, 02 Dec 2026 04:18:41 +0800
+Subject: [PATCH v7 01/19] mm/mglru: rename the generation offset in
+ lru_gen_folio_seq()
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -101,35 +83,115 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Artur Onysko <onyskoartur@gmail.com>
-Date: Tue, 1 Dec 2026 10:39:31 -0800
-X-Gm-Features: Aa3M54oQhsWbneNfYD7iONe5-IUOCqtI6gpJQ-OEGAm6kAZ1q1qFSuXNNt430bU
-Message-ID: <CACarHMtphCMQMUDndNVpwYwKeAy4_6BSbB9rbSDiK5DO_wXH7g@mail.gmail.com>
-Subject: [RFC] cgroup v2: document freeze completion separately from task membership
-To: cgroups@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-mglru-fg-v7-1-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+To: linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+ Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+ Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+ Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+ Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
+ Ehab Ababneh <ehab.ababneh@intel.com>, 
+ Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
+ Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
+ Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+ Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+ damon@lists.linux.dev, linux-doc@vger.kernel.org, 
+ Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=2491;
+ i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
+ bh=sQT4NGWLqFHguKFN8ep21rIdjyxLNfBsDTxllusN25Q=;
+ b=pO2bjRn89ON9wVJxJjljobmVtHEmvceXCXtn7qmQln+ddPGPk7mxbaO42U1FW2LpOzIlWVa3p
+ eZ3RiAywCmaCrD6FZSeYr1FcX2j0aJMT0BjwlLrBdGej3kLAWk/ZePV
+X-Developer-Key: i=kasong@tencent.com; a=ed25519;
+ pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
+X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
+ with auth_id=562
+X-Original-From: Kairui Song <kasong@tencent.com>
+Reply-To: kasong@tencent.com
 
-Hi,
+From: Ridong Chen <chenridong@xiaomi.com>
 
-A checkpoint controller may first request cgroup.freeze=1, wait for
-cgroup.events:frozen=1, and then enumerate tasks. The first flag requests a
-freeze and the second reports its completion. Explicit process migration
-is still possible in a frozen cgroup. The set of tasks observed by the
-checkpoint controller can change between the completion notification and
-its enumeration.
+lru_gen_folio_seq() computes how many generations below max_seq a folio
+should be added to, but stores it in a variable named "gen". Elsewhere in
+MGLRU "gen" means an index into lrugen->folios[], i.e. seq % MAX_NR_GENS,
+so reusing the name for a relative offset is confusing.
 
-Could the freezer documentation include an example for orchestrators with
-multiple writers? If the caller needs both a frozen cgroup and stable
-membership, it must coordinate task migration separately. The example
-would show a completion wait, a membership recheck, and an explicit
-retry or failure on a membership change.
+Rename it to "age", which matches what the value means: the newest
+generation is age 1, and a larger age is an older generation.
 
-https://github.com/torvalds/linux/blob/693c2e04e3f1d4c59af236e1211b7b8cb165a790/kernel/cgroup/freezer.c#L63
-https://docs.kernel.org/admin-guide/cgroup-v2.html#core-interface-files
+No functional change.
 
-The evidence is the upstream ABI description and the freezer state
-transitions. No kernel behavior change or runtime result is claimed.
-Source review and this RFC draft were assisted by Codex.
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+[kasong: dropped the comment table part, the series rewrites it]
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
+Signed-off-by: Kairui Song <kasong@tencent.com>
+---
+ include/linux/mm_inline.h | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Thanks,
-Artur Onysko
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index 27c7bba542bc..c6aa1d4b69fa 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -305,7 +305,7 @@ static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *foli
+ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+ 					      const struct folio *folio)
+ {
+-	int gen;
++	int age;
+ 	int type = folio_is_file_lru(folio);
+ 	const struct lru_gen_folio *lrugen = &lruvec->lrugen;
+ 
+@@ -322,15 +322,15 @@ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+ 	 * |<---------------------------- MAX_NR_GENS ---------------------------->|
+ 	 */
+ 	if (folio_test_active(folio))
+-		gen = MIN_NR_GENS - folio_test_workingset(folio);
++		age = MIN_NR_GENS - folio_test_workingset(folio);
+ 	else if ((!folio_is_file_lru(folio) && !folio_test_swapcache(folio)) ||
+ 		 (folio_test_reclaim(folio) &&
+ 		  (folio_test_dirty(folio) || folio_test_writeback(folio))))
+-		gen = MIN_NR_GENS;
++		age = MIN_NR_GENS;
+ 	else
+-		gen = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
++		age = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
+ 
+-	return max(READ_ONCE(lrugen->max_seq) - gen + 1, READ_ONCE(lrugen->min_seq[type]));
++	return max(READ_ONCE(lrugen->max_seq) - age + 1, READ_ONCE(lrugen->min_seq[type]));
+ }
+ 
+ /*
+
+-- 
+2.56.1
+
+
