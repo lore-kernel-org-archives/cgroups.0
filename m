@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134513;
-	b=auyf1v39QBYoxRAmBXd1YQvO0OfiMMypmRlAVoDl/f00JjctIEyuWrWf+Laz5AUalJLs
-	 eKAMWauz/phl49T8PAtBdgL5QMmdS9PJZ/BUx+9qx41AqSeOzbyA2jgpXPwRk/tPS3paO
-	 3mjnnFuTHvFYO2bT4P1rnBh9QqtJcOn/lx+Ag5sk66MwMd78Wi60bNvAzhM2bFNkFfJ4v
-	 RxwzS5TPWHAWHwGlkDA9SHcjkFeTwHjbJKxx4ip91xqMGmrP45RNRNbtrJ4hxVQ7Uf4H+
-	 6tHKmJ26J64jOut8v73K57hV/FLm1aoBoZQJMvZBqSsr1H5XMUkvrBnTCgmABMy4+KA==
+	t=1796137496;
+	b=L4ZGLi2RjE0t4dkm47Lj8bA72eiu7pKGDSh/hhuPGNZtlkY8jyNiGuh7FkJOVE3XtNiY
+	 /1uxLusPazPgTb0wheGufku2szbEPZZWItEi3N3aurDUt26JOs98B4TT3zdlpHhnaSn+D
+	 vDxXsaikpGlA1DATy+aq/c+rNKVKj0YbLtcqFuh0U5kVs5TaEMdVW9e+9LtcmEZeaJF8r
+	 O0CvEUPltBsyuHe6W2no5GUVvaAyIhSQGQGaECPV/oP3AuuTVYmnftoZ+4HI+FSrFUbuF
+	 bucdzReUysXvaK4LV3L9cPGS6Udqax0WgSrGMnt14t9x6iJ2wvM7OuJuSy0f7SnEbsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137496;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LmrlpQR+GkV6fGbhzlJ0yD8Cu2uyMURFut1dSLcpI4o=;
-	b=WxCreS96PbQIVbyBrvFiZ5YQ4XZfOMGHA6XdudyYRcFQ/P5YBJGxVxGqFbd4jgVTEo20
-	 ocVPAt8GkxXV2G6Dac06sTHnx6mzpb61Jjqi4Vwmb56BfY5G5dhb3zb+qB33MsA2KWm2H
-	 TS93ztf67qOg5r67V91WOEqtfZN/rC448yLUnPv751JV3iLqhnl+eK2LyBdIZjswDJxre
-	 vAublszHpOtHq9JZwOb03x9nVNiDmTugzR5zDyCY+I2Y6/s1ftZOq0EzcfFV9XOfP1rQ3
-	 4bJD2LroJIVW+Yhr4hJKf9zReeSmJhBJCoi+gwSSPp210dVR+JYlpDrG5V+lFPNxyVw==
+	bh=zxCqkJRQ+M4FGw9nnP7xHyJzdH7Ef73MZv43wdwleW8=;
+	b=LR8EIc1NI007jLJ2e7HNZW/gOGMG0sb4SU8BABvs86v1jrsPDxLdQ67oHAdfja92dyed
+	 t7W62VGeqRLFvA0QsTgmS7RiJvoBhMB/OlWgDbJ92KsSmuO6V1Y7D1jbWk1eulk4e1xvt
+	 sKHkW5Rv9FOx2L/P5nqzSZWeOroMhEAfihpgzmvDwGlV8Zj7Fm2VUPUwqWgaVkIO9g6Pe
+	 PgJhL2qnOupwYnd9PSF6XMOlk47GidYQduQCc9swXJTU27JXpI5AL9UzfHY3Bo8Oa/KT3
+	 f9Od0wXTsyMcr+hfPr8gQqOHFvBWMKhoGpMZYhzjjSbJZ9SNpnPqmD1xk/hLM2U+gJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvLeTOB6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLxF7Dv2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FCA606A32D;
-	Tue,  1 Dec 2026 14:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6D2606A32E;
+	Tue,  1 Dec 2026 15:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvLeTOB6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57841F00893;
-	Tue,  1 Dec 2026 14:15:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLxF7Dv2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D757D1F000C1;
+	Tue,  1 Dec 2026 15:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134513;
-	bh=LmrlpQR+GkV6fGbhzlJ0yD8Cu2uyMURFut1dSLcpI4o=;
+	s=k20260515; t=1796137496;
+	bh=zxCqkJRQ+M4FGw9nnP7xHyJzdH7Ef73MZv43wdwleW8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=WvLeTOB63p6VL3PMB0ClF/M9yshdxJ1an+Hbm1Du4QQKi1VBOlfvZtODeD+d4KqGf
-	 U8K9lFp5XQP45+nt6LLg/LpnyeIg6xOFYOOqHuuxMczy4ClR/PLzF8UmKJ53PWbq2J
-	 BXJcdHCooIq3Yxju93gjWYBWusNW6O3eVbN8dsLycVIFdlOJpXgnw1C+u2NBMZRI2G
-	 SBQdTwB0miBKEPjVATdDULDfHy+bAxJ6rnUgzKB0JhUpar64UiKmrP8rFmX4K5ucwe
-	 mIX5uzSrstzYfCCLUg7rVfFSHV4uQXljuxl17wg6J/ZXdcqXf9qbucZbyOvUkpWjRS
-	 D6HemB66Yh1Fw==
-Date: Tue, 01 Dec 2026 04:15:12 -1000
-Message-ID: <d9264c1dcd5bdd55b693a050aeea1b33@kernel.org>
+	b=DLxF7Dv2PduhT5xwJlGE+inPT6KJ0/83U6iff0mZz9djPYlpOkSg0YeWeprIXweCH
+	 SxPy0i9EIIyMJTOZCk9p1RKLnLkMhSydOHkfYh2d3ml/2F6CXZpg05KNkKfN7VFO8w
+	 arP+1YbB9OWbgbuQR5yHIEgDwN/pgNMxsBBQjoGc8FDxvgZLZMY83UK4VkrbpZUfLn
+	 efPR5cvlPV6PYXnB9rXxaUvD/ToYzmI8s+6LQDJGDzNp/iATXDXYDI9l4LRHuIVJJw
+	 Fmk2g1dudBZhvryXiiLwXIttgSlurXUWgOGr+weUimudA1bnWKI2Oe19O4sm1+VvM5
+	 xByEAQvmvvsyA==
+Date: Tue, 01 Dec 2026 05:04:55 -1000
+Message-ID: <b6ddb98c2df4d1987d8c86982950e5df@kernel.org>
 From: Tejun Heo <tj@kernel.org>
-To: Hu Xinyao <huxinyao@kylinsec.com.cn>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] cgroup: Publish css ID after online_css() succeeds in css_create()
-In-Reply-To: <25ABE1D5225B64B1+1796116222.35099.6566-huxinyao@kylinsec.com.cn>
-References: <25ABE1D5225B64B1+1796116222.35099.6566-huxinyao@kylinsec.com.cn>
+To: Tao Cui <cui.tao@linux.dev>
+Cc: josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn, ameryhung@gmail.com
+Subject: Re: [RFC PATCH v14 0/4] blk-iocost: BPF struct_ops cost model
+In-Reply-To: <2f386c09-dce8-4d0a-8947-c216738b352c@linux.dev>
+References: <20261118131029.797007-1-cui.tao@linux.dev> <2f386c09-dce8-4d0a-8947-c216738b352c@linux.dev>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -60,25 +60,40 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-Hello, Xinyao.
+Hello, Tao.
 
-On Tue, Dec 01, 2026 at 06:10:22PM +0900, Hu Xinyao wrote:
-> None of the subsystem ->css_online() callbacks look up the new css via
-> ss->css_idr, and css->id itself is already assigned by
-> cgroup_idr_alloc(). Move cgroup_idr_replace(&ss->css_idr, css, css->id)
-> to after online_css(css) succeeds so a failed css_create() keeps the
-> IDR slot as NULL until css_free_rwork_fn() removes the ID reservation.
+On Tue, Dec 01, 2026 at 09:26:21PM +0800, Tao Cui wrote:
+> The question is what happens to the per-iocg vtime state on the
+> switch. The debt and delays built up under the old model were priced
+> with coefficients that don't apply anymore, and paying them back can
+> keep the cgroup stalled for a long time. My current branch treats a
+> model switch as a fresh start: abs_vdebt and delay are cleared and
+> each active iocg's vtime is moved to the activation target budget, the
+> same one iocg_activate() gives a newly activated iocg.
 
-The ordering is intentional. A css should become visible to iteration and
-ID lookups before it goes online and stay visible while it's online. With
-this change, a css which is already online can't be found by its ID for a
-while.
+Between two working models, I don't think it matters much as what's
+carried over is transient. However, a misbehaving BPF model can leave
+things in a state which is hard to get out of and switching the model is
+how the admin would recover, so being able to reset when switching away
+from a BPF model makes sense.
 
-This means that both iteration and ID lookups can yield a css which isn't
-online, and the users need to be able to handle that. AFAICS, the problem
-here is that the failure path of css_create() frees the css without
-honoring its refcnt. Maybe the failure path should honor the refcnt like
-the regular destruction path does?
+I think the waiters need to be covered too. A bio waiting on iocg->waitq
+keeps the cost it was queued with and nothing behind it can go before it
+does. Also, the model write freezes the queue, which waits for the
+waiters, so AFAICS the switch itself can get stuck behind them. Maybe
+something like the following?
+
+1. When switching away from a BPF model, clear ioc->bpf_model and wait
+   for an RCU grace period. If the RCU read section in the throttle and
+   merge paths covers from calc_vtime_cost() to where the bio is
+   committed, charged as debt or put on the waitq, every bio priced by
+   the BPF model is accounted for after the grace period.
+
+2. Reset all active iocgs - clear the debts and delays, release all the
+   waiters and then move vtime to the activation target as you're doing
+   now.
+
+3. Freeze the queue and refresh the params as now.
 
 Thanks.
 
