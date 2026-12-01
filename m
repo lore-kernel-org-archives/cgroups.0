@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147077;
-	b=ksKNpYj5sbwCuPu+kSW6fp2+J4soCD8DbC+eoi/HywtzofDumPsinIk3NnYjjS5W3Ock
-	 Zt0AVlg4PZEDjX+ynhMIBW8xfa0uiKPJOEAxxiOR/La0yWPuAxrDmRxsuKVmhILrTpVx+
-	 zsDuYAfNrdNaspJLfTwYMEzQCm5S3FwhHfw/0hC34a1kjzT/jRLBCYkjGlUHh6W678ZxP
-	 MM+Yp4Vyfe0NxoZZMzLQRarSbKi68yY4McDroKvM7nlaSye7d9UlL8e4+Ia99qnnPQBju
-	 MX2xPU1pO3xAkBteHoVW/suFDkm4+Lw5uB/K9zvD6h7tFoojBWrrc+6zQDRzVV6TDsw==
+	t=1796147082;
+	b=lW0mNiMsJFsTzqDTUxHi4nPCQmiCaJY+Pa30dG56XTZQaAL0lLiqiWqu2Piae2QYdV3K
+	 D89n11Z8hziBSaZYWm/jol//n4q3Uc2SGoG7OsUEOwXE6koEZL0UVdJk9ksXHHdRxapl/
+	 3nULRJFhShg1QpQKBhUb1wlWpEKnWBvUXR9LqiQjL3rqNrFQCywfhADMpGv2cvuEYnRmd
+	 B8AaWJ82cKCmQEA+mZJGFaqEKvzJRtHam/h+BM6ltrdVykwpANFe8au6V0Q+nm8fEelRb
+	 8ktDO+m2hO6Sp1QZuGxbJbHsFBp91+E67ZvefiFVj3EOdQTk3M/3T7GX3wbAd5jHGJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147082;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vBJWdQuWCA3eIBqzuU7InrXq4MflR//DO4ZOlz9Olj4=;
-	b=adjdjgpFo4ZCEo70QZIEMcIQiajskGfPTBBLzMurEjj1G+/u/wFmprnJ5V5I9hdxp+7C
-	 PJ+WMpYWdOH76sqUk75qoeDNbYhhh+kiC4l9OwEhWSet+jRj1BVUzEA6H1hu/BvixUjhP
-	 quX4oI2edwrJk01lIzXTnGTx19ufZJQRgfDUJMP1SFL6Zn/Xn40IpipaRldXeHaZmKZjU
-	 gN41XoK7jH8aVOCFZdDvYv+zkzIoYEjkAIx1eWL+PCRcGpnDmJR7h2c9BQi9BzNO5CXOn
-	 j7LzIhMwqd1XwVNdY7rvKl32dEeKkaEjM3Y8Hj7H37FAhYpYuqip0Z1PpNf/WxIYzUA==
+	bh=hMk94wml3BoCapNPm1UGhA3o/Qo+qRZNPZ3hzuD6MgQ=;
+	b=oqQy3MxbT2sHjX9yWXBpLz9i5LEMXpWlOusM6A5a5b2hAwp/uEf4Fq++w7qQNGqSZ2dz
+	 L5ULXzcA6A5Q7Gz9dYvyux9+rY/vF483BvWBiDIneeDs5z2mAtZfpWJdZtiY6pUDYy6mk
+	 PbpH2rFOKRbYlE3rr11HMXw1DuzDc0SS4n7MIgAkfCalfWxh0OCC61Gch7Ypac3SZrjc0
+	 7ah7RA0xyj81qyougkkNtDLcYXvsn5sVnObdPHD8r+8YfaGOMuXw8q3/Tbo+szGqlaB0w
+	 llOCYxu/zgs757eCuqw40fFmyNYlO5ede4oqR4cLf2jXHoiq88e1pV8n+sAHy/7dtjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=BbhF8HSh;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gwW9J0i6;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E87606A685;
-	Tue,  1 Dec 2026 17:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E87606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6096D606A6B9;
+	Tue,  1 Dec 2026 17:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6096D606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=BbhF8HSh
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gwW9J0i6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147075;
-	bh=vBJWdQuWCA3eIBqzuU7InrXq4MflR//DO4ZOlz9Olj4=;
+	s=smtpout1; t=1796147078;
+	bh=hMk94wml3BoCapNPm1UGhA3o/Qo+qRZNPZ3hzuD6MgQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BbhF8HSh8uRVTIkmHunU8MSVg6XhwiaZgEiZ9uqKiL2F4i/J06NNVZ0GtmCpAh5+v
-	 6UgQ80MeSF3E0OvA2pi73A37ZiYlCO7xyhv+fWo1IP0dxPTGY+sbxUyLs8ABIEpsUw
-	 moX2ibpqVJqm4I4qv9ymVAUyf+fApHMAbWZZudDfHAOJBHtFqZ3l88sOQtxyX3BQKS
-	 AZs11FilBLavgruq9fGsGsMB8MehhQRKSp+rDCc3TP5w1i8y6pVIz4V5ADJh8fYNk0
-	 ykH0fIAtsllwldQWNhr1NyPsIbsU3fIEjId0wx1I9x+Y1OsHQxLLwXqv1hL6v7pm0+
-	 I+Qijah8Tjziw==
+	b=gwW9J0i6AUABxYs9m88DwzHEXyffFw0cGRXcVyP/aV5QvGwoIn7fAoEWggI6NDceA
+	 uBVVus6LXfugfgizr3DBqOPnCRirqEP/PbrpgKCj+8/euFYBkWxN7S2ROJ7RTNdEhg
+	 ifrOgrsSijELKQjhTNGx4JpeIIUR3j7pKNSFtfmVc1sBXX7kHqhvE9zbuaFOIrorfD
+	 Q28MqMJ+PBxyYUgS8Xiy7jN7xLSKEwhk0JgHfbVWcEZGFZ/PPu2zEXeJc6i5Aei3LN
+	 pwOUbwB/xGbVuO0KzU8lXL9HzFzOEUcfFN6hRkohwUo3b+0+QB/XflmhIdNj0C3/6a
+	 5yA2DSzD/ZyQw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yv2wr9zZ1B;
-	Tue, 01 Dec 2026 12:44:35 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yx6txdzYwB;
+	Tue, 01 Dec 2026 12:44:37 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -83,9 +83,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v13 12/36] sched/deadline: Move a task's bandwidth only where room was made
-Date: Tue,  1 Dec 2026 12:44:06 -0500
-Message-ID: <a987d1fd7f93923768871c002baf67d7b9ad4d9a.1796146461.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v13 26/36] sched/deadline: Cap the runtime left of a constrained task at dl_runtime
+Date: Tue,  1 Dec 2026 12:44:20 -0500
+Message-ID: <1a7a6efdcf1abbf31ed7f8a3fed2072a4a42719b.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -100,185 +100,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 7f51412a415d ("sched/deadline: Fix bandwidth check/update when
-migrating tasks between exclusive cpusets") moves a deadline task's
-bandwidth in two halves. cpuset_can_attach() reserves it in the
-destination root domain. set_cpus_allowed_dl() then frees it in the
-source, when the task's affinity changes. Its comment relies on the
-first half: "We already made space for us in the destination domain".
+After sched_setattr() shortens the dl_deadline of a constrained
+SCHED_DEADLINE task, its next wakeup can leave it more runtime than its
+new dl_runtime.
 
-But set_cpus_allowed_dl() runs on every change of affinity. It frees the
-bandwidth whenever the new mask leaves the task's root domain, with or
-without a reservation. sched_setaffinity() gets there too, if the task's
-cpuset spans two root domains. With isolcpus="domain", any cpuset that
-is not a partition root can hold isolated CPUs and other CPUs, which are
-in two root domains. With admission control on, __sched_setaffinity()
-refuses such a mask. With sched_rt_runtime_us at -1, nothing refuses it.
-The bandwidth is then freed in the source and added nowhere: no root
-domain counts it any more. The destination would underflow when the task
-leaves.
+sched_setattr() keeps the runtime and the absolute deadline of the
+task: the new parameters take effect at the next period. At the next
+wakeup, update_dl_entity() checks the runtime left against the new
+parameters. For a constrained task, that check uses the density,
+dl_runtime / dl_deadline:
+- Commit 2317d5f1c349 ("sched/deadline: Use deadline instead of period
+  when calculating overflow") made dl_entity_overflow() compare with
+  it: "We care about if the runtime can make its deadline, not its
+  period."
+- Commit 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for
+  suspending constrained dl tasks") cut the runtime of a constrained
+  task that overflows to density * laxity.
 
-Fix this by flagging the affinity changes that come with a reservation,
-as SCA_DL_BW_RESERVED. cpuset_attach_task() sets it, through the new
-set_cpus_allowed_bw_reserved(). set_cpus_allowed_dl() moves the
-bandwidth only with the flag. Without it, the bandwidth stays where it
-is counted, until the next rebuild of the accounting counts it anew.
-The flag also skips the early exit of __set_cpus_allowed_ptr_locked()
-for a mask that does not change. The task may already have that mask
-from a change that moved no bandwidth, such as a sched_setaffinity()
-without admission control.
+Both bound the runtime by dl_runtime only while the deadline is at
+most dl_deadline ahead. After a change to a shorter dl_deadline, the
+old deadline can be farther ahead. The check then keeps more runtime
+than the new dl_runtime, or computes more.
 
-The attach still flags a task that sched_setattr() made a deadline task
-after cpuset_can_attach(), with nothing reserved for it. "sched: Make
-deadline policy and affinity changes wait for a cpuset attach" fixes
-that.
+For example, take a task of 50ms every 100ms, with 49ms left and its
+deadline 99ms ahead. Changed to 8ms in 20ms every 100ms, it would wake
+with 0.4 * 99ms = 39.6ms. Admission control already counts the new,
+smaller bandwidth. So other deadline tasks could miss their deadlines.
 
-No case of deadline_bw_test fails before this patch and passes with it.
-no_admission_affinity_moves, added later in this series, covers this
-path together with "sched/deadline: Move a task's bandwidth to the root
-domain it runs in".
+An implicit task is not affected. Its check compares with its
+bandwidth, which bounds the runtime for any deadline.
 
-Fixes: 7f51412a415d ("sched/deadline: Fix bandwidth check/update when migrating tasks between exclusive cpusets")
+Fix this by keeping no more than dl_runtime before the check, for a
+constrained task. A boosted task runs on the parameters of its donor,
+and is left alone. The runtime is signed and can be negative there, so
+compare it as signed.
+
+The cases change_constrained_new_params and wake_constrained_new_params,
+added to deadline_bw_test later in this series, test this. The first
+changes a running task, the second a sleeping one.
+wake_constrained_new_params fails without this patch, and passes with
+it. change_constrained_new_params also needs "sched/deadline: Keep the
+debt of a task across a change of parameters".
+
+The Sashiko AI review of this series found this.
+
+Fixes: 2317d5f1c349 ("sched/deadline: Use deadline instead of period when calculating overflow")
+Fixes: 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for suspending constrained dl tasks")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- include/linux/sched.h   |  2 ++
- kernel/cgroup/cpuset.c  | 13 ++++++++++++-
- kernel/sched/core.c     | 26 +++++++++++++++++++++++++-
- kernel/sched/deadline.c | 14 +++++++++-----
- kernel/sched/sched.h    |  2 ++
- 5 files changed, 50 insertions(+), 7 deletions(-)
+ kernel/sched/deadline.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index b5409eb318c2..3cd06ea96e98 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1976,6 +1976,8 @@ extern void set_cpus_allowed_force(struct task_struct *p, const struct cpumask *
-  * Return: zero if successful, or a negative error code
-  */
- extern int set_cpus_allowed_ptr(struct task_struct *p, const struct cpumask *new_mask);
-+extern int set_cpus_allowed_bw_reserved(struct task_struct *p,
-+					const struct cpumask *new_mask);
- extern int dup_user_cpus_ptr(struct task_struct *dst, struct task_struct *src, int node);
- extern void release_user_cpus_ptr(struct task_struct *p);
- extern int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask);
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 7628cf77bdfd..194a438e25c3 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -3261,6 +3261,7 @@ static cpumask_var_t cpus_attach;
- 
- static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- {
-+	bool reserved = false;
- 	struct mm_struct *mm;
- 
- 	lockdep_assert_cpuset_lock_held();
-@@ -3270,11 +3271,21 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- 	else
- 		cpumask_andnot(cpus_attach, task_cpu_possible_mask(task),
- 			       subpartitions_cpus);
-+	/*
-+	 * cpuset_reserve_dl_bw() made room in @cs for the bandwidth of the
-+	 * deadline tasks that cpuset_can_attach() counted. Flag the move, so
-+	 * that the bandwidth of this task moves with it.
-+	 */
-+	if (dl_task(task) && dl_task_needs_bw_move(task, cs->effective_cpus))
-+		reserved = true;
- 	/*
- 	 * can_attach beforehand should guarantee that this doesn't
- 	 * fail.  TODO: have a better way to handle failure here
- 	 */
--	WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
-+	if (reserved)
-+		WARN_ON_ONCE(set_cpus_allowed_bw_reserved(task, cpus_attach));
-+	else
-+		WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
- 
- 	if (cpuset_v2() && !attach_ctx.mems_updated)
- 		return;
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index b9304b6629fd..6a0eb07e9186 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3207,7 +3207,15 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
- 	}
- 
- 	if (!(ctx->flags & SCA_MIGRATE_ENABLE)) {
--		if (cpumask_equal(&p->cpus_mask, ctx->new_mask)) {
-+		/*
-+		 * A move with SCA_DL_BW_RESERVED must reach
-+		 * set_cpus_allowed_dl(), even if the mask does not change.
-+		 * @p may have this mask from a change that moved no
-+		 * bandwidth, such as sched_setaffinity() without admission
-+		 * control.
-+		 */
-+		if (cpumask_equal(&p->cpus_mask, ctx->new_mask) &&
-+		    !(ctx->flags & SCA_DL_BW_RESERVED)) {
- 			if (ctx->flags & SCA_USER)
- 				swap(p->user_cpus_ptr, ctx->user_mask);
- 			goto out;
-@@ -3280,6 +3288,22 @@ int set_cpus_allowed_ptr(struct task_struct *p, const struct cpumask *new_mask)
- }
- EXPORT_SYMBOL_GPL(set_cpus_allowed_ptr);
- 
-+/*
-+ * Like set_cpus_allowed_ptr(), for a caller that has made room for the
-+ * deadline bandwidth of @p in the root domain of @new_mask. Move that
-+ * bandwidth there with @p. Return 0 on success, or a negative error
-+ * code.
-+ */
-+int set_cpus_allowed_bw_reserved(struct task_struct *p, const struct cpumask *new_mask)
-+{
-+	struct affinity_context ac = {
-+		.new_mask  = new_mask,
-+		.flags     = SCA_DL_BW_RESERVED,
-+	};
-+
-+	return __set_cpus_allowed_ptr(p, &ac);
-+}
-+
- /*
-  * Change a given task's CPU affinity to the intersection of its current
-  * affinity mask and @subset_mask, writing the resulting mask to @new_mask.
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 829abed03bed..6acead2d0c3e 100644
+index 2a2e6e321fec..b65e5bfec2f4 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3772,12 +3772,16 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- 	WARN_ON_ONCE(!dl_task(p));
+@@ -1488,6 +1488,19 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
+ {
+ 	struct rq *rq = rq_of_dl_se(dl_se);
  
- 	/*
--	 * Migrating a SCHED_DEADLINE task between exclusive
--	 * cpusets (different root_domains) entails a bandwidth
--	 * update. We already made space for us in the destination
--	 * domain (see cpuset_can_attach()).
-+	 * Migrating a SCHED_DEADLINE task between exclusive cpusets
-+	 * (different root_domains) entails a bandwidth update. Move the
-+	 * bandwidth only if the caller made room for it in the destination,
-+	 * as SCA_DL_BW_RESERVED says. Only cpuset_attach_task() sets it.
-+	 * Otherwise, the bandwidth stays where it is counted, until the next
-+	 * rebuild of the accounting. Moving it without room would leave no
-+	 * root domain counting it.
- 	 */
--	if (dl_task_needs_bw_move(p, ctx->new_mask)) {
-+	if ((ctx->flags & SCA_DL_BW_RESERVED) &&
-+	    dl_task_needs_bw_move(p, ctx->new_mask)) {
- 		unsigned int src_cpu = dl_task_root_domain_cpu(p);
- 		struct dl_bw *src_dl_b = &cpu_rq(src_cpu)->rd->dl_bw;
- 		unsigned int cpu;
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 4a73661b62b1..ff839e3f0940 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -3049,6 +3049,8 @@ extern struct task_struct *pick_task_idle(struct rq *rq, struct rq_flags *rf);
- #define SCA_MIGRATE_ENABLE	0x04
- #define SCA_USER		0x08
- #define SCA_DL_CHECK		0x10
-+/* The caller made room for the deadline bandwidth in the new root domain. */
-+#define SCA_DL_BW_RESERVED	0x20
- 
- extern void update_group_capacity(struct sched_domain *sd, int cpu);
++	/*
++	 * The checks below let a constrained task keep up to its density
++	 * times the time left to its deadline. After a change to a shorter
++	 * dl_deadline, the deadline can be more than dl_deadline ahead, and
++	 * that allows more than dl_runtime. So cap the runtime at dl_runtime
++	 * first. An implicit task is checked against its bandwidth, which
++	 * keeps it within its reservation for any deadline. A boosted task
++	 * runs on the parameters of its donor.
++	 */
++	if (!dl_is_implicit(dl_se) && !is_dl_boosted(dl_se) &&
++	    dl_se->runtime > (s64)dl_se->dl_runtime)
++		dl_se->runtime = dl_se->dl_runtime;
++
+ 	if (dl_time_before(dl_se->deadline, rq_clock(rq)) ||
+ 	    dl_entity_overflow(dl_se, rq_clock(rq))) {
  
 -- 
 2.47.3
