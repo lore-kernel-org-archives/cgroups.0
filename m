@@ -1,43 +1,43 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147756;
-	b=xpRndQfsi2St37I4+GevutOwPH48HWw5EwqvUWBHfnc0/Mfu+8CXH+GU7W71E5p18+Mm
-	 cxAP1yG04gKkbndOpwT5yKS1usQnE3V1TYnBDuSBjnRftlPAwViy6wuP6/x46cP67RI0D
-	 HSXfzqZGFGy69UUVDdHZf/HuZeokvqKxC/2NhUh45Btkr29twDvx7uKYKbdm+HOoRGQTX
-	 PbdTX0FxawlXAGeXHz7ze0LOidoD6O3o5voGdZXEQWKwShPfQ3o21bWiAdsvpnAajZoHQ
-	 UX3LZi0llF9MbNyG/98yFuTFZFHaO+m2t8aWfexMtoSKZ4OXe5XaorzG2bNYeSjbGHQ==
+	t=1796147765;
+	b=wo/oHtMYRD+Szs7nIsB4LFfEvkx37yIAuVuX/E1mkIdnPoMhjYH7E5K5HtgiOrAOzAsl
+	 blDnd6EiPAVUQq+Dq3p2pmCnrWw0Tl0R2iK609bVsNW1wvxYu51K4TYCTr6gBDNkK4En0
+	 n9EiqsRDeqeXPYNPzvBi2ymWwMtVD8CWY0ChPKh7u0OZf3R7mXWKcqiS6DIKoJcyUleiz
+	 HsTNWmU/WoIm1/HdHnKtSPmCY1UjNZYCQYz218fVmp9MyNi/MJicysUFOoLwYt6ReIAey
+	 YsMB2gYk9eh0hrMUS9JDcb7aj0YlnD1YsvpF9vJ+Ztg0G+l2s0GEGkQqfPFuiHG81VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147765;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
 	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+viV9IKVgtNVk9aM1uel7H9tOHgghJ/dnPf4Hf4RNUw=;
-	b=ycTg0hC4nOo6yqX6qhDbJ8CzrHfig5SMfN6RMBSrrhVNH8yx60PQgU9CIaOMM5/+Kc21
-	 N3BtdKKRwMgo0GhGeecea2Wkllw3FQoInUDiu2SvtunPKinT0C79aZwpBjAS7eiRbueRn
-	 WmDQCp8YApcphbJLZdqUsvuVVXLmiivxrWPPcpId3LVGNVAsPK5I10DP++QoDsAJydUOx
-	 Ek7iprTBJ1HR8Cql5mZUK+yTu6fY1J4TaL9tRpRhhOX1eF2x6yzIPHkoz6ImD5I5DiAVY
-	 Z9/UtpuSFQANC3RF+Op6/yDdqCO1fDyrc8wXJLyOjh25qDR/aK/K5gz/nkzHrhNUbVA==
+	bh=pNUAn+Mlv8ita/tx6pcON9rZZ3IhLjDiaLpGrx+xGRI=;
+	b=ql7jwCZR376Wn89U/FYkDKOzKaAW27wEfPvp47bYPRPhqPcwCpMveKrVz/91sL7gwSVK
+	 tnIV9aXiXOlY/acFAUaG0ay/FrlFcXXgfjkQFEo9h/DIFJPM/uDImWGFicOovY0vqnPPm
+	 41Sh4P+uvxBTFFVp2CAkhiiCgWwNsOMTUtzp3RYVZNmiNy7wdkKSv/cA2/Shs/pO1yVt6
+	 F9Y/YNSpthNCPcgZ0ZtC4J9ELVLjQ4beLsl5uw38Nxt5LyGUJ/9u05e9uZJEJifDY/pyA
+	 mosdi5N65Ytpde9EfQLQbs8SAOJmGFJIGjJO00eS6iCFSOpjOTf0xqFZ7VY1vzal4vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rx2t+4p8;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WmjJu3PO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1072A606A330;
-	Tue,  1 Dec 2026 17:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F088606A31A;
+	Tue,  1 Dec 2026 17:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rx2t+4p8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28FB31F000C1;
-	Tue,  1 Dec 2026 17:55:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WmjJu3PO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5F81F00893;
+	Tue,  1 Dec 2026 17:56:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796147755;
-	bh=+viV9IKVgtNVk9aM1uel7H9tOHgghJ/dnPf4Hf4RNUw=;
+	d=linux-foundation.org; s=korg; t=1796147765;
+	bh=pNUAn+Mlv8ita/tx6pcON9rZZ3IhLjDiaLpGrx+xGRI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Rx2t+4p8o8IQPrsqtj6Pzi/GyKLDmjjrd1CznoX4LXWkxG2qqeVlgBdLCHI6XFz+J
-	 l0/sDkZScvzI6y+OFs5jNTKWAAipk+osnnXS9gE8ukuiG/AeOQ1fubWcHwS/YVXC9U
-	 mY8iPjl7OBXi2Qh6QG2BoM6WJ7nAOWb1pN/sinf0=
-Date: Tue, 1 Dec 2026 09:55:54 -0800
+	b=WmjJu3POorbSMsHRg2yEvSb21/Ypr9AB6EgBB3JMDsNecSNqo197Qvycp9Up6n1S8
+	 w1HhoLmE/pyGR6+VaHAk14oiCnigc9g7//SunMTspr+D6hE9tfmRJ1Q7K/UajOsoeb
+	 mnUxGzkU69U0RAPvY4n8D3365BqvhtnGhNIAXnrg=
+Date: Tue, 1 Dec 2026 09:56:04 -0800
 From: Andrew Morton <akpm@linux-foundation.org>
 To: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal
@@ -50,7 +50,7 @@ Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal
  cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v2 10/11] cgroup: don't hold cgroup_mutex for
  cgroup.kill
-Message-Id: <20261201095554.faf34ccb08077ff486e74cb9@linux-foundation.org>
+Message-Id: <20261201095604.e92178b7ac07f0096794db78@linux-foundation.org>
 In-Reply-To: <20261130173425.4117363-11-shakeel.butt@linux.dev>
 References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
 	<20261130173425.4117363-11-shakeel.butt@linux.dev>
@@ -78,28 +78,26 @@ ote:
 > kill. Replace it:
 
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: cgroup: reject a threaded switch during a descendant kill
+Subject: cgroup: refuse cgroup.kill below a threaded ancestor
 Date: Tue, 01 Dec 2026 01:35:32 -0800
 
-A kill of a descendant can outlive its last task.  The ancestor then
-looks empty, and cgroup_enable_threaded() checks only the ancestor's own
-nr_subtree_kills.  It can switch the ancestor to threaded while the
-descendant kill is still active.  The switch changes the domain of
-threaded descendants, allowing threads from outside the killed subtree
-to enter it during the kill.
+A non-threaded cgroup below a threaded ancestor has type "domain
+invalid".  Its threaded descendants can accept a thread from a process
+in the ancestor's domain.  cgroup.kill rejects a threaded target but
+accepts the intermediate domain-invalid cgroup, then sends SIGKILL to
+the entire process, including threads outside the target subtree.
 
 This fixes Shakeel Butt's "cgroup: don't hold cgroup_mutex for cgroup.kill"
 patch.
 
-Check the active kill list for the cgroup and all its descendants under
-css_set_lock.  cgroup_mutex keeps the ancestry stable.  Once the empty
-ancestor passes the check, migrations cannot populate it until the
-switch finishes, and a new kill of an empty subtree returns immediately.
+Check the ancestor CGRP_THREADED flags under css_set_lock before starting
+the kill.  A concurrent switch to threaded is excluded by the active
+kill check in the preceding fix.  Retain ENODEV precedence for a removed
+cgroup and return EOPNOTSUPP for this unsupported kill.
 
-A 64 CPU KASAN/lockdep test held a descendant kill open for one second
-after its last task exited.  The v2 kernel accepted the ancestor's
-cgroup.type=3Dthreaded write during that interval.  With this change the
-write returns EBUSY.
+In a KASAN/lockdep guest, one thread of a two-thread process entered a
+threaded descendant.  cgroup.kill on the intervening domain-invalid
+cgroup returned success and killed the entire outside process.
 
 Link: https://lore.kernel.org/r/20261130173425.4117363-11-shakeel.butt@linu=
 x.dev
@@ -108,47 +106,33 @@ Cc: Tejun Heo <tj@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Koutn=FD <mkoutny@suse.com>
 
- kernel/cgroup/cgroup.c |   20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ kernel/cgroup/cgroup.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 --- a/kernel/cgroup/cgroup.c~cgroup-dont-hold-cgroup_mutex-for-cgroupkill-f=
-ix
+ix-2
 +++ a/kernel/cgroup/cgroup.c
-@@ -3865,6 +3865,7 @@ static int cgroup_enable_threaded(struct
- 	struct cgroup *dom_cgrp =3D parent->dom_cgrp;
- 	struct cgroup *dsct;
- 	struct cgroup_subsys_state *d_css;
-+	struct cgroup_kill_ctx *kill;
- 	int ret;
+@@ -4512,13 +4512,20 @@ static int cgroup_kill(struct cgroup *cg
+ {
+ 	struct cgroup_kill_ctx kill =3D { .cgrp =3D cgrp };
+ 	struct cgroup_subsys_state *css;
+-	int ret =3D 0;
++	int i, ret =3D 0;
 =20
- 	lockdep_assert_held(&cgroup_mutex);
-@@ -3889,15 +3890,20 @@ static int cgroup_enable_threaded(struct
- 		return -EOPNOTSUPP;
-=20
- 	/*
--	 * cgroup.kill doesn't hold cgroup_mutex.  Threads that join @cgrp
--	 * after the switch could be killed with their whole process by a kill
--	 * of @cgrp that is still running, so don't switch during such a kill.
--	 * No new kill of @cgrp can start until we're done: @cgrp is empty,
--	 * nothing can enter it while we hold cgroup_mutex, and cgroup_kill()
--	 * returns right away for an empty subtree.
-+	 * A kill of @cgrp or a descendant may still be running after its last
-+	 * task exits.  Switching now changes threaded descendants' domains and
-+	 * can let outside threads enter a subtree whose kill is still active.
-+	 * No new kill can start after this check: @cgrp is empty, migrations
-+	 * wait for cgroup_mutex, and cgroup_kill() skips empty subtrees.
- 	 */
  	spin_lock_irq(&css_set_lock);
--	ret =3D cgrp->nr_subtree_kills ? -EBUSY : 0;
-+	ret =3D 0;
-+	list_for_each_entry(kill, &cgroup_kills, node) {
-+		if (cgroup_is_descendant(kill->cgrp, cgrp)) {
-+			ret =3D -EBUSY;
-+			break;
-+		}
-+	}
- 	spin_unlock_irq(&css_set_lock);
- 	if (ret)
- 		return ret;
+ 	if (cgroup_is_dead(cgrp))
+ 		ret =3D -ENODEV;
+ 	else if (test_bit(CGRP_THREADED, &cgrp->flags))
+ 		ret =3D -EOPNOTSUPP;
++	else
++		for (i =3D cgrp->level - 1; i > 0; i--)
++			if (test_bit(CGRP_THREADED,
++				     &cgrp->ancestors[i]->flags)) {
++				ret =3D -EOPNOTSUPP;
++				break;
++			}
+ 	/* an empty subtree has nothing to kill, see above */
+ 	if (ret || !cgroup_is_populated(cgrp)) {
+ 		spin_unlock_irq(&css_set_lock);
 _
 
