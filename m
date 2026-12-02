@@ -1,45 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248751;
-	b=3n+lRVskqPQeILuIc18miIvcR1vpBOXVpKL8cQR+Hf2+3lC81TBHV83/7jNyZSarFfmp
-	 LjNUuCXbAfl/ls4SgvFUoTOhfbu6uspN+l6Svihr11VX9bngZjwAadjy1JNK9rrDpQwzL
-	 YBz3mIEfk5DWDMXRRyWTIMAWadfAsll7W+HaQtUe0fZy44zWbPDuG5Wf9oYPOshN0nNRu
-	 WTnT41yyeaHt6++7UogICh/F0kx2Zv5IWb6nRm5fS/DPrV2We+tCGJa7/4tWVjazzH1z3
-	 TtnaC/dikJDcEk5EMale07lYz1wE6Xo17RL6SeaKateHp0DpOseO6t3yPrOC1tyQEOA==
+	t=1796254067;
+	b=KqyXjVGw0VD91O2pttApjcIG3AIIh+1Z4CwRE2KxYOn/72mjcbsCOfuVY0uzLUB3kyTp
+	 6W8Fv5DRAB2iBongq5KK+uxpqE8b6RScHAcJDDwxFAc28uvdGDbW+Jp6cGTFQZ+Pkd8bl
+	 WOnIG0WjM+HHHTDuBWxw6hdAuybmB5zEH8raMgj0lu1RzSnAkKyllNHQaqnKgS7DWmtVw
+	 3GRA1px7JfqPYl41wm0+dqqJjzkdxNWGq3M+pjjBHjAdEwzpMPPF3gmCUpiZiRvhYGGsY
+	 e9JTWw4qmzwDnNBj4QtzoCj4ITmVMSvINkOKHcKS8APjgIMLkht5FgLYiiem3m9pfhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248751;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=aVgg9g9GTO+TWkUoW4p7mW1upvVutS+5Ykjwos2Vys0=;
-	b=RO7684teRKjCjSryPnY4h/Hdau6MKPTlt17X2BgW7x4jRtIZLprfF2WW7aPTys5otkkW
-	 G1XqP3OqQHHSsJFuzhtxivZVuCJQFR7CTB96Fp3DbW4fdfX8YUSLft5DCSOyx32yDqroA
-	 QCm/Z9y8lSSu1UzsLJrmO7s6uCF1QNqCcbC+1ikAbv1EGaxzvY6fSW/LkpAQE/bixKCPu
-	 NqQT+dORMhtio2A1YT8sPrCPNNYNADWsua9b9wA4fMg/U1Cc54NdND2QDocGCD7UU5YU+
-	 di5RPLCiMhysxK8WlcAYfPFz9W4O3gtvcR8zohNgE7pxsPwGMP7vMZu/m4nu77F6Flw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254067;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nHAKtMeAmGQFvSlqM8NkptfX48uJoeqWk16DmUbUOFU=;
+	b=3uuARWZ176XdjJoByBpNhNs6HzcIy+NQfREUIA8AoJRH5Jj5c1kXVbR1Rb4urBWrAGrL
+	 qt7SsFKxQxXrp/u6jB7SY5yN0CNWPIZ97uMJqjcswsylvPCNcdSukC4w9Dg76cjyIq46+
+	 aLHpdiuOGJSWrZFBarpqM4tNO10RHuDpqhGR1mh7H7EpokHZco6zSzQBl50oPVQy+JeNA
+	 fqJj7ytw7DKSPR8UJNW4rlVvOCRfpkU/TInIDGxJGpzb95DvOWSCdO0lGnEAkxeG7Nrl1
+	 kZ9OArxlgcmskzK3MkGJKh+3eyd7T9zzl09RpNpv5T2/uscfLcdmtZxyRmjAW6KBXFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDvsIEyV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0dPo21w0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58BF606A330;
-	Wed,  2 Dec 2026 21:59:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7480606A322;
+	Wed,  2 Dec 2026 23:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDvsIEyV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7BE1F00893;
-	Wed,  2 Dec 2026 21:59:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248751;
-	bh=aVgg9g9GTO+TWkUoW4p7mW1upvVutS+5Ykjwos2Vys0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gDvsIEyVzIn3/WlE/7XCxHzI4tGTRyxRYqVYNOmW8Sh2uQP65OtWROde9v4uOPYhR
-	 4n1vmCgWc09AOnbvt3G22lP7NnBiljko76u37kQ6fZtFpaW5GlsmoEwOg+DB4S4bT1
-	 C34OvcEddxd89sm46tQN9YTW1yayDI8ZxHTCmAzqhekkk4j+/tmzyY+aHt8X8AKCKm
-	 RWZHn7lYHY/LkWI6s5u2Lijuq4kD3U+sqhsIXRA2KHfsXwqOO9RTpsSdlblpFO8LpS
-	 TFuUFNMydv0O53NXz0PN4TZypkjXMJI386vqf2tDAeyvIciRbLN6MAGiL8KNVVZ6DQ
-	 I9zFh1gkDRPTQ==
-Content-Type: multipart/mixed; boundary="===============6742239364527120735=="
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0dPo21w0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BC541F00893;
+	Wed,  2 Dec 2026 23:27:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796254066;
+	bh=nHAKtMeAmGQFvSlqM8NkptfX48uJoeqWk16DmUbUOFU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=0dPo21w0Bjhtn2IMi7x61TP2G7CKZgkP9vhsQNdxW+7YS23Jktrfr9XViCskxIGUH
+	 2vs3iNWCq5VOPOQRymdlfNF21hRsX+64aQ/KDBpToragdeAba3nQG//ui5ZmplmE+p
+	 C8XT3UUeWuKb12twpcp5jLITvJM0ouBpPojpJkKU=
+Date: Wed, 2 Dec 2026 15:27:44 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, Johannes Weiner
+ <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, Qi Zheng
+ <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, Chris Li
+ <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, Nico Pache
+ <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, Michal Hocko
+ <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Shakeel
+ Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil
+ Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat
+ Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan
+ <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev
+ Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins
+ <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes
+ <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang
+ <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, Tal Zussman
+ <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh
+ <ehab.ababneh@intel.com>, Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian
+ Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, Kunwu
+ Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov
+ <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ damon@lists.linux.dev, linux-doc@vger.kernel.org, Ridong Chen
+ <ridong.chen@linux.dev>
+Subject: Re: [PATCH v7 00/19] mm/mglru: frequency guided promotion
+ (MGLRU-FG) and flag cleanup
+Message-Id: <20261202152744.180bf9f8e34d55a88868f3be@linux-foundation.org>
+In-Reply-To: <aw-9rUJdAUxHUOG1@KASONG-MC4>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+	<20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org>
+	<aw-9rUJdAUxHUOG1@KASONG-MC4>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -48,152 +83,344 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <eb3f5dd031c7dd7578071fb58d9384a1e9047ed555d8b4eeada77f7fd4188df3@mail.kernel.org>
-In-Reply-To: <20261202210415.517651-5-bgardon@google.com>
-References: <20261202210415.517651-5-bgardon@google.com>
-Subject: Re: [PATCH bpf-next v4 04/17] mm, bpf: introduce bpf_out_of_memory() BPF kfunc
-From: bot+bpf-ci@kernel.org
-To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org
-Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,mhocko@suse.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 21:59:07 +0000 (UTC)
-
---===============6742239364527120735==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-> mm, bpf: introduce bpf_out_of_memory() BPF kfunc
+On Thu, 3 Dec 2026 01:25:14 +0800 Kairui Song <ryncsn@gmail.com> wrote:
 
-TL;DR:
-- bpf_out_of_memory() needs only CAP_BPF, so a SYSCALL program may SIGKILL the
-  largest host process; KF_PERFMON gate?
-- May ignore cgroup v1 oom_kill_disable
-- Questions about the retained WAIT_ON_OOM_LOCK flag
+> On Tue, Dec 01, 2026 at 07:22:18PM +0800, Andrew Morton wrote:
+> > On Wed, 02 Dec 2026 04:18:40 +0800 Kairui Song <kasong@tencent.com> wrote:
+> > 
+> > > This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+> > > this year [1], based on current mm-new. Depending on the workload, it
+> > > improves the performance or reduces IO by roughly 10% to over 50%,
+> > > fixes multiple long-standing issues with MGLRU metrics, and drops one
+> > > page flag.
+> > > 
+> > 
+> > I gave this a 2-hour workout on 64 vCPU QEMU.  Everything checks out. 
+> > It might have found one thing:
+> > 
+> > : The test gives a 128 MiB cgroup a 4 MiB file that it reads repeatedly
+> > : and a 512 MiB file whose reads force reclaim.  The 4 MiB file is the
+> > : hotset: 1,024 pages we expect to survive the cold-file scans.
+> > : 
+> > : With three hot-file reads per scan, the kernel before the series (A)
+> > : kept all 1,024 pages after warmup.  The 19-patch kernel (B) sometimes
+> > : evicted every one: in 6 of 10 cycles in one run and 3 of 10 in another.
+> > : Reading the hot file then took about 2.4-3.2 ms on B versus about 1.3
+> > : ms on A.  B also scanned more pages.
+> > : 
+> > : The result depends on access rate: with one hot-file read per scan, B
+> > : kept the pages and A mostly lost them.  So the series helped one
+> > : workload but regressed this more frequently read one.  The trace points
+> > : to hot pages being selected for eviction, but the run did not establish
+> > : a safe correction or isolate which of the 19 patches causes it.
+> 
+> Ah I see, this is the typical hot cache pollution vs code cache
+> pollution issue. Here it's trying to fit 512MB + 4MB in a 128MB
+> cgroup, so clearly it won't fit and if the 512MB is the cold part,
+> it will turns the memcg LRU over about 4 times.
+> 
+> Still TLDR (as LRU related things are always complex to explain):
+> It's a trade off and I consider it a good one, and the problem will
+> be fully covered by refault distance with no regression.
+> 
+> I'm not sure how the agent actually conducted it, and maybe in the test
+> env LRU_REFS_WIDTH is shrunk?
 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
+I asked.  I'm just playing middle-man here ;)
 
-[ ... ]
+: The test used the v7 patch's one-bit LRU_REFS_WIDTH.  It was not
+; reduced further by the guest configuration.  The 512 MiB file was read
+: once per cycle, so I agree it became a repeatedly refaulted set rather
+: than a cold scan.
 
-> +__bpf_kfunc int bpf_out_of_memory(struct mem_cgroup *memcg__nullable,
-> +				  int order, u64 flags)
-> +{
+> 
+> See this table which I collected from my VM (30 rounds):
+> 
+> setup    | 512M warm + 4M hot (3 reads)        | 64M hot (3 reads) -> 72M hot (loop)
+> baseline | keeps the 4M (27/30)                | keeps 64M, FAILS to cache 72M (fd)
+> FG       | LOSES 4M (14/30) try cache the 512M | keeps 64M, fully caches 72M
+> FG+RD    | keeps the 4M (30/30)                | keeps 64M, fully caches 72M
+> 
+> The 64+72 column is to demostrate the stall-LRU problem: 64M is scanned
+> 3 times, then it loops on the 72M set. Mainline over protects the old
+> 64M set, so the new 72M only gets 64M cached and thrashes every scan
+> (cost ~473ms per scan).  FG demotes the old set and caches 72M fully
+> (only 5-7ms per scan now). The stall LRU issue is harder to handler
+> as it could get stuck there forever.
+> 
+> Clearly for the 512M / 4M case we should not try cache the 512M part at
+> all since it won't fit anyway. To solve that properly we can use refault
+> distance, which is described in the cover letter (refault distance
+> can help the workingset shift go faster too in some case, in this
+> case is can help to prevent invalid shift). This RD code is also
+> what I posted previously:
+> 
+> https://lore.kernel.org/linux-mm/avd5bI-b9y1nKWw5@KASONG-MC4/
+> 
+> Also results on Maxim case here:
+> https://lore.kernel.org/linux-mm/CAMgjq7DDUHrHEXiGDnPn6+keL6VxWWMabAr-BRrNM_bwsKPZnQ@mail.gmail.com/
+> 
+> With the above refault distance adaption, FG + RD behaves better
+> in all rounds.
 
-[ ... ]
+The tested v7 series doesn't contain RD, and the May RFC may differ
+from what I tested.  Once that's ready I can redo some testing if
+that's useful.
 
-> +	oc.memcg = memcg__nullable;
-> +
-> +	if (flags & BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK) {
-> +		ret = mutex_lock_killable(&oom_lock);
-> +		if (ret)
-> +			return ret;
-> +	} else if (!mutex_trylock(&oom_lock)) {
-> +		return -EBUSY;
-> +	}
+> > And it proposed a little GUP speedup:
+> > 
+> 
+> This one looks good to me, thanks!
 
-Michal Hocko suggested in an earlier version that oom_lock be taken based
-on oc->memcg, so the behavior is transparent to BPF handlers, instead of
-adding the BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK flag:
-
-  "this OOM invocation is no different from the global one from the
-  locking perspective. Adding an external flag to control the behavior
-  might be slightly more flexible but it adds a new element. Unless there
-  is a very strong reason for that I would go with the existing locking
-  model."
-
-The flag is still present here.  Is there a reason to keep it rather than
-using the existing locking model?
-
-Matt Bobrowski also commented on this path:
-
-  "If contended and we end up waiting here, some forward progress could
-  have been made in the interim. Enough such that this pending OOM event
-  initiated by the call into bpf_out_of_memory() may no longer even be
-  warranted. What do you think about adding an escape hatch here, which
-  could simply be in the form of a user-defined function callback?"
-
-After mutex_lock_killable() returns, out_of_memory() is invoked
-unconditionally.  Was this suggestion considered?
-
-> +
-> +	if (oc.memcg)
-> +		memcg_memory_event(oc.memcg, MEMCG_OOM);
-> +
-> +	ret = out_of_memory(&oc);
-
-For a memcg-scoped declaration this calls out_of_memory() directly and
-skips memcg1_oom_prepare().  The in-kernel memcg OOM path goes through
-mem_cgroup_oom() -> memcg1_oom_prepare() -> mem_cgroup_out_of_memory(), and
-that is where cgroup v1 handles memory.oom_control:
-
-    if (READ_ONCE(memcg->oom_kill_disable)) {
-        ...
-        return false;   /* no in-kernel OOM kill */
-    }
-    mem_cgroup_mark_under_oom(memcg);
-    *locked = mem_cgroup_oom_trylock(memcg);
-    if (*locked)
-        mem_cgroup_oom_notify(memcg);
-
-Consider a v1 memcg with 1 written to memory.oom_control, with OOM handling
-left to userspace via the eventfd notification.  A SYSCALL program can get
-that memcg with bpf_task_get_cgroup1() and bpf_get_mem_cgroup(&cgrp->self)
-and call bpf_out_of_memory(memcg, 0, 0).  Would select_bad_process() ->
-mem_cgroup_scan_tasks() -> oom_kill_process() then SIGKILL a task in that
-memcg despite oom_kill_disable, without setting under_oom or calling
-mem_cgroup_oom_notify()?
-
-The only other caller that skips memcg1_oom_prepare() is memory_max_write(),
-which exists only on cgroup v2, and the series handles v1 elsewhere
-(bpf_oom_cgroup() has a v1 fallback, bpf_mem_cgroup_raise_max() handles v1).
-Should bpf_out_of_memory() honor oom_kill_disable, or reject v1 memcgs?  No
-later commit in the series appears to address this.
-
-[ ... ]
-
-> +BTF_KFUNCS_START(bpf_declare_oom_kfuncs)
-> +BTF_ID_FLAGS(func, bpf_out_of_memory, KF_SLEEPABLE)
-> +BTF_KFUNCS_END(bpf_declare_oom_kfuncs)
-
-Should bpf_out_of_memory() carry KF_PERFMON or a stronger gate?
-
-It is registered for BPF_PROG_TYPE_SYSCALL with only KF_SLEEPABLE and its
-body has no capability check.  Loading a SYSCALL program needs only CAP_BPF
-(or a BPF token delegating the type).  In bpf_prog_load(),
-BPF_PROG_TYPE_SYSCALL is in neither is_perfmon_prog_type() nor
-is_net_admin_prog_type(), and bpf_prog_test_run() adds no further check.
-With that alone a task can call bpf_out_of_memory(NULL, 0, 0):
-
-    bpf_prog_test_run_syscall() -> bpf_out_of_memory()
-      -> mutex_trylock(&oom_lock) -> out_of_memory(&oc)
-      -> select_bad_process()  /* for_each_process, highest badness */
-      -> oom_kill_process() -> __oom_kill_process()
-      -> do_send_sig_info(SIGKILL, SEND_SIG_PRIV, victim, PIDTYPE_TGID)
-
-That sends SIGKILL to the largest killable process on the host regardless
-of owner.  Repeated calls kill one process after another, the kill path
-ignores panic_on_oom, and no real memory pressure is needed.
-
-Commit 3e03955a6518 ("bpf: Require CAP_PERFMON for kfuncs that leak
-pointers or touch tasks") says that "Syscall, tc, XDP and cgroup programs
-load without CAP_PERFMON and can call kfuncs that give more than CAP_BPF
-stands for: ... bpf_send_signal_task() and the kfuncs of task work act on
-any task", and marked bpf_send_signal_task() with KF_PERFMON.
-bpf_out_of_memory() acts on arbitrary tasks in the same way.  The
-struct_ops path that kills through bpf_oom_kill_process() is stricter,
-since BPF_PROG_TYPE_STRUCT_OPS is a perfmon program type.  The commit
-message explains the SYSCALL-only registration as deadlock avoidance and
-says nothing about privilege.
-
-No later commit in the series adds a gate.  bpf_oom_proactive_kill(), added
-in 3beb2d6e2e66 in the same set, has the same exposure.
+Cool, please do whatever you like with it.
+(are you sure that function should be inlined?  It's pretty large, has
+several callsites).
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46974333971
---===============6742239364527120735==--
+I had it prepare and test a userspace repro for the possible issue
+which it reported.  Hopefully useful.
+
+
+: I reran the attached C program using the attached guest shell script in
+: fresh x86-64 QEMU guests (64 vCPUs, two NUMA nodes, 16 GiB). A ended
+: before the 19 MGLRU-FG v7 patches; B ended after all 19. Both used the
+: same effective .config, with later queue patches excluded. Each run
+: used ext4 files, a 4 MiB hot file read three times per cycle, a
+: 512 MiB file read once per cycle, and a 128 MiB memory cgroup.
+: 
+: The A/B/B/A runs each completed ten cycles. After the first cycle,
+: both A runs retained all 1,024 hot pages after every large-file scan.
+: B retained none after six scans in its first run and four in its
+: second. Mean hot-file read time over cycles 1-9 was 1.52/1.53 ms on
+: A and 2.48/2.13 ms on B. B scanned 1.75 million pages per run,
+: versus 1.28 million on A. There were no OOM events. The shell script
+: and C source hashes matched in every guest, and all guests shut down.
+: 
+: The whole v7 series again loses the hot file in this workload. The
+: 512 MiB file is reread each cycle, so its pages repeatedly refault.
+: This comparison does not identify an individual patch responsible or
+: test the proposed refault-distance changes.
+
+
+#!/usr/bin/env bash
+# Run as root in a disposable guest. Keep mglru-fg-hotset.c alongside this
+# script, or pass the C file as its sole argument. Reboot between A/B runs.
+set -e
+
+src=${1:-mglru-fg-hotset.c}
+cg=/sys/fs/cgroup/mglru-hotset
+
+cc -O2 -Wall -Wextra -o mglru-hotset "$src"
+dd if=/dev/zero of=/root/hot bs=1M count=4 conv=fdatasync status=none
+dd if=/dev/zero of=/root/cold bs=1M count=512 conv=fdatasync status=none
+sync
+echo 3 > /proc/sys/vm/drop_caches
+echo 0x0007 > /sys/kernel/mm/lru_gen/enabled
+cat /sys/kernel/mm/lru_gen/enabled
+mkdir "$cg"
+test -e "$cg/memory.max"
+echo 134217728 > "$cg/memory.max"
+sh -c 'echo $$ > "$1/cgroup.procs"; exec "$2" "$3" "$4"' \
+    sh "$cg" ./mglru-hotset /root/hot /root/cold
+cat "$cg/memory.events"
+grep -E '^(workingset_refault_file|pgscan|pgsteal|file) ' "$cg/memory.stat"
+rmdir "$cg"
+
+
+/*
+ * MGLRU-FG hot-file eviction reproducer
+ *
+ * Compare A (without the 19 MGLRU-FG v7 patches) with B (all 19 patches).
+ * Use the same effective kernel configuration and a fresh boot for each
+ * run. The reported case used a 64-vCPU, two-node, 16-GiB x86-64 guest;
+ * the 128-MiB memory cgroup, not guest RAM, provides the pressure.
+ *
+ * The companion run-mglru-fg-hotset.sh script performs all guest setup,
+ * runs this program, prints the cgroup counters and removes what it
+ * created. Put both files in one directory; inside each guest run:
+ *
+ *   chmod +x run-mglru-fg-hotset.sh
+ *   ./run-mglru-fg-hotset.sh | tee /root/hotset-run.log
+ *
+ * Run once per fresh boot in A/B/B/A order. The script does not build or
+ * select a kernel; boot the chosen A or B kernel before invoking it.
+ * These are the script's guest operations, shown here for inspection.
+ * Run the commands below as root inside each disposable guest. Use a
+ * disk-backed filesystem with at least 516 MiB free for the input files;
+ * /root on an ext4 guest root works. Do not put the files on tmpfs. The
+ * guest needs 4096-byte pages, cgroup v2 with its memory controller, and
+ * CONFIG_LRU_GEN=y. Prepare the files outside the constrained cgroup.
+ * CONFIG_LRU_GEN_ENABLED need not be set: enable MGLRU at runtime below.
+ * Check the guest before running: the commands below must print cgroup2fs,
+ * 4096, memory, and at least 516 MiB of available disk space, respectively.
+ *
+ *   stat -fc %T /sys/fs/cgroup
+ *   getconf PAGESIZE
+ *   grep -w memory /sys/fs/cgroup/cgroup.controllers
+ *   df -BM /root
+ *
+ * The memory controller must be enabled for children of the root cgroup:
+ * after mkdir below, check that "$cg/memory.max" exists. If it does not,
+ * enable +memory in the parent's cgroup.subtree_control in a guest with
+ * a suitable cgroup hierarchy, then recreate the child and check again.
+ * Stop if any prerequisite fails; an unbounded run is not comparable.
+ *
+ *   cc -O2 -Wall -Wextra -o mglru-fg-hotset mglru-fg-hotset.c
+ *   dd if=/dev/zero of=/root/hot bs=1M count=4 \
+ *      conv=fdatasync status=none
+ *   dd if=/dev/zero of=/root/cold bs=1M count=512 \
+ *      conv=fdatasync status=none
+ *   sync
+ *   echo 3 > /proc/sys/vm/drop_caches
+ *   echo 0x0007 > /sys/kernel/mm/lru_gen/enabled
+ *   cat /sys/kernel/mm/lru_gen/enabled
+ *   cg=/sys/fs/cgroup/mglru-hotset
+ *   mkdir "$cg"
+ *   test -e "$cg/memory.max"
+ *   echo 134217728 > "$cg/memory.max"
+ *   sh -c 'echo $$ > "$1/cgroup.procs"; exec "$2" "$3" "$4"' \
+ *      sh "$cg" ./mglru-fg-hotset /root/hot /root/cold
+ *   cat "$cg/memory.events"
+ *   grep -E '^(workingset_refault_file|pgscan|pgsteal|file) ' \
+ *      "$cg/memory.stat"
+ *   rmdir "$cg"
+ *
+ * The drop_caches command discards the guest's page cache, including
+ * unrelated cached files: run it only in the disposable guest. Verify
+ * that lru_gen/enabled reads back as 0x0007 and memory.events shows no
+ * oom or oom_kill. Create a fresh cgroup for each run. Repeat with fresh
+ * boots in A/B/B/A order to see whether results vary between runs.
+ * Check that each run prints exactly ten cycle lines and exits with 0;
+ * retain its source checksum, boot ID, output and cgroup counters. A
+ * missing controller, OOM kill, or failed read invalidates that run.
+ *
+ * Each cycle reads every page of the 4-MiB file three times with pread,
+ * reads every page of the 512-MiB file once, and uses mincore on a
+ * never-touched mapping of the hot file to count its cached pages. There
+ * are ten cycles. The 512-MiB file is reread on each cycle: later scans
+ * refault pages from this file, so it is not a one-time cold scan.
+ *
+ * hot_resident reports the hot pages present immediately after that
+ * cycle's large-file scan, out of 1024 possible pages. hot_ms measures
+ * the three hot-file reads BEFORE the large-file scan in that cycle.
+ * Eviction reported at the end of cycle N can therefore slow the hot
+ * reads in cycle N+1. The observed A runs retained 1024/1024 after
+ * warmup; B sometimes retained 0/1024. Compare paired run counts and
+ * timings, not one cycle alone. mincore observes page-cache residency;
+ * this program does not measure refault distance or establish why the
+ * pages were selected for eviction.
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
+
+enum { PAGE_BYTES = 4096, HOT_BYTES = 4 * 1024 * 1024,
+       COLD_BYTES = 512 * 1024 * 1024, CYCLES = 10 };
+
+static double seconds(void)
+{
+	struct timespec ts;
+
+	if (clock_gettime(CLOCK_MONOTONIC, &ts)) {
+		perror("clock_gettime");
+		exit(1);
+	}
+	return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+static void read_pages(int fd, size_t bytes, int passes)
+{
+	char buf[PAGE_BYTES];
+
+	for (int pass = 0; pass < passes; pass++) {
+		for (size_t offset = 0; offset < bytes; offset += sizeof(buf)) {
+			ssize_t n = pread(fd, buf, sizeof(buf), (off_t)offset);
+
+			if (n != sizeof(buf)) {
+				if (n < 0)
+					perror("pread");
+				else
+					fprintf(stderr, "short pread at offset %zu\n", offset);
+				exit(1);
+			}
+		}
+	}
+}
+
+static int open_file(const char *path, off_t min_size)
+{
+	struct stat st;
+	int fd = open(path, O_RDONLY);
+
+	if (fd < 0 || fstat(fd, &st)) {
+		perror(path);
+		exit(1);
+	}
+	if (!S_ISREG(st.st_mode) || st.st_size < min_size) {
+		fprintf(stderr, "%s must be a regular file of at least %lld bytes\n",
+			path, (long long)min_size);
+		exit(1);
+	}
+	return fd;
+}
+
+int main(int argc, char **argv)
+{
+	unsigned char present[HOT_BYTES / PAGE_BYTES];
+	double start, hot_ms, cold_ms;
+	void *mapping;
+	int hot, cold;
+
+	if (argc != 3) {
+		fprintf(stderr, "usage: %s HOT_FILE COLD_FILE\n", argv[0]);
+		return 2;
+	}
+	if (sysconf(_SC_PAGESIZE) != PAGE_BYTES) {
+		fprintf(stderr, "this test needs 4096-byte pages\n");
+		return 2;
+	}
+	hot = open_file(argv[1], HOT_BYTES);
+	cold = open_file(argv[2], COLD_BYTES);
+	mapping = mmap(NULL, HOT_BYTES, PROT_READ, MAP_SHARED, hot, 0);
+	if (mapping == MAP_FAILED) {
+		perror("mmap");
+		return 1;
+	}
+	for (int cycle = 0; cycle < CYCLES; cycle++) {
+		size_t resident = 0;
+
+		start = seconds();
+		read_pages(hot, HOT_BYTES, 3);
+		hot_ms = (seconds() - start) * 1000;
+		start = seconds();
+		read_pages(cold, COLD_BYTES, 1);
+		cold_ms = (seconds() - start) * 1000;
+		if (mincore(mapping, HOT_BYTES, present)) {
+			perror("mincore");
+			return 1;
+		}
+		for (size_t i = 0; i < sizeof(present); i++)
+			resident += !!(present[i] & 1);
+		printf("cycle=%d hot_ms=%.2f cold_ms=%.2f "
+		       "hot_resident=%zu/1024\n",
+		       cycle, hot_ms, cold_ms, resident);
+		fflush(stdout);
+	}
+	munmap(mapping, HOT_BYTES);
+	close(cold);
+	close(hot);
+	return 0;
+}
+
