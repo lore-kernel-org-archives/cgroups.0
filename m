@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796189264;
-	b=N+k5AsMLTsBoXe36rNGAUlrUi20DYN/VqffvbcTLNTwja3Av9DMJDnR2fWAQm1imPjuP
-	 WnR40GN1hvl7fo5zMqvPOlVeOh9rMVCFFhqGdQuKYavqfQhlhPzMXRjSUOPwLNF4c0Sdr
-	 ssSms/8CGkP9RGNfpdXw8jXtJsr+NEM7kX+hPXT0kJi4cm1nw7jZ1rKas+iyFYa/Uo88H
-	 h0ZmvCLMX3vWnaHC2wxY6JWF9secdK8jKdzevowHs8ahes6qWSZzRBM0UXIKgzFQK/yix
-	 VegkcapaMvDAV5S2D5d4DCVnhDzo+p6M0Bax5KIlIuuZw+G3h/Bbrhse/716mhoFvVg==
+	t=1796195863;
+	b=AzbmPskdSnHQ/J8qtGamL6U3O7oHLW9uFks9/YP/6GwFap5CjU/MKQ4Fn6u2Fy5HokoC
+	 IqUk5mKdVZqPthJ2Tc+ceZp7qLf2ziepTO/eaXQP7P1RJSHAY0RACymV3Dyqrlvm9YY0f
+	 hL8iB9WYJ6Vii4zqsS1aGbq+rb7N8coZHULZvO0Wbiz9zlUAs+JAxpaN5HH1euL6ogO11
+	 Ha2kb0XQDNRVnWLVz0+BENiT108prmhznfJ+jz3gKbCzeXMj5bUtTy4O+ogs8xXqV3C0d
+	 ILl3q3QvlZqjvwz6oR5PNDsR0UuEh9+22GcN8ysVLizVCwyEhzr0uGYzYc98Q+k94GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189264;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KutT4P++Ujhqx1TsgA+ryZwLNEEaS7L0C4P4yI5VcOA=;
-	b=z9d20TNy0Bn6mxkW8GQvb/KX63n5bxE2Wv6w2mvBmS+rIVi3metYKk26gd9mUXCI+WA3
-	 c16OwvXly5xDneFZe8GELZ9slncrW+HUmWQHeSzFsqAaywR60w7UxLAxpERfxz3mGmE30
-	 R4rSd++6dnve6vMtn9O33omvFUQCauwIlfjwqiqPfWDWk9VtB9lx3dNRkYEmoUN2HxQHF
-	 YzW3YCGpLf8JNRbJ8zaHPI1ni5bQ04VMee6D4h8TXcdmLt17UxhllQLNloJZD85+ErtVt
-	 HBxIZYRpLhWBa6PJgpkA9+nSbEEk18woug9gz1PbRqIqhjKlm12ZdjiAl/P1P78bDjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195863;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RpfmEsV1nPJ3JoShWyRC/1BCl4e2C7MZPAJx0k7tgrI=;
+	b=ZJBAGASVJcjeK9P+j8B85TJ6pxvyuDmcMEFk1UqZeyKqSV0OqBBufmfRw08Lpv9XNcxt
+	 Od7wS04Giqw4y1URJjw6JqiU6z4eEQDcrHtD1ypjTodPMIcG8NzbUl+gwVVxEHlTfyMiF
+	 n9oQq1V9awboqwChL1a7g1MZbK86r13h6J/wGIqkOAIOiHXaGKmTEtqdoPl/X0B34HR64
+	 FW/F/yCWuwFyDHkcxrBxPZu1Zisr2dlwVCwG49PmU0xul6e2uv+KQMDsEF+5QvV+qYC8q
+	 4Yc69Qr433BM93pECyhPpeufs9X82pWUUMevK/uU4+0EyymjTdHgd/Rgso54J87GNrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXdzYGWT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fiQIFMXA;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843C9606A32D
-	for <cgroups@vger.kernel.org>; Wed,  2 Dec 2026 05:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0DBF606A322
+	for <cgroups@vger.kernel.org>; Wed,  2 Dec 2026 07:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0DBF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXdzYGWT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CDC1F00A22
-	for <cgroups@vger.kernel.org>; Wed,  2 Dec 2026 05:27:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796189264;
-	bh=KutT4P++Ujhqx1TsgA+ryZwLNEEaS7L0C4P4yI5VcOA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VXdzYGWTCCCvtk3kX0ewmKhLYEsJYR9SmV1PRbCa4R/XAZ6S5VAnUxh1excOZwLhE
-	 Rph6B6QS0uHgL6LtDFKNcz6otEA80TQ3N8mtWodccg70xyY4MgKp6OjanYFf9ULNaD
-	 ri7AoptnTkpFWmumsGDFZhAJgc+/ExcZM88n3ivvJ79SWfsb8ya/Q1gM7zzvlp77Xm
-	 /Lsha+bbtwXgEm8tK17y1bf7o0phHHYrWT1qtuUrsoFbQ4alTlbnhpISqi4QbdLruP
-	 QX9IFu4vdWlot27I4ztZhgM4vRFn4PZUDmyo9+EhsNkJDPn+uue+/CdVCUE7J8gvAK
-	 S6EoBIgn/iCeA==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c516a194350so58144366b.3
-        for <cgroups@vger.kernel.org>; Tue, 01 Dec 2026 21:27:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHioHzY1e8EKF8ULDOUWLsUtXR86MNe00lWYnheVwgJuW95txED1TF2BM5/0nK23qDXraX+aiJ6@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Vc/GDe8TczaM4iEb291U99C4+C9HCuU8Wa1K58X7yPGmTgZhL
-	ZUefMrDrGiWZ+UQnArbOLl+guKRxDbuCZGG+LxN7E+VktVcArKKmJ73JeglNW2OaDA/r6YkhHw8
-	aLAaZUNjgDTUW/wN3NmsMptGnUXFgRnTLLhritKVs+Q==
-X-Received: by 2002:a17:906:390c:b0:c51:214f:760 with SMTP id
- a640c23a62f3a-c513a9aa575mr2192932566b.33.1796189262759; Tue, 01 Dec 2026
- 21:27:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fiQIFMXA
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f11330e550so28909715ad.0
+        for <cgroups@vger.kernel.org>; Tue, 01 Dec 2026 23:17:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796195862; x=1796800662; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RpfmEsV1nPJ3JoShWyRC/1BCl4e2C7MZPAJx0k7tgrI=;
+        b=fiQIFMXAOsLLgrx4bjlonPRQ8QQr3iSn0yDbYAyiLwDqmRjxgr59iPsDsgaDitiPWB
+         6rQhyexdSyrCf2UyUcPfr/Pdj76zv4mFOuqHNhFpHyupXAGeVJYK9BsK82XULqh/l38s
+         NFvQAc2G8wELt20tjb1tSyWzoP1NklKRakBS5zo/80IMQLAkreCGQFD9sBnbSdXu9HnO
+         5vcLBms9XIquXcJgl7p6eeNvzga7mAuA6wG3CHsUROpS4RoWlW5K83dK7fW50NFzcgc7
+         IV7E3yd4VkkD+03KD4ZwXhO83wHiG/GS9i9n8aQndvAnFbm629TippMFdR7YE0LjvWNN
+         vq+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796195862; x=1796800662;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RpfmEsV1nPJ3JoShWyRC/1BCl4e2C7MZPAJx0k7tgrI=;
+        b=H2D3rd3OCy/R8GbBD0ze9BnjO5405efhYihRHZNlVv+uFFBf4Y4iHVG1lxQN4ZGc2b
+         CAZSiAmSZriH3KelSd/T3aqq3eUU1zVeuZ+TKgb3myaDaTBcmhiUNLAhO+xsapy8/2ZI
+         9cZ4dHBWQ7HnOiNkopir24C4ct2EvkN8jJQtATknTz9zRF7yivMXlY4ljZBMKCqHnP8D
+         6Yc//8O6g7t2gXrhCcEQEpetyOJI4r3/iHELTRukPgtvYZs65e2Qv8jWz/cDFm3/3ded
+         mZ8UceOmH8ufb6iS3zQVbwqSEq7I/IXOuTp4ZA3WzakWx4wvljUEy+Jr3cymI0L/c2jB
+         Gm9g==
+X-Forwarded-Encrypted: i=1; AL+hErEWEb0fJxJ0lXpDihGsQp8r+RNwRuUS3mobI+XNuOKP1zp4s04uijE/xpwKEghNart2JuwRI8bi@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JSOSiYH1+A4T9Nfkjrqq6Ie7/RwC3bfvjiYRWLIBCJqnCJhoA
+	llOmTGxsGhXGa6jve9kVW/+N0DymP+kG4sr/kJdP/nb2NIAtPNha7y0f
+X-Gm-Gg: AZFdTZeuO1R23hWZ2izUFy7vycsjpex6zf/VkvaHS7mLXiF+tTkLa3qETOJPaCCa3WA
+	bWBFZ518U41tWQR+NILkKJR2tzwlbEc4FDv/TB/FughpxTKgsoBIHAaNPY3KkPpwHNUWbqRZc9V
+	GrkJcR9ropvUIhmlso6lKMGzn6LkfaJKYf6kLH7BowQm+araVR4SVG9ryuo28xx/Jp7l2MjHKvH
+	R/7gS+rJUfBqmFCYUK7Fd5oi6ZI78tohUgXpRy8gFbXQh96bzA6y8pDUUkPj6iGeAQToy1Eb4r/
+	+ZrjaC77RCr4WttkZpNo/DwwFejMCqIaRlOVSpLo7JICSKGhTZlIwHNc0oah7yo3mGVnUcH3oRt
+	LmYiGOvAFLJTbowwCLlFR/axepuiMUAowa6/FmHx64HEd2D/HyaV2e8n/e4109asIobqUzIFDf5
+	y5I+b2CvXbcYeY3Z09pV+ZMp47/XNbDitriqSYu8cwNovibZSGOAEmLrSseFzUYHF5u2lNq6rzG
+	EOjNjqywpTWWbo7jz+1WLYnC9Yfh/salkyZXSdV+md1j6eJ2s+lMK+LiviYJyx4sT0Qb8yZ4ZxJ
+	M1wicuyO2eZ2gIdAvS2jrhVB1MIVxvmQC+X9A3grCCMWnRInIbfkJGwtQ9Sp8/Rqhd92YBRir2y
+	T9Zjvlf/DyKkW5hm7g31QKg==
+X-Received: by 2002:a17:903:41cd:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f03ef5a3ebmr410143645ad.3.1796195861850;
+        Tue, 01 Dec 2026 23:17:41 -0800 (PST)
+Received: from LDYT9Q2G2M.pvgl.sap.corp ([2a09:bac5:cad1:1d37::2e9:103])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm196414695ad.64.2026.12.01.23.17.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 23:17:41 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4] cgroup: Preserve sign for fractional input
+Date: Wed,  2 Dec 2026 15:17:33 +0800
+Message-ID: <20261202071733.4873-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261126065958.89207-1-zhiqizhangg@gmail.com>
+References: <20261126065958.89207-1-zhiqizhangg@gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,99 +103,152 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com> <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
-In-Reply-To: <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Tue, 1 Dec 2026 21:27:31 -0800
-X-Gmail-Original-Message-ID: <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
-X-Gm-Features: Aa3M54o1PHtnuMKGJI7okXFTLLSmQg702DnRd1Lz7o22_B6QmZyb7hf_33_8htg
-Message-ID: <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
-Subject: Re: Virtual Swap Sync
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Barry Song <baohua@kernel.org>, 
-	YoungJun Park <youngjun.park@lge.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 4:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote=
-:
-> Ah I see. It's logical footprint, but enforced on an allocation/used
-> basis rather than mapping (i.e address space reservation, which
-> existing vm.overcommit modes regulate).
->
-> I think swap sizing is still the wrong interface for this. IMHO, it's
-> a crude emulation, with some downsides:
->
-> Say the desired logical memory limit is 4GB. We have 2GB of physical
-> memory limit, so we emulate that by setting swap size to 2GB. Now say
-> I have a hot file cache of 1GB, and 3GB of cold anon. That should be
-> allowed, but you'd thrash prematurely or OOM because you can only
+cgroup_parse_float() parses the whole part with sscanf() and accumulates
+and rounds the fractional digits separately. The sign is only carried by
+the whole part, so "-0.5" is composed as 0.5 and "-1.5" as -0.5. If the
+fraction rounds up to a whole unit, "-1.999" at two decimal places is
+composed as zero.
 
-I think you and Kairui have different requirement and assumption in mind.
-You seem to want the maximum compression. (Max memory savings).
-Kairui's usage case cares about the consistency serving quality by
-limiting the total amount of swap (a bounded performance penalty
-caused by swap). My read is that, page faults have a much higher
-access latency than RAM. He is trading less memory saving for more
-consistent run time behavior. The compression ratio is determined by
-the workload, which lacks consistency from a job scheduling
-perspective; he does not want a high compression ratio if it causes
-too many page faults in the worst-case scenario, which would impact
-serving performance. It is OK to OOM there, because if you have too
-much swap, your worst-case performance is trashed anyway. In this case
-the solution is to increase RAM not increase the swap limit.
+Callers such as cpu.uclamp.* and io.cost.qos reject negative parsed
+values. Losing the sign lets negative fractional input bypass those
+checks and be accepted as a nonnegative value.
 
-Both requirements can be valid use cases.
+Read the leading sign once, after skipping whitespace, and parse the
+whole part with unsigned sscanf(). Compose the scaled unsigned magnitude
+with overflow checks, reject results above S64_MAX, and then apply the
+sign once at the end. This also rejects a large whole part that used to
+wrap during composition and be accepted as a small positive value.
 
-> offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
-> 1GB of file cache does not fit in that 2GB limit. If we can just
-> compressed a bit more all would be good, but this requires knowing
-> apriori compression ratio to properly set this limit right.
->
-> It also limits the offloading potential of the system. On a system
+Extend the cpu.uclamp.min parsing selftest to cover negative fractions,
+rounding across a whole unit, rounding to zero, long negative fractions,
+whitespace after the sign, and whole-part overflow.
 
-Yes, that is the desired behavior for him because you two have
-different constraints.
+Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+Changes since v3:
+- Keep sscanf() for the whole part, using %llu after reading the sign,
+  as requested by Tejun. Whitespace after the minus sign is accepted.
+- Check the composed magnitude against S64_MAX for both signs and remove
+  the S64_MIN special case, as requested by Tejun.
+- Add cpu.uclamp.min cases for whitespace after the minus sign.
 
-> that relies on proactive guest-side reclaim to overcommit VMs, we
-> could have offloaded 3GB, but instead had to stop at 2. This adds up.
->
-> Unironically host-wide memsw is correct semantics here: physical
-> memory usage + anon offloaded ("swap"), but irregardless of split. I
-> think this calls for a new interface. If we're going to design
-> interfaces, why not go for the right one?
+Changes since v2:
+- Parse the sign separately and apply it after composing an unsigned
+  magnitude, with overflow checks for scaling and addition.
+- Add a cpu.uclamp.min case for the whole-part overflow reported by Tejun.
 
-I see different usage requirements; there is no right or wrong there.
+Changes since v1:
+- Rebase onto cgroup/for-7.4-fixes at 05afa0c55015, including
+  4ac4766e93f3 ("cgroup: Fix divide error on long fractions in
+  cgroup_parse_float()").
+- Extend the existing cpu.uclamp.min parsing selftest with negative
+  fractions, rounding and long fractional input.
 
-> >
-> > I really want to know more about the Android case here too, does
-> > Android set a limited zram size for a similar reason?
->
-> Zram just presents itself like a physical swapfile, so I don't think
-> there's even an option to make it unlimited?
+Validation:
+- arm64 defconfig and W=1 kernel/cgroup/cgroup.o with GCC 13.3.0.
+- Built tools/testing/selftests/cgroup/test_cpu.
+- Ran 221,127 userspace cases against extracted kernel parser code,
+  including the kernel sscanf implementation, with ASan and UBSan.
+  All matched an independent integer oracle. Compared with v3, the only
+  differences were accepting whitespace after the minus sign and
+  rejecting magnitudes that would require the S64_MIN special case.
+- scripts/checkpatch.pl --strict: clean.
 
-It is just an example, the goal is to discuss the desired behavior he
-wants from the swap system. He does not want it unlimited. You do,
-that is a different requirement.
+Runtime validation:
+- Built and booted both the base and patched arm64 kernels under QEMU.
+- Ran the unchanged test_cpucg_uclamp_parse() from this revision. Its 19
+  cases passed on the patched kernel; the base failed on "-0.5".
+- Ran the same 198 additional write/readback checks for cpu.uclamp.min,
+  cpu.uclamp.max and io.cost.qos rpct/wpct/min/max in both guests.
+  The base failed 68 checks; the patched kernel passed all 198, including
+  exact errno and unchanged state after rejected writes.
 
-Chris
+AI assistance: I used Codex to adapt the fix to Tejun's review, prepare
+regression tests, and draft this revision's description.
+
+ kernel/cgroup/cgroup.c                    | 25 ++++++++++++++++++++---
+ tools/testing/selftests/cgroup/test_cpu.c |  9 ++++++++
+ 2 files changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index f6df192417..e9625c92c3 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -36,6 +36,7 @@
+ #include <linux/magic.h>
+ #include <linux/mutex.h>
+ #include <linux/mount.h>
++#include <linux/overflow.h>
+ #include <linux/pagemap.h>
+ #include <linux/proc_fs.h>
+ #include <linux/rcupdate.h>
+@@ -7541,12 +7542,19 @@ static u64 power_of_ten(int power)
+  */
+ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ {
+-	s64 whole, frac = 0;
++	u64 whole, frac = 0, scale, abs_v;
+ 	int wlen = 0;
+ 	unsigned int i;
+ 	const char *p;
++	bool negative = false;
+ 
+-	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
++	input = skip_spaces(input);
++	if (*input == '-') {
++		negative = true;
++		input++;
++	}
++
++	if (sscanf(input, "%llu%n", &whole, &wlen) != 1)
+ 		return -EINVAL;
+ 
+ 	p = input + wlen;
+@@ -7565,7 +7573,18 @@ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ 			frac++;
+ 	}
+ 
+-	*v = whole * power_of_ten(dec_shift) + frac;
++	scale = power_of_ten(dec_shift);
++	if (check_mul_overflow(whole, scale, &abs_v) ||
++	    check_add_overflow(abs_v, frac, &abs_v))
++		return -ERANGE;
++
++	if (abs_v > S64_MAX)
++		return -ERANGE;
++
++	if (negative)
++		*v = -(s64)abs_v;
++	else
++		*v = abs_v;
+ 	return 0;
+ }
+ 
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 369d4930c1..b8105bb000 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -819,6 +819,15 @@ static int test_cpucg_uclamp_parse(const char *root)
+ 		{ "50", "50.00\n" },
+ 		{ "0.125", "0.13\n" },
+ 		{ "0.999", "1.00\n" },
++		{ "-0.5", NULL },
++		{ "-0.005", NULL },
++		{ "-0.999", NULL },
++		{ "-1.999", NULL },
++		{ "-0.004", "0.00\n" },
++		{ "- 0.5", NULL },
++		{ "- 0.004", "0.00\n" },
++		{ "-0.5000000000000000000000000000000000", NULL },
++		{ "-18446744073709551615", NULL },
+ 		{ "100.01", NULL },
+ 		{ "abc", NULL },
+ 		{ "0.5000000000000", "0.50\n" },
+
+base-commit: 05afa0c55015b3c7f3c2136dde7fbcfe5195b21f
+-- 
+2.54.0 (Apple Git-157)
+
