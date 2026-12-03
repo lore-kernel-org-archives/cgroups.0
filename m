@@ -1,75 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310254;
-	b=p3Tn0uuTFCVTD4nLNUUzIJDG+GbaSLVfevn5/Wer5iv2OLAzhxNo+yRHO1qFixNVPLL5
-	 TByC9Jlm2sSPoFRn70AKJUHRveOUTOdiWcpg9BpfN8PVnV+LYpaurSK9TAY/wClITe/w/
-	 Knj9eVMgFmKyrL6dqIf4K20Q5enAa41unsn0DZHr7NAX1UekrgwCiWvp25GPomRBALodU
-	 wilbReC8OuQgF6zOWlA7wzavP0sjPa8TuC72eIx61djPilh6feCoVKgPHvRm9P4H2scTE
-	 JatJJt+NWgcxSGGzMkXR5wHIE7OxqBY3Evo6A4/p1yHwwAIcTTGHKmBAVb/YRC+umug==
+	t=1796310515;
+	b=hiCZd+SiBFqIrgsRmp5A/TLmSEWDPdmYPOh1xjAjrc98bZJtYxrujwIQVj0A2YgJgr0v
+	 jNav/ODIQyzsKphYK6yVVpLq64aZXCk90FFG28N+QhzZei40h5MA2yj5z2i0Czz5XJK7O
+	 2e91a6PI3aw2EFarcEpnIZFjxQ+eGq+X/oc9O/n3yqhWjvinNGk4EviNbhLjSS2ES6C30
+	 MHxCAz0mh6j2O0mBJJkpBMhKMSkMcHzKvSYqfHGaH4Y9H2f6gYHkKWDKtm7pRYSmD0Bca
+	 at3DliHqZ53JLzrkCWC1SxF7xRs/6BayQsmQ6sXMPBVtG15UeAD7oyeK1bhSVy2EEZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310254;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5KytoTvkWLnM7TNyJfwrElo2UvJPzWDRAHpU2bLx3Yk=;
-	b=vJflvtLkZzDpPSVUxiQn27vSVJKqXwKoyxU5azUIor5TSwNP96ifV5IXx32D753RpTN/
-	 4TPpqalM2qVMXqoby1aRdJo5P8bKWQBQOpPU8Il5NKJRXUq6OWect/MJQ1NA++CCS4Mz5
-	 D0cb63tkB81/vcfzCN//fu7ynlPPI+1LNI073w2YEXWgOAnEel3fgGR9etiuWKXkNnmDC
-	 m8ahg4Vbkz7i+ivmL0G5sv1ujlPbpcBNr+MwIbkUYp8SXAp7eeJnW6CZdIPknUqSnYkEG
-	 AerT8T78KrEEQuR+ZYrgm2A1vRujEpPdg8fQE7TVe/ZjDTnfD37QDHIwZ5zHb1REaeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310515;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
+	b=uoyGecYBG0mhmjpnF7jw5ncMY8KC1WkR4MXFKEF8QhOVRMeHXZiIhkq/oZANcKK7kvhI
+	 xXjt9xtIDM1jjidg/K2axMX7TvAwBVe7HDTC/V6BFRWZsTlnc9sJaGud1LyVXWMQaJ/u1
+	 mEAmkkyBsAM662nlXmtLdE/hB9i6ue5AxUC0KgmjFCmcZWAq/JIH2rJ3VxDNEAGcb5zM1
+	 itt8iM7dQIps475Ze279vaxeF4i3h5XR4qNV0els8CuvMDhGxS3R4WhDcXzxg8Ta+TjDN
+	 Go0YE207EbcksR/5FWdMqJn/sexLu5dN6DjB10gZ4UHjwr4H5jCsLlTsK0Eb1OoODWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Xv/2Y6r/";
-	arc=none smtp.remote-ip=91.218.175.76
-Received: from mta0.migadu.com (out-76.mta0.migadu.com [91.218.175.76])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EBE3606AC5D
-	for <cgroups@vger.kernel.org>; Thu,  3 Dec 2026 15:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EBE3606AC5D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0139606A32D;
+	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xv/2Y6r/
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5xRYp01W2HSkj0QJYEwtJzfVbLQyl6Om0N3cZVN6IkY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796310251; v=1; x=1796915051;
- b=Xv/2Y6r/et8ib2SfoVPIUR2YgimhsjKE6PXj5WuwKRA4IOBLL+uCLbPtxYkFud2MwR6ypto5
- TiAm61sFqtuUGWkssCOJC2nsckESO0AvytRT6oXL14FCrtSqrUvIpDcfcQ+lEVO8LciXO13Ex7J
- Ame0XlLZSK24DgnqXkadaKQw=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bba3f96e46581c2f;
-	Thu, 03 Dec 2026 15:04:10 +0000
-X-Mizu-Trace-ID: bba3f96e46581c2f
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: tj@kernel.org,
-	josef@toxicopanda.com,
-	axboe@kernel.dk,
-	ast@kernel.org,
-	alexei.starovoitov@gmail.com
-Cc: cgroups@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	daniel@iogearbox.net,
-	linux-kselftest@vger.kernel.org,
-	cui.tao@linux.dev,
-	cuitao@kylinos.cn,
-	ameryhung@gmail.com
-Subject: [PATCH v15 4/4] docs: cgroup-v2: document the iocost BPF cost model attachment
-Date: Thu,  3 Dec 2026 23:03:38 +0800
-Message-ID: <20261203150338.2625598-5-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203150338.2625598-1-cui.tao@linux.dev>
-References: <20261203150338.2625598-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608D11F0089A;
+	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310515;
+	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IbpR1a+2jAAUy1PhGCGsWEzIvHUTd8PGp9nSywm20ogxLmTkuKJcz9t5A0FG+N4Td
+	 uPloTjPpEwKu8aoOvq6xKuP/UCfQaQsyN1D4VY4/m6DCrn96fP5I7TgENlh/xSZsX9
+	 nXsl+lbsvNJYaydp3FNyAO7fg4g0vSxBuOCqYcAYcycL2Cafqq/CB5YTeUvk/VtWLD
+	 b7rU9fkYVG0jinRIhMNyC+VhGvtsA16sBqDiES5zVtcNJp4dwAPrAcarFu+d/zqzod
+	 uj387fH+ApsoS27eWRj/W7qbE2LCIdHkefovO1EgXdl/KPwSBt0hjWNPhf76/toDmQ
+	 gEBx8Y/zncZzg==
+Date: Thu, 3 Dec 2026 15:08:33 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
+	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
+	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
+	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
+	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
+	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
+	cgroups@vger.kernel.org
+Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
+ for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
+Message-ID: <axGErSYXcGHW7dTh@thinkstation>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -79,105 +93,114 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
 
-From: Tao Cui <cuitao@kylinos.cn>
+Thank you for the all ACKs and reviews, folks!
 
-Document the BPF cost model attachment in the io.cost.model section
-of the cgroup v2 documentation: attaching an iocost_model_ops
-struct_ops to a device by its major:minor, the model=bpf readback
-while attached (ctrl keeps describing the coefficients), the builtin
-model coming back on detach, and ctrl writes never selecting a model.
+I feel this is almost ready for mainline but given that we're already
+reaching -rc6 soon I guess it should target v7.6. I will give it a
+couple of weeks and post v3.
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
- Documentation/admin-guide/cgroup-v2.rst | 56 +++++++++++++++++++++----
- 1 file changed, 48 insertions(+), 8 deletions(-)
-
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff29425..a3fafbea9657 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2056,8 +2056,9 @@ IO Interface Files
- 	currently implements "io.weight" proportional control.  Lines
- 	are keyed by $MAJ:$MIN device numbers and not ordered.  The
- 	line for a given device is populated on the first write for
--	the device on "io.cost.qos" or "io.cost.model".  The following
--	nested keys are defined.
-+	the device on "io.cost.qos" or "io.cost.model", or when a BPF
-+	cost model is attached to it.  The following nested keys are
-+	defined.
- 
- 	  ======	=====================================
- 	  enable	Weight-based control enable
-@@ -2111,13 +2112,50 @@ IO Interface Files
- 	implements "io.weight" proportional control.  Lines are keyed
- 	by $MAJ:$MIN device numbers and not ordered.  The line for a
- 	given device is populated on the first write for the device on
--	"io.cost.qos" or "io.cost.model".  The following nested keys
--	are defined.
-+	"io.cost.qos" or "io.cost.model", or when a BPF cost model is
-+	attached to it.  The following nested keys are defined.
- 
--	  =====		================================
-+	  =====		==========================================
- 	  ctrl		"auto" or "user"
--	  model		The cost model in use - "linear"
--	  =====		================================
-+	  model		The cost model in use - "linear" or "bpf"
-+	  name		The name of the attached BPF cost model, shown only while "model" is "bpf"
-+	  =====		==========================================
-+
-+	When BPF cost model support is available, a BPF cost model
-+	can be bound to a device by attaching an
-+	"iocost_model_ops" struct_ops carrying the whole disk's
-+	major:minor as encoded by makedev(3) in its "dev" member (a
-+	partition's major:minor is rejected).  The loader supplies
-+	"dev" when the map is created and it cannot be changed
-+	afterward.  Attaching creates the controller if needed, like an
-+	io.cost.model write does, switches the device's pricing to the
-+	model and populates the device's line in this file and in
-+	"io.cost.qos" if it did not exist yet.  Attaching fails with
-+	-EBUSY if the device already has a model attached, with
-+	-EINVAL if the model fails its attach-time validation, with
-+	-EOPNOTSUPP if dev names a partition or a device without a
-+	multiqueue queue, and with -ENODEV if dev does not name an
-+	existing device or if the device has gone away.  Updating the
-+	link to a different model is not supported and fails with
-+	-EINVAL or -EOPNOTSUPP; switching models requires detaching
-+	first.  The attached model prices IOs only while the
-+	controller is enabled through "io.cost.qos"; attaching does
-+	not enable it.  IOs issued directly by the root cgroup bypass
-+	the model's per-IO pricing; the completion-time sizing of
-+	their requests still uses the attached model's transfer
-+	coefficients.
-+
-+	While a model is attached, "model" selects between it and the
-+	builtin model: "model=bpf" switches to the attached model and
-+	"model=linear" switches back to the builtin model, and neither
-+	detaches the struct_ops.
-+
-+	Detaching removes the model, after which "model=bpf"
-+	fails and the device prices with the builtin model again.
-+	Device removal ejects the attached model as well, while the
-+	struct_ops link remains until userspace destroys it.  "ctrl"
-+	accepts only "auto" and "user" and never selects a model.  The
-+	builtin coefficients take effect again when switched back.
- 
- 	When "ctrl" is "auto", the kernel may change all parameters
- 	dynamically.  When "ctrl" is set to "user" or any other
-@@ -2125,7 +2163,9 @@ IO Interface Files
- 	automatic changes are disabled.
- 
- 	When "model" is "linear", the following model parameters are
--	defined.
-+	defined.  They remain writable while "model" is "bpf"; while
-+	"bpf" is selected, the readback shows only "model=bpf" and the
-+	attached model's "name".
- 
- 	  =============	========================================
- 	  [r|w]bps	The maximum sequential IO throughput
 -- 
-2.43.0
+Cheers,
+Harry / Hyeonggon
 
+On Wed, Nov 25, 2026 at 09:37:01PM +0000, Harry Yoo (Meta) wrote:
+> TL;DR
+> -----
+> 
+> The purpose of this series is to convert existing slab users that
+> specify __GFP_ACCOUNT on allocations to specify SLAB_MAY_ACCOUNT on
+> cache creation, to reduce memory waste for slab metadata with
+> CONFIG_MEMCG=y && CONFIG_MEM_ALLOC_PROFILING=y.
+> 
+> Longer version of the cover letter
+> ----------------------------------
+> 
+> Currently, there are two ways to charge slab objects to memory
+> cgroups: 1) specify SLAB_ACCOUNT during cache creation, or 2) specify
+> __GFP_ACCOUNT on allocation. The latter method made it impossible to
+> assume that certain slab caches are never charged to memory cgroups.
+> 
+> Since commit d4404b0f5b8b ("mm/slab: stop allocating objcg pointers when
+> unnecessary"), slabobj_ext allocates the space for the objcg pointer
+> only for caches with SLAB_MAY_ACCOUNT. However, kmem_cache_create() sets
+> the flag on every cache, because any cache may be used with
+> __GFP_ACCOUNT.
+> 
+> As a result, sizeof(struct obj_cgroup *) bytes are wasted for each
+> unaccounted slab object when both memalloc profiling and memcg are
+> enabled. This is suboptimal when memalloc profiling is used to
+> profile memory allocations on production.
+> 
+> So, let's make memcg charging opt-in and stop wasting memory!
+> 
+> New rule for slab users: a cache must specify SLAB_MAY_ACCOUNT
+> (explicitly or implied by SLAB_ACCOUNT) for its objects to be charged
+> to a memcg. Otherwise __GFP_ACCOUNT is ignored and triggers a warning on
+> debug kernels (CONFIG_DEBUG_VM=y).
+> 
+> The approach is quite straightforward, but converting all caches that
+> may pass __GFP_ACCOUNT without SLAB_ACCOUNT at once is not.
+> As a best-effort approach, I swept the whole tree (with help of an
+> LLM) for paths that pass __GFP_ACCOUNT into slab allocations either
+> directly or indirectly.
+> 
+> While I tried to make sure the sweep is exhaustive, there can be a
+> missing conversion. However that is not a correctness problem:
+> the objects are just no longer charged to memcgs. Patch 13 adds
+> VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
+> missing conversion.
+> 
+> Patch 1 allows passing SLAB_MAY_ACCOUNT to kmem_cache_create(),
+> patches 2-12 specify SLAB_MAY_ACCOUNT for the caches found by
+> the sweep, and patch 14 stops setting SLAB_MAY_ACCOUNT on all caches.
+> 
+> Memory savings and testing
+> --------------------------
+> 
+> On an idle x86 VM with both memalloc profiling and memcg enabled,
+> slabobj_ext memory (the alloc_slab_obj_exts entry in /proc/allocinfo)
+> drops from 1,280KB to 910KB (-29%) after boot. The savings are expected
+> to be larger on real workloads, which allocate far more unaccounted slab
+> objects (8 bytes per unaccounted slab object).
+> 
+> Each tested cache was verified with the warning in patch 13:
+> I confirmed that 1) the warning is triggered without the conversion,
+> and 2) specifying SLAB_MAY_ACCOUNT resolves it. However I could not test
+> io-pgtable_armv7s_l2 and sun50i's pt_pool caches due to lack of the
+> hardware and emulation support. So they are compile-tested only.
+> 
+>   cache                  tested  environment
+>   ---------------------  ------  -----------------------
+>   radix_tree_node        yes     x86
+>   maple_node             yes     x86
+>   buffer_head            yes     x86
+>   skbuff_head_cache      yes     x86
+>   fanotify_*_event       yes     x86
+>   smack_rule             yes     x86
+>   io-pgtable_armv7s_l2   no      compile-tested only
+>   thread_stack           yes     ppc64le (64K pages)
+>   pgd_cache (arm64)      yes     arm64 (64K pages)
+>   PGT_CACHE (powerpc)    yes     ppc64le
+>   PCI_DMA_*_tables       yes     s390x (zPCI + vfio)
+>   hostfs_inode_cache     yes     UML
+>   sun50i pt_pool         no      compile-tested only
+> 
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+> Changes in v2:
+> - Rebased onto the latest slab/for-next.
+> - Collected Acked-by from Jakub and Reviewed-by from Casey. Thanks!
+> - Patch 1
+>   - Resolve "sysfs: cannot create duplicate filename" warning by
+>     encoding SLAB_MAY_ACCOUNT in create_unique_id() (kernel test robot,
+>     Sashiko).
+>   - Define SLAB_MAY_ACCOUNT in tools/include/linux/slab.h to fix
+>     the build of tools/testing/{radix-tree,vma} (Mike, Sashiko).
+> - Swept the tree again on the new base. No new cache needs
+>   SLAB_MAY_ACCOUNT.
+> - Re-tested all the conversions on the new base.
+> - Link to v1: https://patch.msgid.link/20261021-memalloc-prof-dont-waste-slabobj-ext-metadata-v1-0-096800aa3330@kernel.org
