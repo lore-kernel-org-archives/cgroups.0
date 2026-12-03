@@ -1,76 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310948;
-	b=pykjF2AH3kc3wKZ4YjscxJupDqYfLrNS7XNAkFxYc5aRa8Wm6XIg/cnF1P3LhBTf8A5k
-	 9hIpeJ/xJZbMwMn3Yz5n+SkyCfxcpqVEwi0fcofQtTmMLAWNao3owvyBik9yojjJGFqQs
-	 zNu++ku3pdnjBqLFugFfaCqJegkFHnq8g+D2XSHPzO3vgd6elTwDhVocbzuQhhydxsuB8
-	 iyr60Y+RAPTiEFe3yRIRf1vg3NFZVaSskuoynCfk1nS1leOJaMSvQT6Ky2rjaVdQIPz4q
-	 pFdwS+h1KN7VADazBlwOacXJxYyOS2OYqS8CBwXNx/oA4dKzufpU6ik9nQP55m2A9rg==
+	t=1796312004;
+	b=5DMkpkLjzMkJ0g+4KUFbUeziS5zMvTLVtSWsomLiqu/D8EJXqRMlDCY62LE4XUVV3fn9
+	 2xLTFeKGxUTTEGFSlsD/KgiVXFEVRadIlMhFz/BC7ObS1kM5I9x99P0L9XiMZiSiTnC8f
+	 8v10ZCa9v9G6fcUICgdFlZV6XFORgfehYegq8g8vNQBnEhCCm3NZIGEwKHQ+3RFGkRlfE
+	 GWEoD3yUlFpUVVGEeTso70cdi4DiJ3bXQ91ovd5ZsDuHdJj3OzIMeFDQyfszCqKM5zcbz
+	 cp/7rJ1SJ4FE4Dxs3nPgFSI1wMQKvnwQ1mBEzT6++K9XHfzAHbwTJORHB2Y9jk7f7jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310948;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
-	b=kg640hE0Lh30IqjWWilZgdr999oyycicvQmNimmeGBf2VWG2mc2RSucIjeU2bQorRbEO
-	 BIPacq8igVQSDUarZFB5Y/rrFml/yH7svhr3/EIjb7GL7OS3tUXUwTb1oz/TmH9w87x8e
-	 8ON4yo7iz7GVAbawvLDvZmmasG28xQ2cB4Zau3bJ4P2YoB/HckCpAlnPwlKV4XANDsiQu
-	 KW8iGk85n9JxtO06gkGUhGsknd7GDcnRxGCSj3VsUtodhcc7V3I84Dd//dkuTI3U+3N6B
-	 x4kAOhylUdZbwa41GQY4pkKzsA3XoDCYom9ZwgIkD+zVkg4GlxomR7z1VX9eQKd0QYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312004;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=D6r5YMA2xVYuLqdkmQG0NzPLpSa51k5KoPjWs+QFauI=;
+	b=Cj3MJatJusA58qSujPRFBmqwHgs/G9wKFnwbQuwheLeaOtOPlqWixeEhRj9ic9mYStV3
+	 0wB/iWJs0fSJJkV3cZmB3YcijAEXYdxMEsnzrJG66Q/CowGrS47BnecvL0NCXWnSPX+QY
+	 vpilJWdT7V9dJgcfhT2SfFKXrAYYYF/4tRD52pfptf3mcVfiXxyUT4rzOBpSCQQMAYzY/
+	 agfdaEKGvCKvFBCAaLEp9G/sv/B3JbFXccT+PIWQziyZ+o27yAS5MnsfExp5bl3g1C8I/
+	 x3oHWVD6N4xJmKCvZ98BaeNwXAcqWNs03vsl9ppRkQ+OEHtTtO4FOQwG7OiZ1i+a71g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwpGIV3H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doh5nHQe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456DB606A33B;
-	Thu,  3 Dec 2026 15:15:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41697606A322;
+	Thu,  3 Dec 2026 15:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwpGIV3H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36CD41F0089A;
-	Thu,  3 Dec 2026 15:15:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doh5nHQe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A01D1F00896;
+	Thu,  3 Dec 2026 15:33:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310947;
-	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gwpGIV3Hf9NnL2MywHTgvu0GZKA+af21UCPkvyznzE9QdiWovYa1CqNe3ZUPgn8ZO
-	 MdY2HP5CP5rZYhLdHFclJUUcV122LhBKUVBBYISvtj0BEXbjo9tf3TVZdBn56qdDlE
-	 cFi4jjiMCIyauqLBIMbWmbqPFvGUfz9QjvRhHQEJkLMOMhcCAo/K5c2ZocoeBWTSdG
-	 nRAs8UvFaCDRKcTQyJvXCkgK8cS6Tudk6aj061IAv869aXE8VV9+8VcsRYRVoZS9gO
-	 sUB/aYSiFvSpQFI+0Ks2NA3Nm1ro04VS+JCELBNj/gQ9A44hL5xQzzprAVCtQnmUoc
-	 JOrxEOd71G4Lg==
-Date: Thu, 3 Dec 2026 15:15:45 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Hao Li <hao.li@linux.dev>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 13/14] mm/memcontrol: do not allow
- charging objects without SLAB_MAY_ACCOUNT
-Message-ID: <axGG6GrNXeJ4sKux@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-13-7c680f02a734@kernel.org>
- <axF6fxtwhiVSmpwI@fedora>
+	s=k20260515; t=1796312004;
+	bh=D6r5YMA2xVYuLqdkmQG0NzPLpSa51k5KoPjWs+QFauI=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=doh5nHQewMUX9Z9EQNv8xvhtjqaD4y6PfKy+/4reor86yM5lGGI+8RsPv+NGAd/yl
+	 qRW9LphCWn1m6CDwkdA3c6vLxe3Bov7YyJtwjJJCojrL+XKGUcJh3Oi3u1utWpqZGo
+	 0V6KLoTtKapOALxVDOnTWSw9Lkxzw8fbkOpvzTlMPGWuOMEa8Fist74i5Ul/ojdGPw
+	 YKQ21rJHENa5x15M8eo1JRpXxUflv+PqwOyMi8Vlp6epZr25nUjYGEywX9gzrDoudD
+	 GjloTkxRdiuKIcg3qMyXmDo6yHbvbYcsw5o6AdkXSO2N7HdnGZEX6lDZZMSZuuFvYB
+	 o3hUHhxg2l1hg==
+Content-Type: multipart/mixed; boundary="===============7650688439914283987=="
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -80,52 +49,92 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axF6fxtwhiVSmpwI@fedora>
+Message-Id: <291a4a9daafdbd56768a4a64fbb633398875bd7c400072b79eb1ac32f0b2c294@mail.kernel.org>
+In-Reply-To: <20261203150338.2625598-4-cui.tao@linux.dev>
+References: <20261203150338.2625598-4-cui.tao@linux.dev>
+Subject: Re: [PATCH v15 3/4] selftests/bpf: add iocost cost model test
+From: bot+bpf-ci@kernel.org
+To: cui.tao@linux.dev,tj@kernel.org,josef@toxicopanda.com,axboe@kernel.dk,ast@kernel.org,alexei.starovoitov@gmail.com
+Cc: cgroups@vger.kernel.org,linux-block@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,andrii@kernel.org,eddyz87@gmail.com,daniel@iogearbox.net,linux-kselftest@vger.kernel.org,cui.tao@linux.dev,cuitao@kylinos.cn,ameryhung@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu,  3 Dec 2026 15:33:21 +0000 (UTC)
 
-On Thu, Dec 03, 2026 at 02:21:00PM +0000, Hao Li wrote:
-> On Wed, Nov 25, 2026 at 09:37:14PM +0000, Harry Yoo (Meta) wrote:
-> > Objects of a cache without SLAB_MAY_ACCOUNT cannot store the objcg
-> > pointer once slabobj_ext space is no longer reserved for every cache.
-> > Skip charging when __GFP_ACCOUNT hits such a cache, and warn once under
-> > CONFIG_DEBUG_VM to catch callers that did not opt in.
-> > 
-> > Refusing the charge here is sufficient for correctness: an object that
-> > is never charged does not access the objcg slot again, and the free
-> > path already skips such caches via slab_needs_objcg().
-> > 
-> > Cc: Johannes Weiner <hannes@cmpxchg.org>
-> > Cc: Michal Hocko <mhocko@kernel.org>
-> > Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> > Cc: Muchun Song <muchun.song@linux.dev>
-> > Cc: cgroups@vger.kernel.org
-> > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> > ---
-> >  mm/memcontrol.c | 6 ++++++
-> >  1 file changed, 6 insertions(+)
-> > 
-> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> > index a07cc73acfc7..0eddb16173fd 100644
-> > --- a/mm/memcontrol.c
-> > +++ b/mm/memcontrol.c
-> > @@ -3707,6 +3707,12 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
-> >  	if (unlikely(*p == NULL))
-> >  		return true;
-> >  
-> > +	/* Do not allow __GFP_ACCOUNT without SLAB_MAY_ACCOUNT */
-> > +	if (unlikely(!cache_needs_objcg(s))) {
-> > +		VM_WARN_ON_ONCE(1);
-> > +		return true;
-> > +	}
-> > +
-> 
-> Would it be better to put this check before `if (!objcg ||
-> obj_cgroup_is_root(objcg))`, so we can catch abnormal cases more aggressively?
+--===============7650688439914283987==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Makes sense, will do in v3.
-Thanks!
+> selftests/bpf: add iocost cost model test
 
--- 
-Cheers,
-Harry / Hyeonggon
+TL;DR: In iocost_model.c, iocost_test_env() may leave test_progs' cwd
+unreachable after unshare(), if fchdir() runs on success, possibly breaking
+later tests like test_sleepable_tracepoints, which expects getcwd() to start
+with '/'.
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/iocost_model.c b/tools/testing/selftests/bpf/prog_tests/iocost_model.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/iocost_model.c
+
+[ ... ]
+
+> +static bool iocost_test_env(void)
+> +{
+> +	static bool ready;
+> +	struct statfs sf;
+> +	int orig_ns = -1, orig_cwd = -1, supported;
+> +	bool ok = false;
+
+[ ... ]
+
+> +	if (!ready) {
+> +		orig_cwd = open(".", O_RDONLY | O_DIRECTORY);
+> +		orig_ns = open("/proc/self/ns/mnt", O_RDONLY);
+> +		if (unshare(CLONE_NEWNS) ||
+
+[ ... ]
+
+> +out:
+> +	if (!ok)
+> +		ready = false;
+> +	if (orig_ns >= 0) {
+> +		if (!ok)
+> +			setns(orig_ns, CLONE_NEWNS);
+> +		close(orig_ns);
+> +	}
+> +	if (orig_cwd >= 0)
+> +		fchdir(orig_cwd);
+> +	close(orig_cwd);
+> +	return ok;
+> +}
+
+On the success path the process stays in the new private mount namespace,
+since setns(orig_ns) only runs when !ok.  Yet fchdir(orig_cwd) runs
+unconditionally, pointing the cwd back at the vfsmount of the old
+namespace.
+
+Can this leave the cwd unreachable from the root for the rest of the
+test_progs process?  If the old namespace was created by an earlier
+test's setup_cgroup_environment() and nothing else uses it, it is freed
+and the cwd mount is detached.  Later unshare() calls would not move the
+cwd either, because copy_mnt_ns() only moves a pwd that lies in the
+namespace being copied.
+
+getcwd() would then return "(unreachable)/..." and realpath() on relative
+paths would fail with ENOENT.  For example, in a non-parallel ./test_progs
+run, test_sleepable_tracepoints runs after the iocost tests and its
+sys_exit subtest checks:
+
+    ASSERT_EQ(skel->bss->copied_byte, '/', "copied_byte");
+
+That first byte of the getcwd() buffer would be '(' instead.
+
+Would it work to call fchdir(orig_cwd) only on the !ok path, right after
+setns(orig_ns, CLONE_NEWNS), and to close orig_cwd only when it is >= 0?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47135984243
+--===============7650688439914283987==--
