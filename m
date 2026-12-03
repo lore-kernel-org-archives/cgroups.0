@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309954;
-	b=1hJM9VqFaxzkHOln+RtepjFkEZZhboYyiXuU/2FUbEHLzT+dN6AK+IuM4+9I/hWJqGDv
-	 vyEagD0YZKBrSPo4S6tpsfTJ/EBKs1kKhIDf3is/G44ISCZ/ZtOzOcEWo1pRqy6vc72/d
-	 dFvYgFnsz4pzPZA5bhtYF7IgqTIWUrw9R/XwGIVtSQCy3sDWye4qsem/yq98prUB9tSAl
-	 GkKgM3mLV3DK90OD+wnPjRys/8RA1lFHrqcRVtNXaxlQwwUfo7Vm/b2B0uafHhPrExLmp
-	 bLryS9JME/Z1qiGeOXScp1sL3l6FjoXNVYcu/o+SvvSFPMTZFVEPKGGRpaxZQcoWK3w==
+	t=1796309950;
+	b=JczRNPIzfH3FG19TSJoHWSzPdZZ7nhp0jprAb5KO1SWR0RCqughz2DqA1p8U3fXpSQBj
+	 FHQmVHO5+veuGfclzNs1jkT+d8khZPvsS1vmjXn9BDamzuzX5yWkQMoEGsCSjMnyegbLS
+	 uCWzshcVf3XCxemUkfYM6o70qYdaJ26TpXcerWJynTLY8vxVFsfI8m1IlLPAwNR05PJIl
+	 VHb/dKe4SgR8R9iVyfYHFzVAn60KG2mz5VNCH59RYMgFBqpqzUb9ke6g6joxToV9j/XnB
+	 HNIfwpwFfbe3H7iw0ipVVw4ytSKf9HD7d1a1WfU2jaiwiBXEin3dEAFWZPr08FHSvFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309950;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OPiyCWID/b2KVQaQFKhqYznUV285f5nsCFpuf6l0Lps=;
-	b=fZlyj29lXLiELa9Wuqyxkpq2xgC8Z+au0jn5hmWaKIFhEzkHguerOll1UXciBHOyDG7l
-	 nmwN0/D7RzJ60ysoE8pELFmaKPEsthtXXv1PAmNKMtJ4m7uy2Aoh8PX3wNv8YGJ3yEqCq
-	 UEbrxvBvz4zrskqm5ibHM4Qs4/944CtHhA0e97fubyxWq7Pp4WLIQoMRS2/hBDUbSBQJp
-	 VAHe98yQ2bjB3fMvwmiVjc0MkQuYnaqOgSoAPSO2Cdtc8ozIJPZSNFlzybkXdlJKYWvD6
-	 wfqf5KeKft69Y/b+DPQPMSuZ15p3kaRCrXTUta6FbEfNmX9LuTejiMMsp6+VbM1+YWA==
+	bh=BlItISFMpM6oCLe/GgDd1su9442V6QpJvPEzZQnTX9o=;
+	b=vCBrjQYo3zGi1CrOsVrEHsQ1Rg3PpGDO+IDGslz+fzWU5zhP9L3l4UrqoYWt5Zhrw7m5
+	 NCnU0IukFMNT8la0X6sK4B3aMOyLdq9aYHvGJJZ/tOFTMGWFDAm6J9/Vwteirea+j2Ko+
+	 ffrCYCeTdQ7A38OyPcqL6JYGOJ0FazU8jathzzh3W2q8YLlSIul8nw3xR9RwvJxp7blJX
+	 8eYt1mWqanBgqp+p1j10oMXpqjpUx8bJAtlxUWI9nTZpjDqRb4pIAPDm+SUnW7S6ve59w
+	 IqGX3IWiQ4Txk0u6qVlzfVEUr7EBECWEE8hOGNXvgtgRvPfl4Eh5iEig0TECG0NA4Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DDv3UPP8;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FREszs4e;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356FC60A2609;
-	Thu,  3 Dec 2026 14:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 356FC60A2609
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89BF606A689;
+	Thu,  3 Dec 2026 14:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89BF606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DDv3UPP8
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FREszs4e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796309953;
-	bh=OPiyCWID/b2KVQaQFKhqYznUV285f5nsCFpuf6l0Lps=;
+	s=smtpout1; t=1796309943;
+	bh=BlItISFMpM6oCLe/GgDd1su9442V6QpJvPEzZQnTX9o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DDv3UPP8JHSIT/ZHHSNSsoI82NLr/NMEF6roGUKAszLWbOLWgstKvAWGJdjyWuepg
-	 ZV/SISHrKFgTa8lqqwuWz2fjgOa4YzWCz8d25gFrdtQM/aVYK0FZkmL4iemglTZXag
-	 hAwNZaRgeP6y2rOV29rp29+ASI1gs51/vH7iTIEkixbi5lz/WufPSRmM8LCxIpaANM
-	 28ykThd3Fj/6ltvBpfTyoT3PI81ytU+w0t3qy1OIqFicuxa/YrX1JuSbk/XRfLX8XS
-	 IZPRTEVV89iCMmWiraw7SBLWVTV/+kH8aKTDjYpWr87Z8N2Xh7f194frqD5GbsEmA5
-	 IAiqT+pSMFZQw==
+	b=FREszs4e596yQssDHFh945ienTr4hBTCOuo5ix0geyk4+JpBkvpgcp3Qlb7ryWjNC
+	 /ZGbY0878GBvP/wdjkOxcU38GA2er6SNSYEW3f1/l7CY7BYeKs4Z9UgfO+B1LfVvgX
+	 9JzzmCuYm4vLSEah3EKb8+UoZ2/QkiPL8rZlZFopgPDSYSbPZxuEkrrBCBDiDI5UG3
+	 mvb7rJ/ivjlR1S/7oTZVMAhPGQZClWPR0Ce8mrIUKrozUP37KkjCayCkdEicC8lQVH
+	 xYFuXClMkYKLZnVKq53w5cL6TQszLhsKyUnY+9x9BfDKQ3Ci0ZU7YTvW+UPP+iRLfQ
+	 a8Xd0E6bHROcQ==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2605:8d80:7180:6739:ac39:5d4:4093:61c6])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHp75jdRzZBR;
-	Thu, 03 Dec 2026 09:59:11 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHnx4lmHzZhT;
+	Thu, 03 Dec 2026 09:59:01 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -85,9 +85,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v14 07/39] sched/deadline: Leave an active task alone in the inactive timer
-Date: Thu,  3 Dec 2026 09:58:21 -0500
-Message-ID: <e6990b30f82b49b806e13eb12d3f81dc3a76f50e.1796296313.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v14 02/39] sched/deadline: Replenish a throttled task boosted while asleep
+Date: Thu,  3 Dec 2026 09:58:16 -0500
+Message-ID: <820b6a522c53eef14d41b0893f72e090ad8da92e.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
@@ -102,80 +102,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-inactive_task_timer() runs at the 0-lag time of a deadline task that
-blocked. A wakeup cannot cancel the timer once its handler runs. So
-task_contending() clears dl_non_contending. The comment there says that
-the handler then sees the flag clear, and leaves the active utilization
-alone.
+A deadline task can be throttled as it blocks, with an rt_mutex held.
+Its replenishment timer is then armed. A deadline waiter can boost the
+task while it sleeps.
 
-But the handler first checks whether the task left the class or is
-dying. It checks dl_non_contending after that. For a dying task, this
-first branch releases total_bw and clears the parameters, even if the
-task woke up in between. switched_to_dl() cannot cancel a running
-handler either, so a task that comes back into the class and then dies
-takes the same branch.
+Commit feff2e65efd8 ("sched/deadline: Unthrottle PI boosted threads
+while enqueuing") lets a boost override the throttle. enqueue_task_dl()
+lifts the throttle of a boosted task, and dl_task_timer() ignores a
+boosted task. This covers a task that is enqueued while boosted. But a
+boost of a sleeping task does not enqueue it.
 
-T is a SCHED_DEADLINE task on CPU 1. It blocked before its 0-lag time,
-so dl_non_contending is set and its inactive timer is armed. The timer
-fires on CPU 0. CPU 0 is then delayed, for example by a preempted vCPU,
-and gets the rq lock of T only after T has exited:
+T is a SCHED_DEADLINE task that holds the rt_mutex L. W is a
+SCHED_DEADLINE task with an earlier deadline:
 
-  CPU 0                            CPU 1
-  inactive_task_timer() runs
-    task_rq_lock(T) waits
-                                   T wakes up
-                                     task_contending():
-                                       dl_non_contending = 0
-                                       cannot cancel the timer
-                                   T exits
-                                     do_task_dead():
-                                       T->__state = TASK_DEAD
-    gets the lock
-    T is TASK_DEAD:
-      releases total_bw
-      __dl_clear_params()
-                                     __schedule()
-                                       dequeue_task_dl(T)
-                                         task_non_contending():
-                                           dl_runtime == 0, returns
+  T                                  W                              T's timer
 
-The last dequeue of T then leaves its bandwidth in running_bw and in
-this_bw of CPU 1. schedutil reads running_bw, so CPU 1 would keep a
-raised minimum frequency. GRUB would also reclaim less runtime there.
+  uses up its runtime, sleeps
+    dl_throttled = 1
+    start_dl_timer()
+                                     pthread_mutex_timedlock(L)
+                                       rt_mutex_setprio(T, W)
+                                       T sleeps: no enqueue
+                                                                    dl_task_timer()
+                                                                      T is boosted: returns
+                                     times out
+                                       rt_mutex_setprio(T, NULL)
+  wakes up
+    enqueue_dl_entity()
+      dl_throttled: waits for the timer
 
-Fix this by leaving the task alone when it is in the class and
-dl_non_contending is clear. Its last dequeue then removes its
-bandwidth, as for any task that dies.
+The timer has already fired. T would never run again, not even to die
+of SIGKILL. Every later waiter on L would hang too. This was found by
+reading.
 
-The Sashiko AI review of this series found this case by reading. It was
-not reproduced.
+Fix this by returning early in dl_task_timer() only for a boosted task
+that is queued. A boosted task that sleeps then takes the existing path
+for a throttled task that is not queued: it is replenished.
 
-Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
+The timer refills the task from the parameters of its donor. After the
+deboost, the task keeps the runtime and the deadline of that refill.
+Its wakeup then checks them against its own parameters, as any wakeup
+does. On v7.4-rc2, a queued boosted task also keeps the values of its
+donor after the deboost. The priority inheritance series gives the
+task its own values back.
+
+The refill relies on two earlier patches:
+- "sched/deadline: Hold a reference on the deadline donor of a boosted
+  task" is earlier in this series. It keeps the donor from being freed
+  while the task points to it. A chain walk that has not reached the
+  task yet leaves it on an old donor. The refill then uses the
+  parameters of that old donor, as for a queued boosted task.
+- "sched/deadline: Do not replenish a boost from cleared parameters" is
+  in the first series. It keeps the refill from looping on the
+  parameters of a donor that left the class.
+
+The Sashiko AI review of this series found this.
+
+Fixes: feff2e65efd8 ("sched/deadline: Unthrottle PI boosted threads while enqueuing")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/sched/deadline.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 26b02ae8683a..c88cac6bc5fe 100644
+index ac96885796bd..e137eb7efa1f 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2321,6 +2321,14 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
- 	if (dl_server(dl_se))
- 		goto no_task;
+@@ -1364,10 +1364,13 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
+ 	}
  
-+	/*
-+	 * The task woke up, or came back into the class, while this handler
-+	 * waited for the rq lock. Leave it alone, even if it is dying: its
-+	 * last dequeue needs its parameters to remove its bandwidth.
-+	 */
-+	if (dl_task(p) && !dl_se->dl_non_contending)
-+		goto unlock;
-+
- 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
- 		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+ 	/*
+-	 * The task might have been boosted by someone else and might be in the
+-	 * boosting/deboosting path, its not throttled.
++	 * A boost overrides the throttle. enqueue_task_dl() lifts it when the
++	 * boost enqueues the task, or when the task wakes up boosted. So a
++	 * queued task needs nothing here. A boost of a sleeping task does not
++	 * enqueue it, and it can end before the wakeup. Nothing would lift the
++	 * throttle then. So let a sleeping task reach the !queued case below.
+ 	 */
+-	if (is_dl_boosted(dl_se))
++	if (is_dl_boosted(dl_se) && task_on_rq_queued(p))
+ 		goto unlock;
  
+ 	/*
 -- 
 2.47.3
 
