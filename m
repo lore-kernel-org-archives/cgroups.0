@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310013;
-	b=rr8ySuz/oES9nAjmqav8+YMXjRNtjZUtyvUAO0pEPiERweJa1lm7hDce7q4yHHHsLlMV
-	 iftMblfzRmLT+IBMfGLRp6Ip13XWw9btGgKvM6P+e9W4zZ+lGvquUbo9NsH3W89Au9RFz
-	 sIZwc45vl16g+Y8Xhr4Mpzv2gL+OtVuXVQWEUb6Ou0oxBCIgnsi1pP6cPUUPY19wVTzz2
-	 vmI4uO/a4+E0TX8A/2hf8VpitbVIhDqKm0d4RbVQdVOiiWxh9sn4brUbts+iBXg4fayPH
-	 ux5fcCCGEt/n/2znjp7S1iaLTbMNYW8r4TNg1AkDpKP9IpnQ76BMMRiyHv1OWJ6AqyQ==
+	t=1796310234;
+	b=oF7LqvV63WXOI0iYySdFFWjmzE/k3Cf/av/Th86VYWvTon2VqV0P7QMJbMHA6Xxke4Er
+	 5ddUE6m9HrcJVwWYzjYDpL0VNfm6rlF8ofEtD0uebQxYb+0W0KDkVLumfLFtwbXgbF+NE
+	 0LdbyirUg8qGKeSg7CWCYimXiucU5C4FXXBmAnygYH4Zd9zIKy0zwgJ16vBLiVzI67Wa7
+	 TU7VwSjbeWLpnY4gBfK00Dv7qDaLE/dRzbhSYtHpJyD/yZd5u8IVOpTEslB/lSqj4AOGv
+	 Q9yDMSZPVvsaZtoIqJCfR5AqKrjT318c1Orfa2yB2g8sUOVe3MYhUQ5Qb7ykIOfG8xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310013;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6wFdlyVqFNM8gkIGcKSuRr/mYWuP0P3k3/3NbzTDhgk=;
-	b=KDQ81vadrUZypNlCsCXA2oas1K+UFPllELRVLTZsalxaY5ddCPQtVcpjyvBagKpVAGRm
-	 EMYkgDSTTZMoKtl4AVEjhvXRH8JyNk8FCnKRsK+Aln5qDlQ2lDqR9goMCE1axzhey+ItO
-	 hbx4D78ZsOe0tjH1LH/+qQ7nzTLA4P/4awykd7pW5yPsiVQT5xYg3L9I+8z12NaiFhcQW
-	 I/OE8ujinCpDbeb9Tth56LCEqIZ20B6ixpZRe705NYzIVHDPhG8x31eJMDOBqfXcxoLQg
-	 VcsQ8VRlvxKozkJ4ewrmoVacNUty+EwCkDmcyoV1o/+0Z9T3aaWoQEt6ST6wnwGDb9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310234;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Zk2Sp7BGrxxzWlS3dkvQnaBWlW36q6T0kfRseV4Y5wc=;
+	b=Dl2VnDlaDKPGCxxFzZE6iVbmyuSvz9jsJd91ucFFpt46eyVfQF7g/AhkoQ6JkLEt8cgq
+	 WxcsPYOuSSmn3w052wqm5g9xEjmJDohApM1qVlaGHwUfUjR50uozdZ4lfvKGdepHBN7Vf
+	 IlcLJn+QmX7uejXDIwlz1+dyUSaw+c4xRIjJauVnVXhRpgX9IbY+RG0F9UzI101Rd4mAE
+	 e71LCYvhEYjU4ROL5BzrvdF7J6Y9TmxSxFBppZEEqrQsunBkomuspZWT38zZAtR+0iizu
+	 SPLs4vrIaUHUrFFoDkx45ohWFlaVmtNbKXBY/u7h+cm6t+Bhe71LN2pNZP7Ie6yiEhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KfCp5iKe;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RxxFyu32;
+	arc=none smtp.remote-ip=91.218.175.52
+Received: from mta0.migadu.com (out-52.mta0.migadu.com [91.218.175.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EBC606AC78;
-	Thu,  3 Dec 2026 15:00:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EBC606AC78
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D6D606A32C
+	for <cgroups@vger.kernel.org>; Thu,  3 Dec 2026 15:03:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D6D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KfCp5iKe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796310011;
-	bh=6wFdlyVqFNM8gkIGcKSuRr/mYWuP0P3k3/3NbzTDhgk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=KfCp5iKejv7nGyQ8qJ8xY0wdvUmTdlz1+qydm5oDgqKaEiIqW6Th3II13OOeUh99O
-	 BkDrQQJip082SEhn0ApUCk9VS6wMlWBVK7DYeZNeaAifZopApZPhWmCPRg7b75HrNo
-	 fqliy3c/LMYX9F5RY7uTR1IBvkE+c8E6SuiOKstPXbAnmeSf+NqBW+TGlC4HmKOdcz
-	 iG2j1tc5RrM/mYDDDDs/05baaQf2CobN9yCsdc7HFXd+yPQFtxRnn767DAQ0ihKclA
-	 02fEXmEQIqOd1oFIPkkQwUXG2+QjieMT0h0zFVno70iRaK6vZUk0i8O7ullZpT+sxx
-	 DWpFoBL9JmmoA==
-Received: from thinkos.internal.efficios.com (unknown [IPv6:2605:8d80:7180:6739:ac39:5d4:4093:61c6])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHqG10PHzZlP;
-	Thu, 03 Dec 2026 10:00:10 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RxxFyu32
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ryo0wRf1Yo4K9VFON99j/cgTJxb/s7myVFAjFTxty3M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796310232; v=1; x=1796915032;
+ b=RxxFyu32rODwgeLubkr8nFW7TZEi9FcooH5qyb5NU673AdJ55QbhCeYzItHn5fAz+HmSirQM
+ j91SIuwjkdFoBZfUx+N8Acov7DBlrhtnVA6bHZHUv1w7yCx9A//q2QaGkxt0R8A3P6/+hTN6unZ
+ QtWf5790BNgBNMQAJfKF3Zog=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0d6b2b13f40601e3;
+	Thu, 03 Dec 2026 15:03:52 +0000
+X-Mizu-Trace-ID: 0d6b2b13f40601e3
+X-Migadu-Flow: FLOW_OUT
+From: Tao Cui <cui.tao@linux.dev>
+To: tj@kernel.org,
+	josef@toxicopanda.com,
+	axboe@kernel.dk,
+	ast@kernel.org,
+	alexei.starovoitov@gmail.com
+Cc: cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
+	bpf@vger.kernel.org,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	daniel@iogearbox.net,
 	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v14 39/39] selftests/sched: Share the helpers of the deadline tests
-Date: Thu,  3 Dec 2026 09:58:53 -0500
-Message-ID: <8a85f390f8ec3ca87530f24e5f6da6d475f428b4.1796296314.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+	cui.tao@linux.dev,
+	cuitao@kylinos.cn,
+	ameryhung@gmail.com
+Subject: [PATCH v15 0/4] blk-iocost: BPF struct_ops cost model
+Date: Thu,  3 Dec 2026 23:03:34 +0800
+Message-ID: <20261203150338.2625598-1-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -101,478 +78,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-deadline_bw_test, deadline_rebuild_test and deadline_switch_test each
-have a copy of the same helpers. Move these to deadline_util.h:
-- now_ns(), thread_time_ns() and sleep_ns();
-- report();
-- read_file(), write_file() and enter().
+From: Tao Cui <cuitao@kylinos.cn>
 
-deadline_rebuild_test uses thread_time_ns() in place of its own
-cpu_time_ns(). The helpers that differ from one test to the other stay
-in each test. The Makefile adds the header to LOCAL_HDRS, so that
-lib.mk rebuilds the tests when the header changes.
+This series lets a BPF program take over the cost model of one
+device. The BPF model provides calc_cost() for charged IOs plus two
+transfer coefficients for the completion-time sizing, io.cost.model
+selects between the attached model and the builtin one, and enabling
+and disabling the controller stays with io.cost.qos.
 
-The Sashiko AI review of this series asked for this. No case changes.
+The builtin model is a linear formula derived from a handful of device
+parameters, and the right formula is device specific. A BPF model can
+be adapted to the device and updated without rebuilding the kernel.
 
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- .../testing/selftests/sched/deadline/Makefile |   2 +
- .../sched/deadline/deadline_bw_test.c         |  86 +-------------
- .../sched/deadline/deadline_rebuild_test.c    |  94 +---------------
- .../sched/deadline/deadline_switch_test.c     |  36 +-----
- .../selftests/sched/deadline/deadline_util.h  | 106 ++++++++++++++++++
- 5 files changed, 116 insertions(+), 208 deletions(-)
- create mode 100644 tools/testing/selftests/sched/deadline/deadline_util.h
+The series is based on next-20261201.
 
-diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/selftests/sched/deadline/Makefile
-index 15f1e96a21e6..a81aa97c6cc6 100644
---- a/tools/testing/selftests/sched/deadline/Makefile
-+++ b/tools/testing/selftests/sched/deadline/Makefile
-@@ -5,4 +5,6 @@ LDLIBS += -lpthread
- 
- TEST_GEN_PROGS := deadline_switch_test deadline_rebuild_test deadline_bw_test
- 
-+LOCAL_HDRS += deadline_util.h
-+
- include ../../lib.mk
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index 90f2f19bfb72..8313f5f31953 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -94,6 +94,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- /* The threads of probe() and hold() do nothing: a small stack will do. */
- #define THREAD_STACK	(64 * 1024 > PTHREAD_STACK_MIN ? 64 * 1024 : PTHREAD_STACK_MIN)
- 
-@@ -124,34 +126,6 @@ static int top_cpu(int n)
- 	return online[ncpus - n];
- }
- 
--/*
-- * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-- * clocks are always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void spin_ns(uint64_t ns)
- {
- 	uint64_t end = thread_time_ns() + ns;
-@@ -305,52 +279,6 @@ static int set_other(pid_t tid)
- 	return syscall(SYS_sched_setattr, tid, &attr, 0) ? -errno : 0;
- }
- 
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Return whether @list, words separated by blanks, holds the word @w. */
- static int has_word(const char *list, const char *w)
- {
-@@ -12525,16 +12453,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- /* sched_setaffinity() against sched_setattr(), with no P */
- 
- /*
-diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-index 735c3c65e156..e0ec2a559632 100644
---- a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-@@ -52,6 +52,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -87,26 +89,6 @@ static int set_other(pid_t pid)
- 	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
- }
- 
--/*
-- * Return the CLOCK_MONOTONIC time in ns. clock_gettime() cannot fail: the
-- * clock is always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void reap(pid_t pid)
- {
- 	int status;
-@@ -125,52 +107,6 @@ static void reap(pid_t pid)
- 	}
- }
- 
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Make @cg a partition root of CPU @cpu alone. Return 0, or -1 on error. */
- static int make_partition(const char *cg, int cpu)
- {
-@@ -207,18 +143,6 @@ static void remove_partition(const char *cg)
- 	}
- }
- 
--/*
-- * Return the CPU time of the calling thread in ns. clock_gettime() cannot
-- * fail: the clock is always supported, and the pointer is valid.
-- */
--static uint64_t cpu_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- enum depart { DIES, SWITCHED_OUT };
- 
- /* Kill the calling child if the test exits, so that no deadline task stays. */
-@@ -250,8 +174,8 @@ static pid_t departing(const char *cg, enum depart how, int fd[2])
- 			_exit(2);
- 		if (set_deadline(0, 400 * NSEC_PER_MSEC))
- 			_exit(3);
--		t0 = cpu_time_ns();
--		while (cpu_time_ns() - t0 < 380 * NSEC_PER_MSEC)
-+		t0 = thread_time_ns();
-+		while (thread_time_ns() - t0 < 380 * NSEC_PER_MSEC)
- 			;
- 		if (how == DIES)
- 			_exit(0);
-@@ -531,16 +455,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
- {
- 	char buf[256], path[PATH_MAX + 32];
-diff --git a/tools/testing/selftests/sched/deadline/deadline_switch_test.c b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-index 40c7c6bafc2b..a544bee5af5a 100644
---- a/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-@@ -51,6 +51,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -70,22 +72,6 @@ struct shared {
- 	uint64_t sleeps;	/* sleeps begun */
- };
- 
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void sleep_until(uint64_t t)
- {
- 	struct timespec ts = { .tv_sec = t / NSEC_PER_SEC, .tv_nsec = t % NSEC_PER_SEC };
-@@ -518,14 +504,6 @@ static sem_t owner_locked, owner_go;
- static pid_t owner_tid;
- static int owner_ms;		/* the owner's CPU time in its first period */
- 
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- /*
-  * Wait on @s for at most @ms, retrying on signals. Return 0, or -1 on a
-  * timeout or an error.
-@@ -1081,16 +1059,6 @@ static int test_sysrq_running_owner(int normalized)
- 	return ret;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
- {
- 	int ret;
-diff --git a/tools/testing/selftests/sched/deadline/deadline_util.h b/tools/testing/selftests/sched/deadline/deadline_util.h
-new file mode 100644
-index 000000000000..489233a32cbd
---- /dev/null
-+++ b/tools/testing/selftests/sched/deadline/deadline_util.h
-@@ -0,0 +1,106 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Helpers that the deadline selftests share. */
-+#ifndef DEADLINE_UTIL_H
-+#define DEADLINE_UTIL_H
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/types.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../../kselftest.h"
-+
-+#ifndef NSEC_PER_SEC
-+#define NSEC_PER_SEC	1000000000ULL
-+#endif
-+
-+/*
-+ * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-+ * clocks are always supported, and the pointer is valid.
-+ */
-+static inline uint64_t now_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+static inline uint64_t thread_time_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+static inline void sleep_ns(uint64_t ns)
-+{
-+	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
-+
-+	while (nanosleep(&ts, &ts) && errno == EINTR)
-+		;
-+}
-+
-+static inline void report(const char *name, int ret)
-+{
-+	if (ret == KSFT_PASS)
-+		ksft_test_result_pass("%s\n", name);
-+	else if (ret == KSFT_SKIP)
-+		ksft_test_result_skip("%s\n", name);
-+	else
-+		ksft_test_result_fail("%s\n", name);
-+}
-+
-+static inline int read_file(const char *path, char *buf, size_t len)
-+{
-+	int fd = open(path, O_RDONLY);
-+	ssize_t n;
-+
-+	if (fd < 0)
-+		return -1;
-+	do {
-+		n = read(fd, buf, len - 1);
-+	} while (n < 0 && errno == EINTR);
-+	close(fd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = 0;
-+	return 0;
-+}
-+
-+static inline int write_file(const char *dir, const char *name, const char *val)
-+{
-+	char path[PATH_MAX];
-+	int fd, err = 0;
-+	ssize_t n;
-+
-+	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
-+		return -ENAMETOOLONG;
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -errno;
-+	n = write(fd, val, strlen(val));
-+	if (n < 0)
-+		err = -errno;
-+	else if (n != (ssize_t)strlen(val))
-+		err = -EIO;
-+	if (close(fd) && !err)
-+		err = -errno;
-+	return err;
-+}
-+
-+static inline int enter(const char *cg, pid_t pid)
-+{
-+	char buf[16];
-+
-+	snprintf(buf, sizeof(buf), "%d", pid);
-+	return write_file(cg, "cgroup.procs", buf);
-+}
-+
-+#endif /* DEADLINE_UTIL_H */
--- 
-2.47.3
+Changes since v14:
+ - p1: put the three BPF fields under CONFIG_BLK_CGROUP_IOCOST_BPF
+   with stub helpers, and pass IOCOST_CALC_* flags into
+   calc_vtime_cost() instead of a bool (review from tj)
+ - p1: iocost_model_ops gains a name[] member; io.cost.model prints
+   "model=bpf name=<name>" and the docs cover the new key (review
+   from tj)
+ - p1: rework the attach/detach lifecycle: .reg() keeps the bdev
+   reference and stores the ops pointer in a private member,
+   .unreg() reaches the queue through it and drops the reference,
+   and ioc_rqos_exit() queues a work item running the usual
+   .unreg(); a NULL-link attach is rejected with -EOPNOTSUPP
+   (review from tj)
+ - p1: switching the cost model resets the per-iocg vtime state
+   accumulated under the old pricing: debts, delays and waiters are
+   dropped and vtime snaps to the activation target. An RCU grace
+   period before the reset ensures every bio priced by the outgoing
+   model is accounted for; the accounting also resets on attach and
+   on device removal, and the model write resets before freezing
+   the queue so it cannot stall behind the waiters it releases
+   (review from tj)
+ - p1: clamp a bio's completion-time payoff to vtime so that stale
+   costs from bios still in flight across a switch cannot push
+   done_vtime past vtime
+ - p2: drop the field documentation block that v14 added to the
+   iocost_ioc_tick tracepoint and return it to its v13 form (report
+   from bpf-ci)
+ - p3: mount cgroup2 in a private mount namespace, return negative
+   error codes from open_nullb_dev(), and preserve the working
+   directory across the setns() unwind (reports from sashiko and
+   bpf-ci)
+ - p3: add the upper-bound validate case, snapshot the stream
+   counters per phase so the assertions cover that phase alone, and
+   probe the tracepoint via kallsyms instead of tracefs
+ - p4: the coefficient readback under a BPF model shows only
+   "model=bpf" plus the model name, and the io.cost.model key table
+   lists name=
+
+The p1 lifecycle rework and the model-switch reset change the
+reference semantics Alexei's ack covered (the bdev handoff, the
+workfn eject, the new iocost_model_ops members and the NULL-link
+rejection); a re-review would be appreciated.
+
+Tested on next-20261201 (two qemu x86_64 VMs, rotational device):
+the builtin model collapses two sequential 4K readers to ~2 MB/s,
+switching to the attached BPF model completes the io.cost.model
+write in 0.02s and recovers immediately, and switching back
+collapses again; an overnight tidal run of 37 load cycles over 9.6h
+completed 13M+ transactions with all 37 model switches in
+0.01-0.03s and nothing in dmesg. The selftests pass (3 tests,
+0 skipped). The final tree also rebuilds cleanly from the four
+patches applied to a fresh next-20261201 tree, kernel and selftests
+alike.
+
+Link: https://lore.kernel.org/r/20261118131029.797007-1-cui.tao@linux.dev # v14
+
+Tao Cui (4):
+  blk-iocost: add BPF struct_ops cost model support
+  blk-iocost: add iocost_ioc_tick tracepoint for per-period device
+    summary
+  selftests/bpf: add iocost cost model test
+  docs: cgroup-v2: document the iocost BPF cost model attachment
+
+ Documentation/admin-guide/cgroup-v2.rst       |  56 +-
+ MAINTAINERS                                   |   1 +
+ block/Kconfig                                 |   4 +
+ block/blk-iocost.c                            | 705 ++++++++++++++-
+ include/trace/events/iocost.h                 |  43 +
+ tools/testing/selftests/bpf/config            |   2 +
+ .../selftests/bpf/prog_tests/iocost_model.c   | 1021 +++++++++++++++
+ .../selftests/bpf/progs/iocost_model.c        | 189 +++
+ tools/testing/selftests/bpf/progs/iocost_ms.c | 206 +++
+ 9 files changed, 2192 insertions(+), 35 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/iocost_model.c
+ create mode 100644 tools/testing/selftests/bpf/progs/iocost_model.c
+ create mode 100644 tools/testing/selftests/bpf/progs/iocost_ms.c
+
+--
+2.53.0
 
