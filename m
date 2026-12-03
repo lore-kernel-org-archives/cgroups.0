@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309949;
-	b=nJd/frnFLG+s7Xk242eyaRtn7qd6bTu9BF6LePH9Id9zN6OqXvPaRR14yBvjTLzxIgL2
-	 X/uMNWaBUqM7FfR9v1mHY3FMjWHLiW4O+LVBuehdLFScSWWZ/+IAJZGn5Zw/Lf4k310eH
-	 Yeos9NwXmMdm4jSLF3y0q1DHtnNgKEHtLWrxVu3Q4uIeFuDrwOe4WTjbJOp6PNBH7t90w
-	 MvQy+GbSCfM8rBukVGh6cD3Qfh0qo3vhBSV+2dI1m5Fwh54NqMRmcFz1JAmV7tuI6QGqY
-	 ZDW0IDFsHChngdEnruRkHsijcC1lvw3mQTYLc0VsTg3OErJveMcUVrv4klzcydHgupA==
+	t=1796309954;
+	b=1hJM9VqFaxzkHOln+RtepjFkEZZhboYyiXuU/2FUbEHLzT+dN6AK+IuM4+9I/hWJqGDv
+	 vyEagD0YZKBrSPo4S6tpsfTJ/EBKs1kKhIDf3is/G44ISCZ/ZtOzOcEWo1pRqy6vc72/d
+	 dFvYgFnsz4pzPZA5bhtYF7IgqTIWUrw9R/XwGIVtSQCy3sDWye4qsem/yq98prUB9tSAl
+	 GkKgM3mLV3DK90OD+wnPjRys/8RA1lFHrqcRVtNXaxlQwwUfo7Vm/b2B0uafHhPrExLmp
+	 bLryS9JME/Z1qiGeOXScp1sL3l6FjoXNVYcu/o+SvvSFPMTZFVEPKGGRpaxZQcoWK3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309954;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ng96vELL4VFUn0HJxxE6nwJXOAukoGBBRZBHeQ3x4Rw=;
-	b=DrzOkgj6WweRajb2A8VmQFBUdFCht1Y6mV0H7RWteP28LiFE+JwK2PAXtmC9AcIeFWFs
-	 2sYQiu8UDxNZeCl43+DzqWs6HIDnV70DUc8aZeKYH1KL8HMQtYL+BB9hE3ecrcUB/RWkg
-	 CilQyuJd/31UpG3mDFAQczfl/FOY/7Lmd7HYnhIKUz4k9gtL74JoetJTUb5t6XHZU2oua
-	 RGePosz0y4JvjufLYHSDI+Rcik2vgbGCKWH13Dln8vdneCP7NV31XrMqmbspx5C5NWjHJ
-	 IGB+uWNLAt6PTLLPUv5bh+XAcKjKOrXdWr1zwKRpJLh5FR2ve5qfxAhVM8HP5LGvX8A==
+	bh=OPiyCWID/b2KVQaQFKhqYznUV285f5nsCFpuf6l0Lps=;
+	b=fZlyj29lXLiELa9Wuqyxkpq2xgC8Z+au0jn5hmWaKIFhEzkHguerOll1UXciBHOyDG7l
+	 nmwN0/D7RzJ60ysoE8pELFmaKPEsthtXXv1PAmNKMtJ4m7uy2Aoh8PX3wNv8YGJ3yEqCq
+	 UEbrxvBvz4zrskqm5ibHM4Qs4/944CtHhA0e97fubyxWq7Pp4WLIQoMRS2/hBDUbSBQJp
+	 VAHe98yQ2bjB3fMvwmiVjc0MkQuYnaqOgSoAPSO2Cdtc8ozIJPZSNFlzybkXdlJKYWvD6
+	 wfqf5KeKft69Y/b+DPQPMSuZ15p3kaRCrXTUta6FbEfNmX9LuTejiMMsp6+VbM1+YWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=o7WLGnS7;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DDv3UPP8;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A57606A330;
-	Thu,  3 Dec 2026 14:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A57606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356FC60A2609;
+	Thu,  3 Dec 2026 14:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 356FC60A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=o7WLGnS7
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DDv3UPP8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796309947;
-	bh=ng96vELL4VFUn0HJxxE6nwJXOAukoGBBRZBHeQ3x4Rw=;
+	s=smtpout1; t=1796309953;
+	bh=OPiyCWID/b2KVQaQFKhqYznUV285f5nsCFpuf6l0Lps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=o7WLGnS75RYVxMDd0Pshsn5HJkWH7fMSNTVbyPTTWL9HbEyO9QWldUw+Qmed7zaVv
-	 P9+oEk7sG66Od0orz8dXLoOuOTyB28NLUEv+YvXO+w4a32M4iD3WjvyJ4C/1grkgkm
-	 RBdfgHWottovGPraSFXww0M9UCcPtiF1x0Pcp9+mFsEtKB/XnfEubl6l14XD8bdYkB
-	 HDxIjvyOMNTRjSK5KEmQbpMJIJB8HRy95YNin+93xVqR+hRIdJvHsz2qi4Cv9iEARd
-	 6ErZNVn3dBB6kNYuYxW/u742qEF0RUEDffPhxWjT8YAdLsydGTPk52vftaqA5V/qyo
-	 4l02KA0713rng==
+	b=DDv3UPP8JHSIT/ZHHSNSsoI82NLr/NMEF6roGUKAszLWbOLWgstKvAWGJdjyWuepg
+	 ZV/SISHrKFgTa8lqqwuWz2fjgOa4YzWCz8d25gFrdtQM/aVYK0FZkmL4iemglTZXag
+	 hAwNZaRgeP6y2rOV29rp29+ASI1gs51/vH7iTIEkixbi5lz/WufPSRmM8LCxIpaANM
+	 28ykThd3Fj/6ltvBpfTyoT3PI81ytU+w0t3qy1OIqFicuxa/YrX1JuSbk/XRfLX8XS
+	 IZPRTEVV89iCMmWiraw7SBLWVTV/+kH8aKTDjYpWr87Z8N2Xh7f194frqD5GbsEmA5
+	 IAiqT+pSMFZQw==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2605:8d80:7180:6739:ac39:5d4:4093:61c6])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHp14nypzZhV;
-	Thu, 03 Dec 2026 09:59:05 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jgHp75jdRzZBR;
+	Thu, 03 Dec 2026 09:59:11 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -85,9 +85,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v14 04/39] sched/deadline: Count the 0-lag time from the next period
-Date: Thu,  3 Dec 2026 09:58:18 -0500
-Message-ID: <27400b50adc86d9ac59b9493c92ffeb9931e1b65.1796296313.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v14 07/39] sched/deadline: Leave an active task alone in the inactive timer
+Date: Thu,  3 Dec 2026 09:58:21 -0500
+Message-ID: <e6990b30f82b49b806e13eb12d3f81dc3a76f50e.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
@@ -102,206 +102,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A deadline task that blocks keeps counting in running_bw until its
-0-lag time. Commit 209a0cbda7a0 ("sched/deadline: Improve the tracking
-of active utilization") added this for GRUB. A task that leaves the
-class or exits also keeps its bandwidth in total_bw until then.
-Commit 387e31300b57 ("sched/deadline: Fix the update of the
-total -deadline utilization") added that.
+inactive_task_timer() runs at the 0-lag time of a deadline task that
+blocked. A wakeup cannot cancel the timer once its handler runs. So
+task_contending() clears dl_non_contending. The comment there says that
+the handler then sees the flag clear, and leaves the active utilization
+alone.
 
-The 0-lag time is when the task, served at its bandwidth since the
-start of its period, has received the runtime it used. That is:
+But the handler first checks whether the task left the class or is
+dying. It checks dl_non_contending after that. For a dying task, this
+first branch releases total_bw and clears the parameters, even if the
+task woke up in between. switched_to_dl() cannot cancel a running
+handler either, so a task that comes back into the class and then dies
+takes the same branch.
 
-  next period - runtime * dl_period / dl_runtime
+T is a SCHED_DEADLINE task on CPU 1. It blocked before its 0-lag time,
+so dl_non_contending is set and its inactive timer is armed. The timer
+fires on CPU 0. CPU 0 is then delayed, for example by a preempted vCPU,
+and gets the rq lock of T only after T has exited:
 
-Here runtime is the runtime left. GRUB [1] has the same formula (rule 5
-of section 4.1), with the deadline in place of the next period. In
-GRUB, the deadline is always the end of the period (rules 1 and 3). For
-a constrained deadline, rule R6 of [2] puts the end of the period at
-deadline - dl_deadline + dl_period. This is what dl_next_period()
-returns.
+  CPU 0                            CPU 1
+  inactive_task_timer() runs
+    task_rq_lock(T) waits
+                                   T wakes up
+                                     task_contending():
+                                       dl_non_contending = 0
+                                       cannot cancel the timer
+                                   T exits
+                                     do_task_dead():
+                                       T->__state = TASK_DEAD
+    gets the lock
+    T is TASK_DEAD:
+      releases total_bw
+      __dl_clear_params()
+                                     __schedule()
+                                       dequeue_task_dl(T)
+                                         task_non_contending():
+                                           dl_runtime == 0, returns
 
-dl_time_to_zerolag() uses the deadline in place of the next period. The
-two are the same only for an implicit deadline. A constrained deadline
-comes dl_period - dl_deadline before the next period. So the 0-lag time
-comes that much too early.
+The last dequeue of T then leaves its bandwidth in running_bw and in
+this_bw of CPU 1. schedutil reads running_bw, so CPU 1 would keep a
+raised minimum frequency. GRUB would also reclaim less runtime there.
 
-For example, take a task with a runtime of 10ms, a deadline of 20ms and
-a period of 500ms. It runs 2ms into its period, then sleeps with 8ms
-left. dl_time_to_zerolag() puts its 0-lag time at
-20 - 8 * 500 / 10 = -380ms, before the task even blocked. Counted from
-the next period, it is 500 - 400 = 100ms.
+Fix this by leaving the task alone when it is in the class and
+dl_non_contending is clear. Its last dequeue then removes its
+bandwidth, as for any task that dies.
 
-On v7.4-rc2, this would affect a constrained task:
-- When it blocks, GRUB reclaiming would give its bandwidth to
-  SCHED_FLAG_RECLAIM tasks too early. Schedutil could lower the CPU
-  frequency too early. Deadline tasks could then miss their deadlines.
-- When it exits or leaves the class, admission control could admit
-  other tasks into a temporary overload.
-This was found by reading.
-
-Fix this by counting the 0-lag time from the next period, with
-dl_next_period(). Update the formula in
-Documentation/scheduler/sched-deadline.rst too.
-
-A task with no period yet has a deadline of 0. dl_next_period() then
-returns dl_period - dl_deadline, which is above 0 for a constrained
-deadline. Right after boot, rq_clock can still be below that value.
-Counted from that next period, the 0-lag time would be ahead. Make
-dl_time_to_zerolag() return no 0-lag time for such a task.
-
-dl_check_constrained_dl() has the same problem since
-commit df8eac8cafce ("sched/deadline: Throttle a constrained deadline
-task activated after the deadline"). It sees a deadline of 0 as passed,
-and the next period as ahead. So a task that enters the class with a
-constrained deadline right after boot would be throttled until rq_clock
-reaches dl_period - dl_deadline. Make dl_check_constrained_dl() skip a
-deadline of 0 too.
-
-This needs "sched/deadline: Fix an overflow of the 0-lag time with long
-periods", which adds dl_time_to_zerolag().
-
-A task that leaves the class and comes back after its 0-lag time
-starts a new period. "sched/deadline: Reset the deadline and the
-runtime with the parameters" does this. So a constrained task can come
-back after the early 0-lag time, before its next period. It then runs
-again before that next period. Three cases of deadline_bw_test check
-this: reenter_runnable_in_gap, reenter_asleep_in_gap and
-reenter_pi_blocked_in_gap. "selftests/sched: Test parameter changes in
-deadline_bw_test", later in this series, adds them. They fail without
-this patch and pass from it on.
-
-[1] L. Abeni, G. Lipari, A. Parri, Y. Sun, "Parallel and sequential
-    reclaiming in multicore real-time global scheduling", arXiv
-    1512.01984, 2016, https://arxiv.org/abs/1512.01984
-[2] D. Casini, L. Abeni, A. Biondi, T. Cucinotta, G. Buttazzo,
-    "Constant Bandwidth Servers with Constrained Deadlines", RTNS 2017,
-    https://retis.santannapisa.it/~a.biondi/papers/CBS_CD_RTNS17.pdf
+The Sashiko AI review of this series found this case by reading. It was
+not reproduced.
 
 Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
-Fixes: df8eac8cafce ("sched/deadline: Throttle a constrained deadline task activated after the deadline")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- Documentation/scheduler/sched-deadline.rst | 12 ++++---
- kernel/sched/deadline.c                    | 39 +++++++++++++++-------
- 2 files changed, 34 insertions(+), 17 deletions(-)
+ kernel/sched/deadline.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/scheduler/sched-deadline.rst
-index 9019b66f6a5b..3529b667c07f 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -171,12 +171,14 @@ Deadline Task Scheduling
-       The 0-lag time for a task entering the ActiveNonContending state is
-       computed as::
- 
--                        (runtime * dl_period)
--             deadline - ---------------------
--                             dl_runtime
-+                           (runtime * dl_period)
-+             next period - ---------------------
-+                                dl_runtime
- 
--      where runtime is the remaining runtime, while dl_runtime and dl_period
--      are the reservation parameters.
-+      where runtime is the remaining runtime, next period is the start of
-+      the task's next period, and dl_runtime and dl_period are the
-+      reservation parameters. When dl_deadline equals dl_period, the next
-+      period starts at the deadline.
- 
-   (b) If the task wakes up before the inactive timer fires, the task re-enters
-       the ActiveContending state and the "inactive timer" is canceled.
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index a12b26b94642..a02975eb91f6 100644
+index 26b02ae8683a..c88cac6bc5fe 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -375,20 +375,24 @@ static void dl_change_utilization(struct task_struct *p, u64 new_bw)
- 	dl_rq_change_utilization(task_rq(p), &p->dl, new_bw);
- }
+@@ -2321,6 +2321,14 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 	if (dl_server(dl_se))
+ 		goto no_task;
  
-+static inline u64 dl_next_period(struct sched_dl_entity *dl_se);
- static void __dl_clear_params(struct sched_dl_entity *dl_se);
- 
- /*
-  * Return the time from now to the 0-lag time of @dl_se, or a negative
-  * value if the 0-lag time has passed.
-  *
-- * The 0-lag time is when a task running at its reserved bandwidth would
-- * use up the runtime it has left:
-+ * The 0-lag time is when the task, served at its reserved bandwidth
-+ * since the start of its period, has received the runtime it used. From
-+ * there to the next period, the bandwidth gives exactly the runtime left:
-  *
-- *   0-lag = deadline - runtime * dl_period / dl_runtime
-+ *   0-lag = next period - runtime * dl_period / dl_runtime
-  *
-  * Example: 30ms every 100ms, blocking 10ms into its period with 20ms
-- * left. 0-lag = 100 - 20 * 100 / 30 = 33ms. From there to the deadline,
-- * 30% of the CPU is exactly the 20ms left.
-+ * left. 0-lag = 100 - 20 * 100 / 30 = 33ms.
-+ *
-+ * Do not count from the deadline. A constrained deadline comes before
-+ * the next period, so the 0-lag time would come too early.
-  *
-  * The product can overflow 64 bits, so mul_u64_u64_div_u64() multiplies
-  * on 128 bits. Its quotient must still fit: on x86-64 it traps
-@@ -400,12 +404,16 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se);
-  */
- static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
- {
--	/* Time to the deadline. Negative if the deadline has passed. */
--	s64 left = dl_se->deadline - rq_clock(rq);
-+	/* Time to the next period. Negative if it has started. */
-+	s64 left = dl_next_period(dl_se) - rq_clock(rq);
-+
-+	/* A task with no period yet has received nothing: no 0-lag time. */
-+	if (!dl_se->deadline)
-+		return -1;
- 
- 	if (dl_se->runtime < 0) {
- 		/*
--		 * Overrun: the 0-lag time is after the deadline, by the time
-+		 * Overrun: the 0-lag time is after the next period, by the time
- 		 * needed to pay the overrun back at the reserved bandwidth.
- 		 */
- 		u64 overrun = -dl_se->runtime;
-@@ -426,8 +434,8 @@ static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
- 	}
- 
- 	/*
--	 * Runtime left: the 0-lag time is before the deadline. It has
--	 * passed if the deadline has.
-+	 * Runtime left: the 0-lag time is before the next period. It has
-+	 * passed if the next period has started.
- 	 */
- 	if (left < 0)
- 		return -1;
-@@ -435,7 +443,7 @@ static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
- 	/*
- 	 * runtime * dl_period / dl_runtime > left: the 0-lag time has
- 	 * passed. The runtime left is more than the bandwidth gives until
--	 * the deadline, as a wakeup would find with dl_entity_overflow().
-+	 * the next period.
- 	 */
- 	if (dl_se->runtime > mul_u64_u64_div_u64(left, dl_se->dl_runtime,
- 						 dl_se->dl_period)) {
-@@ -1468,7 +1476,14 @@ static inline void dl_check_constrained_dl(struct sched_dl_entity *dl_se)
- {
- 	struct rq *rq = rq_of_dl_se(dl_se);
- 
--	if (dl_time_before(dl_se->deadline, rq_clock(rq)) &&
 +	/*
-+	 * A deadline of 0 means the task has no period yet: this enqueue
-+	 * starts one. Skip it, or the check below would see a deadline in
-+	 * the past. While rq_clock is still below dl_period - dl_deadline
-+	 * (right after boot), it would then throttle the task until a next
-+	 * period computed from that 0.
++	 * The task woke up, or came back into the class, while this handler
++	 * waited for the rq lock. Leave it alone, even if it is dying: its
++	 * last dequeue needs its parameters to remove its bandwidth.
 +	 */
-+	if (dl_se->deadline && dl_time_before(dl_se->deadline, rq_clock(rq)) &&
- 	    dl_time_before(rq_clock(rq), dl_next_period(dl_se))) {
- 		if (unlikely(is_dl_boosted(dl_se) || !start_dl_timer(dl_se)))
- 			return;
++	if (dl_task(p) && !dl_se->dl_non_contending)
++		goto unlock;
++
+ 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+ 		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+ 
 -- 
 2.47.3
 
