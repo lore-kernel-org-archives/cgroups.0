@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796317404;
-	b=p3iu9t5nRXUN+t1BShYAWD+N4OZqiWx9nJSNlpO4P5GFHZRbvgQNn0PyqrIuKFZwPL4I
-	 rKIH6rS4jXCB1ssejyYjVv6IX71T/ARbf181/A7fK7Go8GaIqJqvHtgo0+nodr9RE7XHo
-	 7xhdAd8Xj/AMN/5LWF+f9IfmaC6CQMUSo1Zc5EncAJTctYPdVXVvsLUYrLf7nTB0O1i0h
-	 khj/GG3bCVrTy584pYB6cZ9bqYL4Q+OuarPzaYLtZxZJxeFAU1jYQTT34vx0rtmU2Ib/+
-	 eCC07xROEfx7mSirzXUw/uBjo+OtsaGiD25kGjFZaOS7dme4EjRPhgQ3gqdC5x+1wKA==
+	t=1796317405;
+	b=SnrqUOY3TDGXpuTj1JV1eLNzYg3IFEfyvlD68ge+fgbVOvMha6qQJBuZSrHdegz6fXjo
+	 Zta6ndV8GDyNAPHmYLUPx7iTU0hb4ANWVQh0TCUGi1Yh/7imZdG4eRwjksVmhv5C5uMi0
+	 jW1zCT5CZaC6gFVTQG1VOisE6CuGUS7E14C7g1xedU+voV77omV8Dvx5B6wNTT9TMCLAD
+	 G0HiyRu4aC00zZ5spGOp7IxWkRGc+477eFYzj0GxU6dVhU6PxDkYE+KzroYKCrI7vFWsU
+	 CnOItUaHpfx3SMrNTlJGJYSDYe/ddNABhsjAuKm/1rFiqPhAVzFa80AIc0IbRT3X+0w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317405;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VvKhkwThNIQmPbefrhYn7JcJA2SNNd0JfPYvHyZTspc=;
-	b=xTmCAItCMBD3S08kbpTyTI4pII8V/MtQRVmesY+SrszYDSuBUNyjnXhebDzEzVsXW4j7
-	 wapDjsCaNLXIZ53wXyszVFMVS5kC2oDxknZli2QtPB1/T3l9GJ1T6KikPRiSLoou9fi+Q
-	 1sqnxeMukH6Tcw3H62Go+XkWHtO1OQJdvEHC0StgP5KNcQcT0oTSHyejpLvDVKmRCQMO1
-	 or91w5B+ZOA3XWq0Xxa3cV/8BzrzqFgde1xXx+1ogJnjPUJ0FeDUVkJ1GwRnpdiNY9wfo
-	 1rTBlHmznxAzRE3tz/wRWauek0X76fl7dnfak09XR04n+Pqq6NF9IN0wCccEjuKJAEw==
+	bh=1TGHrACXRJ203r0vafcFROhADwvYPcATEa0mE2Zt5Rs=;
+	b=bcW1w6yoAXDP4V7LuaPjdNyT4nU7QrwyDI/nPe5LtLrZx64pIDGMzfgpWpQET7IBBL4Q
+	 dFQiaH7joY83VLyAE/DPBwyBopcRB946JXoql4DFfstJJHsjaAWjR1067Y0Hmb32uH6rH
+	 vbAYefHGF9FshABRpBB8vgR6KglSmSKBGN3u3HJKjFQMNMRUUcB4YN9X3Bi0K7Ylgbscg
+	 QniJzZsRYMOM3yJQyFu0nN8EOQ7rfBwU9tLQzNnskB1S92TOR0kI78jWz+Qqnxa453H6r
+	 KZCTwuWKV+zqwBn8KAGXd0FfpU2r/tK5rId+A/dCGqDxvsRdhBl1z/WIOP7SaLGaLwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKiesrgn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NImf5t8r;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E3606A337;
-	Thu,  3 Dec 2026 17:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A923606A336;
+	Thu,  3 Dec 2026 17:03:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKiesrgn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NImf5t8r
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796317403;
-	b=uGDO1tj+P5vy7x/LoGCtFQ9BaUeGCNsffhg8msSsFiXf1CCJLP1BBqvjiZeAlSxxVDZs
-	 N/bE8gWisDtF5EbK9gwwRCINlCUpyzIjUCwqIhiynJliJhPUe4wT+2KksLI9Vo5voSuBI
-	 g17bk2AQwCvrPsLtkXEtDo2vVZFlb0qaCOehTC7Lu8vWYeXkED98ybnADIq3fYRynQdzx
-	 wbU6acy5g0P8tg4ahhMG82BrCIRdWklwDec2vik68M0aos3m82XesbQP4dMmTrLBho2i6
-	 Dn5EolGyZ3WblI/txarXo+4Yf6O8ZsakGT6V+RU5zP911nhtGqNs3WjemPyG//YUsZg==
+	t=1796317404;
+	b=ZxLRBVO5BJ7f6bhQo0EbIT/p7us1x5R65pd7ldZR1GS04KVcZUS1nzlfJkJNsvb1unaq
+	 6trlVuNTO1SPDaal+GJAGRkgqlD+4nYLEMHRwSUgkMfBodVgq/IOys4aagIhb6r9zLArQ
+	 fIGQ7Gy8ENdGKDGHnI2hQdtLxNjvJoRV/jAOptJAQH5kWJIlCdxGsSHAUW36D4AgxebiI
+	 yogBQmINhcbCQL/wekXN3BvxC/MCi26WBiau9g5OyN58/yYmm0o/im3NU9p9Xi5VfVyFD
+	 EIl9l2HcQRCh+bGyrZ1QHGkwz95gde2iUwMZI8cDjW1EX0R/jGOqjuOtIWDBjiChSig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796317403;
+	c=relaxed/relaxed; t=1796317404;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VvKhkwThNIQmPbefrhYn7JcJA2SNNd0JfPYvHyZTspc=;
-	b=X8lQOOZPn7aEyUJfWp5uzNxNHoxXJz/FV+wMuBNszodw4LX6pygVO/mB6HiVlzrc9VCv
-	 sfwRD11vkzRL2KfMALEq/5L2U+M2rXyoQ1YMViMhfX6ZNkKsJcNdwNAgNUgEe0+q8sI47
-	 V2sN1DFXiFlthDN/z90Emv2wIBwzt1WMPPZnejpInr/mutIWLfszw2vHSG/R/4ezKBRBg
-	 Aq3xUavL5PzhQllAtmODM+l9QKG7lU1Mbji3vvUqfbkcKC+B1JWGBxHSMFu1reyuqTahE
-	 NPw4WN1O1HeIJoETahGIbCCLt/7xqP8eMuVmQjGo+vR/MLnNDGFEpK2bnexo6HQ/alg==
+	bh=1TGHrACXRJ203r0vafcFROhADwvYPcATEa0mE2Zt5Rs=;
+	b=f7T4spoQc7xvVLABNc3QZH4q/4AAZKBWlwOKeLzQ26rP0PnWO4CEeVElQFTS8E6jVWTK
+	 EX2NTgVpBQdPvwdEoRTpO5Ko5lpjhFxh/ERi/8i7QaX7pZCT8epBkgxZ1YPzgBijo0tnz
+	 Fzgy0AmYGRW+2UsY0x3yZIXGsnMW4waGl4uRxgMNL+q1ZbWEFuRXJMheFWklZXdlIY1eV
+	 APdg08XCTmhfgCUWEisQY63T+KEHrwwwT2NlEsRch8A/6wOa6crVP/3/K9uNXPq/fbqmm
+	 xINn+10xlkCKmth39q9A9CBS92g2XuIYNv0Lal5klJj+/hkVjJGs0eeTT5j5TqxTMTQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A3E211F008A0;
-	Thu,  3 Dec 2026 17:03:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B84E01F0089F;
+	Thu,  3 Dec 2026 17:03:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796317403;
-	bh=VvKhkwThNIQmPbefrhYn7JcJA2SNNd0JfPYvHyZTspc=;
+	s=k20260515; t=1796317404;
+	bh=1TGHrACXRJ203r0vafcFROhADwvYPcATEa0mE2Zt5Rs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SKiesrgn3QL/bhzXq9RL9PepxP3ZhKP3Lz5L72t5Attcq1gkfDRWpZk0h8rjuooxE
-	 FSiXMSx3bMNumkdCYrBgp0XHGGUSeRuwR8oXrF2twD+BEDPpZs2vIq3T/rwBb6+WQo
-	 YTmmZ8j3GF+M1rcQ7RKJH9v+sLi0DbLUAFihfBfIKcEr6TOz6sYKzvk4ND21um/2Mh
-	 trpTjQkvulGxx64JiHTG1ucKisg+Yod9Jy1gU9H9I11GxdgfvbhiAOcoTWxyajmXsM
-	 Jf/RXoywNfOaF3hHGmpc84mWQ7+4pnPhJV6DsK7h5KkfY0sfAUhqlkeVkMaqFF6e9W
-	 /ti2qfX06n0iQ==
+	b=NImf5t8r+FBgbVc4OkknKey58eY+tvUObmrIFoHrCPPZG6gV1Uf+CBxGu28EEKFnT
+	 RX8fzN3Mhqeg9SXY7UIQUSvnvhWzlSXXudVlyNuLFKKcPIxaf6s9EDkcPSTw/8Epfs
+	 ufbjN/fdVfe0T+isnTQVi5DF4STUG+pVySKF8F0xrIbRkNO0ERAH9NsMaJqoQbt3g1
+	 EO0R7mHiz2VAAJtyORyxbWqf47mMq9sfiM7BHADWpr5sUQQe4YwhSjVRduKn6K0MbT
+	 GPeI13ID+WFANKRaUYC/3JpLbfMNoCK4fONbTIrGWNoTiC+gLzmUf/B4AW4a6z2lfm
+	 YCy0kVbUGzlWQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E3364FA57;
+	by lkml.kernel.org (Postfix) with ESMTP id 8757F4FA5B;
 	Thu,  3 Dec 2026 17:02:51 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Fri, 04 Dec 2026 01:02:39 +0800
-Subject: [PATCH v8 08/19] mm/mglru: make folio lru referenced times count a
- generic API
+Date: Fri, 04 Dec 2026 01:02:40 +0800
+Subject: [PATCH v8 09/19] mm/mglru: move add/del LRU size accounting out of
+ lru_gen_update_size()
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-mglru-fg-v8-8-64f81c876c15@tencent.com>
+Message-Id: <20261204-mglru-fg-v8-9-64f81c876c15@tencent.com>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
 In-Reply-To: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
 To: linux-mm@kvack.org
@@ -118,11 +118,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796317366; l=4891;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796317366; l=3393;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=V6t52G4V/1cbnWbdWFBtRHfNjAb2pp3dsj2eCcCCAIE=;
- b=r6zAm3tIsG6w9C/ELV7Qn0OpaQjl0eABgvJTqBiTwo7XZBGXLAhQvk78zZJmP+xJ1oxhkP11b
- bZHDocQZTa1C0vgnzv/KVwtH61JvR1AdY6nXFaTJgcwRMDZTTaTG23h
+ bh=ZkjnWDstrPoJ5wCKwup+U28KC9KXMquq9C2rFRog23M=;
+ b=n+cuMtZCdT6pkKWiYksdcZZaUl5sDGyXddDbhcmpQKntQRacx5vwXe/z/+XdtJXKsM1sF7C1u
+ 0QM6jI/dDbeCvhBNXbWNvhRbjzeSKmYSjM8lfZ4dP2cqf399dDB7fRz
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -133,20 +133,15 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-Pure code shuffle, no behavior change.
+Pure code shuffle, no behavior change.  lru_gen_update_size() now only
+updates the per-generation counters plus the promotion move; the
+addition and deletion active/inactive accounting move to
+lru_gen_add_folio() and lru_gen_del_folio(), which know the generation
+and can apply the active-window test directly.
 
-Make the folio LRU refs helpers available regardless of CONFIG_LRU_GEN.
-Without MGLRU the extra bits are never set, so they are inert. Move the
-lru_gen_* helpers into the CONFIG_LRU_GEN section.  This prepares for
-unifying the API for checking folio referenced and workingset status.
-
-folio_migrate_lru_refs() now migrates the complete refs count,
-including PG_workingset (bit 1 of the encoding), bitwise identical to
-the direct copy dropped from folio_migrate_flags().
-
-lru_set_refs_flags() skips the nonexistent mask bits when
-LRU_REFS_WIDTH collapses to 0, preserving the two independent flags for
-!CONFIG_LRU_GEN builds.
+The unevictable case is untouched: unevictable folios never enter
+lru_gen_add_folio() and keep being accounted by lruvec_add_folio() as
+before.
 
 Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
@@ -155,122 +150,77 @@ Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
 Tested-by: Tianyi Chen <hi@tychen.cc>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/mm_inline.h | 55 ++++++++++++++++++++++++-----------------------
- mm/migrate.c              |  2 --
- 2 files changed, 28 insertions(+), 29 deletions(-)
+ include/linux/mm_inline.h | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 3cdad5765b58..1749cbddf125 100644
+index 1749cbddf125..e88229aeb641 100644
 --- a/include/linux/mm_inline.h
 +++ b/include/linux/mm_inline.h
-@@ -206,6 +206,12 @@ static inline int lru_get_gen_flags(unsigned long flags)
- 	return gen;
- }
+@@ -344,21 +344,9 @@ static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *foli
+ 	if (new_gen >= 0)
+ 		atomic_long_add(delta, &lrugen->nr_pages[new_gen][type][zone]);
  
-+static inline int folio_lru_gen(const struct folio *folio)
-+{
-+	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-+}
-+#endif
+-	/* addition */
+-	if (old_gen < 0) {
+-		if (lru_gen_is_active(lruvec, new_gen))
+-			lru += LRU_ACTIVE;
+-		__update_lru_size(lruvec, lru, zone, delta);
++	/* return now if not a promotion */
++	if (old_gen < 0 || new_gen < 0)
+ 		return;
+-	}
+-
+-	/* deletion */
+-	if (new_gen < 0) {
+-		if (lru_gen_is_active(lruvec, old_gen))
+-			lru += LRU_ACTIVE;
+-		__update_lru_size(lruvec, lru, zone, -delta);
+-		return;
+-	}
+ 
+ 	/* promotion */
+ 	if (!lru_gen_is_active(lruvec, old_gen) && lru_gen_is_active(lruvec, new_gen)) {
+@@ -416,6 +404,8 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
+ 	int gen = folio_lru_gen(folio);
+ 	int type = folio_is_file_lru(folio);
+ 	int zone = folio_zonenum(folio);
++	int delta = folio_nr_pages(folio);
++	enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+ 
+ 	BUILD_BUG_ON(BIT(LRU_GEN_WIDTH - 1) != MAX_NR_GENS);
+@@ -433,6 +423,10 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
+ 	set_mask_bits(folio_flags(folio, 0), LRU_GEN_MASK | BIT(PG_active), flags);
+ 
+ 	lru_gen_update_size(lruvec, folio, -1, gen);
++	if (lru_gen_is_active(lruvec, gen))
++		lru += LRU_ACTIVE;
++	__update_lru_size(lruvec, lru, zone, delta);
 +
- /**
-  * lru_set_refs_flags - Set the LRU referenced count to folio flags.
-  * @flags: pointer to the folio flags
-@@ -228,7 +234,8 @@ static inline void lru_set_refs_flags(unsigned long *flags, unsigned int refs)
- 		*flags |= BIT(PG_referenced);
- 	if (refs & BIT(1))
- 		*flags |= BIT(PG_workingset);
--	*flags |= ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
-+	if (LRU_REFS_WIDTH)
-+		*flags |= ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
- }
- 
- /**
-@@ -274,13 +281,31 @@ static inline void folio_set_lru_refs(struct folio *folio, unsigned int refs)
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- }
- 
-+#ifdef CONFIG_LRU_GEN
- void folio_inc_lru_refs(struct folio *folio, unsigned int flags);
-+#else
-+static inline void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
-+{
-+	/* Should not be called with !CONFIG_LRU_GEN */
-+	WARN_ON_ONCE(1);
-+}
-+#endif
- 
--static inline int folio_lru_gen(const struct folio *folio)
-+/**
-+ * folio_migrate_lru_refs - copy the reference state to a new folio
-+ * @new: the destination folio
-+ * @old: the source folio
-+ *
-+ * Transfer the reference state to @new during migration: the MGLRU
-+ * refs count, or PG_referenced and PG_workingset (bits 0-1 of the
-+ * encoding) for the active/inactive LRU.
-+ */
-+static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
+ 	/* for folio_rotate_reclaimable() */
+ 	if (tail)
+ 		list_add_tail(&folio->lru, &lrugen->folios[gen][type][zone]);
+@@ -446,6 +440,9 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
  {
--	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-+	folio_set_lru_refs(new, folio_lru_refs(old));
- }
+ 	unsigned long flags;
+ 	int gen = folio_lru_gen(folio);
++	int zone = folio_zonenum(folio);
++	int delta = folio_nr_pages(folio);
++	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
  
-+#ifdef CONFIG_LRU_GEN
- static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
- {
- 	unsigned long min_seq = READ_ONCE(lruvec->lrugen.min_seq[type]);
-@@ -438,20 +463,6 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
+ 	if (gen < 0)
+ 		return false;
+@@ -459,6 +456,9 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
+ 	gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
+ 
+ 	lru_gen_update_size(lruvec, folio, gen, -1);
++	if (lru_gen_is_active(lruvec, gen))
++		lru += LRU_ACTIVE;
++	__update_lru_size(lruvec, lru, zone, -delta);
+ 	list_del(&folio->lru);
  
  	return true;
- }
--
--/**
-- * folio_migrate_lru_refs - copy the reference state to a new folio
-- * @new: the destination folio
-- * @old: the source folio
-- *
-- * Transfer the reference state to @new during migration: the MGLRU
-- * refs count, including PG_referenced, or just PG_referenced for the
-- * active/inactive LRU.
-- */
--static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
--{
--	folio_set_lru_refs(new, folio_lru_refs(old));
--}
- #else /* !CONFIG_LRU_GEN */
- 
- static inline bool lru_gen_enabled(void)
-@@ -480,16 +491,6 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
- {
- 	return false;
- }
--
--static inline void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
--{
--}
--
--static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
--{
--	if (folio_test_referenced(old))
--		folio_set_referenced(new);
--}
- #endif /* CONFIG_LRU_GEN */
- 
- static __always_inline
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 96b66a272379..f59dd50b3f22 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -807,8 +807,6 @@ void folio_migrate_flags(struct folio *newfolio, struct folio *folio)
- 		folio_set_active(newfolio);
- 	} else if (folio_test_clear_unevictable(folio))
- 		folio_set_unevictable(newfolio);
--	if (folio_test_workingset(folio))
--		folio_set_workingset(newfolio);
- 	if (folio_test_checked(folio))
- 		folio_set_checked(newfolio);
- 	/*
 
 -- 
 2.56.1
