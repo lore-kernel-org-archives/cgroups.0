@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796317431;
-	b=dqF4HCgS/aZ/QFXWmM75W0y6JIZofzbYRqDvTqh6lJemmvHVv08dgSro1TPAUZvS23Gb
-	 +ObA7O66ZIRofM+6rpQssqokcwmDVo9dAlWbK441ezNcFbxC2JAAFySjUbz/jmAzYAiWC
-	 MA1GuDNqztayqq9KrBmLHPbNOBxzaDQ0fczhJ0IRc1Qd58Kalxg1ZODeUshqowLnCmG13
-	 iKUFfSsSi4KfRrYO2ERVoNZf+jfKkgEpehmCQBr7D4oKJ/ndzb1OgdAdtWGm0OYpqUEap
-	 wqnNsPig/AMHkJMh+FPjc1w4XYX6E936jr+hKipjnOejd8AWBp6ocbYGHKpHTrDLHQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317431;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nM3zXJQmWtP9snIaNZz1SrsJNRT1EnLrjizW3r0Gd1Y=;
-	b=2yd/XkVSXTc24zWPlBoY3YRQY4niKsBoiYikylXTDdt1M32KPFLwfdEpbVKevz7f7Xxb
-	 MPtHzUdGf91aa3wtYh2Rh2iLkD8AGdX9DHUh/Xn8wizQBR5W7R6QtoMx00+zHlArG7W4p
-	 sHyZOL/pdGA86KS55SVTmax6aBR4/Lhq6WR5RQeIKm41G4qnczE0M/gc0bZaTovFIYZDF
-	 KfPMVbnHKRy1h6cRg8DvbMYEj5zDrgz4DI4VO7YINDUFFl+GaToRGaJvlV7AK/Vz4bCYs
-	 SxBB6BP1+JuLHPGxrNRXzGHgkSCqEgQin02aSaLmqM0/gX2Eg0bbrdHQT2Ug9zuxXnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lOLN/IC3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E38D606A686;
-	Thu,  3 Dec 2026 17:03:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOLN/IC3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796317430;
-	b=QjXPYqwpq6WJ+SMpfbXAdfhBc5pEj3UfspYOLya4drCvprKBtKsP1KSTQg4f/vabnitO
-	 7HIrO3rmY51SG671oPNh1Uu17sGltm+P/tgl0uA8nQeT9Uo9fWA0BjyVzh3atS3ydgk8W
-	 oBrTfZT29qxP8qp692u091Q/vadjOxqLj+GIeC46MYY4Yt/fsLZBfRNfM39PuIRDX0mT4
-	 9HThmYwzfS3XglN5em0+/OrRLmiATFMuEU+jnLT6OzKdRt+YT56Z4007YxBcJ/rOWyXYB
-	 C+9fFCIgVKIM2NiqFzWF7Ehr9w9/jUmzmJukJ91OYYlxewUXgxKMBuS2uRch97ZR5ag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796317430;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nM3zXJQmWtP9snIaNZz1SrsJNRT1EnLrjizW3r0Gd1Y=;
-	b=I8qQt5vJxI1DrIuMpRlwqGbhqKWV3viJ6/Q0sOIEgih26oeWcvqCqtuyYvLsRI3Eqb86
-	 fwDnjylgERk5lZ5Q+27XmyfLA0i+W47bHeMVM7X8g7qA+Wv+vFBIvmpteNlNkiHXcl8BX
-	 WVYaMYZxEZ13trHyEsS+FNra2CWxdnt5V88njxN4th5RSFJA0xLVY/XxtqNLX+oM1YLPq
-	 bd5/mBQK9YqH9NOQWWEqwjK1Ru1N0L3Qc4asuAZ2ola8WwnMVGj3pNb8E23ho+2zFEMVt
-	 VOPjniXkIR6/TcAtBSTL4piGB3D1hfMhT+hVl4a7ZKt4ZsW8lTpFusBIWDmpb3SlXnw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796320775;
+	b=UMe+wv7rbApQlfYAU5go5Ak8a+3fNVkeGqih/izCHq2TsBN7V0a8fbYl89qo+tTCP9Z2
+	 HYpmQuAACEGOiXolAHkAXfV/1/9zg4XVcKb5P6RD5Y1Du9Bc3dsWwZNmXlviP2XrgKPze
+	 iGqCh3uvjFXDZoFWiZ8CRTni0o9rvNVtAwIcg6exPI7nXqBOHrHInrcSPa50Pw4nSELJH
+	 aFpYsd0vvrAcm/B2LbBfm0fqz61xh3Bk6oFDgKNcMQ0Z+rM9L3i4KS1l5/+/86gvs9KPz
+	 pR00O3YKx8O10rALoS0q5EoASZgwF767D+KTVIBzhMlICWQD9xD+6uJgl34Al9u1ZJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320775;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kdams8HEdv5LrtyWevBquqaZ2RVzxCL+cZwfTGPC6k4=;
+	b=yekokSFp9V1AH+Z+tDGqwOTLLGdKD7QRtgLCeaT9g8GUCfTs0ak6tonyOr7xQFgXW+NX
+	 zLrN2AUFqdEaFS54sv4xAr9HYRNJFAHvN4hnXUZ09GsEwPqUnKQ0JKLYB8Qrb84994Cmi
+	 otqkr7yEA3YzB7KfczMlaMTRGcDopMiRLNJIz2vy8NMAxcnczf9USDxtgdJkVGA9i9Amm
+	 ztIBpCtLu/yGk78lbYltfkPvHfOqRK3XtOfpyl7v0n4m5TR7wWHSL95IMkIJgxc9qeMaO
+	 8BoCbBP14wvX2gCnMdjm8FhiLPRRJFQZPQ/Ykf1Dh5p8IttnD6MVRpX07Jrj/3a1jNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YZtMmtu6;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 21BF01F00893;
-	Thu,  3 Dec 2026 17:03:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796317430;
-	bh=nM3zXJQmWtP9snIaNZz1SrsJNRT1EnLrjizW3r0Gd1Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lOLN/IC3Io83fZgIIjS49W15zdKjEda+goMFw1nO7WodWFh0tRSFJ5RPt4tD4PJrU
-	 h4Xz4sCKQMe+yYOrUpDN/clwgfmuDBmngb/wRZ80Jr9ohszX284sxZ7qgGJq1YBBs4
-	 6WmGdGM/7npu+krqdgO17xnt/aKiCYACBTdZDYgyI07YpX+KUeA5mvtjDU2uAOFfOM
-	 BrEOMM7QIf1CSrZtt0OKPoMTbWDj+raWQs/Q06d2Tvj1Zbb6oWKIoa19DYJE+UxIVz
-	 ZxhJpqxJutC73/hrDyLLUC4hqHtsxYqavCcyimQE6PvYIoqRCILWi9fMFHD9QxJQwL
-	 qVbzQEfxvZN3g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 942534FA73;
-	Thu,  3 Dec 2026 17:02:52 +0000 (UTC)
-From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Fri, 04 Dec 2026 01:02:46 +0800
-Subject: [PATCH v8 15/19] mm: factor out folio_mark_accessed_vma()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C4D606A699
+	for <cgroups@vger.kernel.org>; Thu,  3 Dec 2026 17:59:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C4D606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YZtMmtu6
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2af4c8d00so100570c88.0
+        for <cgroups@vger.kernel.org>; Thu, 03 Dec 2026 09:59:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796320773; x=1796925573; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kdams8HEdv5LrtyWevBquqaZ2RVzxCL+cZwfTGPC6k4=;
+        b=YZtMmtu6pYhrDG9GJaEPJaAM19u7mTQQ2mT8S/je5/rW7vJwKJd1ymTzY8h+JW09iK
+         EYiSQS/TTZtPL4X0l4rCaOkJHILtED7T3rxfOlF3mUKPLP6cuSRnWSDcDrWlcBWd3dBa
+         I1MK21EnaBFF7ivfZakzCw6zHOO9CmBAHkeMNbx2E8B/FcFzmoaqXo6gIvkwXIn4Z6wt
+         IR9s00Y5/se/Kq1j6CL6qkxO4GD9W/1IC9K8t3uu2n1KIfRPborgNIKFgqE6Bgp8siQl
+         knLj/TWDnoMZMB8qL46jpQAGhyL52flWGGF12uq/Iyu8UmKR1pgDZ5bhIjD0g0fe8uRX
+         FusQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796320773; x=1796925573;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kdams8HEdv5LrtyWevBquqaZ2RVzxCL+cZwfTGPC6k4=;
+        b=zCUy+VwS38r4/9miILpIKXv3XedX0LePycvBG6ATZWYh3Jist/l4bNQK4voHqHLxn8
+         Iv6oBBdR+wy4Hjfy8WrqpiaB1lbncaEkNM98+BJAHI/VHIpu4NtFPDIGzWVr0yWlxnAI
+         RkuKm/jmNhsPiUd92RD1mavKaUuqN7NNmK8PneVIpc0AjtfOCF6geZx/jS24dnNjeDqk
+         tivSq7iGhKm1HQZetUf2o1HlFdJMUDKHL7OhvF79CQLCOqAZ+dNgaE7BfUHBvbq7WhAr
+         rNWj9G0Ox5sTGpje+aq2qCakBrZDIjR1l4icnr2p21Fnr/a8+SG9n8yGjVZ6mwrWGZzQ
+         zvWw==
+X-Forwarded-Encrypted: i=1; AL+hErHE0ovuNwA8eJuHxkNWnUKxPRmXWBiXcbyUkywgIF/F4vGX1IRR0zAncrSu+Qt/Fyq+BvseuXjB@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qw+29qiZe4polnmAPiJAeqVshYYK3o78JcbsVqxxFBXNJlOez
+	lVimFfxb9NWfNcHHN81gYNTrgs9Ae/KZIuIt7jH6GmVJyiAMKqqIeCqEc0AHXSB+dZM=
+X-Gm-Gg: AZFdTZcr6IDnE8+89ZTO9T9z+pPbhlvx5IwW+H5IF3M/BSfHRMys3zYn2RirsI6RwCr
+	D2wOkk8B3tWckv35VUrSNJRnUOyC/aMdbnhINwATTR1m3cq81pytfONcOHp6Y0N+15HCZDbGeba
+	1SDXbqaxkjLGDOM3Be1PwC7pCmIUkSziXTIqKzTfXXlVCrZX1Rd/ztx7KtAoJhemMHCPUaGPVep
+	ImzVZeUY6BmO+Rvj4EFfVSPnfNXnpGdE0T7mQvE/meP6eIOiBoWFQd1kBId/gececys1cAzE3Xy
+	0mVZGJkpo9Rb1Y58iiUs6kRnJjyFMoKDkBQ5iQEEQnhCjYWjZDmGN99WBRSQVrnmxDVezdtAQVw
+	d8P3cWslglbSmd/QblzbWRoSMLb9JzXy/V8N90lT088+oDZHOQizO5cI4fr8Z6voSki1DkQ65PK
+	oPnAG4ezRdfOQUP0AzqEz6V9d+kStUPNzVlebXmroHp81+ZMBKHqDh4pXIG3hkmf8hx79DxARe3
+	hoUsBS8DEl4vVNn0WsDbuQvaoNgx5JZT4XVfE+CHV81IW1KBtQ6+7OPiS62zqtru1MtPQjlcb8H
+	3nUk38ALeoFoCANavh9kL54fAEavr6E6+ixGp0XKd073TEMj15P+c/x122mqCxT+zPeKjlmVo1X
+	wQ15iFZ6A/6vsXMUdGw1KDPYBXZmz8eiks6ZX37/sW/OY1BE=
+X-Received: by 2002:a05:7022:f513:b0:1b5:3878:aa29 with SMTP id a92af1059eb24-1b55690f9d4mr43721000c88.38.1796320772852;
+        Thu, 03 Dec 2026 09:59:32 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3874af8e2b5sm3851046eec.7.2026.12.03.09.59.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 09:59:32 -0800 (PST)
+Message-ID: <bb6feec1-5985-4963-abd7-c57d5078b1e1@kernel.dk>
+Date: Thu, 3 Dec 2026 10:59:31 -0700
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -82,131 +93,49 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-mglru-fg-v8-15-64f81c876c15@tencent.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
-In-Reply-To: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
-To: linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
- Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
- Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
- SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
- Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
- Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
- Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
- Ehab Ababneh <ehab.ababneh@intel.com>, 
- Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
- Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
- Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
- Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
- Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, 
- cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
- Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796317366; l=2672;
- i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=Dk6IwJTgw4jZHeNJh1d5I2ZEUvXpKD4gvUU+B+ZplcE=;
- b=SCWVClF4CphlBefXny52T/IDzNgjVS8weYUb+pQxckvQCfG1oMeq+sF9iWYFn2+Hgb2BcOq2i
- 4849tSoX6PoCJedNkPeqEh6eHcVGK5hxTYSw0fa1FhlLtW7lys+FEyD
-X-Developer-Key: i=kasong@tencent.com; a=ed25519;
- pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
-X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
- with auth_id=562
-X-Original-From: Kairui Song <kasong@tencent.com>
-Reply-To: kasong@tencent.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: Per-bio cost of BLK_CGROUP=y, measured after 7693e1350b06
+ ("memcg: make MEMCG select BLK_CGROUP")
+To: Fengnan Chang <changfengnan@bytedance.com>,
+ Christian Brauner <brauner@kernel.org>, Tejun Heo <tj@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>, Christoph Hellwig <hch@lst.de>,
+ Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org,
+ linux-block@vger.kernel.org
+References: <20261203130234.3718286-1-changfengnan@bytedance.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261203130234.3718286-1-changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Kairui Song <kasong@tencent.com>
+On 12/3/26 6:02 AM, Fengnan Chang wrote:
+> Hi,
+> 
+> Since v7.4-rc3, commit 7693e1350b06 ("memcg: make MEMCG select
+> BLK_CGROUP") forces CONFIG_BLK_CGROUP (and with it
+> CONFIG_CGROUP_WRITEBACK) on for every CONFIG_MEMCG=y build.
+> 
+> After it landed, our block/io_uring performance test kernels got 4-14%
+> slower on single-core io_uring 4K random reads: 3.8-7.4% of IOPS with
+> the task in the root cgroup and 7.1-13.8% in a non-root cgroup, on
+> cgroup v1 and v2 alike.  Where the core is the bottleneck that is
+> +65..+172 cycles and +208..+590 instructions per I/O.
 
-The zap paths translate a young page table entry into folio hotness with
-folio_mark_accessed(), but only for a VMA with recency: vma_has_recency()
-is false for VM_SEQ_READ, VM_RAND_READ and FMODE_NOREUSE areas, where an
-access carries no recency info by definition. [1]
+Ugh... Unsurprisingly, because people seemingly never performance
+test features they add, they just assume it's free. Or if they know
+it has a cost, then the excuse is usually "but it's behind a config
+option so people can just turn it off", when the world runs distro
+kernels anyway and distros turn on everything under the sun.
 
-Factor that rule out into folio_mark_accessed_vma(), so it lives in one
-place instead of in every page table walk that feeds the LRU, and convert
-the two zap paths. The huge mapping split paths will follow.
+So yes I think a series (greatly) reducing the overhead of
+BLK_CGROUP would be _highly_ interesting. I'll echo what Tejun
+said, do it step-by-step, and have profiles and numbers for
+each step.
 
-No functional change.
-
-Link: https://lore.kernel.org/linux-mm/awXABa3dYhEN0YEt@KASONG-MC4/ [1]
-Signed-off-by: Kairui Song <kasong@tencent.com>
----
- include/linux/mm_inline.h | 12 ++++++++++++
- mm/huge_memory.c          |  5 ++---
- mm/memory.c               |  4 ++--
- 3 files changed, 16 insertions(+), 5 deletions(-)
-
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 799082111e8a..11fb6001d795 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -792,6 +792,18 @@ static inline bool vma_has_recency(const struct vm_area_struct *vma)
- 
- 	return true;
- }
-+
-+/*
-+ * Mark a folio accessed if the VMA has recency: accesses to a VM_SEQ_READ,
-+ * VM_RAND_READ or FMODE_NOREUSE mapping do not predict reuse, so bumping
-+ * the folio's LRU refs for them may even hurt the performance.
-+ */
-+static inline void folio_mark_accessed_vma(struct folio *folio,
-+					   const struct vm_area_struct *vma)
-+{
-+	if (likely(vma_has_recency(vma)))
-+		folio_mark_accessed(folio);
-+}
- #endif
- 
- /**
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 129e37e2db3e..415df65c14bd 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -2525,9 +2525,8 @@ static void zap_huge_pmd_folio(struct mmu_gather *tlb, struct vm_area_struct *vm
- 			    mapping_can_writeback(vma->vm_file->f_mapping))
- 				delay_rmap = tlb_can_delay_rmap();
- 		}
--		if (is_present && pmd_young(pmdval) &&
--		    likely(vma_has_recency(vma)))
--			folio_mark_accessed(folio);
-+		if (is_present && pmd_young(pmdval))
-+			folio_mark_accessed_vma(folio, vma);
- 	}
- 
- 	if (!is_present && !is_device_private)
-diff --git a/mm/memory.c b/mm/memory.c
-index 90fc7c395124..94b0b1921f54 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1762,8 +1762,8 @@ static __always_inline void zap_present_folio_ptes(struct mmu_gather *tlb,
- 				*force_flush = true;
- 			}
- 		}
--		if (pte_young(ptent) && likely(vma_has_recency(vma)))
--			folio_mark_accessed(folio);
-+		if (pte_young(ptent))
-+			folio_mark_accessed_vma(folio, vma);
- 		rss[mm_counter(folio)] -= nr;
- 	} else {
- 		/* We don't need up-to-date accessed/dirty bits. */
+Thanks!
 
 -- 
-2.56.1
-
+Jens Axboe
 
