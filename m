@@ -1,105 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796297467;
-	b=g/U520xGwGFNb4ROv4t2JN08gNEEEaG1ovGZk9jGLhtCbKeEroiU9IlWKekNnvY5JFcl
-	 eYWwrEIeiN5GQbCNz1Z2ybo/maq+Zf8Q/HpSnUiKxSn/T0EzG7fufMbRaAwH6Mpi/KS7I
-	 9iIv0206jwxttjeFe2+XZ7EvZz9zL0ffWKLqPR8tAjAbzC6XZt737xzX+GOATEDMJ0vK0
-	 nOlCDp7hWWTe3CoUIyJKkqWparR2BDtk7N6zQKiTh6IWy+KC10yy0gk3WBLHI+56Dpth4
-	 qdHVeRnsVpDNjRWIdBsmATFPHM9+jzWb2qZuNitj8gc2lMpWsLaIOMz8g9tfkCNnJMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297467;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=DthuVejoNvGAcsaInpv90rGr0jtB46FFUwQhL0lQxDk=;
-	b=CdwPMsYN+b4eJLtaoCYEr+jRPEmcAk1GyCbw/lzNZm8mS53efM4Ni/nkGNrkIuiRNrbk
-	 fZuoRbvaE7jxlQrj5GdzTr+6LKguAo7J3ijHGh7yJKYzJ4D8kDeDLtFELt4AKhl8kDGP8
-	 laZi/We7rFedejo307Fy2Eh4T8KXZbrizAHPuuFJVwncTptVTZSXpXgqrlv8EpbIkVRzy
-	 a1yL6vC4+z3gJY7i4MMfy19wvQjeJmdRYeCLkM6X6WcaCP58yhSv595cpqjTFKxryLmVD
-	 WV5vUBVtRMccatnUspqsfW5eAW3SzayA2KjJjLzH9wOyh3ZBQkKSzdJrWNM5vrGl0VQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FSLThROl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796298008;
+	b=oT2BrmA2ixsXG+dxGuAPZdqd8+SF36b1Tq2n0EBoKoxob+A8FNvoJ4ruwtO40m48SZiH
+	 v8klsxwvrtGQEVWWts0N9v/NaHRhKFnPQHamSBBDZnW0IGP6UctF8Taaqu+U92pTbOuK1
+	 Dw+adiHL17QxhqdZq3swd+ckoteWMlcFsn/Wm5HPQHmY8LK9jP7uahp1kd05X2IureO4I
+	 qX5tNye53RqUA2VRFEdzCCuJu0C2xfb+5GZPEL/1A8BOE5YpiPHPEZlD/KXPA0LxBnQDO
+	 CCgRLz3n+qWmvpPIr13wfhO/l/ccJoBMtFWIt8fPnjIC4jpf1FSwyAJgNexF/+kXNbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298008;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NIaHN/raNe8gaHdkRaoMX3PIP3mFftt2N/75nvsCiBI=;
+	b=D/gZQWXnHQkbQXCUekZiAc+S+GXqbiF8i1RZHBgdjPjzlNWpZ46Szh5tVmBHRAaEPaAU
+	 xOLmMtRlQ9FQOvmBLUWzgbzoTDiY8PT8RsNvSPqI6ZMR/lfOWKG7JlaXZAmMHbEKsQsRR
+	 Q0HeOapxWu8KCJ0izvxriI9XHqhp9kLRIClAnsADHjyfX8gl7p8bHPjsFIAFKA340N0cc
+	 WrjkSkm0thuF1/ZGkS6/vePIklzfzKB3VzR2OB5T6UFfBX17hgCxEAmXVihxwYV0xiGyJ
+	 6zX5Nz/AGV5Qu3xcmMscsQhXazsBmRIclLeYDoqKkJbTPUkymOuRsTooT66rbQU18Pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t8IUhT75;
+	arc=none smtp.remote-ip=91.218.175.124
+Received: from mta0.migadu.com (out-124.mta0.migadu.com [91.218.175.124])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC264606A32C
-	for <cgroups@vger.kernel.org>; Thu,  3 Dec 2026 11:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC264606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B850606A681
+	for <cgroups@vger.kernel.org>; Thu,  3 Dec 2026 11:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B850606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FSLThROl
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b9fb2b4beso1965309eaf.1
-        for <cgroups@vger.kernel.org>; Thu, 03 Dec 2026 03:31:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796297466; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k1MKr/EkwwxA5eLxvXPnknkPMsx2syjr9AioZC2x2FSUUdlqYml6vvyY/4098asCmD
-         uW5FwaVmKDYH/jWEanBotEvMSPDK8f3iIK37dNG9me0jmwnWPVluuU6ZsjyqVGxNex2q
-         DhyYxrhbCP7gV0gv67j3K+qE+v98geFTMXZSylwpo6OsEebu43o5OV35qqLv5zSaQgbm
-         e8+xD1XrC1npG+xNGPIHB2/7L9zdqq7mPsCZivXbfRPprqf4sEavcHSnJ0LcnV4j7sIC
-         EshfKCuWRGVZA0dywpJzrLokpGkkzS8W3wrGcvTPeUS5HdV/s6G3Q3jKe+Lk4Uc/xaYm
-         zuKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=DthuVejoNvGAcsaInpv90rGr0jtB46FFUwQhL0lQxDk=;
-        fh=KeDJ3SrHmahEsTQSenYhFZMq6vI1k72N3Jf82Dbc3HM=;
-        b=SP1p8MEn42IC0RBCzGUHQgrWzdNgNnF1VVWca9Ls4J8W1pP5b31EER8zT3/nQeBWzU
-         uC9lVq3e2lKZKmUDXlxIJlGH/41ZUuRalGKroWjoQiQeLQubZDCERCQEgsXj+RIF+abM
-         YuQ8c/OKTieeucsgNK/Sg3JK6Yht+dnJ8Yvr4JDKRobGIBKTNKsOJ6lPkWRbTTh7iUU8
-         5XnGuw011JqpnBcY4YSCGyQbrGMDGuTquy3hRp3gegbh4EllYxMa9AlkW79FMHfR7w6C
-         0/4jBfEGCWMW+thP+8x9Mp65WdTx2w2ssUUPbAFQ4vGOihQFvbXyyoMWxrl2cp1jWaet
-         joHA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796297466; x=1796902266; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DthuVejoNvGAcsaInpv90rGr0jtB46FFUwQhL0lQxDk=;
-        b=FSLThROlmoStUs/5A8Bsx8UiRCqQb53PegCpWzo4CbtjAeW4fn2KWstNfPAqYnvQ0K
-         ojCxawkwplZuCVUxiv8c9Mv6mfZXRlALMFCvBGFsePKLaEMgNOyOxKB+waZZK3xWIB+H
-         MAyfq3jztaB+ge8HiJgWowNqeWDfOZ4eB2MJy0Pnytd/bi2p2OZkoHiYjxBLyjN8iPiy
-         P+jkOIdz0GvkfGIuhwmU8G++t+uLVyME9Qsl2HwyjeGqfcVFmL0qtsI+gHA/v83oBygv
-         Qftim+SBRLd1w1HnZXZLymBqB/yBbSPNQkjAR8jMwBJt/j6ylXFiYIG6V+cMYPo9YiH6
-         TYgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796297466; x=1796902266;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DthuVejoNvGAcsaInpv90rGr0jtB46FFUwQhL0lQxDk=;
-        b=hpCiD8mre28Ry3obg5A4aYljZ55dH5ug4tEOS/qlwVEs977RskyjC9h61WJ4ApshG7
-         1z7PSSQ1KntWmK1svfdnDvjeFaxYaUZGXiIhu2gIsYzM7DHXy/k2fabqd/c9/WTzkGbk
-         DXMEeqUpQhkkF+JSc4Q7zGR5BRzRqZR1eOKOe7ifzBS+goEkVmbG7Ihegdotb9x63HhC
-         jJWaZ0gmXLRSCioc5LTYpNPzb8CGymFBnvdCS+LvP0n8jjWiioSre41TVu1FwztR83SL
-         BDh67bV5Hjgdr0WquUZfdG3iWDAxBgxvfBHbYAFvrQUS0SudW0bLqLsu+hs6iCoS24o1
-         fJFw==
-X-Forwarded-Encrypted: i=1; AL+hErHcvyrNFNn5ZnqJvPSttOs/UQYL8YFRPRggEvFs/nX0WhOSbDi48E4NCn/OU0E+juRS3/6FtCQI@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FjZt4wIrf5A+vMQZvffM/DWKEZESoc6BccprkY0rYwdc087D1
-	+ZlCDIjDeuTaOtkGBxnZssnq3fm1LkxTI2YPDvoKzD1Umbmitb1/gBmWXncDjcuJrmnGLY7hZ4E
-	QyC3RMtqbVCHG/al5EMbzEjoqD1OJXuw=
-X-Gm-Gg: AZFdTZfZUU6iGGHLkDhuCV23BSjX7BQrDrOLPxpDqOrN+Qogj93wlN1fjVRmFgKeutT
-	l2Iv5ETN7+5pa+khnyQCk9qryqNrwhHikX3bRYe4I2qvQdkoh8aNpg2VLUxWLtzenQ8g/+cy/kD
-	8+dPon4iq7jKpjgLHylj0xcQE9isirwD4li3e0iwNeZi8XA4j40JnLnuEijz5MHSpAaGdOuuI3D
-	7OeTKvcioH0X6iVGuUCT0t1ANNH7u552ElvQ0Pmy05uvd+1ajBNodVn5jLh4n9mtA4VgWEt6MKf
-	D0MeLMUb/xLY64DUrGTlC36mG3GRuGgpON3wDRMC8U8fPcw8EPzOQ2VCaFlfkEjVFpj7pmP+IQR
-	oOgyfpx3D0FH+pbh2ZFBpKXmFQb2N+Ax9IR9QMr24lvS7hBZv8DCNcTlp6KHUgspbgf2exRWBvW
-	cVuSkEShac4RjC8/nC9uBs9YZiV5s=
-X-Received: by 2002:a05:6820:828:b0:716:e9e0:5440 with SMTP id
- 006d021491bc7-71b865f73c2mr24203802eaf.63.1796297465656; Thu, 03 Dec 2026
- 03:31:05 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 3 Dec 2026 03:31:04 -0800
-From: jm5905938@gmail.com
-In-Reply-To: <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com> <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t8IUhT75
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Zm44x1fiMSwF3qzRVtIECe+IcN3V0rNCF5TUlAPAoMQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796298004; v=1; x=1796902804;
+ b=t8IUhT75DYw2pXdad4lcrK6SuJg9v9q5znUk++Hkq4fCrJj4EVh4tfl9kzTlsGd92JJQfgqo
+ gONCjm0aN5NcRHa9a/MeibBtBb79CnGKx+gc7MV8NBYh9Y1LBFVUvIEnbbn3AYRJVOi+fMBZcxZ
+ UA3pWMADDKEtpmfCA3KjJXdc=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0c950e4e4666c455;
+	Thu, 03 Dec 2026 11:40:02 +0000
+X-Mizu-Trace-ID: 0c950e4e4666c455
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Chengming Zhou <zhouchengming@bytedance.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Babu Moger <babu.moger@amd.com>,
+	driver-core@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	stable@vger.kernel.org
+Subject: [PATCH] kernfs: check the active count only before a node's first activation
+Date: Thu,  3 Dec 2026 03:39:49 -0800
+Message-ID: <20261203113949.1415267-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -109,78 +74,92 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 3 Dec 2026 03:31:04 -0800
-X-Gm-Features: Aa3M54pmsA4LxVhVA-ZlL74xBnpbgN8PEO_c6OvE5QKcngsvX2FgoTBgxvTN1_M
-Message-ID: <CANOyQmH6LX+JXdv5urXpNMF1pa-RRiMYqGedUvE_AWeo31Zvgg@mail.gmail.com>
-Subject: Re: [PATCH v7 12/19] mm/damon: convert to LRU refs based operations
- for MGLRU
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, akpm@linux-foundation.org, hannes@cmpxchg.org, 
-	muchun.song@linux.dev, qi.zheng@linux.dev, ying.huang@linux.alibaba.com, 
-	chrisl@kernel.org, baoquan.he@linux.dev, nico.pache@linux.dev, 
-	usama.arif@linux.dev, mhocko@kernel.org, roman.gushchin@linux.dev, 
-	shakeel.butt@linux.dev, david@kernel.org, ljs@kernel.org, liam@infradead.org, 
-	baohua@kernel.org, axelrasmussen@google.com, yuanchu@google.com, 
-	weixugc@google.com, vbabka@kernel.org, surenb@google.com, nphamcs@gmail.com, 
-	youngjun.park@lge.com, ziy@nvidia.com, gourry@gourry.net, willy@infradead.org, 
-	baolin.wang@linux.alibaba.com, ryan.roberts@arm.com, dev.jain@arm.com, 
-	lance.yang@linux.dev, hughd@google.com, sj@kernel.org, rientjes@google.com, 
-	yuzhao@google.com, vernon2gm@gmail.com, wangzicheng@honor.com, 
-	tz2294@columbia.edu, ryncsn@gmail.com, liuxiang.277@bytedance.com, 
-	ehab.ababneh@intel.com, zhaozhengzhuo@uniontech.com, lianux.mm@gmail.com, 
-	joannelkoong@gmail.com, kunwu.chan@gmail.com, hui.zhu@linux.dev, 
-	maxmuzaf@gmail.com, hi@tychen.cc, linux-kernel@vger.kernel.org, 
-	cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
-	ridong.chen@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Kairui,
+Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
+and shows them again with kernfs_show(). If a PSI trigger is written to
+one of these files at the same time, the show can hit this warning:
 
-On Wed, 02 Dec 2026 04:18:52 +0800, Kairui Song wrote:
-> Reset the count instead under MGLRU, with folio_clear_lru_refs(), which
-> also clears PG_young.
+  WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
+  Call Trace:
+   kernfs_show+0xa8/0xe0
+   cgroup_pressure_write+0x17c/0x220
+   cgroup_file_write+0x17f/0x440
+   kernfs_fop_write_iter+0x20c/0x2d0
 
-LGTM, thanks.
+The trigger writer breaks its active protection in cgroup_kn_lock_live()
+and waits for cgroup_mutex. The hide cannot wait for the writer, because
+it holds cgroup_mutex. The writer then takes its reference back with
+kernfs_unbreak_active_protection(), so the hidden node has one active
+reference. If the show runs before the writer drops it,
+kernfs_activate_one() warns. The count is still correct: the writer
+drops the reference when it finishes.
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Nothing can hold an active reference before a node's first activation,
+so check the count only then, before the early return, which also
+covers a node that is hidden at that point. resctrl can hit the same
+warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
+use-after-free in info file handlers"): its info file handlers break
+active protection on files it hides and shows. Commit 071d8e4c2a3b
+("kernfs: Relax constraint in draining guard") relaxed the same check in
+kernfs_should_drain_open_files().
 
-Thanks,
-Aveline
+Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
+after acquiring the active reference") applied, which fixes a separate
+crash in the same test. Six threads write PSI triggers while another
+thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
+change the warning fired in all 8 runs, also when an unprivileged user
+does all of it in a delegated cgroup. With it, there was no warning in
+11 runs, though a debug counter showed the show still found the extra
+reference. The kernfs and cgroup selftests pass.
 
-On Wed, 02 Dec 2026 04:18:52 +0800, Kairui Song via B4 Relay
-<devnull+kasong.tencent.com@kernel.org> wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> damon_pa_pageout() cleared PG_referenced directly, which under MGLRU
-> corrupts the folio's refs count. That flag is now
-> bit 0 of the count (LRU_REFS_FLAGS).
->
-> Reset the count instead under MGLRU, with folio_clear_lru_refs(), which
-> also clears PG_young.
->
-> Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> ---
-> mm/damon/paddr.c | 4 ++--
-> 1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-> index b9d83e64a588..4104b8eb76f6 100644
-> --- a/mm/damon/paddr.c
-> +++ b/mm/damon/paddr.c
-> @@ -290,8 +290,8 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
-> else
-> *sz_filter_passed += folio_size(folio) / addr_unit;
->
-> - folio_clear_referenced(folio);
-> - folio_test_clear_young(folio);
-> + /* The region is cold, better drop the hotness info. */
-> + folio_clear_lru_refs(folio);
-> if (!folio_isolate_lru(folio))
-> goto put_folio;
-> if (folio_test_unevictable(folio))
->
-> --
-> 2.56.1
+Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+---
+ fs/kernfs/dir.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 4cb505242acb..970cc1cd58e4 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -1471,13 +1471,20 @@ static void kernfs_activate_one(struct kernfs_node *kn)
+ {
+ 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
+ 
+-	kn->flags |= KERNFS_ACTIVATED;
++	/*
++	 * Before the first activation nothing can hold an active reference,
++	 * even on a hidden node.  A node that kernfs_show() shows again can
++	 * still hold one, taken back by kernfs_unbreak_active_protection().
++	 */
++	if (!(kn->flags & KERNFS_ACTIVATED)) {
++		WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
++		kn->flags |= KERNFS_ACTIVATED;
++	}
+ 
+ 	if (kernfs_active(kn) || (kn->flags & (KERNFS_HIDDEN | KERNFS_REMOVING)))
+ 		return;
+ 
+ 	WARN_ON_ONCE(rcu_access_pointer(kn->__parent) && RB_EMPTY_NODE(&kn->rb));
+-	WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
+ 
+ 	atomic_sub(KN_DEACTIVATED_BIAS, &kn->active);
+ }
+@@ -1710,8 +1717,10 @@ void kernfs_unbreak_active_protection(struct kernfs_node *kn)
+ 	 * finishes and this temporary bump can't break anything.  If @kn
+ 	 * is alive, nothing changes.  If @kn is being deactivated, the
+ 	 * soon-to-follow put will either finish deactivation or restore
+-	 * deactivated state.  If @kn is already removed, the temporary
+-	 * bump is guaranteed to be gone before @kn is released.
++	 * deactivated state.  If kernfs_show() hides and shows @kn again
++	 * before the put, the put still drops the bump.  If @kn is already
++	 * removed, the temporary bump is guaranteed to be gone before @kn
++	 * is released.
+ 	 */
+ 	atomic_inc(&kn->active);
+ 	if (kernfs_lockdep(kn))
+-- 
+2.53.1-Meta
+
