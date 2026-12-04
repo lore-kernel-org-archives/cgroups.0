@@ -1,109 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409525;
-	b=5DRIqfSHA9JpQCWrQkSdYVeJpCaW/JQkM0wu2+MXARKJTFge75VyA6flCBfiNFdkplPE
-	 oP4KJcnhkk/2AqXVARpwyElEksCMooDOV8JtmejqB0Mb6P+Zlrc4tXwpKtFaGbCrPpz/H
-	 3COAucq1rBvlZp7XOTQxEh5Lb9dz5MApAvQKnO90ZV0bt4tj4ivSygRTJsa76xKUAvJbb
-	 4apTfhrr4LzPwbv2MiWoeprthn7llkgYUPX5SCwZLlZk4fIclYA/KYHLk2snLor6g2GWr
-	 hLSOjdibbzvegqaAIpwaJwMn8VdsohmW71CRBOGreE0x1q3pitnj3RXTH5m8CyZOC0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409525;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
-	b=Ef9i1GcoNaGaDspZ/Jocj79Zcg3VwIsUlHHddzMpZHD0MdHMoLsOdaRELc4MWO4JHVU3
-	 13qiM4m6ytbkSl5IkJLcS8ooLmVSEijN5K3HfAbDxfvi7Jj62YM1FjF+2tZfxmVNcLaTV
-	 u0sm2LaFvb4emtte0+9dF9NU922ubFaa9vOyqxE1p6nGtfEyktHbHQh7xa4ft1E+eSJL7
-	 FnE/ZcmLtG0d4KyEcLqF2j2Lfu97EG4Hb/V+XgSRpt6nkz3wfk5hxnKCF46XldfnuOMbz
-	 FWkEUrklqnc39lCMiqFoNB5XRPDrv8/aFhPQcdiTlQr8FrClzS7BQeLMqL9nPHvJZmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.109
-Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020109.outbound.protection.outlook.com [52.101.191.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796409654;
+	b=t8m80smGWoVBF4Oe1Sp5oa4Kj3SPE/mDXLZ7KItDE5Q7mxxfTtsVKwUdRjmQLVEVCJ+V
+	 LNKRFoSt7Rbk3A8DJFessNt+pQKYWn288GBxIjvxmPWPqC6ieI2BF0PSXQBtTaHSwNGLO
+	 cDsL00MJWEHP/SHfp6CtxHgUEY0ngcpR0U1pT+CbdjmL5A7qFXEWJopTr6uZjdW75UOFl
+	 v1akJEyhlj5LNh77giuJbJS573tTIbFcpkM1VRW4vl2yhuuRETNfgaYmXJTKq8v1i7WFr
+	 0/707HWrho6WpJahb9w9+4zw0Ug5BaAXLAgY0ATn8OV+J4xZU+us0kecEk8F0Hg5WiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409654;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c54qv+sgtFpouMCKGhSN6q5V0VMH+gyajG5LDcvBiAM=;
+	b=FoVNj6EdgiIo71K6Vb7k6vtbMAl6N2qHz97nNqjWRcXLcC+6f6oelIodp0popZqj604t
+	 Xh2RiRafuGY3z7Gv1V8anMdiANLVTEf0uBUAx4uupNlXfLzn8Z9AvSollmM2vLNASDkmI
+	 tzxVA+D7aQ+8HtfkVjzdTBP2HONigF0psiJlOAyy5Fs1BgKlFGSO5ago3e5GrEYm9dhhS
+	 4EGXJFaaMKVYnjm4vpD6nFku+4BwK08Ka7xE26FpDkATtvd6sbrOPZL22bZtro4LS5eWQ
+	 n1XfZBCOgaVdjP2kqSnkcGA6s9nU2JtzToe/NTZfJ5Pl19mE2TDWB94E4M4W58+JsOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=R5yGnF2a;
+	arc=none smtp.remote-ip=91.218.175.2
+Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1184606A32C;
-	Fri,  4 Dec 2026 18:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1184606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BB960A3837
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 18:40:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BB960A3837
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MDH5IoLQPT03r6axGVEf7VuWjbHfFW88uAr2lmYhy5q0oNXalq8cs7F2BoUmP9M7W+7fgi7JCGCdT7nGaZSF6TDdugAfYjuX0oaXUiUSk6/+Qks9ivl3N4kLJqEASmt9/cdAu3yPggzgg5S7l46x3dQidl2cljSvCeoqXapBpcFCOfmdP5OVH9//fgeQhxa1izhEjKzRC3P2XvfpkyISdNwowRoPTPOH8iYIbvEK4g7oTrLVuE76lm786DLQtypoGcQ4qbp0Pt9XWmfdoCCUBIKOQEw6H7YAYY6IZyGv4elToH2Zk1I1fPoNDe87EF7dEgYOZKtezC/Dk2OUd4fK8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
- b=ULP7IOfcs3HkmkiPgNe2m6LyET6OBVEuHJKjajjBlCl2Lwp3ZGhZCOnNkX1pMVlDsvBWtCvImcegLveI12XIoWYF3JHkFlmuDr53L9oIM7mph6K3vsjkAjGrKYAL8i2k92tixvhvxjGmt99Tq9a1gsx0ANrkJuadbqrFjhLZWvsMHLJqoEpLezVtkXnuZmvtXn24Zvv8rqXCZsP6URpm5nlNXAhq5Kx9ZZqDmTfQmrt6gLf6Dczk6BWjrCkGhRfjii41JNvQ3c2+KUcZ5Hl5qIvnlotqOBVV4QwK3m38pZqoJ+rk3dHHc/v7AGuZ+3dWk68xwgFx7LwLH1anaszxcQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
- b=jfSlX1gl/Y3B6vMxvb85U2AQ56nXYkWhn87i/0v2yqkko7+f0fDFYBy1vj3FcF2RP2uB+IWUTq1N4SsLmUGCJ/Rk6yuNCI9QJguFqgYaEfrublcHUZvLmEn5ce6zW2J5g30SHpjpmW23UKgRW5xqbyZ3vDyOpAnD6OFJvCN1T3NID3XWn9ZLfup6mk9QWLA13qBVhFjCFatmYcLW9zT5FOJV5VdL7hMJ8T54Leh0FRlZI8BCOp9d9ESSE/oXwcHXp+OqB7/lL4mbxh2Io44pM2rmxbWaQ4C8AeLutiD4jHCbduOg8mfTOHCRBxEQN5WrSTpJ4LIXt7uKtYM6pOJHbQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT2PPF19CAA2300.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b08::414) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 18:38:40 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 18:38:40 +0000
-Message-ID: <4ec655f5-d309-4db4-8544-f3600feff80a@efficios.com>
-Date: Fri, 4 Dec 2026 13:38:36 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
- will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
- stable@vger.kernel.org
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
- <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
- <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
-Content-Language: en-US
-In-Reply-To: <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT1PR01CA0083.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2d::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=R5yGnF2a
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6pPKqiY/2ZK8tgC4KM0fyOWstR5pAlhST38kWhgQP4M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409651; v=1; x=1797014451;
+ b=R5yGnF2aUgeh9FZw56bWMZrR3sibUNiY+87PU9S+mWGWYRBQEzPYx29k/QFVCKYNbYn2Q9Pz
+ jaf2n1E8/i49kDv61PKhZZEks66sAYHFvWlhoMy6Efplgvuqk/9428CowB9op7Z+FL2IHa0XVFB
+ pM91d7JPbSIwhysiwzI9bWcU=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8ea15043d1e39f9a;
+	Fri, 04 Dec 2026 18:40:51 +0000
+X-Mizu-Trace-ID: 8ea15043d1e39f9a
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 00/12] cgroup: don't hold cgroup_mutex for cgroup.kill and cgroup.freeze
+Date: Fri,  4 Dec 2026 10:40:29 -0800
+Message-ID: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -113,144 +76,187 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT2PPF19CAA2300:EE_
-X-MS-Office365-Filtering-Correlation-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|7416014|23010399003|4143699003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	9EHZ6gNdHf+vd/P665QH8y8GDrb9FOS40zLTZ3fLU+S06gMfgH+ZlN6Tm2QP2cTMGGGu1jbmDwd+AdImRSqFBmcQiuPnnShk4DvhxBmV17eSBajrzt5t/9PirrisKvrNOeliegZSQonnKrIH+fTJvE+gju8cX66NpSrmhTnY9fxQijsZt0RzYMzYVmbu4rCRXmdoYWHBSW0MUbVxFn93IuHQnMGTGqdhL2/knM//3xASKh7ecQl4WDtfDDdmKHrUunbuEHDcVKrMX706m70Je6+CqYZv8eyzTRd3hedktzPK3EwLk6paI9ZD5+u1CJrUgCyqBd8NLmYG1CGOs36fmKX6jZFI2q7cXaA/DmTTDdLMW+8TttgMgavQqSaOwE9birqt9KVpmuOkkwFN3Uup0hnigOS/2l1nBvE206emNM/9x/+k5Rx470fKjEKhNyIeDPPkPPe7P8Csj6yysXaJh9mAx37xooO2h6Ik/gKv+D9WcqJ7MmH8S6luBUCxUw0+vndQrPlf8TlEzABF9PPajuEMEqxxNXzaeWUwt7G/lF9WBwA+bEEHbFryhFUC9FWcFUgZoYG3ECpYKEJA19x9uq+H5wlCMsDCoUl2RFNtiYs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(7416014)(23010399003)(4143699003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?T0dST1dMMkNTdW50UTFMUjBTR3FYOXZpeEpRT2RESklKSjUrdTFqRlptamFh?=
- =?utf-8?B?YjRqc1gwdXgxZkh1WSt5UURyWXF4ZVVqaE45VTE2Vy84YUNTMUhNdk8wODZU?=
- =?utf-8?B?THJ5ZWRjL1ZVT3lSZU1wMzhrY1ppL2pBMEdoN2lLSkFtT3BLRE9XZ05HWElI?=
- =?utf-8?B?TFUzcFJjMXF2WWFsd2N0REFzOXQrS1h1MkZ4eC9DN0dqRmRBQnQveU1pMk5m?=
- =?utf-8?B?SDViOUlqUXZBVkNHTWhuR3FQc0JRY3JoVFdlSnhiaGtKcG9rcGpvMk1UOExS?=
- =?utf-8?B?aEJYOFlKN1VTMDlnZTJ3aktJZ0d1OHJ3SUFOYVNQdTBUOENmRjNreXAvajlM?=
- =?utf-8?B?N3lta2s0SVZxY1UzOE9EUVBwU0tIYnpxclNMZHRTNFZIRHVwT1dHQWZ1TlNi?=
- =?utf-8?B?Q1lmMCtPS09xVFBsNmliSlpidUI1SHhzNWY4cjVkaGthbkhoSXRySkxrMHQr?=
- =?utf-8?B?aUZaTHY0cEJSb25JOFppUTBCL0E0eHF3UVJFQ3RKMDBsenE3YUpXTTA0akZz?=
- =?utf-8?B?WUh2VEVvdHM2QXEzazYxdXpJSmpuY2FXdHdqNzNzVzMwUTNtRlZVcVVFZERS?=
- =?utf-8?B?MWNhK29IRnBPaGs5eFgyRjBFU28wTnl2MGljYjNqdlBrUkZPY2ZHcmlCTnQ5?=
- =?utf-8?B?WUVkT2gyVzN0MzVwSjRobG5PVjM1VVBGcWMrU1BUS1FVSnNsd2VZWEljTFBu?=
- =?utf-8?B?V0w0bHJkNU5mdGYyazEySktHRHZWQ3JPMXNyOW56YVpkcklPUzBLSU1qZE1h?=
- =?utf-8?B?d0pyRjFPVG83V1pxSVBDODU4WXBoeEFsK2VoTld3aWY0TFFKWkUwNXkwM2do?=
- =?utf-8?B?ZXZGcm5lOGRVMXFsczdVejBqRmVRM2NjKzd1WUhjczJreWNtVjBIeFNtRkFj?=
- =?utf-8?B?WHRVTEtqSFNSb2ZwTjgweFVpNTNsTUpyUVo2S2c3alR2clErVStLOUdNM2Rx?=
- =?utf-8?B?STIraFZWMHBLditMeGkydURkazJjV05vY0w2TmNqY2MxZFNtQ2x0bDBBSzFn?=
- =?utf-8?B?dVM5VSswN004MUhvS0JQMDVRN3VESDFkVkszc1BtZ0JZcnBNRWVURWNkZkZU?=
- =?utf-8?B?UkY1ZUo0dmU1b1RlaFFzeU83KzM0WGg5Qi9BemlxblU2UUtpald1NTdpYUVq?=
- =?utf-8?B?SzBFU2dCbzNsVjhzUzhPZTRycnhKUU5aR1VDK3diZERRejR0aVpmSHhUMGNm?=
- =?utf-8?B?REIwaUJXTE5nOFF5RFliVm91Vm02cC85S2RmZm1XQlFNZlpjUHFYK2xmKzJy?=
- =?utf-8?B?cnJoZ3llUWowMmQxZHdiMFFpazhLSXcyOEZqY0FlMVdKMFNGSW80MW1Ec0Fv?=
- =?utf-8?B?VGpKaUNIOG8zdEs0eUlGNURJcllEUTVVOU1ZdUd6algzdWYvbWNUWEpuMEZl?=
- =?utf-8?B?Q29KVUY3ZlZYeU94OUd0N0llbnRNTlFMdFF1M05mWGlYdFJjN3NyeTllbEJR?=
- =?utf-8?B?eU5GQ1U1RGgxTnhWazlDVWhublZlRkpLcmJqY3MvNGU4Y2VRdG1pV1ZVNENk?=
- =?utf-8?B?VkRvZEgxaUh0eVgvaWZweFBDMFFNeWhMZWcrMVJTenNTOXBtSXh2MUVsV2lk?=
- =?utf-8?B?SnJLL2tENnl3WTJ5NVRBYnYzZDdRM0NDWnBNVnpoNmJXUGh2THJ4NXhJVVIz?=
- =?utf-8?B?dDRVZ3MybFdnZmx6S2FVVFFNWUJhMlNxQzZuMTFYaGRZNkV1OW5LcS9udGp2?=
- =?utf-8?B?YXhMcG0zVGxqLzZwcGY1N0ZJaS8wNERHTDZzeDVNbHB4bmtTcFBuSyt3aStS?=
- =?utf-8?B?YnRNcWwydmlmNXZXWmJRMUVzVXlHbml5eFl4UStibm1tai81YXU4TGpuYlc0?=
- =?utf-8?B?UWEzV0tMSHdRRWNUckFtWHRWb0c2LzJkeis4cVNCM0VyRStOL0lxc2RJVkFH?=
- =?utf-8?B?SGVGWkloRUVPazY3aDlWRTVIaHdpbVNtVVRpdUdqVWZxTWhZQ0ZqRmE0cnlk?=
- =?utf-8?B?enFVdHpyZVRIK285cklHL0JKQ3QvTWQ4ZE5tcFNzUUxFaEt4d2oxY2lUK2c2?=
- =?utf-8?B?SnpXNWNhN01TaUpPY09aR1dHcDZGSklucHVLOFd4QitFYjJJYkp4T0NBMDlh?=
- =?utf-8?B?aGxVZWowM0xUZE1MOUYzQ0t2TGMwb2Z2L1pBckQrMUxuaTd5L2dib0g5MnNW?=
- =?utf-8?B?Mmw0SFlHUXA3OFNXcXVJOWN5WUF5b2pNcndTZ3NuWktOVlpaMElobXVLWGZp?=
- =?utf-8?B?Z1Jzc2p1WHBZNmJWeklCdTZhY2R6dTdwTjRkR0xsYnB1ZElBbUpHSExXN21z?=
- =?utf-8?B?T1FNaVRBME0xQTh0UnRTMk40Q3ZRQk11ZTdhZHNDdlJmMnNHcyt0UGtXZ3hq?=
- =?utf-8?B?dzhkcUlLa2daVjg1MktBTzFkUDNqWnNLbmtSK2FoQlkxTnpQcDRZVjhUSEJP?=
- =?utf-8?Q?Hxy82t/EoLIqDZtlhEdVO1CtdvybjyGEIBGklJIP3Njtk?=
-X-MS-Exchange-AntiSpam-MessageData-1: b9oZbhn8Oh1uTY5UjGNU80YQu6tLCUqeU+Y=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:38:40.3349
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3BNYu4Q01pxZ/vKc6UyMpNaPU2abwayt32uQigQmhUW3Gb5AQZn3UkR6PukAIlnYcg686cxF5Qt4vYNXcc9kIVRt3g+8y56GbO4tiorTaKw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PPF19CAA2300
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:03:35PM -0500, Mathieu Desnoyers wrote:
-> The fallback itself is safe. The top waiter is blocked, so it cannot
-> exit. The boosted task then runs on the parameters of the top waiter.
-> They are not those of the head of the chain, but they come from a live
-> task.
+cgroup.kill and cgroup.freeze take cgroup_mutex and hold it while they
+walk every task of the subtree. cgroup.kill is how userspace OOM
+killers, service managers and container runtimes stop a workload, often
+when the system is already under pressure. Waiting for cgroup_mutex
+makes the kill as slow as the slowest cgroup operation on the machine.
 
-This was incomplete. In a chain, the top waiter is often a boosted
-SCHED_OTHER task, with no deadline parameters of its own. After the
-fallback, replenish_dl_entity() finds no parameters in the donor. It
-gives the owner a deadline of now and no runtime, at every tick. The
-owner then runs ahead of every deadline task on its CPU.
+In the Meta fleet:
 
-The same state happens without the fallback. When the donor of a
-blocked, boosted task changes, the owners below it keep the old donor.
-The blocked task keeps prio -1, and its dl.deadline does not change
-while it sleeps. So rt_mutex_adjust_prio_chain() sees no change at
-step [3], and stops before the owners below it.
+ - Over the last ten days we recorded several hung-task reports of
+   tasks blocked for more than 120 seconds in cgroup_kill_write(),
+   waiting for cgroup_mutex. The writers were systemd, two userspace OOM
+   killers (oomd and systemd-oomd), buck2 (a build system) and our
+   container agent.
 
-One CPU. O and M are SCHED_OTHER. A (10ms/100ms) and B (20ms/200ms)
-are SCHED_DEADLINE. L1 and L2 are PI futexes. A takes L1 with a
-timeout:
+ - In the reports that named the mutex owner, the owner was a
+   mkdir or rmdir that was itself waiting for kernfs_rwsem to add or
+   remove cgroup files. Two more were a mkdir reclaiming memory while it
+   allocated memcg state.
 
-  O                M                 A                    B
+ - Over four weeks, a D-state sampler saw cgroup.kill writers waiting
+   for cgroup_mutex for up to 61 minutes.
 
-  locks L2
-  spins            locks L1
-                   blocks on L2
-                                     blocks on L1
-                                       M, O: donor A
-                                                          blocks on L1
-                                                            top waiter: A
-                                     times out on L1
-                                       M: donor B
-                                       O: still donor A
-                                     exits
-                                     0-lag time:
-                                       parameters cleared
-  replenish_dl_entity(O):
-    A's parameters are 0
-    deadline = now
+There is work to shorten the kernfs_rwsem waits, but cgroup.kill doesn't
+need cgroup_mutex in the first place. It needs every task that is in the
+subtree when the kill starts to get SIGKILL, including tasks that fork
+or move while the kill runs. This series keeps that guarantee without
+cgroup_mutex, and moves cgroup.freeze off cgroup_mutex as well. After
+it, these writes don't wait for other cgroup operations (a freeze write
+only waits for other freeze writes), and other cgroup operations don't
+wait for a kill or freeze walk.
 
-The "no parameters" branch comes from "sched/deadline: Do not
-replenish a boost from cleared parameters", in the first series. Its
-changelog expects the deboost to come "soon enough". Here no walk
-reaches O before it releases L2.
+Patches 1-6 fix bugs found while auditing these paths and in the
+reviews of v1. They don't depend on the rest and can be taken first.
+Patches 1-5 are tagged for stable; patch 5 needs patch 4.
 
-I reproduced this on v14, in a VM with one CPU, with proxy execution
-on and off. A third deadline task runs a 3ms job every 50ms, with a
-50ms deadline. From A's 0-lag time until O releases L2, two jobs out
-of three miss their deadline. In the control run, A stays alive after
-its timeout, and no job misses its deadline. A debug printk confirmed
-the donors of M and O, and the refills of O.
+ 1. A failed migration can make a task walk miss a task that never left
+    the cgroup, for example a cgroup.procs reader.
+ 2. A child forked while cgroup.kill walks its parent's cgroup can
+    survive the kill.
+ 3. cgroup.kill of a cgroup below a threaded cgroup can kill processes
+    that live outside of it.
+ 4. A cgroup with its own tasks and child cgroups reports frozen=1 while
+    part of its subtree still runs, and can stay frozen=1 after a thaw.
+ 5. rmdir of a cgroup whose last task is still exiting breaks the
+    ancestors' frozen counts, so they can stop reporting frozen=1.
+ 6. cgroup_leave_frozen() tests the freeze trap bit without siglock.
 
-The walk stops at M upstream too: the series does not change
-rtmutex.c. Upstream, O would read the freed task_struct of A. This is
-from reading: I did not run upstream. This patch fixes that, but its
-changelog is wrong in three places:
-- "for a while": the owner keeps the exited donor until it releases
-  the lock.
-- "The boost is then only less accurate": not when the top waiter has
-  no parameters (see above).
-- "it needs a walk preempted at the right step": the scenario above
-  needs none.
+Patches 7 and 8 add selftests for bugs 1 and 4. Patch 9 tests cgroup.kill
+in threaded cgroups, which must keep working, and below them (bug 3).
+Patch 10 splits the kernfs active reference handling out of
+cgroup_kn_lock_live(). Patch 11 moves cgroup.kill off cgroup_mutex and
+patch 12 does the same for cgroup.freeze. Both walks rely on patch 1.
 
-Neither v14 nor dropping the WARN, as planned in my previous mail,
-fixes this.
+Without cgroup_mutex, cgroup.kill (patch 11) keeps its guarantees this
+way:
 
-Thanks,
+ - Fork: a child forked while a walk runs is killed, as in patch 2, with
+   counters so that several walks can overlap.
+ - Migration: a task that leaves a cgroup in a subtree being killed is
+   killed when the move commits, so moves out of the tree and inside it
+   can't escape. A task that moves in from outside may or may not be
+   killed; it arrived after the kill started.
+ - CLONE_INTO_CGROUP: a child placed outside the subtree by a parent
+   inside it is killed.
+ - pid namespaces: a task killed by a move or a fork is killed the way
+   the walk would kill it. The walk sends SIGKILL from the writer, so a
+   pid namespace init is spared only if the cgroup.kill writer is inside
+   its pid namespace.
+ - Threaded cgroups: a cgroup can't switch to threaded while it, or a
+   cgroup below it, is being killed. Otherwise a thread from outside
+   could join the tree, and killing that thread would kill its whole
+   process. A cgroup must be empty to switch, and cgroup.kill returns
+   right away for an empty tree. cgroup.kill refuses threaded cgroups and
+   the cgroups below them, as patch 3 does with cgroup_mutex.
 
-Mathieu
+Three behaviours change, and patch 11 documents them:
 
+ - A process moved out of a tree while the tree is being killed now gets
+   SIGKILL during the move. Before, the move waited until the kill was
+   done.
+ - A process in the tree that creates a child outside it with
+   CLONE_INTO_CGROUP gets a child that is killed right away. Before, the
+   fork waited until the kill was done, and then failed.
+ - Writing "threaded" to cgroup.type fails with EBUSY while the cgroup,
+   or a cgroup below it, is being killed. Before, it waited until the
+   kill was done. The cgroup has to be empty to switch, so this needs a
+   kill and a switch that run at the same time.
+
+cgroup.freeze (patch 12) gets a mutex of its own for writers. New
+cgroups inherit the freeze state under css_set_lock. The walk sets the
+new state of every cgroup in the tree before it walks the tasks, and
+then walks only the cgroups whose state it changed and that have tasks.
+Each task is set to the state of the cgroup it is in at that moment.
+
+Testing, in an 8 CPU VM with lockdep:
+
+ - reproducers for bugs 1-5: 1, 3, 4 and 5 need no kernel changes, 2
+   needs a sleep added by a debug patch. Bug 6 was found by reading the
+   code. The new selftests in patches 7, 8 and 9 fail without patches 1,
+   4 and 3;
+ - Tejun's reproducers from the review of v1 pass;
+ - race tests that widen each new window with sleeps from the same debug
+   patch, including migrations that fail, pid namespace inits that move
+   or create threads in cgroups the walk has passed, an ancestor that
+   switches to threaded, and cgroups created below a subtree the freeze
+   walk skipped. Each passes, and fails with its protection turned off;
+ - a random stress test (freeze, kill, migrations that succeed and fail,
+   fork, clone3, pid namespace inits, mkdir and rmdir), followed by
+   checks that the tree freezes and empties;
+ - the test_freezer, test_kill and test_core selftests;
+ - KCSAN in strict mode, with no reports in the changed code.
+
+Changes since v2, from the reviews by Sashiko and Andrew Morton, and
+Andrew's testing of v2 on a 64-CPU guest:
+ - New patch 3 (Sashiko, Andrew): cgroup.kill below a threaded cgroup
+   could kill processes that live outside of it. Mainline has this too,
+   so it is a separate fix for stable, with a selftest in patch 9.
+ - Patch 11 (Sashiko, Andrew): a switch to threaded also fails with
+   EBUSY while a cgroup below it is being killed.
+ - Patch 11 (Sashiko): the fork path decides whether its SIGKILL is
+   forced the way the walk does, by the cgroup.kill writer.
+ - Patch 12 (Andrew): the task pass skips branches without tasks, and
+   the state pass updates their frozen state. With 1,024 empty children,
+   a freeze or thaw write takes a median of 183 us, against 416 us in v2
+   and 273 us before the series.
+ - Patch 12 (Sashiko): the task pass walks only the cgroups whose state
+   the state pass changed.
+ - Patch 8 (Sashiko, Andrew): check cg_name() results before using them.
+ - Patch 1: Sashiko reported the failed migration bug on v1 as well.
+ - Rebased on cgroup/for-next 7e16ab5a117a.
+
+Changes since v1, from Tejun's review (patch numbers as in v3):
+ - New patch 1: a failed migration could make the kill and freeze walks
+   skip a task. The bug is in css_task_iter and mainline has it since
+   5ee01f1a7343, so it is a separate fix for stable, with a selftest
+   (patch 7).
+ - Patch 11: a task that leaves a tree being killed is killed the way
+   the walk would kill it, so the cgroup.kill writer's pid namespace
+   decides whether a pid namespace init dies.
+ - Patch 11: cgroup.kill returns 0 right away for an empty tree, and
+   CGRP_THREADED is set only when a switch to threaded succeeds, so a
+   switch that fails can't make cgroup.kill fail with EOPNOTSUPP.
+ - Patch 11: document the CLONE_INTO_CGROUP case.
+ - Patch 12: set the state of the whole tree before walking the tasks,
+   so a frozen task moved ahead of the walk doesn't run again.
+ - Patch 5: the stable tag names patch 4.
+
+v2: https://lore.kernel.org/r/20261130173425.4117363-1-shakeel.butt@linux.dev
+v1: https://lore.kernel.org/r/20261129183524.1052436-1-shakeel.butt@linux.dev
+
+Shakeel Butt (12):
+  cgroup: don't lose a task in css_task_iter when a migration fails
+  cgroup: kill a child forked while cgroup.kill runs
+  cgroup: refuse cgroup.kill below a threaded cgroup
+  cgroup/freezer: check own tasks and descendants for the frozen state
+  cgroup/freezer: don't update the frozen state of removed cgroups
+  cgroup/freezer: test the freeze trap bit under siglock
+  selftests/cgroup: test cgroup.procs reads across a failed migration
+  selftests/cgroup: test the frozen state of a cgroup with tasks and
+    children
+  selftests/cgroup: test cgroup.kill in and below a threaded cgroup
+  cgroup: factor out cgroup_kn_break_active() and
+    cgroup_kn_unbreak_active()
+  cgroup: don't hold cgroup_mutex for cgroup.kill
+  cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+
+ Documentation/admin-guide/cgroup-v2.rst       |  17 +-
+ include/linux/cgroup-defs.h                   |  30 +-
+ include/linux/cgroup.h                        |   4 +-
+ include/linux/sched/task.h                    |   1 +
+ kernel/cgroup/cgroup.c                        | 500 +++++++++++++++---
+ kernel/cgroup/freezer.c                       | 249 ++++++---
+ tools/testing/selftests/cgroup/test_core.c    | 154 ++++++
+ tools/testing/selftests/cgroup/test_freezer.c | 108 ++++
+ tools/testing/selftests/cgroup/test_kill.c    | 127 +++++
+ 9 files changed, 1023 insertions(+), 167 deletions(-)
+
+
+base-commit: 7e16ab5a117a40032257a6bdd8e47e9cdacf4dca
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+2.53.1-Meta
+
