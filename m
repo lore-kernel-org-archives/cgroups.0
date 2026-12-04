@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356175;
-	b=VahAbYmEJBh/uWb9ZUVWnN0+ll28qvFga/O71MJKgWXiGZwT8/mwfo3TYZMEA14PMDNv
-	 gr2DLgabDzj1Gpra94V6dFSlfdjtOjbJF7edZqgVgQaDqjXEGO7PkAR6EOiB1OyuBYY+H
-	 b70zlQ44qECdxQAhsh8gy+8RwaRGOFQseehTya+plVl7L9aytKwgtY0sZLUqYSrGz2qhR
-	 inYys6hwz5OEDOccZ1LUIzwhyWQt5Ulx7tMcXj8qs8MD/sdwUzBpY5DeqLSaLgvN06bPC
-	 WWB9ynERlXlKoVrqQs5vIkIESwZ6wMHvtQI/MNPAMnYk7VvpAdee4ig03e9m2JzzX3w==
+	t=1796366272;
+	b=t8dYpaL/xZGzjjGsqAoh1+qCZjkltqNqp9R/vLfgHSzn86Oe4ZwSZQFQqlCCcA2y5UCp
+	 erPnFiLO/UazSTcRn7Z3jhzXRVcaMIPtAHGOt7GIbKtuJcQAh6PPRBWelX1fhciIVYHoa
+	 GYaTP8HWoQ19yu83MY10lTxL1BiWttzXN2kXHQOgCtYLH18HChxH0M9RzPV8TBtSToeEH
+	 RnfpWxOtqKqngmV6s3QCi9wKR5vG1UVpWOxMmpXmFqBanuXxAyyv7Bm3Uuhn2ne5FLMhl
+	 itJviwIK6zbtZaSYugchZdT5BqSdp7pq5f7Vm1gwe02TYRPJS3PpVRSV5qR2sqgOAjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356175;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366272;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8NCZMs7HPZi7qlfs1g7MgcCMgaZnqaEC8/hLiJW5XPA=;
-	b=fIfLIwCz4+hDhV5e7iT9pfHuZzgdeHiplPvNiIp4Qvh0701JAHFkFSyflB2l0e/UvuDJ
-	 +OZolNX+GisuatFRz4fOJftZuuKJL/ETAHN3FYMBqwmjFNoQN+D1PPyn16R6Z6nBvo1u2
-	 FSTtEHU/VR5DbOGjpdzGj3zJVSzjPnALujpw4bPQGmex9FB33gMiVYYiHD+zdFOzbIdZ4
-	 vOqlz474LTlfiK7W1rwyjaHcI/HJBA4kx1g3w3NxZju4L5Uj3Ym6Jaqek+siZljidsPPi
-	 2QVMORTjxreSEsvzDLrfDJ1k/CTAPqQGEVjJBA1U5w4HcnbMezH3AnkcDB7fvNsL3+A==
+	bh=Ie6Dy1Dqc4hZ32XVbQrFyfNyUmSIR2tvrGP1a+R/f6o=;
+	b=rh5fKNYTRFdN2rR9cbp71VA+hQmokOBlIWnT5nCAXCdGCBvvLDzdtwgMZqFPSbqLGZNA
+	 Y9dWiHSZbfFGTsnYp0hVh/fY226ICgk55Q6c6maM5pYAmZmxFxPl2QHfNDu0MJG1ynxzz
+	 00Tulv5NwimJvUtwtUntj7fyRPI9KAjI6yyZceZxkkxRkzkwsUSt7p4Bo/yD0P7V53GkU
+	 /8yYgr/kF6uWsrlBRdA1bYgOdS+HI9ezcdLVVO9dxjDfgyZmuSCZbqpdMDjQuS50jp4ac
+	 GxJffQmo651XVQ5U5Pl5FUJruixNlEX6ywxUu/7Y3g3kjvoCNWMsqpIFjjjg7a1mlBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AGo85Izu;
-	arc=none smtp.remote-ip=95.215.58.245
-Received: from mta1.migadu.com (out-245.mta1.migadu.com [95.215.58.245])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=FUXebgAs;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bzVYWJwD;
+	arc=none smtp.remote-ip=125.209.209.16
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AAE606A32C
-	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 03:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10AAE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2305606A337
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 06:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2305606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AGo85Izu
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mHfcr9wNe/5CTXQRe9eTQaKthfuxXNiT0PnyDfBd5pQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796356172; v=1; x=1796960972;
- b=AGo85Izu1J0di/7+WY5o5pdoLfuX7TaEnO2PF2Bu1DJilzNVoGlwCAByXPkJByK9eUvYxjtS
- 6gqlk23PAbtJu4Cpg1IEY9K+En+haQrmncq9nPx2LsMfiwUMEdU8T8Qp3gBqrTYU/Qw9erQjf8Y
- 9n4bZE9ldx66B1Myx5lzdeGY=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 465c6f0bcd7e2faf;
-	Fri, 04 Dec 2026 03:49:31 +0000
-X-Mizu-Trace-ID: 465c6f0bcd7e2faf
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9049fe51-6da7-4387-98b2-da4d027bc003@linux.dev>
-Date: Fri, 4 Dec 2026 11:49:19 +0800
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=FUXebgAs;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bzVYWJwD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796366270;
+	bh=6J2FwqNYCN0E4CMvrFfO8lELVC6wUyzlbnpLHgzBaIE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=FUXebgAsOD8lAlSngMh4hg26mD6stZa/zLAAbJSYDNNoW0c07KHJUSsrfU6x08KIP
+	 zAigmLsty9zpSAPhNKZEyWFxWP2JPucYlYwd0V/sT8yZD/O9uvxXKpbLdktpwtDY9f
+	 ROFuG5gGtBw2Vl4fCGXzoB8a5vxPQhUQBb8gLcfETVPJGiwkl2hBMx4udGWlJq1lfe
+	 NlmcifK57shEMn9LrEqVESuECiSTwpOG3RjYrALlrLDHtgnC5zBk8jT1vqDVwGGdHA
+	 63mPDfcd3o8RBqAo7C6caxCdAmzpODnt9ayxkiRM+QY/5RDAXJCEADY/K/PtXvH+Lh
+	 oROIsFhmGznHQ==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id dV637Fw4Qo2ZvBoo4MJ3Pw
+  for <cgroups@vger.kernel.org>;
+  Fri, 04 Dec 2026 06:37:50 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796366270; bh=6J2FwqNYCN0E4CMvrFfO8lELVC6wUyzlbnpLHgzBaIE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=bzVYWJwDq2qgy4gLyMCAI9FWf7yPOanvjzAbF9kYVGPTYO4EX5umdQK0GxVTD2AyG
+	 8layUPEsb5+4qt73hhAVRXn+fv+Deoo1fukG+683Rjl9oAL2BEtvY8uF+Ds+UU1hf6
+	 sViZZjxIKg+t6AikBl53uL8slY+Wa9ckuUTYZPI3yFFa+Da6iroaCMgXFg2Thea2I3
+	 p+Ieu0ZdkcluLvwAHD3loj2Ymm9EU0FoOcoH8LVGF0gfDTpZlxLI3xNSOAsAjFn0pz
+	 94eaxlgrutywv4sqgCwx2y2DviTJVyrqrCbi+CGuYVfOjOeefPLbPx0CHdPRoUmn7o
+	 OSwZer98Jls9g==
+X-Session-ID: piwigNZTQ-K+esYQLL0iKA
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: e9nqKqMlFqJZ+HmlFo2q+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id piwigNZTQ-K+esYQLL0iKA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 06:37:49 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] cgroup/cpuset: reject partition CPUs unavailable from parent
+Date: Fri,  4 Dec 2026 15:37:49 +0900
+Message-ID: <179636379461.1106205.6195514289695211397@skku.edu>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -58,182 +89,70 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/12] cpuset: rework local partition logic
-To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>, Kyuwon Cho <kyuwon.cho@skku.edu>,
- Hang Zhengyang <hang.zhengyang1010@gmail.com>
-References: <20261129024431.2485721-1-ridong.chen@linux.dev>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261129024431.2485721-1-ridong.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+An invalid local partition can have a remote descendant whose CPUs come
+from the top cpuset. When the local partition becomes valid again, its
+effective exclusive mask can include a CPU that the remote partition
+already removed from the parent's effective_cpus. The two partitions then
+own the same CPU.
 
+During partition validation, require each active CPU newly taken by the
+partition to be available in the parent's effective_cpus. Keep allowing a
+valid partition's existing effective exclusive CPUs, since those have
+already been removed from the parent.
 
-On 11/29/2026 10:44 AM, Ridong Chen wrote:
-> From: Ridong Chen <chenridong@xiaomi.com>
-> 
-> This is v6 of the cpuset local partition rework [1], which I started
-> while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
-> preparatory changes at the start of the series have been posted
-> separately, last as [2], and merged into cgroup. This version is based
-> on cgroup/for-7.5 and only has the part that consolidates the partition
-> state changes into common helpers, the remaining parts will follow.
-> 
-> The partition state of a cpuset is currently changed in many places, and
-> local and remote partitions are handled by different code.
-> update_parent_effective_cpumask() alone handles five partcmd_* commands
-> for local partitions, while the remote partition helpers open code the
-> same updates of partition_root_state, prs_err, effective_xcpus,
-> subpartitions_cpus and isolated_cpus.
-> 
-> The idea is to have one set of common helpers to enable, disable and
-> update a partition. Local and remote partitions only do their own
-> validation and then call these helpers, and all partition related
-> state is set or changed only inside them. After this series:
-> 
->       update_prstate()        update_cpumask()
->       update_cpumasks_hier()  cpuset_hotplug_update_tasks()
->                            |
->            +---------------+---------------+
->            |                               |
->            v                               v
->    +-------------------+         +--------------------+
->    |  local partition  |         |  remote partition  |
->    |                   |         |                    |
->    | validate_local_   |         | remote_partition_  |
->    |     partition()   |         |     enable()       |
->    | local_partition_  |         | remote_cpus_       |
->    |     enable()      |         |     update()       |
->    |     update()      |         |                    |
->    +-------------------+         +--------------------+
->            |                               |
->            +---------------+---------------+
->                            |
->                            v
->    +------------------------------------------------+
->    |  partition_enable()                            |
->    |  partition_disable()                           |
->    |  partition_update()                            |
->    +------------------------------------------------+
->                            |
->                            |  partition state, only changed here
->                            v
->    +------------------------------------------------+
->    |  cpuset:  partition_root_state, prs_err,       |
->    |           remote_partition, effective_xcpus,   |
->    |           exclusive_cpus                       |
->    |  global:  subpartitions_cpus, isolated_cpus    |
->    +------------------------------------------------+
-> 
->    partition_enable()  - make a cpuset a valid partition root, or switch
->                          a valid partition between root and isolated
->    partition_disable() - make a partition a member or invalid, give its
->                          CPUs back to the parent and propagate the change
->    partition_update()  - update the exclusive CPUs of a valid partition
-> 
-> A partition is disabled with partition_disable() directly, for both
-> local and remote partitions, as giving the CPUs back to the parent needs
-> no partition specific handling.
-> 
-> With this, every caller follows the same pattern (validate, then
-> enable/disable/update), and it is much easier to see where and why a
-> partition state changes.
-> 
-> Patches 1-3 introduce the common helpers and patches 4-6 use them for
-> remote partitions. Patches 7-11 add validate_local_partition(),
-> local_partition_enable() and local_partition_update() and convert the
-> local partition paths, including the hotplug path, to them. Patch 12
-> removes update_parent_effective_cpumask() and the partition_cmd enum.
-> 
-> The series is meant to be functionally equivalent, except that the
-> failure reason of an invalid partition is kept more accurately. For
-> example, PERR_CPUSEMPTY of a partition with empty cpuset.cpus and
-> cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS when its
-> parent changes.
-> 
-> The remaining parts of the rework, e.g. validate_remote_partition(),
-> removing the partition field updates left outside the helpers and
-> simplifying update_prstate(), will be posted as a follow-up series.
-> 
-> test_cpuset_prs.sh passes with this series applied, with no boot option,
-> with isolcpus=10-11 and with nohz_full=8-11.
-> 
-> Changes in v6:
->    - Rebase onto cgroup/for-7.5.
->    - Address the review comments from Sashiko and Guopeng.
->    - Link to v5: https://lore.kernel.org/all/20261114083124.1340140-1-ridong.chen@linux.dev/
-> 
-> Changes in v5:
->    - Drop the RFC tag and rebase onto cgroup/for-7.4-fixes, which has
->      patches 1-3 of v4 merged [2]. Only post patches 4-14 of v4.
->    - Call partition_disable() directly, instead of local_ and
->      remote_partition_disable().
->    - Add validate_local_partition() in a separate patch.
->    - Keep PERR_CPUSEMPTY for empty cpumasks (Sashiko).
->    - Add __maybe_unused to unused helpers (Guopeng).
->    - Link to v4: https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
-> 
-> [1] https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
-> [2] https://lore.kernel.org/all/20261112031931.2815548-1-ridong.chen@linux.dev/
-> 
-> Ridong Chen (12):
->    cpuset: introduce partition_enable()
->    cpuset: introduce partition_disable()
->    cpuset: introduce partition_update()
->    cpuset: use partition_enable() for remote partition enablement
->    cpuset: use partition_disable() for remote partition disablement
->    cpuset: use partition_update() for remote partition update
->    cpuset: introduce validate_local_partition()
->    cpuset: introduce local_partition_enable()
->    cpuset: use partition_disable() for local partition disablement
->    cpuset: use partition_disable() to invalidate local partition
->    cpuset: introduce local_partition_update()
->    cpuset: remove update_parent_effective_cpumask
-> 
->   kernel/cgroup/cpuset.c | 849 +++++++++++++++++++----------------------
->   1 file changed, 401 insertions(+), 448 deletions(-)
-> 
-> 
-> base-commit: db5a3d08c70b0c656f5455251fadb9b459e9374c
+Fixes: 181c8e091aae ("cgroup/cpuset: Introduce remote partition")
+Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v2:
+- Move the overlap rejection from update_parent_effective_cpumask() into
+  validate_partition(), as suggested by Ridong Chen.
+- Require newly acquired active CPUs to be present in the parent's
+  effective_cpus while allowing a valid partition's existing ownership.
 
-Hi Longman,
+v1: https://lore.kernel.org/all/179611520879.292090.13931935686523381061@skku.edu/
 
-More and more people are now using AI tools to find and fix issues in
-cpuset partitions, and we have received several partition fixes
-recently, e.g. [1] and [2]. Each of them adds one more special case to
-the existing logic, mainly update_parent_effective_cpumask() and its
-callers, which is already complex and getting harder to maintain.
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-I'm not against AI-assisted bug finding, it does find real issues.
-But I'd like to move this series forward faster, so that we can stop
-adding cases to the old logic. With the rework, both issues can be
-fixed in an obvious place:
+The complete tools/testing/selftests/cgroup/test_cpuset_prs.sh test passes
+before and after this change.
 
-  - [1]: all the local partition paths (enable, cpus update and
-    recovery from invalid) go through validate_local_partition() and
-    validate_partition(), so the fix is just adding a check there that
-    the newly taken active CPUs come from the parent's effective_cpus.
+A reproducer is available on request.
 
-  - [2]: the root <-> isolated switch is done in partition_switch(),
-    and the fix is calling local_partition_update(), or
-    remote_cpus_update() for a remote partition, at its beginning.
-    Those helpers already take the new CPUs from the parent and
-    invalidate the partition on failure.
+ kernel/cgroup/cpuset.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-When you have time, could you help review v6? Your feedback
-would let me iterate on the series faster.
-
-[1] 
-https://lore.kernel.org/cgroups/311db065-5f72-4f8a-9db0-341aea19fa28@linux.dev/T/#t
-[2] 
-https://lore.kernel.org/cgroups/20261203195843.187930-1-hang.zhengyang1010@gmail.com/T/#t
-
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 3e0ed61f3a88..89505551e94e 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1449,7 +1449,7 @@ static enum prs_errcode validate_partition(struct cpuset *cs,
+ 					   struct cpumask *new_excpus,
+ 					   struct cpumask *del)
+ {
+-	int parent_prs;
++	int cpu, parent_prs;
+ 
+ 	if (new_prs == PRS_MEMBER)
+ 		return PERR_NONE;
+@@ -1459,6 +1459,14 @@ static enum prs_errcode validate_partition(struct cpuset *cs,
+ 
+ 	if (!parent)
+ 		parent = &top_cpuset;
++	for_each_cpu_and(cpu, new_excpus, cpu_active_mask) {
++		if (cpumask_test_cpu(cpu, parent->effective_cpus))
++			continue;
++		if (is_partition_valid(cs) &&
++		    cpumask_test_cpu(cpu, cs->effective_xcpus))
++			continue;
++		return PERR_NOCPUS;
++	}
+ 	parent_prs = parent->partition_root_state;
+ 	if (parent_prs > 0) {
+ 		enum prs_errcode err = prstate_housekeeping_conflict(new_prs, parent_prs,
 -- 
-Best regards
-Ridong
+2.43.0
 
