@@ -1,49 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404123;
-	b=BZijALE9fqXrPY9G20ZV2gKfxJ7DKjSYrcwoSQdkMh7ZKA0BXJed895MSCKXpCNoZnYs
-	 6KIowSiRbzIT/v2QqWE3g3rpBlRYzkTWkC2KSSKSZLlsdx2wFEvt31lc3Iw1ohWDIwEGQ
-	 GM5wRDoe7g0L9ovmhlsyc7AtW+rU8BNNxabKYdPyRzR6s7DDUtfn53KrE0pLVCku/VsPB
-	 QRAuDouvXZh8ANB91TxkUT6PGD29Hjm8Cpjs9YSP4ikhyudZVe57t8TFBIHuu7hkQ/avv
-	 5QG5IalspgWAXZ8f86VN5442zMMHPGoZdDTqJKgI7wROgwpo0gtkIbWdcPWeDB8NOtA==
+	t=1796405218;
+	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
+	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
+	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
+	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
+	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404123;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject;
-	bh=Kz+2/u91K93ctNqTADbXm2soST1zJdHz22bUzPblGjs=;
-	b=yyW3vT8S/dvtMl2fMPvqNll/xPjXYSODaQD4WUWekmr1Z1isLnDyu8jaYbdfmbIQEHFp
-	 xDhjiZowomAUeIQymdT8+ZgDRR1FVdxjVjhPYIQgHPxzZb7FPQGOFEEp4B99OWtn1dlJS
-	 yEZ5HHRe0gDpJrfFN/T3esp6Sa+L/HzbnYEJzKKTVGxMul639S9exg/0CASvxYi4HD2T2
-	 tpFiucHT3p6ieydzTMlO4n+rjoTHIfnQ/fHrTdxe6ct7rCKSZ7MiE7CrcPicvps/NaqLf
-	 85IJQGmBgokKnWZzjZCWexWLuWK/XmYpgdDAPEEUz4Mxpiz7vm7ihR1Sc3y8ojGWyeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
+	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
+	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
+	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
+	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
+	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWrC1ANd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80C0606A32F;
-	Fri,  4 Dec 2026 17:08:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
+	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWrC1ANd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696731F00A14;
-	Fri,  4 Dec 2026 17:08:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404122;
-	bh=Kz+2/u91K93ctNqTADbXm2soST1zJdHz22bUzPblGjs=;
-	h=Date:From:To:Cc:Subject;
-	b=oWrC1ANdvY27FfPGJgVFLCjzaSnehfkUwSOxD7Oq+pX49u1+mq1Xaw9VM0d1vft9D
-	 yWZfeGRcLcv4/zRBFNA8Kk8/eMGZZCYjVh10esb5CIYt3w3vd9EYT7aDwJfvPzsuk+
-	 RS2A1sqlRvAQWXBsED0ESFLn0u3dScII/rSrR/TVJXf1Vh+o+IMm6Y0qDLIIrRsY3A
-	 hHHhWnzuYEGZqNQBgn4SRqI7tet4NMnEm+ImOU1ABsZ1cgkOWbpK+6OIdB2MIYqslO
-	 nwa5R5pTERwrLugaPcnecJEayU/7JVmeJZwB9rLk0dh2poB9pMY3FgE5rHSOYi4463
-	 bo1Cv3Yd/yU0A==
-Date: Fri, 04 Dec 2026 07:08:41 -1000
-Message-ID: <6f737929ece308e4124ff09adc7bb64b@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Waiman Long <longman@redhat.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] cgroup: Fixes for v7.4-rc5
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
+	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
+	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
+	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
+	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
+	RRXQAQeQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZX3a-0000000Ed8b-2t2G;
+	Fri, 04 Dec 2026 17:26:50 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:26:48 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -52,50 +80,96 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 
-Hello,
+On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
 
-The following changes since commit c99f50e4acf86bfbbe313d79f281d83be1763260:
+> +#ifdef CONFIG_RT_MUTEXES
+> +/*
+> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
+> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
+> + * the old donor.
+> + */
+> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
+> +				    struct sched_dl_entity *pi_se)
+> +{
+> +	struct sched_dl_entity *old = dl_se->pi_se;
+> +
+> +	WRITE_ONCE(dl_se->pi_se, pi_se);
+> +	if (old != dl_se)
+> +		put_task_struct(container_of(old, struct task_struct, dl));
+> +}
+> +
+> +/* Reads of the donor of a waiter before the lookup falls back. */
+> +#define DL_DONOR_TRIES	8
+> +
+> +/*
+> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
+> + * boosted entity holds a reference on the task of its donor. The donor
+> + * is the deadline task at the head of the chain. It can stop waiting
+> + * and exit before the chain walk reaches @dl_se: that walk can be
+> + * preempted.
+> + *
+> + * The donor of @pi_task is read without the locks of @pi_task. Another
+> + * CPU can change it meanwhile, and put the last reference on the old
+> + * donor. That CPU stores the new donor first: read it again then. The
+> + * old task_struct stays readable while the rq lock is held:
+> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
+> + * off the grace period.
+> + *
+> + * Each failed tryget_task_struct() means that another CPU stored a newer
+> + * donor. This holds as long as every writer of pi_se holds a reference
+> + * on the new donor. A writer that breaks this rule could leave a dead
+> + * donor in pi_se, and every read would fail on it. So stop after
+> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
+> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
+> + * cannot exit. If it has no parameters of its own,
+> + * replenish_dl_entity() handles it as a donor that left the class.
+> + *
+> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
+> + */
+> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
+> +				struct task_struct *pi_task)
+> +{
+> +	struct sched_dl_entity *pi_se;
+> +	int tries;
+> +
+> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
+> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
+> +		if (pi_se == dl_se->pi_se)
+> +			return;
+> +		if (pi_se == dl_se ||
+> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
+> +			goto set;
+> +		/* Pairs with the ordering of refcount_dec_and_test(). */
+> +		smp_rmb();
+> +	}
+> +	WARN_ON_ONCE(1);
 
-  cgroup/rstat: disable preemption in css_rstat_updated() (2026-11-23 20:07:41 -1000)
+*groan*, so it feels like this WARN is something that could be
+constructed to trigger, which would be bad.
 
-are available in the Git repository at:
+All this takes is for a high frequency pthread_cancel() or somesuch, no?
+Create a ton of high prio tasks, get them involved in a boost chain and
+cancel them.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.4-rc5-fixes
+Or am I missing soemthing?
 
-for you to fetch changes up to f7d2a428108d90a4e3fdd2c4d7e4660e780855ff:
-
-  cgroup: Preserve sign for fractional input (2026-12-03 09:26:08 -1000)
-
-----------------------------------------------------------------
-cgroup: Fixes for v7.4-rc5
-
-- Writing a long fractional value to cpu.uclamp.min or cpu.uclamp.max could
-  divide by zero, and negative fractional values lost their sign and were
-  accepted.
-
-- A cpuset partition update could free the scheduler domain housekeeping
-  cpumask while a reader was still using it. The fix is in the CPU isolation
-  code and comes through cgroup with Frederic's review.
-
-----------------------------------------------------------------
-Chris Down (2):
-      cgroup: Fix divide error on long fractions in cgroup_parse_float()
-      selftests/cgroup: Test parsing of long fractions in cpu.uclamp.min
-
-Ridong Chen (1):
-      sched/isolation: Publish new HK_TYPE_DOMAIN cpumask under cpuset_mutex
-
-Zhiqi Zhang (1):
-      cgroup: Preserve sign for fractional input
-
- include/linux/sched/isolation.h           |  6 ++-
- kernel/cgroup/cgroup.c                    | 52 +++++++++++++++-----
- kernel/cgroup/cpuset.c                    | 12 +++--
- kernel/sched/isolation.c                  | 23 ++++++---
- tools/testing/selftests/cgroup/config     |  4 ++
- tools/testing/selftests/cgroup/test_cpu.c | 80 +++++++++++++++++++++++++++++++
- 6 files changed, 153 insertions(+), 24 deletions(-)
-
--- 
-tejun
+> +	pi_se = &pi_task->dl;
+> +	if (pi_se == dl_se->pi_se)
+> +		return;
+> +	if (pi_se != dl_se)
+> +		get_task_struct(pi_task);
+> +set:
+> +	dl_replace_donor(dl_se, pi_se);
+> +}
+> +
+> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
+> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
+> +{
+> +	dl_replace_donor(dl_se, dl_se);
+> +}
+> +#endif
