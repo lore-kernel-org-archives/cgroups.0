@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796340439;
-	b=4dgSATm+BpOeMdn1LHBaeTWYjDNKX5u/qp/uqlE+4fVvXlHYtLpMqi+FZGOrfQ6Y3RY3
-	 8D/KvYYlCM29NVeJpzp+PQGpDRWKmgAvZmzWdmczyXP8vGY88kQuPVscRi2egZXQdIRCl
-	 IxTAHfgHh2/B4L43eLTKUb/zvvQSROQ2sZ739q6RlS7aSMMwRkljOE8zB67kP/No+rTo4
-	 t/XzRghcugDN72j0bR9Ub9L4LjxODm7DD2u1pxrk/avod1Si4G3RVt53gNNNp9xtTyqHh
-	 IdXDjvDdlBwQ0Fago0SFAyJjnmELfpwtyb9yWU3cSqYKIJIKoaduSOyTA1aTcrXTU+Q==
+	t=1796348148;
+	b=4cEtHWjte0i0oI9bcfXvXj2a30mv+CF2p/mG3uEwl6WKX73N14Wu7xijOMI6nmSDY+Rw
+	 XjKQjvdjyUtndTaDDCdSpmV8L8l/QQXlHuDjmD11V3gVQmd35RZYZRph8dhO80R1fNfVS
+	 HJUYdPsVZv8ujxZH82F8HoyKK1wcw2sWwvMw7KJ4Ns5M5YOP37V7+HdiyoV2GegFxq0Pl
+	 pYOLtYq7fQm2g0TMFJxvWuNwtBzo4HAb00o4DbfXOlF11q+6oWwWI/A6vfXNsuEVFNpPb
+	 PW2+sX8fg6wysYIDySNjzazL//Ljq9MrPpB50f5K77c9WgHIUIgoMU1bAFMVYDJX5Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340439;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6FHbYx4TC+90xOo5Dg5yCdk3Iml3jeiva2NLIJaBKCM=;
-	b=KHb68oEaRYimVVFHmyzmn28QdSxVPYEU8Ho3c2TX6tm43K9vApRCMv4/71+WGQu2CxOt
-	 W05mkE5G57OO/D1lA2j//xy6wm1iHDBkFKWHFEYdjhuKQVxGcQ4cNjJUk0LaBYJY1Vcxz
-	 0fVe7vhGbyMJY42OBeOhArU5HrP2QmC4wSbz7aEJLin9biXyAnTZAuFLFexD/deIwn+UX
-	 fB1AyuYgZ7slbiuxYB1XP3Cd5/SwvAyfBeM7bdaLhCWG93fSz2suZ4Ue5bXk8EoI2CmRm
-	 ALk6t6RCTjODnyhCq0Ro2T8brwozlgtME+AXpBymIt8nUCvRTyMa+6nu+l7zugm8Csw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348148;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:To:Cc:Mime-Version:Date:From:
+	 X-Lms-Return-Path:References:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:Subject;
+	bh=PW1iqvgxc2u/p/hh3q6ktgCRHbECoExBHi5nArpQNfk=;
+	b=apPwuvvxmKafPUExJuShkWD54fu503FHrjozHD/igI18pPWRBs3K5mJMQJBQzzGqLVtF
+	 P/su0Ry7JAxP29+/f3PDI2HYAJv2C+N+HgG17em8TTZOeomEF+fG2qo0DpLHAHrvC9isU
+	 Y7CLAiN0HvvqUGhiFC6gi2DwqDglc2a4hFrpkdIzDoqZzJgNoLH4JDs7hl7L3y+JGvmRN
+	 lsIfG8DTpRUbdphrtPahmuTQaTTUnZ/d3aD8o2AEqpZwQWGXYm5ndAZ5XKyF4uS7w8xlj
+	 0LyhULrEoj6XY4KpqEu02dbeHlP6TTgPByntlioc6HSbs3lILK6zh8kJyxmeHPksJ3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y32noRFL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Tpx+HWZa;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C52606A322;
-	Thu,  3 Dec 2026 23:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A677606A322
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 01:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A677606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y32noRFL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534B61F000C2;
-	Thu,  3 Dec 2026 23:27:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796340438;
-	bh=6FHbYx4TC+90xOo5Dg5yCdk3Iml3jeiva2NLIJaBKCM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y32noRFLU2FLpiMlDrkyLyRZWq0bT5H63EVlR0P4Z8jyq6XyXmBVuZ0KeCUrw/wpf
-	 4mQEmj+jN0LNCQgnmv93o88lzU9mcXgjeF16i/7pKvzz/Xv0A0oJh6LzwHoBnuuDeb
-	 xORBwWeTbmMpz979LuQJoBNWyjURVrZlvexlfX2E=
-Date: Thu, 3 Dec 2026 15:27:17 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Daehyeon Ko <4ncienth@gmail.com>
-Cc: muchun.song@linux.dev, osalvador@suse.de, david@kernel.org,
- tj@kernel.org, hongfu.li@linux.dev, linux-mm@kvack.org,
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2 RESEND] mm/hugetlb_cgroup: prevent use-after-free
- during cgroup offlining
-Message-Id: <20261203152717.67a1fb404c483f2fb1b55560@linux-foundation.org>
-In-Reply-To: <20261106060347.637480-1-4ncienth@gmail.com>
-References: <20261106060347.637480-1-4ncienth@gmail.com>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Tpx+HWZa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796348142; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=PW1iqvgxc2u/p/hh3q6ktgCRHbECoExBHi5nArpQNfk=;
+ b=Tpx+HWZaL7zYJFeCIdfC0TgbFH3b7AL4o53pQc07jZifhnoPVQZuKmo++L+EbgUu6paAXn
+ /OM91JB0dze20kgZgQAQPsSApr0OC0zXOhN/Ww89Wr1mxfyGbb3nt9KuXauEocvd2OxQ4d
+ B5okqat1Zwm2auK+Gv4FgAbkluhhCm1e2ibAJ/p5S9LcaQREg2i5Ibl4f0DJxyNghxNCq1
+ +sd8yccfp0cFRJmYG3QlJLooyZa5CE5YJlpaio34WmJym15ai4nreb+YUitIseWhtr15H5
+ 1QtIANC0S5nSXuiTJPgH8lYz5okRwpYJgkaQs+kt/8eKHjR86w4BDhNfs0vnfg==
+Message-Id: <d9210bcdf73fbe1ac8b6ec132865609a3ed68688.941cb9ee.e50d.4d57.b1a8.3ec531fafe68@bytedance.com>
+To: "Jens Axboe" <axboe@kernel.dk>
+Cc: "Christian Brauner" <brauner@kernel.org>, "Tejun Heo" <tj@kernel.org>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Christoph Hellwig" <hch@lst.de>, "Josef Bacik" <josef@toxicpanda.com>, 
+	"Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, 
+	"Roman Gushchin" <roman.gushchin@linux.dev>, 
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+	<cgroups@vger.kernel.org>, <linux-block@vger.kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,119 +62,58 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Fri, 04 Dec 2026 09:35:37 +0800
+From: "changfengnan" <changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+16b1218ec+572321+vger.kernel.org+changfengnan@bytedance.com>
+References: <20261203130234.3718286-1-changfengnan@bytedance.com>
+	<bb6feec1-5985-4963-abd7-c57d5078b1e1@kernel.dk>
+In-Reply-To: <bb6feec1-5985-4963-abd7-c57d5078b1e1@kernel.dk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: Per-bio cost of BLK_CGROUP=y, measured after 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP")
 
-On Fri,  6 Nov 2026 15:03:47 +0900 Daehyeon Ko <4ncienth@gmail.com> wrote:
 
-> A normal hugetlb charge obtains the current task's hugetlb cgroup with
-> css_tryget(), charges its page counter, and drops the CSS reference before
-> the folio is committed under hugetlb_lock.
-> 
-> The task can be migrated while the allocation is in progress.  If the old
-> CSS is then offlined, its final active-folio scan can finish before the
-> charge becomes visible.  The allocation can subsequently charge that dying
-> CSS and commit its pointer to the folio.  Once the CSS is freed, uncharging
-> the folio accesses the freed hugetlb_cgroup, including its page counter and
-> per-node usage.
-> 
-> Keep the reference acquired by the charge until commit or cancellation.  At
-> commit time, while holding hugetlb_lock, move an uncommitted charge out of
-> each dying CSS to the first live ancestor.  The hierarchical charge already
-> includes every ancestor, so moving it only requires canceling each dying
-> CSS's local count.
-> 
-> This orders commit against the offline active-folio scan: either the scan
-> runs after commit and reparents the folio, or commit observes the dying CSS
-> after the scan and selects a live ancestor.  The retained reference also
-> keeps the originally selected hugetlb_cgroup alive through this decision.
-> Reservation charges retain their existing CSS lifetime and are not
-> reparented.
-> 
-> On an unmodified v7.3 kernel with a 128-page 2 MiB pool, a
-> capability-free uid 1000 allocator racing administrator rmdir reproduced
-> KASAN writes to a freed hugetlb_cgroup in three of three boots.  Controller
-> disable reproduced the same fault.  With this change, 5,000 rmdir rounds
-> with over 1 million successful faults and 2,000 controller-disable rounds
-> with over 1.6 million successful faults completed without KASAN, LOCKDEP,
-> page-counter, or refcount reports.
-> 
+> From: "Jens Axboe"<axboe@kernel.dk>
+> Date:=C2=A0 Fri, Dec 4, 2026, 01:59
+> Subject:=C2=A0 Re: Per-bio cost of BLK_CGROUP=3Dy, measured after 7693e13=
+50b06 ("memcg: make MEMCG select BLK_CGROUP")
+> To: "Fengnan Chang"<changfengnan@bytedance.com>, "Christian Brauner"<brau=
+ner@kernel.org>, "Tejun Heo"<tj@kernel.org>
+> Cc: "Shakeel Butt"<shakeel.butt@linux.dev>, "Christoph Hellwig"<hch@lst.d=
+e>, "Josef Bacik"<josef@toxicpanda.com>, "Johannes Weiner"<hannes@cmpxchg.o=
+rg>, "Michal Hocko"<mhocko@kernel.org>, "Roman Gushchin"<roman.gushchin@lin=
+ux.dev>, "Michal Koutn=C3=BD"<mkoutny@suse.com>, <cgroups@vger.kernel.org>,=
+ <linux-block@vger.kernel.org>
+> On 12/3/26 6:02 AM, Fengnan Chang wrote:
+> > Hi,
+> >=C2=A0
+> > Since v7.4-rc3, commit 7693e1350b06 ("memcg: make MEMCG select
+> > BLK_CGROUP") forces CONFIG_BLK_CGROUP (and with it
+> > CONFIG_CGROUP_WRITEBACK) on for every CONFIG_MEMCG=3Dy build.
+> >=C2=A0
+> > After it landed, our block/io_uring performance test kernels got 4-14%
+> > slower on single-core io_uring 4K random reads: 3.8-7.4% of IOPS with
+> > the task in the root cgroup and 7.1-13.8% in a non-root cgroup, on
+> > cgroup v1 and v2 alike. =C2=A0Where the core is the bottleneck that is
+> > +65..+172 cycles and +208..+590 instructions per I/O.
+>=C2=A0
+> Ugh... Unsurprisingly, because people seemingly never performance
+> test features they add, they just assume it's free. Or if they know
+> it has a cost, then the excuse is usually "but it's behind a config
+> option so people can just turn it off", when the world runs distro
+> kernels anyway and distros turn on everything under the sun.
+>=C2=A0
+> So yes I think a series (greatly) reducing the overhead of
+> BLK_CGROUP would be _highly_ interesting. I'll echo what Tejun
+> said, do it step-by-step, and have profiles and numbers for
+> each step.
 
-Could we please get some review of this patch?
+Get, When patch is ready, I'll send with profiles and numbers for each step=
+.
 
-Thanks.
-
-> --- a/mm/hugetlb_cgroup.c
-> +++ b/mm/hugetlb_cgroup.c
-> @@ -310,11 +310,10 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->  		css_put(&h_cg->css);
->  		goto done;
->  	}
-> -	/* Reservations take a reference to the css because they do not get
-> -	 * reparented.
-> +	/*
-> +	 * Hold the CSS reference until commit. Reservations keep it longer
-> +	 * because they are not reparented.
->  	 */
-> -	if (!rsvd)
-> -		css_put(&h_cg->css);
->  done:
->  	*ptr = h_cg;
->  	return ret;
-> @@ -337,9 +336,26 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
->  					   struct hugetlb_cgroup *h_cg,
->  					   struct folio *folio, bool rsvd)
->  {
-> +	struct hugetlb_cgroup *charged_h_cg = h_cg;
-> +
->  	if (hugetlb_cgroup_disabled() || !h_cg)
-> -		return;
-> +		goto out;
->  	lockdep_assert_held(&hugetlb_lock);
-> +
-> +	/*
-> +	 * A task can be migrated after selecting h_cg. Once offlining starts,
-> +	 * redirect the uncommitted charge to a live ancestor. hugetlb_lock
-> +	 * serializes this decision with the offline scan, which reparents
-> +	 * earlier commits.
-> +	 */
-> +	if (!rsvd) {
-> +		while (css_is_dying(&h_cg->css)) {
-> +			page_counter_cancel(&h_cg->hugepage[idx], nr_pages);
-> +			/* The root CSS never dies. */
-> +			h_cg = parent_hugetlb_cgroup(h_cg);
-> +		}
-> +	}
-> +
->  	__set_hugetlb_cgroup(folio, h_cg, rsvd);
->  	if (!rsvd) {
->  		unsigned long usage =
-> @@ -352,6 +368,9 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
->  		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
->  			   usage + nr_pages);
->  	}
-> +out:
-> +	if (!rsvd && charged_h_cg)
-> +		css_put(&charged_h_cg->css);
->  }
->  
->  void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
-> @@ -419,15 +438,14 @@ static void __hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
->  					     struct hugetlb_cgroup *h_cg,
->  					     bool rsvd)
->  {
-> -	if (hugetlb_cgroup_disabled() || !h_cg)
-> +	if (!h_cg)
->  		return;
->  
->  	page_counter_uncharge(__hugetlb_cgroup_counter_from_cgroup(h_cg, idx,
->  								   rsvd),
->  			      nr_pages);
->  
-> -	if (rsvd)
-> -		css_put(&h_cg->css);
-> +	css_put(&h_cg->css);
->  }
->  
->  void hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
-> 
+>=C2=A0
+> Thanks!
+>=C2=A0
+> --=C2=A0
+> Jens Axboe
+>=C2=A0
