@@ -1,117 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416376;
-	b=QrNIvVFHNjqU0ZsGKa5qyLQjQbEd+Sn0JmzV6T+ZzNz7Txkakesj6FzUhEjvJuwNAixz
-	 QUesc02z8eVp6/OqHy7h2FhwLHGcH+h4ExX+2vd3LMjMjQkuBQNNUT6jKr/HcHSuRT+6s
-	 B/ecERZut/WKKGR8w7OUUkKG1PlbkT5Y3hoTgqzOFfH/Kv1aBp3izOVnFP6mFf8Rw0p1r
-	 8KJ6O5gYIrgNyHiYBJPQvlk0Dmt0iAWAr9EcszikF/XNROw3IPrMPGdsEVI4uU4dQRx2+
-	 oFMJdnX/DxQ/sosZJEI6RLo6tsWLxxwERtBTZWqEwjPNsMZiqhF95mbpFa4zuUnwDoQ==
+	t=1796418646;
+	b=P4fDAAYmq6Fwa5bJALKXJxFWKXJl1JBNLbeeMC1n1QtNtzCO382BXUFmTeSJJFLU3Gag
+	 2zvurZrpiB9jf5JXqmzoTckZzVtu6E0bTCEGPd3/7/1T9G/G7bxE4QspATYsFlRYPgY0O
+	 wNoeekC2Gtlo6lI3RA7AztplaiyY5OVVAbEC9AqDJxkpvL6rFEJSwcc626P46wpjP8Uxz
+	 ji5C+XjG4ib8C/wPsD0EdBPo96a1bK7U2qAkG+Mo1r+tAuHl2ZA87Fa/itGQnSkk/iz40
+	 zWMisz5hOP03l91wJUwxNw2ppdvyBgdEzsfc9PvjJnl64Q+IPhQ2kEoS8bwBoDbX8Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416376;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=c3davbxekaBfsKcGQyugBat0CsqsDpZaz4L9qNBVavc=;
-	b=kcoQV4NBYYw59IwcsnE/qRjAkltvmyvVJH6SKaJ1kSrDzPfoTdJcssQreQ9+vO60gHU/
-	 IRPXBwHThUPT3TQARZbDnI1EWRiuYXaSMtfzoXfcUM8kMGu9chBIU3HRNmfo+Yhf55QyK
-	 ztZA9rz99yj+MVEIjYtR8/aaW6cUXarIrBOpc9nouoz2bJmiD2oRKLefa6KstfrEq8UK2
-	 3DuZK591k8FyRKrwxmKPCn0npebOzP3qJiQTZQtbbz0YjGYAKasmIzeF/2WKGM1Unzw1N
-	 17MuFNGIeQG7TjPHH8hMQjm/jaEBPIs7ciAhzaVYb43tEJiolRdjlPpUFTB6z/yhWpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418646;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NkKMkIc2fWoW3pS2FmPAgQ0poMAohrp+CnpXzkYv7i0=;
+	b=dMnmnJMi904Xes+b+RAGDPDFH516HPLI8PeDSFgT7xOdwBAOrw4atqvjXodi1cilYOoB
+	 dh6hdNrJVfJUXq5BTkq3eX6epXIqE4Ep5Z2qsvX5yCoAIG3k2VGBiZ+d1m1QwQG/2GKPD
+	 8M/2vZDcBUnTR9W3X2TqvWiH01sk8xAFjNwjlV73zrBgRC8RdoNXTV8yUtEX51jEEuO8H
+	 yEChfwBEDZAgY0J8KL4iwj6doqQI75ts5Rx7pG5MVgBS9tzVTsQiPzRS3/Ywmg5MDMo4w
+	 ZIibEGHZwMJ96W4bSk3g+VBmMAAUnHP38li1lmSzN8b0UdnazdfJrIoP4aQeuKnkN9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=ZC9cUkbv;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JGPW0jO4;
+	arc=none smtp.remote-ip=91.218.175.47
+Received: from mta0.migadu.com (out-47.mta0.migadu.com [91.218.175.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89DD606A32C;
-	Fri,  4 Dec 2026 20:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89DD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3858A606A32D
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 21:10:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3858A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=ZC9cUkbv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=c3davbxekaBfsKcGQyugBat0CsqsDpZaz4L9qNBVavc=; b=ZC9cUk
-	bvwSJfzoc/p8W57rODD5OQJtBhMus1fJKPA4psLcb3hthXGMP8iSoIO09MWb13xklWqzQn7oskJ1B
-	g2VWA+oN6ISZ86VX5+D12om/D7P7AiNKlFRFG0z7Q6D1P86GTNDLWNWbKZq6qO0XvnGwiqLSXMTda
-	5lp2NwDWSHKj5v3AHE1NusnwRtnoP1OnJ10zvb+5z2snFy9Ma6EGMGq+oRW0wBEVQ5sNoPClIMJDt
-	iFsaBgwCbgPTJgEoei0MLO+zKfiShKPhujkJiKnHpy3ff2gDY1AiqQUc+9Tg7KJHBrQ2BY6zHCh1M
-	QTrzyBYP7J76dDRaGsf1IpgXLhAg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZZwl-00000002XTT-48RR;
-	Fri, 04 Dec 2026 20:32:00 +0000
-Message-ID: <23c44369bd3577dedc5026cdf37e7b48bbd4b740.camel@surriel.com>
-Subject: Re: Virtual Swap Sync
-From: Rik van Riel <riel@surriel.com>
-To: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>
-Cc: Chris Li <chrisl@kernel.org>, Kairui Song <ryncsn@gmail.com>, "David
- Hildenbrand (Arm)"	 <david@kernel.org>, Baoquan He <baoquan.he@linux.dev>,
- Michal Hocko	 <mhocko@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Shakeel Butt	 <shakeel.butt@linux.dev>, Muchun
- Song <muchun.song@linux.dev>, Kemeng Shi	 <shikemeng@huaweicloud.com>,
- Barry Song <baohua@kernel.org>, YoungJun Park	 <youngjun.park@lge.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)"	
- <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka
- (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
- =?UTF-8?Q?Baghdasaryan=EF=BF=BC?=	 <surenb@google.com>, Qi Zheng
- <qi.zheng@linux.dev>, Axel Rasmussen	 <axelrasmussen@google.com>, Yuanchu
- Xie <yuanchu@google.com>, Gregory Price	 <gourry@gourry.net>, Wenchao Hao
- <haowenchao22@gmail.com>, Jonathan Corbet	 <corbet@lwn.net>, Hugh Dickins
- <hughd@google.com>, Baolin Wang	 <baolin.wang@linux.alibaba.com>, Tejun Heo
- <tj@kernel.org>, Michal =?ISO-8859-1?Q?Koutn=FD?=	 <mkoutny@suse.com>,
- Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan	 <kunwu.chan@linux.dev>,
- Meta kernel team <kernel-team@meta.com>, Linux Memory Management List	
- <linux-mm@kvack.org>, Linux Kernel Mailing List
- <linux-kernel@vger.kernel.org>,  "open list:CONTROL GROUP - MEMORY RESOURCE
- CONTROLLER (MEMCG)"	 <cgroups@vger.kernel.org>, Andrew Morton
- <akpm@linux-foundation.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, Wei Xu
- <weixugc@google.com>, Yosry Ahmed <yosry@kernel.org>
-Date: Fri, 04 Dec 2026 15:31:59 -0500
-In-Reply-To: <axMYDd1BrX41s_H1@cmpxchg.org>
-References: 
-	<CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
-	 <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
-	 <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
-	 <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
-	 <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
-	 <CAKEwX=MsPkczkkU8HsbOOCC-Ntf5k2wea+u51cgdnpGy4vD-uA@mail.gmail.com>
-	 <axMYDd1BrX41s_H1@cmpxchg.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JGPW0jO4
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DhRRFdiflMPrb/8WU/IKoo/0dzYMAoA5jw+r2yQ5JIk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796418643; v=1; x=1797023443;
+ b=JGPW0jO4zIhYzV+Wuj+eQlTLT5/H6JPKswhZJ8yfk1KwITwAepbxEFF/zXqu5NJOn/j/LsiY
+ Dm1CoXBSnU9fQ0FftOjUOg6bahluSDR1cjw+NEcrQ1kXfzXuCuqLXt/34k1NWN2hCKzluBZypm5
+ fAKUbwCfBFqxBnrhyi9oNa9g=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 295d4b526ee4b2f7;
+	Fri, 04 Dec 2026 21:10:41 +0000
+X-Mizu-Trace-ID: 295d4b526ee4b2f7
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ian Kent <raven@themaw.net>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
+Date: Fri,  4 Dec 2026 13:10:29 -0800
+Message-ID: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -121,40 +72,68 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 2026-12-04 at 14:44 -0500, Johannes Weiner wrote:
-> On Fri, Dec 04, 2026 at 11:30:46AM -0700, Nhat Pham wrote:
-> > On Tue, Dec 1, 2026 at 10:27=E2=80=AFPM Chris Li <chrisl@kernel.org> wr=
-ote:
-> > >=20
-> > > On Mon, Nov 30, 2026 at 4:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com>
-> > > wrote:
-> > > > Ah I see. It's logical footprint, but enforced on an
-> > > > allocation/used
-> > > > basis rather than mapping (i.e address space reservation, which
-> > > > existing vm.overcommit modes regulate).
-> > > >=20
-> > > > I think swap sizing is still the wrong interface for this.
-> > > > IMHO, it's
-> > > > a crude emulation, with some downsides:
-> > > >=20
-> > > > Say the desired logical memory limit is 4GB. We have 2GB of
-> > > > physical
-> > > > memory limit, so we emulate that by setting swap size to 2GB.
-> > > > Now say
-> > > > I have a hot file cache of 1GB, and 3GB of cold anon. That
-> > > > should be
-> > > > allowed, but you'd thrash prematurely or OOM because you can
-> > > > only
->=20
-> It shouldn't be a vswap blocker. This is as incremental as it gets.
-> No memsw setup is broken, no zram setup is broken.
+kernfs_fop_readdir() takes kernfs_rwsem for reading for each entry, and
+there is one kernfs_rwsem for the whole hierarchy.  So a listing of any
+cgroup directory waits whenever a writer anywhere in cgroupfs holds the
+lock or waits for it, for example a mkdir that is preempted with the
+lock held.  Monitors such as oomd and below list cgroup directories all
+the time.  In a week of data from our 6.16 fleet, on 92% of the hosts
+where oomd or below got stuck in a kernfs read, it was in
+kernfs_fop_readdir().
 
-Agreed. The current upstream kernel does not support the
-total logical memory limit functionality, so this should
-not be a prerequisite for merging vswap.
+This series lets readdir run under RCU with a sequence count in each
+directory.  Writers keep kernfs_rwsem, and a listing step falls back to
+it only if the directory keeps changing under it.
 
-This is something we can integrate later.
+It is one step toward kernfs readers that never wait for writers.
+Andrew is working on another: keeping kernfs path walks in RCU walk,
+with lockless permission checks.  The two do not depend on each other
+and apply together.
 
---=20
-All Rights Reversed.
+Patch 1 fixes a type confusion in kernfs_drain() that patch 2's layout
+change would otherwise turn into an oops on lockdep kernels.  Patch 2
+adds the sequence count.  Patch 3 lists without the lock.
+
+In a 16 CPU VM, with 8 tasks listing cgroup directories of 36 entries
+(ranges over two or three runs):
+
+                                           before         after
+  with a SCHED_IDLE mkdir/rmdir loop sharing a CPU with a busy loop:
+    slowest listing                    205-271 ms     0.19-0.86 ms
+    listings per second                  48k-51k     1.26M-1.28M
+  with 4 mkdir/rmdir loops:
+    listings per second                  96k-98k     1.26M-1.27M
+    mkdir+rmdir pairs per second         280-285       7.2k-7.4k
+
+15 tasks listing one directory with no writers went from 157k-172k to
+549k-690k listings per second.  Listing /sys/class/net in the root
+namespace, which skips 1000 devices in other namespaces, went from
+20k-21k to 29k-30k per second.
+
+Tested with the kernfs and cgroup selftests, and with listings checked
+for missing and repeated entries while cgroup files, cgroups and network
+devices are added, removed, renamed and moved between network
+namespaces, on lockdep, KASAN and KCSAN kernels, and on a kernel that
+takes the fallback for every step.  Listings of a few sysfs and cgroupfs
+directories are the same, in the same order, before and after.
+
+The series is on vfs-7.5.kernfs.
+
+Shakeel Butt (3):
+  kernfs: don't look for open files of directories when draining
+  kernfs: add a sequence count to directories
+  kernfs: list directories without kernfs_rwsem
+
+ fs/kernfs/dir.c             | 304 ++++++++++++++++++++++++------------
+ fs/kernfs/file.c            |   7 +
+ fs/kernfs/kernfs-internal.h |  27 ++++
+ include/linux/kernfs.h      |   9 +-
+ 4 files changed, 242 insertions(+), 105 deletions(-)
+
+
+base-commit: 8900b8b7e0d8b3b754f547ea31bed1a8f6e4814a
+-- 
+2.53.1-Meta
+
