@@ -1,85 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366272;
-	b=t8dYpaL/xZGzjjGsqAoh1+qCZjkltqNqp9R/vLfgHSzn86Oe4ZwSZQFQqlCCcA2y5UCp
-	 erPnFiLO/UazSTcRn7Z3jhzXRVcaMIPtAHGOt7GIbKtuJcQAh6PPRBWelX1fhciIVYHoa
-	 GYaTP8HWoQ19yu83MY10lTxL1BiWttzXN2kXHQOgCtYLH18HChxH0M9RzPV8TBtSToeEH
-	 RnfpWxOtqKqngmV6s3QCi9wKR5vG1UVpWOxMmpXmFqBanuXxAyyv7Bm3Uuhn2ne5FLMhl
-	 itJviwIK6zbtZaSYugchZdT5BqSdp7pq5f7Vm1gwe02TYRPJS3PpVRSV5qR2sqgOAjQ==
+	t=1796368715;
+	b=srK6nky8P9fFSCbD8FdKptbhIrp8+OvdxfDquZigiYlnTLAITSAXpfxdLh8khZfbQGFt
+	 h414vAlE2FY6fC5A7N3BJDmzB+znfXOTjcLrjJaj0Emq+U9BbXabpNOmqm1pmsGM3ZYCP
+	 5rgUWkjSrwlpn/pBeKzFnNyYsLu4NG+aaUPj6EGwumVRmyi7+TgFq3NEUO0KYRdW3klg9
+	 QNhGpi/2b+7kTp3XxcADosz5FgZ3C7cln4NHtVCr1qm2oZaPxI699TMDZZe/NfWXmU4Z2
+	 P0xyuBnWUrgtvKTvmXPtiuSjw4O611EDeV+anqUe/mlQ5YYxrMewPXOe5zASMPLOLlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366272;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ie6Dy1Dqc4hZ32XVbQrFyfNyUmSIR2tvrGP1a+R/f6o=;
-	b=rh5fKNYTRFdN2rR9cbp71VA+hQmokOBlIWnT5nCAXCdGCBvvLDzdtwgMZqFPSbqLGZNA
-	 Y9dWiHSZbfFGTsnYp0hVh/fY226ICgk55Q6c6maM5pYAmZmxFxPl2QHfNDu0MJG1ynxzz
-	 00Tulv5NwimJvUtwtUntj7fyRPI9KAjI6yyZceZxkkxRkzkwsUSt7p4Bo/yD0P7V53GkU
-	 /8yYgr/kF6uWsrlBRdA1bYgOdS+HI9ezcdLVVO9dxjDfgyZmuSCZbqpdMDjQuS50jp4ac
-	 GxJffQmo651XVQ5U5Pl5FUJruixNlEX6ywxUu/7Y3g3kjvoCNWMsqpIFjjjg7a1mlBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368715;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NG/lCyPS2SdyPa7jUI15lXmRSNg2iYggRdG6fliqSHI=;
+	b=K/WfcQ06Uy0KdY345/7tLH7ppBfIkGhUbeO3g0YXVSq4eHPWHB0ny3fbAs5mXnwE98vz
+	 3HhJnT1s9MaVcLkxkUJokeC3wpeAm+z7bUCchWJQua250vRiiLviBsIPjMPYD+Yvhu7p0
+	 mrtT5b0eoZ5FOp+J2vcgptbSqrClPAUm5ut490McB59qsx/qxrpLy6VHPX3pH6LguhQX5
+	 BhTWwxSE7lp+aQI+chPrY1beCaK6kdi6aDy8RyxIX4CBA+GsWe/0e+boFuS2j7eUGltm+
+	 MPDP4Y6VKNQxjM9dT6/BwfthzJz2sH11/oYwPpGogW9byiixJjWo+DMaTf/Vqgu7SGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=FUXebgAs;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bzVYWJwD;
-	arc=none smtp.remote-ip=125.209.209.16
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="t/HCF6qJ";
+	arc=none smtp.remote-ip=95.215.58.45
+Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2305606A337
-	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 06:37:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2305606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D689606A339
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 07:18:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D689606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=FUXebgAs;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bzVYWJwD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796366270;
-	bh=6J2FwqNYCN0E4CMvrFfO8lELVC6wUyzlbnpLHgzBaIE=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=FUXebgAsOD8lAlSngMh4hg26mD6stZa/zLAAbJSYDNNoW0c07KHJUSsrfU6x08KIP
-	 zAigmLsty9zpSAPhNKZEyWFxWP2JPucYlYwd0V/sT8yZD/O9uvxXKpbLdktpwtDY9f
-	 ROFuG5gGtBw2Vl4fCGXzoB8a5vxPQhUQBb8gLcfETVPJGiwkl2hBMx4udGWlJq1lfe
-	 NlmcifK57shEMn9LrEqVESuECiSTwpOG3RjYrALlrLDHtgnC5zBk8jT1vqDVwGGdHA
-	 63mPDfcd3o8RBqAo7C6caxCdAmzpODnt9ayxkiRM+QY/5RDAXJCEADY/K/PtXvH+Lh
-	 oROIsFhmGznHQ==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id dV637Fw4Qo2ZvBoo4MJ3Pw
-  for <cgroups@vger.kernel.org>;
-  Fri, 04 Dec 2026 06:37:50 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796366270; bh=6J2FwqNYCN0E4CMvrFfO8lELVC6wUyzlbnpLHgzBaIE=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=bzVYWJwDq2qgy4gLyMCAI9FWf7yPOanvjzAbF9kYVGPTYO4EX5umdQK0GxVTD2AyG
-	 8layUPEsb5+4qt73hhAVRXn+fv+Deoo1fukG+683Rjl9oAL2BEtvY8uF+Ds+UU1hf6
-	 sViZZjxIKg+t6AikBl53uL8slY+Wa9ckuUTYZPI3yFFa+Da6iroaCMgXFg2Thea2I3
-	 p+Ieu0ZdkcluLvwAHD3loj2Ymm9EU0FoOcoH8LVGF0gfDTpZlxLI3xNSOAsAjFn0pz
-	 94eaxlgrutywv4sqgCwx2y2DviTJVyrqrCbi+CGuYVfOjOeefPLbPx0CHdPRoUmn7o
-	 OSwZer98Jls9g==
-X-Session-ID: piwigNZTQ-K+esYQLL0iKA
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: e9nqKqMlFqJZ+HmlFo2q+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id piwigNZTQ-K+esYQLL0iKA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 06:37:49 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Waiman Long <longman@redhat.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t/HCF6qJ
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ULPS2nREZt+obO051zjaGVuMaYjI0qBUFnEcFenBQdY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796368711; v=1; x=1796973511;
+ b=t/HCF6qJ7Q2kJ9we2x9ubKWXtx8s4LzpPbsWNuQ5fVfCXDYfu7WnTE+k4Yo0ioNYdEyi9J/9
+ qN7wlI3BdhJvTh/24y0pEwCByPk4CXJnatZoyqZ2nLVMDbakErYcMJQ6TRQY238laoK+ekpY1Z7
+ jsA1fFqqNF7Hp9eBCB1n/J5s=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4ef55a4993031340;
+	Fri, 04 Dec 2026 07:18:31 +0000
+X-Mizu-Trace-ID: 4ef55a4993031340
+X-Migadu-Flow: FLOW_OUT
+From: "Hui Zhu" <hui.zhu@linux.dev>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Down <chris@chrisdown.name>,
+	zhangjiao2@cmss.chinamobile.com,
+	Alireza Asgari <alireza@asgari.net>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] cgroup/cpuset: reject partition CPUs unavailable from parent
-Date: Fri,  4 Dec 2026 15:37:49 +0900
-Message-ID: <179636379461.1106205.6195514289695211397@skku.edu>
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+Subject: [PATCH v2 0/2] mm: memcg: fix memory.high allocator throttling
+Date: Fri,  4 Dec 2026 15:18:18 +0800
+Message-ID: <cover.1796367145.git.zhuhui@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -91,68 +75,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An invalid local partition can have a remote descendant whose CPUs come
-from the top cpuset. When the local partition becomes valid again, its
-effective exclusive mask can include a CPU that the remote partition
-already removed from the parent's effective_cpus. The two partitions then
-own the same CPU.
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-During partition validation, require each active CPU newly taken by the
-partition to be available in the parent's effective_cpus. Keep allowing a
-valid partition's existing effective exclusive CPUs, since those have
-already been removed from the parent.
+calculate_high_delay() turns how far a cgroup is over memory.high or
+memory.swap.high into a sleep penalty. Two independent defects corrupt
+that penalty, and since the caller treats "penalty_jiffies <= HZ / 100"
+as "nothing to do", a small result silently skips both the throttle and
+the MAX_RECLAIM_RETRIES reclaim loop.
 
-Fixes: 181c8e091aae ("cgroup/cpuset: Introduce remote partition")
-Suggested-by: Ridong Chen <ridong.chen@linux.dev>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v2:
-- Move the overlap rejection from update_parent_effective_cpumask() into
-  validate_partition(), as suggested by Ridong Chen.
-- Require newly acquired active CPUs to be present in the parent's
-  effective_cpus while allowing a valid partition's existing ownership.
+1/2: the u64 product is stored into an unsigned long before being shifted
+right 34 bits, so on 32-bit kernels it truncates to zero and throttling is
+completely inert there. Broken since v5.6.
 
-v1: https://lore.kernel.org/all/179611520879.292090.13931935686523381061@skku.edu/
+2/2: the u64 product itself wraps once a cgroup is about 130x over its
+limit (at HZ=1000), leaving an arbitrary result that can be exactly zero.
+memory.high has no lower bound, so a one-page limit with a few MB of usage
+gets there. Affects 64-bit kernels too. Broken since v5.4.
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+v2 reworks both per Johannes Weiner's review [3] of Zhang Jiao's earlier
+patch [1]: the v1 overage cap is replaced by check_mul_overflow(), and
+calculate_high_delay() and the caller's penalty_jiffies are now u64, so
+the value is narrowed only after the caller's clamp. That also drops v1's
+in-function min(), which was undoing commit ff144e69f733 ("mm/memcg: move
+penalty delay clamping out of calculate_high_delay()"). The series is now
+9 insertions and 5 deletions instead of 19 and 2.
 
-The complete tools/testing/selftests/cgroup/test_cpuset_prs.sh test passes
-before and after this change.
+The two problems stay separate patches: different regressions with
+different Fixes tags and stable lifetimes (e26733e0d0ec, v5.6, for the
+32-bit truncation; 0e4b01df8659, v5.4, for the overflow). Both are Cc'd to
+stable.
 
-A reproducer is available on request.
+This series consolidates the earlier duplicate work: Song Hu reported the
+overflow, proposed check_mul_overflow() [2] and co-developed the fix, and
+Zhang Jiao posted the first fix [1]. I offered Zhang Jiao a combined series
+with the overflow fix under his name and followed up a week later, but had
+no reply, so I am carrying it forward under my own name with credit to
+both.
 
- kernel/cgroup/cpuset.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Verified: built for arm64 and for arm (multi_v7_defconfig plus MEMCG) with
+W=1, no warnings; checkpatch --strict is clean. The arithmetic matches
+exact 128-bit results across the whole tuning table and a 28M-case sweep:
+the reworked version is correct on every case, while the current code is
+wrong on 1439 of them at 64-bit and on all of them at 32-bit. Neither
+patch was run on real 32-bit hardware.
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 3e0ed61f3a88..89505551e94e 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -1449,7 +1449,7 @@ static enum prs_errcode validate_partition(struct cpuset *cs,
- 					   struct cpumask *new_excpus,
- 					   struct cpumask *del)
- {
--	int parent_prs;
-+	int cpu, parent_prs;
- 
- 	if (new_prs == PRS_MEMBER)
- 		return PERR_NONE;
-@@ -1459,6 +1459,14 @@ static enum prs_errcode validate_partition(struct cpuset *cs,
- 
- 	if (!parent)
- 		parent = &top_cpuset;
-+	for_each_cpu_and(cpu, new_excpus, cpu_active_mask) {
-+		if (cpumask_test_cpu(cpu, parent->effective_cpus))
-+			continue;
-+		if (is_partition_valid(cs) &&
-+		    cpumask_test_cpu(cpu, cs->effective_xcpus))
-+			continue;
-+		return PERR_NOCPUS;
-+	}
- 	parent_prs = parent->partition_root_state;
- 	if (parent_prs > 0) {
- 		enum prs_errcode err = prstate_housekeeping_conflict(new_prs, parent_prs,
+Hui Zhu (2):
+  mm: memcg: fix zero throttle delay on 32-bit kernels
+  mm: memcg: fix memory.high throttle lost to u64 overflow
+
+ mm/memcontrol.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
 -- 
-2.43.0
+2.53.0
 
