@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.85
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424033;
-	b=XhZFGS9xqm6q0QGUIDEKs5rl70iPQRoSLNM8YGaVz7J7W82bpRsD5SCnQhlMpj2d+IeE
-	 EQmpM2s02Sx/nzPKhv+CKceBLcs/VfnsyIQF/L/OLsRDOaHS6s3ln1Otxt9vfU9zU8U6U
-	 tX1RFUvjcD0wyfpz2yO0IhaYomBfOZi4U3d9Eu0E01pJmH1zcG4UcS3rauICuRJIgGoKX
-	 +tyNRzcXtqStk5f19t/7YVP3z/qtJ7kZ4SZPnCIN47wdVrGT3DR8JAKyvt5vXov/diFS6
-	 g6V/PKaULgmmZ7Cxh24bBrhBHbUxz8nc6P8lUTk0CdEzGKDBFDD/GUSdbX50TeUFGKg==
+	t=1796424051;
+	b=vUwFe9RpTdDdpHborGEkGxbYhZo/Ijoij2Zm4USOi5JxndLxZ+0+P4idiEbAFoF/p5rT
+	 wYGZROtGmi328wtsPasmhjs0ImbtoMorlM5QpPug/H7slJY7rT22ecCJ6ae5nDjqdFTh9
+	 LB7l/P+GslQxe35tT8llW6TMPLc8cFx4Vplhqq5xIUtCKv8DbHn7yiUQvulmhIcbxzIUP
+	 jKBmEHVAaU0Su8/0JmwESTrEvaaWigZCOnh+0BHESQTuoYDB8mYfPmXqScIiBT3U3ZuLd
+	 R7ZcVP4WvSGqR0dxZRsFwXfCXELT033FZ1X6phbPopl44s6ZI9uUhoke4zZmnZc4u8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424051;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XL/GK2IIQ1heuwCjY01SlpVEaufu3v1y0zUZdIKks1g=;
-	b=g/oCijf+Cutk/FOHsEuwOJ4JMeuItWNcADT04QZuL23dRwnwdESaGIzFdtAQiF+D8Hmu
-	 F18gnxW6wcwHzVOvwqjiOj1ZLavQPxPmDk8FvA+NCEQ8oiTxUMlOHGGNRKZtCN9kGVLZm
-	 ravGgdP1TLMipSuh+JC2taN/5xtoW4I7gfVH/00sl9VjQwywB7t4NFQbJgAWfH2gVitDB
-	 pBS/st9h/YYofrs+1mMjeogii4W6CGcAIHPR2ihJNFDM8YncmPi/eGJYDfk6Rb8U7h0rC
-	 d7d6d18HCSyecBRMxMqu0Q7to0BC7GdsFcONJ9iZFqE7OL+XC26W2WXi15sghNlVRxA==
+	bh=8UGfdkysyyU3mbA2RdXtwN1hR633cIPXs0CtkBL38hk=;
+	b=NHx/GMaGpbrO4iGV0J531+aLTHU4h8klCWd3K46UUtWGnl0YQA5co+s+guuqnqUyJq2X
+	 M5J3Z0g57lQggKcGBYaDNYCxuTL+RWnxhhNfHfFtPm6xT5UI/2aev44OubrTKySo8hUK+
+	 fDV5buCS5F6NAUFjSbpMy+KDPbplDa94I5QFfziCsJmDldNJgQ/6/vOjJNsqAGqkTtsNt
+	 qQaz+ZZZgp5hQHewvuQ01BcqOydq/TD3UgpW+3pD4VntzyS8SF+Jqray1TAAS0fJgd8VD
+	 X922gpJ3w6sLHbsFeQqdwkEI3ekUgAcxROHn50Ig6laVSO5PlC34ZuWoJw9qAiyzzxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iZjOTB8m;
-	arc=none smtp.remote-ip=95.215.58.78
-Received: from mta1.migadu.com (out-78.mta1.migadu.com [95.215.58.78])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SGKO38+O;
+	arc=none smtp.remote-ip=95.215.58.85
+Received: from mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC50D606A339
-	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 22:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC50D606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5DE606A32C
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 22:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A5DE606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iZjOTB8m
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SGKO38+O
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tNcjGqnVvFSa+fmK+jKfsr5BKkeuHg5YK6yraJV2ea0=;
+DKIM-Signature: a=rsa-sha256; bh=yS/8X5nq7YoVBwEneL2zbVnVE0WXMlyPzeGhxVJc4Tw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796424030; v=1; x=1797028830;
- b=iZjOTB8mqwtSTy7YPrICSbQUvAJnnnzjfc/XLUe/P/mFZck8i+HdZprjuaefnpCtJCREloVW
- K04AMh+6Ji2nl9dE2+5yhzcuX5ncm190foZ/zYRFFs34iucK4l+rZ7QmvgPUsbH2rtSJtfL4oML
- J7+dmTcnhKZHvbQtDiHAWdjw=
+ t=1796424049; v=1; x=1797028849;
+ b=SGKO38+OzrTDrq+0r5AtOYSMQ9np8+9Hj8C+1uhn29adxUlGD4JipZI1H+OR0hD8i2MFtVp+
+ ngk5Kghqmd4flrMqLZ1z0wuxyL458dlZZVIXiO1F34ptyIm2VnQphTz4fr5xX19TH/OlS0+ztps
+ qK0+khdkUnmVL4PvLi7OOHoI=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ccfbaf284a92199e;
-	Fri, 04 Dec 2026 22:40:29 +0000
-X-Mizu-Trace-ID: ccfbaf284a92199e
+Received: by smtp.migadu.com with ESMTPS id 237bbfc479ac3414;
+	Fri, 04 Dec 2026 22:40:33 +0000
+X-Mizu-Trace-ID: 237bbfc479ac3414
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Dennis Zhou <dennis@kernel.org>,
@@ -64,9 +64,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Meta kernel team <kernel-team@meta.com>
-Subject: [PATCH 1/2] percpu_ref: make get and put NMI safe where this_cpu ops are not
-Date: Fri,  4 Dec 2026 14:40:15 -0800
-Message-ID: <20261204224016.325944-2-shakeel.butt@linux.dev>
+Subject: [PATCH 2/2] percpu_ref: defer the release function when the last put is in NMI
+Date: Fri,  4 Dec 2026 14:40:16 -0800
+Message-ID: <20261204224016.325944-3-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204224016.325944-1-shakeel.butt@linux.dev>
 References: <20261204224016.325944-1-shakeel.butt@linux.dev>
@@ -81,174 +81,238 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-percpu_ref gets and puts can run in NMI. BPF tracing programs take and
-drop cgroup references there. memcg charging from kmalloc_nolock() and
-alloc_pages_nolock() takes and drops css and objcg references there.
+The last put can happen in NMI, but release functions are not NMI safe.
+css_release() calls queue_work(). obj_cgroup_release() takes a spinlock
+and frees memory. If the NMI interrupted a holder of one of those locks
+on the same CPU, it deadlocks.
 
-Without ARCH_HAS_NMI_SAFE_THIS_CPU_OPS, this_cpu_add() is a load and a
-store with interrupts disabled, and an NMI can land between the two. If
-the NMI updates the same counter, one of the updates is lost. A lost
-get can cause a use-after-free, and a lost put a leak. This affects
-powerpc and sparc64, for example.
+This can happen on any architecture, for example:
 
-In NMI, keep percpu mode gets and puts in a separate atomic counter,
-->nmi_count. The switch to atomic mode adds it to ->count along with the
-percpu counters. The switch waits for an RCU grace period first, and
-gets and puts run under rcu_read_lock(), so no update is missed.
+- A BPF tracing program in NMI drops the last reference to a removed
+  cgroup with bpf_cgroup_release().
+- free_pages_nolock() or kfree_nolock() in NMI drops the last reference
+  to the objcg of an offline memcg.
+- refill_stock() in NMI evicts a memcg stock slot that holds the last
+  reference to an offline memcg. drain_all_stock() can leave such slots
+  behind. This one doesn't happen on PREEMPT_RT, where the stocks are
+  not used in NMI.
 
-The NMI updates can't go to ->count itself. percpu_ref_kill() tests
-->count for zero before the switch is done, and only PERCPU_COUNT_BIAS
-keeps it from reaching zero. References taken in NMI and dropped
-outside it, or the reverse, would move ->count for good. On 32-bit,
-about 2^31 of them would let that test release a ref that is still in
-use.
+When the count drops to zero in NMI, add the ref to a per-CPU list and
+call its release function from irq_work. The count is zero, so nobody
+can take a new reference in the meantime. Puts outside NMI don't
+change, and the new check only runs when the count reaches zero.
 
-This needs NMI safe atomics, so it is only built where
-ARCH_HAVE_NMI_SAFE_CMPXCHG is set and this_cpu ops are not NMI safe.
-There, gets and puts gain an in_nmi() test, and struct percpu_ref_data
-grows by a long but stays in the same kmalloc bucket. Nothing changes
-elsewhere.
+The list node shares memory with ->rcu, so struct percpu_ref_data does
+not grow. This is safe because ->rcu is only used while switching to
+atomic mode, and the switch holds a reference while it uses ->rcu.
+
+A user that can drop its last reference in NMI must wait for the
+release function before it frees, reinitializes or resurrects the ref.
+The kernel-doc now says so. css and objcg refs already work this way.
+
+Backport note: this adds a call to irq_work_queue(). SLUB selects
+IRQ_WORK since commit af92793e52c3 ("slab: Introduce kmalloc_nolock()
+and kfree_nolock()."). Older kernels can be built without IRQ_WORK, so
+backports may need to enable it.
 
 Fixes: fda01efc6160 ("bpf: Enable cgroups to be used as kptrs")
 Fixes: e8d78dbd0199 ("mm, bpf: Use memcg in try_alloc_pages().")
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- include/linux/percpu-refcount.h | 62 ++++++++++++++++++++++++++++++---
- lib/percpu-refcount.c           |  4 +++
- 2 files changed, 62 insertions(+), 4 deletions(-)
+ include/linux/percpu-refcount.h | 36 +++++++++++++++++---
+ lib/percpu-refcount.c           | 59 ++++++++++++++++++++++++++++++---
+ 2 files changed, 87 insertions(+), 8 deletions(-)
 
 diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
-index 1e3212e2c827..c331f4b5b5c5 100644
+index c331f4b5b5c5..cf2938fa8216 100644
 --- a/include/linux/percpu-refcount.h
 +++ b/include/linux/percpu-refcount.h
-@@ -52,6 +52,7 @@
+@@ -51,6 +51,7 @@
+ #define _LINUX_PERCPU_REFCOUNT_H
  
  #include <linux/atomic.h>
++#include <linux/llist.h>
  #include <linux/percpu.h>
-+#include <linux/preempt.h>
+ #include <linux/preempt.h>
  #include <linux/rcupdate.h>
- #include <linux/types.h>
- #include <linux/gfp.h>
-@@ -92,8 +93,21 @@ enum {
- 	PERCPU_REF_ALLOW_REINIT	= 1 << 2,
- };
- 
-+/*
-+ * Where this_cpu operations are not NMI safe but atomics are, gets and puts
-+ * made in NMI while the ref is in percpu mode go to ->nmi_count.  See
-+ * __percpu_ref_add().
-+ */
-+#if !defined(CONFIG_ARCH_HAS_NMI_SAFE_THIS_CPU_OPS) && \
-+	defined(CONFIG_ARCH_HAVE_NMI_SAFE_CMPXCHG)
-+#define PERCPU_REF_NMI_COUNT
-+#endif
-+
- struct percpu_ref_data {
- 	atomic_long_t		count;
-+#ifdef PERCPU_REF_NMI_COUNT
-+	atomic_long_t		nmi_count;
-+#endif
- 	percpu_ref_func_t	*release;
+@@ -112,7 +113,16 @@ struct percpu_ref_data {
  	percpu_ref_func_t	*confirm_switch;
  	bool			force_atomic:1;
-@@ -186,6 +200,46 @@ static inline bool __ref_is_percpu(struct percpu_ref *ref,
- 	return true;
+ 	bool			allow_reinit:1;
+-	struct rcu_head		rcu;
++	union {
++		/* used while switching to atomic mode */
++		struct rcu_head		rcu;
++		/*
++		 * Queues the release when the last put is in NMI.  The count
++		 * can't reach zero while ->rcu is in use, because a switch
++		 * holds a reference until its RCU callback is done with it.
++		 */
++		struct llist_node	nmi_release_node;
++	};
+ 	struct percpu_ref	*ref;
+ };
+ 
+@@ -145,6 +155,7 @@ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
+ void percpu_ref_resurrect(struct percpu_ref *ref);
+ void percpu_ref_reinit(struct percpu_ref *ref);
+ bool percpu_ref_is_zero(struct percpu_ref *ref);
++void __percpu_ref_release_nmi(struct percpu_ref *ref);
+ 
+ /**
+  * percpu_ref_kill - drop the initial ref
+@@ -368,13 +379,29 @@ static inline bool percpu_ref_tryget_live(struct percpu_ref *ref)
+ 	return ret;
  }
  
 +/*
-+ * Internal helpers.  Add or subtract @nr while @ref is in percpu mode.
-+ *
-+ * Where this_cpu operations are not NMI safe, they only disable interrupts,
-+ * which does not keep NMIs out.  If an NMI changed a percpu counter in the
-+ * middle of such an operation on the same CPU, one of the two changes would
-+ * be lost.  So in NMI, change ->nmi_count instead.  The switch to atomic mode
-+ * adds it to ->count together with the percpu counters, after an RCU grace
-+ * period that waits for this change to finish.  ->count itself must not take
-+ * the change: it holds PERCPU_COUNT_BIAS until the switch, and
-+ * percpu_ref_kill() tests it for zero before the switch is done.
-+ *
-+ * This needs NMI safe atomics.  Without them, percpu_ref is not NMI safe.
++ * Internal helper.  Call the release function of @ref, whose count just
++ * dropped to zero.  Release functions are not written to run in NMI, so in
++ * NMI the call is deferred to irq_work.
 + */
-+static __always_inline void __percpu_ref_add(struct percpu_ref *ref,
-+					     unsigned long __percpu *percpu_count,
-+					     unsigned long nr)
++static inline void __percpu_ref_release(struct percpu_ref *ref)
 +{
-+#ifdef PERCPU_REF_NMI_COUNT
-+	if (in_nmi()) {
-+		atomic_long_add(nr, &ref->data->nmi_count);
-+		return;
-+	}
-+#endif
-+	this_cpu_add(*percpu_count, nr);
-+}
-+
-+static __always_inline void __percpu_ref_sub(struct percpu_ref *ref,
-+					     unsigned long __percpu *percpu_count,
-+					     unsigned long nr)
-+{
-+#ifdef PERCPU_REF_NMI_COUNT
-+	if (in_nmi()) {
-+		atomic_long_sub(nr, &ref->data->nmi_count);
-+		return;
-+	}
-+#endif
-+	this_cpu_sub(*percpu_count, nr);
++	if (unlikely(in_nmi()))
++		__percpu_ref_release_nmi(ref);
++	else
++		ref->data->release(ref);
 +}
 +
  /**
-  * percpu_ref_get_many - increment a percpu refcount
-  * @ref: percpu_ref to get
-@@ -202,7 +256,7 @@ static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
- 	rcu_read_lock();
- 
+  * percpu_ref_put_many - decrement a percpu refcount
+  * @ref: percpu_ref to put
+  * @nr: number of references to put
+  *
+  * Decrement the refcount, and if 0, call the release function (which was passed
+- * to percpu_ref_init())
++ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
++ * runs later from irq_work.  A user that can drop the last reference in NMI
++ * must wait for its release function before it frees, reinitializes or
++ * resurrects @ref.
+  *
+  * This function is safe to call as long as @ref is between init and exit.
+  */
+@@ -387,7 +414,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
  	if (__ref_is_percpu(ref, &percpu_count))
--		this_cpu_add(*percpu_count, nr);
-+		__percpu_ref_add(ref, percpu_count, nr);
- 	else
- 		atomic_long_add(nr, &ref->data->count);
- 
-@@ -241,7 +295,7 @@ static inline bool percpu_ref_tryget_many(struct percpu_ref *ref,
- 	rcu_read_lock();
- 
- 	if (__ref_is_percpu(ref, &percpu_count)) {
--		this_cpu_add(*percpu_count, nr);
-+		__percpu_ref_add(ref, percpu_count, nr);
- 		ret = true;
- 	} else {
- 		ret = atomic_long_add_unless(&ref->data->count, nr, 0);
-@@ -281,7 +335,7 @@ static inline bool percpu_ref_tryget_live_rcu(struct percpu_ref *ref)
- 	WARN_ON_ONCE(!rcu_read_lock_held());
- 
- 	if (likely(__ref_is_percpu(ref, &percpu_count))) {
--		this_cpu_inc(*percpu_count);
-+		__percpu_ref_add(ref, percpu_count, 1);
- 		ret = true;
- 	} else if (!(ref->percpu_count_ptr & __PERCPU_REF_DEAD)) {
- 		ret = atomic_long_inc_not_zero(&ref->data->count);
-@@ -331,7 +385,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
- 	rcu_read_lock();
- 
- 	if (__ref_is_percpu(ref, &percpu_count))
--		this_cpu_sub(*percpu_count, nr);
-+		__percpu_ref_sub(ref, percpu_count, nr);
+ 		__percpu_ref_sub(ref, percpu_count, nr);
  	else if (unlikely(atomic_long_sub_and_test(nr, &ref->data->count)))
- 		ref->data->release(ref);
+-		ref->data->release(ref);
++		__percpu_ref_release(ref);
  
+ 	rcu_read_unlock();
+ }
+@@ -397,7 +424,8 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+  * @ref: percpu_ref to put
+  *
+  * Decrement the refcount, and if 0, call the release function (which was passed
+- * to percpu_ref_init())
++ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
++ * runs later from irq_work, see percpu_ref_put_many().
+  *
+  * This function is safe to call as long as @ref is between init and exit.
+  */
 diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
-index 538741162758..5def04e3a2c3 100644
+index 5def04e3a2c3..b12cc1568d29 100644
 --- a/lib/percpu-refcount.c
 +++ b/lib/percpu-refcount.c
-@@ -210,6 +210,10 @@ static void percpu_ref_switch_to_atomic_rcu(struct rcu_head *rcu)
+@@ -3,6 +3,7 @@
  
- 	for_each_possible_cpu(cpu)
- 		count += *per_cpu_ptr(percpu_count, cpu);
-+#ifdef PERCPU_REF_NMI_COUNT
-+	/* the gets and puts made in NMI, see __percpu_ref_add() */
-+	count += atomic_long_xchg(&data->nmi_count, 0);
-+#endif
- 
- 	pr_debug("global %lu percpu %lu\n",
- 		 atomic_long_read(&data->count), count);
+ #include <linux/cache.h>
+ #include <linux/hash.h>
++#include <linux/irq_work.h>
+ #include <linux/kernel.h>
+ #include <linux/sched.h>
+ #include <linux/wait.h>
+@@ -91,7 +92,8 @@ static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
+  * to 0.  See the definitions of PERCPU_REF_INIT_* flags for flag behaviors.
+  *
+  * Note that @release must not sleep - it may potentially be called from RCU
+- * callback context by percpu_ref_kill().
++ * callback context by percpu_ref_kill(), or from irq_work if the last
++ * reference is dropped in NMI.
+  */
+ int percpu_ref_init(struct percpu_ref *ref, percpu_ref_func_t *release,
+ 		    unsigned int flags, gfp_t gfp)
+@@ -445,7 +447,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
+  * percpu_ref_is_zero - test whether a percpu refcount reached zero
+  * @ref: percpu_ref to test
+  *
+- * Returns %true if @ref reached zero.
++ * Returns %true if @ref reached zero.  If the last reference was dropped in NMI,
++ * this can return %true before the release function has run, see
++ * percpu_ref_put_many().
+  *
+  * This function is safe to call as long as @ref is between init and exit.
+  */
+@@ -476,7 +480,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_is_zero);
+  *
+  * Re-initialize @ref so that it's in the same state as when it finished
+  * percpu_ref_init() ignoring %PERCPU_REF_INIT_DEAD.  @ref must have been
+- * initialized successfully and reached 0 but not exited.
++ * initialized successfully and reached 0 but not exited.  If the last
++ * reference can be dropped in NMI, the release function must also have run,
++ * see percpu_ref_put_many().
+  *
+  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
+  * this function is in progress.
+@@ -498,7 +504,8 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
+  *
+  * If @ref->release() frees @ref then the caller is responsible for
+  * guaranteeing that @ref->release() does not get called while this
+- * function is in progress.
++ * function is in progress.  That includes a release that
++ * percpu_ref_put_many() deferred from NMI.
+  *
+  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
+  * this function is in progress.
+@@ -521,3 +528,47 @@ void percpu_ref_resurrect(struct percpu_ref *ref)
+ 	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
++
++/*
++ * Release functions take locks, free memory and queue work, none of which is
++ * safe in NMI.  When the last reference is dropped in NMI, the ref is queued
++ * here and its release function is called from irq_work on the same CPU.
++ */
++struct percpu_ref_nmi_release {
++	struct llist_head	refs;
++	struct irq_work		work;
++};
++
++static void percpu_ref_nmi_release_fn(struct irq_work *work);
++
++static DEFINE_PER_CPU(struct percpu_ref_nmi_release, percpu_ref_nmi_release) = {
++	.refs	= LLIST_HEAD_INIT(refs),
++	.work	= IRQ_WORK_INIT(percpu_ref_nmi_release_fn),
++};
++
++static void percpu_ref_nmi_release_fn(struct irq_work *work)
++{
++	struct percpu_ref_nmi_release *nmi_release =
++		container_of(work, struct percpu_ref_nmi_release, work);
++	struct percpu_ref_data *data, *next;
++	struct llist_node *pos;
++
++	pos = llist_del_all(&nmi_release->refs);
++	/* _safe because the release function may free @data */
++	llist_for_each_entry_safe(data, next, pos, nmi_release_node)
++		data->release(data->ref);
++}
++
++/*
++ * Called by percpu_ref_put_many() when the count of @ref drops to zero in
++ * NMI.  Don't use outside percpu-refcount proper.
++ */
++void __percpu_ref_release_nmi(struct percpu_ref *ref)
++{
++	struct percpu_ref_nmi_release *nmi_release =
++		this_cpu_ptr(&percpu_ref_nmi_release);
++
++	llist_add(&ref->data->nmi_release_node, &nmi_release->refs);
++	irq_work_queue(&nmi_release->work);
++}
++EXPORT_SYMBOL_GPL(__percpu_ref_release_nmi);
 -- 
 2.53.1-Meta
 
