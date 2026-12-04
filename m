@@ -1,101 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.109
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409060;
-	b=sQU2HxAMVSJW+wTpI2/rpjA7bzmqSSgPlV1J1CVkTO2dCTSCNVX7fZ4q/nHlf+lpL+Zr
-	 GokWlOiXd7mNkkZTfnkYzftHh/04SJ295YinVuc570ZTI2z43/RFN6g/UcHFre17b38jB
-	 P8IqkB+Ee/zRzvxW+1rEtkjFNKc1rA69/9OmDcorj3Ml4XoekRF7E8ZCPFKR7dQg9JlLP
-	 qMJ3RslzalOvM0i+sxwPyR4UPVyjmQLOjDj4c0IoT1Ch5ifGMobu41t1I7E9ScYCb9YZV
-	 jPMVYL/iaU1+DfA2i2shhgXAYBTHEH/qqtfVQTv2x4jG4dNsqVC+bYVQdmnMQBLZHpQ==
+	t=1796409525;
+	b=5DRIqfSHA9JpQCWrQkSdYVeJpCaW/JQkM0wu2+MXARKJTFge75VyA6flCBfiNFdkplPE
+	 oP4KJcnhkk/2AqXVARpwyElEksCMooDOV8JtmejqB0Mb6P+Zlrc4tXwpKtFaGbCrPpz/H
+	 3COAucq1rBvlZp7XOTQxEh5Lb9dz5MApAvQKnO90ZV0bt4tj4ivSygRTJsa76xKUAvJbb
+	 4apTfhrr4LzPwbv2MiWoeprthn7llkgYUPX5SCwZLlZk4fIclYA/KYHLk2snLor6g2GWr
+	 hLSOjdibbzvegqaAIpwaJwMn8VdsohmW71CRBOGreE0x1q3pitnj3RXTH5m8CyZOC0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Gblr6BGfgMVvn7cXn/x+x2ha+8fF2x214CIrSnsHpEc=;
-	b=d4U61JpSiHCSWrnqSTv1vxJcE3eL+alx/gbLZQH08saApdmvu9/v3cx/CjrDLtYuQJbU
-	 P7E7xaY39UQMWjFkt3FhrTFqijTg4Xagj8s7S/OT4FjBTWACKLQ5BTpDDLKSaA3YKVG02
-	 GtpDav40p8DW6CYaEX19l4lRoiF8ecN0RYySNR2yhzl7JrMQdtJytpE76rcOcDD1nP569
-	 RUGgx4khGP8xIIc/XcouVU8KMtvvI49wYIVkuRQw/ltVh4ekEp3zawvE90Zwfa46kcEh6
-	 sFE6/VrxS14JRpglGeI/4SFVoQmi6RbBxh/A9mzNoEhYL5fjyCZfDurjPJTsRoox8rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409525;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+	b=Ef9i1GcoNaGaDspZ/Jocj79Zcg3VwIsUlHHddzMpZHD0MdHMoLsOdaRELc4MWO4JHVU3
+	 13qiM4m6ytbkSl5IkJLcS8ooLmVSEijN5K3HfAbDxfvi7Jj62YM1FjF+2tZfxmVNcLaTV
+	 u0sm2LaFvb4emtte0+9dF9NU922ubFaa9vOyqxE1p6nGtfEyktHbHQh7xa4ft1E+eSJL7
+	 FnE/ZcmLtG0d4KyEcLqF2j2Lfu97EG4Hb/V+XgSRpt6nkz3wfk5hxnKCF46XldfnuOMbz
+	 FWkEUrklqnc39lCMiqFoNB5XRPDrv8/aFhPQcdiTlQr8FrClzS7BQeLMqL9nPHvJZmg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RicQt0+o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.109
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020109.outbound.protection.outlook.com [52.101.191.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10EA5606A32C
-	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 18:30:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10EA5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1184606A32C;
+	Fri,  4 Dec 2026 18:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1184606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RicQt0+o
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo912108f8f.0
-        for <cgroups@vger.kernel.org>; Fri, 04 Dec 2026 10:30:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796409058; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sS8n7q/YECubgwGjp+26npZ8NzFIYeejriQb/IFdjh2aZ1ZuM8GOmZ3BRjF9gI8rZP
-         NY8Ygswc0/FlZHGNCUFtDOZZoZ3gclIl+IHM4llJPZvyLXX5p2kP4nwtXEt1TCEvaO8W
-         TatNgPRVSrqbhdRQSL7W1WZztBQLhQW06LxS+LP8swhaVrxG8NOmUIGP2AN9kApXRqs0
-         zOA+FWVNvzbaQxLN+UYC5Mp0z1s5wfXJUHmD6dOxlL65Bjh1yCcPD/d99TIN3gQddB4S
-         +dlcJJqaGmZ7buWj3mXCEblosANR/LwqK0pTveBoj0UAb7lJSzfjTA4yRT/kk3Y77KxU
-         1Taw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gblr6BGfgMVvn7cXn/x+x2ha+8fF2x214CIrSnsHpEc=;
-        fh=3/6/qdwxVqGqqF806bEtaT3boT+RX8q8QUqHxu8fLow=;
-        b=QvfengmUr/VX3v7Oc3zkJd/oI44q26pXerRIRbFadQ3wWOQw7XmeZ5ovjIAS+H5uln
-         6ssBcxxGU/Cnu5mDJvyS8GwGXptpdaJBkZRoY5PVn8ydLsSSDXAFB02g2ung2pVz54Z1
-         N+4lnDreYtkV3EaP+Dl8rho+s3YkPj1kyh+n3Cr3YmyiJR9JB9ebq9+XmbkVQYR2Ccvk
-         2R/tGgO4i4PkbFIYGAV6CXskFrIWlWDZjmyotdWH/cFZzBzinP02WAE/pPeCh40y7BN2
-         VVPAxZ98TMswM7kd5SjhX5X9hcUEajfBbNfM0z+OkkZMo90afTsZ0N4dvGv+s0xE0NzC
-         Ihrg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409058; x=1797013858; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gblr6BGfgMVvn7cXn/x+x2ha+8fF2x214CIrSnsHpEc=;
-        b=RicQt0+oxrzzNT5pWq04yYzuqpe1r3I68kBlKFaOUMKEXZfYoTwcXDPC/ay7VWv5pf
-         DUX0TXFwJY4RcbYFnhG0opI9OmDttYwDWrz55tkGn7PkUa+rKas7Nx9Y6V+jlsxRwLve
-         1O7pmJfV/nF80V+mbpZPJOgQkMEH+Uc7LtHbUTHZ4tdf7XdcCNIGaaaQmnrFnwuAIIrS
-         D4gp3sTIeuUibBuroczgjC64xemmZ/gWjBaz/3QfRBrHT/xwbDkBB6dFcXlA7ti7mNrV
-         UENUPrv1/lReP5WNTVQ3b6Cirz/t4EmFD54qLp4lwB3bYBjhi4kcM2R+HEh2v4sScdYJ
-         HPmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409058; x=1797013858;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gblr6BGfgMVvn7cXn/x+x2ha+8fF2x214CIrSnsHpEc=;
-        b=vntaea7MJG1j2cn7qZJCvSHRJZbzjvQtnD9GADl96/t4gSfQwGsuPEg4h2M5e65ZEd
-         Z6YHnOctGNsGO+Z7iB/NAuemgUCekBx3wq8sF8DPo35yV75QLSdhPtqKP2CcmePb9AI1
-         AdcIqwtcE6UojWYLxcK1NmoJF1Vu8uwRF4ISlIYwEZM3CElgFS3OtwUEfWE54EhQYOOn
-         AxItGwjhHrziPFBIlM2zH+AslFMwYidUmO/A0xEQRQ4EUo+ZD2iV1ajQrFOM/UuNaVlK
-         5th4wdi7JFcCZX8ea9egCuHz+nGBewHnUiUk/5oHmcL5slfKyGE3Ffncxif7H/V8USy/
-         TFLw==
-X-Forwarded-Encrypted: i=1; AL+hErFvTN8clUkvtrMsuwUqlPOP+KwZS2bFpZ7P+sbjpbsapJOYUP5SgwYGOMrWb8msXtGN142MFSKC@vger.kernel.org
-X-Gm-Message-State: AB4q+uHC+X/yHUD2LNb9zLuoxz/o50J8/rbZne9iONR5FUG0DLBzHrMz
-	OdAVJePxVopkvMX04DXF1vFmKcsNE5eM6PBdRkAiFw7H8+IQUF2YEibBq2RUuIoABMiwuuyhdC8
-	mp/1PwvF6hOUVGeojltXPQ0MVtaYyhnc=
-X-Gm-Gg: AZFdTZeHQhttYbJGzHWau2lFcgOH/faLhxH7BZgM8w5YNIoGsHdYoOQx/Cz7pDLCT1B
-	dT6GDup/KBNymGieHWiUl+3HCbFyuS/kWczqMSRXhkW+nBFx92HYM1WE4SiT+Z2n4CPXO4BhU5+
-	Z/C23fYbs+reBvwOZMYVQg+78l6xVbAnrl2dAEyHmAlQ/f1woDvDjx/Fs/EwuZAUmCi2T+RYshx
-	E9JzNil2V6q/wA/zGMyewf3abflwLVDe5bLlSZubmfr9KjSSmhmDZuwCELG09aSe9bZXYVYLLpX
-	LII9iGOzijLloulglJzeDTbnqq2pvs2G/Jkm6CjcpMicetfSaXFe8b8QXS3A/vUgOhqtuGwt9hj
-	hjbXyYwiEK55cj13nKE+JZZzelpFx+mF4LgKhRXdJaGdJwrQnqtNfWh7JnZJo21LoHwsJJYBKAO
-	wEH5LpgOPCwlz7mQbWEBBI7BqRCMdNnaJULYaxEdihtjXuRaa1kqbKbrlqOfLZ4Hu3X+NyhQ==
-X-Received: by 2002:a05:6000:2dc5:b0:4a8:f1a5:efbb with SMTP id
- ffacd0b85a97d-4d1ea1d26a3mr6632274f8f.12.1796409058271; Fri, 04 Dec 2026
- 10:30:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MDH5IoLQPT03r6axGVEf7VuWjbHfFW88uAr2lmYhy5q0oNXalq8cs7F2BoUmP9M7W+7fgi7JCGCdT7nGaZSF6TDdugAfYjuX0oaXUiUSk6/+Qks9ivl3N4kLJqEASmt9/cdAu3yPggzgg5S7l46x3dQidl2cljSvCeoqXapBpcFCOfmdP5OVH9//fgeQhxa1izhEjKzRC3P2XvfpkyISdNwowRoPTPOH8iYIbvEK4g7oTrLVuE76lm786DLQtypoGcQ4qbp0Pt9XWmfdoCCUBIKOQEw6H7YAYY6IZyGv4elToH2Zk1I1fPoNDe87EF7dEgYOZKtezC/Dk2OUd4fK8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+ b=ULP7IOfcs3HkmkiPgNe2m6LyET6OBVEuHJKjajjBlCl2Lwp3ZGhZCOnNkX1pMVlDsvBWtCvImcegLveI12XIoWYF3JHkFlmuDr53L9oIM7mph6K3vsjkAjGrKYAL8i2k92tixvhvxjGmt99Tq9a1gsx0ANrkJuadbqrFjhLZWvsMHLJqoEpLezVtkXnuZmvtXn24Zvv8rqXCZsP6URpm5nlNXAhq5Kx9ZZqDmTfQmrt6gLf6Dczk6BWjrCkGhRfjii41JNvQ3c2+KUcZ5Hl5qIvnlotqOBVV4QwK3m38pZqoJ+rk3dHHc/v7AGuZ+3dWk68xwgFx7LwLH1anaszxcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+ b=jfSlX1gl/Y3B6vMxvb85U2AQ56nXYkWhn87i/0v2yqkko7+f0fDFYBy1vj3FcF2RP2uB+IWUTq1N4SsLmUGCJ/Rk6yuNCI9QJguFqgYaEfrublcHUZvLmEn5ce6zW2J5g30SHpjpmW23UKgRW5xqbyZ3vDyOpAnD6OFJvCN1T3NID3XWn9ZLfup6mk9QWLA13qBVhFjCFatmYcLW9zT5FOJV5VdL7hMJ8T54Leh0FRlZI8BCOp9d9ESSE/oXwcHXp+OqB7/lL4mbxh2Io44pM2rmxbWaQ4C8AeLutiD4jHCbduOg8mfTOHCRBxEQN5WrSTpJ4LIXt7uKtYM6pOJHbQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT2PPF19CAA2300.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b08::414) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 18:38:40 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:38:40 +0000
+Message-ID: <4ec655f5-d309-4db4-8544-f3600feff80a@efficios.com>
+Date: Fri, 4 Dec 2026 13:38:36 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
+ tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+ will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+ stable@vger.kernel.org
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+ <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+ <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
+Content-Language: en-US
+In-Reply-To: <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT1PR01CA0083.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:2d::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -105,112 +113,144 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
- <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com> <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
-In-Reply-To: <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Fri, 4 Dec 2026 11:30:46 -0700
-X-Gm-Features: Aa3M54rUmAZJDWMkl3v8Us2QAIxMOb6eehL9pHO6gvVOXrBI4yBsUF0gSisHHhc
-Message-ID: <CAKEwX=MsPkczkkU8HsbOOCC-Ntf5k2wea+u51cgdnpGy4vD-uA@mail.gmail.com>
-Subject: Re: Virtual Swap Sync
-To: Chris Li <chrisl@kernel.org>
-Cc: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Barry Song <baohua@kernel.org>, 
-	YoungJun Park <youngjun.park@lge.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT2PPF19CAA2300:EE_
+X-MS-Office365-Filtering-Correlation-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|7416014|23010399003|4143699003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	9EHZ6gNdHf+vd/P665QH8y8GDrb9FOS40zLTZ3fLU+S06gMfgH+ZlN6Tm2QP2cTMGGGu1jbmDwd+AdImRSqFBmcQiuPnnShk4DvhxBmV17eSBajrzt5t/9PirrisKvrNOeliegZSQonnKrIH+fTJvE+gju8cX66NpSrmhTnY9fxQijsZt0RzYMzYVmbu4rCRXmdoYWHBSW0MUbVxFn93IuHQnMGTGqdhL2/knM//3xASKh7ecQl4WDtfDDdmKHrUunbuEHDcVKrMX706m70Je6+CqYZv8eyzTRd3hedktzPK3EwLk6paI9ZD5+u1CJrUgCyqBd8NLmYG1CGOs36fmKX6jZFI2q7cXaA/DmTTDdLMW+8TttgMgavQqSaOwE9birqt9KVpmuOkkwFN3Uup0hnigOS/2l1nBvE206emNM/9x/+k5Rx470fKjEKhNyIeDPPkPPe7P8Csj6yysXaJh9mAx37xooO2h6Ik/gKv+D9WcqJ7MmH8S6luBUCxUw0+vndQrPlf8TlEzABF9PPajuEMEqxxNXzaeWUwt7G/lF9WBwA+bEEHbFryhFUC9FWcFUgZoYG3ECpYKEJA19x9uq+H5wlCMsDCoUl2RFNtiYs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(7416014)(23010399003)(4143699003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T0dST1dMMkNTdW50UTFMUjBTR3FYOXZpeEpRT2RESklKSjUrdTFqRlptamFh?=
+ =?utf-8?B?YjRqc1gwdXgxZkh1WSt5UURyWXF4ZVVqaE45VTE2Vy84YUNTMUhNdk8wODZU?=
+ =?utf-8?B?THJ5ZWRjL1ZVT3lSZU1wMzhrY1ppL2pBMEdoN2lLSkFtT3BLRE9XZ05HWElI?=
+ =?utf-8?B?TFUzcFJjMXF2WWFsd2N0REFzOXQrS1h1MkZ4eC9DN0dqRmRBQnQveU1pMk5m?=
+ =?utf-8?B?SDViOUlqUXZBVkNHTWhuR3FQc0JRY3JoVFdlSnhiaGtKcG9rcGpvMk1UOExS?=
+ =?utf-8?B?aEJYOFlKN1VTMDlnZTJ3aktJZ0d1OHJ3SUFOYVNQdTBUOENmRjNreXAvajlM?=
+ =?utf-8?B?N3lta2s0SVZxY1UzOE9EUVBwU0tIYnpxclNMZHRTNFZIRHVwT1dHQWZ1TlNi?=
+ =?utf-8?B?Q1lmMCtPS09xVFBsNmliSlpidUI1SHhzNWY4cjVkaGthbkhoSXRySkxrMHQr?=
+ =?utf-8?B?aUZaTHY0cEJSb25JOFppUTBCL0E0eHF3UVJFQ3RKMDBsenE3YUpXTTA0akZz?=
+ =?utf-8?B?WUh2VEVvdHM2QXEzazYxdXpJSmpuY2FXdHdqNzNzVzMwUTNtRlZVcVVFZERS?=
+ =?utf-8?B?MWNhK29IRnBPaGs5eFgyRjBFU28wTnl2MGljYjNqdlBrUkZPY2ZHcmlCTnQ5?=
+ =?utf-8?B?WUVkT2gyVzN0MzVwSjRobG5PVjM1VVBGcWMrU1BUS1FVSnNsd2VZWEljTFBu?=
+ =?utf-8?B?V0w0bHJkNU5mdGYyazEySktHRHZWQ3JPMXNyOW56YVpkcklPUzBLSU1qZE1h?=
+ =?utf-8?B?d0pyRjFPVG83V1pxSVBDODU4WXBoeEFsK2VoTld3aWY0TFFKWkUwNXkwM2do?=
+ =?utf-8?B?ZXZGcm5lOGRVMXFsczdVejBqRmVRM2NjKzd1WUhjczJreWNtVjBIeFNtRkFj?=
+ =?utf-8?B?WHRVTEtqSFNSb2ZwTjgweFVpNTNsTUpyUVo2S2c3alR2clErVStLOUdNM2Rx?=
+ =?utf-8?B?STIraFZWMHBLditMeGkydURkazJjV05vY0w2TmNqY2MxZFNtQ2x0bDBBSzFn?=
+ =?utf-8?B?dVM5VSswN004MUhvS0JQMDVRN3VESDFkVkszc1BtZ0JZcnBNRWVURWNkZkZU?=
+ =?utf-8?B?UkY1ZUo0dmU1b1RlaFFzeU83KzM0WGg5Qi9BemlxblU2UUtpald1NTdpYUVq?=
+ =?utf-8?B?SzBFU2dCbzNsVjhzUzhPZTRycnhKUU5aR1VDK3diZERRejR0aVpmSHhUMGNm?=
+ =?utf-8?B?REIwaUJXTE5nOFF5RFliVm91Vm02cC85S2RmZm1XQlFNZlpjUHFYK2xmKzJy?=
+ =?utf-8?B?cnJoZ3llUWowMmQxZHdiMFFpazhLSXcyOEZqY0FlMVdKMFNGSW80MW1Ec0Fv?=
+ =?utf-8?B?VGpKaUNIOG8zdEs0eUlGNURJcllEUTVVOU1ZdUd6algzdWYvbWNUWEpuMEZl?=
+ =?utf-8?B?Q29KVUY3ZlZYeU94OUd0N0llbnRNTlFMdFF1M05mWGlYdFJjN3NyeTllbEJR?=
+ =?utf-8?B?eU5GQ1U1RGgxTnhWazlDVWhublZlRkpLcmJqY3MvNGU4Y2VRdG1pV1ZVNENk?=
+ =?utf-8?B?VkRvZEgxaUh0eVgvaWZweFBDMFFNeWhMZWcrMVJTenNTOXBtSXh2MUVsV2lk?=
+ =?utf-8?B?SnJLL2tENnl3WTJ5NVRBYnYzZDdRM0NDWnBNVnpoNmJXUGh2THJ4NXhJVVIz?=
+ =?utf-8?B?dDRVZ3MybFdnZmx6S2FVVFFNWUJhMlNxQzZuMTFYaGRZNkV1OW5LcS9udGp2?=
+ =?utf-8?B?YXhMcG0zVGxqLzZwcGY1N0ZJaS8wNERHTDZzeDVNbHB4bmtTcFBuSyt3aStS?=
+ =?utf-8?B?YnRNcWwydmlmNXZXWmJRMUVzVXlHbml5eFl4UStibm1tai81YXU4TGpuYlc0?=
+ =?utf-8?B?UWEzV0tMSHdRRWNUckFtWHRWb0c2LzJkeis4cVNCM0VyRStOL0lxc2RJVkFH?=
+ =?utf-8?B?SGVGWkloRUVPazY3aDlWRTVIaHdpbVNtVVRpdUdqVWZxTWhZQ0ZqRmE0cnlk?=
+ =?utf-8?B?enFVdHpyZVRIK285cklHL0JKQ3QvTWQ4ZE5tcFNzUUxFaEt4d2oxY2lUK2c2?=
+ =?utf-8?B?SnpXNWNhN01TaUpPY09aR1dHcDZGSklucHVLOFd4QitFYjJJYkp4T0NBMDlh?=
+ =?utf-8?B?aGxVZWowM0xUZE1MOUYzQ0t2TGMwb2Z2L1pBckQrMUxuaTd5L2dib0g5MnNW?=
+ =?utf-8?B?Mmw0SFlHUXA3OFNXcXVJOWN5WUF5b2pNcndTZ3NuWktOVlpaMElobXVLWGZp?=
+ =?utf-8?B?Z1Jzc2p1WHBZNmJWeklCdTZhY2R6dTdwTjRkR0xsYnB1ZElBbUpHSExXN21z?=
+ =?utf-8?B?T1FNaVRBME0xQTh0UnRTMk40Q3ZRQk11ZTdhZHNDdlJmMnNHcyt0UGtXZ3hq?=
+ =?utf-8?B?dzhkcUlLa2daVjg1MktBTzFkUDNqWnNLbmtSK2FoQlkxTnpQcDRZVjhUSEJP?=
+ =?utf-8?Q?Hxy82t/EoLIqDZtlhEdVO1CtdvybjyGEIBGklJIP3Njtk?=
+X-MS-Exchange-AntiSpam-MessageData-1: b9oZbhn8Oh1uTY5UjGNU80YQu6tLCUqeU+Y=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:38:40.3349
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3BNYu4Q01pxZ/vKc6UyMpNaPU2abwayt32uQigQmhUW3Gb5AQZn3UkR6PukAIlnYcg686cxF5Qt4vYNXcc9kIVRt3g+8y56GbO4tiorTaKw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PPF19CAA2300
 
-On Tue, Dec 1, 2026 at 10:27=E2=80=AFPM Chris Li <chrisl@kernel.org> wrote:
->
-> On Mon, Nov 30, 2026 at 4:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wro=
-te:
-> > Ah I see. It's logical footprint, but enforced on an allocation/used
-> > basis rather than mapping (i.e address space reservation, which
-> > existing vm.overcommit modes regulate).
-> >
-> > I think swap sizing is still the wrong interface for this. IMHO, it's
-> > a crude emulation, with some downsides:
-> >
-> > Say the desired logical memory limit is 4GB. We have 2GB of physical
-> > memory limit, so we emulate that by setting swap size to 2GB. Now say
-> > I have a hot file cache of 1GB, and 3GB of cold anon. That should be
-> > allowed, but you'd thrash prematurely or OOM because you can only
->
-> I think you and Kairui have different requirement and assumption in mind.
-> You seem to want the maximum compression. (Max memory savings).
-> Kairui's usage case cares about the consistency serving quality by
-> limiting the total amount of swap (a bounded performance penalty
-> caused by swap). My read is that, page faults have a much higher
-> access latency than RAM. He is trading less memory saving for more
-> consistent run time behavior. The compression ratio is determined by
-> the workload, which lacks consistency from a job scheduling
-> perspective; he does not want a high compression ratio if it causes
-> too many page faults in the worst-case scenario, which would impact
-> serving performance. It is OK to OOM there, because if you have too
-> much swap, your worst-case performance is trashed anyway. In this case
-> the solution is to increase RAM not increase the swap limit.
->
-> Both requirements can be valid use cases.
+On Fri, Dec 04, 2026 at 01:03:35PM -0500, Mathieu Desnoyers wrote:
+> The fallback itself is safe. The top waiter is blocked, so it cannot
+> exit. The boosted task then runs on the parameters of the top waiter.
+> They are not those of the head of the chain, but they come from a live
+> task.
 
-Yes, my personal use case is closer to the second one (maximum
-compression), but I'm actually describing both use cases here, and I
-think static sizing interface seems wrong for both.
+This was incomplete. In a chain, the top waiter is often a boosted
+SCHED_OTHER task, with no deadline parameters of its own. After the
+fallback, replenish_dl_entity() finds no parameters in the donor. It
+gives the owner a deadline of now and no runtime, at every tick. The
+owner then runs ahead of every deadline task on its CPU.
 
-For the first use case, gating phys mem and gating swap size
-separately is not the same as gating "logical memory footprint". It's
-essentially the equivalent of using memory.max and memory.swap.max to
-simulate memsw. It's not quite accurate tbh. That's is my point. The
-user is only still using 4GB, logically speaking (1GB file and 3GB of
-anon). We're violating that guarantee, because we give the host 2GB of
-memory and 2G of offload capability, which fails to serve 4GB because
-we incorrectly predict the split.
+The same state happens without the fallback. When the donor of a
+blocked, boosted task changes, the owners below it keep the old donor.
+The blocked task keeps prio -1, and its dl.deadline does not change
+while it sleeps. So rt_mutex_adjust_prio_chain() sees no change at
+step [3], and stops before the owners below it.
 
->
-> > offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
-> > 1GB of file cache does not fit in that 2GB limit. If we can just
-> > compressed a bit more all would be good, but this requires knowing
-> > apriori compression ratio to properly set this limit right.
-> >
-> > It also limits the offloading potential of the system. On a system
->
-> Yes, that is the desired behavior for him because you two have
-> different constraints.
->
-> > that relies on proactive guest-side reclaim to overcommit VMs, we
-> > could have offloaded 3GB, but instead had to stop at 2. This adds up.
-> >
-> > Unironically host-wide memsw is correct semantics here: physical
-> > memory usage + anon offloaded ("swap"), but irregardless of split. I
-> > think this calls for a new interface. If we're going to design
-> > interfaces, why not go for the right one?
->
-> I see different usage requirements; there is no right or wrong there.
+One CPU. O and M are SCHED_OTHER. A (10ms/100ms) and B (20ms/200ms)
+are SCHED_DEADLINE. L1 and L2 are PI futexes. A takes L1 with a
+timeout:
 
-Ideally we should support both use case. I'm trying to think if there
-is a better interface than swap sizing that can work for both.
+  O                M                 A                    B
 
-Anyway, as I've said before - adding interface is easy. Removing
-interface (whether because it's the wrong thing to do, or if there's a
-better thing to do and that better thing might not be coherent with
-the old knob), is way harder. We should be more conservative, and
-expose as few knobs as possible in the beginning, then gradually
-expose knobs on a careful consideration basis.
+  locks L2
+  spins            locks L1
+                   blocks on L2
+                                     blocks on L1
+                                       M, O: donor A
+                                                          blocks on L1
+                                                            top waiter: A
+                                     times out on L1
+                                       M: donor B
+                                       O: still donor A
+                                     exits
+                                     0-lag time:
+                                       parameters cleared
+  replenish_dl_entity(O):
+    A's parameters are 0
+    deadline = now
+
+The "no parameters" branch comes from "sched/deadline: Do not
+replenish a boost from cleared parameters", in the first series. Its
+changelog expects the deboost to come "soon enough". Here no walk
+reaches O before it releases L2.
+
+I reproduced this on v14, in a VM with one CPU, with proxy execution
+on and off. A third deadline task runs a 3ms job every 50ms, with a
+50ms deadline. From A's 0-lag time until O releases L2, two jobs out
+of three miss their deadline. In the control run, A stays alive after
+its timeout, and no job misses its deadline. A debug printk confirmed
+the donors of M and O, and the refills of O.
+
+The walk stops at M upstream too: the series does not change
+rtmutex.c. Upstream, O would read the freed task_struct of A. This is
+from reading: I did not run upstream. This patch fixes that, but its
+changelog is wrong in three places:
+- "for a while": the owner keeps the exited donor until it releases
+  the lock.
+- "The boost is then only less accurate": not when the top waiter has
+  no parameters (see above).
+- "it needs a walk preempted at the right step": the scenario above
+  needs none.
+
+Neither v14 nor dropping the WARN, as planned in my previous mail,
+fixes this.
+
+Thanks,
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
