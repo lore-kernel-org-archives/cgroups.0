@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393011;
-	b=0X+vJFExgyIugSiqLTkvVGci6/YVjfgrn4KJWOLvOQRXMcii6X+w/TK7LsUK7jsB0tE6
-	 RnRLf+QTfCxNa5x0KsKU6wliDJWSW7cbCwfMJIc0uRozP14HLGJ2P4zjWl2lwLdNSI38K
-	 xcVkRzQaawAJDyx68FnQPot/WskaYQlxyrwLrVMvLPauJrGuReSbuMGWs69j5ZuwfjgL3
-	 Qo351sQww9CntpLkYfoPk2rYg3ujOhtKpw9ALq8LZ7zmoCKurqvPpl6paBcLS7T+ahLtD
-	 Sgn5FoW0v4SSaHCFXi4iO7tCUpkWCpyNGYpaP6zCpgNayi4seTlC/Pn/eLLssam+onw==
+	t=1796394998;
+	b=YdK2x108ezP+VWqe19V2Guh+DxIww6YxzR+zAU9Wnrp88sQE8gEYttN7Tmi5WQktTztw
+	 ZVjLG5bfEfJ9qmHCjYH1gAVjmi5CF1LWeM8JtHTU1N4dXWJ8+n1+bt7GEjkik8l2Esq/o
+	 F2tMBaDRNlOCiIaMQMlVAVl0GOR1pMeZpxsw0uv3Y30j1FyT1xhtSheAApFduQy4duol+
+	 znMslgUbU3vt7Rs0Mn3AYa8Q8ZuO0oi+tykZWYOVfW+cAlL+VID56xjuRrHU/1xBuFjZ5
+	 UukgyBLMehL9ANipb2R3Xwsfl6ja7l5HRgtTerBlzHRtXgeibXGRYTILfRVwHebvWUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394998;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9GssfkuMGb4wrhpEbEwLqAB/nsLgsTHBOULzF6uGB00=;
-	b=XBIWaTRc+mTq31Y7Cf0VeqZ49JmjC0JvHYOjzq1n2hA3rJkJ44+esQa3wcw0UWdPWdvV
-	 jM0ydddDoE+UPOwpoGqSUEP4CrPIUz74u4/K5hSrRiggW8HzkfeQbISarsWOvMM8ilaAE
-	 zgqCmhN9VHpXjO0OZssZsUlcB4MYmPOH8jt5dttrmN3Ea8iTHlKSrR8Fl48V+bK3K4ntc
-	 Ht7/Z0qbrfWoqBLtronPeP4I+BNIfuzwzknNwcdaTPSQgp1qv5fqF+Bh/wjApf0P1Nb3T
-	 R4R0kukuwq6Di/r3hi0+OFYqOWIwhoyfKj/93uZosaJgtVLJgVXqvr5FpuzUkFWcAbA==
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=0Kx7N7LD5/LbVyJB0nsJkb5xPyfSlXaEOSyKTCAW/iQ=;
+	b=o7RXm1P8kNHWjHLm2yrkGTEvwRvy0TSKzRzaKJSZbdhWiv9lk84OpMCzC8tTNS9Xiol4
+	 vPqhOr/6nMSALAEX8JY3hr29HiHu3hZU4DZLTB+QiuPlL+zZeUb264sHg+CWJ2BHEi1E7
+	 q/4+3kEy+nXqy8k65yCNqOkAZiA9PN9K138noJe6B/uV5zuvS44mhkE5SDpLLxzhrbKaz
+	 FzlMBE2uUzhpsRfFcxOp+LBhc/3zW0X4ya+3xjrcYArKqNKuF+nAI1BSaHVfZ6RL3EjsW
+	 v475e/f77zHye8XIt3PP6410LGu10zV2/TRud4jUjugF6HJ1ckKFIhwBqfCUmA8WEWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmpxchg.org;
 	spf=pass smtp.mailfrom=cmpxchg.org;
-	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=AAqkuqKA;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=RF0VxEwY;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78589606A32D
-	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 14:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78589606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738A2606A32C
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 14:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 738A2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmpxchg.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmpxchg.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=AAqkuqKA
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b0dba37a7fso5666897b3.0
-        for <cgroups@vger.kernel.org>; Fri, 04 Dec 2026 06:03:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=RF0VxEwY
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4d543b6b6so6210257b3.3
+        for <cgroups@vger.kernel.org>; Fri, 04 Dec 2026 06:36:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cmpxchg.org; s=google; t=1796393009; x=1796997809; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9GssfkuMGb4wrhpEbEwLqAB/nsLgsTHBOULzF6uGB00=;
-        b=AAqkuqKAVua68qcTTnoAx76uv/8hzO8qnKbpJ1kEsZNoJ0i7cOsfCwf+sg9y/R+YxW
-         jFw3rnP0XFWJbmwgyP9TSBG2pu7Lykl21ZqmWD9n32ud7NXQGdVOuJ6zrQuTEahTbFo3
-         WwWcyOzTVK7P7C3Trl0gKXltdxVo6JVhagPUhfk/F5UJeuo29yT+uWpjbr0NuJh+zHop
-         iybpbNAcF4H6phSvdfbW4OtIluq/+1C9OKFJDiP2t4lsGk7W5O1M4SpZQPfPzeGBevY8
-         01gZNc3ZZcNSuGp39CTEEhi2/Eps6VOKOmrTSi8ww2Ivohu85z7UGts/cWFEP7vvcehI
-         Mh+Q==
+        d=cmpxchg.org; s=google; t=1796394996; x=1796999796; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Kx7N7LD5/LbVyJB0nsJkb5xPyfSlXaEOSyKTCAW/iQ=;
+        b=RF0VxEwYrqKBYQCjDz5/aiJ4IM8LAmgAGY1C93Ax4HX5qSgbPV/GjitxpicotD9Us3
+         ZdIvDTb8/1pehpXnJ5Ol4IvUah0B8UI+P7QXSUsaqNtcWS+NHxTeddRrSPhxUdr+RnNa
+         9RGFKm93iArd8LyEfa0YNX+qcRMFaLxNFBXxv2oyVlEQRlvSc9oVOyEd5EjzEo08dnCS
+         dBSF4U/oRs21+Q9UpuPJZaBSL7joR/z70y/YkTI+vNxWGgW4S1FgCdaIlejvgkgimbnS
+         ASTe95gY4YuXKkQYhkvy+ib8wrE7Sa2/KkJ309uPETgaSD34rldZMMlkdz1ODvhb57Bt
+         Z5mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393009; x=1796997809;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9GssfkuMGb4wrhpEbEwLqAB/nsLgsTHBOULzF6uGB00=;
-        b=nDkvQaDxL6RiQLqX1R8OaYFtWeC6Y/fo9atPIWhDm0lnud2iZAjTC6flnUkPzt8z+H
-         tKQ8l2mmcHZysHILuffOU2bp4ku7VGdPUsuP4NpESQjco8TOhWssvjv4BZJdvISOpP9k
-         Fv8eXdwsfKLk+PBKNvSQU0rz6WwGbfSiGjVDFVUkKbtY3dl5hlmyqbtU+A+80ZNx7T/W
-         ap40XZ7GlGynMwS/oTu3U2b5Ln287PUSRZQeznlDUdo94DN9rZtqSNms7i63b7RmPQMl
-         P7uR6QmEHdQscHgB7Cm7ZL9qs0JZe+0p4Dr9Wmzubvpj/33bXP8B/Pb2hhgZg57XMqEj
-         xV8A==
-X-Forwarded-Encrypted: i=1; AL+hErG6b4eo9X5gcoISm3K7jNHBR6Ie3HyNFahXYR5G07+xSFDXn64bSSj6sVrYXYUNnqIC7BbYuedW@vger.kernel.org
-X-Gm-Message-State: AB4q+uEP4OG6JA2mkK8r64Ule0RVxgyinpCXIRQxfAf+b2sMtL38sOZ4
-	/aJC4cI9fLXp0AQj80MPeaFRKf1o4gzsdmwux+gOnv4QSG956y60iH6ri8BDmzxke8Q=
-X-Gm-Gg: AZFdTZfiN4U29uV5N8yfVELJo9tlHEGAzjoWtVBfj/UmP6PxMVEmyAduu+AzFNmA2rY
-	lDmD91hAuglEsx6iDQ40TcCUZdDtw9GFMbO+bb5P2qt4UcFOVySfStMnypYZfrAxv+OM+YYxRPU
-	QCmBgH5SMdTg7MgEATyCjv/+mlyIoIoKZoJTw5ik3O3IkytnD57uXCCP54CjfvHD1p1+VwMvSHo
-	yQ0hhi3Y8qldNZ8cxDIGbDHe9V/ukhS2yjnJjES7qlFa6HdW/4kDFNfnr1mPSjSXtFE8+06O7RJ
-	04C4TIonz/kD6izPS5tp2sdeD21fALRtkinCW1VV3c46HLj+1a6KmZaggPyrrWnGEqwVN1ldCwN
-	KqvzQO+KQII12P2LGZGjndwFfiJ04kxtTddVkwDhiejSktWPmNtOxF0pzwAAAORwDAov9O5Gqtb
-	GZe8jz+VjajPCQ0rPaw/tqRVAdRTHTQn5ZuJBSsPcsQim25yNYw/UI+iVZbf1PxfK0Menqnvrbq
-	8btyEk0EEiZ0A6KAmkqBL72il5YIJEpU7L+/aBo0/+Cy9xhJJD4sbgDmbD230N6ZG5ZrqExRnro
-	PXlenqFGKI5CC5ptXfiTaV0NdA==
-X-Received: by 2002:a05:690c:6806:b0:8b2:ff8c:63b5 with SMTP id 00721157ae682-8b660d78611mr9145397b3.46.1796393009344;
-        Fri, 04 Dec 2026 06:03:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796394996; x=1796999796;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0Kx7N7LD5/LbVyJB0nsJkb5xPyfSlXaEOSyKTCAW/iQ=;
+        b=fhfuZUdoDoUog9wPzUe+GxoETjmbYrINmMtH12E+GmuTzI+Q4VCbm08fmHUtNlV+21
+         hWuM41m0xIcM6VmNcVxq8AFJ7b4oI9pU9kE7IkR1RJ4ZPsspfoKiPpcz/e2OkCyBjUWu
+         9xErpeKVlZeDuTd+HaXsfnKN+LNbg+bSyQ3MFGUAlj2VsQZrJS8CpdC5xgHkw7QzUYn5
+         aOKvUxRkGPsynZnERIbJPFD4nNaHft2Cy8IzZ4HwFUO3/TLqtyZPgZToiXuMOm4yFDVM
+         ly1CRbvldrZBuMi1YsbRsLC0jyEfVLmGm786zhp1zvx5ipP8VI7dMGcViU/7uVhGj4TR
+         /ySw==
+X-Forwarded-Encrypted: i=1; AL+hErEwIPvEm+Z2UGu962PxdsNfHlKkenwSTo4u71BHClmscIarqi5ZiYOtnU1v9HDhlU2P0tU5PE7G@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCvw+G+5ocFd040StmzuMXTErXKGOXcnOjbaZbHlOiAuEMBy1i
+	FTBygYn8/G3zZbhXCnkSfL1xa3Q/PR4WLX7fxyIAWj4Ns0VrT9TzDrCrMMcXZ5FCnlE=
+X-Gm-Gg: AZFdTZfD55VHW7qnLCewCyQPkXQmwl5N/Xm9BiLzV24m5CiEmg0243jY+O5RYwhJ4df
+	4qlFT9AX4hen6mjQyZcNgTkclISL87jmKYGsukGrswP8adUjMQagxuMWm+hA5s8dZukbEx9dE2u
+	wQDhDkp8b4hgC64BigSDctBMx4KcnFYeqVzXMCS1PHHP8U7dHTszhiYTsvEx83WYhlKvIrCsBMN
+	SVHeJFS5Q20YWVcir6kNqYN5FEfK/DURpmwHUukZ53pviTkhJCNRuky12FEJ+Z5BPrqr/6vRjRG
+	8dZhX58uVtWWetImVq3oACsQwb07RvogdKO1SzdiWiwPPJ7xiz8uDomggqdS3oaTPlYxhbrcllP
+	3HRN7h7CNE0xJE6SGAK+wCRH65zcUiDTJ7SkHPh4CxUTlrULHVUkiEL1BiPRTtOdsGPaQZYE5TK
+	njKKLmQQDEH+vW6IqKPPDoChmepA58SwZ0hO0IwMsjE+YVEbThaD3zzyTeEa6M4Vfh/kKBMpoV/
+	l8zvDGTaoNGP+NwcoPWhtSRPJuJhqKLWpAVsaE7HXJVhIt5zIkRlbzlTnoOm4r3PJWprDMcGqhc
+	5x9pFpDuRIc2p6SSH5O/wsL5qw==
+X-Received: by 2002:a05:690c:7105:b0:8b3:5b88:a20a with SMTP id 00721157ae682-8b660d4739dmr9487137b3.61.1796394996342;
+        Fri, 04 Dec 2026 06:36:36 -0800 (PST)
 Received: from localhost ([2605:8600:200:dc6:365a:60ff:fe62:ff29])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660869004sm9808797b3.10.2026.12.04.06.03.28
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b658c45ff8sm10307287b3.0.2026.12.04.06.36.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:03:28 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:03:28 -0500
+        Fri, 04 Dec 2026 06:36:35 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:35:48 -0500
 From: Johannes Weiner <hannes@cmpxchg.org>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Down <chris@chrisdown.name>, zhangjiao2@cmss.chinamobile.com,
-	Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org,
-	Song Hu <husong@kylinos.cn>
-Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
- overflow
-Message-ID: <axLIMApn3qztLsYo@cmpxchg.org>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
- <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+To: Qinyun Tan <qinyuntan@linux.alibaba.com>
+Cc: akpm@linux-foundation.org, mhocko@kernel.org, roman.gushchin@linux.dev,
+	shakeel.butt@linux.dev, muchun.song@linux.dev, mkoutny@suse.com,
+	david@kernel.org, ziy@nvidia.com, baolin.wang@linux.alibaba.com,
+	usama.arif@linux.dev, david@fromorbit.com, qi.zheng@linux.dev,
+	yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev,
+	xlpang@linux.alibaba.com, ryncsn@gmail.com, gourry@gourry.net,
+	cgroups@vger.kernel.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 4/4] mm: zswap: mark the zswap shrinker
+ SHRINKER_NONSLAB
+Message-ID: <axLPxM7DUjURvh1T@cmpxchg.org>
+References: <20261123105334.2524066-1-qinyuntan@linux.alibaba.com>
+ <20261123105334.2524066-5-qinyuntan@linux.alibaba.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -106,40 +105,47 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123105334.2524066-5-qinyuntan@linux.alibaba.com>
 
-On Fri, Dec 04, 2026 at 03:18:20PM +0800, Hui Zhu wrote:
-> From: Hui Zhu <zhuhui@kylinos.cn>
+On Mon, Nov 23, 2026 at 06:53:34PM +0800, Qinyun Tan wrote:
+> With kmem accounting disabled (cgroup.memory=nokmem), memcg reclaim
+> never invokes the zswap shrinker: a cgroup under memory pressure does
+> not write back its own zswapped pages to make room; they are only
+> written back by global reclaim or once the global pool limit kicks in.
 > 
-> calculate_high_delay() squares max_overage and scales it by HZ in u64.
-> max_overage is the ratio ((usage - high) << 20) / high, and memory.high has
-> no lower bound, so the product wraps once a cgroup is about 130x over its
-> limit (at HZ=1000). The wrapped value is arbitrary and can be exactly zero:
-> with memory.high set to one page and usage at 2049 pages, max_overage is
-> 2^31, the product wraps to zero and the penalty comes out 0 jiffies instead
-> of the 2 seconds the formula calls for. The caller then takes its
-> "penalty_jiffies <= HZ / 100" exit, skipping both the throttle and the
-> reclaim retry loop.
+> The zswap shrinker is registered memcg-aware but without
+> SHRINKER_NONSLAB, so under nokmem it is treated as a slab shrinker:
+> before commit 03375203e1da ("mm: do not allocate shrinker info with
+> cgroup.memory=nokmem") it was skipped by the !memcg_kmem_online()
+> check in shrink_slab_memcg(); since that commit it is demoted to
+> non-memcg-aware at registration.  But the zswap shrinker is not a slab
+> shrinker: it tracks zswap entries and resolves the owning memcg from
+> the folio's objcg, independent of kmem accounting.
 > 
-> Use check_mul_overflow() for the two multiplications and return
-> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow means
-> the exact product is at least 2^64, so the delay is past its cap even when
-> nr_pages is a single page, and the caller clamps to the same value anyway.
+> This was noticed by Michal during review of the patch "mm/list_lru:
+> don't copy stale shrinker id from non-memcg-aware shrinkers".
 > 
-> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao posted
-> an earlier fix using an overage cap; per Johannes Weiner's review this
-> version uses check_mul_overflow() instead.
+> Mark it SHRINKER_NONSLAB so it keeps its memcg awareness and runs
+> under memcg reclaim with nokmem.
 > 
-> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing reclaim over memory.high")
-> Link: https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
-> Link: https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobile.com/
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> Link: https://lore.kernel.org/lkml/697713c4-0857-485b-aba7-c74f37a3c8b4@linux.alibaba.com/
+> Fixes: b5ba474f3f51 ("zswap: shrink zswap pool based on memory pressure")
+> Suggested-by: Michal Koutný <mkoutny@suse.com>
+> Signed-off-by: Qinyun Tan <qinyuntan@linux.alibaba.com>
+> Acked-by: Usama Arif <usama.arif@linux.dev>
+> Acked-by: Nhat Pham <nphamcs@gmail.com>
+> Acked-by: Yosry Ahmed <yosry@kernel.org>
+> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
 
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+This also fixes
 
-Andrew, could you please pick those for 7.4 still?
+https://sashiko.dev/#/bug/linux-9e938a12-299b-45b6-bc3f-dfab34a0132a
+
+Would you mind adding this to the changelog as well as
+
+Fixes: 03375203e1da ("mm: do not allocate shrinker info with cgroup.memory=nokmem")
+
+please?
