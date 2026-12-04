@@ -1,75 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386770;
-	b=WFh1TqOG8M3pR6lveuKhUFxa5AtHYwDdKhJm2fRD6TSzAnplzsqGVJybl4//2/Z1b6uv
-	 jUvu7kerJFue9M7kvODZwgx/S4/PUF/Y0AZ0JcZe2PF3c/+L9z3sbk+PeW1mQrYzKDvFV
-	 gLhwcNTKKE9donGWBti8WZUzwIFDY8K4r+NKO6RWguBFqurb+ORtK6krDTVlbbjMV62fh
-	 nAOCWgMhMMWJcxS2hyaQ0qnZTmshzO2M5TSMY0e/qUZqZcgF+UA/Dxlza98S4Kp+f554s
-	 L7+xuBE29uXso5DTwddgrk7nNGmJLxZ1/jbSwUlQmQvxaaqwBzGYKtFx41/gFIqKy2w==
+	t=1796386777;
+	b=R7tDloNUVChtkAOm8W7481XjpPaoWTkN6PAXnhU97Vx6uYD183fQQNzgkObeCKbmfPtW
+	 CK1Onm8ThKhpQLS2pn/RQOHhDUXipBPOtRrOWvgTikLe39C8IGBRVnD1HDVOsVixFe2cA
+	 dv6VeZ7V0uTWJ5vdzzhaIw7y63VUeX0AZIpqhAbXRbSZu7cQmloNUc+w5Y/5cC66DcOrG
+	 Yk2CZesQGPafFsb/XXBSZvvV4uEomvQlvbx4+VoZI1jU0SsZ63W7mgp+pVwainGNGismk
+	 zRrMQeYA78ttlI9zwxazNiWS1c9HWmoaedVG+zHiVO/RqVjY/YnCnqWA1rZlObh6oJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386770;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Im4QfAsg2Hu8Oow5FozvUPgBYX9rcLOwFOBvYnm4ANg=;
-	b=ZZae/ZJuEJ2rFeaH/H03tHueMUACcbQZ1Tfg82LTB+h8nA/u+dGiLQTHLeMN5cie+WDw
-	 wML7znXaDKwj4qOWzlmx8MrMVg5j4oKmFtn/jeXvvPEyemPNwX916BjhozUR+uryixCsb
-	 4UaRui6E4iCoUmmibdofOg+zrkDPeegki5ZNGBmin+ccj2mAJsmdQN/jyzeC6zSa3YZK4
-	 7sn0hFa1vQBPaM9RcMd57z3ZkxnyRMSDYVYvVgw9ou5z19/ATWisVCmOs6fk/OXNGYbzH
-	 qc9DR4oycbFjST/F5cSLWE9+KX+LAgdXOKXrZELlr5Rh9CE1inW97CkvULJOclRexlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386777;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ND9Jv1IhAoCBs/hP+2DLSosJeDqzNZgJdC2A9UNDHT0=;
+	b=reV68YMzrONmFdp2E8xsNpod8UEV4pDXrwsQPJlo3n+C92pR+/T/4mQmfjhGOlCXopze
+	 ucrDISF4eYWfkteEs9u+fK9u8Uc16VLB06TjwMx7RXEHw3VWXPFOalqi9F5LGlwGpmoTr
+	 jftkrkooI/ZtpLykddvVZvO8MqHcRPZVPp1dPm6Z4+4mDlCyYihtu3ES0H9i5OeHRcnMn
+	 bdp61qjh3PEF/sNKIVZA7c7B+Ml6uOpMVBjuEIxEmg/s3+QZi35xU3Ir8VWEdZzATQJm1
+	 bfo51lCCpIX1szi8r0XtDLMrxf1NVGYN056SZcoFpfgG96fuhc3yiiZrnW2sUgn67ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSNiqLx6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AZHyIt90;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GSgEoSrq;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E86606A322;
-	Fri,  4 Dec 2026 12:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8412F606A32F;
+	Fri,  4 Dec 2026 12:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8412F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSNiqLx6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21FD1F000CE;
-	Fri,  4 Dec 2026 12:19:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386769;
-	bh=Im4QfAsg2Hu8Oow5FozvUPgBYX9rcLOwFOBvYnm4ANg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mSNiqLx61YAoX21jIWO9Rr/A8NCQMs/5gkGx41CYBBKSR/Iy4ocGG//SEf0SbJEuZ
-	 RQLZ9kwKtO56JNEZzEe374yGIF4JZM3HqIIZHvyzShjoAsHLZTVZYWZU5ag+ZKW6n9
-	 Zp2qm+eGVVwP6oo5EMbAXTvV61rEfPaod4zPeiNVyl2czkdvnOHWyTLzGWP1ua+Kls
-	 deKksmRqf0U1Obso+B9rQzOPRQ1dgPOca2UJ2x0eHKmDkyYA20f1CqruqZkUJTHxlM
-	 k6pyYvmtfO+Vten/jeF0FTygI0dsPFRFGzQujV+sSJPKl8ByzMI+OkIY//X2LvzE8i
-	 g2nnByDJwHF4g==
-Date: Fri, 4 Dec 2026 12:19:14 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-Message-ID: <axKudfuJamQd_i0G@gremlin>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AZHyIt90;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GSgEoSrq
+Date: Fri, 4 Dec 2026 13:19:31 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796386773;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ND9Jv1IhAoCBs/hP+2DLSosJeDqzNZgJdC2A9UNDHT0=;
+	b=AZHyIt90xOViCQQ3K89yu4cum096SYEWgmbJrHHPnOkXAhz13s0alEihfR92l5IeT9x8UV
+	1DHsI2R2kZZh05MZTdb2a2Zg3SKhgIJNrwAXXwuOVB0K3JXsfBfBZlqcopPJ7EdIM3awss
+	1isaYuaBGCkqVcNB4V2MVTJNV6YrtBD3ribCpwDjDn5zcCriOwDlLvVa3PoV4eAmu5bmWI
+	3xHsbxOjJt8QRUBBBIgJGNbCkDI1IqIQG/T9biIHtxHPRrxzRBkf1c1xquyNt7ftnq6AXT
+	+ip/Vebba81/0yhxREJAcSVCwAU/6rWLgwOf74IrOPvnsqYpWwl2rbg7VeAbhA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796386773;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ND9Jv1IhAoCBs/hP+2DLSosJeDqzNZgJdC2A9UNDHT0=;
+	b=GSgEoSrqGVtfYf/2e19j7YXMloObKrNLA4TnJgh3nLvTmq5C/DNjVAbzBeM51aazjb5aGw
+	xrBffiht4weZ23CQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: luca abeni <luca.abeni@santannapisa.it>
+Cc: Yuri Andriaccio <yurand2000@gmail.com>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>, Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>
+Subject: Re: [RFC PATCH v7 06/29] sched/rt: Disable RT_GROUP_SCHED
+Message-ID: <20261204121931.USF6yN22@linutronix.de>
+References: <20261109163616.195264-1-yurand2000@gmail.com>
+ <20261109163616.195264-7-yurand2000@gmail.com>
+ <20261204102641.fTr_vKKg@linutronix.de>
+ <20261204124609.1c423198@linux.fritz.box>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -79,137 +85,65 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
+In-Reply-To: <20261204124609.1c423198@linux.fritz.box>
 
-On Fri, Dec 04, 2026 at 01:02:45AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> For the active/inactive LRU, madvise clears PG_referenced so that one more
-> access is not enough to reactivate a folio, and keeps PG_workingset on a
-> folio demoted out of the active list so its refault is still accounted as
-> a workingset refault (PSI).
->
-> MGLRU keeps that history in the folio's refs count instead, which now
-> lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-> those bits directly corrupts the count. The two hints want different
-> things:
->
-> - MADV_COLD resets the count in folio_deactivate(), which also requests
->   deactivation.
-> - MADV_PAGEOUT clears non-workingset refs and caps the rest at
->   LRU_REFS_WORKINGSET after isolation, before handing the folio to
->   reclaim_pages(). The hint marks the folio as cold, so the
->   eviction shadow records the capped count and does not inflate the
->   eviction/refault counters of the hot tiers that drive aging, while
->   folios at or above the workingset threshold keep their PSI
->   classification.
->
-> PG_young is cleared for both LRUs as before, so the referenced walk does
-> not count stale history as a recent access.
->
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+On 2026-12-04 12:46:09 [+0100], luca abeni wrote:
+> Hi,
+> 
+> On Fri, 4 Dec 2026 11:26:41 +0100
+> Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> 
+> > On 2026-11-09 17:35:52 [+0100], Yuri Andriaccio wrote:
+> > > Disable the old RT_GROUP_SCHED scheduler. Note that this does not
+> > > completely remove all the RT_GROUP_SCHED functionality, just
+> > > unhooks it and removes most of the relevant functions. Some of the
+> > > RT_GROUP_SCHED functions are kept because they will be adapted for
+> > > the HCBS scheduling.  
+> > 
+> > What is not obvious to me, will RT_GROUP_SCHED remain after this
+> > series?
+> 
+> We started working on this patchset after looking at
+> Documentation/scheduler/sched-rt-group.rst, which mentions deadline
+> scheduling of the real-time control groups (this is what we originally
+> tried to do). So, the plan was to change the RT_GROUP_SCHED
+> implementation, but not the config option, and to stay with a
+> compatible interface.
+> 
+> Later, we were suggested to go v2-only (if I understand well), so the
+> original plan changed but we stayed with the RT_GROUP_SCHED config
+> option. If this approach is wrong, we'll change it.
 
-It'd be nice for us to figure out a way eventually to make this modular re:
-reclaim backends.
+The old is broken in my opinion. I tried to get rid of it because people
+trying to use it were always complaining it is not working right. It is
+v1 only, too.
+We don't do cgroup-v1 these days and PREEMPT_RT support lacks some of
+v1 as far as I recall. The general advice is to do v2 and don't care
+about v1 since it is legacy anyway.
 
-The implementation looks sensible and you're breaking things out sensibly also
-so not objecting to it though :)
+In 
+   https://lore.kernel.org/all/20261123-sched_dl-v4-0-d523e4d960d3@linutronix.de/
 
-Also hopefully Gregory's rework of the cold/pageout bits can make this even
-nicer (I realise I owe review on that, swamped etc. :)
+I tried to rip it out but then I got yelled at and now I try to mark it
+BROKEN so it can be removed later.
+If this HCBS is a new thing, it might get its own name and there is no
+need to put it in RT_GROUP_SCHED clothes. After a few patches later (in
+this series) a few of those sysfs files were removed. So the interface
+is not the same or missing something.
+I can't tell if an application/ setup using RT_GROUP_SCHED can
+seamlessly switch to this HCBS replacement or not.
 
-> ---
->  mm/madvise.c | 50 ++++++++++++++++++++++++++++++++++++--------------
->  1 file changed, 36 insertions(+), 14 deletions(-)
->
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 227f1c759668..28ffaf921e9f 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
->  				     FPB_MERGE_YOUNG_DIRTY);
->  }
->
-> +static void madvise_cold_prep_folio(struct folio *folio)
-> +{
-> +	/*
-> +	 * For the active/inactive LRU, a folio demoted out of the active
-> +	 * list should have PG_workingset so its refault is still accounted
-> +	 * as a workingset refault, and the referenced bit always needs to
-> +	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-> +	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
-> +	 */
-> +	if (!lru_gen_enabled()) {
-> +		folio_clear_lru_refs(folio);
-> +		if (folio_test_active(folio))
-> +			folio_set_workingset(folio);
-> +	} else {
-> +		folio_test_clear_young(folio);
-> +	}
-> +}
-> +
-> +static void madvise_pageout_prep_folio(struct folio *folio)
-> +{
-> +	unsigned int refs = folio_lru_refs(folio);
-> +
-> +	/*
-> +	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-> +	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
-> +	 * should not record its hotness in the high tier counters, but
-> +	 * the workingset classification is preserved for PSI.
-> +	 */
-> +	if (lru_gen_enabled())
-> +		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
-> +}
-> +
->  static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  				unsigned long addr, unsigned long end,
->  				struct mm_walk *walk)
-> @@ -442,12 +474,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
->  		}
->
-> -		folio_clear_referenced(folio);
-> -		folio_test_clear_young(folio);
-> -		if (folio_test_active(folio))
-> -			folio_set_workingset(folio);
-> +		madvise_cold_prep_folio(folio);
->  		if (pageout) {
->  			if (folio_isolate_lru(folio)) {
-> +				madvise_pageout_prep_folio(folio);
->  				if (folio_test_unevictable(folio))
->  					folio_putback_lru(folio);
->  				else
-> @@ -552,18 +582,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  			tlb_remove_tlb_entries(tlb, pte, nr, addr);
->  		}
->
-> -		/*
-> -		 * We are deactivating a folio for accelerating reclaiming.
-> -		 * VM couldn't reclaim the folio unless we clear PG_young.
-> -		 * As a side effect, it makes confuse idle-page tracking
-> -		 * because they will miss recent referenced history.
-> -		 */
-> -		folio_clear_referenced(folio);
-> -		folio_test_clear_young(folio);
-> -		if (folio_test_active(folio))
-> -			folio_set_workingset(folio);
-> +		madvise_cold_prep_folio(folio);
->  		if (pageout) {
->  			if (folio_isolate_lru(folio)) {
-> +				madvise_pageout_prep_folio(folio);
->  				if (folio_test_unevictable(folio))
->  					folio_putback_lru(folio);
->  				else
->
-> --
-> 2.56.1
->
->
+Therefore, if HSBC is just fixing RT_GROUP_SCHED and replacing it piece
+by piece maybe name it as such.
 
---
-Cheers, Lorenzo
+Also as part of my series (referenced above) I was going to move the
+global DL config out of /proc and so uncouple it from RT throttling what
+it once was (which is now limited to RT-GROUPs).
+But if you have some global knobs that you would like to have I would
+suggest to have it sysfs and part of stable ABI and identified as such.
+So that it is more or less obvious that it is a new thing maybe with
+new/ different global switches if any at all.
+
+Sebastian
