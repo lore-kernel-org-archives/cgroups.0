@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405218;
-	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
-	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
-	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
-	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
-	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
+	t=1796405977;
+	b=bpPtpaUmn9U1dEqUYX/G0QJoPuT/65o6WD/rNwV3NyiomnsWHCPQo4kwVk/wbur0a15d
+	 H8HXHTeJ4N0Ua7rqfod0YyQtie8iyFvfuf/9gzPGGvLlmPwQG5tFhUKEekjuc2dwN0V7Q
+	 jn9d8fMpn/TZBJCeU2S0x/oplWpL4LVj9MKkRUVIjDiBnuegayiv6qRQX2mS/1IDY3bqF
+	 VRQ59+cFpMagEggZxo5gOSCfyIoQ/aHam9/y+iHLixAYpxefLIm8PoqAxslwq29wz4N+L
+	 uwoGamILwKUHLa4RzTfH3JTvHnmLfTK9hfBJIag4WjJY+9WWo2ZMW4TwbX4E/ManlIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
-	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
-	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
-	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
-	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
-	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405977;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TlZWSjtcPH52jQ4z7m8jdDHOGZAMg6/H7YFuBE5Hk7M=;
+	b=LXMG7kul4ane57kzeHmBBv0mgv4mEVP8NesHoiDkLvIXTJH/Nt3ltbyIchtz1/2LhG5g
+	 L8l/KCoe1twtfA2tg1aFBX4Nnr4N/0jMS5BT/klJcS7ZIlfxrKk8rFxo6wzGYfNCy5OOk
+	 kpBrx2CHxqbIQtqMmATLWZ5Tt5FJrAABZR76yV7Xh9v4HJTfV7fABq+q1ehKCJ3g3JtQk
+	 LfuBISG2jumLCuAzyN63g68cvxndD7+2QcMT75LBawRz9E+eZ4osqmG//4O5ep/RHV4U9
+	 fSq6wlpwdHW1Zwlm8x7yFcc9E2zVfnwBiCLuc2St6eUe2kXIA4pAT6uxrvBGr1jiaXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cmpxchg.org;
+	spf=pass smtp.mailfrom=cmpxchg.org;
+	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=rsHkRPrx;
+	arc=none smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
-	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C14606A322
+	for <cgroups@vger.kernel.org>; Fri,  4 Dec 2026 17:39:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4C14606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmpxchg.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmpxchg.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
-	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
-	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
-	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
-	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
-	RRXQAQeQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX3a-0000000Ed8b-2t2G;
-	Fri, 04 Dec 2026 17:26:50 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
-Date: Fri, 4 Dec 2026 18:26:48 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=rsHkRPrx
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b503e2a87bso12277677b3.3
+        for <cgroups@vger.kernel.org>; Fri, 04 Dec 2026 09:39:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cmpxchg.org; s=google; t=1796405974; x=1797010774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TlZWSjtcPH52jQ4z7m8jdDHOGZAMg6/H7YFuBE5Hk7M=;
+        b=rsHkRPrxyZMV7xWy4qJSfM+9OMXUxIlMlhgfXpAcpmFOGMUvZ8xsRarbtTO6GER7D6
+         Wqg1LhMZ1QIa21BJPvDxy9LrSys8S1+qqRGRDEGoQUwGo5EAcjqxph9RaSko/uiae+oL
+         k4l3iimivx5GtSEs07ciN8RCOBBcEFbDL2RqQSheof1Hk0ZAiceKbTsNYhJDMxEyStQo
+         TuGBYPKzhrVBkNFAUUP/ZV0vgDkY0b5evsup2LKNJgpnejWF/PZO6b6MW54TkdarN5dx
+         NoRy2oi1dcVKOxhmOqzYWjaWqEdDPqwHR0Iw7xu4V+E3sqTX02kPALdo+qRs7yHWLl6l
+         7zgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796405974; x=1797010774;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TlZWSjtcPH52jQ4z7m8jdDHOGZAMg6/H7YFuBE5Hk7M=;
+        b=hRhJGEBSIOBrf9WNiMeYh8DRPXeIqRaZsZb3JvY2P1JBRVfAWWny+MmXpbsfq3hSe3
+         X6V5OJS3yxD8ydPDJFBUzhrpRpzcq+m9sgXxE6aSZ2TibzfCQyK5Iq1vqsrEHLBVsjqC
+         7pJhrLqkWpKEzAnSdToSpLAdXCmPYSZ+1K3j5ebApm1N/DdyoWFAi/I1Wy137442f2X2
+         HBdHFuMRfarXAWTiFNm0uqgz7nJyuETEw+7IvaJ8o7yBy1L4qDtMhJ/WCkXaYXnsi3QS
+         N2qbZSFl6yg231z9jcxfZaKr16hGuhy8foTC+GK4lID3fvtvy23q/I4TUOVPQbpzsMVQ
+         W3VA==
+X-Forwarded-Encrypted: i=1; AL+hErF9HiQBhO/gofi7byW9Udx3zvokUwQ7Pv0IJJUCA/9qCFrQZhFo8jPNT1M896oLl6nUbd2iznzf@vger.kernel.org
+X-Gm-Message-State: AB4q+uHt3/bpShZDDeB9Oc9hIR1RZY70HPp0ZCDprWmEQsCjOoCi6P1I
+	IJWVPooDed2xdXC1ls6zoDaXQ3LtmNc5P49QBkn/BVrMW9xI2dbnd7GGWKsnjuhkA0o=
+X-Gm-Gg: AZFdTZdK4HondbpWbT2xuN5cMpFaRsDpdBO9e03ujGRUwFOBsZoAmexE7zmZTh+j30c
+	vymb6wVFVaIHZayQZIraWnr0RdODqLuDSR8RxDIAwAe+Ogk5YKk2QW3+EMs8nULV5xKE5bPdvje
+	lH00Hdw5Lyumylm6kzfULNjFmP3D1ed6jMpR16Bx28JFPsPQCChJYB6uenyiCI3RERy0inCmtSY
+	pAvd6SDk4nVdtRWq5qS7crTo2lMSS9MFQPGYXekY+j7l0CVYrBv0WlSfSnUZiGkZXApVg5H9WeI
+	V8ailli2xFIxvghrgHkCkqbTHcP73YMWMDDhcKzMtthEA8ipc00cHQssB/WY+HCq0QhSwFaw/je
+	DWENyhO3LEuch/G0SovW5Z8ZMx8QDEVXUtwyUpaBP5gdrH4qZCaTpFOjTvzkbA8U01F9GzdGJUo
+	ilCuvg5V/HUdcScImgGKfj972WVVEYeSxnzTku7uGleqdrWHNDARw2JQg84fPfDrL5f5Q7XaLHz
+	kbVWfwdv0vz0/bnca09tESEric5+cv+/z9ag7bnT1fnypI/VJYaHiHKbbGQI6Xqe1EM2D4NkNSj
+	j+BxdCS49NTpczzS7k+oWVsVHgUBc6AKavV/elBG//xw4Dnt
+X-Received: by 2002:a05:690c:586:b0:8b1:88ad:1fce with SMTP id 00721157ae682-8b660d93039mr16786237b3.42.1796405974628;
+        Fri, 04 Dec 2026 09:39:34 -0800 (PST)
+Received: from localhost ([2605:8600:200:dc6:365a:60ff:fe62:ff29])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050d7sm12609547b3.5.2026.12.04.09.39.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:39:34 -0800 (PST)
+From: Johannes Weiner <hannes@cmpxchg.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Chris Mason <mason@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dave Chinner <david@fromorbit.com>,
+	Kairui Song <kasong@tencent.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>
+Subject: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
+Date: Fri,  4 Dec 2026 12:39:28 -0500
+Message-ID: <20261204173929.2355221-1-hannes@cmpxchg.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -81,95 +104,61 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
+From: Chris Mason <mason@kernel.org>
 
-> +#ifdef CONFIG_RT_MUTEXES
-> +/*
-> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
-> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
-> + * the old donor.
-> + */
-> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
-> +				    struct sched_dl_entity *pi_se)
-> +{
-> +	struct sched_dl_entity *old = dl_se->pi_se;
-> +
-> +	WRITE_ONCE(dl_se->pi_se, pi_se);
-> +	if (old != dl_se)
-> +		put_task_struct(container_of(old, struct task_struct, dl));
-> +}
-> +
-> +/* Reads of the donor of a waiter before the lookup falls back. */
-> +#define DL_DONOR_TRIES	8
-> +
-> +/*
-> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
-> + * boosted entity holds a reference on the task of its donor. The donor
-> + * is the deadline task at the head of the chain. It can stop waiting
-> + * and exit before the chain walk reaches @dl_se: that walk can be
-> + * preempted.
-> + *
-> + * The donor of @pi_task is read without the locks of @pi_task. Another
-> + * CPU can change it meanwhile, and put the last reference on the old
-> + * donor. That CPU stores the new donor first: read it again then. The
-> + * old task_struct stays readable while the rq lock is held:
-> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
-> + * off the grace period.
-> + *
-> + * Each failed tryget_task_struct() means that another CPU stored a newer
-> + * donor. This holds as long as every writer of pi_se holds a reference
-> + * on the new donor. A writer that breaks this rule could leave a dead
-> + * donor in pi_se, and every read would fail on it. So stop after
-> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
-> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
-> + * cannot exit. If it has no parameters of its own,
-> + * replenish_dl_entity() handles it as a donor that left the class.
-> + *
-> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
-> + */
-> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
-> +				struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +	int tries;
-> +
-> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
-> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se == dl_se->pi_se)
-> +			return;
-> +		if (pi_se == dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			goto set;
-> +		/* Pairs with the ordering of refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	WARN_ON_ONCE(1);
+memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
+and relies on the XArray to free each node once its last entry is
+gone. That is not how an XArray is torn down. A node can exist
+without entries, and nothing frees that one; it also keeps the count
+of its parent up, so the parent and everything above it stay
+allocated as well. The API has xa_destroy() for this: free the
+entries, then call it to free the nodes.
 
-*groan*, so it feels like this WARN is something that could be
-constructed to trigger, which would be bad.
+Empty nodes come from a store that gave up partway. xas_create()
+builds the path to a new index one level at a time, and links each
+node into the tree before it allocates the next. If that allocation
+fails, the linked node stays. This is by design: once xas_nomem()
+has refilled the cache, the retry descends into the node and
+completes the path, and later stores reuse it too. But if the retry
+cannot allocate either, the store returns -ENOMEM and the node stays
+empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
+page cache allocates a node under memory pressure.
 
-All this takes is for a high frequency pthread_cancel() or somesuch, no?
-Create a ton of high prio tasks, get them involved in a boost chain and
-cancel them.
+The leak is small, a few nodes per list_lru, and shows at umount.
 
-Or am I missing soemthing?
+Fix it by calling xa_destroy() once the entries are freed.
 
-> +	pi_se = &pi_task->dl;
-> +	if (pi_se == dl_se->pi_se)
-> +		return;
-> +	if (pi_se != dl_se)
-> +		get_task_struct(pi_task);
-> +set:
-> +	dl_replace_donor(dl_se, pi_se);
-> +}
-> +
-> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
-> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
-> +{
-> +	dl_replace_donor(dl_se, dl_se);
-> +}
-> +#endif
+Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
+Cc: Dave Chinner <david@fromorbit.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
+---
+ mm/list_lru.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/mm/list_lru.c b/mm/list_lru.c
+index 651983d0bf8b..5d4b660f9fe4 100644
+--- a/mm/list_lru.c
++++ b/mm/list_lru.c
+@@ -499,6 +499,9 @@ static void memcg_destroy_list_lru(struct list_lru *lru)
+ 		xas_store(&xas, NULL);
+ 	}
+ 	xas_unlock_irq(&xas);
++
++	/* Erasing the entries leaves nodes that never held one; free those too. */
++	xa_destroy(&lru->xa);
+ }
+ 
+ static void memcg_reparent_list_lru_one(struct list_lru *lru, int nid,
+-- 
+2.56.1
+
