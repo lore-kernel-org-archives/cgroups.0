@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476299;
-	b=PF+5XWHsxFVrU4Z2jKS7OH+diEiQdfAGexKZiGQOIQiPcb7RNh8uxtR/hpBjrN9uvYOH
-	 VuRaoCPal8IBC9qbOhvG6R0p1ci1NWtHHk3eEAZ+9kcNnrtRnEh6LhSCnS0NMiluyBGJM
-	 Rbr3YQ31tF9DyM4vPwKYrGOfiJYYskSCwaGezxAYadF4kASxbYkGZROXQQ/wd7XmY5qvq
-	 RljySGhOFfLYTgbBTkmD+XlQBbmBG4/FPjjJIO+f1NLL55HqPFT7cmTjhRHbUAiMvRyIw
-	 6MTzRDmh6lR5Je0YvMMh7DBkTVzTqLUC7j6ZenR4kC4bbnkCo+sHtizH1QMTr8IGGxA==
+	t=1796476342;
+	b=RJcSnONHYUQXMdzzAVz9w+Xo263wHAwIm+jrZfjs0ZLTpUave0vmZL6cImDFkqiPUU/9
+	 PaCaFI2yCk48oP6QnRu4YF/3s7I/Ps1RPx2VUBZTLhEUp1QnrdHZnNfXQFKJnaTOuoMu8
+	 yDDSaDNTVoYFOzU0HvVVtBRkTqKsjGvb2r5a2g5cC74cFU65Iw6aWUKhhKhjBYIoWXcJW
+	 LCszOPryF2E0/RtyY5BBteFg9bzJlM1QkrqNhxuZTuQTgo8ItZDnWBdRTwLOuoy4AXwXH
+	 oib/ASt7PHU5qQcYZHnxGUhPlhS/5CUkIU6+Z9qZYl5NWIee4Il355awzalw1lfUjLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476342;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=aIRus1Eat+hxd7GiThI/Id13Et2pPvhgr+W6fl2NxKc=;
-	b=PM/9wNxJ1XJ9x2KD7L5eszjNQPYaUkLWJSx1woGfgc+ev9VPpVeZN/5gKwVZUcCPX2FX
-	 ux2v6Bco0VyExlvB509OQoys93w7z8wYloxK4G389BAbvSkvBMfQqBNzsApW8Fe/BAlYK
-	 Vm7eI5MN78t/ZTeEP6U0RBJFwRup1o3I12btL58X4RN6L4OwqF7uz7YRNYR+MyivOVKCQ
-	 9eRxaVE1v3Bc7yshXjShcN0TrzM0yIZE033GRYrNK+xVHODcc1X8fAFlglvLEqmvcHg8O
-	 S8t3Z7C8u9fvXS0nFRii8fO2pm3XDczJT/5agd4rteEfvBe2I0MPZ4FyAN7q5QGDRRQ==
+	bh=eM7PA07fY8POtyfpuynVvgTnlMSaqFALIYU/PntdyUY=;
+	b=0akS3gFaLyrGGx0pUgGSGgemfVuU2ZvChRD7IdaD/bSaCT+KrVw81PNDb/v1QJfSpNfT
+	 dzmtKLQHwqwavH+fqjFmYViIIvLUW9UpYnRkDZbRfzoX2C625Jz3PUJbKnisClDQlWLWU
+	 yRJVqR5CgRY5kIeGkzL4wiyo/ePzYrnHi4HHOGfvIqmpi+cyydnl6VW7icj1M/MFDdYya
+	 fyJey9kYZjnK/v2U6qv6yjuN2K+M4zsquwF75Kmgf01hA0epyvNP3QmiHEd50zJn2VRZu
+	 DECm9wjMUzRdh/CVXncPYFPEO1XsqNxyGx+AyxEirHQv2D1rJJG74XH4HVxJ5lRhDvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkfqTpVE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga8ljIKo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6B8606A337;
-	Sat,  5 Dec 2026 13:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BFD606A332;
+	Sat,  5 Dec 2026 13:12:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkfqTpVE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A5E1F00936;
-	Sat,  5 Dec 2026 13:11:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga8ljIKo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5E9B1F0092B;
+	Sat,  5 Dec 2026 13:12:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476299;
-	bh=aIRus1Eat+hxd7GiThI/Id13Et2pPvhgr+W6fl2NxKc=;
+	s=k20260515; t=1796476342;
+	bh=eM7PA07fY8POtyfpuynVvgTnlMSaqFALIYU/PntdyUY=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=hkfqTpVEZARZ/4vbvO8+5i7guGNp2xqnU0vt8Zxd5Vk/155KtuKBNqQSs3ba+qJDX
-	 Sc/7JDucWrIQkrHjkC0hr7HzNxYtVJ+H4aCgijYdHjPcp//fHcT1X6ZK8rwtdWMYJG
-	 mh9KmctaUqeeklf1TuyJX6UT5wiJ8Gv1XCsjQTGta7LnpTktovF0U34ArBIaXKf66Q
-	 rQXHhMw7+FbhlIQzLFRnRpwnS4zZM5EeDJD+jWUmxLNvt4xzmSXEoExqrqfFsj3Qk3
-	 llbT4+yh8AFIBCh9qbmcRrFhX2saBwWkrbYIHO06/iy6pBKbjvqEiE0a0DHU5DAZpv
-	 ha70j5INBh8SA==
+	b=ga8ljIKoG86euckcFanmRXXoUldqaJcfxro0kgMIn9Vgh5Bu/Ph2PdlrkFhjlcEKf
+	 QHRILSr28CWU0YHJxgi8gJoSSpJJxIbwfr6X3x2J2EDQXbbqlqMgupGRxcFal8YaWv
+	 lJSJ7cosdp0LYs1ZSbjedRNuHA0jrPTLCEvy2rOQ90XhGKGavGgHa+fDcb9CNvb63O
+	 kP0Ex+u36NM6ozjeD4DMTixW/mf8bpzIwvkABfayBD+Mc3UEIB2UlSjwYYNb5ZfcaN
+	 nW4dQcIoTDlUjxUyVVJDgnbEUcyXc3yRbqJM8MVBv3p/utgc89s8r1rqiWWWuz259M
+	 OMuRjB6nSWzAg==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 17313780043;
-	Sat,  5 Dec 2026 08:11:38 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 63387780043;
+	Sat,  5 Dec 2026 08:12:21 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:11:38 -0500
-X-ME-Sender: <xms:iQ0Ua96bzWzAPO-2ZGd1OVaoF8_Kgs6dGo-FhlR5xZk3t5MzvOiKlQ>
-    <xme:iQ0Ua1ulyx1c6yzrch6RRQ7LmF25MHy4bwRV7-eSksLUN6Ngd7H1BT1EyQRTllF13
-    yZ6CjlYkxBuGb60r0VPsHimO_2hDgvlmbm3b_0ADa81lEklpv1ht260>
-X-ME-Proxy-Cause: dmFkZTENVPwwf7rNSrXtgy5yRvDna6LlDgPF3dJue4FF0+ZLLsZMQUOli4AqvUbOpddLyh
-    iFYvN4nXm0a7RF592hOJk9ElQow3e0qKb0PX9uocLZZ1/IW9EvJt89l+a8bwdbCFN082vS
-    5ssdjYL7gUe5xn31aBEv6vf+XqhiPk/2orbbocpl6WAGdP3X3v5JQKO+ax/6lSDMx9/qZj
-    yh67E6y5pz3yXw+ozY6hMupjkcQrEXmdoomlKaxR4+7y6WQ+sMTHpMsqEizEIVqOELrnzj
-    PEOdticmcSMyyOZp8N1/ZfWCnI5T80qWubSwOI0yQBwqLFawhffVOVUo7STf30L8dT3XVf
-    cUMRP6lkJLFyq/VvqDyz2drYoxePPHhRfnIA0ew2MAB3ndIONA5QjVWwBQvwcg+EV57fWN
-    6toRbTIQ2kIbmu9WEBu3FOKjMLiol9baWpPjRwwmieLqfFTBBi1c1aWEi66CwNP646pJg/
-    FPgsLZaP++voUajvkTgMBMF6+qyu3bKSR/pVDpBWxuGkgEa2ZqF8mQ8HUzQDs3dIa7m96m
-    d3vXjCe8nll+PboI2e4h9Cv4ozwqpsCGPmYYZZlfhaevtkYRIyj6Op6nI/Qq4DGxKg0ee5
-    knHgeNWF9ruKb6tDKRUCwO3kxR4SF+tbLdXdQ/z3GyLUty8tOXeqOol4sNdA
-X-ME-Proxy: <xmx:ig0Ua5cWBPBIXsAPTU5l1-0AFh4H_Yt5oZG8Ovd2-PkQbndMdTwDEQ>
-    <xmx:ig0Ua8h9sG1rJxyfbQvF3QavTqQjhVuKqmiFmR-TFn0Y2GA1MKoMdw>
-    <xmx:ig0Ua-k1VQaghq-HNH7n0VEG7M3bJru60JxISYlgI4xr4Ahq5QeSWg>
-    <xmx:ig0Ua_gsEN-pYx4tTh8ZkTPMoiZ2TQavt0f-wm06yxlQJkjYtaV4ag>
-    <xmx:ig0Ua782SwZTXwt1Y6jiX0KKJFy-1ae9GH-M9Eryko5FkKq937kjFSjq>
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:12:21 -0500
+X-ME-Sender: <xms:tQ0Ua3uK-HlYKlQFiqBHwYRzOR1NeKmIdUTxznmQG2-XkQHhrM5K4A>
+    <xme:tQ0UazRMMGr7W9EEqwTXmgPiga0c4rv_Ra3BXFsqA6W2186vl29okpvVwyrfSerh7
+    AfpNe0mDLiVPiSkYjxje90xkfBO6LgEEwujNzlvkNopEchBGzxS1-2Q>
+X-ME-Proxy-Cause: dmFkZTFq+Kc9DnW6RKmBEq6GeEuNHCzie/EEpHczT4JiDPIEzFTZr8abuwEHkqoEEIcsKr
+    Z/Lz3V6CwQMEoDSer/7cKuky6tIQrHGP16ujU7teorn9NeBxdxsKZ41ZpZuCo6t8MFgnqQ
+    c4xVnyNnbdwLWEnSpZY0F7yHKidRQAtyP4PfilZWIv1rudEqM6z3Ac1oYIvZ+fX308gtT9
+    vT0YYI3u36+Y8ZYFmi9kbuVUKR/DsXq/lmAUEuaOcrEp4IvaiCHfjHGxqKGmAfIRdjwwfI
+    IrBcyj4ttW35MLna8TZ/U3Im1kKI7yMG5dH8FBpOuolXjikywENF22UuNqwGjAJI1/rgB5
+    dht6Cgvje6yzrV50WRnS73GoX+ffuZNhpb2l9Pudf5jYGVWG2ygTsbOLHNAuU4nV0abg1f
+    7MmwQ/HdnhBAdbdMcD5ZiiLWv7iAwP7ZJ+e3ce+QEjgWnxx+06oxw9UeeohwoxubCEIPfP
+    W4srmdsOqNXS0e9sdLaFqj688lli73+pFBL58a0bkLt8r++/WTajCk7ldKSmAx3HlCqOwa
+    97zrROub5ui4YoskoGNujbQXn1KMyCZZpa8dgpdxd39kV01IXXicXuXL4Ybi+EcL7MJHLL
+    zNj59Thtr4F5zcpvwRnGUbIz6TZ/z0W37m2W7Lx8Zr9Yxu7sYAka/iBMRH7Q
+X-ME-Proxy: <xmx:tQ0UawS1vnLhF6FibcZR-2thY9MEvyuGfW6WJRcEJntUwCCMqztPjQ>
+    <xmx:tQ0Ua2kamOBnJJUC2BaK-h0dVWWsEVyCa5zGQSs-3viDBG44C0Dbpw>
+    <xmx:tQ0Ua0xPHrG6RXWzcGAupBMxztuVX4hK0hwYhQ2Z3wLiuXv2CJLt9w>
+    <xmx:tQ0Ua9lAqXHcSiW_hqYVvLhTZ9-xdp40rN5pcjOWaJmXmFtwSASRcQ>
+    <xmx:tQ0UayaKLci57zebc6-duAYavWFHkCNMaxCmhXm14q8jI6veGdh44g5M>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id D4D7BF60088; Sat,  5 Dec 2026 08:11:37 -0500 (EST)
+	id 1FA4EF60088; Sat,  5 Dec 2026 08:12:21 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -78,7 +78,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AuvvtD4j5FdZ
-Date: Sat, 05 Dec 2026 08:11:17 -0500
+Date: Sat, 05 Dec 2026 08:12:00 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -90,52 +90,121 @@ Cc: akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
  emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
  cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
  mason@kernel.org
-Message-Id: <20261204233428.14861-2-mason@kernel.org>
+Message-Id: <20261204233428.14861-3-mason@kernel.org>
 In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
 References: <20261204233428.14861-1-mason@kernel.org>
-Subject: [PATCH v2 1/8] tsacct: don't dereference a stale group_leader
+Subject: [PATCH v2 2/8] exec, cgroup, prlimit: prepare for group_leader resets
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-bacct_add_tsk() hits a use-after-free if a group leader is freed during a
-TASKSTATS_CMD_GET for one of its threads.
+This is a prep patch that allows us to reset group_leader in
+release_task().
 
-fill_stats_for_pid() only holds a reference on tsk, but bacct_add_tsk()
-also dereferences tsk->group_leader, without RCU or a pid_alive() check:
+exec and cgroup migration walk the threads with next_thread(t), which
+wraps from the last thread to t->group_leader. If t is released meanwhile,
+that would be t itself, and the walk would never end. So use
+for_each_thread() there.
 
-    bacct_add_tsk(tsk)                  process exits
-    ==================                  =============
-    leader = tsk->group_leader
-                                        release_task(tsk)
-                                        release_task(leader)
-                                          /* freed after a grace period */
-    leader->start_time
-      /* use-after-free */
+do_prlimit() reads tsk->group_leader for task_lock(), and again for
+task_unlock(). So let prlimit64() hold tasklist_lock unless tsk is current.
 
-The fix used here is to check pid_alive() under RCU before dereferencing
-group_leader.
-
-Fixes: 0e0af57e0e91 ("taskstats: version 12 with thread group and exe info")
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- kernel/tsacct.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/exec.c                    |  4 ++--
+ include/linux/sched/signal.h |  4 ++--
+ kernel/cgroup/cgroup.c       | 24 ++++++++++++------------
+ kernel/sys.c                 |  4 ++--
+ 4 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-index 48320684c7c01..d8e941674fb13 100644
---- a/kernel/tsacct.c
-+++ b/kernel/tsacct.c
-@@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455c..b3b80a47fb657 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1621,10 +1621,10 @@ static void check_unsafe_exec(struct linux_binprm *bprm)
+ 	 * from another sub-thread until de_thread() succeeds, this
+ 	 * state is protected by cred_guard_mutex we hold.
+ 	 */
+-	n_fs = 1;
++	n_fs = 0;
+ 	read_seqlock_excl(&p->fs->seq);
+ 	rcu_read_lock();
+-	for_other_threads(p, t) {
++	for_each_thread(p, t) {
+ 		if (t->fs == p->fs)
+ 			n_fs++;
+ 	}
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 0adb51ab15428..cf73f4dd6946a 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -663,8 +663,8 @@ extern void flush_itimer_signals(void);
+ extern bool current_is_single_threaded(void);
  
- 	/* calculate task elapsed time in nsec */
- 	now_ns = ktime_get_ns();
--	/* store whole group time first */
--	delta = now_ns - tsk->group_leader->start_time;
-+	/* store whole group time first, or tsk's own if it's been released */
-+	rcu_read_lock();
-+	delta = now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_time;
-+	rcu_read_unlock();
- 	/* Convert to micro seconds */
- 	do_div(delta, NSEC_PER_USEC);
- 	stats->ac_tgetime = delta;
+ /*
+- * Without tasklist/siglock it is only rcu-safe if g can't exit/exec,
+- * otherwise next_thread(t) will never reach g after list_del_rcu(g).
++ * Needs tasklist/siglock, otherwise next_thread(t) may never reach g
++ * after t or g has been released. Use for_each_thread() under RCU.
+  */
+ #define while_each_thread(g, t) \
+ 	while ((t = next_thread(t)) != g)
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index b3657e72db99e..640af2d4551d1 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -3075,12 +3075,12 @@ int cgroup_migrate(struct task_struct *leader, bool threadgroup,
+ 	 * spin_lock_irq() implies RCU critical section here.
+ 	 */
+ 	spin_lock_irq(&css_set_lock);
+-	task = leader;
+-	do {
+-		cgroup_migrate_add_task(task, mgctx);
+-		if (!threadgroup)
+-			break;
+-	} while_each_thread(leader, task);
++	if (threadgroup) {
++		for_each_thread(leader, task)
++			cgroup_migrate_add_task(task, mgctx);
++	} else {
++		cgroup_migrate_add_task(leader, mgctx);
++	}
+ 	spin_unlock_irq(&css_set_lock);
+ 
+ 	return cgroup_migrate_execute(mgctx);
+@@ -3103,12 +3103,12 @@ int cgroup_attach_task(struct cgroup *dst_cgrp, struct task_struct *leader,
+ 
+ 	/* look up all src csets */
+ 	spin_lock_irq(&css_set_lock);
+-	task = leader;
+-	do {
+-		cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
+-		if (!threadgroup)
+-			break;
+-	} while_each_thread(leader, task);
++	if (threadgroup) {
++		for_each_thread(leader, task)
++			cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
++	} else {
++		cgroup_migrate_add_src(task_css_set(leader), dst_cgrp, &mgctx);
++	}
+ 	spin_unlock_irq(&css_set_lock);
+ 
+ 	/* prepare dst csets and commit */
+diff --git a/kernel/sys.c b/kernel/sys.c
+index 755bfa5ccd92c..9cb8eac08b7d2 100644
+--- a/kernel/sys.c
++++ b/kernel/sys.c
+@@ -1764,10 +1764,10 @@ SYSCALL_DEFINE4(prlimit64, pid_t, pid, unsigned int, resource,
+ 	get_task_struct(tsk);
+ 	rcu_read_unlock();
+ 
+-	need_tasklist = !same_thread_group(tsk, current);
++	need_tasklist = tsk != current;
+ 	if (need_tasklist) {
+ 		/*
+-		 * Ensure we can't race with group exit or de_thread(),
++		 * Ensure we can't race with release_task() or de_thread(),
+ 		 * so tsk->group_leader can't be freed or changed until
+ 		 * read_unlock(tasklist_lock) below.
+ 		 */
 
