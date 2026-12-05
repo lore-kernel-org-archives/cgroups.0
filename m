@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.237
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796450341;
-	b=CZjbEx41LFJXPqE8xM6lwk4tE+vW7dif9Vd92M3XciTWf0/1qu/POztRH2zd1m3cbaOZ
-	 iYYObmF+0Z2CP1GC59f2FaA9DPL8M5O4lAYP6wLREd36kmdrnzlGEckPwyVaod7CduTDh
-	 Y683gjiuLYs5wtgoayZJ68/gGK5Zxee0htr9JXdrMhyKYdvT+SQILuw4+JzY68xl8Gg6e
-	 LaQlyja8wJJBb7zFbAQaKfBwVl6EwgI/ZMT+w+D8G2hVbB6no1MT+t+e4KqNZ01ERVnfZ
-	 Id1+RyU22vkh/0ZrbmKIs5Nfl6klypXtyMMiKpEHewJdw3c0e8YkdLLFWOSD20r5r8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796450341;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
-	b=rXHh97fadhboR0o79dJrx/Z3ABBnJIFwO6KE2lQ5NVEaL/FzV+IN8ee2BV0C1dBNpVhq
-	 VdwoYf4YZ+pPPFldX0u5KxbWLkJnrAQ0Eyv5NSh2G75TZ5NjxkLSDjCit5MqcHUWr5GrN
-	 Yw2nkkZMrXiAy3ZlmOSLQK3j6omejqe6DiCjCOatPTmOyoYGcJgq8aK/Ydabj2qrCfmXm
-	 bkH9bFB1i5HUrqyo9adLyYHFLQArsq8lKFfeuSVUPsL1DbqK2+ca81ZdiAbbf3mV4uOAw
-	 g9komdU2whKC79P6A7TEUGN23pcGB8KSB1YzhY2WhlTdebvhlLPaiyez14iRaEifTCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nh6G8Vl0;
-	arc=none smtp.remote-ip=91.218.175.237
-Received: from mta0.migadu.com (out-237.mta0.migadu.com [91.218.175.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796456590;
+	b=CMckXmTSxi0jVC2Hsctgb1ZN8Nt5G2xF3D/GV1RYowezxRSf6WdOP+VV0iLUXSeVUBZl
+	 W8P0iOj7sdqta/f7sJQ0R4QaVeZ6XzuzmfbiAbe+PVrMotjvOfl1qJnq8x+OM/CBjZxbZ
+	 H31mnONEgM/LsZj7a+F99ceYjswIsf0gyEvbBjOCc+w8ficw/yR0Xac3JS2m5NcakiXl5
+	 YCeeGd+tAnzJTUGPQ8GDxbuLyAOb90x7TTLTCW5qY7vbZnT6MgDJIGggnWk7K4IUlvTdI
+	 RnJPDs93Vltb7bYjz9W7uXq9JwtDNLnZfQ/ZGx8wjsLN5hq2MdYLJtWtv3zDeQrHQVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456590;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
+	b=4kUMwEEsBN6y5FBUxg01iwcq+XvcEsDZDxrTgVs32H0kWcOd9Bjyy9ec4fCagyNN0PGc
+	 fhkg4kOYN63ZLok0QS35iqs4Bh1YE8IVhPgspmFpZjtRsAudLSWMV4NsGuuqx5RjQGteT
+	 /KYH77dGXsPgakhi2ZXklwqCpma0BYH3xyY6GDpmI6Iuh/gJIz3mYm2ux/kbT+ycHaQs/
+	 nsW9YYFejc9weUqeGFFtvlrd12oe9svrWxNpuxoVViJA1vlupSPLUfY0izVQnhLf4pe3R
+	 J0tTuVsHYrupOd9MkMbKge3qkT9KqFs5xABYHBWg6NPErPJSjrbNg4EBGz7qkc6vRmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuYGrtNf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF0A606A322;
+	Sat,  5 Dec 2026 07:43:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuYGrtNf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796456590;
+	b=tgfn20sfNCggUNAyrQVxlzHRU2ZV4iCR1r6QkJgGerc/MSeijeMuAAWjeg+nMe+qabwI
+	 PWeFWZnuQUNUBO7tDcOQJkTqNQ8FbXXv0jkJferH0cq2IBys1ylvashBcW0RWtD4r75EC
+	 kfSiLrvJewYlS1GxvK0wDhQXg0zELWT74wuD9qYl3xJ0mgPGLBhpDLJ+exj6TSXkXSCJX
+	 tvJfuDCEyffwLAmqwhGweIGEMMGBKqkW1xZ2R5yaGDgHTPcaKLdw+Qt1LM5T+xBdpxYn/
+	 SOCOfyBIOP92o/QBArLZiPz5ppulCtrdGZjF0A8dG/0i9C7VtGlXxku+JQfn6Pr9LiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796456590;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
+	b=Vvh9Zt27xDeDesyZjJUvEULgztS8soFNrtL+lmFiw38AjvZGHg4osDgKOu+nE/J25ECV
+	 ZU9GMRwFIB/LhxRm4q3BErOEKMKH18OjeO3HjA8FhuBWd9zFbvYMo08v9gm2iuOaETdzt
+	 XZrBQ3Jb72hOSl2eKMxkfUYgtkwa8OHD55T8W7nC4+sfsGV5yO6qcBem7HcUIVyNMvGfA
+	 y15+ihjf7qntSuawjpvWKTRCh43YJprAG+3GtiWEisdGqLQ3aHKNyrGg/v+iXPhwjjzqX
+	 ClS/oYWm+GT8o/rNbKPke1vXj9TuIyzc1tK5LZA9AZ+Obsx9SQjIdBKHuLwE9EhFSwA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DC4606A32F
-	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 05:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02DC4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nh6G8Vl0
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7OHn8qwOHNUflRsSyDmZGbsRuaRUoWHimURAtAmlQWg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796450338; v=1; x=1797055138;
- b=Nh6G8Vl0RaRbf6vSNZbcVGJT2KF3zrTWT5vQDQD9JaRokeUhAHpWDInyZLLPp4ectre4m1NV
- 9AEWw1teuWBjX3ZG3mDI2o3q4ggZRtAjrJQ+gDVjBQL4sDPtqxkKR/GFhD24y//oEFF9skTIUz9
- 76rKefkMKuzlRLhcE6x9xQi4=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6d6b5e78e569859f;
-	Sat, 05 Dec 2026 05:58:58 +0000
-X-Mizu-Trace-ID: 6d6b5e78e569859f
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.kernel.org (Postfix) with ESMTPS id 579971F0092B;
+	Sat,  5 Dec 2026 07:43:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796456590;
+	bh=Lfn+t4RUm3NyjiIeg3P1Z0st1ECcUWJnixtDiutiEDs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fuYGrtNfUJwNp3VowazFGnXO60PQsF/WjByL9VDKV62EyQKgB+Iye2wOfWOR+Ce1f
+	 Nj7zqPdjVQz/5uhkZMKif5zm5eD8pcJiymbhBEnocOzGMKw/Hycggae+ci/UVl8Y41
+	 QdoTsuMz7leavf8W/0f0rfZxKLLOQbBN4QOJD9qNP7MvpRCp2MgxocCQPI9yB3TJcH
+	 xgWXkGa5bqCHxmJw5zmWORRAXeRWXJYh21z1M3B3wc2k2dPLXXgmqdoUXmlN0IZVxr
+	 1g7irHgBNEV6tDUqzF3sflKODemAc/dGScpP7fvAvStkCCZkEpJu4ZjWz11oRMDHBu
+	 KdqAZWl9v815Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CB27F501ED;
+	Sat,  5 Dec 2026 07:43:08 +0000 (UTC)
+From: Alireza Asgari via B4 Relay <devnull+alireza.asgari.net@kernel.org>
+Date: Sat, 05 Dec 2026 07:43:00 +0000
+Subject: [PATCH] mm: memcg: add KUnit coverage for memory.high delay
+ calculation
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -57,82 +82,230 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
- overflow
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
-Date: Sat, 5 Dec 2026 13:58:43 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Chris Down <chris@chrisdown.name>,
- zhangjiao2@cmss.chinamobile.com,
- Alireza Asgari <alireza@asgari.net>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Hui Zhu <zhuhui@kylinos.cn>,
- stable@vger.kernel.org,
- Song Hu <husong@kylinos.cn>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <631E9F89-3A1A-4DFD-9940-80AD198DB2E8@linux.dev>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
- <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
-To: Hui Zhu <hui.zhu@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-memcg-high-delay-kunit-v1-1-b0601c52e713@asgari.net>
+X-B4-Tracking: v=1; b=H4sIAIPAE2sC/1WPSW7DMAxFr2JoXQEiPUjOVYosKJKK1dZO6yFoE
+ eTuletsuvwk3wP/3Sw6Z13MqbqbWW95ydepBHipDA80XdRmKdmgww7QtXbUkS92yJfBin7Qj33
+ fprxaUPEdASq2rSnw56wpf/+JX89HXrb4przutv0i0qI2zjTxsI+GLT/dN7T77mmZ9WsrX62H6
+ qD4Oo55PVXSBI+1B4ikfQws3HYeem6aEKnBpAkDRz1UtPJQypwq7kOIGAjrPkp0EcRBnRJ6V9h
+ SMWDHNTT9f0rqBsgzhdQmV3vxTljVs4/QehSgjgQgiDk/Hr8Wta9SVgEAAA==
+X-Change-ID: 20261205-memcg-high-delay-kunit-1ed76a12e255
+To: Hui Zhu <hui.zhu@linux.dev>, linux-mm@kvack.org, 
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>
+Cc: Zhang Jiao <zhangjiao2@cmss.chinamobile.com>, 
+ Song Hu <husong@kylinos.cn>, Chris Down <chris@chrisdown.name>, 
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+ Alireza Asgari <alireza@asgari.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796456585; l=6631;
+ i=alireza@asgari.net; s=alireza-kernel; h=from:subject:message-id;
+ bh=vB5FIIUh3c5UpiRkikqTLv5dKZIehmlq8gw6u4YnUvo=;
+ b=KZn60R3hOHKnyDH6MSJIc0dowqXqnPV8Y4ArFyBsJj3/fhsuoHDiaDNf+aSqvYLk/Pv0NQf+L
+ DuhKJZ3NPupCL1H1Kay1lMt/Heu3Ij9wVoUcT3m9/mMd7HNc+VhDzdC
+X-Developer-Key: i=alireza@asgari.net; a=ed25519;
+ pk=wuQ0/M69FqoVnrCMUJ13EQCwrCwVjCrtz75k15vW8tw=
+X-Endpoint-Received: by B4 Relay for alireza@asgari.net/alireza-kernel with
+ auth_id=1055
+X-Original-From: Alireza Asgari <alireza@asgari.net>
+Reply-To: alireza@asgari.net
+Content-Transfer-Encoding: 7bit
 
+From: Alireza Asgari <alireza@asgari.net>
 
+Add KUnit tests for memory.high delay arithmetic on top of the 32-bit
+and u64 overflow fixes without allocating large amounts of memory or
+sleeping.
 
-> On Dec 4, 2026, at 15:18, Hui Zhu <hui.zhu@linux.dev> wrote:
->=20
-> From: Hui Zhu <zhuhui@kylinos.cn>
->=20
-> calculate_high_delay() squares max_overage and scales it by HZ in u64.
-> max_overage is the ratio ((usage - high) << 20) / high, and =
-memory.high has
-> no lower bound, so the product wraps once a cgroup is about 130x over =
-its
-> limit (at HZ=3D1000). The wrapped value is arbitrary and can be =
-exactly zero:
-> with memory.high set to one page and usage at 2049 pages, max_overage =
-is
-> 2^31, the product wraps to zero and the penalty comes out 0 jiffies =
-instead
-> of the 2 seconds the formula calls for. The caller then takes its
-> "penalty_jiffies <=3D HZ / 100" exit, skipping both the throttle and =
-the
-> reclaim retry loop.
->=20
-> Use check_mul_overflow() for the two multiplications and return
-> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow =
-means
-> the exact product is at least 2^64, so the delay is past its cap even =
-when
-> nr_pages is a single page, and the caller clamps to the same value =
-anyway.
->=20
-> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao =
-posted
-> an earlier fix using an overage cap; per Johannes Weiner's review this
-> version uses check_mul_overflow() instead.
->=20
-> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing =
-reclaim over memory.high")
-> Link: =
-https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
-> Link: =
-https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobi=
-le.com/
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Factor the caller's memory plus swap sum and final clamp out of
+__mem_cgroup_handle_over_high() into calculate_total_high_delay() so
+the test exercises the production clamp rather than duplicating min()
+locally.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cover two arithmetic cases:
+- memcg_high_test_delay_clamp: 3x high (usage=300, high=100, nr_pages=1)
+  yields 4 * HZ from calculate_high_delay() and clamps to
+  MEMCG_MAX_HIGH_DELAY_JIFFIES via calculate_total_high_delay() with no
+  swap overage.
+- memcg_high_test_delay_overflow: usage=2049, high=1, nr_pages=1 yields
+  max_overage = 2^31 via calculate_overage() and saturates at
+  MEMCG_MAX_HIGH_DELAY_JIFFIES inside calculate_high_delay().
 
-Thanks.
+Signed-off-by: Alireza Asgari <alireza@asgari.net>
+---
+This follow-up applies on top of Hui Zhu's v2:
+https://lore.kernel.org/r/cover.1796367145.git.zhuhui@kylinos.cn
+
+Both KUnit cases passed on 32-bit x86 with HZ=250 and on 64-bit x86
+with HZ=1000.
+---
+ MAINTAINERS                 |  1 +
+ mm/Kconfig                  | 13 +++++++++++++
+ mm/memcontrol.c             | 40 +++++++++++++++++++++++++++-------------
+ mm/tests/memcg_high_kunit.c | 35 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 76 insertions(+), 13 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b2eaee98852f..12ff6b02aba9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6876,6 +6876,7 @@ F:	mm/memcontrol-v1.c
+ F:	mm/memcontrol-v1.h
+ F:	mm/memcontrol.c
+ F:	mm/page_counter.c
++F:	mm/tests/memcg_high_kunit.c
+ F:	samples/cgroup/*
+ F:	tools/testing/selftests/cgroup/memcg_protection.m
+ F:	tools/testing/selftests/cgroup/test_hugetlb_memcg.c
+diff --git a/mm/Kconfig b/mm/Kconfig
+index afff1b25b543..d674604f664f 100644
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -1530,6 +1530,19 @@ config ARCH_HAS_PTDUMP
+ config PTDUMP
+ 	bool
+ 
++config MEMCG_HIGH_KUNIT_TEST
++	bool "KUnit tests for memory.high delay calculation" if !KUNIT_ALL_TESTS
++	depends on MEMCG && KUNIT=y
++	default KUNIT_ALL_TESTS
++	help
++	  This builds KUnit tests for memory.high delay calculation in
++	  memcontrol.c, covering clamping of ordinary overage delays and
++	  u64 overflow saturation.
++
++	  For more information on KUnit and unit tests in general, please
++	  refer to the KUnit documentation in Documentation/dev-tools/kunit/.
++
++	  If unsure, say N.
+ 
+ source "mm/damon/Kconfig"
+ 
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 85b6654e254f..9dea5566bc43 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2608,6 +2608,23 @@ static u64 calculate_high_delay(unsigned int nr_pages,
+ 	return penalty_jiffies * nr_pages / MEMCG_CHARGE_BATCH;
+ }
+ 
++static unsigned long calculate_total_high_delay(unsigned int nr_pages,
++						u64 mem_overage,
++						u64 swap_overage)
++{
++	u64 penalty_jiffies;
++
++	penalty_jiffies = calculate_high_delay(nr_pages, mem_overage);
++	penalty_jiffies += calculate_high_delay(nr_pages, swap_overage);
++
++	/*
++	 * Clamp the max delay per usermode return so as to still keep the
++	 * application moving forwards and also permit diagnostics, albeit
++	 * extremely slowly.
++	 */
++	return min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
++}
++
+ /*
+  * Reclaims memory over the high limit. Called directly from
+  * try_charge() (context permitting), as well as from the userland
+@@ -2615,7 +2632,8 @@ static u64 calculate_high_delay(unsigned int nr_pages,
+  */
+ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ {
+-	u64 penalty_jiffies;
++	u64 mem_overage, swap_overage;
++	unsigned long penalty_jiffies;
+ 	unsigned long pflags;
+ 	unsigned long nr_reclaimed;
+ 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
+@@ -2655,18 +2673,10 @@ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ 	 * memory.high is breached and reclaim is unable to keep up. Throttle
+ 	 * allocators proactively to slow down excessive growth.
+ 	 */
+-	penalty_jiffies = calculate_high_delay(nr_pages,
+-					       mem_find_max_overage(memcg));
+-
+-	penalty_jiffies += calculate_high_delay(nr_pages,
+-						swap_find_max_overage(memcg));
+-
+-	/*
+-	 * Clamp the max delay per usermode return so as to still keep the
+-	 * application moving forwards and also permit diagnostics, albeit
+-	 * extremely slowly.
+-	 */
+-	penalty_jiffies = min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
++	mem_overage = mem_find_max_overage(memcg);
++	swap_overage = swap_find_max_overage(memcg);
++	penalty_jiffies = calculate_total_high_delay(nr_pages, mem_overage,
++						     swap_overage);
+ 
+ 	/*
+ 	 * Don't sleep if the amount of jiffies this memcg owes us is so low
+@@ -6515,3 +6525,7 @@ void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg)
+ 		K(atomic_long_read(&memcg->memory.children_min_usage)),
+ 		K(atomic_long_read(&memcg->memory.children_low_usage)));
+ }
++
++#if IS_ENABLED(CONFIG_MEMCG_HIGH_KUNIT_TEST)
++#include "tests/memcg_high_kunit.c"
++#endif
+diff --git a/mm/tests/memcg_high_kunit.c b/mm/tests/memcg_high_kunit.c
+new file mode 100644
+index 000000000000..404504471bb2
+--- /dev/null
++++ b/mm/tests/memcg_high_kunit.c
+@@ -0,0 +1,35 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#include <kunit/test.h>
++
++static void memcg_high_test_delay_clamp(struct kunit *test)
++{
++	u64 overage = calculate_overage(300, 100);
++
++	/* 3x high with 1 page of debt gives 4 * HZ before the final clamp. */
++	KUNIT_EXPECT_EQ(test, calculate_high_delay(1, overage), 4ULL * HZ);
++	KUNIT_EXPECT_EQ(test, calculate_total_high_delay(1, overage, 0),
++			MEMCG_MAX_HIGH_DELAY_JIFFIES);
++}
++
++static void memcg_high_test_delay_overflow(struct kunit *test)
++{
++	/* max_overage = 2^31 overflows u64 when squared and scaled by HZ. */
++	u64 overage = calculate_overage(2049, 1);
++
++	KUNIT_EXPECT_EQ(test, calculate_high_delay(1, overage),
++			MEMCG_MAX_HIGH_DELAY_JIFFIES);
++}
++
++static struct kunit_case memcg_high_test_cases[] = {
++	KUNIT_CASE(memcg_high_test_delay_clamp),
++	KUNIT_CASE(memcg_high_test_delay_overflow),
++	{}
++};
++
++static struct kunit_suite memcg_high_test_suite = {
++	.name = "memcg_high",
++	.test_cases = memcg_high_test_cases,
++};
++
++kunit_test_suite(memcg_high_test_suite);
+
+---
+base-commit: d48723711bae9b8cdc56719c448ba42fef28cbee
+change-id: 20261205-memcg-high-delay-kunit-1ed76a12e255
+prerequisite-patch-id: c988b28a239bdb0b1d013ff270719205826c3149
+prerequisite-patch-id: d341a7ca8f5f037d70dcee7c7b1572d1a6ad118d
+
+Best regards,
+--  
+Alireza Asgari <alireza@asgari.net>
+
 
