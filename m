@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.247
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444907;
-	b=W1b42pbrqJuTOJX4PsX01fGn7VMphGlZpGWnvmIsMl7T0KHG+PwSRYdiCXbADwJ1z7Xd
-	 qNiekBDXXQTa699m5UXUk08OufDl+Jf1cgR9+vU71HDAP/1Ss1H72baVwGoWpKwH1Blqo
-	 beVItrnl3WNSM0zOrIE59pwkX52vJ0AtdQgcZBduGuVMt+Ibacg01PQYDM7xv4PS8Mt0o
-	 7dFTxi+ksx5B5UQZIWG1McNp9clxQIFVhH+nI5TEkko+CTBTE/Cl3myGF4CNw2q0FZU+7
-	 fR9R2S2YKMwmCI7R69G5GVlfEobTNWEO80PrtTi7Ad52qss95caJ1L1AnSi3i3yg7Jg==
+	t=1796446258;
+	b=qxRxmWQBvjddztwoOgjf+YVvaOijtN2fiVq4CzD7TAksKi9RkzKQnvgjVkQ07hT8ugH5
+	 JqYR+CTf3ea9JCrs1ixayv03HujMG7lncH/iS7bvs676pYVHlkA8J117j/T64ZyydS2FU
+	 nkQbQEJTP5SQDtFgNquoM81oAgzHsSqB5TPTo0CyifFfatX7031nIVmWmTWdICZSi+3FR
+	 MnhJD6OP3IgSJ6jdeeUANQN20suoGStl0au3sD+93hokflotiz4zz9tYInvetKDlVb31z
+	 RVLUqeP/MZFMTb/Fy2lZfdZ1ee8FAaQw0VyNVFgflhCjbdwgUP5hWiz/OAQ0897LoOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446258;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=g2YVCVGkzJ2NZpSuwAUiZnyA8+ETEkTewsezf99C3tg=;
-	b=St7zkwI8cvFSQ+UqJUzK1S0NtJCtSukbeB2FQM9VEEJ6kf7yt4Z5zZDXN+rLRwMbq1MW
-	 vrzws+kVMolP+gKEOj02iM9sw8efdNoDoMX3hfS9XM1yy3qns4VfXtCSkjlnjFKxxbXqV
-	 ZLKxZVZvE+6K3EghBBZpmxqLVDo2NsA5R8uo5XYjP05ysGRMWdyOB5ZbkkNqFHzz3LUrG
-	 IW8FadsJsw/VNKYtenMTsaXGUj+q1K2nRy4yjhOGqILOl/hCQz4gxgMTXBuNtsuMwYK7K
-	 sRSeuI0/RfxY0yYTSYnKMR9cM7501LmRRnDIrZTGe2O9T52K7ZwDZpcPh2se9gFMCFg==
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EfY8i4pNrodtg2DzNUz1AOZVZefjis0sAC6HhKjyTt8=;
+	b=rSYnHoqQ1Y5JH9f8kXkyCTSXeEsPluQ8PbvO3NeIQ2W8/8wLxnCbGQyM32CD2hSlf/PF
+	 YNptruhIgE7HzKn7P58+rRLS+9+BVYyfhKLCTtcAubQQeJ9TbwFQ3R7DyGFhVFbFF1j+H
+	 cNy6HJ+Vm9nv8xf79PaS9lLwDUtYE3yxO233e1go0Vtz++hxIYaGQwOoE7N7AzE5tUxzd
+	 cdzsY8AL8Wg+8eKL52oZrN6evOsfblH9jBkzHfQ6KaXMTJg/CAyfYReDCPab9I2IK+fxZ
+	 F76nR/y6d2oRH4R7KTyVyX1LJayQ7jn3fAfNRkrfkVEASY+ilKJlr5GL2GymjWXWIbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eTy2MmFO;
-	arc=none smtp.remote-ip=95.215.58.247
-Received: from mta1.migadu.com (out-247.mta1.migadu.com [95.215.58.247])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uJVUHpKs;
+	arc=none smtp.remote-ip=91.218.175.150
+Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED583606A32D
-	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 04:28:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED583606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C25F606A322
+	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 04:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C25F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eTy2MmFO
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uJVUHpKs
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3Cnv+QFXQsrNb+Ndi0ATvI8QbFm/F0IIP9+nds9405U=;
+DKIM-Signature: a=rsa-sha256; bh=0kFiuEA/A8hgD7WxatIV5pZguOIJFbJIBLnsjRRqxWw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796444904; v=1; x=1797049704;
- b=eTy2MmFOEEhUdRdelWA+2FkV2aVPNGOrbpMnYcoesYUWt+Bnn1u/3QrbQJncJbTnJ5e8oLjb
- 67DZaZATJfy255xiOktTpT9U5Uh4sd6wBmJYwiq0gaTfKDnDvnmh5txCBfNTlIa+G6XEdqcHROH
- Xhp1RREdwrKnPpJBgiuru4JE=
+ t=1796446255; v=1; x=1797051055;
+ b=uJVUHpKs6pdva2AQYuvT53OG4dgCmDZwbSjTkeugrMqvpPQ3o4lCTXGrNoIQvjF2L64f/NNv
+ GY1MDNBRwh9dI5DB4cBot7Q3PXeE9oGrO3BKqwCXhFaFzTJbW1VYvmfq7N7w42emfzxUHDJ5Z+v
+ LxWAjZdlemKVlI4wQgZ0Um4o=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b0da3c034e956fc4;
-	Sat, 05 Dec 2026 04:28:23 +0000
-X-Mizu-Trace-ID: b0da3c034e956fc4
+Received: by smtp.migadu.com with ESMTPS id df317e10e0fe01de;
+	Sat, 05 Dec 2026 04:50:55 +0000
+X-Mizu-Trace-ID: df317e10e0fe01de
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <ab8de3d7-f64e-4d09-a2d4-2499acc035c9@linux.dev>
-Date: Sat, 5 Dec 2026 12:28:14 +0800
+Message-ID: <e822f793-72d8-457e-9df7-8cd2a21ead9b@linux.dev>
+Date: Sat, 5 Dec 2026 12:50:47 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,54 +59,103 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org,
- Song Hu <husong@kylinos.cn>
-Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
- overflow
-To: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, Chris Down
- <chris@chrisdown.name>, zhangjiao2@cmss.chinamobile.com,
- Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
- <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+Subject: Re: [PATCH v6 06/12] cpuset: use partition_update() for remote
+ partition update
+To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ridong Chen <chenridong@xiaomi.com>
+References: <20261129024431.2485721-1-ridong.chen@linux.dev>
+ <20261129024431.2485721-7-ridong.chen@linux.dev>
+Content-Language: en-US
+From: Guopeng Zhang <guopeng.zhang@linux.dev>
+In-Reply-To: <20261129024431.2485721-7-ridong.chen@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/4 15:18, Hui Zhu 写道:
-> From: Hui Zhu <zhuhui@kylinos.cn>
+在 2026/11/29 10:44, Ridong Chen 写道:
+> From: Ridong Chen <chenridong@xiaomi.com>
 > 
-> calculate_high_delay() squares max_overage and scales it by HZ in u64.
-> max_overage is the ratio ((usage - high) << 20) / high, and memory.high has
-> no lower bound, so the product wraps once a cgroup is about 130x over its
-> limit (at HZ=1000). The wrapped value is arbitrary and can be exactly zero:
-> with memory.high set to one page and usage at 2049 pages, max_overage is
-> 2^31, the product wraps to zero and the penalty comes out 0 jiffies instead
-> of the 2 seconds the formula calls for. The caller then takes its
-> "penalty_jiffies <= HZ / 100" exit, skipping both the throttle and the
-> reclaim retry loop.
+> Now that the partition_update() helper is available, use it to replace
+> the existing remote partition update logic. This unifies the update
+> path through a single centralized function.
 > 
-> Use check_mul_overflow() for the two multiplications and return
-> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow means
-> the exact product is at least 2^64, so the delay is past its cap even when
-> nr_pages is a single page, and the caller clamps to the same value anyway.
-> 
-> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao posted
-> an earlier fix using an overage cap; per Johannes Weiner's review this
-> version uses check_mul_overflow() instead.
-> 
-> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing reclaim over memory.high")
-> Link: https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
-> Link: https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobile.com/
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Song Hu <husong@kylinos.cn>
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > ---
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+>  kernel/cgroup/cpuset.c | 28 ++++++----------------------
+>  1 file changed, 6 insertions(+), 22 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index f31512de9667..39d5b56f14b0 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -1837,8 +1837,8 @@ static void partition_disable(struct cpuset *cs, int new_prs,
+>   * partition, and the CPUs in tmp->delmask are given back to it. If that
+>   * parent is top_cpuset, subpartitions_cpus is updated accordingly.
+>   */
+> -static void __maybe_unused partition_update(struct cpuset *cs, int prs, struct cpumask *xcpus,
+> -					    struct cpumask *excpus, struct tmpmasks *tmp)
+> +static void partition_update(struct cpuset *cs, int prs, struct cpumask *xcpus,
+> +			     struct cpumask *excpus, struct tmpmasks *tmp)
+>  {
+>  	struct cpuset *parent;
+>  
+> @@ -1940,7 +1940,6 @@ static int remote_partition_enable(struct cpuset *cs, int new_prs,
+>  static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
+>  			       struct cpumask *excpus, struct tmpmasks *tmp)
+>  {
+> -	bool adding, deleting;
+>  	int prs = cs->partition_root_state;
+>  
+>  	if (WARN_ON_ONCE(!is_remote_partition(cs)))
+> @@ -1953,15 +1952,15 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
+>  		goto invalidate;
+>  	}
+>  
+> -	adding   = cpumask_andnot(tmp->addmask, excpus, cs->effective_xcpus);
+> -	deleting = cpumask_andnot(tmp->delmask, cs->effective_xcpus, excpus);
+> +	cpumask_andnot(tmp->addmask, excpus, cs->effective_xcpus);
+> +	cpumask_andnot(tmp->delmask, cs->effective_xcpus, excpus);
+>  
+>  	/*
+>  	 * Additions of remote CPUs is only allowed if those CPUs are
+>  	 * not allocated to other partitions and there are effective_cpus
+>  	 * left in the top cpuset.
+>  	 */
+> -	if (adding) {
+> +	if (!cpumask_empty(tmp->addmask)) {
+>  		enum prs_errcode err = prstate_housekeeping_conflict(prs, PRS_ROOT,
+>  							excpus, tmp->delmask);
+>  
+> @@ -1977,22 +1976,7 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
+>  	}
+>  
+>  	cs->remote_partition_updating = true;
+> -	spin_lock_irq(&callback_lock);
+> -	if (adding)
+> -		partition_xcpus_add(prs, NULL, tmp->addmask);
+> -	if (deleting)
+> -		partition_xcpus_del(prs, NULL, tmp->delmask);
+> -	/*
+> -	 * Need to update effective_xcpus and exclusive_cpus now as
+> -	 * update_sibling_cpumasks() below may iterate back to the same cs.
+> -	 */
+> -	cpumask_copy(cs->effective_xcpus, excpus);
+> -	if (xcpus)
+> -		cpumask_copy(cs->exclusive_cpus, xcpus);
+> -	spin_unlock_irq(&callback_lock);
+> -	if (adding || deleting)
+> -		cpuset_force_rebuild();
+> -
+> +	partition_update(cs, prs, xcpus, excpus, tmp);
+>  	/*
+>  	 * Propagate changes in top_cpuset's effective_cpus down the hierarchy.
+>  	 */
+
+Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+
+Thanks,
+Guopeng
