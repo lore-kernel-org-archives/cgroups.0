@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.250
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443400;
-	b=j1ZxXvksNyHUF8phfH4hwMuDNIX0WHfxEN8QXNxJawXSPYx+NFxGhI0V5dhWhCa0XhRa
-	 hQpRJOdzMmQh1mhyQcZzLmHLBRA6cOrk6qV/SHNisxO1iMZ8ep3UXrBulPomQ2rnfg7ha
-	 0CoXRW3ByaWhOKAKOs1JxPNEqIh5aE0fEkWkr3w+InuJPnrb6rAAnXZ7ftZePryvlta6X
-	 RDTFsTmDfDE2CZd/EUxI+IP7nqj+Q8D1qGa5+aN2RIkTP/L8HAqPtHeeNHd1y0EB0/4EF
-	 Qa8nO91hiFer892gzpBAWCg+FYr/LQ9DUi3ut0jCo3C/Nf5bi7tR0ZnsSUoCYLOF2xw==
+	t=1796444414;
+	b=FWjT1IfXZF7VGowL/r2V5SftiVvisVaSREi87KXveWeK8SIyd4y7DEQV5VmA2wYrAV+6
+	 zTfJk2L9Cs/lMUdBM5Q3vH/Pw8+P/OONe7L4GLUPWtvZ9vo1om6u8SVfYNMGcjedTAIk0
+	 XMztq5LESDo1rgU1PixgVZu/V2vP4kUlzQDwco+0y1bdHc9v69b03QP/iqEH73DYScY2m
+	 gYnK0OisZQz+QrNtFUgWzgB4KgG3VwxrAfYGek1a2x2f0acL6V+KR+JP7bRepi3wDbaMh
+	 Ey3vKdf6G4lSlRY06e3jCDNHuvDNjo1VGiEkqwrWWBLs1B4AzvlqxapY/OtU4XWo+Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443400;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9UNjs06GJIJJd5otxGiGwLMU/uc/mExchc8r9XDOWto=;
-	b=PUXQrEus78nyB25i273XOpRev7vJddHKRA+QEK4/apDCcqBOrcOsK0gzWDGkAfGQH6xN
-	 Zv59YSWcrQR0/L3FwqCPs2toCg/7yDb/7oumSkMfAPxzjjF+cwSoXGp+83YtVbfkcFOpy
-	 2a8n2Blx2phm+2CY39l9avn9jGilfs8fiKKGQ5g3mpYiE0VKvqyVZaac2pw9Ha3zKUpqK
-	 OPkc1SO4sOcShelHX+fa412/fqf3LqrqVy56ZF/hZpzeIhuxifj8U/ysyhhR5rpUG0RJL
-	 8BAr43popse2xG6nPiH+p5JSnnin9CChpoB0Z5xRKGnPihEmkyS3qI0MsEK2ti9kwoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444414;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ph1oZrVOWlJelaOAaSorAR3Pq8pjkLRdCi5EvgZb8QE=;
+	b=hhfedxpBiblDS3M158y1jIA93tD+dg0MWhkDE3AkYdyEw7/LhxRqb+ZFN9mBlUBwurFs
+	 O8aIrTK2y7o3K6MKVFAKpHfsegpiMoJvBNxXpqzht5rn8VMHFXQPNcQj4TEVsh7mU+iK0
+	 8xLRVgtLx5zVj1fnMLzk9U7W0cH2smSooJaNhQOJBpMsiIa6r93r7A4PJY9DGyf6YRJzz
+	 i0b283EwwR7XqTFSC7ywRKFouLo80iF9RmWuFhWsmUth0m8k4nT2ajjublhvSrj2DyEfX
+	 a2N/l3T88B5OTpN3ypMfScp24+AN73GOTZcSKD8w0+nlU6HWgq70voSIUdeHJ6E5rAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRrhdtUB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ivvdp6yF;
+	arc=none smtp.remote-ip=91.218.175.250
+Received: from mta0.migadu.com (out-250.mta0.migadu.com [91.218.175.250])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAB1606A68E
-	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 04:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5345606A322
+	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 04:20:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5345606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRrhdtUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55C31F00A14
-	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 04:03:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443400;
-	bh=9UNjs06GJIJJd5otxGiGwLMU/uc/mExchc8r9XDOWto=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YRrhdtUBIiStF/OdXWgDzVLSmpk5WOgJj7HAWqZRmiZzBZ5EE3p2X65Z0f2T3QXUM
-	 hC1LteoKEy5Ush7ryQulTTgLh0LcBRAFjVTNWw2IRLy0AOSsuULZ1mi8DLo3clw/eh
-	 xsmrNKnBcLFqBkzrQiZMutYM5Dc0H2GHKd+2ZTGWzdOngXWfxH2Y1MJx2dNaE2SqQp
-	 ki5qYs7DBVBRsxCeN+ajC3RKMRSPZsPg1Br20L2RaGSURFOBrUcMyKxiu+z4fXRAA8
-	 AwvQPtDXk8N44H6kWq7t311je9YDZDJmhAbuHhxWOKkf8LDTkxfyek4pUZLuZkL//e
-	 KHsNPw+JPagRw==
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921d18b2fdfso13417496d6.3
-        for <cgroups@vger.kernel.org>; Fri, 04 Dec 2026 20:03:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGIU6a0HlyK/wTQou9o4CTIBIVxx2K7dxyhiJqQ7TAAcFF1qsXHvaG6dIvybaXI/NrUmikaG8S5@vger.kernel.org
-X-Gm-Message-State: AB4q+uH248716wQ+s6l3u1kbrIJNkEVPreA9Ge6xYBEABC+y16jWS5Fj
-	Bt6zGHy22jnuaCvMnKroYtTsyeTbahyyfLa+0lG7C6tNrndQH5VTHGnOG6xz2R2f1vlCzGiH4mv
-	2c3ZXAcQGIa4DO+JYXi3MYdkMCse3eII=
-X-Received: by 2002:a05:6214:400c:b0:921:8686:1607 with SMTP id
- 6a1803df08f44-921e2686bc2mr69406836d6.46.1796443399388; Fri, 04 Dec 2026
- 20:03:19 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ivvdp6yF
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zpKJ904hgONEC8tfNY3i6lCU6ikF2ayDAw1cQr5jLr0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796444410; v=1; x=1797049210;
+ b=ivvdp6yF9adGQK2EjhGZsy6XqzE4/1yy9S2NcoO1vf7Db+aeHWayUpPX11pi81EeXkyDWD5c
+ 8/TirR9Td/VHizw94bwW2AviJlFTYF1vTwOJ5shtAoon19NWpVwSoy3PJwY/w5hw4PgpQ8eunVb
+ Bpp8SfqyJ7FHfkkZDk/VsJTw=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 18fa41d5d2b6abb9;
+	Sat, 05 Dec 2026 04:20:09 +0000
+X-Mizu-Trace-ID: 18fa41d5d2b6abb9
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <3a00ed1c-0e0e-4583-b711-d6b085c35ae0@linux.dev>
+Date: Sat, 5 Dec 2026 12:20:01 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,88 +58,125 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com> <20261204-mglru-fg-v8-2-64f81c876c15@tencent.com>
-In-Reply-To: <20261204-mglru-fg-v8-2-64f81c876c15@tencent.com>
-From: Barry Song <baohua@kernel.org>
-Date: Sat, 5 Dec 2026 12:03:08 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w2tmJAHh-aF2HrRxdd2nqUixw-TJbTzdGsPCT8rtrpDA@mail.gmail.com>
-X-Gm-Features: Aa3M54pc6jh4EpUrMLX3enuyVH5CwR-HnR9hXmMn6jFPHUT-b8Vfxfh0xNO-85I
-Message-ID: <CAGsJ_4w2tmJAHh-aF2HrRxdd2nqUixw-TJbTzdGsPCT8rtrpDA@mail.gmail.com>
-Subject: Re: [PATCH v8 02/19] mm/memcontrol: avoid potential counter leak when
- reparenting local stats
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
-	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, 
-	Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
-	Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
-	damon@lists.linux.dev, linux-doc@vger.kernel.org, 
-	Ridong Chen <ridong.chen@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 01/12] cpuset: introduce partition_enable()
+To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ridong Chen <chenridong@xiaomi.com>
+References: <20261129024431.2485721-1-ridong.chen@linux.dev>
+ <20261129024431.2485721-2-ridong.chen@linux.dev>
+Content-Language: en-US
+From: Guopeng Zhang <guopeng.zhang@linux.dev>
+In-Reply-To: <20261129024431.2485721-2-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 4, 2026 at 1:03=E2=80=AFAM Kairui Song via B4 Relay
-<devnull+kasong.tencent.com@kernel.org> wrote:
->
-> From: Kairui Song <kasong@tencent.com>
->
-> lruvec_page_state_local() clamps negative values to zero on SMP.  That
-> is right for readers reporting page counts, but can be wrong for
-> reparenting once MGLRU updates the counters without the lruvec lock.
->
-> Reparenting runs after the forced stats flush, so a negative is a real
-> balance that has to move to the parent, not be discarded. We will
-> introduce lockless MGLRU promotion which may cause following problem:
->
->  1. A refs CAS on a folio on the child's lruvec moves it from
->     inactive to active, and its active/inactive counter update follows
->     as a separate step.
->
->  2. A concurrent isolation of the folio reads the folio as active,
->     debits the child's NR_ACTIVE_* by delta before CSS_DYING is visible
->     to it.
->
->  3. The child is killed, and the two __update_lru_size() calls from
->     step 1 land on the parent: NR_INACTIVE_* -delta, then NR_ACTIVE_*
->     +delta.
->
-> The child is left with NR_ACTIVE_* -delta while the parent holds the
-> matching +delta, and reparenting the child's raw value is what cancels
-> the parent's credit.  However, if the child happens to hold few enough
-> folios for that counter to be negative, lruvec_page_state_local() clamps
-> the child's negative to zero, which drops the debit instead, so the
-> parent keeps NR_ACTIVE_* overcounted by delta, and its active + inactive
-> total overcounted as well, permanently: the child's local counters are
-> gone once reparenting is done.
->
-> So use a raw signed helper and reparent with that.  Ordinary readers
-> still keep the clamp.
->
-> Reported-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Closes: https://lore.kernel.org/linux-mm/CAN_Opa-+nb0vxQ+HsENCG2fEEMZoxG9=
-Sy_DBC4CLkWjNLzDWKw@mail.gmail.com/
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Reviewed-by: SJ Park <sj@kernel.org>
-> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+
+
+在 2026/11/29 10:44, Ridong Chen 写道:
+> From: Ridong Chen <chenridong@xiaomi.com>
+> 
+> Add partition_enable() to consolidate updates to key cpuset structures
+> during partition enablement, including:
+> 1. remote_partition
+> 2. effective_xcpus
+> 3. partition_root_state
+> 4. prs_err
+> 
+> Key operations performed:
+> 1. Invokes partition_xcpus_add() to assign exclusive CPUs
+> 2. Maintains remote partition flag
+> 3. Syncs the effective_xcpus mask
+> 4. Updates partition_root_state and prs_err
+> 5. Triggers scheduler domain rebuilds
+> 6. Sends partition change notifications
+> 
+> This helper also handles the transition between root and isolated
+> states of a valid partition. In that case the cpumasks are unchanged
+> and only the isolation state of the CPUs in @new_excpus is updated. The
+> caller passes the CPUs used by the partition itself, as the CPUs of its
+> valid child partitions keep their own state.
+> 
+> A partition_state_update() helper is added to set partition_root_state
+> and prs_err, and to reset the partition data when the new state is not
+> a valid partition.
+> 
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > ---
+>  kernel/cgroup/cpuset.c | 56 ++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 56 insertions(+)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 45c6a2c99f20..37b28159d37a 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -1708,6 +1708,62 @@ static void compute_effective_nodemask(nodemask_t *new_mems,
+>  		nodes_copy(*new_mems, parent->effective_mems);
+>  }
+>  
+> +static void partition_state_update(struct cpuset *cs, int new_prs,
+> +				   enum prs_errcode prs_err)
+> +{
+> +	lockdep_assert_held(&callback_lock);
+> +
+> +	cs->partition_root_state = new_prs;
+> +	WRITE_ONCE(cs->prs_err, prs_err);
+> +	if (!is_partition_valid(cs))
+> +		reset_partition_data(cs);
+> +}
+> +
+> +/**
+> + * partition_enable - Transitions a cpuset to a partition root
+> + * @cs: The cpuset to enable partition for
+> + * @parent: Parent cpuset of @cs, NULL for remote parent
+> + * @new_prs: New partition state to set
+> + * @new_excpus: New effective exclusive CPUs mask for the partition, or the
+> + *              CPUs whose isolation state changes when switching between
+> + *              root and isolated
+> + *
+> + * Transitions a cpuset to a partition root, only for v2.
+> + * It also supports the transition between root and isolated partition.
+> + */
+> +static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *parent,
+> +					    int new_prs, struct cpumask *new_excpus)
+> +{
+> +	int old_prs = cs->partition_root_state;
+> +
+> +	lockdep_assert_cpuset_lock_held();
+> +	WARN_ON_ONCE(new_prs <= 0);
+> +	WARN_ON_ONCE(!cpuset_v2());
+> +
+> +	if (old_prs == new_prs)
+> +		return;
+> +
+> +	spin_lock_irq(&callback_lock);
+> +	if (old_prs > 0) {
+> +		/*
+> +		 * Switch between root and isolated, cpumasks are unchanged.
+> +		 * @new_excpus holds the CPUs whose isolation state changes.
+> +		 */
+> +		isolated_cpus_update(new_prs, new_excpus);
+> +	} else {
+> +		/* enable partition should only add exclusive cpus */
+> +		partition_xcpus_add(new_prs, parent, new_excpus);
+> +		/* enable remote partition */
+> +		if (!parent)
+> +			cs->remote_partition = true;
+> +		cpumask_copy(cs->effective_xcpus, new_excpus);
+> +	}
+> +	partition_state_update(cs, new_prs, PERR_NONE);
+> +	spin_unlock_irq(&callback_lock);
+> +	cpuset_force_rebuild();
+> +	notify_partition_change(cs, old_prs);
+> +}
+> +
+>  /*
+>   * remote_partition_enable - Enable current cpuset as a remote partition root
+>   * @cs: the cpuset to update
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+
+Thanks,
+Guopeng
