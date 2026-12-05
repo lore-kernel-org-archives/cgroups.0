@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444480;
-	b=KM/E9Nkz15UReU9IS4caks72GSO7DCPKOcmxJSx1gLmTDr5SyeveaDYtGEahosPSWs+Z
-	 x8lwVFxOYxwHFu6SlFH2aLqldqE7FCifzDs+3oLiA0Dn99M6FuNcRvrfurGQButGf1SFa
-	 xdqLswKGPktW5l+u4RQEsczrX1JDqLyXLb6zIdWvU33D0wcYMfUYMZezOzlqCwEYmegAG
-	 m+vD7/oK1KLuYJJPSUjpDSzfy3pb+aTwLQ4Dnpms3GhV4FmlyX3Rb3Z5HkKfhfPHz8ZOK
-	 D8FhwBcgfck0zCYeDlFrO1jA87RowtFUI31rbFPyaHQWXWk1i+0o9Pr6iNWkgXL/syQ==
+	t=1796444907;
+	b=W1b42pbrqJuTOJX4PsX01fGn7VMphGlZpGWnvmIsMl7T0KHG+PwSRYdiCXbADwJ1z7Xd
+	 qNiekBDXXQTa699m5UXUk08OufDl+Jf1cgR9+vU71HDAP/1Ss1H72baVwGoWpKwH1Blqo
+	 beVItrnl3WNSM0zOrIE59pwkX52vJ0AtdQgcZBduGuVMt+Ibacg01PQYDM7xv4PS8Mt0o
+	 7dFTxi+ksx5B5UQZIWG1McNp9clxQIFVhH+nI5TEkko+CTBTE/Cl3myGF4CNw2q0FZU+7
+	 fR9R2S2YKMwmCI7R69G5GVlfEobTNWEO80PrtTi7Ad52qss95caJ1L1AnSi3i3yg7Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444907;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5AOfh0HDxgo3qXLnmnpXS27JxY1CYMA/M8gvBqO3Pr0=;
-	b=xPNXlRvPW0v1SrrwErLraDPwCSyr21odXHRxVtPXK/nxNEpk7tjk/mrRJ9FRwmI7JpqZ
-	 BP6pGgx5azzEnK92J4MbydCq/F32EIue+JoWL0hD1+95Rqqs8Zjgo3IfOFgGL7WH3NXYC
-	 2EhQh6hSktG2PcH1SIcoAPnXTgea7cq01GK6fZcXbVpZ0Y/gbhPmYqr+CZBAZH1Mdy1AZ
-	 HXijpRbwo1kSPlYDK/CAvPIH8z/nxGfxMtot0Sq3qWKbZPbdy0DlCFFfW2emd8NgXdDCm
-	 aStnBKBgo7T5mEW2ngzKlX5ph6TqhiIel1oh8jBOqfmn/4A6DwE6TxapxBnxWwzCqzw==
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=g2YVCVGkzJ2NZpSuwAUiZnyA8+ETEkTewsezf99C3tg=;
+	b=St7zkwI8cvFSQ+UqJUzK1S0NtJCtSukbeB2FQM9VEEJ6kf7yt4Z5zZDXN+rLRwMbq1MW
+	 vrzws+kVMolP+gKEOj02iM9sw8efdNoDoMX3hfS9XM1yy3qns4VfXtCSkjlnjFKxxbXqV
+	 ZLKxZVZvE+6K3EghBBZpmxqLVDo2NsA5R8uo5XYjP05ysGRMWdyOB5ZbkkNqFHzz3LUrG
+	 IW8FadsJsw/VNKYtenMTsaXGUj+q1K2nRy4yjhOGqILOl/hCQz4gxgMTXBuNtsuMwYK7K
+	 sRSeuI0/RfxY0yYTSYnKMR9cM7501LmRRnDIrZTGe2O9T52K7ZwDZpcPh2se9gFMCFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=THdV89HH;
-	arc=none smtp.remote-ip=91.218.175.9
-Received: from mta0.migadu.com (out-9.mta0.migadu.com [91.218.175.9])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eTy2MmFO;
+	arc=none smtp.remote-ip=95.215.58.247
+Received: from mta1.migadu.com (out-247.mta1.migadu.com [95.215.58.247])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A05606A683
-	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 04:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A05606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED583606A32D
+	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 04:28:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED583606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=THdV89HH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eTy2MmFO
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YlgauoTZ0GgMXDsaYSyi9L4pxP/T8ynZqGnk+qNpAxY=;
+DKIM-Signature: a=rsa-sha256; bh=3Cnv+QFXQsrNb+Ndi0ATvI8QbFm/F0IIP9+nds9405U=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796444477; v=1; x=1797049277;
- b=THdV89HHeT5g95gyVUlqBka66DlyUXwiSkdcMbHjGBHY9TQI5a5UobDtxzyfZdMwW8T+kRR0
- VrReJkpeqE1ok8je0a9YCBoqpmeq1Vrsy+cWD/+fKfm61buTf04g4pjgrAGIjijeRLlREY88v6V
- kPRJQUX0S8LVWNZjc10Naykk=
+ t=1796444904; v=1; x=1797049704;
+ b=eTy2MmFOEEhUdRdelWA+2FkV2aVPNGOrbpMnYcoesYUWt+Bnn1u/3QrbQJncJbTnJ5e8oLjb
+ 67DZaZATJfy255xiOktTpT9U5Uh4sd6wBmJYwiq0gaTfKDnDvnmh5txCBfNTlIa+G6XEdqcHROH
+ Xhp1RREdwrKnPpJBgiuru4JE=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1e9b75c47e7f5e64;
-	Sat, 05 Dec 2026 04:21:17 +0000
-X-Mizu-Trace-ID: 1e9b75c47e7f5e64
+Received: by smtp.migadu.com with ESMTPS id b0da3c034e956fc4;
+	Sat, 05 Dec 2026 04:28:23 +0000
+X-Mizu-Trace-ID: b0da3c034e956fc4
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <3df27172-1b43-4bda-b105-cc9e23ecae54@linux.dev>
-Date: Sat, 5 Dec 2026 12:21:10 +0800
+Message-ID: <ab8de3d7-f64e-4d09-a2d4-2499acc035c9@linux.dev>
+Date: Sat, 5 Dec 2026 12:28:14 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,73 +59,54 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 04/12] cpuset: use partition_enable() for remote
- partition enablement
-To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261129024431.2485721-1-ridong.chen@linux.dev>
- <20261129024431.2485721-5-ridong.chen@linux.dev>
-Content-Language: en-US
-From: Guopeng Zhang <guopeng.zhang@linux.dev>
-In-Reply-To: <20261129024431.2485721-5-ridong.chen@linux.dev>
+Cc: cui.tao@linux.dev, Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org,
+ Song Hu <husong@kylinos.cn>
+Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
+ overflow
+To: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>, Chris Down
+ <chris@chrisdown.name>, zhangjiao2@cmss.chinamobile.com,
+ Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <cover.1796367145.git.zhuhui@kylinos.cn>
+ <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/11/29 10:44, Ridong Chen 写道:
-> From: Ridong Chen <chenridong@xiaomi.com>
+在 2026/12/4 15:18, Hui Zhu 写道:
+> From: Hui Zhu <zhuhui@kylinos.cn>
 > 
-> Now that the partition_enable() helper is available, replace the
-> existing implementation for remote partition enablement with this
-> centralized function to unify the enablement logic.
+> calculate_high_delay() squares max_overage and scales it by HZ in u64.
+> max_overage is the ratio ((usage - high) << 20) / high, and memory.high has
+> no lower bound, so the product wraps once a cgroup is about 130x over its
+> limit (at HZ=1000). The wrapped value is arbitrary and can be exactly zero:
+> with memory.high set to one page and usage at 2049 pages, max_overage is
+> 2^31, the product wraps to zero and the penalty comes out 0 jiffies instead
+> of the 2 seconds the formula calls for. The caller then takes its
+> "penalty_jiffies <= HZ / 100" exit, skipping both the throttle and the
+> reclaim retry loop.
 > 
-> As partition_enable() also sends the partition change notification,
-> update_prstate() may notify again at its end. cgroup_file_notify()
-> rate-limits the notifications, and the one in update_prstate() will be
-> removed later.
+> Use check_mul_overflow() for the two multiplications and return
+> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow means
+> the exact product is at least 2^64, so the delay is past its cap even when
+> nr_pages is a single page, and the caller clamps to the same value anyway.
 > 
-> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao posted
+> an earlier fix using an overage cap; per Johannes Weiner's review this
+> version uses check_mul_overflow() instead.
+> 
+> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing reclaim over memory.high")
+> Link: https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
+> Link: https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobile.com/
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 > ---
->  kernel/cgroup/cpuset.c | 13 +++----------
->  1 file changed, 3 insertions(+), 10 deletions(-)
-> 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 7efec768f212..895e8aa455c1 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -1731,8 +1731,8 @@ static void partition_state_update(struct cpuset *cs, int new_prs,
->   * Transitions a cpuset to a partition root, only for v2.
->   * It also supports the transition between root and isolated partition.
->   */
-> -static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *parent,
-> -					    int new_prs, struct cpumask *new_excpus)
-> +static void partition_enable(struct cpuset *cs, struct cpuset *parent,
-> +			     int new_prs, struct cpumask *new_excpus)
->  {
->  	int old_prs = cs->partition_root_state;
->  
-> @@ -1919,14 +1919,7 @@ static int remote_partition_enable(struct cpuset *cs, int new_prs,
->  	if (err)
->  		return err;
->  
-> -	spin_lock_irq(&callback_lock);
-> -	partition_xcpus_add(new_prs, NULL, tmp->new_cpus);
-> -	cs->remote_partition = true;
-> -	cpumask_copy(cs->effective_xcpus, tmp->new_cpus);
-> -	spin_unlock_irq(&callback_lock);
-> -	cpuset_force_rebuild();
-> -	WRITE_ONCE(cs->prs_err, 0);
-> -
-> +	partition_enable(cs, NULL, new_prs, tmp->new_cpus);
->  	/*
->  	 * Propagate changes in top_cpuset's effective_cpus down the hierarchy.
->  	 */
-
-Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-
-Thanks,
-Guopeng
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
