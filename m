@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596577;
-	b=swEUdK09Dv/rZwPbJuPrfirFfAcZvTIhCIJfLW/IVGcQ25WyrnvHKq5PRKA/NRe8/YZW
-	 PJdbROzjtJ8SWIS2OvPt/nShioselCAYPviue2/k1OzEGxli9b/8VocsPPgnJDtQLBTZP
-	 KM1hp9vVRbhgPxcLeFQ8ZVuq628RqlamGdjTLi/9sGwJ+DJfDsEkqATRZHNWJuzdk/QBi
-	 1yRKJaD7XTBRLxbk1WtY9Cna9+9Wb6qdFMtgZe5QMS+coLC+nc08WOj+G9C2n3NzkFxjT
-	 X5KjG8SNyi5gGDDwrWL7qfGl57aWqnoNcir20xz6GWFWdwnnJ58TXdyac1VjlVgH5nA==
+	t=1796597785;
+	b=pQX+8LGnZ967cutNYbwuoApdmP5LVKmutsvZkiv56BpHyJRFyed0IHepvz+dzD4NF8pT
+	 NElKfSJyWYa7hp4BNdqerzFi6qBHdMNMtKR2JIByDoYNTLpmHWQqyXAzb9S3xvV5Q3sLj
+	 KPCWspNFPIR+OcyGnaqUji8laBrkX0axGcRrKePqda5m85X/CUkaasj3m+9JJDcn1zZuH
+	 +0LRCcZqxXMVfUY4xfcPasyLgL1s/PpO0qGBdI3ykvwXpjcMslTKzp12fkY2wnAB+R40q
+	 drlKPyjKwVY1QP4AgJVf5Z5MaT+l9cJsT/RRgLyoLfs8y7geDaDVXEf7uUctLDFa7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=VL2X69OTlF5svx2vq1qkJfkGOGCOleEbZUnfPlXzQpM=;
-	b=dzlEx0nXf/7Kv5DcQ8LPrEQDIUPGC4koZjrYbZeuNkkKzjQvbonHUJmkX2+c9u7LMqkI
-	 4aHq2k+NFfGyt31PYCINuTXkDOv/V2sb+L3h7HUD9N1pFj2vjipeQpuBDbNdUzaZZtOqL
-	 5p3fwsM0xBXI3lrgrZyTpYBsSFeIO3WSLuahc0DSJQSf9v1rMyFQMS3voPaywZOsUPuSq
-	 4ZGQFzraXjnLNCwGHBnkriKVHyfEnIp9/l4Xq39hS/2Fga3qX7Z3dAt0w684GBtnuUL/b
-	 Ku+skOUxEpLQgh5Y+helHfMKEPKp+7aEsJJOfNWI5dTuIyhb/wzgmN5FinirTsfsYnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597785;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W8eZSsZ8PTjo09F8BWwysOA0uP/04a21DIEe1DSCYRQ=;
+	b=4KUkeGp+VQeAi8zeysgVcSgIIJBur8aWKXPVOA6aAx4Epbhcu3AEK6spB72E3rXwKU+l
+	 ctn93YGDe9MwR3YaWNQb9pucWOqmyq2X+TMKNA9w5Dn04wI90M5YcZ5KPA0gGChs4WbHU
+	 IuNgabUoaNuxoAXKkfCTDTVWzx2h0A2k19rOQ72a1AhD42X80Kgc+MH+CmaQiN37YM2nV
+	 c5NR/8ZeFIXh93/8T4oA11eWowGJDUlbFqW4FLyATJqC2JrxHqNfB0P/1juiGoaJFDnfz
+	 Sdqdu+POrFGALZ8u8Yi7lvndsdfOU2nJCTof3aMKv3ByWIDndJq/ykG0KZ0jO7FIUzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=kaERhE+W;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="AOoRtw/n";
+	arc=none smtp.remote-ip=91.218.175.65
+Received: from mta0.migadu.com (out-65.mta0.migadu.com [91.218.175.65])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECA4606A321
-	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 22:36:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ECA4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BE8606A31F
+	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 22:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10BE8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=kaERhE+W
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4fb5d96b3so35371627b3.1
-        for <cgroups@vger.kernel.org>; Sun, 06 Dec 2026 14:36:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796596576; x=1797201376; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VL2X69OTlF5svx2vq1qkJfkGOGCOleEbZUnfPlXzQpM=;
-        b=kaERhE+W8AIkA+VmSBOcA9oJzfXcVkzZYw3vtnBsHwT2aNUQZ4xufwANa2Em5lHM0h
-         hPDvm0fAn/cumMoFvLSsLZzal7Rsi2N3g+9zPvlZNMbxmKZ87BvsrrsGH6CW4Dlfm8tv
-         WvIxBmaYS3/Cj5dqNefmSS3QYmFLmIPhl/SJk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796596576; x=1797201376;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VL2X69OTlF5svx2vq1qkJfkGOGCOleEbZUnfPlXzQpM=;
-        b=1yuw/AW28tkSk2QfCGyofoDl76h5fL8jJqPwF2zvtmhhUK2qJSw37Nd6jeGzD32TjD
-         SXorMCHDk2KkOfqcW6tf9rqDBSDNNeWW/JdiuY9tC2yAMJoMcU0vwipvME1vbxneKtOE
-         fSN3l660YQfgbcnZ+o6eMGoX2vzJO7KIArZvoV8hqHxncN12AEcvCAXsYxSetnNUDrEr
-         uV6azQn4UZi0D/9dTLaAgh1NynFwDbW8blktUawXFMkrSh9WZJzn/vSjyvPmf2uPAnee
-         N2ClE98pEHt8Im6sooVfy0CSqT1If+CBrAA3xmcW4KD4TXrA+PGALIE15WoAxeCFZq4G
-         KtGg==
-X-Forwarded-Encrypted: i=1; AL+hErFmfckEl0647gLI2H7Pzk7Du/LcwnXwUQj1DWk33qfZnqCUU9w/AF3+5hmTojwwWdZ2QY56Xxvd@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPoB1QRwHhUDrG/3YNlvDtAtVJIHH+xs36v1LuJgVKZeBKw+ih
-	rVgZo4MmTZkLvW4UdXsftwn82BWhPHMVzcRAmvC+aJke0Bwn6PoqYk6meHfTxmKCEyQ=
-X-Gm-Gg: AZFdTZfPPuJcQhHGQ6Ubun/iyshRhb6LRqHXL5nmaypLCe6YimepVnziBaJoIuS68Bd
-	cOZoEM5FFXtdZrxqZYiY4QaW8ipWmnSxo8VOl1IjkGA7j99C7Cg/eHYAsADDR7j9XeGtrwmk4YJ
-	u5IWYg52VIooYVIAhhMTcn8gKE2e4RParZZ0uhR14KFlwNy2hY9j/phryLrSoDKy8zJI8xrrSbI
-	cmVQK4m0x63ekwH0Fq6FlFXwMrCaC2PXuiF19qRCj77uvRgp7uu8aqbp9ws1Yv91OPVMBkl7+Mq
-	resk9T70prxR4LT5RIDr5K41rcDvuwukiYVB7jdp2KnfHnyw6Yf1S+YGnXMqiFjb/Lb8cw+omUI
-	Wzdg/AUHcH15LYMD68ZRIrBCWf9qcfkCYv+0YgGyUGmKYQMzZ9JZhsZW6z/N2RKRdulN83DTYKe
-	rdFfrGIoUP9NtRnKIkjFbNsGx4008Z3+hia4i7Ift8kvwB4Q+3xe8NGbxH9y9qqPpoPIkNa4j9i
-	BKPkO2KFMQq81vpd3ZWcuV3e5M2vsJS3hAHgMx0uiwRRn7bjCvUZex+L+ULgiPo+tomAcOzKSPt
-	5vYAqmJuPzJeMp6WHIEhvtC2K0rpuUuca78IlT7k5rEK8G3TFHJm6KR2qsU6iw2FmtWS+B99i6E
-	F3ujPLrzV7L+L0zXzKYR9ZfXJ0iNBu/Uu4FvyitK+e1BXBhIakiN5akjHHaQpex/Xr2tMEWkTxz
-	tX7truBM8fu47F/K8a4pwK0ubmaKn7ar8JlAAz0/38aFZMUgDYRSFdXdWjfPXzHiQJSQLbD9eQr
-	+PVXumLcHRkmK5CfFKr7/uC
-X-Received: by 2002:a05:690c:6187:b0:8b5:635b:51e8 with SMTP id 00721157ae682-8b660630945mr32931117b3.9.1796596576250;
-        Sun, 06 Dec 2026 14:36:16 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d846besm38002947b3.25.2026.12.06.14.36.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:36:14 -0800 (PST)
-Date: Sun, 06 Dec 2026 14:36:12 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>, zhangjiao2@cmss.chinamobile.com,
-	Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, Hui Zhu <zhuhui@kylinos.cn>
-Subject: Re: [PATCH v2 0/2] mm: memcg: fix memory.high allocator throttling
-In-Reply-To: <cover.1796367145.git.zhuhui@kylinos.cn>
-References: <cover.1796367145.git.zhuhui@kylinos.cn>
-Message-ID: <axXjXH3LHF_gpCIW@chrisdown.name>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AOoRtw/n
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xypzsXU3ijD7IRbVrWAwFOUirp+PiIAMJGwSrc3n4Fo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796597782; v=1; x=1797202582;
+ b=AOoRtw/nDkX9KyAgKicwAHr3LsF64hWKS1Z6WpiSWHKHTVs3RuXXvm9LGV6aM+En4t3Zx0XV
+ F3Wi8Qm2JAFYu/QaNqwJ778UZgqKE96yhuBhoJ0M3w9ePU7LUYL4ewANgnuk1LqclPdRWWdvJzR
+ pkeX7X0Ity6uopVqpLA1HD6c=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c5deccc4f63d0ccf;
+	Sun, 06 Dec 2026 22:56:22 +0000
+X-Mizu-Trace-ID: c5deccc4f63d0ccf
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 14:56:20 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Mason <mason@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, Dave Chinner <david@fromorbit.com>, 
+	Kairui Song <kasong@tencent.com>, Muchun Song <muchun.song@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>
+Subject: Re: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
+Message-ID: <axXn_xGiwVkg0C2r@linux.dev>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -103,10 +69,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
 
-Hi Hui,
+On Fri, Dec 04, 2026 at 12:39:28PM -0500, Johannes Weiner wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
+> and relies on the XArray to free each node once its last entry is
+> gone. That is not how an XArray is torn down. A node can exist
+> without entries, and nothing frees that one; it also keeps the count
+> of its parent up, so the parent and everything above it stay
+> allocated as well. The API has xa_destroy() for this: free the
+> entries, then call it to free the nodes.
+> 
+> Empty nodes come from a store that gave up partway. xas_create()
+> builds the path to a new index one level at a time, and links each
+> node into the tree before it allocates the next. If that allocation
+> fails, the linked node stays. This is by design: once xas_nomem()
+> has refilled the cache, the retry descends into the node and
+> completes the path, and later stores reuse it too. But if the retry
+> cannot allocate either, the store returns -ENOMEM and the node stays
+> empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
+> page cache allocates a node under memory pressure.
+> 
+> The leak is small, a few nodes per list_lru, and shows at umount.
+> 
+> Fix it by calling xa_destroy() once the entries are freed.
+> 
+> Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
+> Cc: Dave Chinner <david@fromorbit.com>
+> Cc: Kairui Song <kasong@tencent.com>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Qi Zheng <qi.zheng@linux.dev>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
 
-Thanks for reworking this, v2 looks good to me.
-
-Reviewed-by: Chris Down <chris@chrisdown.name>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
