@@ -1,67 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597991;
-	b=PQDyOEoYBT2SJ3IBHl6+ckjxU7v9xOEHxiuEFM3uZpOU3GZHMN2s9MsxIU4y+6XvI1Dy
-	 KPWLWYoNN3d39vo2ePPsmCSfknreqqhHGLyA3KCK8p5aBEIZZPWJSdwbMgMk3SR4t6VNh
-	 eYfISmLVGQFNvGbazpPQBduPaDlwtR0e9+hujfHYr3EoFLgukOtcVFQXxWWQ8O/LH2b5t
-	 /fj6ljwtlHwFQ611y/ZxpepqyC5w7kwFeHsy76SE9AtL6C64k07Q+huPdnQ3cQNZZNf2v
-	 eDTnffYV3C6uFlQva4OdC5fG7hI34z71Adw3fJ08rGEitdMYLkA9VVm0vAs4bAo69+A==
+	t=1796600242;
+	b=KQXyVoJ/VkEEU3blSo2VxpIOFHOAavsDOqQ5CQuNBR3/3s3jkJ+Y6+IEZ0WL6AsWLa5D
+	 0T7MVXtiiJRfGe7pyTlwAOBe0lEj8XB8mWxd0jtJIE5s2Kj+1+ylRwnKsSgOMoOIBjvYb
+	 4La357ESlWoBd/f0orJbKxBwNou0qd0Fh3B9RJ8gQrRgp3PHAQutpDRV0OSD1T7LCZ6j+
+	 rEjJ/5hV+1ZhS2llpc2bCLp1lUJ6BvAkth4H30X8swKNs6KV6RWVFshMMbuPu1ExYh7AP
+	 ZprcLYdXc8zzJJ3i+Bs5h7rZvvmcuVQFEjaixoHvljHUaZWyBf52X81GlFu+XOstboA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600242;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qYq5xs3S+GPIbylVY5FKGvm2P4P7vghyQlvvypXiM4g=;
-	b=4/539ym04YKqKJi+4CwHsOPtkmMGzHrSMVgOQuE4kvrr2/6lFso2+Iqv1X5rRyBHcpjK
-	 KQKOeSkMyOdDTWoZay+tP98lQYGo4bDsbE35ECLMkRW/YhlBDcPVZ/6zfBkrIjXi89fDc
-	 n4XsE2lcxXS6/QUVnsBmTWOw8nUStk/2oqtTajBe3OIV3zTmJr5rWuTD8x9+3uWriECxi
-	 SMew8Hmb1D/zkTcxwJoMOhZMFggNUfmD7vkvAgYUdlydNAfthxgbvQyldTQsj0gKOe1Wu
-	 8yl1q5k5ApLNu0pYCR1cCe5Ae1LTstdBztoCvL/JTnVMIGD437cccDB2lk06sB0P8mA==
+	bh=zPdOCKbufM8RTGxHGG87Kb/SGeym/MkxOIFg1V3SqQ8=;
+	b=POfS6v1KnTxbB5p9puofNvxzFD3sJjooIjRu3SZinz0AbLpKNEMPwkHE+7zHbKf0H+gD
+	 BIH1JrxG9vaCmoCvCjPYWocWuGFFzXOcd6QljyF7WwgLRKN3kKzD6dPHtTLv/D2q1krhb
+	 6BybQEsir8Ydi/mW9lIMPILHWHaWi/46llJER+oEvp5k6e4a5T7XTJMbMGzgzh3ghbjS7
+	 DIPtXAuUPbrb1jxcu8JS2HEpVMV5Bl1MkZCalbbXrIcNgOU7RawT/neMcNdDA1VwNC7m1
+	 qnLiw7FIXN6TSvN9tpk4i6GRFgycfra6v3T0vQW/3RJogwOV4NEyyc8RvQodUU8HLjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="HrW4/Pk6";
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=USFZjI4D;
+	arc=none smtp.remote-ip=91.218.175.8
+Received: from mta0.migadu.com (out-8.mta0.migadu.com [91.218.175.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0167A606A31F
-	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 22:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0167A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41F2606A321
+	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 23:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F41F2606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HrW4/Pk6
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=USFZjI4D
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XclyseP/A5mOtI2FH1ubd5Id0usPN4EVujO6s/UKSfM=;
+DKIM-Signature: a=rsa-sha256; bh=f67LDzUJRTPxaVm0x0Vrms9TvbXFuIB1TiqSLg3E9L0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796597988; v=1; x=1797202788;
- b=HrW4/Pk6LbXc2eg2pvINLJp9Ho9Q2FKPZ9SxdyqcAy4D44XEyFH8gcdSnOw5IYxJ5XtWRASP
- OVXjhEa220hBghW3kJqfgN3m0C8EA6nf/yvUsftUS2LasKHBtnco63US+T/Q3bQ63Z9S8v5enMi
- gK2LgC54P/uDQBVJbExA0Y4s=
+ t=1796600238; v=1; x=1797205038;
+ b=USFZjI4DhWZHOxfHXlzAY7JpUWh6sYQisezbmDm0D8l0aVCqRbREdQafyNlrn6ZugcL2Lba8
+ xvvvFNd58ieiWJoCkPEfpMdc5cu01FicBNu3V0cNPuCoBBs36PO23N+1MXbg9b7WDFRmf9ii16O
+ 9tNYuQspdB+AivE4zGnfb3Ao=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 873dc6a9dc379660;
-	Sun, 06 Dec 2026 22:59:48 +0000
-X-Mizu-Trace-ID: 873dc6a9dc379660
+Received: by smtp.migadu.com with ESMTPS id 959655b139f57dda;
+	Sun, 06 Dec 2026 23:37:18 +0000
+X-Mizu-Trace-ID: 959655b139f57dda
 X-Migadu-Flow: FLOW_OUT
-Date: Sun, 6 Dec 2026 14:59:47 -0800
+Date: Sun, 6 Dec 2026 15:37:16 -0800
 From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Mason <mason@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Chinner <david@fromorbit.com>, Harry Yoo <harry@kernel.org>, 
-	Hugh Dickins <hughd@google.com>, Kairui Song <kasong@tencent.com>, 
-	Matthew Wilcox <willy@infradead.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Qinyun Tan <qinyuntan@linux.alibaba.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>
-Subject: Re: [PATCH 2/2] mm: list_lru: charge per-memcg lists and XArray nodes
-Message-ID: <axXoylkVVgaJEKER@linux.dev>
-References: <20261204173929.2355221-1-hannes@cmpxchg.org>
- <20261204173929.2355221-2-hannes@cmpxchg.org>
+To: Ben Gardon <bgardon@google.com>
+Cc: Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>, JP Kobryn <jp.kobryn@linux.dev>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Josh Don <joshdon@google.com>, Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, 
+	Chuyi Zhou <zhouchuyi@bytedance.com>, Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
+Message-ID: <axXpDb8UmPWEXZAm@linux.dev>
+References: <20261202210415.517651-1-bgardon@google.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -73,57 +77,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204173929.2355221-2-hannes@cmpxchg.org>
+In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
 
-On Fri, Dec 04, 2026 at 12:39:29PM -0500, Johannes Weiner wrote:
-> From: Chris Mason <mason@kernel.org>
+On Wed, Dec 02, 2026 at 01:03:50PM -0800, Ben Gardon wrote:
+> Note: I am taking over this patch series from Roman Gushchin.
 > 
-> If many child cgroups each create files on many filesystems, they can
-> consume several times their parent's memory.max in kernel memory that is
-> not charged to any memory cgroup.
+> This series adds support for BPF OOM handling and proactive OOM prevention.
 > 
-> A memcg-aware list_lru needs one struct list_lru_memcg per memory
-> cgroup, and each superblock has two such list_lrus: its dentry LRU and
-> its inode LRU. __memcg_list_lru_alloc() allocates the struct when the
-> cgroup first allocates an object for that list_lru, and stores it in the
-> XArray lru->xa. The struct stays until the cgroup goes offline or the
-> list_lru is destroyed, even if the object is freed right away. So N
-> child cgroups that each create a file on each of M filesystems leave
-> 2 * N * M structs behind, plus the XArray nodes that hold them.
+> One might want this to:
+> 1) Implement custom reactive OOM handling policies with smarter,
+>    application-specific victim selection.
+> 2) Add greater NUMA awareness to task selection.
+> 3) Create proactive OOM prevention policies, which terminate tasks before a
+>    kernel OOM is invoked, to preserve memory QoS.
 > 
-> None of this memory is charged: __memcg_list_lru_alloc() masks
-> __GFP_ACCOUNT out of its gfp mask, and lru->xa lacks XA_FLAGS_ACCOUNT.
-> 
-> Charge the structs and the XArray nodes to the cgroup they belong to.
-> __memcg_list_lru_alloc() makes that cgroup the active memcg for the
-> duration and adds __GFP_ACCOUNT to its gfp mask, so the struct and
-> the nodes, which the XArray allocates itself, are billed to it rather
-> than to whichever task is running. This covers every list_lru,
-> whether the object came from kmem_cache_alloc_lru() or the caller
-> allocated the lists directly.
-> 
-> The deferred split lists are allocated right after a large folio was
-> charged. They now take the folio's gfp mask instead of GFP_KERNEL, so
-> a failed charge fails the way the folio's would, and the fault falls
-> back to smaller pages instead of invoking the OOM killer.
-> 
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Cc: Dave Chinner <david@fromorbit.com>
-> Cc: Harry Yoo <harry@kernel.org>
-> Cc: Hugh Dickins <hughd@google.com>
-> Cc: Kairui Song <kasong@tencent.com>
-> Cc: Matthew Wilcox <willy@infradead.org>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Qi Zheng <qi.zheng@linux.dev>
-> Cc: Qinyun Tan <qinyuntan@linux.alibaba.com>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> [hannes@cmpxchg.org: charge all callers, pass the folio's gfp for the deferred split lists]
-> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Hi Ben,
+
+Thanks for taking this over. I have been thinking about OOM problems for the
+last couple of months, as we at Meta are seeing new challenges with userspace
+OOM killers. Let me share how I think this whole problem should be solved. At
+the moment, the motivation of this proposal seems very wishy-washy, i.e. "one
+might want...". I believe there is a real problem for which a modified
+version of this proposal is the right answer. Let me define the problem and
+the modified proposal.
+
+The current kernel OOM killer is conservative by design. It acts only when
+reclaim fails, and then it only knows processes, not workloads. This can keep
+the system in an unusable state for hours and may kill a random process of a
+potentially higher-priority workload. To cater to that, many users like Meta
+and Android moved to userspace OOM killers (oomd, lmkd). These userspace OOM
+killers can act earlier, and they know the workloads and cgroups on the
+system. For a few years they have worked well enough.
+
+With the push for aggressive overcommit, they are reaching a breaking
+point. At Meta, we see oomd stuck in memory reclaim in syscalls and heap
+allocations, and stuck behind global locks like cgroup_mutex and
+kernfs_rwsem. It gets stuck exactly when it is needed. Today we need a
+reliable OOM killer with the same flexibility and high-level knowledge as
+userspace OOM killers.
+
+More specifically, a reliable OOM killer needs a CPU guarantee and a memory
+guarantee, and it must never block on sleeping locks or other shared
+resources. Only the kernel can give this; giving it to a userspace daemon
+would be hard and messy. So we think we need to go back to an in-kernel OOM
+killer, but a new one:
+
+1. A dedicated context. Today's OOM killer runs in whatever task hit
+   the OOM, which may be a low-priority or CPU-throttled task. The new
+   killer should have its own context, a kernel thread or maybe a
+   workqueue, with high priority and access to the memory reserves,
+   and it should never block while it decides and kills. Today's OOM
+   killer stays as the last resort.
+
+2. BPF for the decisions, to keep the flexibility of the userspace
+   killers:
+   - when to act: how aggressive the trigger to kill or release memory
+     should be;
+   - whom to act on: BPF describes the workloads on the system and
+     picks the victim.
+
+3. Workload-defined actions. A picked workload can say what should
+   happen: a cache can shrink itself, a build or test workload can kill
+   some of its jobs. Killing a process is not the only answer.
+
+This series moves the policy into BPF, but it still runs in the old
+contexts: handle_out_of_memory() runs under oom_lock in the task that
+hit the OOM, and the proactive path runs from PSI's averaging work,
+then from a bpf_wq or task_work callback, and then has to take
+oom_lock. Under heavy pressure these are exactly the contexts that get
+delayed. The watermark policy you mentioned is the kind of policy that
+should run in the dedicated context.
+
+I am working on a prototype of this. The BPF side will most probably remain
+same as this work. I would like us to build this together rather than in
+parallel. Would you be interested?
+
+thanks,
+Shakeel
