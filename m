@@ -1,63 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595463;
-	b=K4hKK/IuVTmUXvYE4QgbsT5hmD5G5uc3t7NcTJ2Z377l8kxaWJXBbJyoN3ToNxBcVQTI
-	 MqX/Ktp7v7PP9ZdGbSMfVjx+xD7v8R5BES9pX4fY99IcjrlfQvOdi/z1eC9bVLmExGpV2
-	 VO4BowDArztOh84WNbDGjkertg1YrSmCZ5n+4t/bWJv8Sxte73C5X+3chWqXmHl8NiuZV
-	 KnbU7m9vnN0cTbbPt72dbKntvlid0G2acnwqXrh80GVMusNbQWeXopWphY1nl5IzxPl8o
-	 7BW0R8Ue6Z3ohJ6nTG3N1O6PyAoRmoXuS/eF0TABPdpMIR/Zoc2FH9Mi+2xhCk+tImw==
+	t=1796595760;
+	b=iM/nFE/I2WpdSX69j5sExYsR63NPPSs1sKiacxfyiMqQ97w+acZvnp2dkaK0diFSbarf
+	 I5hAi8ZCSuICxT3ulPKd1hGaUPuVVQAg6p2yqofIkCLgN5SY0sD2BLTBwKjSqp2mGQx0l
+	 J2Zid3zFcUyVmjc++vub+2P0x20nxrmMTq1zBuaFsSy79endhYa5/Zo+ErD9OVVl4XVWl
+	 otaUO+0/aRD87tgZr6RFtt3PI3k7VXVjlQGK7JpGZjqXPS+BRLD0W3V+TC02VyykcGRSV
+	 LS2IcD0uhnFzHp9C9AYHrHFLV/3i5tYu/Rn2L8o0xWLDfvCfJbGyvHQWorbXPutQfKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595760;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=swt+SMUJ64ZteaTf8MBtWuKVTmXCzuu0j0zjvyyrIdU=;
-	b=jFt6Qgg7EkO1UEVn1ue0HtQtQliyzckwseDczLOtQ/bIKjOWkQn/Oyb+/pzHKClc2VhZ
-	 Ezt39KCTF42HL+syhCBwPis/sLm4wCWGYLEU8RZ5boZLsGewQlQbd1WctJDaVAHkj3i3u
-	 vIH30imQ7jrQaPa3UI3tfDSdi5dTP2TrWXQNiwnDw1Ns6aJCWb5rnNJxIVBLUt35JIAKH
-	 068bmst9RY+2/o/Me3VzhgTuyqQ96DlAGeMF39H5qee3iYd9kjDGc0V6uX9CcBpH3NGfN
-	 KFd8VFP7/bkva1JvgRejmvjY7X6ofu+yWQjg86zOvfJ/f12SVPOeSjx8jA76wUgV2OQ==
+	bh=kr4Iaj6fhf8v/iTqZEf5zgy0YauKHYdlHuBnJ8+s4X4=;
+	b=CX0PiOiCdk/VsohNSHHginPuJvKwl5TDbyObcn/W7cVQ1FsWv2kk3nmmTBtDEMDsQNKv
+	 vH8T2Q97LbPbQytw6RwFgi5wp040bhlWlV8AsIe5Uh/Jo8btaztQOqfIRFMEncVBoWldp
+	 mWum2FgCmG0elztlibRl30Ujzs5fhImYgmISyWFCQDe8J6otHoa9LeTV6zmDvCMwyeV21
+	 EzJnbcnCczc3WczCn4DO34a8METpZYuaGw67JLnGmT2PCunSG0pyE2ZH07fxDvpohsNWB
+	 74jFyD3+Z4pIqXpXnxjEENt+haeS5sVLvmhxH7PhJys5cNWzP0OwEHTkyRXQDjLIfBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="ZZC/hOeC";
-	arc=none smtp.remote-ip=91.218.175.175
-Received: from mta0.migadu.com (out-175.mta0.migadu.com [91.218.175.175])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I7zz0K93;
+	arc=none smtp.remote-ip=95.215.58.15
+Received: from mta1.migadu.com (out-15.mta1.migadu.com [95.215.58.15])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF87F606A33C
-	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 22:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF87F606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B30606A322
+	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 22:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B30606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZZC/hOeC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I7zz0K93
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hWbLpbwnTc4rprXsdMjGFQPr5ZILqFHqsD9BL3InGxY=;
+DKIM-Signature: a=rsa-sha256; bh=1oqy1rBQ0CP3/Emq3ODMjon0Tz+IzbKcNmGBEeJq3vM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796595459; v=1; x=1797200259;
- b=ZZC/hOeCk12+q8OYYPKdUMdMkV9B0BPWgPZ6HIuFarHE8DyvWBep3QLBoAiXuaSMUtHn9UQE
- wV4MHat9Sv4pdteC7NRCq3OQ3jzfbjmw5Yo1iNNMUf0xTJq2hTD/yL+vTzYmjfp4Qs0AzBNl6Vj
- gNuvyBpwNTA/25oWWP/QV7nI=
+ t=1796595756; v=1; x=1797200556;
+ b=I7zz0K93RZEzMMsoDNWZhNIext574sLN9E3+5pTRzaZHWH2WK3PqwViucWZYG8AZ3J2w5iqZ
+ gcohkH8si01xnCVPv6kZ+c07IGQO63aIqHKssHf69j7b7OJYiRGkkHcR4aluWFbrAa538q4Vy9X
+ tAkSZ+Dn6NfufjU56V2HxuBk=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c57561a2ce3a3303;
-	Sun, 06 Dec 2026 22:17:39 +0000
-X-Mizu-Trace-ID: c57561a2ce3a3303
+Received: by smtp.migadu.com with ESMTPS id e0a9cfb183a1331d;
+	Sun, 06 Dec 2026 22:22:36 +0000
+X-Mizu-Trace-ID: e0a9cfb183a1331d
 X-Migadu-Flow: FLOW_OUT
-Date: Sun, 6 Dec 2026 14:17:38 -0800
+Date: Sun, 6 Dec 2026 14:22:35 -0800
 From: Shakeel Butt <shakeel.butt@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
+To: Tejun Heo <tj@kernel.org>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
 	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Zi Yan <ziy@nvidia.com>, Muchun Song <muchun.song@linux.dev>, linux-mm@kvack.org, 
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH 0/2] page_alloc,memcg: add myself as reviewer
-Message-ID: <axXe61wkAAIS2SB8@linux.dev>
-References: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 02/12] cgroup: kill a child forked while cgroup.kill
+ runs
+Message-ID: <axXfOVnjZMvCOqEH@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+ <20261204184041.1489976-3-shakeel.butt@linux.dev>
+ <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -69,22 +74,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org>
+In-Reply-To: <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
 
-On Tue, Dec 01, 2026 at 04:04:17PM +0000, Harry Yoo (Meta) wrote:
-> Looks like I have decent amount of interest (both personally, and at
-> work) and some grasp of the page allocator and the cgroup memory
-> controller.
+On Sun, Dec 06, 2026 at 04:44:21AM -1000, Tejun Heo wrote:
+> Hello,
 > 
-> Let me add myself as a reviewer to help reduce the burden of reviewing
-> them. I'm pretty sure I can't review everything as my capacity could
-> easily be saturated but guess I should to keep trying ;-)
+> On Fri, Dec 04, 2026 at 10:40:31AM -0800, Shakeel Butt wrote:
+> ...
+> > @@ -7208,7 +7220,8 @@ void cgroup_post_fork(struct task_struct *child,
+> >  		 * child down right after we finished preparing it for
+> >  		 * userspace.
+> >  		 */
+> > -		kill = kargs->kill_seq != cgrp_kill_seq;
+> > +		kill = kargs->kill_seq != cgrp_kill_seq ||
+> > +		       (kargs->kill_seq & 1);
 > 
-> b4 prep --check complains that I didn't write proper commit descriptions
-> but frankly I don't have much to add in the changelog, sorry about that.
+> Odd while the walk is in progress and a reader that fails if it was odd
+> or changed is a seqcount. Can this use one instead of open coding it?
+> Something like:
 > 
-> Thanks!
+> 	/* __cgroup_kill() */
+> 	raw_write_seqcount_begin(&cgrp->kill_seq);
+> 	/* walk the tasks */
+> 	raw_write_seqcount_end(&cgrp->kill_seq);
+> 
+> 	/* cgroup_css_set_fork() */
+> 	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
+> 
+> 	/* cgroup_post_fork() */
+> 	kill = read_seqcount_retry(&cgrp->kill_seq, kargs->kill_seq);
 > 
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Thanks for taking a look. Will switch to seqcount in next version. I will wait
+for your take on remaining fixes before sending out the next version.
 
+Shakeel
