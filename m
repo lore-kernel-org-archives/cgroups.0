@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551498;
-	b=VGvIwXlyS692BAULjqS3OSDc9wKWMh3BCXlASD5dhfFdW124FOQTtYFbonV3xTfSXP9z
-	 5Vr6p493jBuRXmx7jxURRf0YlCuOstYKeDtatSKtAh7HA3vroMdlhiUlEF/fqZOP7znw1
-	 ShpvFpc3z1+7JNXBNd+LnJ2y9Sc3cZJ19g0+KBd1ll/UrSiSBdUhjVtfqSnmW9PZacbij
-	 QhObyPJqu1zb/oUvvspDA6HalUIUXBuT4Mca1DRHmiZzBeGbG7fXaNGx4xnmIRIVCnJyx
-	 mvMiOS8B4XD30uUPgA0JIJJJY4NiLbhqp3AqW3N77SDtwvUc0YiAR4lLP+2d/phKBhQ==
+	t=1796554837;
+	b=Su+ipDSUwxa0lABavJPLPQd2x6yCS0wgdBIeLzWhGUDQVqDxfCumITQJMrwKi3L85d4L
+	 e8Fu6QObjlqVwIC4AJCuOOvBMKnTLd9HEwaQ3rSJx/4H9WGBy65qcr8+i9s9GhGddxJv1
+	 CPPKzS/y606nbS/+fIfGFlkpFGmqFA52gM2MVdBcokg16Z5et6MjMMPaq+eDlDTIv/1jz
+	 EAd4/AW/XsG32EcwmFoa3nE2n6Wgp8ELNJj1tmEclvpi+wCJq+KcoumeiWXlPVOoZ99xx
+	 TZ47wUp0vFtzWIBPwpZWEd20XNY3nD4t2SdioUjsllPtkJ/j+blhiipDyRmtptU/eAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T0Gq0nqDOVuWQXaihuaLzO1qBeh6wpVKyYYcbovRJLQ=;
-	b=kzAJP0NOsxvbr7urcTmImxY+2d9tL+cyG0Xk/6U600YSc4vMlCZkrPGQj3vY6wdFAzfR
-	 hqKYPA3wA1OhRDwD1BMtg2DTvkUZ1eMPPmjcYsoifev7cpRTtaY9kDvNBwgJVLPnnIemk
-	 SdAl5Z79aOuyydUJ46+oIoCqJHFhZJP/iQI0AolKe2dsMR5AaTTYrQGd6m40+8kM+0ewX
-	 /HsFboWga8uHREYZ2V6JHrJc8126YBjDL1YhdfEQ3VsIoSgV8B8Mx/mIto9ISP4C0qyC5
-	 GHqSq7ruhDtNMYMafcvhpOM9nOVQY1O0hDwxVAqMbpBAvF/qvVcdmyuLyytTCsqGLYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554837;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
+	b=M2fWtaOY3EzA3PuXd2g38Fp+2SYEj83u0RfQNVAgWcDohzzVexisyA1Vh7YbQnzl6k9K
+	 rXtn/4YpZth0ZdZNLMY7zzujQVOFqhminSFso/6cPsywToDXfSCHBgDAimZ3ith6kSIZv
+	 ougtcaJrB2HqY+nQfoaZ0Uw7DBnZpkYnGLRimu2h3pENKcfzd5kO8JN136q3FRGDRsiYH
+	 wTMtVCOvvKUrrCN39Td//Wg9vn9/cMzWqPeqb1aHJU9k0rj4dvL1y4dCe/SDm6Yg+6LLw
+	 WVzMzjbJbXYAYTJvA8idkwevtYVWHrJUquX1m7OfoOQh+qK6EUFtiL78XnsxWPmbvkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0595ZIje;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RCGG2MNz;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0CF606A334
-	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 10:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0CF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CAB606A33A
+	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 11:00:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CAB606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0595ZIje
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f01f296937so17692305ad.3
-        for <cgroups@vger.kernel.org>; Sun, 06 Dec 2026 02:04:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796551497; x=1797156297; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T0Gq0nqDOVuWQXaihuaLzO1qBeh6wpVKyYYcbovRJLQ=;
-        b=0595ZIje7YGiV7+RJsKF5h9BAHeZv9RDc0cMEc2QMA8quj52bnK+afHBs6bCvZHu5g
-         kVFTy7diqnho5yeR+g+wSv3ESe/Way/uCNJAXNoRA14fcfG6cPdZXCBWu8zs3VK6tHCA
-         Gq8tuqEn5tTSmFRMEowl+583a+uYEVQ8niXUfp4EGRfzq6w35AIDKEdz0bDUl3tQGXeY
-         dVLWOERzRcXWHxfEx8E3DYfeY8KhZmBwSbK/Wgg4v+Hos4LsTbhXH5tPzpyEtJDHM2Pw
-         v6pjBLARrH/gtKNszfxpdiIJuKvq06vj+da8YeqFvh3qOYjH4arxQCU9bmZeqJrkeTLO
-         ernA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551497; x=1797156297;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T0Gq0nqDOVuWQXaihuaLzO1qBeh6wpVKyYYcbovRJLQ=;
-        b=FSPWWQceRyNG65QXUvhjKoAi7PwqqiyWXtC6E0uD36sVnpVhpp2OqDANHfwLsV+wYE
-         udK4s3LjdeCjyG+pYyne7XRHuueDdWRRCnrhPrTjYSbF6U0mWKx69svCl4rv4diq1lY3
-         4IOuy7/MRDApqVMQ8NSRl7gSaKjO4ZvxtKNXnRG+OhM8D0ssfT8IXwnm4TGxp/b2IL8+
-         ly73Mfg4hzt59sQhKNDXXirX6NlpusIZ0Ne1qUvogQNe2rMGd7hKQQqGHlVBkXyvojwh
-         dAYHvjq92NWz0IGFlRaaEq3AhFQZW+t2ZbA40AM7Dd/D160M5dzt+DXKjM2X0jWcEJdv
-         WN6w==
-X-Forwarded-Encrypted: i=1; AL+hErEzG1eF3dcEeMKzZxzju+yIMo5gbO/faOq8dar2XSbQ740duU/SU/VWV21PYYkefa4MRqENRMxR@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGW6ZKqizw/fAxKP9i2lR/9iIagtfuLQ3vBYL/goHeT0p5tcUE
-	/ryHmgyIA0MMwEsyzL+Zy7+tZgDK2WPNWfU6HQj93/L+jGcWgC1Q5pNS
-X-Gm-Gg: AZFdTZeI9JV1JYzbKX1ulFfwB95lEFjLkUrEYnaP3O5s8ghUu7rtodE9khiV72yE8YB
-	qYhosFQlB6oEMZ59wqzuL4NgJE/fhwWs5NBGuM+myEtDg8bMJBIL3Oa29amae/4/Bp+oxws8kb3
-	wg+wmajrOcIBWrT2ulGUpDZrtxZsRuN6uLIC6XzgGemD+tLmDkY3mtExvFAl+4EtlGVG5/+Bc9Z
-	jUq6rnJ/a2DKCgeRdL7mQOAHLjEOHsMzLvITNg54w43OpaGMLndXoY40f7SgClUAIwx/KGrH3lZ
-	Rjz+NwwuysWDdA7zvG6eQoIFTQcO8kK2YChXXcLg9LefT2Kc6lAVmRsWH/zBEIbm2kpbhQuEUaV
-	0uo6a/cyqM4YT+uSQGSqJIBBRie6bDdawm4QMIoUpt0tW8AZslcQu2HJIjW2CKEz9vjaKffdY68
-	p8/WlI8W/SIu6SHOZ2vjOTDbsoBUwAGb3pIMs2Us1949EvabNXoospyoJ6Kkm7Qb3Jcbilxi+kt
-	jd9XIqS5Bm+fOoumeN1aTGxBJyvUjwY8icucPIRLnAAxcZSdgUdSsvrkuLbG6IBIlWwDl5o5gFh
-	RZXSKiZa69PItnUNAXYyku6Aoteoq9nM7JCu6lIlVxghtfqgScOWy3eknN4mqCuP/WR1pdbvzWK
-	AMvIcqBI=
-X-Received: by 2002:a17:903:370b:b0:2eb:4a05:4b4b with SMTP id d9443c01a7336-2f1ba1f0d80mr78888355ad.49.1796551497091;
-        Sun, 06 Dec 2026 02:04:57 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.12])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f92b3sm35924905ad.21.2026.12.06.02.04.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 02:04:56 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Ben Gardon <bgardon@google.com>,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	cgroups@vger.kernel.org
-Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
-Date: Sun,  6 Dec 2026 18:04:48 +0800
-Message-ID: <179655145461.76477.1081548912221408111@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com>
-References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com> <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com> <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RCGG2MNz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796554836;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
+	b=RCGG2MNz4j8tyvqBLlmRAiLOFKjq56TSbFlzpywo9sklOwLKa16zXXmSYIkksInYMQLGwQ
+	Z6oJSQPFTGPFHfg9EwIaTPE9Lo3z+QVcg1+KtlBiqi3aTCRgJD5FeKE+ECpO+i6nE2dX88
+	dsZ4DRQkMMLyEtMFFHHncJlaoTymMNY=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-211-AoKqqwNpMWa02aXkqclkGw-1; Sun,
+ 6 Dec 2026 11:00:29 +0000
+X-MC-Unique: AoKqqwNpMWa02aXkqclkGw-1
+X-Mimecast-MFC-AGG-ID: AoKqqwNpMWa02aXkqclkGw_1796554825
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D749A180058C;
+	Sun,  6 Dec 2026 11:00:15 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 34F98195608B;
+	Sun,  6 Dec 2026 11:00:07 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sun,  6 Dec 2026 12:00:15 +0100 (CET)
+Date: Sun, 6 Dec 2026 12:00:06 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Message-ID: <axVANhbORkGcrITl@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org>
+ <axQsx5oQQZVvd39o@redhat.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -103,28 +90,46 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+In-Reply-To: <axQsx5oQQZVvd39o@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hi Ben and Alexei,
+On 12/05, Oleg Nesterov wrote:
+>
+> --- x/kernel/fork.c
+> +++ x/kernel/fork.c
+> @@ -773,10 +773,15 @@ static inline void free_signal_struct(st
+>  	kmem_cache_free(signal_cachep, sig);
+>  }
+>  
+> -static inline void put_signal_struct(struct signal_struct *sig)
+> +static struct task_struct *put_signal_struct(struct signal_struct *sig)
+>  {
+> -	if (refcount_dec_and_test(&sig->sigcnt))
+> +	struct task_struct *leader = NULL;
+> +	if (refcount_dec_and_test(&sig->sigcnt)) {
+> +		leader = sig->group_leader;
+>  		free_signal_struct(sig);
+> +		free_task(leader);
+> +	}
+> +	return leader;
+>  }
+>  
+>  void __put_task_struct(struct task_struct *tsk)
+> @@ -792,9 +797,10 @@ void __put_task_struct(struct task_struc
+>  	security_task_free(tsk);
+>  	exit_creds(tsk);
+>  	delayacct_tsk_free(tsk);
+> -	put_signal_struct(tsk->signal);
+>  	sched_core_free(tsk);
+> -	free_task(tsk);
+> +	leader = put_signal_struct(tsk->signal);
+> +	if (tsk != leader);
+> +		free_task(tsk);
 
-The watermark policy would be useful to us too. We're working on
-protecting latency-sensitive workloads that share a machine with batch
-jobs. We want to shed batch work before those workloads stall.
-Being able to configure the watermark and identify eligible cgroups
-would let us try the same policy with our workload layout.
+OK, this won't work if somebody increments signal->sigcnt, but probably
+__put_task_struct() can check tsk == tsk->signal->group_leader before
+put_signal_struct(). Still not sure...
 
-I'd like to test a batch leaf and a latency-sensitive sibling under a
-parent with memory.oom.group enabled. With the two-stage approach you
-discussed, would you declare the OOM on the batch leaf so that fallback
-selection and group killing stay within that subtree?
+Oleg.
 
-I'd be happy to review the watermark policy and help write a selftest.
-I'd start with one eligible task in the batch leaf. If it stays there,
-the proactive request should kill it and leave the sibling alone. If it
-exits between selection and handling, the sibling should still survive.
-If it moves into the sibling instead, both the moved task and the
-sibling's original task should survive. I'd test ordinary allocation OOM
-separately so its normal fallback is exercised independently.
-
-Thanks,
-Lian Wang
