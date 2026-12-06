@@ -1,96 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569350;
-	b=vicOskFnDMsQ6q1WQTxlMdoY4yGnw+FxS+8OmvT81kI5kdvrv9gqbY1Tmv7AbIzHdLsB
-	 7IS/GxWF4wv7N8cm9VIdNdG6my3ZOIJ9jqMXTfyGU4lihlflsbkdoWODi8sGDD5TR86Fi
-	 m1ipa2ufkjZwv9a9fsOEXsE23ePH/yxnttOR2PC+CcmAEG5SdFR9edfMLpZPsiuMEi6vt
-	 4P5j2Mee48+scpdAaD3AZkqUCcG234bjEOwYskQ3FJ3pihpY1dhAaYoSC18qKTJSNjYdt
-	 DHB7FW6K/lmtHO/sL11rsSYyVJ5RMXGzzxcCSvPYGudUMeS29Zkj8N+Lw4jJ91IiofA==
+	t=1796569778;
+	b=TyYJAH1WuXv4XxtKpArt/AuRTXcK8yQAg10lNJME1x8JEPYp0GX6WhpKc8nKnac0Y7Hu
+	 IVj6enN+fnxClV6NN9OmjG4rMkbg2+jZPftZ0e4NQZdlC92yO5lnoFSMWvU1eypiSWJIx
+	 keFYeC/kQswJcZiqpizlsMfMPVZn8hhV5OHVwXvJoLzbt2FYwAQkIxXU4qZPvZnTlBAUR
+	 JUTCrHV3tHnTuzOP4qGhYOeFWJXwVlP5kdT7t8K+bhdM1f76th6lpeSHYj8k2Xf1VnWWn
+	 1uKI7fCQI+jBtfF2kAH7b97FCjRcvTzkkw9R3CoRryt9ivYoqIjm3UslGQFPKO/iWww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uXKPO7HB5ARFCWoc8tSF7FZ2oG3qqWBj5cmPPfa99SE=;
-	b=BKPMcT+06JUiUGRCYFURBzPRo8EnFGCB4hmvGHkc9WIAky8YzF9ugZu+xR6HkT67LLtz
-	 DmOE+3+KpTIcX4kPBCZ4fiq1jhmBcw2P9gmSDJexWL7s31O+cOyvutvrP0j7oy0HFIJNN
-	 7iVWRUtP/S00kQUVqezmR5a+UCvazah3kkyjnqKYQSeRnMOYvnsojLMeQAc6mppt0roBi
-	 mYRAa0Xjv6IeA3OhWJz35xlfVOWoXMTptnT48uuYVbu6GnGvI6swjZobKTflpVp3Ll+6c
-	 /7SZAlPkOubxGPF/yRQA1BfAgcrl9fOGYROYb16/1YcbkQjTG+Kn4cDa+8kt7VkgWVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569778;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=TP18BsGaCj1oTOCqU5AKGVm4NDItDqfL+HgYUq1+fg8=;
+	b=RCGbJZs4DhaHecMtifBPFpVcbvFMGI/a4aU1r06SomuxsL2ME5Aeligl04gwREYHFkaL
+	 5mvf8yfYMyynI7NVQHwbI0orUPQi+gca4+qLTXlLwrXNneM4p/oZynyMYoHa2++BACDBn
+	 enbV12DRLWJnNQX5NmFLHLV2NvHgqOVvxXsxNbC+Q+gZuwPJ6MBI+EToeeHi1/eMCF+fG
+	 AVqgNjRkmbDXm2fr2fAaFzgPjNauQZHFlvhfzhjTu1KNEv+6TPjMySgPcIa9K3YBP3Y6V
+	 AGFcFXy9ZeFuEElBE/LziPjL1cPxupBMDcfe+XWuH+uVtv5bMbxd96iE5kHx3gvl+lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5nAUtM;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUoAal7U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615B1606A326
-	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 15:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 615B1606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F36606A321;
+	Sun,  6 Dec 2026 15:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5nAUtM
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4230769c88.1
-        for <cgroups@vger.kernel.org>; Sun, 06 Dec 2026 07:02:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796569349; x=1797174149; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uXKPO7HB5ARFCWoc8tSF7FZ2oG3qqWBj5cmPPfa99SE=;
-        b=yr5nAUtMbN3m9K7HJlfItOpaYEnntLF9BtcKe/Pj07VLgcm/UCoz0eNBosGV7hT5oC
-         TXh0uyH6TANWcThY/UoKX9P8QTmjGsKMHLtuYT+IzCh8YtPQQoRRN7tlSOzWU0czVDPf
-         dfvO+iup6QAGlnVDvVTmXWwTyDcWtOBQ29FSu9rk6k4lxo2OwFR4Gugnp072YSio0qAc
-         k8PMIGOpuBi4ww+dYR+ORXqof0hzr59Ah2VpWYxZrYLIp3RcW9GPHVLDZ4CJOmgo9KuT
-         hhYY04wKiH/yYSWv71Wfx9N/3xh/G5e9J0rKf+eSs5MIVHHu7QmFwGARe+a96EbmXNTv
-         3jYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796569349; x=1797174149;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uXKPO7HB5ARFCWoc8tSF7FZ2oG3qqWBj5cmPPfa99SE=;
-        b=JHpgC6Gv3WtbVIBU9ME0PaERgeYKF6EpdKcL8rpOkJOMp5LH++k3RDh32rxrbkvMyU
-         UNvB+/8QBFw1lYUQOVfsMdSUoHUzqZPv0qDXxGPVRuE+x6Y9XzJNCP5bLvjt749u4aej
-         IyJZHrrAifNqGYAUdoLUOjQZtPgCvixNpE3R+GxWQ4OqUL1iNtiQxQMozoruwh+ib4UG
-         ae15q4lr1wd5YDt8Ot5ut+ru16fdaZvkh4HmN7MnB923qlBjOpS03nFb7YsXx5AVlx0t
-         Gs8je8zhln5gTjXfFp7+YexhLNFAB24iN8FhMDVIR8YIxhK7Fzs1/e9tzNqQULQsDXtt
-         mCnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGasX3sasTcIo5BgxnZGdnh/scLIe7+b+mnS33qEKzMUPPsVxmk4+DM21LJ1ah27BhHa8kMBv7N@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fitMhQBkeQH+PotvAWSU5l1hQPEuoJ3yny5rcZmQK6otqCQ9h
-	PCbMVFn4gbGXWA0phEDTt3qVLXq/6d8jliw0zdr4jLZVJRw6f7uM1fQX
-X-Gm-Gg: AZFdTZcq7/RhnQvn85+UKOylbMB99Ogn4Uf/oIPY/Ob9pOvX6Ls/plL3CAh7dBbKpWc
-	pHklKZz/O+oWaCkDX37o8hAyHazZVSLRsA6h91kxWMJkbEk+VBI5bU9S4tdQ15ofM9zjTfbGZEm
-	ldH7+nhiahbGKkC2ePGzFWh48QKlJkhaW0x4ldHXLaKCm9RvM+0eRsbjeiME2D2g/mYT/DuXWgn
-	6H6cmz1MU/Z9ervUGZ0pVf+rskLZ3X+b7BCUbz+FqAXmoSUpAllvKi2rexRDnL/QA4eOb3Xf6ov
-	ABIijNLPzH3Ye6xibMl+hJZy/E5ziPww4eH5UVxN7yfDzBlxTmqciVWrGDp6wiIYnXxxlKYRpSA
-	YiEMGDKqzY2dfOrCorsh39XE+PQ1uEg8Y+jnpZPUib46STpR5Zqm3IR6/+VlsRfHjtvmGseomv0
-	ztT6VQhEj9+Fwi+WM+/eypVIxy/sr3DX96hkwdwJrZuWBMFTNKFDFwTnwRv7IKL6ujr+t4WPO8i
-	IqvaPlFiy6ZcGpdmG226arzb3UJdt73BSwsnFdwR/jW+aSCschYtuN9YOjxEsvUBRwGgCWEg3LH
-	7jmdbyHUmnBCUdRV6/e2SK87v4jgIjAsHcDdGZRXlQTGI2wlOUcuIUHlWRF46PJM9WUeA/DFbUq
-	1m6whhaEMzBjk/YO2tHKDRaCVoAwiahuotxjO/yOuko0KwoIYB2/EIk/8
-X-Received: by 2002:a05:701a:c9c1:10b0:183:3c2a:ae8 with SMTP id a92af1059eb24-1b5d711f40fmr7497762c88.41.1796569349034;
-        Sun, 06 Dec 2026 07:02:29 -0800 (PST)
-Received: from bass-virtual-machine.. ([23.154.84.147])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6451976sm24651879c88.10.2026.12.06.07.02.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:02:28 -0800 (PST)
-From: Gui-Dong Han <hanguidong02@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Gui-Dong Han <hanguidong02@gmail.com>,
-	cgroups@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jia-Ju Bai <baijiaju1990@gmail.com>
-Subject: [PATCH v2] blk-cgroup: document benign race between use_delay and delay_nsec
-Date: Sun,  6 Dec 2026 23:02:22 +0800
-Message-Id: <20261206150222.1382977-1-hanguidong02@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUoAal7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EAA1F00A07;
+	Sun,  6 Dec 2026 15:09:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796569778;
+	bh=TP18BsGaCj1oTOCqU5AKGVm4NDItDqfL+HgYUq1+fg8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=fUoAal7UQMvi5jY1CzqvjNqXwQpp4iPL367RXpH4GnJRrEg/VEzawmGO2dFR+YUKL
+	 +yXKx2dOh5z0STweNPYReS6Xc9pBCrbHOq0w7khbOrjQ8/GQci8XnlK9fefvSVZjC8
+	 e+7Ud1h1tE1VY7VWo6wE2F+hU1Y46QmpAhxjpXmK4cOz2eNCkyBX2MAtcuDy2JUUlg
+	 NWqLn5EVRHJhP+FrbJNs8Niyhen/Z0CwtPcrTKtgWLgP90uSCCb46WO/ta87K1W3SF
+	 6exmvuRDcs8A1cW6YrgN8sGy0up1I1rfOnJI+damJTngZswoRJdegMqLHUGMVqOM++
+	 wwcJiwNZaYOTA==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 56A5B780043;
+	Sun,  6 Dec 2026 10:09:37 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sun, 06 Dec 2026 10:09:37 -0500
+X-ME-Sender: <xms:sXoVa9Gj74UW4Buv8jQw4r9HvjMdUUe7kA2ICuKvYeHLxERQEyfxtw>
+    <xme:sXoVa9JZcXKvDrv6FiWocDPbO_D3vcnO0Y8__PXCqxOQf-XxcNTWim8w2wZFQmK3H
+    WT49f04tLLFdsB1LnOMtBVH4H8dmyyKpsb3F7I_ZGtEQ85Zv0dbjAJl>
+X-ME-Proxy-Cause: dmFkZTFcfJ7oupgA6iPVY0qVZ0JlBhHzCTtkNG1RA/Grr+bR6TMdkiLXhx0pJIkepuMBaL
+    QJYp5o2cp+uB05wjgUFgyFxUFquluGoS2jDEg8yXYf2W0+QBLCk12fNNuiOCVSj1AWxEcg
+    8IMKzbeJbvkYtjXGBKdpp/H1iGba6WvMR7zlM0NNEeMYmcVNr1/zy1YtP/PTFBJ2kB+ZQr
+    TeJZHCndrJ0+Gry/BQD7U8WqwG3ilFDzZMH+aGNlf4bDtkEx7ya7PoTIPAJmA8lfxjkGKZ
+    HRae3QKLNU5yU2syUHsj/dtvZ5SKUqmpc90TyGP7pOsYDqZCv9qQ9xmFPuGcmIDDu/imo5
+    VxGr/HgIinEBP8B67lirkTTQ7eNUnPl9w1Z4R/QuH5fNYl8UdHJxOA/o1LGHL4kkBGQaY4
+    MZWIN4V7ztaAc7lDj6CQQyi+AHa19BMcifpCtoc/o+BpQ68bcvJ0bn6IBiGtg+YBQCVpcw
+    r6/G0EdWVMHYqD6y4RtPBeoGOmTR6odlpKNoS/lcznYQbNpkZ477k/hQq/vixGBsComoa6
+    aG5oTEuHpzg/JjkZExuvUCXIIrBLm6bbsVGV56zhkPc/Bg+GNUEurS7LW8uuh7j5HOva8n
+    Pv3I7GRl948nu3gtNIegZuuTBoYG3/Sdwc3J5JjQ2kXNH+4c4dELTliRJPtg
+X-ME-Proxy: <xmx:sXoVa3TertFv6i8XTHXAQSHfHxwfKrBlBm9dLE83QEpBsb0q0GSwVA>
+    <xmx:sXoVa_vw0wceXPGmpL_dkMaQye5AB3nP0vu8jEHeSku_ICsdYeUHGw>
+    <xmx:sXoVazTI4xyUgaK9R-LWokBwj1qOtpmJB4QSF4eEPZ-tK8jA-Wu7Xg>
+    <xmx:sXoVa1j_PdyzoXlIAnuHH9_Jfkala_WCvEuh_EuIShIhaU3-UB8Q_Q>
+    <xmx:sXoVaxv4s1wvsCHZxFvSmOwLV44CHdAHNyoXO3OILyr5Y_RzMmF16a9c>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id E7CF5F60088; Sun,  6 Dec 2026 10:09:36 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -100,43 +77,66 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AOpDtXLsHCTR
+Date: Sun, 06 Dec 2026 10:09:16 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Oleg Nesterov" <oleg@redhat.com>
+Cc: "Christian Brauner" <brauner@kernel.org>, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Andrew Morton" <akpm@linux-foundation.org>,
+ "Peter Zijlstra" <peterz@infradead.org>, mingo@redhat.com,
+ "Kees Cook" <kees@kernel.org>, viro@zeniv.linux.org.uk,
+ "Jan Kara" <jack@suse.cz>, "Tejun Heo" <tj@kernel.org>,
+ "Johannes Weiner" <hannes@cmpxchg.org>, mkoutny@suse.com,
+ bsingharora@gmail.com, eddyz87@gmail.com,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Message-Id: <ecd5a590-7824-4408-848f-f5776616243b@app.fastmail.com>
+In-Reply-To: <axVzvMlqygT2xz5V@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org> <axQsx5oQQZVvd39o@redhat.com>
+ <axVANhbORkGcrITl@redhat.com> <1796557165.1.218.0@kernel.org>
+ <axVzvMlqygT2xz5V@redhat.com>
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-blkcg_set_delay() sets use_delay before updating delay_nsec and without
-memory barriers against blkcg_maybe_throttle_blkg(). Document that
-observing the two fields out of sync is harmless because throttling is
-approximate.
+On Sun, Dec 6, 2026, at 9:39 AM, Oleg Nesterov wrote:
+> On 12/06, Chris Mason wrote:
+>>
+>> On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
+>> > OK, this won't work if somebody increments signal->sigcnt, but probably
+>> > __put_task_struct() can check tsk == tsk->signal->group_leader before
+>> > put_signal_struct(). Still not sure...
+>>
+>> The last put_signal_struct() frees the leader, so others can hold a sigcnt
+>> too.  The end of free_task() becomes:
+>>
+>> 	if (tsk != sig->group_leader)
+>> 		free_task_struct(tsk);
+>> 	put_signal_struct(sig);
+>
+> Not sure...
+>
+>> The catch is that BPF programs can still reach the leader in the meantime, so
+>> its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
+>
+> Yes, this was my main concern...
+>
+> Chris, I can't work today (can't even think) but I'll try to make/send another
+> just-for-discussion RFC. IMO, we also need to simplify the transition from
+> task->group_leader to signal->group_leader.
 
-Link: https://lore.kernel.org/442deed128ab064df56fd74a4100b8f5@kernel.org
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
----
-v2:
-- Document the benign race in a comment instead of reordering and adding
-  barriers, as suggested by Tejun Heo.
+Thanks for your help Oleg.  None of these are fixing regressions in 7.4,
+so I don't see any reason to rush.  This is an area the LLMs are likely to
+introduce bugs, and I'd rather take it slowly and get it right.
 
-v1: https://lore.kernel.org/20261130133403.3789095-1-hanguidong02@gmail.com
+If you've got ideas you want to see sketched out, you can just reply here
+and the bots will do it while I'm driving home this afternoon.  I've got a
+v3 that I'll send Monday morning to address sashiko's rcu concerns, but
+these all feel like merge window instead of late-rc to me.
 
- block/blk-cgroup.h | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/block/blk-cgroup.h b/block/blk-cgroup.h
-index 1fd60cb4157c..d01c460d439c 100644
---- a/block/blk-cgroup.h
-+++ b/block/blk-cgroup.h
-@@ -441,6 +441,10 @@ static inline void blkcg_set_delay(struct blkcg_gq *blkg, u64 delay)
- 	if (!old && atomic_try_cmpxchg(&blkg->use_delay, &old, -1))
- 		blkcg_inc_congestion_count(blkg->blkcg);
- 
-+	/*
-+	 * Readers can see use_delay and delay_nsec out of sync, which is
-+	 * harmless as throttling is approximate.
-+	 */
- 	atomic64_set(&blkg->delay_nsec, delay);
- }
- 
-
-base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
--- 
-2.34.1
-
+-chris
