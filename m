@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796494643;
-	b=LnBgsc2zGHt6mBLXlQFZHSLNU8//dAk78DlIjePDhSVk3Fx9KBMsMDd1RhpJkvrF+pR6
-	 zaScNeToktX7vfAO60ohGi7R6wWli3TPgsHPyH8y8r9cdoL7pj4394XQud2btUpuX3t6M
-	 tiuSBNmaEtA6Kci/5mNM9VptQ7dyhs2rIhJlgD6rH+5o5Gy/TfmhCvnp2eee7TYXFHSmS
-	 RqSGWgUJ+8WXtY8nCan9K1cmTLj3H+eMtefMnRjJPK9AB/KuhYdA1fCyFHq5/m2mkrmT+
-	 DkRrowcfDrTvnZMp1AAvcYqnO+h7eSYt7g7OGh0pQlHNQ+dMFm+GRikb4a7QXXu8PQw==
+	t=1796525887;
+	b=IOcxZ33nKbH1ltMo8WsRszCCYM00Fi09r8uV/PErPLRZf3flzB3bvLGXEjOk15qzvFRC
+	 PjN7HAtfv3x/wOZiX53MnTqO7on6BNDDywoa3S93dvEdLh3w4lZ5Te9st1Sco7Oz+RZZp
+	 A7SVcZDwoW3cietogdVRgQm5cVWwOCKDwaEfWOzvNc1AlZ1dSAv9sx+cvQAnaOkpp4Ppx
+	 ZNFaZZJ05dj7fHHja8BKH+tntSgjGsktb66UC4ReLWwslK8KMvLF/BOdxNVtlp146ilAM
+	 ln8Zhr6DRBeA34uBPoVhvN18esKTjU+vbckRgYNVC4Ip+BVDSymKQRa3R6eXqTgy0Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796494643;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
-	b=DPdEw2sY9cp+BfGBYZqIdJd5vbKOuOCFyyGmEAITAoS7oWzSr/SJUk7n1CgYbObIPLe7
-	 tl+O9MVLZnBmU3W5VDh5hQf1nje2aOTuEjagoNz/EXB5HMtTH82548TrmeYP7/yv9OQBK
-	 tPQiendtuA7t9f23Hou2gi8D+Z8p9veEC6RoCArlXhDbs8M/FWzhVnymZN/SMg3E/34mJ
-	 N8lVTDqFJOMdiH0q41/0DEyilNdcnLVbnho8b1MeNUZuwTRguwj67E+80HgiT4r7Wt8b4
-	 TftRuHdYzrAMB2Z06SwiICHvAeQhGEoOyEXfV6EEjHwHauUthbm5sc5CXGLmUFEWuMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525887;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=Q4Das3xGa2HYvKG99kB03E2qf/ZN9/M0qsQdz9a4xDU=;
+	b=yDUJQXPr7sQNmjwVQqu3UcjLDE5RRTUwRQ783JaogJdY3ReTD16OMlMD7bwnDLcGnm9x
+	 nYC+9ohG8+wukn4VhaO65vAUxttlkQGUIrlinTYUcfRFR+DYs455IYA+y98rFwD1BQ0B6
+	 hR/qalyYXfKD+CJ7huKsTj1pSDSEIocBtJFC9g5gNM2q/E25Y/gIZ8yam+BK+Zjpov+zC
+	 8elNnrKsexeJz1y2LeHT1r/F0mew3cmYGDFiQdhCheQnoKdmJgXVx+lfzp+qG0e6fjjk3
+	 NGvHzO18mrAohjeAvXMSyiKul+yMRzIKZc8pA1CcvusH8o/MjyZVnN1+ZCbIjjJcKQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="W/khLTgk";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=auSjzWi1;
+	arc=none smtp.remote-ip=95.215.58.216
+Received: from mta1.migadu.com (out-216.mta1.migadu.com [95.215.58.216])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F15606A322
-	for <cgroups@vger.kernel.org>; Sat,  5 Dec 2026 18:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F15606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FC0606A31F
+	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 02:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88FC0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W/khLTgk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796494641;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
-	b=W/khLTgkLNud3oyZX3vsJrUXUSjHOTh2n6Ld1v2SULvO8z4+b5Sh1S2/nFue3PAI1gt8+w
-	dn1ZpVlf3fqxjjrPV+YNo8oq5feiAz2miFi8rwBi0naGiif7twQHlzHBt4PRvPoBWt/T5g
-	isn3omKV21SPskPP8c6syqrLH/TlCCc=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-eJr1IYbSM8W53RaiaHyHsA-1; Sat,
- 5 Dec 2026 18:17:17 +0000
-X-MC-Unique: eJr1IYbSM8W53RaiaHyHsA-1
-X-Mimecast-MFC-AGG-ID: eJr1IYbSM8W53RaiaHyHsA_1796494633
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1D8D6180055B;
-	Sat,  5 Dec 2026 18:17:11 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 271DDC1A;
-	Sat,  5 Dec 2026 18:17:01 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sat,  5 Dec 2026 19:17:10 +0100 (CET)
-Date: Sat, 5 Dec 2026 19:17:00 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>
-Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>, brauner@kernel.org,
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
-	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
-	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
-	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
-	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
-	emil@etsalapatis.com, ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
-Message-ID: <axRVHMxacbVWuY86@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axQ02FJTsnV-P6jA@redhat.com>
- <1796489438.1.353697.0@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=auSjzWi1
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=n5TaEyaWnMEk0GMMFGEee/e4w7CWviszp7l7QFISukc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796525884; v=1; x=1797130684;
+ b=auSjzWi1lEVwkf5/H1H7twBt52xB57lGA5HLd/Og/qwazaG+tqTbWPAWTiABjttmqMwd37Qo
+ ReaxLIvYTKuHSkE1n5SOD3tdONfFLYH+cO9euL77jHwtUfWOFmasOW3j27raj0gCQgPmLrjXWBw
+ FMab5OnffWVOqoi90ENK8i1w=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b0f03a0d41e70b45;
+	Sun, 06 Dec 2026 02:58:04 +0000
+X-Mizu-Trace-ID: b0f03a0d41e70b45
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -90,30 +57,71 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1796489438.1.353697.0@kernel.org>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 1/2] mm: list_lru: fix XArray node leak at destroy
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
+Date: Sun, 6 Dec 2026 10:57:48 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Chris Mason <mason@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ linux-mm@kvack.org,
+ cgroups@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Dave Chinner <david@fromorbit.com>,
+ Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>
+Content-Transfer-Encoding: 7bit
+Message-Id: <C935ACCB-02D5-40EA-90EE-DAF71D667E99@linux.dev>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
+To: Johannes Weiner <hannes@cmpxchg.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On 12/05, Chris Mason wrote:
->
-> On Sat, Dec 5, 2026, at 10:59 AM, Oleg Nesterov wrote:
-> > TODO: we actually need an list_next_entry_circular_rcu() which we
-> > don't have yet.
->
-> It looks like we don't need it if check_unsafe_exec() uses for_each_thread(),
-> like in patch 2 of my series.  With your change, everything else that calls
-> next_thread() holds siglock or tasklist_lock.
 
-Yes (although I need to recheck just in case).
 
-But OTOH, if we add a simpler _rcu variant we don't need to change
-check_unsafe_exec() ;)
+> On Dec 5, 2026, at 01:39, Johannes Weiner <hannes@cmpxchg.org> wrote:
+> 
+> From: Chris Mason <mason@kernel.org>
+> 
+> memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
+> and relies on the XArray to free each node once its last entry is
+> gone. That is not how an XArray is torn down. A node can exist
+> without entries, and nothing frees that one; it also keeps the count
+> of its parent up, so the parent and everything above it stay
+> allocated as well. The API has xa_destroy() for this: free the
+> entries, then call it to free the nodes.
+> 
+> Empty nodes come from a store that gave up partway. xas_create()
+> builds the path to a new index one level at a time, and links each
+> node into the tree before it allocates the next. If that allocation
+> fails, the linked node stays. This is by design: once xas_nomem()
+> has refilled the cache, the retry descends into the node and
+> completes the path, and later stores reuse it too. But if the retry
+> cannot allocate either, the store returns -ENOMEM and the node stays
+> empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
+> page cache allocates a node under memory pressure.
+> 
+> The leak is small, a few nodes per list_lru, and shows at umount.
+> 
+> Fix it by calling xa_destroy() once the entries are freed.
+> 
+> Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
+> Cc: Dave Chinner <david@fromorbit.com>
+> Cc: Kairui Song <kasong@tencent.com>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Qi Zheng <qi.zheng@linux.dev>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
 
-And in general this makes more sense to me, this way
-for_other_threads/next_thread/while_each_thread can have other
-rcu-protected users.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-Oleg.
+Thanks.
 
