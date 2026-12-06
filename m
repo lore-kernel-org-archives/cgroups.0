@@ -1,53 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568263;
-	b=5OmPZ+Te/I0DgHAdrtEMyzrxBtID/EZVsKapRvBb3pjsJFi9N1r2Luf9i2GLcC7tAkLz
-	 z2ss+jhLD9XMrVBUt8G3SJvNZGJUDbmBc6+H0pt4fmdVaRJNpn9KDgbM86/aqs+5FqJs8
-	 rsgdf4kl1eWfEwJwdrV4OssKCH698055BGFVrnJ9F68YHiiYHoeS1iyWOHe6Uepx2y4Fn
-	 K05eKcbarYL0g2Q4BH16c5vAklwG67x1tYxmD7ddestc+CvBQS2mugasUNO0Q6e9mR3d4
-	 FFVzpEAP6qPkcQ8ofPug1Hv0IIYG9qUWdf3ztC/FQ1FjMX34etJyR+32LNCvy0s0I5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568263;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P8ewx5qsxZmYDqp2Ci75iE+Jb+C2Nwyx+wAL+2tnss4=;
-	b=xwxCx7RL+JfICadLfYInoaXQ+iON75RzELpYT4MhYG5AAcIsZUM+yBqttV0KeHHanP3n
-	 LJi46hZ6awFKEg3FxGbPMh5gBrNjYirDFaU6AaUIU/r0hBVAkDKzmksrLvMirLAmenHdb
-	 hyXIVoGBC7bNJOtindMeZISGGODIno4KwRC76NkeMDZoW9PnV5bwHdSITbRkZQV0dU8WS
-	 iasGK/YWDHL8mrpEwc4bap3onn9bNOnrFwNmyIbYqpwezCK7RU3nF6j2cRWPto92+hEeA
-	 k5RSJ4xzDNppdOXcp+7yqGedsxMOe2YeyKM6TtsrNbE7WGgRde0BwLjw3h5O6Y/Y3Pg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDrbbTEE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796569087;
+	b=aiBiiCCdkJ3zNgJwIKQACYrx1xbCy1qaPrdvQFRRL3Skg8MoFf+EZa/7NTetgp7QZrda
+	 aamBNWHkYF+kzIOPbCDAMSzPwtlQiJIEadObatQPEqd1Iq4tGRIqcc7vZiGs9XlHFW1cL
+	 Qpq0IvKGeQk2SAGSL1rnylJ5+F+7D0NGfaaqeRpNMn3Tt83QxwNZsRt77Y8tXdiSAtzrW
+	 XYf4gdmzzl58dgPQOA+uFAEc+Yuo/x3TBf5NdPPTLsjSpilLROHdjS6FjRvmIEOHKgtA+
+	 RTBjsNXf/SNvnWzkyjtTvZxhJWpYdan14dL9WYloSDJwAi6u+2j4qrHHAN5Z1WBGiEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569087;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fjpspHr/sKwAHvpjZicYiucHdGhrVAseNbR8Jdu5Wg8=;
+	b=J9GX5IO6WbiJ4OKsyUGuoxpO7R2thX8luFUYuof1r6tKDlyl/mi2XOvO177sTKqGE2AC
+	 a2Re4z3dfJPR5v4p2JFBj6ZBdRvs+Z53WCYghk6i/wKDJHIZADGBlCFmOX+Z02CHOOlk8
+	 wPrmV+AztMyl4sI/7KBFd8lvfYRH4OoZF3eg4cKYKesLKTI8L6IigR5Eg5E5qmaa+NlxO
+	 Y0RU/yg0SZv8x83+8j/GR1AtpzfK6xySstVFL+KD34zwPKcwKdOWWqS0kdw+DdjiGQaK7
+	 Cqm76Kr4NudHXoYiXa+kimeuYj0K2SKzd1kNj3wUHr5oBMLQ5epjpYAxpw4D5p5uj7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2PJPv8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F537606A31F;
-	Sun,  6 Dec 2026 14:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA727606A31F
+	for <cgroups@vger.kernel.org>; Sun,  6 Dec 2026 14:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA727606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDrbbTEE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9AD01F0092B;
-	Sun,  6 Dec 2026 14:44:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796568263;
-	bh=P8ewx5qsxZmYDqp2Ci75iE+Jb+C2Nwyx+wAL+2tnss4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lDrbbTEEL5N2yiJs63fPc8mwJrpWSFFoIfVRlPy9N0mEMP1XhWAdnVyj2LrGwW5ml
-	 FHmaGXSKLNwjd3BOCc01MSJg2A3YdOA7TCe/UqkQLXucwSDv7e0mbndGISUTQcuPPz
-	 52Y7n6j7IlDjjJ0kQU7YRI/e4mgzcKfCVDqk6cidC3KdccLuYUy73c680Os2X76Y0y
-	 BbtqHtOBgI/6OwWHQVMjU2sy1kgUZXnSVUIiZm99O0BVRd+hjrAHyhd1IvWnyIX4pl
-	 pcdKwC9/s0Zlrs3jiV+MzpPkPHPeojsfUH8dkVRbipItKDBXPpWGuqhFLnVIb2GF2R
-	 uP8WQ8cNhk9NQ==
-Date: Sun, 06 Dec 2026 04:44:21 -1000
-Message-ID: <1ad048b68bbbc3d89b6cc388190e2ed3@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 02/12] cgroup: kill a child forked while cgroup.kill runs
-In-Reply-To: <20261204184041.1489976-3-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-3-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2PJPv8
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso2571654d50.0
+        for <cgroups@vger.kernel.org>; Sun, 06 Dec 2026 06:58:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796569086; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MzZzghCOqHtzRnMXJeqgj3VrMVYWPa07d/P4MHOhNZvNGApH2a1loXMH3VKDclZvMD
+         Aruzyc1+mSXeNRg7mZwn2yOCsep5ZYeYfuObgvW/0lpuPFXf9Ffen50vySxJsoLvDD93
+         /oKSier3RdcBT9LWqCgxPMlWnuUXm19ooX3gsbiCqhtW5dSDoo8sfSmUorSOb/oNPhmc
+         o3EiTC1mASGJDyt9/RJXZFX2FkXOYpEFkjXJFr3zlORvaQ1pZ5twTQLQG2KH3RotF7TA
+         XRBEIXGIbMOYMiSNZzTSJ4Zuv/6kqwsL3W2Pd4RLA0I0qLhqd6/fSVnOH2XJVEkepCws
+         /Y/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fjpspHr/sKwAHvpjZicYiucHdGhrVAseNbR8Jdu5Wg8=;
+        fh=vLC0xeMWaqg/u+9/dAQ1S4f76iy4b8vpJNkjjB1oV6s=;
+        b=RZLOAcLT0oeEbisWSPrTLdUi6URuEW6RvPoRoIxNrMm8hh2MG8oN3VK68BBV8YIhxW
+         Ne3G1p2PSe6GLGwQbTGffsZj2Hf7U3S/H+DVJFYvC/IS2bqSphkxgv1tsyiXmLmRnRp9
+         G5aZIDssUtOYyjx71MllxKff0TglR9cULMaZKvTyIw+2VBqb4qgqpTFHrS//OucIzJpw
+         00rmLRk+Ai/QG9aVlbl+GAWKk1r5UuW+9gUriOGMfMBhskMdniGd+t0AdLNI7YnLd8nn
+         OUERsPKTDRI11JTZuCB5V29D+YCzy6QhTxQgff1IBwCMUVBk0r8xRXI2s55IGkCibAQc
+         Sa0g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796569086; x=1797173886; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fjpspHr/sKwAHvpjZicYiucHdGhrVAseNbR8Jdu5Wg8=;
+        b=AJ2PJPv8+XmVOnWprjUfz5vS5PcCLGo3fHn6bg4LyvolpXOCHwcOveoOie8z33qgir
+         /pC8eGJt9KO7uEzgVOswSYKfIOmvjFD8+zjbZ6kiFKtyED0K7E1bcXoCgghqJ/7KMYiP
+         K5cwzxcJPoQ72TY8lE9bk/Ql2HTknnI82S2HJFqennHW2HZEe4LKC/WMS93qO36mDzL3
+         y9jl0asNWf+75MKyroWTCqlHZ5Emk+ZM7lyidjUKqJzQsWDCRyvQivsabCsBysTSBD7h
+         eYujFhFqijx+UcPNKN1efh8dgN41uSFAPnsoyCpLxBmhcJFoUt6pSq+ddO1cZvWx7DB0
+         ZncQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796569086; x=1797173886;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fjpspHr/sKwAHvpjZicYiucHdGhrVAseNbR8Jdu5Wg8=;
+        b=EaRKxgrC5Mn6Cjrb9vpUrKIcdek/cuZa/MSRZmIzDY/wMmH2HfuSC1NgxofE5RHHV7
+         eUHac+HYx0iq/rmYDWsyead8rYgaBd+CuRodIg6AE6aVQVCuqWCdtNwBET1hWXyFvYxz
+         87Dg39RujDQ8+tbDAqWzrhTFNukFigJ49dKWn3l9tyRV5FUgihyc+ZrX3bJxMB/SqCj5
+         J2p80MZFGikKxMHASy9t3fLRIikj9STla+tKcRcWiD3eLzbO71DZPmPr2ocS0S0Vuxl0
+         voNlVRacHA796LtpwQlFvis650XHdMlp98GmZ0qAGeV7GW6lXhx+UNUIDdpF9mwbjx3q
+         AsLw==
+X-Forwarded-Encrypted: i=1; AL+hErH5AsqoFgD/N7xlNryyNNl3DiuCpZwl97RnFfUDuUZtNcuf/R5LRI7Ip+cQ4qHGCxsCxfs7JvRT@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfZDJSXwb9cwWG4cfIpBIs/CyJeTU2hGQ61vQLRx9vv0j/pG4y
+	z6dwb/uzMDvTP85qA6ay/hbyMVYjuBiR2Q5nN0peIGpcr7wzB3Icg/iWQqCo2yBe9kZccMWUCJp
+	0b8Q7r7WaKLRMDlIvzrI7zfnmflrQ/hE=
+X-Gm-Gg: AZFdTZfzacQm/i1gXKnyk+UDaOJQjGjbtYTfX8CNc7CPr/6yGQxDe5lAonGgRcXrc4r
+	+vvPT2YHKyybYeOf5iWkYGow2NXZMZWuOWT6vIQ82VhG1RfwEbgUPkt7OVlroIHC1INVuyLM1YF
+	QeVJiWQXfFXCbY4AkdDc4Tz0Ly2XQzLxZCdd7b2zDmS0l9nuke6+9IkMFrN94lGbIqwHTGreyns
+	dHAp+iRrIC0akB4FytN1n9yq1Pzgi3mdgXGuNFO8hOWe8mOc/CXFcw1IDGXLG765EaajMLOqsfx
+	NttcqaBlqobP7xu+/iQeDHydmwScv2Q3IRq7oFW2pEbokOuNJ6NltQuiRCW3R7Ixxtq0jDKN6XK
+	arwx/h4lEzc6YsjL6Sx3BD0eWyPKEjfM5zVK3wyFnXJfo//N00yrUeY9qx8JpGrYNamG2ZTDe53
+	F4GeU7RUDVtRpzl8i+lGTIYFwyQ5sP7QZKGsAXgXgXmcmxxoU=
+X-Received: by 2002:a05:690e:b8c:b0:679:c916:46eb with SMTP id
+ 956f58d0204a3-67f6ec64194mr2854885d50.20.1796569085858; Sun, 06 Dec 2026
+ 06:58:05 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -57,37 +105,44 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+References: <20261130133403.3789095-1-hanguidong02@gmail.com> <442deed128ab064df56fd74a4100b8f5@kernel.org>
+In-Reply-To: <442deed128ab064df56fd74a4100b8f5@kernel.org>
+From: Gui-Dong Han <hanguidong02@gmail.com>
+Date: Sun, 6 Dec 2026 22:57:54 +0800
+X-Gm-Features: Aa3M54rT8bWx2ACt9DwxgGtx0Myjed8nocesmp6H7ymEp0fQEt7WJVT0M38txNM
+Message-ID: <CALbr=LZ3r6pw4wxMLgxx3pQy+ZiFRupK3PuEVjsJndgKBgKk=A@mail.gmail.com>
+Subject: Re: [PATCH] blk-cgroup: publish delay before enabling throttling
+To: Tejun Heo <tj@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>, Jens Axboe <axboe@kernel.dk>, cgroups@vger.kernel.org, 
+	linux-block@vger.kernel.org, Jia-Ju Bai <baijiaju1990@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Tue, Dec 1, 2026 at 1:00=E2=80=AFAM Tejun Heo <tj@kernel.org> wrote:
+>
+> Hello, Gui-Dong.
+>
+> On Mon, Nov 30, 2026 at 09:34:03PM +0800, Gui-Dong Han wrote:
+> > blkcg_set_delay() sets blkg->use_delay to -1 before storing
+> > blkg->delay_nsec, so another CPU can see throttling enabled with a zero
+> > or stale delay:
+> ...
+> > Store delay_nsec before enabling use_delay, and pair
+> > atomic_try_cmpxchg() with atomic_read_acquire(&blkg->use_delay) in
+> > blkcg_maybe_throttle_blkg() so the delay_nsec load is ordered after the
+> > use_delay check.
+>
+> The race window is tiny and the effect is transient. AFAICS, the worst th=
+at
+> can happen is a task skipping one throttle or sleeping once on the previo=
+us
+> delay, and the delay mechanism is approximate to begin with. I don't thin=
+k
+> this matters in practice and wouldn't call the current code broken. Maybe
+> this just needs a comment noting that the reader can see use_delay and
+> delay_nsec out of sync and that it's harmless?
 
-On Fri, Dec 04, 2026 at 10:40:31AM -0800, Shakeel Butt wrote:
-...
-> @@ -7208,7 +7220,8 @@ void cgroup_post_fork(struct task_struct *child,
->  		 * child down right after we finished preparing it for
->  		 * userspace.
->  		 */
-> -		kill = kargs->kill_seq != cgrp_kill_seq;
-> +		kill = kargs->kill_seq != cgrp_kill_seq ||
-> +		       (kargs->kill_seq & 1);
+Makes sense. I have sent a v2 patch adding the comment as suggested.
 
-Odd while the walk is in progress and a reader that fails if it was odd
-or changed is a seqcount. Can this use one instead of open coding it?
-Something like:
-
-	/* __cgroup_kill() */
-	raw_write_seqcount_begin(&cgrp->kill_seq);
-	/* walk the tasks */
-	raw_write_seqcount_end(&cgrp->kill_seq);
-
-	/* cgroup_css_set_fork() */
-	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
-
-	/* cgroup_post_fork() */
-	kill = read_seqcount_retry(&cgrp->kill_seq, kargs->kill_seq);
-
-Thanks.
-
---
-tejun
+Thanks,
+Gui-Dong
