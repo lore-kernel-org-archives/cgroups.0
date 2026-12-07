@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796668626;
-	b=BtocBSQ/ryh+6muTB3840yosQBAfYTlY0dEI43EPtvQHPW0TsXr5OtWr31Q1Cm5/g86O
-	 LHm+aeTnugSZXYt0wYO7DkJBqktkT4Zki8Rqm+ialpTu0miRP6k4fmC5quDasv3FPwFKh
-	 ETT9BK3b1TAdePV+UNNNDKzm2Za14OQtv5+4/GKDAUWpqXG38KgPh0UNlKXT3uoFpKiCP
-	 7+TiKjW43Vj9NJNrFPr+HK1Gly4vW6C9+TcUKIiRrQysg1bZckLin/aIdrJsg4c6sWkEB
-	 RfFk7P2gXhliUtNwvEALBMIig13rUQOpJncfpn5sWVoxXHyFCP9ZRQW0liHk1j94txQ==
+	t=1796668807;
+	b=lgFlYeIHVmft7mYEynUjw0Ys4S9IBLFXF2i4QJpu2iHrdN+c9S271ww6PsGRcStdDaWE
+	 dV6n6Py3F5aojFhSKDZ5KizcAGO7Tu1rOb/Yy1222PB9W7NGi/SMtNzlkl3lHe4VpnQZA
+	 O7dsbgY4wfAp4VqXfKOmV4Uj+QSLkmVJD8iJd1Vw9M4BcGAz7wEzhNBf+BGto7xDuHocR
+	 3EopZim7AhTOZcbnY4sDmYEyHF2XuhOrp4/VxgZBTL/DVO2WiedQpr0d6e95jLYhzwBJn
+	 Zs1ok0zLmrgE7zM2TLW7/KCV/iV3p90cFskGybshLu2d51Qf0QwPuCXFm6mSAyDbGyA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668807;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GiSy/vZExnZnluY5WZOAZn23bEulpPdVpjV2K8jYqPY=;
-	b=0SHQSHR63nKNhHauEwuysVh9bTI0HgGxawMdi7ulGhm6ftKGzE4iGyJyg5u76QoG1e4O
-	 +YQc7Q1v5z9zkmqcg1HIS6IOA1ln+Zn+EJKclWoAAR4DXVhP53bbGOiAVvhXDX9lUNT4F
-	 RZ0sdry0YfojGv6uazXsqaIM41qMypK4gHfwtxwfag+icv38NmN7z7+G7KbwcvTSLtRU1
-	 YaLSR0ViZs6nYDGhHgKbsXXYh7OiNSEC2ddk3Kl7KL80Yy4+XiPUgTcer2xKdoOCaoJRm
-	 Xm50CHGEZh0TIUC2mVR2P8RarM3vi2u0dKn1RveEODF9PrSLbc4ig4CPU2HSExx7U0w==
+	bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+	b=mQ7W+lduUmDHcchW5MUhrc1pPkAEOn8SP9wcdbZuLV2enWEQ9oByHJH8jeMlRr7aRVkZ
+	 g7Hpb/hA6ZTVre8KbiUZcQTOBaOn23cAWIEqgF5E2T30J3RpCjohyp+MhSC75u0yEe00H
+	 0HrLd+c6noPaOcEln7COW+ZoSTGdPV4/m+K4T9B+F5U7oaf2Fal61lVqkMp8ocx87jpbI
+	 PlgHNul20auCsVR968xIz9t1m0l6M3DqJpQDhapLfYbPYO90RYqNpbovhAoITKNX/8S7w
+	 Yt/UFGXkntp5nOKRSH+Ezk1DSSYSvJUCb+vo8YJDthUPU1g04R7t2V2PAIaV3gzNa8Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p7/GXqPZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMexx1yg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E747606A330
-	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 18:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E747606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882D4606A31D
+	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 18:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 882D4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p7/GXqPZ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so3080068f8f.0
-        for <cgroups@vger.kernel.org>; Mon, 07 Dec 2026 10:37:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796668625; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMexx1yg
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa5103so2400718f8f.2
+        for <cgroups@vger.kernel.org>; Mon, 07 Dec 2026 10:40:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796668806; cv=none;
         d=google.com; s=arc-20260327;
-        b=SDV/3Rh6Vtdbyv7yArXjSsAmq/jsdnzNuAb5hyagS/4nEN4W/3Ar6nYOyvTczCyLNg
-         t669RilPZ+w3ySvM2WsPpEujxfraWCkJWjqL4eKQfUuhi/rTnzMCewhibpqdHtXdV323
-         /625Yqvc4f/7apwVZ3cN+Fsrv7cXMMKFUZnDC3Ghmo8IjnXJ+83CphwNW9nDpUOMQ076
-         ZU7tdEz0S9efBg452EVdj0G0Ot9kZw2SYKrF9/jUTBFAz92HhDbLTvn9YZPZy6If907z
-         Fa8Ar35lBXQcvzWmu94xnybjrJQ5l9GZc4DEnPwn7bjvfu4MLYo4YKDVpvXF8/BCH85L
-         DRFg==
+        b=iYoPdVVYD/zsMkSpj0quTfltcAvLdREleftnOokDupomAkWHB7xZZ/7UTwMClH2H45
+         w+h6qQUO7EJnQOsmxXhsVg6wqF1rEQt3C7KyBPhifcjx6mVnsD2M9Av+TM1AjecB+1Yb
+         8mMkddklQkP7cZLuPK0N/JzX6KOeM4/NXciSY/NkBL0O+Y5xZfOerpUoD1hG9jCAL3wL
+         d26AskoAiF7Izkj0YpFMkMrRODpzssm7GzgvQQ9q7xL/KNI41G6V5of8HVouCpQ7V77i
+         5kETTs0HkpGXjyjxmJngJTsLCjZ/XPOWj5tE2Eqn/U11KMx4bI6wtoNDX5+Pb63L+42y
+         qwdQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=GiSy/vZExnZnluY5WZOAZn23bEulpPdVpjV2K8jYqPY=;
-        fh=/+nNw0onuYq/0IZNKhZ0Vpym9xsFRf0CwVvKSuAdTU4=;
-        b=gVMa5PQrkQwxYeoqVLlOUR+DcpjnD1pPNDn0f8Wx4FBl5GUXcWkCfXS3I7ZHv/4teU
-         febcHwyXcqLCWV/UPgIpessrdjmudY4yBKdzq2mXQYzvvXhZcREUvbVVo29s0MVDnOm5
-         sRIPxjAcU8Z8JYV9+N+m5le9wOm+F7XzrF7iNgar7wcqbTvr6YUShf1izxrWuewK3T8E
-         yHfifPRC0FA+75IyEoh+BtfwA1IWnzFplKnxCEZi6b6i7ha7LbB/IEzEgBDg90eXLi6z
-         fIigu88SRrktHEC+AB5wZn4GjbtpbqOcjp/J1Bq6FUHm/8MpZYrX4tEWk4+UVqGgQx06
-         ENZw==;
+        bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+        fh=AqyPVbGUNKKz6ZE1Tgqbof7ZA+1iJDqNEr3sFEhM6lc=;
+        b=eGy+O69A7kKSHM3yBWzjnod+sglz5/HkH49NbHS9pPCyhMOZOxGVD7ZagygKyX82ut
+         ql9GwMB2+agoVu+RO316iXa1JsFTeGSxmt18EA7BdDnqhly7puB9WxNERrZec1+Jlro4
+         DBuKaEivDh2XcEYv0le9GVVrwlnmS7V9EyOMtK6WU/z21a7W59xyisnJ3D6TT6MbR47Y
+         qvwiNaYiErMEYLUMXrI5KAxeec8WLP0/7OfP8/Tjp8eR2ljgGC0a8HNC3RLEKyVYCtd3
+         ZSdDtKPQqCgZUNO6ZRh/vgldZx5PJTS5+STQLsu1YH4gPw3prhtwtuWXu0jhbTXsc1Jk
+         bXbg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796668625; x=1797273425; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796668806; x=1797273606; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GiSy/vZExnZnluY5WZOAZn23bEulpPdVpjV2K8jYqPY=;
-        b=p7/GXqPZdIvvle41gmRUVuIXTAN/TwWrRfVVqpYLLPIIqQxjhemqbLCO8GyqVKCeDY
-         ieoa6BD1FjIjDInzwhvZnzSyef94e3ZsSu6vu8ni3Ff18cLqUPe2rd4Lb59cCtNcUPXr
-         EfgHBwEMMMM5+KZoedxf0AwQ/YnT6NPKZ1vqgKTabMgMJjmP8ekcwepD2bQ7xDWV5q57
-         6Ew6YXYtvXQJG0imo7pD2eXQ1oETTGgaB99qztFA/Hf4yFYwbdKry2Eh7ERu0zslgPVs
-         7km0nU3/yE6jwyEmc1dPPVdjWObdEaGeOCWzMzc/Y8lwZodFuzgYO42zbUWTWNKKTDH4
-         uSnQ==
+        bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+        b=lMexx1ygvWQfHGTKvIPNc1IjpslfnZ0VZFXIOjLzGqSp5tXmpcltmI4i0QzBCcyrro
+         IRgZxzQUv+iN5bghTgOF/3eWqXFqmUjfdqCJwo17hR7epZ6TUWoumtDhm9GKVme3kdAK
+         Ghx5nLiVoMyz7mU27UNf7zNGbNa4SevZIh/2xM+/I+lIJzIQQkIXwTnbVdEgt7Q+38Uu
+         BM2MQKE2t+Zp1ssY47TimGgp6H4+1iIBQQFkWLhgArKgutG3zAaNBg9cYGNN02en4PyX
+         O3YzON9xL4ZH6QKYkLob/75agf7fCjwaHvET1EOo101zeV1FsmeSdhOPYovACvSIUoyN
+         UWbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668625; x=1797273425;
+        d=1e100.net; s=20260707; t=1796668806; x=1797273606;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GiSy/vZExnZnluY5WZOAZn23bEulpPdVpjV2K8jYqPY=;
-        b=bDaobBCACGe/N28HX3+vqYLPVzlgild5s1KplQRqaycSf8Ml2sZ3H4iWmD2CJTWlz8
-         zNRM3d49NRZg3UnXdXhKmmsKDrb3U/NY5f5I9rfYbPZJKGKw+Cjpiu+UPx4cP/+vTKbw
-         O3Nj7F9pLiD0dxStmpjJI6FJgI1oL/7qM7Xod4T5yxiFdYVk3Y24nfjrJYjcOEqd8p0s
-         aNc3yrwwrfuXh0HstMabPHETTlm1Bht8HGR4gnRYDWeKWf0z8EV1tYARFRDOeMQd2Oe1
-         QuZCNcExhQYSzR9tF9zh24wUm0OHD2uJ7dr68pjpddZW35Jfa4UqD1aypPvee/oraJj8
-         tDwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHE3RDC6Y8bUYra5au+rkgzt3AOe7NBgT+NWOLeiMgPhWvJTPS85Ltxhoq/usjq1AhzbyJ3hiSP@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2hYCa9oIIB4jZnDQnROyDPBxhh/3uIJ6yNhVk9xj19xzTB1R3
-	h6iPFKCbfVC0j68JfuHo9xzpzkWIjcGCNfcTnXTt3nRg4zH9DiA0chqbTBZbXDnlMHkvby4dGVs
-	oA/E0P7BSA8/d2JuHMTDW7EFtj2K5hczioUFmW0bx
-X-Gm-Gg: AZFdTZfneDVY8vafsZhLtJ/jur/tAWHAYOCO8B9YR5JcBTwMdm7SbWGjUvSKs0FCwuu
-	ZmYfZkROqgjDYLhYFWByu55jS4cmZA9fxBN/WzXzkuehop5bVjZFPnrl/uUETKXHIOJnz7qNLVt
-	wWJzn+drlX3BhFePfV9LK6R/zy4tazVaAhTlVegJx4W0xKEIq/WzPRAI4bzLsu1vFTWAmEs9d0s
-	siwkHcOW5x3gKl0rf/hzER2UVM7kJCzq66++WXZsUUh+31cnWxteHTj4J81jUzs7mrRFeyhd7vI
-	HSe2XV+tT+pSdIq2tt39ZaGaeFp/b3KYtVz6j1Ogdy8djM6EZ9Ws2MZcb5P2pGd9iOIJy2D7gTz
-	qpbcF+tvE0DUSwyabaCCsTot9s+BqUB3D92UBXw==
-X-Received: by 2002:adf:e185:0:b0:48c:4a62:9af7 with SMTP id
- ffacd0b85a97d-4d1e974dfa8mr24598632f8f.28.1796668624165; Mon, 07 Dec 2026
- 10:37:04 -0800 (PST)
+        bh=l7rb2rhkMSmJYUG5j8tsZkfFWqPkqYyp703XaQZAsZE=;
+        b=QHWGNnJPMdUQyr4+TXMSrMFWoFs1MMd+Nl2XaZ2vlL4vro9mVGrbnp1+2zEsd9EE70
+         GA9+jYCwONj0f9XxLa0FRWTIuvq50ISRxAdX3f6b6YxNNgJ+SRbOCVytXn6jhHeN9qUE
+         oWxBYCEMECCd/HbFDhGHv4Cp7niwpe7W6V3NqT8dBuH/t6kG6p1+BgdFmurXPEm3jHnx
+         9f6uRlEfNYuPy7H71Kfvzfbvayjh0QV3SOnOg6o4bVqbhDUgILC41bj2v6xl02DqioN5
+         QJfRcCCdPswJCCjx49nA9AjkZfataz6yaUekU8bpZsWt4SuCZCnIWAitiaGD9cjV2yuf
+         wtdA==
+X-Forwarded-Encrypted: i=1; AL+hErHJLrOOMiEgzmjGYmL2dGh8/tfBMSoWJYd3rYvIat2cZqAtjN/Q7nCd83j9JfUy12Dyh+kukztu@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtrke20DUQA9JDIadd0lRh0KZK22ZUYHfRxP+ezBTjwmLwUue3
+	s7w2kGY49r1OG5/T6dw50baHfKlklDZ8Xvbam/ga1PCg1Io1goEitcAWVigvjsj132GcEmMCRMt
+	N0d68iYqY6Q0JX6OtSkgdKZ6IcW69z5GrX4n15nuj
+X-Gm-Gg: AZFdTZe6vxr4qD5HfK/EA9J0cLaNPquKh1qFwbaqR7lweYpki5RSUUh62HWeYzriMTo
+	GQpZJvcTxV1DSVK1d4vNOOzUhsG7Y91j6OV6Ve+KnsiBEek/l6IcVEBK/0QmXdh+y7Ek4CTpF/Z
+	3EsO54qT09eEP4/xQ23+iZpq7oecp2NFYHq6GbkxgN0ltHF7TPuWF8dVq1x18sCbcuetHL7/y50
+	MZSszsHl8C6laK03ykTE5yDURmEMiMdhtlDHHGrge03bcRJcPBPwYv9iuW6Rbuj8SVTKPtHpO6z
+	s4GWKUkMDGatOY/94KWCFFFdGvsa/PGqOAjujGJmYQXF9VD6+iYZ2YVYM492bwgyyFliEn3PEl0
+	ZeN9YdDyLnXFzC/8EciiqNIv1/HF+jhtYiCdSHg==
+X-Received: by 2002:a05:6000:2886:b0:4a8:dbbd:69ab with SMTP id
+ ffacd0b85a97d-4d1e851dad2mr23121417f8f.27.1796668805292; Mon, 07 Dec 2026
+ 10:40:05 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -104,92 +104,48 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202210415.517651-1-bgardon@google.com> <axXpDb8UmPWEXZAm@linux.dev>
-In-Reply-To: <axXpDb8UmPWEXZAm@linux.dev>
+References: <20261202210415.517651-1-bgardon@google.com> <DNAPERZSY84G.2RL1GJAU48RG9@gmail.com>
+ <CANgfPd9sWf=mGENbBR=UQ8QhDYrR4Th2msezS3g0sL04O0mRng@mail.gmail.com>
+ <DNBMLKXS06SC.77S9LNUVAOAP@gmail.com> <179655145461.76477.1081548912221408111@gmail.com>
+In-Reply-To: <179655145461.76477.1081548912221408111@gmail.com>
 From: Ben Gardon <bgardon@google.com>
-Date: Mon, 7 Dec 2026 10:36:53 -0800
-X-Gm-Features: Aa3M54rRGTSnjRSr_ScHrjXtZMwTO6pB5Z1ge9yfE5hLX6lBK9X51FhfhEDPJbQ
-Message-ID: <CANgfPd9unRjJ1et84_rr_W_ELVh1DJhfETBROwV43chTPfjTPQ@mail.gmail.com>
+Date: Mon, 7 Dec 2026 10:39:53 -0800
+X-Gm-Features: Aa3M54pLSSJVXF8kkc-vUqp1okGrYmTr-TUDyzEKSdUREzaFfi3IauFggO0iX2A
+Message-ID: <CANgfPd_m5XYR+sM4TMEioqHjGqKafH-84UMuf0yf-LovYf+KQw@mail.gmail.com>
 Subject: Re: [PATCH bpf-next v4 00/17] mm: BPF OOM
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Tejun Heo <tj@kernel.org>, 
-	JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
-	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 6, 2026 at 3:37=E2=80=AFPM Shakeel Butt <shakeel.butt@linux.dev=
-> wrote:
+On Sun, Dec 6, 2026 at 2:04=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wrot=
+e:
 >
-> With the push for aggressive overcommit, they are reaching a breaking
-> point. At Meta, we see oomd stuck in memory reclaim in syscalls and heap
-> allocations, and stuck behind global locks like cgroup_mutex and
-> kernfs_rwsem. It gets stuck exactly when it is needed. Today we need a
-> reliable OOM killer with the same flexibility and high-level knowledge as
-> userspace OOM killers.
+> Hi Ben and Alexei,
+>
+> The watermark policy would be useful to us too. We're working on
+> protecting latency-sensitive workloads that share a machine with batch
+> jobs. We want to shed batch work before those workloads stall.
+> Being able to configure the watermark and identify eligible cgroups
+> would let us try the same policy with our workload layout.
 
-Certainly.
-
->
-> More specifically, a reliable OOM killer needs a CPU guarantee and a memo=
-ry
-> guarantee, and it must never block on sleeping locks or other shared
-> resources. Only the kernel can give this; giving it to a userspace daemon
-> would be hard and messy. So we think we need to go back to an in-kernel O=
-OM
-> killer, but a new one:
->
-> 1. A dedicated context. Today's OOM killer runs in whatever task hit
->    the OOM, which may be a low-priority or CPU-throttled task. The new
->    killer should have its own context, a kernel thread or maybe a
->    workqueue, with high priority and access to the memory reserves,
->    and it should never block while it decides and kills. Today's OOM
->    killer stays as the last resort.
->
-> 2. BPF for the decisions, to keep the flexibility of the userspace
->    killers:
->    - when to act: how aggressive the trigger to kill or release memory
->      should be;
->    - whom to act on: BPF describes the workloads on the system and
->      picks the victim.
->
-> 3. Workload-defined actions. A picked workload can say what should
->    happen: a cache can shrink itself, a build or test workload can kill
->    some of its jobs. Killing a process is not the only answer.
-
-This is an interesting idea. Are you suggesting the workload just be
-notified and given a grace period to free some memory, or a way for
-non-root tasks to register a less privileged BPF policy or some other
-mechanism? Or maybe just giving workloads better sysfs controls to
-inform OOM decisions would be enough.
+Thank you for the interest. I will include a free memory watermark
+policy in the next version of the series.
 
 >
-> This series moves the policy into BPF, but it still runs in the old
-> contexts: handle_out_of_memory() runs under oom_lock in the task that
-> hit the OOM, and the proactive path runs from PSI's averaging work,
-> then from a bpf_wq or task_work callback, and then has to take
-> oom_lock. Under heavy pressure these are exactly the contexts that get
-> delayed. The watermark policy you mentioned is the kind of policy that
-> should run in the dedicated context.
+> I'd like to test a batch leaf and a latency-sensitive sibling under a
+> parent with memory.oom.group enabled. With the two-stage approach you
+> discussed, would you declare the OOM on the batch leaf so that fallback
+> selection and group killing stay within that subtree?
 >
-> I am working on a prototype of this. The BPF side will most probably rema=
-in
-> same as this work. I would like us to build this together rather than in
-> parallel. Would you be interested?
-
-Absolutely, your motivation is very well put and matches ours exactly.
-(Though my cover letter did not convey that as well as you just did.)
-I would be happy to work together on this.
-
+> I'd be happy to review the watermark policy and help write a selftest.
+> I'd start with one eligible task in the batch leaf. If it stays there,
+> the proactive request should kill it and leave the sibling alone. If it
+> exits between selection and handling, the sibling should still survive.
+> If it moves into the sibling instead, both the moved task and the
+> sibling's original task should survive. I'd test ordinary allocation OOM
+> separately so its normal fallback is exercised independently.
 >
-> thanks,
-> Shakeel
+> Thanks,
+> Lian Wang
