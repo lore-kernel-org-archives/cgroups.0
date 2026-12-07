@@ -1,115 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609868;
-	b=jxQcb64SQuaoni0dO1hP2tPvveujedK6JRYBvBNOUBCIO/U1FFFBQ4iyzGmKrcxW7zz3
-	 FHEkDj8tC8JsVcc3NnemxiWjT2L1Esa4WS+9WfVunUcYdCx/grx+I4VsekgwV214uYWpX
-	 RSeR7OptxuOqdzYxv7e7QnMnG2lqq4S5BkZzi4vv/yC2MVnv9sbW4qd5gk7MUFZMwGGQK
-	 Z7bhBk8DyQL1VMNxbosQgjv9ZRhhPe0JbgOuIxsqHUgdz8y+XfqmxLgZtNFicsoHxkmne
-	 5zWsWbjOFVlZsujyvgXIZ96c9i2TbHzKvwRtiH/187wTFPeXI6fn3WkweIHMI5wQJUg==
+	t=1796610503;
+	b=zI7Snl5dYVjsrQbFunzh4wXQuoOCRyTERMA6IV/qTJWMrtp7RJbfp2RPMBOIdRtwxv03
+	 X5xYMrDGtru0d81TZ1PAlUdVBd17udnGzXtVJIMStBn/QGbuKVYuaJoFThKKGYvIAfX9e
+	 UCPl8gOc3pi1dO7fOlGmxszlZxDKRtfk4Q0OASAvmyawlBOpuCDc+Vnk1DVL/+Qy4Lqr4
+	 y10XYNbsLiKyHOIKqBOITuGLfVRdL34g812QolSgRrXSAuff5D4SaeaN05fs5zvxxj8Yu
+	 22JU4BTQj8ZNs8Eip2vKNAS7YcNr7Rp5/aVE2eA/1mqAaBJ2Jxj7iwvY8354mBq98TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-	b=JzUM79zsk/z6/cI5JGlyqerR6aFZSYIUoroxAa3wNR8PnDTkFUTzAfcrBcRodEBs5+ou
-	 N4kfCfVmFkMZIktpk1Q8tjPi1e+mRSZyXvyXQ12ZlR7yO+aheNd4LffCPOx7poNak70q1
-	 dNfchAu84QGI575BIAAKnvpez7o64hld3AgMBV2puI5kVhqs4a0eAlx5JQQ6kwbos6oJH
-	 WgYnfUhiFJSsrN9FO+jdwjoIp/PArnUCh2oseqpclpUD04p++q7Xm5P6RdBnFuCPYD8dc
-	 3ttbzw+joO4Zr/dY0XQzYccrkbEFdRwDWSM63rIaU0LEf8hnjQ1d3W9mp6Sy9wDJ2WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610503;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Hmrw7yRtp2Zfs95Y86O4t4ysR7/7A4wFGzAqrIGl+M0=;
+	b=M9Ag07ejiB+MS3ilvCcZqxWp9W+xWSNVETRDeQwmflAcNBWSV03tKAHE646tiyEaVYrl
+	 F733/olz+2xhEJ+y/RHzXbXYUX1kGhjJhuKc8kkp5vC2qgqpwywKN8nGzieRwW6PQQEiQ
+	 2LCGNltPpkeO4pcdp5eQ0ymtB2JWQ17+ablIh3p9FwwZZZ6znWEcTMDobc8du93sqN25/
+	 +ck9yiPghEigCcb6kM54dlpgx/BARbZK1WEsC5amIfU+ZsNhqgI/bwVCVP/bUJhnvEVIe
+	 m6JyIkH+CHOnn2xHOSDw2KNTicC43Fo8dhMPNO3+F1SG8cIuHdCL4fquGYRKg4vouBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wf8s7zJT;
+	arc=none smtp.remote-ip=95.215.58.141
+Received: from mta1.migadu.com (out-141.mta1.migadu.com [95.215.58.141])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AADC606A321
-	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 02:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AADC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A33606A321
+	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 02:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A33606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso1719712a91.2
-        for <cgroups@vger.kernel.org>; Sun, 06 Dec 2026 18:17:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796609867; x=1797214667; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-        b=Tmo05u5F/g2+wn4L0J6xwgFbw9WEeEKJv+0hZ9KhgQgapTXzpIzdA4U2vbGLSqKjZb
-         WstuNT88tWPQ/BKW8fqLaeRqz49KZLIfS86Sy51pfchl6j0Paqn3Vrk8NDrBDMk1y/y5
-         EGG3UmT0PrMMcG/DYuLJuvutwoCd4Xh+xc3FlZv6y1Z3dz4IWWIqTpT+GUXg6RgiSyiX
-         rsZzNlDyJ/sim5c8PBOQtxB5mslz48BcHxNpn44HmPgrlwB596H2tnuiLbfE9HxVTjX1
-         cL9XL5pnrBZsPbVLa0uyEXnxZ0iEU20UxpQGNjq+dE9HMJmFwklxXjoh+1O4tIR6Zizl
-         ztMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796609867; x=1797214667;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-        b=IF8YLzo9HKm7/sFFZG2C3QkAUS/i2nyuYXd1MkT/j59feeqXE1o5DBNgYooKccjW3o
-         V3B7dJp4kppxI2HeAibx8aq/WQO/7bML7RkHeFcMMFG1A5mNCuyFGkKA6Az7Ovk49PwT
-         /MtX2m08V7sh4VRD8UsFXOzF6zP+6+WkUGpswQaeAiqtOsFp+h0ZGLn01gTXGYcuDlMN
-         mX3VzTZXdUoVxAvGsLjy0i1hxDQIcdga2ZAYrqdkfWb1qhsJOr0KLNUc3TqBrf8ai28N
-         ftUgIdNKRDsbD1+NkdOHscESyWNXk/E6kY0mkMPCVStEPBPSUHONWFFn0HNVQ8vadrKX
-         AWAg==
-X-Forwarded-Encrypted: i=1; AL+hErFbdeIBNtdBlwZy6RWdh5HCCDaFShPZHkRDzlhxqpniVVKNi+/WA+nqlJt5bBLSa6zltI8MuCZl@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8OOf6tH7/bMeB+wES1OEhfn92ZNLsVNWT8GBVl3BiS129Vzgk
-	aUeF+Np+YHsDlYsCxaXDItV7QF4uJVIzYUcuEaTz0QklapCg4JrtL7BF
-X-Gm-Gg: AZFdTZes4+SOwAyF3NlpurVHuecYtuTcS0GqVb1QAp243Q5KUjhzwTZz/XwK4cure6V
-	noFgURaN5sQ16JXFaEPg3IJ/PGO858+CSqDfoUMg52oVoc42RH8GWgiEpvx2c0QINlTQF4KMJn7
-	zJvZPOaouaqBku+swWjV2XnCrBMSKflv09JLRQgHNfItmbmplmwFzvSrdmXBQDAAZge9VPK1T0I
-	zqXOfyj2aI2F0D+IYRvxdoT13WSHI0uqbfOaVJboC0YSyT/XeS8KPtV/IlPZApU9t90sAm8CTSz
-	uMSVhAWaZ/9n3s1ROui3iRtO6KLCO0SVtC4YDqjpOBySwulVPhkC84UCfE2t4HBtQ/3Blx0xgZl
-	00uRGAJbOBwQd4n//PSXJ759P+LZavAeI+D8UXUkR5ngurF7y+P+6y8ryutt6a1EO+xacAVVh8t
-	U2ireINJ7jnAHZRH55Y182Q9gKtC5smfPX1WFZj3muuzrcL2IQeHIjZ3mfGOsG5cWKuj/tBFnR4
-	uB66+RuvKlVyGrHYS9IFN0HmBbKkvqFx0EXnHZvgV5e2z0F+18BqPfencAbkjkrxF7xoRscodmd
-	mXAUPY/sDxnUVh7vurQaZUnleCouNEkeIBS0AOY2TzUm
-X-Received: by 2002:a17:90b:3c87:b0:3b4:1877:8d31 with SMTP id 98e67ed59e1d1-3b5e06a52d3mr8152745a91.55.1796609867166;
-        Sun, 06 Dec 2026 18:17:47 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm20376805a91.8.2026.12.06.18.17.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:17:46 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:17:32 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 10/19] mm/mglru, gup: mark folios referenced via a
- fast helper
-Message-ID: <315f48c8-a85f-473f-bdf2-455d8dccfbfd@gmail.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wf8s7zJT
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kMFA0CqeAdjtWIiGjGFT32frSEDKcIaRIw+bIj2qR4Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796610500; v=1; x=1797215300;
+ b=wf8s7zJTGNNoACL21HgHncDgQG0XVQgZXvX9jgvvsIOCPToUMVJhGd6Ad4vfUWBjjSKIyxUq
+ R853rKNA7NcWtZ1+4139M1nSNkAZK+M2DGT7pwwmZNgYQ7oXlz+puqLVo8XA0FBeREkHcfP6J7O
+ 2JoUr6vOtitm9huSFDHLFVHU=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7bbf82c95ef7be79;
+	Mon, 07 Dec 2026 02:28:20 +0000
+X-Mizu-Trace-ID: 7bbf82c95ef7be79
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d22079d4-08b2-4b21-a511-52c90d0c52bb@linux.dev>
+Date: Mon, 7 Dec 2026 10:28:12 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -119,137 +58,363 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 11/12] cpuset: introduce local_partition_update()
+To: Guopeng Zhang <guopeng.zhang@linux.dev>, Waiman Long
+ <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ridong Chen <chenridong@xiaomi.com>
+References: <20261129024431.2485721-1-ridong.chen@linux.dev>
+ <20261129024431.2485721-12-ridong.chen@linux.dev>
+ <a167ef82-e354-46bb-9b9c-8fd6839b992a@linux.dev>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <a167ef82-e354-46bb-9b9c-8fd6839b992a@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 01:02:41AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> Introduce folio_inc_lru_refs_fast(): raise refs from 0 to
-> LRU_REFS_REFERENCED via cmpxchg, or just set PG_referenced for the
-> classical LRU as before. No counter update or promotion is needed,
-> nonzero MGLRU refs are left unchanged.
->
-> The classical path is taken for a folio that is off the gen lists while
-> MGLRU is off, not on lru_gen_enabled() alone: while MGLRU is being
-> turned off, a folio can still be on a gen list after the static key
-> flips, and setting PG_referenced there would bump its refs count.
->
-> That check uses lru_get_gen_flags(), so move the helper out of the
-> CONFIG_LRU_GEN block, it is now built with the option off, where
-> LRU_GEN_WIDTH is 0 and LRU_GEN_MASK is zero. Keep the decoded value in
-> an int so the subtraction of the offset-by-one encoding cannot fold to
-> ULONG_MAX before it happens to avoid -Woverflow error with CONFIG_WERROR.
->
-> This helper only aims to be fast, it exists so the gup fast path can
-> stay a fast path: folio_set_referenced() would corrupt the MGLRU refs
-> count, of which PG_referenced is bit 0, and folio_inc_lru_refs() is too
-> heavy, while this one only raises the count to LRU_REFS_REFERENCED and
-> never moves the folio to another generation, so a cmpxchg is all it
-> needs. The new helper doesn't account for refs above LRU_REFS_REFERENCED
-> but that's fine for now as GUP never used that or anything similar for
-> CLRU either.
->
-> Convert the gup fast-path sites. No behavior change for classical LRU,
-> no regression for MGLRU either. Just prepare for the following changes
-> by providing a helper that follows the new convention.
->
-> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Link: https://lore.kernel.org/linux-mm/20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org/
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> ---
->  include/linux/mm_inline.h | 58 ++++++++++++++++++++++++++++++++++-------------
->  mm/gup.c                  |  6 ++---
->  2 files changed, 45 insertions(+), 19 deletions(-)
->
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index e88229aeb641..0f3d1fe0e0f6 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -127,6 +127,22 @@ static __always_inline enum lru_list folio_lru_list(const struct folio *folio)
->  #define MIN_SEQ_UNBOUNDED	0UL
->  #define MAX_SEQ_UNBOUNDED	ULONG_MAX
->
-> +/**
-> + * lru_get_gen_flags - Return the LRU generation number from folio flags.
-> + * @flags: folio flags
-> + *
-> + * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-> + * -1 if the flags indicate the folio is off the list (e.g., isolated).
-> + */
-> +static inline int lru_get_gen_flags(unsigned long flags)
-> +{
-> +	int gen = (int)((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF);
-> +
-> +	/* The gen is stored offset by one, so zero means off-list */
-> +	VM_WARN_ON_ONCE(gen > MAX_NR_GENS);
-> +	return gen - 1;
-> +}
-> +
->  #ifdef CONFIG_LRU_GEN
->
->  static inline bool lru_gen_switching(void)
-> @@ -190,22 +206,6 @@ static inline void lru_set_gen_flags(unsigned long *flags, int gen)
->  	*flags |= (gen + 1UL) << LRU_GEN_PGOFF;
->  }
->
-> -/**
-> - * lru_get_gen_flags - Return the LRU generation number from folio flags.
-> - * @flags: folio flags
-> - *
-> - * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-> - * -1 if the flags indicate the folio is off the list (e.g., isolated).
-> - */
-> -static inline int lru_get_gen_flags(unsigned long flags)
-> -{
-> -	int gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
-> -
-> -	/* Exclude the legal -1 from the unsigned MAX_NR_GENS comparison */
-> -	VM_WARN_ON_ONCE(gen != -1 && gen >= MAX_NR_GENS);
-> -	return gen;
-> -}
-> -
->  static inline int folio_lru_gen(const struct folio *folio)
->  {
->  	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-> @@ -493,6 +493,32 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
->  }
->  #endif /* CONFIG_LRU_GEN */
->
-> +/**
-> + * folio_inc_lru_refs_fast - Bump folio refs count without promotion.
-> + * @folio: the folio
-> + *
-> + * Raise refs from 0 to LRU_REFS_REFERENCED and leave hotter folios
-> + * untouched. For a folio off the gen lists with MGLRU off, a plain
-> + * PG_referenced set. This replaces folio_set_referenced(), which corrupts
-> + * the MGLRU refs count, for paths that must stay cheap like GUP-fast: no
-> + * lruvec lookup, accounting or promotion. Use folio_mark_accessed()
-> + * everywhere else.
-> + */
-> +static inline void folio_inc_lru_refs_fast(struct folio *folio)
-> +{
-> +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-> +
-> +	do {
-> +		if (old_flags & BIT(PG_referenced))
-> +			break;
-> +		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
-> +			if (old_flags & LRU_REFS_FLAGS)
-> +				break;
-> +		}
-> +		new_flags = old_flags | BIT(PG_referenced);
-> +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> +}
-> +
 
-LGTM, Thanks!
+[...]
+> Hi Ridong,
+> 
+> This seems to be the most complex patch in the series. I went through Sashiko's review carefully because I noticed that some of my previous review comments on other patches overlapped with Sashiko's findings. To avoid repeating the same feedback, I'm only raising the following points that I didn't see covered in Sashiko's review.
 
-Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
+Thanks for the careful review. Yes, this patch is indeed a bit complex.
+In v7 I split it into two patches, one adding local_partition_update()
+and one switching the callers over to it, which should make it easier
+to review.
 
---
-Cheers,
-Vernon
+> 
+>> ---
+>>   kernel/cgroup/cpuset.c | 205 ++++++++++++++++++++++++++++++-----------
+>>   1 file changed, 149 insertions(+), 56 deletions(-)
+>>
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index a32bf85e48ad..26061bb44798 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -2090,6 +2090,109 @@ static int local_partition_enable(struct cpuset *cs,
+>>   	return 0;
+>>   }
+>>   
+>> +/**
+>> + * __local_partition_update - Update local partition configuration
+>> + * @cs: Target cpuset to update
+>> + * @xcpus: New exclusive CPU mask
+>> + * @excpus: New effective exclusive CPU mask
+>> + * @tmp: Temporary mask storage for intermediate calculations
+>> + * @excl_check: Flag to enable exclusivity validation
+>> + *
+>> + * Handles updates to local CPU partition configurations by validating
+>> + * changes, managing state transitions, and propagating updates through
+>> + * the cpuset hierarchy.
+>> + *
+>> + * Note on exclusivity checking: Exclusivity validation is required when
+>> + * transitioning from an invalid to valid partition state. However, when
+>> + * updating cpus_allowed or exclusive_cpus, exclusivity should have already
+>> + * been verified by validate_change(). In such cases, excl_check must be
+>> + * false since the cs cpumasks are not yet updated.
+>> + *
+>> + * Return: Partition error code (PERR_NONE indicates success)
+>> + */
+>> +static int __local_partition_update(struct cpuset *cs, struct cpumask *xcpus,
+>> +				    struct cpumask *excpus, struct tmpmasks *tmp,
+>> +				    bool excl_check)
+>> +{
+>> +	struct cpuset *parent = parent_cs(cs);
+>> +	int part_error = PERR_NONE;	/* Partition error? */
+>> +	int old_prs, new_prs;
+>> +
+>> +	lockdep_assert_cpuset_lock_held();
+>> +	/* For local partition only */
+>> +	if (WARN_ON_ONCE(is_remote_partition(cs) || cs_is_member(cs)))
+>> +		return PERR_NONE;
+>> +
+>> +	old_prs = cs->partition_root_state;
+>> +	/*
+>> +	 * If new_prs < 0, it might transition to valid partition state.
+> 
+> Should the comment refer to old_prs instead of new_prs?
+> 
+
+Right, the comment was confusing. It is reworded in v7 as:
+
+	/* An invalid partition is validated with its valid state */
+
+>> +	 * Use absolute value for validation checks.
+>> +	 */
+>> +	new_prs = old_prs < 0 ? -old_prs : old_prs;
+>> +	cpumask_andnot(tmp->addmask, excpus, cs->effective_xcpus);
+>> +	/*
+>> +	 * An invalid partition doesn't own any CPU, so it gives nothing back
+>> +	 * and the housekeeping check must not count any CPU as released.
+>> +	 */
+>> +	if (is_partition_valid(cs))
+>> +		cpumask_andnot(tmp->delmask, cs->effective_xcpus, excpus);
+>> +	else
+>> +		cpumask_clear(tmp->delmask);
+>> +	part_error = validate_local_partition(cs, new_prs, excpus,
+>> +					      excl_check, tmp);
+> 
+> I noticed that the partition invalidation reason changes in the following case. I think the original PERR_NOCPUS describes this situation more accurately.
+> I tested this on both the baseline kernel and the complete v6 series on a 32-vCPU x86-64 VM, with CPUs 0-31 online and no isolcpus or nohz_full boot parameters.
+> 
+> cd /sys/fs/cgroup
+> echo +cpuset > cgroup.subtree_control
+> 
+> mkdir A
+> echo 0-7 > A/cpuset.cpus
+> echo 0-7 > A/cpuset.cpus.exclusive
+> echo +cpuset > A/cgroup.subtree_control
+> echo root > A/cpuset.cpus.partition
+> 
+> mkdir A/B
+> echo 4-7 > A/B/cpuset.cpus
+> echo 4-7 > A/B/cpuset.cpus.exclusive
+> echo root > A/B/cpuset.cpus.partition
+> 
+> echo 0-3 > A/cpuset.cpus.exclusive
+> cat A/B/cpuset.cpus.partition
+> 
+> Before the patch:
+> root invalid (Parent unable to distribute cpu downstream)
+> With v6:
+> root invalid (Invalid cpu list in cpuset.cpus.exclusive)
+> 
+> The child's configured masks remain unchanged and nonempty,its parent simply no longer grants it any of those CPUs.
+> Since the partition becomes invalid because the parent has withdrawn its CPU allocation,I think PERR_NOCPUS is more descriptive here. Do you think this path should retain the original reason?
+> 
+
+Agreed. In v7, validate_local_partition() returns PERR_NOCPUS when the
+effective exclusive CPUs are empty while cpuset.cpus.exclusive (or
+cpuset.cpus) is not, so your test case reports "Parent unable to
+distribute cpu downstream" again. PERR_CPUSEMPTY is only reported when
+the user cpumasks themselves are empty.
+
+> 
+>> +	if (part_error) {
+>> +		/*
+>> +		 * An invalid partition only needs to update its error code.
+>> +		 * Keep the error code if the parent is not a valid partition
+>> +		 * root, e.g. for an invalidated remote partition, as the
+>> +		 * cpuset can't become a valid local partition anyway.
+>> +		 */
+>> +		if (is_partition_valid(cs)) {
+>> +			partition_disable(cs, -new_prs, part_error, tmp);
+>> +			update_partition_sd_lb(cs, old_prs);
+>> +		} else if (is_partition_valid(parent)) {
+>> +			WRITE_ONCE(cs->prs_err, part_error);
+>> +		}
+>> +		return part_error;
+>> +	}
+>> +
+>> +	/* Nothing changes, return PERR_NONE */
+>> +	if (new_prs == old_prs &&
+>> +	    (cpumask_empty(tmp->addmask) && cpumask_empty(tmp->delmask)))
+>> +		return PERR_NONE;
+>> +
+>> +	/*
+>> +	 * If partition was previously invalid but now passes checks,
+>> +	 * re-enable it and update related flags.
+>> +	 * Otherwise, partition state doesn't change, only cpumasks change.
+>> +	 */
+>> +	if (is_partition_invalid(cs)) {
+>> +		partition_enable(cs, parent, new_prs, excpus);
+>> +		update_partition_sd_lb(cs, old_prs);
+>> +	} else {
+>> +		partition_update(cs, new_prs, xcpus, excpus, tmp);
+>> +	}
+>> +
+>> +	cpuset_update_tasks_cpumask(parent, tmp->addmask);
+>> +	update_sibling_cpumasks(parent, cs, tmp);
+>> +	return PERR_NONE;
+>> +}
+>> +
+>> +static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>> +{
+>> +	/*
+>> +	 * A valid partition has passed the exclusivity check already. An
+>> +	 * invalid partition has to pass it before becoming valid again when
+>> +	 * cpuset.cpus.exclusive is empty.
+>> +	 */
+>> +	bool excl_check = is_partition_invalid(cs) &&
+>> +			  cpumask_empty(cs->exclusive_cpus);
+>> +
+>> +	compute_excpus(cs, tmp->new_cpus);
+>> +	return __local_partition_update(cs, NULL, tmp->new_cpus, tmp,
+>> +					excl_check);
+>> +}
+>> +
+>>   /**
+>>    * update_parent_effective_cpumask - update effective_cpus mask of parent cpuset
+>>    * @cs:      The cpuset that requests change in partition root state
+>> @@ -2127,9 +2230,9 @@ static int local_partition_enable(struct cpuset *cs,
+>>    * check for error and so partition_root_state and prs_err will be updated
+>>    * directly.
+>>    */
+>> -static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>> -					   struct cpumask *newmask,
+>> -					   struct tmpmasks *tmp)
+>> +static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>> +							  struct cpumask *newmask,
+>> +							  struct tmpmasks *tmp)
+>>   {
+>>   	struct cpuset *parent = parent_cs(cs);
+>>   	int adding;	/* Adding cpus to parent's effective_cpus	*/
+>> @@ -2149,23 +2252,6 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>>   	adding = deleting = false;
+>>   	old_prs = new_prs = cs->partition_root_state;
+>>   
+>> -	if (cmd == partcmd_invalidate) {
+>> -		if (is_partition_invalid(cs))
+>> -			return 0;
+>> -
+>> -		/*
+>> -		 * Make the current partition invalid.
+>> -		 */
+>> -		if (is_partition_valid(parent))
+>> -			adding = cpumask_and(tmp->addmask,
+>> -					     cs->effective_xcpus,
+>> -					     parent->effective_xcpus);
+>> -		if (old_prs > 0)
+>> -			new_prs = -old_prs;
+>> -
+>> -		goto write_error;
+>> -	}
+>> -
+>>   	/*
+>>   	 * The parent must be a partition root.
+>>   	 * The new cpumask, if present, or the current cpus_allowed must
+>> @@ -2525,12 +2611,12 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>>   		rcu_read_unlock();
+>>   
+>>   		if (update_parent) {
+>> -			update_parent_effective_cpumask(cp, partcmd_update, NULL, tmp);
+>> +			local_partition_update(cp, tmp);
+>>   			/*
+>>   			 * Capture current partition_root_state as it may have
+>>   			 * changed. Always recompute effective cpumask as tmp->new_cpus
+>>   			 * may be clobbered when update_sibling_cpumasks() is called
+>> -			 * within update_parent_effective_cpumask().
+>> +			 * within local_partition_update().
+>>   			 */
+>>   			new_prs = cp->partition_root_state;
+>>   			compute_effective_cpumask(tmp->new_cpus, cp, parent);
+>> @@ -2689,8 +2775,8 @@ static void partition_cpus_change(struct cpuset *cs, struct cpuset *trialcs,
+>>   					   trialcs->effective_xcpus, tmp);
+>>   	} else {
+>>   		if (!trialcs->prs_err)
+>> -			update_parent_effective_cpumask(cs, partcmd_update,
+>> -							trialcs->effective_xcpus, tmp);
+>> +			__local_partition_update(cs, trialcs->exclusive_cpus,
+>> +						 trialcs->effective_xcpus, tmp, false);
+>>   		else if (is_partition_valid(cs))
+>>   			partition_disable(cs, -cs->partition_root_state,
+>>   					  trialcs->prs_err, tmp);
+>> @@ -4144,60 +4230,67 @@ void cpuset_force_rebuild(void)
+>>    */
+>>   static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>>   {
+>> -	static cpumask_t new_cpus;
+>> +	static cpumask_t new_cpus, old_cpus;
+>>   	static nodemask_t new_mems;
+>>   	bool cpus_updated;
+>>   	bool mems_updated;
+>> -	int partcmd = -1;
+>>   	struct cpuset *parent;
+>>   
+>>   	wait_attach_done_lock();
+>>   	parent = parent_cs(cs);
+>> +	/*
+>> +	 * Partition state changes below may update effective_cpus directly,
+>> +	 * save it to check if tasks need to be updated.
+>> +	 */
+>> +	cpumask_copy(&old_cpus, cs->effective_cpus);
+>>   	compute_effective_cpumask(&new_cpus, cs, parent);
+>>   	compute_effective_nodemask(&new_mems, cs, parent);
+>>   
+>>   	if (!tmp || !cs->partition_root_state)
+>>   		goto update_tasks;
+>>   
+>> -	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
+>> -				       (cpumask_empty(&new_cpus) &&
+>> -					partition_is_populated(cs, NULL)))) {
+>> -		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+>> -				  tmp);
+>> -		compute_effective_cpumask(&new_cpus, cs, parent);
+>> +	/*
+>> +	 * Compute effective_cpus for valid partition root, may invalidate
+>> +	 * child partition roots if necessary.
+>> +	 */
+>> +	if (is_remote_partition(cs)) {
+>> +		if (cpumask_empty(subpartitions_cpus) ||
+>> +		    (cpumask_empty(&new_cpus) &&
+>> +		     partition_is_populated(cs, NULL))) {
+>> +			partition_disable(cs, -cs->partition_root_state,
+>> +					  PERR_HOTPLUG, tmp);
+>> +			compute_effective_cpumask(&new_cpus, cs, parent);
+>> +		}
+>> +		goto update_tasks;
+>>   	}
+>>   
+>>   	/*
+>> -	 * Force the partition to become invalid if either one of
+>> -	 * the following conditions hold:
+>> -	 * 1) empty effective cpus but not valid empty partition.
+>> -	 * 2) parent is invalid or doesn't grant any cpus to child
+>> -	 *    partitions.
+>> -	 * 3) subpartitions_cpus is empty.
+>> +	 * The subpartitions_cpus may be cleared if no CPUs remain available for
+>> +	 * the top_cpuset. In this case, disable the local partition directly.
+>> +	 * Otherwise, local_partition_update() will handle the automatic
+>> +	 * transition between valid and invalid partition states.
+>>   	 */
+>> -	if (is_local_partition(cs) &&
+>> -	    (!is_partition_valid(parent) ||
+>> -	     tasks_nocpu_error(parent, cs, &new_cpus) ||
+>> -	     cpumask_empty(subpartitions_cpus)))
+>> -		partcmd = partcmd_invalidate;
+>> +	if (is_local_partition(cs) && cpumask_empty(subpartitions_cpus))
+>> +		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+>> +				  tmp);
+>>   	/*
+>> -	 * On the other hand, an invalid partition root may be transitioned
+>> -	 * back to a regular one if its effective xcpus has an active CPU.
+>> +	 * Only try to revive an invalid partition if it has an active CPU,
+>> +	 * or it may take back CPUs that other partitions need when top_cpuset
+>> +	 * has just run out of non-partition CPUs.
+>>   	 */
+>> -	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
+>> -		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
+>> -		partcmd = partcmd_update;
+>> +	else if (is_partition_valid(cs) ||
+>> +		 cpumask_intersects(user_xcpus(cs), cpu_active_mask))
+>> +		local_partition_update(cs, tmp);
+>>   
+>> -	if (partcmd >= 0) {
+>> -		update_parent_effective_cpumask(cs, partcmd, NULL, tmp);
+>> -		if (is_partition_valid(cs) || (partcmd == partcmd_invalidate)) {
+>> -			compute_effective_cpumask(&new_cpus, cs, parent);
+>> -			cpuset_force_rebuild();
+>> -		}
+>> -	}
+>> +	/*
+>> +	 * Recompute effective CPU mask after partition state update:
+>> +	 * - For valid partitions: calculate partition-specific effective CPUs
+>> +	 * - For invalid partitions: compute member effective CPU mask
+>> +	 */
+>> +	compute_effective_cpumask(&new_cpus, cs, parent);
+>>   
+>>   update_tasks:
+>> -	cpus_updated = !cpumask_equal(&new_cpus, cs->effective_cpus);
+>> +	cpus_updated = !cpumask_equal(&new_cpus, &old_cpus);
+>>   	mems_updated = !nodes_equal(new_mems, cs->effective_mems);
+>>   	if (!cpus_updated && !mems_updated)
+>>   		goto unlock;	/* Hotplug doesn't affect this cpuset */
+> 
+
+-- 
+Best regards
+Ridong
+
