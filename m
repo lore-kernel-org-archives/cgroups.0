@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618745;
-	b=F+MCeetoTcO8x6COGpVB7kndaMyP5Lnvu3ybaIxltfP9PEeet1zQ9gQ9ONIS6OFJAxvf
-	 E1ZZc2Vvl/NSyOCTHuVPD8Xdt2HlpskqzxGs94db/2TF/vHTYaF/cAGxZaX94eeEAmkJr
-	 /qk1rA7KNpm2YnmpFrUvRWA/jCwfQfZJpCLluW+4IPHYUWiV1R4HIGVmSfaXeDz8iauN0
-	 z5pZc9eT6ZNPm7mmdv/sHwkiH4pWKdbNkxqyB6b/hLaxnjAHOIy8ZhMfCC91efKMV2CP6
-	 khXuUmYzcMwtGoPjUHYIyz065quSfxBXfPx1a5pJuGrsBykRSSlkV03GcLDNyyaMVww==
+	t=1796624229;
+	b=C6gZ8i9LB19SoAH/6WrLm+9kcqhyBFu5j96lY2Kvdi6+AX5//hFmc+eiE7wAizck32CW
+	 0tVlQcsO7gOpAkxF3o0+lrMmc+61D0vPzqRgVEswOZVZDYxgMvcWCqjUOgY+USvgBRSlh
+	 Z7QMQ1kEISILGBcJiRgWiL5TVwXZ6HEOGges0ejE6J9BZzrLu9iKlC2opWKtIOBqanzBY
+	 lEkvw3dxRUqlrBJE1inY6QrJbKsqngYmhyExzQEvj/nnNnFCN3id44698JL8WKj87qw/z
+	 H1qrI3kbBBkEtckBNXHFM/oCoNNV0r41bAi4ZqmPzlrKLJuqdQ5hJucREDYHvLZHCPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618745;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=M8i0QvPJb7K5O4AQHs4X5L+0gVKdVqUW34svAuqS0qU=;
-	b=cEGSsI3bo0Lxp0ZVJ1cUBTOCt7jhNvEPu0GgVHSN8FA5exTJiMO6bA3JKKNzZWR9/0sc
-	 3GIiBt5ARf8LVlGmd1gJo10bAiJK4hNKpHDrcKpKgHv0dDo7jqEKntA9MfOLUDjK3YxzR
-	 36LPj0t0ks5B6ChI6Cr/9+cG2mQeVP+fPldoazTSKdCLsrxbzjul/jTXk3wvvOrO29ofB
-	 M8n11Oz9CKd30UEWuO6MEfQxBC2CS0nX92fYiBpcvYFmdsFgYzZc8nEzVVY8FTXKfuErL
-	 2DhrwO4GFYGyBmBNqQJjTdv7dI1mr0zyB6KC9SFkL9pxAqQ44mJT0+p7vwMjMF5miEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624229;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:X-Lms-Return-Path:
+	 Content-Type:To:Subject:Mime-Version:Content-Transfer-Encoding:
+	 X-Mailer:Cc:Date:From:X-Original-From;
+	bh=mp1pgD+smo8XZOfZdEVu558N91srfcqk9RmZkeIMTp4=;
+	b=UI3053Ms7aJuvest0WhMja477vGntw/D6B97pPfSppJ00aKR0t2Qpr81XdQ6sm8ritw+
+	 dLGONfSocXMUqOfwHgZxW09016+QJEkmRwaMM61NHqcM+Gd0F2/NAPVYgzWoYKKGZUW3W
+	 UgVd9gGZmBhBKCueFHkz+kREaYc6xOC5aRXq/zAi4yKT/xIXDau9vckytNOfz6r7RoHR/
+	 0IIh097wiXvcXcKd5vqP/Si+w4JVo9HqzBIEYLLnlmBJ8BEcfUq50Eb7LEPWwgbtkx9JS
+	 +Yig1L5R43rkyy3GvQDxHO7KiNnan7Jrt0pPZDG2XZXGeqO6iMASOCDAleDxg0vhW5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XeTQ1o1i;
-	arc=none smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=p1nDpgGQ;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C348606A31F
-	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 04:45:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C348606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B68606A321
+	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 06:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07B68606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XeTQ1o1i
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67be1e468a8so1796436d50.0
-        for <cgroups@vger.kernel.org>; Sun, 06 Dec 2026 20:45:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796618744; x=1797223544; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=M8i0QvPJb7K5O4AQHs4X5L+0gVKdVqUW34svAuqS0qU=;
-        b=XeTQ1o1i3FMLUASNhdQzJzRvXztcQ+89KJ5vzimEGMq/seh8sYFPXPhIz9mWiAtskC
-         z8BLTOMqZ0QCuvGOi/bIE8QBaIy9HE53ecXNxjdzSYabmjLXWRYiTReEMAKM0ZUc9+HJ
-         BCgAUY0rwKWpQzaULI9O2ERr+IzNU0A5k47pU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618744; x=1797223544;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M8i0QvPJb7K5O4AQHs4X5L+0gVKdVqUW34svAuqS0qU=;
-        b=AYolIzyz61lBQBdI6DTbM/iBpOOcqYb7hiYmX5bmUVhN2S5hQhIoOL14jewV76cB4S
-         5Vi4E0G+/kHiEk2YT+3P1EK9FE/yv8+daVyQKT3QzQFOe2Rg1r9DKGQiWIR5GOdUi0+c
-         YgJjesegjigIWg0q/Osv4Cw+oxVV+2+u7F9sBkJTzEGWpp7WxnfQ//qlmq+pXlU2NuYK
-         0cQ7V1rgjCOAG+alp/IJ9JMfnu81K0vEtXDBp83eyrdFHkr7nORg5uSalTJYaI2qcbPl
-         WhI/wYDdzNeHYea+dw8MA6HE4+FH3JOhffcmKk9nNf2kNlGzKkqi9xEiyAFm/DfTiHhF
-         cPpw==
-X-Forwarded-Encrypted: i=1; AL+hErFr+1KV+5C+p7XiyDeN5XICfSJUxXIEHghLGRI6w9wq85bzGahZ4xf8sdn099kxJNgbr7Z5le5j@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdrZ/XAlt3p55zop6+h7BbdNduqWUeEQv4O/oAIW7O0mJMfFDY
-	7w2ZymT7lSIbzhBvd929qNV6uYlemvRRaD+i5hMyro7owAC3qzl+owbRCJAugfZudfc=
-X-Gm-Gg: AZFdTZeulc4qvA6RlYZch0WgRLCYKYyG8CKnVA5Wqoej4JKhZ6ZvYY6ktzMJwzKwvvU
-	ZzYDKkr5VE6GmwHXRp3v8o44KbiOPXBd54wi2Rm9SeVE+k0r78H5LZEZggH1kOodLTB6soS/k8v
-	DcFCR6by1iHoJK/k2U6Qf+49VhO7YBUtuI5l9T+IWGC58fIZXa7tR/qyO8RlAkjalEADNavvHSi
-	F2bU7uIjMAG7SdOx+1Jcp56Pr2AVK52QrmNL41MQyIwvVoT3eH871umx4DIoIjljmg8lfuFn/g3
-	Z9AS7H+ujH0b5QV0G1QIa+XgbTn/VYGDt2IbUuMnRMPeHtnvGnCtSHD+o6d4N2BV46msynZJVYX
-	wYZBdQnd2OiTshSH2RP8pxUTuIEgVg920HQRrkzZB86N5VvVOie0gGxogrKLZ+8ZgKM3SFWd9O2
-	cFE/RJKzqE/mJCE9slEjfNlDCWV9Ti+No8rPqFTgba1H1n2at/vFfm1Cpm9LuBscWkalfb1XQRg
-	bWbECU1ASIkoAr9OIkVeMwwoJ4dk/X9fv4Ac1qprpJ//jM1BtT71qHnxsHWL2g8VDM1m/9m7cQN
-	mYP54lM7TRiLXfUxvY5lsIQiixJoQL2TUfp2vpPODO09CxfTkQ3gC9Z2Q1tO3uV7YPIxldvhqrv
-	FSBWwGnrp28kFfVjtZJiFync41ZUWR3jOCrZFHFlt2SqJnsZAyW+p4Eqzvbd7f5zBrQs0vGIxCE
-	t7ell6M6tgKRgLfUOJ73U7sGvPuR6gn/ZJ101miY0PS10fO7Rp5Jdbn6lGLWr4VsYbhRI1QQR/f
-	UC+WsB8AvqRlyCf8iTPRmA=
-X-Received: by 2002:a05:690e:a42:b0:67e:ca9a:1f93 with SMTP id 956f58d0204a3-67f6ec63800mr4286626d50.41.1796618744365;
-        Sun, 06 Dec 2026 20:45:44 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c08479asm4288260d50.8.2026.12.06.20.45.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:45:43 -0800 (PST)
-Date: Sun, 06 Dec 2026 20:45:41 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com,
-	linux-mm@kvack.org, cgroups@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
-	when MGLRU is turned off
-In-Reply-To: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
-References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
-Message-ID: <axY59QWm-COPkVam@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=p1nDpgGQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796624223; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=mp1pgD+smo8XZOfZdEVu558N91srfcqk9RmZkeIMTp4=;
+ b=p1nDpgGQy5J9+MjW1g6ZQUh3SVWSOuwuOAq2n6I7iGsvsdvl5zPKQblOr6tfjs63t5iqei
+ lHBiWYBAUpgFTiv9LODT5S4rYcVaigJNMTZYq7dXSxjEq6HaqoN3ctDRKV8Z/MJYChiN+P
+ TwMdHIaTmb1qmBEzxlXwvQSC4xtT2JUk6Qgdkr0SrumgoER9jcmHc3EmzcezjoCI+kcDuq
+ CwL4B6zjJIIgOzTM24e0aW1TZXBDUL3J0qMaT4e/wSdigFepaNbJa17OQiXuDN3c8nqtWx
+ TbgrlQoGJZmVLyl0TVnLiV6OMNQilfAovHF5kCc7HRWROVW03oeq2qjm07OLBA==
+Message-Id: <cover.1796614246.git.changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b164f5d+4ed75a+vger.kernel.org+changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
+	"Josef Bacik" <josef@toxicpanda.com>
+Subject: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -107,19 +57,99 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.39.5
+Cc: <linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>, 
+	"Fengnan Chang" <changfengnan@bytedance.com>
+Date: Mon,  7 Dec 2026 06:16:43 +0000
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
 
-Hi Harry,
+Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
+BLK_CGROUP=y is on in every MEMCG=y build with BLOCK=y.  As reported
+earlier (see Link below), that costs IOPS on single-core io_uring 4K
+random reads: in the tests below, v7.4-rc4 with that commit reverted and
+BLK_CGROUP=n gets 2.3-13.6% more IOPS than v7.4-rc4.  This series
+reduces that cost.
 
-Thanks, I see the warning in lru_gen_exit_memcg() and the skewed nr_pages
-left behind on the parent and have verified that this fixes both.
+Patch 1 lets bio_associate_blkg() find and reference an existing blkg
+inside a single RCU read section.  Patch 2 sets the blkg lookup hint
+when the I/O path creates a blkg, so the radix tree walk is skipped; the
+hint still covers only one disk per cgroup.  Patch 3 checks bio/request
+adjacency before the more expensive blk_rq_merge_ok(); it touches only
+block/blk-merge.c and doesn't depend on the other patches.
 
-As such feel free to add:
+Test setup: 2x Xeon 8457C, PREEMPT_RCU, t/io_uring 4K random reads
+pinned to one CPU, raw NVMe block device (polled QD512 and IRQ QD128),
+and polled QD512 on ext4 and xfs files, from the root cgroup and from a
+non-root cgroup (blkio on v1, io controller enabled on v2).  All kernels
+were built with the same compiler (gcc 8.3): v7.4-rc4, rc4 plus patch 1,
+1-2 and 1-3, and rc4 with that commit reverted and BLK_CGROUP=n, without
+and with patch 3.  Each comparison uses two boots of each kernel
+(forward and reverse kernel order), with 3 runs per case per boot.  The
+averages of the two boots are mostly within 0.5% of each other (at most
+2.1% apart).  Instructions per I/O were taken with perf stat on the test
+CPU.  The per-patch numbers in the patches are each against the previous
+kernel.
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
+Whole series, IOPS change against v7.4-rc4:
 
-Chris
+                      non-root cgroup      root cgroup
+                       v1       v2         v1       v2
+  raw bdev, polled  +10.9%   +10.6%      +5.0%    +4.7%
+  raw bdev, IRQ      +6.6%    +5.1%      +3.6%    +3.0%
+  ext4, polled       +7.9%    +7.6%      +3.3%    +2.8%
+  xfs, polled        +6.0%    +6.2%      +3.5%    +3.9%
+
+Patch 3 isn't specific to BLK_CGROUP, so to see what BLK_CGROUP=y still
+costs, this compares the series against v7.4-rc4 with that commit
+reverted, BLK_CGROUP=n and patch 3 applied:
+
+                      non-root cgroup      root cgroup
+                       v1       v2         v1       v2
+  raw bdev, polled   -1.1%    -2.5%      -1.4%    -1.0%
+  raw bdev, IRQ      -2.6%    -4.1%      -2.8%    -2.3%
+  ext4, polled       -2.9%    -1.2%      -2.8%    -0.2%
+  xfs, polled        -2.8%    -3.4%      -1.5%    -1.2%
+
+On BLK_CGROUP=n, patch 3 alone gives 1.5-1.8% on raw bdev IRQ, 0.6-1.3%
+on ext4 and about 2% on xfs; raw bdev polled doesn't change measurably.
+
+The v1 ext4 numbers are less certain than the rest.  When the kernel
+with the whole series was tested again, its v1 ext4 IOPS were 2.4% lower
+at the same number of instructions per I/O, and I don't know why.  The
+table against v7.4-rc4 and the numbers in patch 3 have the higher
+result, the table against BLK_CGROUP=n has the lower one.  With the
+lower one, patch 3 would gain only 0.1-0.3% on v1 ext4 instead of
+2.6-2.7%.
+
+Step by step, raw bdev polled against BLK_CGROUP=n without patch 3:
+
+                      non-root cgroup      root cgroup
+                       v1       v2         v1       v2
+  v7.4-rc4          -11.1%   -12.0%      -6.5%    -6.6%
+  patches 1-2        -4.9%    -5.8%      -4.9%    -4.6%
+  patches 1-3        -1.4%    -2.7%      -1.9%    -2.2%
+
+What is left in a non-root cgroup on v2 is spread over several places.
+In the raw bdev polled profile, finding the css and the blkg takes about
+2.0% of the cycles, the io controller's per-bio iostat update about 1.3%,
+and rcu_read_lock()/rcu_read_unlock() about 1.2% more than with
+BLK_CGROUP=n.
+
+Link: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@bytedance.com
+
+Fengnan Chang (3):
+  blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+  blk-cgroup: set the blkg lookup hint when the I/O path creates a blkg
+  block: check request adjacency before blk_rq_merge_ok()
+
+ block/blk-cgroup.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
+ block/blk-merge.c  | 11 +++++++++--
+ 2 files changed, 54 insertions(+), 3 deletions(-)
+
+-- 
+2.39.5
