@@ -1,115 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653194;
-	b=UNZpn2lIn6fcup0J86wbVZY9IDUEykmQZtrYtoG/SCZs8aGBcfSho5bNhDnwUFDyqRVO
-	 MPn+bPibOuD6kHDcK4S9kU+3X714uB97yroVs2uzZMMJQeLX+lA5r7rO845UprXRjLys4
-	 /ZqGpkduvuyQ0+m7aPnluQFvn2ndTZXV3EK4FzudXJK05otyJI2bSO1ohgOcoDe3EAhbq
-	 /bax+067fPrHZzmFnYwgvOZTO8nON+cOhFeYiuE+neCNz4cvToR4FpsFxrHF/Qk9eiAYT
-	 0a/wbsrwkjwR35qyRdTDq86lNdpDhj60e4Q81zMsDtoUc8qnRueGVSnwV3AK6N6dclQ==
+	t=1796654644;
+	b=HxWhDTv0k54BfhS3VSI8SR5jdRE0oNmHL/jIfLn6ozW1ZgE6cc3e+QLK5btAeuZDLZhS
+	 Ugj+eeN2AW7kbWJumDAS1vyzqEW+BEQObEmGDnURnZ+ZxQXXMBXHUJW4nrwnzhUs06TpH
+	 jSG/FBqf2JHGmLvUZ7YqosgbmB/ru4oK/Di6fYNsHWQ/ZZWgyDBtp6X6sfdDQT7OEc1gm
+	 lziYaYSKvMMe6dM2OY0soyUWvYNhYBRVFlqbK/WefKbkXkScXh34ku2ixKufTmebzvyBh
+	 TbxaVewUq5t+bxR7/3oUMvvt2tp7XfZiWkc9X7TwQ8WnSwJyWjoRb5P9nhv0JNYvedA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653194;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654644;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eo0A8efpB5AMcT0Dc929pjYdCB4sQDDAHRCaC7+vqV0=;
-	b=Xh2TjVbQ3TUikrAarIXfl1nk3ZECqYEuWjoDYZzwKuVblp7QKPOyop/Jfkm8XoQjAMyN
-	 dTiQVGJ6spRbO1YYEmLuJ+4rO3HHaEYBZ8WvctGkiapvpACURss416yOkA5p/nYMQbfBC
-	 WR0w8qc+t5kr5HWzoUWxd177ilFuYIN1jOLW6kTv/T2uTyB3OBEUui//3A07Ooh+2Humr
-	 xj0jWgNNroB+KDJ4cgRhgLIe/+3vZG4di5+MwH+kpdEvJMxZSrjZyDpKwWeuSw4Js5rkC
-	 Oc5DoCDRiJul+VfQzSZIXknLaSA8gCO2cg2Kohn56byZri1YthrPky1n/XugYYVhMfg==
+	bh=bDzpw0fDC0EYKP87h7APNZuGxIuvVHdPTCUfM9wOouU=;
+	b=Jgn3bOYTkYNJU0uW4aP6zLCVxhJDGCryo4KIcHhVqeLsVRsqzrTiNJgwidxj04Ay2F8A
+	 WmMEWkP4QlBGgZSDVv/YPb2xPScv9Ry20p9Mc583keAddlRu8yQ1r0sm56u16COlOCaYw
+	 sVz+akDHYs49LJ7Y9LFolqeDiJllhH3tKc7fUOcPk6Wl4WBn1W85/i67Cc+ArX8lBFX3K
+	 8n+/IvQHcOG829pGEctpYz26MzpNaBgsLlWlHWCGHb0s9K8GUSgGk9vyl2uN59IyznPZt
+	 6P/84kRAQAOmU6i0HDNGy4TnIdi6VOnW7B3jpEg8gOnoYsLMSfEA+15wyroFQLFsxjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deDeLWvG;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PULe4+NN;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492CF606A6B3
-	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 14:19:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 492CF606A6B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47535606A31F;
+	Mon,  7 Dec 2026 14:44:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47535606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deDeLWvG
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-57e49de1d8bso1736630b6e.2
-        for <cgroups@vger.kernel.org>; Mon, 07 Dec 2026 06:19:54 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PULe4+NN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796653193; x=1797257993; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eo0A8efpB5AMcT0Dc929pjYdCB4sQDDAHRCaC7+vqV0=;
-        b=deDeLWvGKjmzjkvSqVJ5b1Mzxvm1yEwkEyPhNEaeHfsud5wpGXztGaj714LVOBJURG
-         xMVoP9E5AU9tDIQZioK+KomA9JWKaGNV2SrZBryyPj4jyzUE6iZE67KM6v0g3Ng//b5V
-         bkQTJlqmhV/DOp7RQvfoxgyryhGN36heUfHPCRtSMMgZFZz2/kGxULIWYwBZ+1JmB9fu
-         g2kAmjXnN44/KEWDLd11gWeYIlarePW+6WYvCeds7OsdgBEX4+9NAxPYCup86bGUk9KY
-         tqxDJ3UHD0sT7u5zzVmym0naTKKGnVfq+765Y0pUVD7Y2Lpog9aGXX7BXG7aNOddMwk3
-         bwiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653193; x=1797257993;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eo0A8efpB5AMcT0Dc929pjYdCB4sQDDAHRCaC7+vqV0=;
-        b=vavRkFQHeRnPJ8+GbalN8o5k3DEr7IvOx7JN6FzzoD+F8NKkLksK7gZYs+xQ/nkY5J
-         LN9hkErjju+3zYm4LUmR7KlC4o+TH5PCQDuEloraNkYmBl0YbSQ2yLd+06UzJEsx8JTk
-         QKQBGFaZM46bCB4KgkJlWGvUy4L1DivjH02EzCkaC9y0M2j+UlzsmCL+Tp2/sSVKpq/J
-         PXvslJlrTuP5iC0ONMGWjjt+3xEBf35vybpexFc6QBqbvpLfEE3ZfxQ5PxPt4pSlOBCJ
-         UtYGtssWQvgSiZBsC9iiz+WRpjsEjXY4b4pZ23rFeMtHVIaTCllZCkOxOZ7JO8SRbCDT
-         pH9g==
-X-Forwarded-Encrypted: i=1; AL+hErE1GkSEOZfjxI5ebL7jqm8YGqRm5zcH73rcCvrHxqpw5+rhloBKMPon/mVMntGndqZRbFXmhMt0@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4dKTBB4+wnv2J60exra1fuDCC9Ll4JA2kZBxVALtbNjk1HlxF
-	tQFhnFWy7lJug/fhODfJobAf/4VbyIbn8E43U2H0XLr7mAZoXXe6w60H
-X-Gm-Gg: AZFdTZfllDUrQcxd4AZ9Y1u+wJWNZUXk5R7l9YhQU0utmlA3Kw+SxPNGPSVu8+FLTMd
-	wICuyDYXHJNZMrerW34KELsj6AF5oAKkMy7eBVef1WYv73umCg0OIFSv+x48Y2EpuHa15rzjRem
-	2bri4FEsZ3hCkRPQwOF5eiHgQwzWReAL40uGkU5+CfahFe9cziG4IjQeIJyJPORIMY+5WCZf5dw
-	WwQ28fnku06JKdmcRTEDdyD7o0zY7uWchP0OO+O704NPX1B66idXNgkotpp4087YSQJkS7ZHdqG
-	5o9vHTBuleMlm7gYso78D3cTtTowmctr+j6o8AVNpQ4qbvvI33ag4w4AMarCQ1sa+l9nf9RNqeL
-	aOSunL6arjXvj9WhatlvEJO+B3v7xoX6neznwFo9YtCYn19cmKOup3WJrFDF6c5+hfdb8VhjzUA
-	RjVGNBYKtLutSS8xmQQwA18NSUMcw7OWICXzNY7d2S1LnKpEg7OSVydwcUlDoupd5tFUaSI/jI0
-	CKVhYwatnlYWE+0KXHuhl1/l78aPIsKxGHpYY5HexYA4fulvMQfBywEhSMDCei9sq1Bz9wm8UnU
-	Qzz/iSymdDvqxEaJ9dYCmpj3fIQpoqh/GuH4ZtaF9l5SuwIvjBnzSyLI2P9w
-X-Received: by 2002:a05:6808:50a7:b0:4dd:18c7:544d with SMTP id 5614622812f47-57f207123bemr10263680b6e.31.1796653193228;
-        Mon, 07 Dec 2026 06:19:53 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5d::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f4316d6sm7886083b6e.2.2026.12.07.06.19.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:19:52 -0800 (PST)
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Michal Hocko <mhocko@kernel.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Harry Yoo <harry@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Maarten Lankhorst <dev@lankhorst.se>,
-	Maxime Ripard <mripard@kernel.org>,
-	Natalie Vock <nat@pixelcluster.dev>,
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=bDzpw0fDC0EYKP87h7APNZuGxIuvVHdPTCUfM9wOouU=;
+  b=PULe4+NNI4traoubKpahK+IY3dIH3iIKd2QniNxZBVHfxM5dO6RIDaL4
+   lMrYNBLnOfZtD47LFmBarE03Gww9JJLDLzOSsiNY7Qlau00ostEa20aL1
+   MMwUY4ILlPh7FzqfYwu+YIGVYgSMB1vj/9DSBGZR5QEy+aMk5oLaaZoj9
+   o=;
+X-CSE-ConnectionGUID: cGPp2uO4TNm5f86Tegn+Yw==
+X-CSE-MsgGUID: tGofpKYHQaaW7+EumX8LRg==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,84,1794870000"; 
+   d="scan'208";a="309302843"
+Received: from nr-lil-536.grid5000.fr (HELO gros-12.nancy.grid5000.fr) ([194.254.60.35])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:43:54 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: mumumu0722@gmail.com,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Waiman Long <longman@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
 	Tejun Heo <tj@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Balbir Singh <balbirs@nvidia.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Gabriele Monaco <gmonaco@redhat.com>,
 	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
-Subject: [PATCH v9 RESEND 7/7] mm/memcontrol: restrict memory stock to leaf cgroups on v2
-Date: Mon,  7 Dec 2026 06:19:40 -0800
-Message-ID: <20261207141943.3506310-8-joshua.hahnjy@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
-References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
+	cgroups@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: RT/DL tasks in isolated cpuset partitions
+Date: Mon,  7 Dec 2026 15:43:47 +0100
+Message-Id: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -121,88 +77,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In the old memcg_stock world, non-leaf cgroups in cgroup v2 usually did
-not get directly charged, since new processes can only live in leaf
-cgroups. This meant that stocking was usuaully only for leaf cgroups.
+Hello,
 
-In the new page_counter_stock world, stock belongs to each page_counter.
-To prevent unused stock from accumulating in non-leaf cgroups, prevent
-stock refills on cgroups once they have children, and schedule drains on
-non-isolated CPUs that stock the parent.
+While testing RT and deadline tasks with cgroup v2 cpuset partitions, I
+noticed two things about isolated partitions and wanted to check my
+understanding of how they work.
 
-CPUs that are not drained because they are isolated or because there was
-a race with a refill may keep a stale slot for the parent. This is OK,
-since the slot is never consumed or refilled, and will eventually get
-drained like any other stale stock through stock eviction or draining.
+First, with deadline admission control enabled, no deadline task can be
+created in an isolated partition once there are two isolated partitions
+(or an isolated partition and isolcpus=). All the isolated CPUs are
+attached to def_root_domain, and __sched_setscheduler() requires the
+affinity of a deadline task to cover the whole root domain. Since a task
+in an isolated partition can only have the CPUs of its own partition in
+its affinity, sched_setattr() fails. For example, with partitions A {1}
+and B {3} both isolated, a deadline task can be created in neither A nor B,
+while it works in both if B is changed to a "root" partition. A user
+reported the same affinity issue with isolcpus= and a smaller cpuset [1].
 
-One behavioral change is that processes that do charge directly to
-interior cgroups now do not stock. Reparented objcgs or swap-in
-charges used to refill and leave stock in non-leaf cgroups, but we drop
-this in favor of not stranding unusable charges in parent cgroups.
+I am not sure if this is intended. Perhaps, it may be a side effect of all
+the isolated CPUs sharing def_root_domain. One possible solution would be two
+have a separate root domain for each isolated partition, although I am not
+planning to work on this right now.
 
-Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Second, the cgroup-v2 documentation describes isolated partitions as
+"without any load balancing from the scheduler". I saw RT tasks move
+between CPUs in an isolated partition. My understanding is that the
+documentation is referring to sched-domain load balancing for a
+fair-task, and that RT and deadline tasks can move within the partition
+via push/pull if their affinity allows it. Is my understanding
+correct? 
+
+It might be worth clarifying these points in the documentation? I have
+included a draft patch below and would appreciate any feedback.
+
+[1] https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
+
+Thank you,
+Keisuke
+
+-- >8 --
+Subject: [PATCH] docs: Clarify RT/DL behavior with isolated cpuset partitions
+
+The cgroup-v2 document says that the CPUs in an isolated partition are
+without any load balancing from the scheduler. However, this is only
+true for fair tasks; RT tasks are still moved among the CPUs of the
+partition.
+
+The deadline document suggests using a restricted root domain to pin a
+deadline task, but does not mention that isolated partitions cannot be
+used for it. All the isolated CPUs belong to def_root_domain, so the
+affinity of a deadline task needs to include all of them. With two
+isolated partitions, no deadline task can be created in them.
+
+Update both documents.
+
+Link: https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 ---
- mm/memcontrol.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ Documentation/admin-guide/cgroup-v2.rst    | 10 ++++++----
+ Documentation/scheduler/sched-deadline.rst |  7 +++++++
+ 2 files changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index a9f32e31369d5..ac7f67b535446 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -2229,6 +2229,22 @@ static void schedule_stock_drain(struct page_counter_stock_pcp __percpu *stock,
- 		clear_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags);
- }
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 9e3c67b02ae2..2db3ba996821 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2767,10 +2767,12 @@ Cpuset Interface Files
+ 	determined by the value of its "cpuset.cpus.exclusive.effective".
  
-+static void mem_cgroup_disable_stock(struct mem_cgroup *memcg)
-+{
-+	struct page_counter_stock_pcp __percpu *stock;
-+	int cpu, curcpu;
-+
-+	stock = xchg(&memcg->memory.stock, NULL);
-+	if (!stock)
-+		return;
-+
-+	migrate_disable();
-+	curcpu = smp_processor_id();
-+	for_each_online_cpu(cpu)
-+		schedule_stock_drain(stock, &memcg->css, cpu, curcpu);
-+	migrate_enable();
-+}
-+
- /*
-  * Drains all per-CPU charge caches for given root_memcg resp. subtree
-  * of the hierarchy under it.
-@@ -4341,6 +4357,9 @@ static int mem_cgroup_css_online(struct cgroup_subsys_state *css)
- 	 */
- 	xa_store(&mem_cgroup_private_ids, memcg->private_id, memcg->private_id_objcg, GFP_KERNEL);
+ 	When set to "isolated", the CPUs in that partition will be in
+-	an isolated state without any load balancing from the scheduler
+-	and excluded from the unbound workqueues.  Tasks placed in such
+-	a partition with multiple CPUs should be carefully distributed
+-	and bound to each of the individual CPUs for optimal performance.
++	an isolated state without load balancing of fair tasks from the
++	scheduler and excluded from the unbound workqueues.  Real-time
++	tasks are still moved among the CPUs of the partition.  Tasks
++	placed in such a partition with multiple CPUs should be carefully
++	distributed and bound to each of the individual CPUs for optimal
++	performance.
  
-+	if (cgroup_subsys_on_dfl(memory_cgrp_subsys) && css->parent)
-+		mem_cgroup_disable_stock(parent_mem_cgroup(memcg));
-+
- 	return 0;
- free_objcg:
- 	for_each_node(nid) {
-@@ -4393,6 +4412,20 @@ static void mem_cgroup_css_offline(struct cgroup_subsys_state *css)
- 	drain_all_stock(memcg);
+ 	A partition root ("root" or "isolated") can be in one of the
+ 	two possible states - valid or invalid.  An invalid partition
+diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/scheduler/sched-deadline.rst
+index 9019b66f6a5b..493dbf6db5d2 100644
+--- a/Documentation/scheduler/sched-deadline.rst
++++ b/Documentation/scheduler/sched-deadline.rst
+@@ -722,6 +722,13 @@ Deadline Task Scheduling
+    echo $$ > deadline_group/cgroup.procs
+    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /dev/null
  
- 	mem_cgroup_private_id_kill(memcg);
++ To pin a deadline task to a CPU, do not use isolated partitions. Since all the
++ isolated CPUs belong to the same default root domain (def_root_domain), the
++ affinity of a deadline task needs to include all the isolated CPUs. In
++ addition, if two isolated partitions are created, no deadline task can be
++ created in them, because the affinity of a task in a partition cannot include
++ the CPUs of the other partition.
 +
-+	if (cgroup_subsys_on_dfl(memory_cgrp_subsys)) {
-+		struct mem_cgroup *parent = parent_mem_cgroup(memcg);
-+
-+		/*
-+		 * The parent's online_cnt counts itself and its children.
-+		 * Once the current css is offlined, a parent with an online_cnt
-+		 * of 2 will become a leaf again.
-+		 */
-+		if (parent && !css_is_dying(&parent->css) &&
-+		    atomic_read(&parent->css.online_cnt) == 2 &&
-+		    !mem_cgroup_is_root(parent))
-+			WRITE_ONCE(parent->memory.stock, &memory_stock);
-+	}
- }
+ 6. Future plans
+ ===============
  
- static void mem_cgroup_css_released(struct cgroup_subsys_state *css)
 -- 
-2.53.1-Meta
+2.34.1
 
