@@ -1,108 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670314;
-	b=F/FFKhkR8ofHYdMSfpHQxL/umflXDaKr/XiyueCBn+Wp1YylZNhBCosLzdrrZ60B8NZ9
-	 xUTmX5b/LS+sPjN6TN21QPo5/gD3t52goFc4NIpjxVDY6Nzs+5QmpdmgPfCu5Fqxq/6zr
-	 xUgbo/9b0PIjiilmroZeeOhWComqlBkrdCO98oih275LrervCCzd7MMKuEguJ01OeSglu
-	 S+/ADgUdP7DUFi2LVkzIpD97waLLmEydgb+4lPcgmxh3plAirshAgRfuBZb6el16cwsK+
-	 xO0YtKBQIi76EW3EmlCG0POsBI5+bHXvEfAFkolBmogSQN5ZLV56sdDhepICDhRcOdg==
+	t=1796677658;
+	b=eeTekRf0V1arqUGEq7clkTmhMXkwJM86RKWQyeiNPKjnyk8Mb20PO3wg4wMSvikNULqm
+	 ND1DwmOgOYst4whppQxHDpnpE6ueTaWNSudUDR+Hhv5xB3RSawuQtSk/vGwOpn+TPvn3M
+	 3Vv85Q+Sv8AturrEdCoL67j3at1YkCL+18ZWdJSunzmlGxbA35H1tfWmiOWAYnTOmR4Au
+	 ztrCMFnvNVJ5TKobDDuj0bm7SbxH6MHXv3jKM6VBuobUUiNx2vsC28ihNn4TEaPOfBJN5
+	 Q6r0lmEriHOkBczbvtNLUn7WxYTyL+33r4C6+wb2HUabdGis6PcSYecP7OsKkGnArrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670314;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=2WDi9urVgHWp8Udw8lz+63zMK/Q+qI+D8R91+NNgTmE=;
-	b=i8cxyLQ8Vl9ytmpTBmF020ESHVgZCWxLwNVjO9TH/buAIxrM7HNA834c693HjKuDX9Ph
-	 37T+fC9XhUmF/t6jV7S/QeQHnjRoIM2tsb6HMnzYrpT2N+NgzsydvP1JJQ4bPcvIYKaqg
-	 XOKbMU4LCjdQFWkaSQuS+Xj1iGeV9nGTmV0YeYI4H7ePV0mLYjxt2UjxTiUHkZyFWC9r+
-	 3oQG991pveQg0IppIgRAvdAl6W5Pvs/K4zvnjkiW0s3v1lbrSMdYV8pqEed378FORxgfK
-	 Ys1b3Bd6g4LZqEn8sR5/p+5eKsEznqSnisgh/J5hdENlE6GexSd2lo/lkcKh5dv213Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677658;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=/8PClVscEcwOGvsUCjZAxwTiWvq07uALA/YeQWfYP+o=;
+	b=2LwewBsV/LRwT1huI+syF1kjy1wMCQLscbRl78UNiNabzZ78tCGIuIwhf/yAAmjtj2ut
+	 DYKiMaY4s8eM2+4TQBML6ZgCwaPX4jZVIy01RJbrFEnPn6h8cTCiPc59megspU+f3LxlC
+	 anNkX5a4J1Ki9nS76sE4UgVe6TQHphKN65iEAkCVYzRGuIHXXij4+AfA/Nq81cUZzxrmc
+	 jRXNLLdSniESKv3aqkVYgTOHoMAMmpnyvDUDqIsJL+mxOr/GPmHb8nvchttrs+0A0tlgd
+	 D4EWCV3U0EARPAy7u5UB5Y5z+vF0vWYJhzmPeHOtmSZM6G8hC9xZQfgOGzRkfJLT/ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=raT8T+p3;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4Rei0v2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CE0606A68B
-	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 19:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75CE0606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0822E606A680;
+	Mon,  7 Dec 2026 21:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=raT8T+p3
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b502b9b702so36646787b3.3
-        for <cgroups@vger.kernel.org>; Mon, 07 Dec 2026 11:05:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796670313; x=1797275113; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2WDi9urVgHWp8Udw8lz+63zMK/Q+qI+D8R91+NNgTmE=;
-        b=raT8T+p36OxjPZDy2P07EP6cGUktT3i76EcA5haXs4wfHPwdjOvJOxp9tSrzwA5orH
-         JbLpvHVo4Q7zbT5j1IBaMIYKM30+5q/2yYcjfVSIDD+xyIZ7iS+53XiqxUhnNlhUDcWX
-         mp4sKK/4e/upqz8pcNaeRiwe8ykMk08Yg6pQU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670313; x=1797275113;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2WDi9urVgHWp8Udw8lz+63zMK/Q+qI+D8R91+NNgTmE=;
-        b=z+2dLYM4nILaYQrka8fHlwTi9y4cww5muO9vpOOjHnjOiKAxb1pEsmozcu5wb+Sx2e
-         GOXr+UDjhC8KXQPE4OOyMYqgSVLt9Fw55rmDc1RXNavbpqkzBmPGVqpMU/7STAmdHj1x
-         4NbBQ+GrNqOQJTln0T5sUw70NQBN0C9mPDcdxvmaSpfVoRQ9FR3Bs43LnHkUyZ6IMkzc
-         sE6v9o/Q14SzdDPVdA8onSX5AesTmiLbTmQprKVycvi/Kk72a20cf0wPkuZJXj7R2+0h
-         HrfYVmTU9zmM4GKaBJBq4h1XND4caZz8vX04wVQtDTdynJgPoxKAdlW0UN25HThcWyYN
-         xa9Q==
-X-Forwarded-Encrypted: i=1; AL+hErH/9KTB/7bqwxXwQxD1ccKJKociyUJ8kwzYu/80+6X7bpYcKTSrHQtT7SaU/aWWEFRFZxTzxZob@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZ6cj+chhWamvrzCIgiG6ra7wyb1KUeYC0I2vs7zzxthYCOkIT
-	j24dh2LjUbsRPY4sp6suVq1zlKd08y1P9Gznrt7Bv0c2/4+akpIbVkwizHmUoM2p8Ps=
-X-Gm-Gg: AZFdTZdv8lJzhf6bCcxQt9m/iwR7UuaT73p6/oKIIhcQeUNcpEMm4upqfQBVYYhMu3/
-	JrtQGWEtF18YbIVrkF+at16XLQtxC/XTWYVJxfNcPx0muj1No6N0dBY+26Drt6GM0bpAInczT+W
-	eegGO560XpbV6a7+WZ5z3TbzzZGNo3ELFCYPrpxxmlVZQM1ryEX3s52i9tnrrMBZXiTjbGdUMY4
-	sYJFR5kWOgSrlAMqCPTO974RJyh/AOaR//hYC8PTHwkrYzoXaUmH8b36TZZKCpAOEbrIAZKrCI5
-	6rKxvzDJlOQ1Iruiob62p5CrifW7VLasbcu+GLXcoTOgPaDVLNDwqBrjOtrD4yzs8PpenIQ3ewO
-	KLaG05RyYH9X5puUAX6ZdOL6dlFL5VVe05yTleRICXohiG1aXJzl0cnvXecVqZ+eJdHxiTFgFPu
-	6FzzqTMnPZQHEDi5Z/8Nr2rPXEXzyOT3yqCY9PJ0UO/iKjP3Ui74wVPmbQC8BKzAaT6k/Hk36vV
-	TRWvHnlEQim0Vihb+odEpiV9u3jrjSM3Uf1sl+Pzg1ZpK0H2g3+fC13LFi1ndKXn3WwprZRtA0n
-	rOXNUsmoXFw/vxkfI5Q9j3gaVKqHI69yZJhRR3cOrvhCr71fVwUxullMyCGXzY1WOFdbTN5jopi
-	cxd9frOObsPCU5uKqVM8qZgKHpZpOTW7XRcQpfbelxU3XNgtrIst/fg7SP6vC8ZI5G7BWE5XXZK
-	RMEmZjnsSuu8TdDDmGz38OKfbfrFl5SXqq3jtdowfAqSzfL8ziB6zW3SsisXDTei10KzjpPAkYo
-	ba4ml27g0gxVcSIcX8DIBM=
-X-Received: by 2002:a05:690e:c85:b0:67b:f3b8:aef2 with SMTP id 956f58d0204a3-67f72437888mr4369592d50.25.1796670313329;
-        Mon, 07 Dec 2026 11:05:13 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0779asm4651011d50.13.2026.12.07.11.05.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:05:12 -0800 (PST)
-Date: Mon, 07 Dec 2026 11:05:11 -0800
-Message-ID: <2788e8100836344fe8609e7b2934fdadeba496e2.1796670031.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796670031.git.chris@chrisdown.name>
-References: <cover.1796670031.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 4/4] memcg: charge kmem pages through the objcg stock
-To: Johannes Weiner <hannes@cmpxchg.org>,
-    Michal Hocko <mhocko@kernel.org>,
-    Roman Gushchin <roman.gushchin@linux.dev>,
-    Shakeel Butt <shakeel.butt@linux.dev>,
-    Andrew Morton <akpm@linux-foundation.org>
-Cc: Tejun Heo <tj@kernel.org>,
-    =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-    Muchun Song <muchun.song@linux.dev>,
-    Harry Yoo <harry@kernel.org>,
-    Shuah Khan <shuah@kernel.org>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    cgroups@vger.kernel.org,
-    linux-mm@kvack.org,
-    linux-kselftest@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Joshua Hahn <joshua.hahnjy@gmail.com>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    kernel-team@meta.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4Rei0v2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F198D1F00936;
+	Mon,  7 Dec 2026 21:07:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677657;
+	bh=/8PClVscEcwOGvsUCjZAxwTiWvq07uALA/YeQWfYP+o=;
+	h=From:Date:Subject:To:Cc;
+	b=G4Rei0v2YRQm9K3RvQLYbxScn8xNZhEcw47fMm0DBOOaXqlqoGT5UFcf7Felw3SnH
+	 foEw9+co/V9sEwmCvOhY7za15kFnydSlFnGdBWzKiH2b9OhJYoEaObEQPCtflyvBxG
+	 GjTvneiGfvz15tSWl/jKVF7pqtnGYJOEoS2XS11HDQX/65VUWccuU+KW1gijtmukhs
+	 kbnvWmtHtD30lQMkTKTO2OmJgk659j0I9WMirw1uIV750nOi1AQeyRqSWoFgXBGlEC
+	 3AkmOj/nGQblQgd6ZCkck+TKy4XgjTsG/BMgFx3dpgiTfyDw9wU+nb7LOcGVKabGEE
+	 gBE4dp7wPl6BA==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Date: Mon, 07 Dec 2026 21:07:25 +0000
+Subject: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -112,82 +53,273 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAwgF2sC/32OTQ6CMBCFr0Jmbc20EQRX3sOwaGGEKlAyLURDu
+ LsF9i6/N+9nFvDEljzckgWYZuutGyKoUwJVq4eGhK0jg0KVSYVX0TcdT4Jp1ExDEE/7EekFKSt
+ qk6Y5QgyOTFHeSx/Q96J14eDyOPrJvKgKW+1mb60Pjr/7C7PcQ//WZimkMJgXGlEXGZr7m3ig7
+ uy4gXJd1x96XO871AAAAA==
+X-Change-ID: 20261207-mglru-reparent-fix-540e69db5580
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+ stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+X-Mailer: b4 0.16.0
 
-On every call __memcg_kmem_charge_page() and
-__memcg_kmem_uncharge_page() need to inspect the objcg's memcg, take a
-reference on it, go through the charge stock, and update MEMCG_KMEM and
-the rstat bookkeeping that goes with it.
+When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+updates after memcg reparenting") made the MGLRU page table walker apply
+its deltas to the first non-dying memcg to make sure they are not lost
+on a child memcg whose memory might have been reparented already.
 
-Now that the objcg stock can hold whole pages, let's charge and uncharge
-a kmem page as an object of PAGE_SIZE << order bytes instead. That way a
-freed page leaves its charge in the stock for the next page to pick up
-without having to do any memcg lookups or twiddling.
+This implies that the parent of a dying memcg may have inconsistent
+lrugen->nr_pages[] until the child is reparented. The deltas are applied
+to the parent first, and then the child's folios and nr_pages[] are
+moved to the parent at memcg offlining, so the stats become consistent
+again.
 
-When more pages are allocated or freed in a row than the stock holds,
-the rest go to the memcg as before, except that the uncharges are now
-batched.
+However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+offlined while the child memcg waits for offlining with its deltas
+already applied to the parent, nr_pages[] stay inconsistent and will
+never recover. This also leads to inconsistent Active/Inactive LRU stats.
 
-Doing that then leaves obj_cgroup_uncharge_pages() having
-__refill_obj_stock() as its only caller. gcc then unhelpfully inlines it
-there, which made kmalloc() and kfree() pairs 1 to 2 ns slower, so let's
-also mark it noinline.
+This shows up as a warning in lru_gen_exit_memcg() when freeing the
+child (it triggers even when MGLRU is off) due to a non-zero value
+in lrugen->nr_pages[]:
 
-In the same setup as in the previous two patches, in ns per page:
+  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+  Workqueue: cgroup_free css_free_rwork_fn
+  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+  Call Trace:
+   <TASK>
+   mem_cgroup_css_free+0xc0/0x190
+   css_free_rwork_fn+0x121/0xfa0
+   process_one_work+0x98b/0x18b0
+   worker_thread+0x4e6/0xdb0
+   kthread+0x314/0x3f0
+   ret_from_fork+0x5dc/0x770
 
-                                       before  after  unaccounted
-    alloc_pages() and __free_pages()      117     78           60
-    16 pages allocated, then freed        110     72
-    256 pages allocated, then freed       109     97           58
+Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+__lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+the sizes. Move nr_pages[] during reparenting even when MGLRU is turned
+off at runtime.
 
-The 64K pipe test with one task also goes from 9686 to 10583 MiB/s with
-this patch.
+As pointed out by Sashiko [1], walk all zones (not just managed ones)
+during reparenting. This means __lru_gen_reparent_folios() will now go
+through all zones, but the reparenting path should not be frequent
+enough for that to matter in practice.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+Acked-by: Kairui Song <kasong@tencent.com>
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 ---
- mm/memcontrol.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+This was found while testing Kairui's MGLRU-FG v8 series. The series did
+not introduce the problem but patch 7 made it much easier to reproduce
+the problem as it exposes a new path (folio_mark_accessed()) to the race.
+---
+Changes in v2:
+- Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi Zheng)
+- Walk all zones instead of managed ones only when moving nr_pages[] (Sashiko)
+  - I was able to reproduce the issue (quite artificially by inserting
+    delays) without disabling MGLRU and confirmed it's fixed by this patch.
+- Collect tags (Chris Down, Kairui Song)
+- Link to v1: https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org
 
+To: David Hildenbrand <david@kernel.org>
+To: "Liam R. Howlett" <liam@infradead.org>
+To: Vlastimil Babka <vbabka@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Kairui Song <kasong@tencent.com>
+To: Barry Song <baohua@kernel.org>
+To: Qi Zheng <qi.zheng@linux.dev>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+To: Axel Rasmussen <axelrasmussen@google.com>
+To: Yuanchu Xie <yuanchu@google.com>
+To: Wei Xu <weixugc@google.com>
+To: Baoquan He <baoquan.he@linux.dev>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+To: Roman Gushchin <roman.gushchin@linux.dev>
+To: Muchun Song <muchun.song@linux.dev>
+To: Harry Yoo <harry@kernel.org>
+Cc: kernel-team@meta.com
+Cc: linux-mm@kvack.org
+Cc: cgroups@vger.kernel.org
+---
+ include/linux/mmzone.h |  6 ++++
+ mm/memcontrol.c        |  1 +
+ mm/vmscan.c            | 74 ++++++++++++++++++++++++++++++++++++--------------
+ 3 files changed, 61 insertions(+), 20 deletions(-)
+
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 72ffb2959c4f..81d751ce2466 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -680,6 +680,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+ bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
++void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+ 
+ #else /* !CONFIG_LRU_GEN */
+ 
+@@ -731,6 +732,11 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+ {
+ }
+ 
++static inline
++void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
++{
++}
++
+ #endif /* CONFIG_LRU_GEN */
+ 
+ struct lru_cost {
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index fb766ef066e4..d47c1d98282e 100644
+index ec5acc3f8303..37cfb0620849 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -3273,8 +3273,8 @@ static inline void account_kmem_nmi_safe(struct mem_cgroup *memcg, int val)
-  * @objcg: object cgroup to uncharge
-  * @nr_pages: number of pages to uncharge
-  */
--static void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
--				      unsigned int nr_pages)
-+static noinline void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
-+					       unsigned int nr_pages)
- {
- 	struct mem_cgroup *memcg;
+@@ -313,6 +313,7 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
++			lru_gen_reparent_size(memcg, parent, nid);
+ 		}
  
-@@ -3348,7 +3348,7 @@ int __memcg_kmem_charge_page(struct page *page, gfp_t gfp, int order)
- 
- 	objcg = current_obj_cgroup();
- 	if (objcg && !obj_cgroup_is_root(objcg)) {
--		ret = obj_cgroup_charge_pages(objcg, gfp, 1 << order);
-+		ret = obj_cgroup_charge(objcg, gfp, PAGE_SIZE << order);
- 		if (!ret) {
- 			obj_cgroup_get(objcg);
- 			page_set_objcg(page, objcg);
-@@ -3366,12 +3366,11 @@ int __memcg_kmem_charge_page(struct page *page, gfp_t gfp, int order)
- void __memcg_kmem_uncharge_page(struct page *page, int order)
- {
- 	struct obj_cgroup *objcg = page_objcg(page);
--	unsigned int nr_pages = 1 << order;
- 
- 	if (!objcg)
- 		return;
- 
--	obj_cgroup_uncharge_pages(objcg, nr_pages);
-+	obj_cgroup_uncharge(objcg, PAGE_SIZE << order);
- 	page->memcg_data = 0;
- 	obj_cgroup_put(objcg);
+ 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index a44cdbb30569..d7633c633578 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4725,6 +4725,37 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+ 	}
  }
--- 
-2.56.1
+ 
++static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
++				    int zone, int type)
++{
++	struct lru_gen_folio *child_lrugen, *parent_lrugen;
++	enum lru_list lru = type * LRU_INACTIVE_FILE;
++	int gen;
++
++	child_lrugen = &child_lruvec->lrugen;
++	parent_lrugen = &parent_lruvec->lrugen;
++
++	for (gen = 0; gen < MAX_NR_GENS; gen++) {
++		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
++		int child_lru_active, parent_lru_active;
++
++		if (!nr_pages)
++			continue;
++
++		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
++		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
++
++		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
++		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
++			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
++
++		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
++			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
++			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
++		}
++	}
++}
++
+ /*
+  * Compared to traditional LRU, MGLRU faces the following challenges:
+  *
+@@ -4760,34 +4791,33 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+  * were skipped, the folio would stay behind on a memcg that is about to be
+  * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
+  */
+-static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+-				     int zone, int type)
++static void __lru_gen_reparent_folios(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
++				      int zone, int type)
+ {
+ 	struct lru_gen_folio *child_lrugen, *parent_lrugen;
+-	enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 	int gen;
+ 
+ 	child_lrugen = &child_lruvec->lrugen;
+ 	parent_lrugen = &parent_lruvec->lrugen;
+ 
+-	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+-		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+-		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+-		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+-
+-		/* Assuming that child pages are colder than parent pages */
++	/* Assuming that child pages are colder than parent pages */
++	for (gen = 0; gen < MAX_NR_GENS; gen++)
+ 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+ 				      &parent_lrugen->folios[gen][type][zone]);
++}
+ 
+-		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+-		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+-			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
++void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
++{
++	struct lruvec *child_lruvec, *parent_lruvec;
++	int type, zid;
+ 
+-		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
+-			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
+-			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
+-		}
+-	}
++	child_lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
++	parent_lruvec = mem_cgroup_lruvec(parent, NODE_DATA(nid));
++
++	/* Walk all zones as offlined zones may still have nonzero nr_pages[] */
++	for (zid = 0; zid < MAX_NR_ZONES; zid++)
++		for (type = 0; type < ANON_AND_FILE; type++)
++			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
+ }
+ 
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+@@ -4800,9 +4830,13 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+ 	child_lruvec = get_lruvec(memcg, nid);
+ 	parent_lruvec = get_lruvec(parent, nid);
+ 
+-	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+-		for (type = 0; type < ANON_AND_FILE; type++)
+-			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
++	/* Walk all zones as offlined zones may still have nonzero nr_pages[] */
++	for (zid = 0; zid < MAX_NR_ZONES; zid++) {
++		for (type = 0; type < ANON_AND_FILE; type++) {
++			__lru_gen_reparent_folios(child_lruvec, parent_lruvec, zid, type);
++			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
++		}
++	}
+ 
+ 	for_each_lru(lru) {
+ 		for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
+
+---
+base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
+change-id: 20261207-mglru-reparent-fix-540e69db5580
+
+Best regards,
+--  
+Cheers,
+Harry / Hyeonggon
 
