@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654644;
-	b=HxWhDTv0k54BfhS3VSI8SR5jdRE0oNmHL/jIfLn6ozW1ZgE6cc3e+QLK5btAeuZDLZhS
-	 Ugj+eeN2AW7kbWJumDAS1vyzqEW+BEQObEmGDnURnZ+ZxQXXMBXHUJW4nrwnzhUs06TpH
-	 jSG/FBqf2JHGmLvUZ7YqosgbmB/ru4oK/Di6fYNsHWQ/ZZWgyDBtp6X6sfdDQT7OEc1gm
-	 lziYaYSKvMMe6dM2OY0soyUWvYNhYBRVFlqbK/WefKbkXkScXh34ku2ixKufTmebzvyBh
-	 TbxaVewUq5t+bxR7/3oUMvvt2tp7XfZiWkc9X7TwQ8WnSwJyWjoRb5P9nhv0JNYvedA==
+	t=1796654837;
+	b=Qa1ICKNKIxXgBplx0e6NVQs2v9Ntg+4l2vzIaNwF8fK47d9iHsGjC2GkclR5sTjiF1/m
+	 NFUZEtdDcydEyiWjoaAkQI6v1Q8wG0RVzj/IIWEdHHkn4rkU5cZEWw9+Lvir968v96m/M
+	 77olIsQZ4uUZzqXhQ7a4nFJIIc1cBswOfI+uWvcAM2RAlGFo8Z63Z2sX9DHtefMNemHpw
+	 2Ec0BIvAN8TSLyKhU2QLdHS9Gi/bocKLrb65PwozXhTQi3LVmiMeFIXNUJoFGM1ftKsMD
+	 EW1RMSCTdS1PpYDpqic5UIE+BYaN/iwaC2cSKoYH0iGGQ443lnld8NLtIZQEXrM51HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654644;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bDzpw0fDC0EYKP87h7APNZuGxIuvVHdPTCUfM9wOouU=;
-	b=Jgn3bOYTkYNJU0uW4aP6zLCVxhJDGCryo4KIcHhVqeLsVRsqzrTiNJgwidxj04Ay2F8A
-	 WmMEWkP4QlBGgZSDVv/YPb2xPScv9Ry20p9Mc583keAddlRu8yQ1r0sm56u16COlOCaYw
-	 sVz+akDHYs49LJ7Y9LFolqeDiJllhH3tKc7fUOcPk6Wl4WBn1W85/i67Cc+ArX8lBFX3K
-	 8n+/IvQHcOG829pGEctpYz26MzpNaBgsLlWlHWCGHb0s9K8GUSgGk9vyl2uN59IyznPZt
-	 6P/84kRAQAOmU6i0HDNGy4TnIdi6VOnW7B3jpEg8gOnoYsLMSfEA+15wyroFQLFsxjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654837;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=l7Tafd5BjZsfIHGHk/qqSgDWDs7iBxCPfUlEetdDZbE=;
+	b=JFfSbLsXHrOasF0srORLqixpAF5bHFOEJzNgWaodyTZB2+lbGU1yymCOpD5vN/eRLBzE
+	 vtb8Gxw1PVqe696RKUv0bRStGZaq6ahWIb9Fgm3LUBvuGad/eSWFik3sM9Y/+2MVy4HEq
+	 QXEd6k+Ro8zfeGnAKIsq65DyO+iBxT9YmHCggpQSdL9JNq3GLERCnfHskUe61sDYRdgEe
+	 zS5ThLKoZjolq0zvLiuNdLCdkSCAvVyqLOFOib0WDq2UZKQ7yKoFR0ot6E3iac0BTlJmd
+	 UNA+5T+OKnw7r2VUmq3lkOpXM42w3JLQ14uup9RNAQBJY/aekxlhe/JCrqbqpIyejPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PULe4+NN;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=CpIsRffX;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47535606A31F;
-	Mon,  7 Dec 2026 14:44:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47535606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7166606A337;
+	Mon,  7 Dec 2026 14:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7166606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PULe4+NN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=bDzpw0fDC0EYKP87h7APNZuGxIuvVHdPTCUfM9wOouU=;
-  b=PULe4+NNI4traoubKpahK+IY3dIH3iIKd2QniNxZBVHfxM5dO6RIDaL4
-   lMrYNBLnOfZtD47LFmBarE03Gww9JJLDLzOSsiNY7Qlau00ostEa20aL1
-   MMwUY4ILlPh7FzqfYwu+YIGVYgSMB1vj/9DSBGZR5QEy+aMk5oLaaZoj9
-   o=;
-X-CSE-ConnectionGUID: cGPp2uO4TNm5f86Tegn+Yw==
-X-CSE-MsgGUID: tGofpKYHQaaW7+EumX8LRg==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,84,1794870000"; 
-   d="scan'208";a="309302843"
-Received: from nr-lil-536.grid5000.fr (HELO gros-12.nancy.grid5000.fr) ([194.254.60.35])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:43:54 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: mumumu0722@gmail.com,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Waiman Long <longman@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: RT/DL tasks in isolated cpuset partitions
-Date: Mon,  7 Dec 2026 15:43:47 +0100
-Message-Id: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=CpIsRffX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=l7Tafd5BjZsfIHGHk/qqSgDWDs7iBxCPfUlEetdDZbE=; b=CpIsRffXAubzVaenDlXYucHqNb
+	g2CeIFpLn+xVNV+uwreLzAqBBZmfGi4/NbQCAg3arFaCpm9USMQcy0ynMp4jSBrX8dRuqJajZxhQY
+	Wn0jzeBp1Ki7xqBgVoJVpF/n3Y9GnCoY6dyWNUDVkrH0UfYfII7TMMRVQxOQ1c2m66m3nY3iFezS0
+	gqbp6/e6XOwDen1UvNH85JCHhcs2O70xSR8tWV216vX5b3yo5bQnUr5GpLTG9LBT+J61HOAXOW1D8
+	/IYhuxQa6V2AUgjTpQAWAHwEOZoqxmMy+iWoocMV54bq2r4zEJF+bKlZeodiNN1Z0TiJeyXl7E48x
+	VEFksRbw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaZzd-0000000GVGR-4Aut;
+	Mon, 07 Dec 2026 14:47:09 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 4207D3001E4; Mon, 07 Dec 2026 15:47:04 +0100 (CET)
+Date: Mon, 7 Dec 2026 15:47:04 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>,
+	Mihail Mihov <mihovmihailp@gmail.com>, mingo@kernel.org,
+	longman@redhat.com, chenridong@huaweicloud.com,
+	juri.lelli@redhat.com, vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org, jstultz@google.com,
+	qyousef@layalina.io, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] core scheduling latency with idle load
+Message-ID: <20261207144704.GR2668564@noisy.programming.kicks-ass.net>
+References: <20260605105513.354837583@infradead.org>
+ <20260605124052.227463677@infradead.org>
+ <avt_mdiPQ5gwAisa@lima-fedora>
+ <add0d6ee-c28d-4274-b8d1-58638abac47a@amd.com>
+ <741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -75,108 +77,39 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info>
 
-Hello,
+On Mon, Dec 07, 2026 at 01:14:21PM +0100, Thorsten Leemhuis wrote:
+> On 11/17/26 11:22, K Prateek Nayak wrote:
+> > On 11/17/2026 3:52 AM, Mihail Mihov wrote:
+> >> On Fri, Jun 05, 2026 at 02:40:20PM +0200, Peter Zijlstra wrote:
+> >>> @@ -14893,30 +14803,8 @@ bool cfs_prio_less(const struct task_str
+> >> [...]
+> >>> -     se_fi_update(sea, rq->core->core_forceidle_seq, in_fi);
+> >>> -     se_fi_update(seb, rq->core->core_forceidle_seq, in_fi);
+> >>
+> >> In case it helps: adding these two calls back on v7.3.4 brought the
+> >> cookie p99 back to 55 us.
+> > 
+> > I can confirm I see skipped cfs_rq->zero_vruntime_fi updates for root from
+> > cfs_prio_less() which would have previously bumped up the zero_vruntime_fi
+> > at common ancestor.
+> > 
+> >> I don't know whether that is the right thing
+> >> to do, only that it changes this result.
+> > 
+> > It might be since cfs_prio_less() would have compared the zero_vruntime_fi
+> > at common ancestor but now, everything is driven at root cfs_rq.
+> > 
+> > That said, perhaps se_fi_update() could itself be optimized now with
+> > flattened pick. Could you try below changes a try:
+> > 
+> >   (Prepared on top of v7.4-rc3; Lightly tested)
+> 
+> Prateek, Mihail: was this ever applied or solved in a different way? I
+> nopticed that there were changes that address bugs in the culprit for
+> this regression, but from a quick look they look different. Ciao, Thorsten
 
-While testing RT and deadline tasks with cgroup v2 cpuset partitions, I
-noticed two things about isolated partitions and wanted to check my
-understanding of how they work.
-
-First, with deadline admission control enabled, no deadline task can be
-created in an isolated partition once there are two isolated partitions
-(or an isolated partition and isolcpus=). All the isolated CPUs are
-attached to def_root_domain, and __sched_setscheduler() requires the
-affinity of a deadline task to cover the whole root domain. Since a task
-in an isolated partition can only have the CPUs of its own partition in
-its affinity, sched_setattr() fails. For example, with partitions A {1}
-and B {3} both isolated, a deadline task can be created in neither A nor B,
-while it works in both if B is changed to a "root" partition. A user
-reported the same affinity issue with isolcpus= and a smaller cpuset [1].
-
-I am not sure if this is intended. Perhaps, it may be a side effect of all
-the isolated CPUs sharing def_root_domain. One possible solution would be two
-have a separate root domain for each isolated partition, although I am not
-planning to work on this right now.
-
-Second, the cgroup-v2 documentation describes isolated partitions as
-"without any load balancing from the scheduler". I saw RT tasks move
-between CPUs in an isolated partition. My understanding is that the
-documentation is referring to sched-domain load balancing for a
-fair-task, and that RT and deadline tasks can move within the partition
-via push/pull if their affinity allows it. Is my understanding
-correct? 
-
-It might be worth clarifying these points in the documentation? I have
-included a draft patch below and would appreciate any feedback.
-
-[1] https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
-
-Thank you,
-Keisuke
-
--- >8 --
-Subject: [PATCH] docs: Clarify RT/DL behavior with isolated cpuset partitions
-
-The cgroup-v2 document says that the CPUs in an isolated partition are
-without any load balancing from the scheduler. However, this is only
-true for fair tasks; RT tasks are still moved among the CPUs of the
-partition.
-
-The deadline document suggests using a restricted root domain to pin a
-deadline task, but does not mention that isolated partitions cannot be
-used for it. All the isolated CPUs belong to def_root_domain, so the
-affinity of a deadline task needs to include all of them. With two
-isolated partitions, no deadline task can be created in them.
-
-Update both documents.
-
-Link: https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
- Documentation/admin-guide/cgroup-v2.rst    | 10 ++++++----
- Documentation/scheduler/sched-deadline.rst |  7 +++++++
- 2 files changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 9e3c67b02ae2..2db3ba996821 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2767,10 +2767,12 @@ Cpuset Interface Files
- 	determined by the value of its "cpuset.cpus.exclusive.effective".
- 
- 	When set to "isolated", the CPUs in that partition will be in
--	an isolated state without any load balancing from the scheduler
--	and excluded from the unbound workqueues.  Tasks placed in such
--	a partition with multiple CPUs should be carefully distributed
--	and bound to each of the individual CPUs for optimal performance.
-+	an isolated state without load balancing of fair tasks from the
-+	scheduler and excluded from the unbound workqueues.  Real-time
-+	tasks are still moved among the CPUs of the partition.  Tasks
-+	placed in such a partition with multiple CPUs should be carefully
-+	distributed and bound to each of the individual CPUs for optimal
-+	performance.
- 
- 	A partition root ("root" or "isolated") can be in one of the
- 	two possible states - valid or invalid.  An invalid partition
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/scheduler/sched-deadline.rst
-index 9019b66f6a5b..493dbf6db5d2 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -722,6 +722,13 @@ Deadline Task Scheduling
-    echo $$ > deadline_group/cgroup.procs
-    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /dev/null
- 
-+ To pin a deadline task to a CPU, do not use isolated partitions. Since all the
-+ isolated CPUs belong to the same default root domain (def_root_domain), the
-+ affinity of a deadline task needs to include all the isolated CPUs. In
-+ addition, if two isolated partitions are created, no deadline task can be
-+ created in them, because the affinity of a task in a partition cannot include
-+ the CPUs of the other partition.
-+
- 6. Future plans
- ===============
- 
--- 
-2.34.1
-
+It has not; Prateek, can you write a proper Changelog to go with it?
