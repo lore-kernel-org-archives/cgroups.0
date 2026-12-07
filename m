@@ -1,67 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660053;
-	b=yCPHTz43SOlNCeIIrLkllS2yJ6lBEJ89HEHwk0y1UYyg8zx17oRtUqrSRETl/j0ykoqz
-	 EBNfH/fCmRjFT18zolYm+Thr7uLQuRGM7DWesPfqL86ScOGCJ1s6pkA2Ngyz66fPIHPpH
-	 nAfHSQXSQPMkVH5S3bumbXCVUGAb827qaYza8ehWtiJhKnMEIdA91WWf3qI0XaSBwUJNy
-	 WMVDpNAD7741v8Q0OCSrVOa28DKxwq+5KdlycJQtQV25WhEpjImWF4/efwQHslyFRdkxf
-	 jKe9RqOXigj4UGkaiKveOcWmatlXur+Z96If2cHcVxCLRUIxTja+nSTsnYxO67h0mRA==
+	t=1796663426;
+	b=pRwuD7rgatPhqKROfK+hX0cFHJAMoB9NYG1oH5v3HR9/Nhwhow+UA/TXKPpFJUmfPD81
+	 5qaHTWvX/2kk/yyFT+I5tZfpBTxvnWi4fkRW2yL+xrF+s5w/RUOoRzfF7McpuATtPOaJc
+	 v6YaLKc+zOTXsYD8BLPiclTbhxjL3TZwsOqN0CFtyTLcCC5t9VHfm/h067M0MIrHpHqL1
+	 30bGFKMweMvXnoanwyp3Ui0PHVkrQcVgT3tBD+vl95n2j7uesahvhtw6aq1UdSWU1mSZs
+	 atO6vjUfWOmd733MOh5zmFd5tB0vumwCyOlVm4b1L5a4UMt/VT8y2R5JpjY9H7dBPKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660053;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=g4fOAypbMrA4ReDJtpkfSwJ5VU+XErANE+bRY6ERf3k=;
-	b=RcYmj5Rgx9WNH2IcmUEerM0xk+do2k1gnO7XFQpbDVQeK9PvJXYk/yTgFoI4fnC7oXKZ
-	 iEKYTXApRKJ1LV4oUqVczTKkqqUm7N2R2nUa4afW74rEfCQLWp9ruimaZgFpcK8h6iBGI
-	 99t+82EZmTdc03sp0EUnjgy1fDaqBCpM/xvMEl0os/AwcZtaXO4wBwcW10522pVWZl0Hw
-	 u5Esd66LMshzsCDf6I8pNEy/dX7BF3hHODLsthv4OH50P8zNsN/gjY/RcekgT8F4LM04E
-	 jM+hSb0MUQXYNQjX0wxEp+7CIx4i6M3JJASZ9ykwDglScnY7B6CLHWvZZltoY8gUv8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663426;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9l+IMN8qi7mJcJMLbJn+JPI9+2sb5lo7+BZStcHgN+A=;
+	b=zLLQv6DyaZRFOf/Xr0v9ck9sFCQ8SfTIEN6BQtL/K8QBxOZcwaNKa4F2vE+irzRtifcP
+	 tVFJxbNKimAzDYKiUBBy8lPoNEmc/mpOPYJbfhN/E+Te+aDwUzLMn56v/t0+Qkpoh6+s/
+	 DkvGK6FxKaCHp/hFXmtaXcfWrVMsybgO77LsnZCz5aGaKec2kUsRSy/GXNR9giF6YsBYc
+	 gKXo2eD+eSKHgTgPc2KAGGCNEO1OkF9oaLiyT/jbK9NhS2ZghvF/Qa+GeMEMMTc1+gkpE
+	 I0WheM8nuVpuLBQxQLUBHiG2xwbd+8E/IjnOa+ocCvTPnWU+qPG3IMUXcC7wIZnbEsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JLl5Ij8w;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1OLt3PO;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C32606A32D
-	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 16:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C32606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966BD606A31F
+	for <cgroups@vger.kernel.org>; Mon,  7 Dec 2026 17:10:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 966BD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JLl5Ij8w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796660052;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g4fOAypbMrA4ReDJtpkfSwJ5VU+XErANE+bRY6ERf3k=;
-	b=JLl5Ij8wJ3q7Hm0ngEcdwEoWc5DZkGDN4UYIA/4XFKEg3o144REC1zsXizA9ex3iUcp7hg
-	Zzxv6MJ+RIdm8mJ2PxxyjsSzsyFHpx10jKhR8Vdwdxcl4yIj+2cdv/tz3TGS8Nvcg+e6jC
-	uN/c6g/1b5/d2CZaOlWXrt48jTE8L3E=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-260-pL-t4O3yPJ2UXZbYCZfagQ-1; Mon,
- 7 Dec 2026 16:14:07 +0000
-X-MC-Unique: pL-t4O3yPJ2UXZbYCZfagQ-1
-X-Mimecast-MFC-AGG-ID: pL-t4O3yPJ2UXZbYCZfagQ_1796660046
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D5A461805399;
-	Mon,  7 Dec 2026 16:14:05 +0000 (UTC)
-Received: from [100.91.18.181] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9EDFA356;
-	Mon,  7 Dec 2026 16:14:03 +0000 (UTC)
-Message-ID: <ff9316e3-ff5c-4c5c-a5ad-f0d972a076d0@redhat.com>
-Date: Mon, 7 Dec 2026 11:14:02 -0500
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1OLt3PO
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1349354a91.1
+        for <cgroups@vger.kernel.org>; Mon, 07 Dec 2026 09:10:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796663425; x=1797268225; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9l+IMN8qi7mJcJMLbJn+JPI9+2sb5lo7+BZStcHgN+A=;
+        b=s1OLt3POBfGNybymt/w839KGUgmq0jU3+cSXU87lj6Rj0Q+A/oKhCgV65qAnUqBMIZ
+         IaIKuAnq7hmGMvfA0KAnk0Dv41ehZdhrazXhFArYTOD3VUJ05JG5xkxeKsMiFFZkEue0
+         EcpocAT4mnWT6dvTO+1L+CGyoV/PHWF3MCHAHwMJ1eTY+YadeuE7OgriouZwjm8T/tkE
+         ZFAnwLb4PjSXgzfnAzN1bIQElLLRAZfSYA3a6Bb//kBHa5cy8L4QX+dzBgs9JlC2CUC6
+         IeNrPLgBv4xvcNyQ7doht02a6qdW8BCjsepFmGNhlvq+0PIWh9K/kgSs8xippnXGRrjP
+         Bl9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663425; x=1797268225;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9l+IMN8qi7mJcJMLbJn+JPI9+2sb5lo7+BZStcHgN+A=;
+        b=hfNraaYFHtj5ik4PpGT5CQ2q40rZCWRK0qFjS+ClF2HZ1vWEP9Gh0JsrP3/jaBKcs0
+         pANUNPSHSxHdG1xhGroP5yYrzNaEdnDhFmceeQ+CCwhq04FfX4GfNBHjpMvyDK00xJLx
+         SKd9VERKuSlj+L4CyUQ3+49OaBZoKObrm6pWjtWih9ilW8Siut/3llet16KiKMNn6vGp
+         xNK414AXo/3W/XL7KrjdmXnXDxd41+54hS2KTpZ01kc1job6rKrjC5+S0TGtgyGsV5UC
+         ZCEodz+ujQbHyEVmy1rkOMhnZCKg2uJOEDOmraiiax3akDmrNLGTqSkXo3RBdVu9BGnD
+         K+xg==
+X-Forwarded-Encrypted: i=1; AL+hErGcsnv1TmpW+hqj28LULNRg7Jd3JYJT+EpaU5yD9DMxvEInDXNTRuOVxyMTMC1KRCuxUOrEEhvG@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMIIfAYmOkmHdlsQQ8Fg2uuiCN575I0PbuHl2hRV6wxlOv0GIR
+	gbZoMBu6nlkihzZr7Qvt4gq6E/d9umt+HnQDMUb7dkr0awNUeWjGJPo3
+X-Gm-Gg: AZFdTZdBZUhFXFPsRA/aY5bT18SElarL3f75yXc8QMbVKKW6c4MvkKKqn/Uc5wUVpkt
+	h5kNNWx0oiokg91TIv7k74Ts1YjPvwV6kVZQhpaJjF6ZQtIC98WznrQzc22NwQ1kgPfVOEV//FU
+	zXwlG6cy7A/Ub+Yc6t0cxUbEbNQ5pejdo81M/mrVWcBp+/0OFeFs8OV4nZUfi53aEsEbkYnJxZf
+	lvTHitvj9x8UfNWw2Cee/R7xU0d8BAcqXohXFElUPrCfSiXN8SsX/clrIDdXa4jG2FstcUs8F9S
+	GNydZWwE9zZb4mrXo3c4HA7RngcK4RKiy9C4Cn6PVhYP43lFt4IF5Gp1dHqBh6k71q/jMq+FfLI
+	x+/1zdVdnfMOBCUiCiX6c0DW1200WUwQt5Fma+H+/xI9VBh8eJqQgOdvKrL8eO96j2IF+e83XET
+	nGLW34XxiRWMdoCqczxrfep2wANCigGjj8Je/jedmAan9sYAqAXCfhIr+ULuA7kjk26zH02pS/0
+	ewiXCixewUTU7IjCe5xumEOxzfj9zWYLVgMwOzInBBR2+dXgFMua+mwcxowt8BQztRLPMP+t/YA
+	F5ugTH4qjAr8W4GU/dDtSVDuiw7FSUUfIQvxUxmhBPI34+nc8bnMdvwMJc4daP6LEG2yb/KdYet
+	fPhkd49jaAywHJA==
+X-Received: by 2002:a17:90b:2e49:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b5e06a0bd4mr9463724a91.31.1796663424462;
+        Mon, 07 Dec 2026 09:10:24 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdf185bsm106483a91.16.2026.12.07.09.10.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:10:23 -0800 (PST)
+Date: Tue, 8 Dec 2026 01:10:09 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, 
+	cgroups@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
+ when MGLRU is turned off
+Message-ID: <axbnSAfA_11t55jx@KASONG-MC4>
+References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -71,123 +106,210 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: RT/DL tasks in isolated cpuset partitions
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, mumumu0722@gmail.com,
- Juri Lelli <juri.lelli@redhat.com>, Steven Rostedt <rostedt@goodmis.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Tejun Heo <tj@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Gabriele Monaco <gmonaco@redhat.com>,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
-Content-Language: en-US
-From: Waiman Long <longman@redhat.com>
-In-Reply-To: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
 
-
-On 12/7/26 9:43 AM, Keisuke Nishimura wrote:
-> Hello,
->
-> While testing RT and deadline tasks with cgroup v2 cpuset partitions, I
-> noticed two things about isolated partitions and wanted to check my
-> understanding of how they work.
->
-> First, with deadline admission control enabled, no deadline task can be
-> created in an isolated partition once there are two isolated partitions
-> (or an isolated partition and isolcpus=). All the isolated CPUs are
-> attached to def_root_domain, and __sched_setscheduler() requires the
-> affinity of a deadline task to cover the whole root domain. Since a task
-> in an isolated partition can only have the CPUs of its own partition in
-> its affinity, sched_setattr() fails. For example, with partitions A {1}
-> and B {3} both isolated, a deadline task can be created in neither A nor B,
-> while it works in both if B is changed to a "root" partition. A user
-> reported the same affinity issue with isolcpus= and a smaller cpuset [1].
->
-> I am not sure if this is intended. Perhaps, it may be a side effect of all
-> the isolated CPUs sharing def_root_domain. One possible solution would be two
-> have a separate root domain for each isolated partition, although I am not
-> planning to work on this right now.
-
-The effect of isolating a CPU with isolcpus= or isolated partition can 
-be considered as putting each isolated CPU into its own 1-CPU root 
-domain or partition. Perhaps the deadline scheduler can treat such 
-isolated CPUs as such.
-
-
-> Second, the cgroup-v2 documentation describes isolated partitions as
-> "without any load balancing from the scheduler". I saw RT tasks move
-> between CPUs in an isolated partition. My understanding is that the
-> documentation is referring to sched-domain load balancing for a
-> fair-task, and that RT and deadline tasks can move within the partition
-> via push/pull if their affinity allows it. Is my understanding
-> correct?
-
-The scheduler should not move tasks in isolated CPUs from one CPU to 
-anther. If there are multiple runnable tasks on an isolated CPU, the 
-scheduler will still be responsible for switching among those tasks. If 
-there is only one runnable task, it should keep running on that CPU 
-unless there are other interruptions like interrupt or NMI. The task 
-itself is responsible if it wants to run on another CPU by changing its 
-affinity to force the move.
-
-
-> It might be worth clarifying these points in the documentation? I have
-> included a draft patch below and would appreciate any feedback.
->
-> [1] https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
->
-> Thank you,
-> Keisuke
->
-> -- >8 --
-> Subject: [PATCH] docs: Clarify RT/DL behavior with isolated cpuset partitions
->
-> The cgroup-v2 document says that the CPUs in an isolated partition are
-> without any load balancing from the scheduler. However, this is only
-> true for fair tasks; RT tasks are still moved among the CPUs of the
-> partition.
->
-> The deadline document suggests using a restricted root domain to pin a
-> deadline task, but does not mention that isolated partitions cannot be
-> used for it. All the isolated CPUs belong to def_root_domain, so the
-> affinity of a deadline task needs to include all of them. With two
-> isolated partitions, no deadline task can be created in them.
->
-> Update both documents.
->
-> Link: https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
-> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+On Mon, Dec 07, 2026 at 02:15:45AM +0800, Harry Yoo (Meta) wrote:
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
+> 
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
+> 
+> However, if MGLRU is turned off after the deltas are applied to the
+> parent and before offlining the child memcg, nr_pages[] stay
+> inconsistent and will never recover. This also leads to inconsistent
+> Active/Inactive LRU statistics.
+> 
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
+> 
+>   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>   Workqueue: cgroup_free css_free_rwork_fn
+>   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>   Call Trace:
+>    <TASK>
+>    mem_cgroup_css_free+0xc0/0x190
+>    css_free_rwork_fn+0x121/0xfa0
+>    process_one_work+0x98b/0x18b0
+>    worker_thread+0x4e6/0xdb0
+>    kthread+0x314/0x3f0
+>    ret_from_fork+0x5dc/0x770
+> 
+> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
+> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
+> the sizes. Call it during reparenting even when MGLRU is turned off at
+> runtime.
+> 
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->   Documentation/admin-guide/cgroup-v2.rst    | 10 ++++++----
->   Documentation/scheduler/sched-deadline.rst |  7 +++++++
->   2 files changed, 13 insertions(+), 4 deletions(-)
->
-> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-> index 9e3c67b02ae2..2db3ba996821 100644
-> --- a/Documentation/admin-guide/cgroup-v2.rst
-> +++ b/Documentation/admin-guide/cgroup-v2.rst
-> @@ -2767,10 +2767,12 @@ Cpuset Interface Files
->   	determined by the value of its "cpuset.cpus.exclusive.effective".
->   
->   	When set to "isolated", the CPUs in that partition will be in
-> -	an isolated state without any load balancing from the scheduler
-> -	and excluded from the unbound workqueues.  Tasks placed in such
-> -	a partition with multiple CPUs should be carefully distributed
-> -	and bound to each of the individual CPUs for optimal performance.
-> +	an isolated state without load balancing of fair tasks from the
-> +	scheduler and excluded from the unbound workqueues.  Real-time
-> +	tasks are still moved among the CPUs of the partition.  Tasks
-> +	placed in such a partition with multiple CPUs should be carefully
-> +	distributed and bound to each of the individual CPUs for optimal
-> +	performance.
+> This was found while testing Kairui's MGLRU-FG v8 series. The series did
+> not introduce the problem but patch 7 made it much easier to reproduce
+> the problem as it exposes a new path (folio_mark_accessed()) to the race.
 
-The description about real time task may not be correct. I will let the 
-scheduler people to confirm if that is the case.
+Thanks! I also found that recently, the switching part of MGLRU is
+actually not behaving good in many ways (ruined hotness, malformed
+shadows, long lock contention, premature OOM, etc..). I hope we just
+get rid of that in the future.
 
-Cheers,
-Longman
+And thing look worse when combined with re-parenting :P
 
+> ---
+>  include/linux/mmzone.h |  6 +++++
+>  mm/memcontrol.c        |  1 +
+>  mm/vmscan.c            | 68 +++++++++++++++++++++++++++++++++++---------------
+>  3 files changed, 55 insertions(+), 20 deletions(-)
+> 
+> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+> index 72ffb2959c4f..81d751ce2466 100644
+> --- a/include/linux/mmzone.h
+> +++ b/include/linux/mmzone.h
+> @@ -680,6 +680,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+>  void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+>  bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+>  void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+>  
+>  #else /* !CONFIG_LRU_GEN */
+>  
+> @@ -731,6 +732,11 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+>  {
+>  }
+>  
+> +static inline
+> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+> +{
+> +}
+> +
+>  #endif /* CONFIG_LRU_GEN */
+>  
+>  struct lru_cost {
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index ec5acc3f8303..37cfb0620849 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -313,6 +313,7 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+>  			lru_gen_reparent_memcg(memcg, parent, nid);
+>  		} else {
+>  			lru_reparent_memcg(memcg, parent, nid);
+> +			lru_gen_reparent_size(memcg, parent, nid);
+>  		}
+>  
+>  		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index a44cdbb30569..63bdf6900aff 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4725,6 +4725,32 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+>  	}
+>  }
+>  
+> +static void __lru_gen_reparent_size(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+> +				    int zone, int type)
+> +{
+> +	struct lru_gen_folio *child_lrugen, *parent_lrugen;
+> +	enum lru_list lru = type * LRU_INACTIVE_FILE;
+> +	int gen;
+> +
+> +	child_lrugen = &child_lruvec->lrugen;
+> +	parent_lrugen = &parent_lruvec->lrugen;
+> +
+> +	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+> +		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+> +		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+> +		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+> +
+> +		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+> +		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+> +			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
+> +
+> +		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
+> +			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
+> +			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
+> +		}
+> +	}
+> +}
+> +
+>  /*
+>   * Compared to traditional LRU, MGLRU faces the following challenges:
+>   *
+> @@ -4760,34 +4786,33 @@ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+>   * were skipped, the folio would stay behind on a memcg that is about to be
+>   * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
+>   */
+> -static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+> -				     int zone, int type)
+> +static void __lru_gen_reparent_folios(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+> +				      int zone, int type)
+>  {
+>  	struct lru_gen_folio *child_lrugen, *parent_lrugen;
+> -	enum lru_list lru = type * LRU_INACTIVE_FILE;
+>  	int gen;
+>  
+>  	child_lrugen = &child_lruvec->lrugen;
+>  	parent_lrugen = &parent_lruvec->lrugen;
+>  
+> -	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+> -		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+> -		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+> -		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+> -
+> -		/* Assuming that child pages are colder than parent pages */
+> +	/* Assuming that child pages are colder than parent pages */
+> +	for (gen = 0; gen < MAX_NR_GENS; gen++)
+>  		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+>  				      &parent_lrugen->folios[gen][type][zone]);
+> +}
+>  
+> -		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+> -		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+> -			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
+> +void lru_gen_reparent_size(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+> +{
+> +	struct lruvec *child_lruvec, *parent_lruvec;
+> +	int type, zid;
+> +	struct zone *zone;
+>  
+> -		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
+> -			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
+> -			__update_lru_size(parent_lruvec, lru + parent_lru_active, zone, nr_pages);
+> -		}
+> -	}
+> +	child_lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+> +	parent_lruvec = mem_cgroup_lruvec(parent, NODE_DATA(nid));
+> +
+> +	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+> +		for (type = 0; type < ANON_AND_FILE; type++)
+> +			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
+>  }
+>  
+>  void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+> @@ -4800,9 +4825,12 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+>  	child_lruvec = get_lruvec(memcg, nid);
+>  	parent_lruvec = get_lruvec(parent, nid);
+>  
+> -	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+> -		for (type = 0; type < ANON_AND_FILE; type++)
+> -			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
+> +	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
+> +		for (type = 0; type < ANON_AND_FILE; type++) {
+> +			__lru_gen_reparent_folios(child_lruvec, parent_lruvec, zid, type);
+> +			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
+> +		}
+> +	}
+>  
+>  	for_each_lru(lru) {
+>  		for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
+
+Looks good to me with the few nits from other replies fixed. Thanks!
+
+Acked-by: Kairui Song <kasong@tencent.com>
