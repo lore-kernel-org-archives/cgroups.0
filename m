@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796757941;
-	b=YRO0FGW18SDLY/BGWlsFzZU/thESrBSAkB5c/DVGCvoZoPjsIlb+rAUA+723/tXMoh1j
-	 Fl5Oh/F9OSlMPSuA63SYlNcUsq6DI5fZJxyLYjKMl3Z3YAt2Cydr3IKVbii+8rBLHRBCQ
-	 Yi5Vq2E/OFZ4TZsEVnBnsH0eCuLCSQ05wjsJ9PBB/CV9FWObV8YOilgBPdyMgjjTZAKzZ
-	 jb63f14R+9L84irHw4ig5F0XnliRpEDlYIrEl+ExOdMwxzWnym4SL4TZmWCFdBthT3J/n
-	 FGB4hg7xU3CspJf2LuVvF3OFmE8qNbocIEQw+TStv04G4wW5McxxktQ/XPvvOaCHANA==
+	b=Q1Uk8SrEfLarl+NWpnH2t0imJAcRmhndewE7ierwEALuJAfygTDKs8s3XqeYU3IoVBui
+	 7yw+uDCaNRZD+S58Pc5MR2qlOqWJXp9Y7TuuuWius0Gkut44QD+YnkIpiM0rRrtMRe4kB
+	 +Q/V8XZ4Ic+Ug0VbHVDYXDqM101nN37wImy55NbFPUb9875jBOIODYcYOxfmnBsy3yVDK
+	 3sZAhiYKqqYFFg/DS1kk4GGw3Hgcz0SAF6e0rHWUpkETLBNgoP/DbOLhM5MsuQBxTQUz1
+	 zeiGEtrBV03XWNRuSKSKBN/gAzWNPOrrxf96btXDywNDXyaQ7sYMyNGRZPdp2z5NTNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796757941;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=U9M5L+TYOH3dOOGqonHtsRU7D1vL3MOQDpW81332IOY=;
-	b=Lm+/sYbcUBPRqXrVMw9Yn0qvQ3uG0WitNGzlLbW2tJ884tWPjOE2OPtZMD5yav348jG1
-	 4Fn9QFHv5s+zE0Cn+YH/FZrHfAFEuNSVLFgBnQiNbk4P18FQa9cIpnw0M29SAkMpz0EL+
-	 wTGw2VVGNuQVghi9MLkT5AsaSSQFFmyaGBywXdWSLHE5xc6eqRFFpjpPKmjpfDpp3YEza
-	 +LCzmv4UvMKNcBwZODeRTEttskp7bRLm6GhGNrrtl7y3EfGYt24GXy+fH24NfsWj468co
-	 K8SN5S8Pna9S09bLIhQ9rnYqdD+nE2u6Y1vu5GTFBG+h8yNbJQrcEbdCZynLmfXrZXw==
+	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
+	b=u9hVjLZgiR8cOFU1iwhE0zximm3YGvwwxoSTKjQPCA+tSiQRolxAccS9jCO1QsBpJiNh
+	 5t5sekrOtDQdnJ9a43rtvjnqKF6kc1psFBX2G6+/Uj5bjgT/oBqFaOG0S/CmlPRu7z9/6
+	 ydpeejBQxyc9MSMY892JCU21ICNJI2ZnrXZrehpva1C+hskQ0gUf8XUaEgkOAAuyb0iKp
+	 dzTTRoYGZ7nPeRsyZBhmKnza2xMJeHKff8KrTeU13c1523N/U0QuBE8f1yT8crZLwJ2DI
+	 GFVvkX4iPpWT/iRu4vWNp6izvUyuo6rxBprrRO+X+yrg3JthGOh8c7yWtTez8K/QZ5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4QVqX1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPaOmKk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4155E60A2603;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C71260A2607;
 	Tue,  8 Dec 2026 19:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4QVqX1d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPaOmKk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796757940;
-	b=g7rnIPJzDVD+LXPpUQCznpBw89ziwxa/rz/SrQTzy+azm2hPTdWFq5GrZ+c9UR6REJQ6
-	 7K1E1Ev29yWSQ+1Ert0lN6de+IjeEbbHuRrWivCM0cunz7m3dYFgqTi+6x5l2On3kv8u3
-	 Fi0RPiKK1+ZU8FSI35U/5Pb/KCgSQhHTWQ6sH84mW0c84bQvb61sftd2VLmrUP357BO4o
-	 +JNU/FKi3Ckb1VhZ8awmPR1IUxEatymI4XV4q5GsQSrhJ04iVnZtillqkx2TQOKdDBUYD
-	 u4HpFVZME3dGFqeANwg1HCKx+09XyFvyQJBD/MjeZu3lcRzMgI5JcfH0oFOAAIlYEWw==
+	t=1796757941;
+	b=TtoKEfddt2DHIcImU6n/zSU5cyLNrc1xKp7cTAYfzOu1q9qXW8GKif4dIKPKAbCDscce
+	 XZuIgM5BKqE+fpVwu8ms36pBv56bzaaGzuRmUJBROLK3X2sVgVw+qq1voI9jnMKARKVVI
+	 xR/WdGNvwMJRnmhay/b/S14uQoaG8UbY/+TjtuDq0/S4xzrSXhcNDNVt8ty0YiqCNOOPH
+	 PUfA2oBLvWGTFkPqYfniU06B+z9YKxMPTgJQtU4PXaZyWkdO3IQu9pCI7Q2FeOXIgQfUy
+	 1bjmNJrJDEpNFw9/nfT5arhUzZl5iWxnAyXhlMv+avObufdJ2vPNOfskrIXInSpPsJw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796757940;
+	c=relaxed/relaxed; t=1796757941;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=U9M5L+TYOH3dOOGqonHtsRU7D1vL3MOQDpW81332IOY=;
-	b=HzaM1R+sEQyq1KA46UNY81TVaQ7aZ9zrQGpcW3MjRenfNKAHSAEEqIB9REXv1v3O8y3B
-	 OXTH+XG/cC5oMdRgaBF8zTBVFuA33GIlaPnqM+35+nreLaULwU8moU6oJFUvz0WgBQA3E
-	 xLKgF8COT+Utp3UJIsD0FZqkEQXIeVk+sE8PRykSiooG5//PGmDzuCftPXS91jcv/6Ogr
-	 Vlqt0Agdi4WhZqz3cSiEFLz1tU5gGRuJvd5OPSxjbfQ3K/CkOUiJq68ROF5X8cZOrWXLK
-	 UJQbcYfs/rbNHtdW+0mDNO5Lq4SxZLgCls3k0H3/fno+84jkdXgYqXQNDbFEyJXiFUQ==
+	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
+	b=zuFrmiKMevVBfU1TXNNeHWLyQA6inmAUjZxIJuSl1xW3yiY1OXm+xtjmf4ZEYR3f3eO2
+	 4QBTXS5R1gbfV1rBNZ2RiUgiiM0d8yo6jmMTtghvg0c0tSbO54O/g338uFQ8iYbsoBrk1
+	 +sQE18ECUh0I5Cy1d0FlK80iroktybzx2I/ctGRutJYTjs1PZn6mtrnXN7qnNj6nkTo5l
+	 p4v4KMAp/FhL9KhekG7nqxjJpZxulOMr73THLV1F27oDn8JbHyoN5F7d/GBA9irvONYYw
+	 46jm45DHouNzh0+WTu31uMVIOak1IV8cjImkJgeFlRQfcyrDJ+JD1T1rHWkBv3yWe1Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD2931F00A07;
-	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 18B5F1F00A1A;
+	Tue,  8 Dec 2026 19:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757940;
-	bh=U9M5L+TYOH3dOOGqonHtsRU7D1vL3MOQDpW81332IOY=;
+	s=k20260515; t=1796757941;
+	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S4QVqX1dinTuKrEsJUqLpgeZSKb9nAeRxKpensmnsFmFrcPVcOaL7W79z/GSYR2lG
-	 XolIwqjzy/Hlw9xi27s3Zn8/cQ8dDI8WeocFk1+6gqpdCLB6xHYXs0aC3qqwUfn3Hq
-	 63+Nwj4z27bxdhodpMB1+kkcyS+/hyhAiTfv/X7zlj7b8gAWSMwYXAsvkf0if04dlU
-	 L90PyyFqK4r5DRm5imj1Vr7ozg5MOj7MPlq1eIGaT62Y3BcvjLQ1q7gPCPYGaNedEC
-	 JTHeKpfc+iiBLobHVohTpNkJP+kWcKojN4qP0uNlp9Ric4S7rpqQ4LI1lbNenVw+nn
-	 e7D50uty6Odog==
+	b=jZPaOmKkI3am8ZcYLMbNBNu3twdTgF4UF9agaAuqpgkq4fZ0xvKU0YJmHRaVNLuxT
+	 4V4YGnm1W2nEzGPF4EX7Ba2LEylfE9OdwKv/MlVswQTePaFNIQCpKMno37AFevNFTm
+	 La4aULYm5Vr8UPo2+inFCttSmSf4kTkmQi87kf8jaRUBGJ79T/EM5N80nG2VBrenyd
+	 Scq+qUcgnbbCzpUJ3S9SN59AzD5Zb+rGEre+pcmNtSW80/u/vFj2c8itsmSpg14Z5w
+	 oYaoC175ewW8Px6W3RkUwXydNbAMrso98uyC8G09C/enT+rHk/m5CsDmHkLu6b4AK6
+	 Jt3y4/15ONXmQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3895251505;
+	by lkml.kernel.org (Postfix) with ESMTP id F093551515;
 	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 03:25:21 +0800
-Subject: [PATCH RFC 4/9] mm/swap: replace the per-cluster memcg id table
- with objcg_map
+Date: Wed, 09 Dec 2026 03:25:25 +0800
+Subject: [PATCH RFC 8/9] mm/workingset: drop the memcg ID and node ID from
+ shadow entries
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-objcg-map-v1-4-a896dc7ca970@tencent.com>
+Message-Id: <20261209-b4-objcg-map-v1-8-a896dc7ca970@tencent.com>
 References: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 In-Reply-To: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
@@ -104,11 +104,11 @@ Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
  linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
  Michal Hocko <mhocko@suse.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=21356;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=22817;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=fRdp8vbOpZnvv23fvS2qPSu9K2gHdebX7qgwa2MhpUo=;
- b=ZhPfN8qociaqrgD79Dwd9aAUwze8NqtZ+gLqSJ7mCP/04FbFBpBpW3dP59EEpPzTB65eTWu3n
- a9N82ewCB+BC6y3wU6HZnUjmSqo5AssinZUO+Xf0W7/1WxsZLKCHyXf
+ bh=K3HSWX1Gj0W81djsm3I7vWn8Sak1cM6SKzDzj/qT5So=;
+ b=chsB4pCgR5tctpqselS89DIgDu47XZ6LnU6R7Psj1/6zVqUB86HNmAO/S75XF3WB7tG7G5nzs
+ BG/m3RiiSYyCnuh1lWLnwlescttNxGmLPP2Aq+lgYSMCYXjA2hIA9AM
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -119,598 +119,602 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-Each swap cluster currently allocates a 1 KiB array of 16-bit private
-memcg IDs alongside its swap table, taking a private-ID reference per
-charged slot to allow uncharging after offlining.
+The xa_node objcg_map and the cluster owner_map/shadow_map now record the
+eviction obj_cgroup, so the packed memcg ID and node ID are redundant.
+Resolve the lruvec with obj_cgroup_lruvec() and pass struct
+workingset_shadow around instead of a bare value.
 
-Replace it with struct objcg_map owner_map embedded in ci: one 96-byte
-chain node per owning cgroup, promoting on a best-effort basis to a
-flat pointer array if many cgroups share a cluster. The chain node's objcg
-reference keeps the cgroup chargeable after offlining.
-
-Holding an objcg reference instead of a recycled ID means slots of an
-offlined cgroup now uncharge and charge swapin to the reparented ancestor.
-Shadow entries still carry memcg and node IDs until the following patches.
-
-This does change the OOM / split behavior a little bit, but should be very
-unlikely to trigger.
+Reserve one always-set value bit so a packed shadow can never equal
+xa_mk_value(0), which the swap table reserves for an empty placeholder.
+Timestamps widen to 61 bits (file) and 56 bits (anon) on 64-bit with
+memcg enabled, so bucket_order coarsening goes away; without memcg only
+NODES_SHIFT is packed.  A shadow stored directly in xa_head has no node to
+hold an owner and stays unattributable for now.
 
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/memcontrol.h |  4 +--
- include/linux/swap.h       |  8 +++---
- mm/memcontrol-v1.c         | 28 +++++++++-----------
- mm/memcontrol.c            | 32 ++++++++++++-----------
- mm/swap.h                  |  6 ++---
- mm/swap_state.c            | 28 +++++++++++---------
- mm/swap_table.h            | 65 +++++++---------------------------------------
- mm/swapfile.c              | 49 ++++++++++++----------------------
- 8 files changed, 78 insertions(+), 142 deletions(-)
+ include/linux/pagemap.h |   2 +-
+ mm/filemap.c            |  44 ++++++++----
+ mm/internal.h           |  19 ++++-
+ mm/swap_state.c         |   2 +-
+ mm/swap_table.h         |  12 +++-
+ mm/workingset.c         | 188 +++++++++++++++++++++++-------------------------
+ 6 files changed, 146 insertions(+), 121 deletions(-)
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 7b5a336f536e..65e7a49b24f6 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -711,7 +711,7 @@ static inline int mem_cgroup_charge(struct folio *folio, struct mm_struct *mm,
- int mem_cgroup_charge_hugetlb(struct folio *folio, struct mm_struct *mm,
- 			      gfp_t gfp);
+diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
+index 6d790558cb01..a949cb86b03a 100644
+--- a/include/linux/pagemap.h
++++ b/include/linux/pagemap.h
+@@ -1355,7 +1355,7 @@ loff_t mapping_seek_hole_data(struct address_space *, loff_t start, loff_t end,
  
--int mem_cgroup_swapin_charge_folio(struct folio *folio, unsigned short id,
-+int mem_cgroup_swapin_charge_folio(struct folio *folio, struct obj_cgroup *objcg,
- 				   struct mm_struct *mm, gfp_t gfp);
+ /* Must be non-static for BPF error injection */
+ int __filemap_add_folio(struct address_space *mapping, struct folio *folio,
+-		pgoff_t index, gfp_t gfp, void **shadowp);
++		pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp);
  
- void __mem_cgroup_uncharge(struct folio *folio);
-@@ -1216,7 +1216,7 @@ static inline int mem_cgroup_charge_hugetlb(struct folio *folio,
- }
+ bool filemap_range_has_writeback(struct address_space *mapping,
+ 				 loff_t start_byte, loff_t end_byte);
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 1e12e8f8064a..5cb0b270e330 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -851,7 +851,7 @@ void replace_page_cache_folio(struct folio *old, struct folio *new)
+ EXPORT_SYMBOL_GPL(replace_page_cache_folio);
  
- static inline int mem_cgroup_swapin_charge_folio(struct folio *folio,
--		 unsigned short id, struct mm_struct *mm, gfp_t gfp)
-+		 struct obj_cgroup *objcg, struct mm_struct *mm, gfp_t gfp)
+ noinline int __filemap_add_folio(struct address_space *mapping,
+-		struct folio *folio, pgoff_t index, gfp_t gfp, void **shadowp)
++		struct folio *folio, pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp)
  {
- 	return 0;
- }
-diff --git a/include/linux/swap.h b/include/linux/swap.h
-index a3a98dc474c3..1eb893354284 100644
---- a/include/linux/swap.h
-+++ b/include/linux/swap.h
-@@ -527,12 +527,12 @@ static inline int mem_cgroup_try_charge_swap(struct folio *folio)
- 	return __mem_cgroup_try_charge_swap(folio);
- }
+ 	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
+ 	bool huge;
+@@ -876,10 +876,10 @@ noinline int __filemap_add_folio(struct address_space *mapping,
+ 	for (;;) {
+ 		int order = -1;
+ 		void *entry, *old = NULL;
++		struct obj_cgroup *objcg = NULL;
  
--extern void __mem_cgroup_uncharge_swap(unsigned short id, unsigned int nr_pages);
--static inline void mem_cgroup_uncharge_swap(unsigned short id, unsigned int nr_pages)
-+extern void __mem_cgroup_uncharge_swap(struct obj_cgroup *objcg, unsigned int nr_pages);
-+static inline void mem_cgroup_uncharge_swap(struct obj_cgroup *objcg, unsigned int nr_pages)
+ 		xas_lock_irq(&xas);
+ 		xas_for_each_conflict(&xas, entry) {
+-			old = entry;
+ 			if (!xa_is_value(entry)) {
+ 				xas_set_err(&xas, -EEXIST);
+ 				goto unlock;
+@@ -888,8 +888,12 @@ noinline int __filemap_add_folio(struct address_space *mapping,
+ 			 * If a larger entry exists,
+ 			 * it will be the first and only entry iterated.
+ 			 */
+-			if (order == -1)
++			if (!old) {
++				old = entry;
+ 				order = xas_get_order(&xas);
++				if (shadowp)
++					objcg = xas_get_objcg(&xas);
++			}
+ 		}
+ 
+ 		if (old) {
+@@ -913,13 +917,20 @@ noinline int __filemap_add_folio(struct address_space *mapping,
+ 				}
+ 				xas_reset(&xas);
+ 			}
+-			if (shadowp)
+-				*shadowp = old;
+ 		}
+ 
++		/*
++		 * Pin the shadow's objcg before xas_store() clears its map bit
++		 * and potentially drops the last reference.
++		 */
++		if (shadowp && old)
++			workingset_shadow_init(shadowp, old, objcg);
++
+ 		xas_store(&xas, folio);
+-		if (xas_error(&xas))
++		if (xas_error(&xas)) {
++			workingset_shadow_release(shadowp);
+ 			goto unlock;
++		}
+ 
+ 		mapping->nrpages += nr;
+ 
+@@ -959,7 +970,7 @@ ALLOW_ERROR_INJECTION(__filemap_add_folio, ERRNO);
+ int filemap_add_folio(struct address_space *mapping, struct folio *folio,
+ 				pgoff_t index, gfp_t gfp)
  {
- 	if (mem_cgroup_disabled())
- 		return;
--	__mem_cgroup_uncharge_swap(id, nr_pages);
-+	__mem_cgroup_uncharge_swap(objcg, nr_pages);
- }
- 
- long mem_cgroup_get_folio_swap_margin(const struct folio *folio);
-@@ -544,7 +544,7 @@ static inline int mem_cgroup_try_charge_swap(struct folio *folio)
- 	return 0;
- }
- 
--static inline void mem_cgroup_uncharge_swap(unsigned short id,
-+static inline void mem_cgroup_uncharge_swap(struct obj_cgroup *objcg,
- 					    unsigned int nr_pages)
- {
- }
-diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-index b7f286888507..b8c2f01207c6 100644
---- a/mm/memcontrol-v1.c
-+++ b/mm/memcontrol-v1.c
-@@ -271,7 +271,7 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 	struct mem_cgroup *memcg;
- 	struct obj_cgroup *objcg;
- 	unsigned int nr_entries;
--	unsigned short private_id;
-+	int err;
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-@@ -291,27 +291,21 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 
- 	rcu_read_lock();
- 	memcg = obj_cgroup_memcg(objcg);
--	/*
--	 * In case the memcg owning these pages has been offlined and doesn't
--	 * have an ID allocated to it anymore, charge the closest online
--	 * ancestor for the swap instead and cancel the memory+swap charge
--	 * if the ID refers to the root memcg.
--	 */
- 	nr_entries = folio_nr_pages(folio);
--	private_id = mem_cgroup_private_id_get(memcg, nr_entries);
--	mod_memcg_state(memcg, MEMCG_SWAP, nr_entries);
- 
--	__swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_entries, private_id);
-+	err = __swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_entries, objcg);
- 
- 	folio_unqueue_deferred_split(folio);
- 	folio->memcg_data = 0;
- 
- 	if (!obj_cgroup_is_root(objcg)) {
- 		page_counter_uncharge(&memcg->memory, nr_entries);
--
--		if (mem_cgroup_private_id_is_root(private_id))
-+		/* Drop memsw now if the slot has no cgroup record to uncharge later. */
-+		if (unlikely(err))
- 			page_counter_uncharge(&memcg->memsw, nr_entries);
+-	void *shadow = NULL;
++	struct workingset_shadow shadow = {};
+ 	int ret;
+ 	struct mem_cgroup *tmp;
+ 	bool kernel_file = test_bit(AS_KERNEL_FILE, &mapping->flags);
+@@ -988,14 +999,15 @@ int filemap_add_folio(struct address_space *mapping, struct folio *folio,
+ 		 * get overwritten with something else, is a waste of memory.
+ 		 */
+ 		WARN_ON_ONCE(folio_test_active(folio));
+-		if (shadow)
+-			workingset_refault(folio, shadow);
++		if (shadow.val)
++			workingset_refault(folio, &shadow);
+ 		folio_add_lru(folio);
+ 		if (kernel_file)
+ 			mod_node_page_state(folio_pgdat(folio),
+ 					    NR_KERNEL_FILE_PAGES,
+ 					    folio_nr_pages(folio));
  	}
-+	if (likely(!err))
-+		mod_memcg_state(memcg, MEMCG_SWAP, nr_entries);
++	workingset_shadow_release(&shadow);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(filemap_add_folio);
+@@ -4733,7 +4745,7 @@ static void filemap_cachestat(struct address_space *mapping,
  
- 	/*
- 	 * The caller must hold the swap cluster lock with IRQ off. It is
-@@ -340,8 +334,8 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- void memcg1_swapin(struct folio *folio)
- {
- 	struct swap_cluster_info *ci;
-+	struct obj_cgroup *objcg;
- 	unsigned long nr_pages;
--	unsigned short id;
+ 		if (xa_is_value(folio)) {
+ 			/* page is evicted */
+-			void *shadow = (void *)folio;
++			struct workingset_shadow shadow;
+ 			bool workingset; /* not used */
  
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-@@ -367,11 +361,13 @@ void memcg1_swapin(struct folio *folio)
- 	 * memory+swap charge, drop the swap entry duplicate.
- 	 */
- 	nr_pages = folio_nr_pages(folio);
-+	rcu_read_lock();
- 	ci = swap_cluster_get_and_lock(folio);
--	id = __swap_cgroup_clear(ci, swp_cluster_offset(folio->swap),
--				 nr_pages);
-+	objcg = __swap_cgroup_clear(ci, swp_cluster_offset(folio->swap), nr_pages);
- 	swap_cluster_unlock(ci);
--	mem_cgroup_uncharge_swap(id, nr_pages);
+ 			cs->nr_evicted += nr_pages;
+@@ -4742,7 +4754,6 @@ static void filemap_cachestat(struct address_space *mapping,
+ 			if (shmem_mapping(mapping)) {
+ 				/* shmem file - in swap cache */
+ 				swp_entry_t swp = radix_to_swp_entry(folio);
+-				struct workingset_shadow swp_shadow;
+ 
+ 				/* swapin error results in poisoned entry */
+ 				if (!softleaf_is_swap(swp))
+@@ -4758,12 +4769,15 @@ static void filemap_cachestat(struct address_space *mapping,
+ 				 * invalidation, so there might not be
+ 				 * a shadow in the swapcache (yet).
+ 				 */
+-				if (!swap_cache_get_shadow(swp, &swp_shadow))
++				if (!swap_cache_get_shadow(swp, &shadow))
+ 					goto resched;
+-				shadow = swp_shadow.val;
+-			}
++			} else
+ #endif
+-			if (workingset_test_recent(shadow, true, &workingset, false))
++			{
++				shadow.val = (void *)folio;
++				shadow.objcg = xas_get_objcg(&xas);
++			}
++			if (workingset_test_recent(&shadow, true, &workingset, false))
+ 				cs->nr_recently_evicted += nr_pages;
+ 
+ 			goto resched;
+diff --git a/mm/internal.h b/mm/internal.h
+index 375a0b378013..f055b1276ad2 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -50,6 +50,19 @@ static inline struct obj_cgroup *workingset_shadow_objcg(const struct workingset
+ 	return IS_ENABLED(CONFIG_MEMCG) && shadow ? shadow->objcg : NULL;
+ }
+ 
++/*
++ * Initialize an owned shadow, taking a reference on @objcg. Must be paired
++ * with workingset_shadow_release().
++ */
++static inline void workingset_shadow_init(struct workingset_shadow *shadow,
++					  void *val, struct obj_cgroup *objcg)
++{
 +	if (objcg)
-+		mem_cgroup_uncharge_swap(objcg, nr_pages);
-+	rcu_read_unlock();
- }
- #endif
- 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index b1fe07513e5e..402d8161455c 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -5497,7 +5497,7 @@ int mem_cgroup_charge_hugetlb(struct folio *folio, struct mm_struct *mm,
- /**
-  * mem_cgroup_swapin_charge_folio - Charge a newly allocated folio for swapin.
-  * @folio: the folio to charge
-- * @id: memory cgroup id
-+ * @objcg: object cgroup previously charged for the swap slot, or NULL
-  * @mm: mm context of the victim
-  * @gfp: reclaim mode
-  *
-@@ -5506,7 +5506,7 @@ int mem_cgroup_charge_hugetlb(struct folio *folio, struct mm_struct *mm,
-  *
-  * Returns 0 on success. Otherwise, an error code is returned.
-  */
--int mem_cgroup_swapin_charge_folio(struct folio *folio, unsigned short id,
-+int mem_cgroup_swapin_charge_folio(struct folio *folio, struct obj_cgroup *objcg,
- 				   struct mm_struct *mm, gfp_t gfp)
++		obj_cgroup_get(objcg);
++	shadow->val = val;
++	shadow->objcg = objcg;
++}
++
+ static inline void workingset_shadow_release(struct workingset_shadow *shadow)
  {
- 	struct mem_cgroup *memcg;
-@@ -5516,7 +5516,7 @@ int mem_cgroup_swapin_charge_folio(struct folio *folio, unsigned short id,
- 		return 0;
- 
- 	rcu_read_lock();
--	memcg = mem_cgroup_from_private_id(id);
-+	memcg = obj_cgroup_memcg(objcg);
- 	if (!memcg || !css_tryget_online(&memcg->css))
- 		memcg = get_mem_cgroup_from_mm(mm);
- 	rcu_read_unlock();
-@@ -6070,7 +6070,7 @@ int __mem_cgroup_try_charge_swap(struct folio *folio)
- 	struct page_counter *counter;
- 	struct mem_cgroup *memcg;
- 	struct obj_cgroup *objcg;
--	unsigned short private_id;
-+	int err;
- 
- 	if (do_memsw_account())
- 		return 0;
-@@ -6087,47 +6087,49 @@ int __mem_cgroup_try_charge_swap(struct folio *folio)
- 			return 0;
- 		}
- 
--		private_id = mem_cgroup_private_id_get(memcg, nr_pages);
--
--		if (!mem_cgroup_private_id_is_root(private_id) &&
-+		if (!obj_cgroup_is_root(objcg) &&
- 		    !page_counter_try_charge(&memcg->swap, nr_pages, &counter)) {
- 			memcg_memory_event(memcg, MEMCG_SWAP_MAX);
- 			memcg_memory_event(memcg, MEMCG_SWAP_FAIL);
--			mem_cgroup_private_id_put(private_id, nr_pages);
- 			return -ENOMEM;
- 		}
- 		mod_memcg_state(memcg, MEMCG_SWAP, nr_pages);
- 	}
- 
- 	ci = swap_cluster_get_and_lock(folio);
--	__swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_pages, private_id);
-+	err = __swap_cgroup_set(ci, swp_cluster_offset(folio->swap), nr_pages, objcg);
- 	swap_cluster_unlock(ci);
-+	if (unlikely(err)) {
-+		/* The slot has no cgroup record, undo the charge now. */
-+		mem_cgroup_uncharge_swap(objcg, nr_pages);
-+		return -ENOMEM;
-+	}
- 
- 	return 0;
+ 	if (!shadow)
+@@ -59,12 +72,12 @@ static inline void workingset_shadow_release(struct workingset_shadow *shadow)
+ 	shadow->objcg = NULL;
  }
  
- /**
-  * __mem_cgroup_uncharge_swap - uncharge swap space
-- * @id: cgroup id to uncharge
-+ * @objcg: the cgroup the swap slots were charged to
-  * @nr_pages: the amount of swap space to uncharge
-+ *
-+ * The caller must either hold a reference on @objcg or be in an RCU read-side
-+ * critical section (obj_cgroup itself is freed via kfree_rcu()).
-  */
--void __mem_cgroup_uncharge_swap(unsigned short id, unsigned int nr_pages)
-+void __mem_cgroup_uncharge_swap(struct obj_cgroup *objcg, unsigned int nr_pages)
- {
--	struct obj_cgroup *objcg;
- 	struct mem_cgroup *memcg;
+-bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+-			    bool flush);
++bool workingset_test_recent(const struct workingset_shadow *shadow,
++			    bool file, bool *workingset, bool flush);
+ void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages);
+ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+ 			 struct workingset_shadow *shadow);
+-void workingset_refault(struct folio *folio, void *shadow);
++void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow);
+ void workingset_activation(struct folio *folio);
  
- 	rcu_read_lock();
--	objcg = obj_cgroup_from_private_id(id);
- 	memcg = obj_cgroup_memcg(objcg);
- 	if (memcg) {
--		if (!mem_cgroup_private_id_is_root(id)) {
-+		if (!obj_cgroup_is_root(objcg)) {
- 			if (do_memsw_account())
- 				page_counter_uncharge(&memcg->memsw, nr_pages);
- 			else
- 				page_counter_uncharge(&memcg->swap, nr_pages);
- 		}
- 		mod_memcg_state(memcg, MEMCG_SWAP, -nr_pages);
--		__mem_cgroup_private_id_put(objcg, id, nr_pages);
- 	}
- 	rcu_read_unlock();
- }
-diff --git a/mm/swap.h b/mm/swap.h
-index d488a69c2809..fe290efd78d4 100644
---- a/mm/swap.h
-+++ b/mm/swap.h
-@@ -5,11 +5,11 @@
- #include <linux/atomic.h> /* for atomic_long_t */
- #include <linux/mm.h> /* for PAGE_SHIFT */
- #include <linux/memcontrol.h> /* for mem_cgroup_swappiness() */
-+#include <linux/objcg_map.h>
- #include <linux/swap.h> /* for MAX_SWAPFILES_SHIFT, struct swap_info_struct */
- 
- struct mempolicy;
- struct swap_iocb;
--struct swap_memcg_table;
- struct swap_io_ctx;
- 
- #if defined(MAX_POSSIBLE_PHYSMEM_BITS)
-@@ -58,9 +58,7 @@ struct swap_cluster_info {
- 	u8 order;
- 	atomic_long_t __rcu *table;	/* Swap table entries, see mm/swap_table.h */
- 	unsigned int *extend_table;	/* For large swap count, protected by ci->lock */
--#ifdef CONFIG_MEMCG
--	struct swap_memcg_table *memcg_table;	/* Swap table entries' cgroup record */
--#endif
-+	struct objcg_map owner_map;	/* Swap table entries' cgroup record */
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	unsigned long *zero_bitmap;
- #endif
+ /* mm/folio.c */
 diff --git a/mm/swap_state.c b/mm/swap_state.c
-index da65d75ceead..2175edf6873f 100644
+index 50a4412fe2fd..ef938ecc78ad 100644
 --- a/mm/swap_state.c
 +++ b/mm/swap_state.c
-@@ -159,12 +159,12 @@ void *swap_cache_get_shadow(swp_entry_t entry)
-  * @targ_entry: The target swap entry to check, will be rounded down by @nr
-  * @nr: Number of slots to check, must be a power of 2
-  * @shadowp: Returns the shadow value if one exists in the range
-- * @memcg_id: Returns the memory cgroup id, NULL to ignore cgroup check
-+ * @objcgp: Returns the charged cgroup, NULL to ignore cgroup check
-  *
-  * Check if all slots covered by given range have a swap count >= 1.
-- * Retrieves the shadow if there is one. If @memcg_id is not NULL, also
-- * checks if all slots belong to the same cgroup and return the cgroup
-- * private id.
-+ * Retrieves the shadow if there is one. If @objcgp is not NULL, also
-+ * checks if all slots belong to the same cgroup and returns that objcg
-+ * (kept alive by ci->owner_map once the caller installs the locked folio).
-  *
-  * Context: Caller must lock the cluster.
-  * Return: 0 if success, error code if failed.
-@@ -172,9 +172,10 @@ void *swap_cache_get_shadow(swp_entry_t entry)
- static int __swap_cache_add_check(struct swap_cluster_info *ci,
- 				  swp_entry_t targ_entry,
- 				  unsigned long nr, void **shadowp,
--				  unsigned short *memcg_id)
-+				  struct obj_cgroup **objcgp)
- {
- 	unsigned int ci_off, ci_end;
-+	struct obj_cgroup *objcg = NULL;
- 	unsigned long old_tb;
- 	bool is_zero;
+@@ -535,7 +535,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
  
-@@ -200,11 +201,11 @@ static int __swap_cache_add_check(struct swap_cluster_info *ci,
- 		return -ENOENT;
- 	if (shadowp)
- 		*shadowp = swp_tb_to_shadow(old_tb);
--	if (memcg_id)
--		*memcg_id = __swap_cgroup_get(ci, ci_off);
-+	if (objcgp)
-+		objcg = objcg_map_get(&ci->owner_map, ci_off);
+ 	/* Run before memcg1_swapin() clears ci->owner_map (which pins shadow.objcg). */
+ 	if (shadow.val)
+-		workingset_refault(folio, shadow.val);
++		workingset_refault(folio, &shadow);
+ 	/* memsw uncharges swap when folio is added to swap cache */
+ 	memcg1_swapin(folio);
  
- 	if (nr == 1)
--		return 0;
-+		goto out;
- 
- 	is_zero = __swap_table_test_zero(ci, ci_off);
- 	ci_off = round_down(ci_off, nr);
-@@ -214,10 +215,13 @@ static int __swap_cache_add_check(struct swap_cluster_info *ci,
- 		if (unlikely(!swp_tb_is_shadow(old_tb) ||
- 			     !__swp_tb_get_count(old_tb) ||
- 			     is_zero != __swap_table_test_zero(ci, ci_off) ||
--			     (memcg_id && *memcg_id != __swap_cgroup_get(ci, ci_off))))
-+			     (objcgp && objcg != objcg_map_get(&ci->owner_map, ci_off))))
- 			return -EBUSY;
- 	} while (++ci_off < ci_end);
- 
-+out:
-+	if (objcgp)
-+		*objcgp = objcg;
- 	return 0;
- }
- 
-@@ -438,7 +442,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 	swp_entry_t entry;
- 	struct folio *folio;
- 	void *shadow = NULL;
--	unsigned short memcg_id;
-+	struct obj_cgroup *objcg = NULL;
- 	unsigned long address, nr_pages = 1UL << order;
- 	struct vm_area_struct *vma = vmf ? vmf->vma : NULL;
- 
-@@ -470,7 +474,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 
- 	/* Double check the range is still not in conflict */
- 	spin_lock(&ci->lock);
--	err = __swap_cache_add_check(ci, targ_entry, nr_pages, &shadow, &memcg_id);
-+	err = __swap_cache_add_check(ci, targ_entry, nr_pages, &shadow, &objcg);
- 	if (unlikely(err)) {
- 		spin_unlock(&ci->lock);
- 		folio_put(folio);
-@@ -482,7 +486,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 	__swap_cache_do_add_folio(ci, folio, entry);
- 	spin_unlock(&ci->lock);
- 
--	if (mem_cgroup_swapin_charge_folio(folio, memcg_id,
-+	if (mem_cgroup_swapin_charge_folio(folio, objcg,
- 					   vmf ? vmf->vma->vm_mm : NULL, gfp)) {
- 		spin_lock(&ci->lock);
- 		__swap_cache_do_del_folio(ci, folio, entry, shadow);
 diff --git a/mm/swap_table.h b/mm/swap_table.h
-index 072625d60d54..76fd7f30d1f5 100644
+index d333a7c2dad0..d6c424386390 100644
 --- a/mm/swap_table.h
 +++ b/mm/swap_table.h
-@@ -11,11 +11,6 @@ struct swap_table {
- 	atomic_long_t entries[SWAPFILE_CLUSTER];
- };
+@@ -143,6 +143,7 @@ static inline unsigned long shadow_to_swp_tb(void *shadow, unsigned char flags)
+ 	BUILD_BUG_ON((unsigned long)xa_mk_value(0) != SWP_TB_SHADOW_MARK);
  
--/* For storing memcg private id */
--struct swap_memcg_table {
--	unsigned short id[SWAPFILE_CLUSTER];
--};
--
- #define SWP_TABLE_USE_PAGE (sizeof(struct swap_table) == PAGE_SIZE)
+ 	VM_WARN_ON_ONCE(shadow && !xa_is_value(shadow));
++	VM_WARN_ON_ONCE(shadow == (void *)SWP_TB_SHADOW_MARK);
+ 	VM_WARN_ON_ONCE(shadow && ((unsigned long)shadow & SWP_TB_FLAGS_MASK));
+ 
+ 	return (unsigned long)shadow | SWP_TB_SHADOW_MARK | __flags_to_swp_tb(flags);
+@@ -193,9 +194,16 @@ static inline struct folio *swp_tb_to_folio(unsigned long swp_tb)
+ 
+ static inline void *swp_tb_to_shadow(unsigned long swp_tb)
+ {
++	unsigned long shadow;
++
+ 	VM_WARN_ON(!swp_tb_is_shadow(swp_tb));
+-	/* No shift needed, xa_value is stored as it is in the lower bits. */
+-	return (void *)(swp_tb & ~SWP_TB_FLAGS_MASK);
++	/*
++	 * No shift needed, xa_value is stored as it is in the lower bits.
++	 * SWP_TB_SHADOW_MARK alone (xa_mk_value(0)) represents an empty
++	 * placeholder with no shadow recorded.
++	 */
++	shadow = swp_tb & ~SWP_TB_FLAGS_MASK;
++	return shadow == SWP_TB_SHADOW_MARK ? NULL : (void *)shadow;
+ }
+ 
+ static inline unsigned char __swp_tb_get_count(unsigned long swp_tb)
+diff --git a/mm/workingset.c b/mm/workingset.c
+index c6f62c1b1341..cadc97aea670 100644
+--- a/mm/workingset.c
++++ b/mm/workingset.c
+@@ -181,10 +181,15 @@
+  * refault distance will immediately activate the refaulting page.
+  */
+ 
+-#define WORKINGSET_SHIFT 1
++/*
++ * Reserve a non-zero valid bit above the xa_value marker so a packed shadow
++ * can never equal xa_mk_value(0), which the swap table reserves for an empty
++ * placeholder slot with no shadow recorded.
++ */
++#define SHADOW_VALID_SHIFT	1
++#define WORKINGSET_SHIFT	1
+ #define EVICTION_SHIFT	((BITS_PER_LONG - BITS_PER_XA_VALUE) +	\
+-			 WORKINGSET_SHIFT + NODES_SHIFT + \
+-			 MEM_CGROUP_ID_SHIFT)
++			 SHADOW_VALID_SHIFT + WORKINGSET_SHIFT)
+ #define EVICTION_SHIFT_ANON	(EVICTION_SHIFT + SWAP_COUNT_SHIFT)
+ #define EVICTION_MASK	(~0UL >> EVICTION_SHIFT)
+ #define EVICTION_MASK_ANON	(~0UL >> EVICTION_SHIFT_ANON)
+@@ -196,44 +201,63 @@
+ #define LRU_REFS_BITS ((LRU_REFS_WIDTH + 2) - 1)
  
  /*
-@@ -45,7 +40,7 @@ struct swap_memcg_table {
-  *   part might be all 0 if the working shadow info is absent. In such a case,
-  *   we still want to keep the shadow format as a placeholder.
+- * Eviction timestamps need to be able to cover the full range of
+- * actionable refaults. However, bits are tight in the xarray
+- * entry, and after storing the identifier for the lruvec there might
+- * not be enough left to represent every single actionable refault. In
+- * that case, we have to sacrifice granularity for distance, and group
+- * evictions into coarser buckets by shaving off lower timestamp bits.
++ * When memcg is disabled, no objcg exists so we pack only the NUMA node
++ * ID into the shadow value. And anon shadow reserves some bits for swap
++ * counting.
+  */
+-static unsigned int bucket_order[ANON_AND_FILE] __read_mostly;
++static inline unsigned long shadow_eviction_mask(bool file)
++{
++	unsigned long mask = file ? EVICTION_MASK : EVICTION_MASK_ANON;
+ 
+-static void *pack_shadow(int memcgid, pg_data_t *pgdat, unsigned long eviction,
++	if (mem_cgroup_disabled())
++		mask >>= NODES_SHIFT;
++	return mask;
++}
++
++static void *pack_shadow(pg_data_t *pgdat, unsigned long eviction,
+ 			 bool workingset, bool file)
+ {
+-	eviction &= file ? EVICTION_MASK : EVICTION_MASK_ANON;
+-	eviction = (eviction << MEM_CGROUP_ID_SHIFT) | memcgid;
+-	eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
++	eviction &= shadow_eviction_mask(file);
++	if (mem_cgroup_disabled())
++		eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
+ 	eviction = (eviction << WORKINGSET_SHIFT) | workingset;
++	eviction = (eviction << SHADOW_VALID_SHIFT) | 1;
+ 
+ 	return xa_mk_value(eviction);
+ }
+ 
+-static void unpack_shadow(void *shadow, int *memcgidp, pg_data_t **pgdat,
++static void unpack_shadow(void *shadow, pg_data_t **pgdatp,
+ 			  unsigned long *evictionp, bool *workingsetp)
+ {
+ 	unsigned long entry = xa_to_value(shadow);
+-	int memcgid, nid;
+-	bool workingset;
+ 
+-	workingset = entry & ((1UL << WORKINGSET_SHIFT) - 1);
++	entry >>= SHADOW_VALID_SHIFT;
++	*workingsetp = entry & ((1UL << WORKINGSET_SHIFT) - 1);
+ 	entry >>= WORKINGSET_SHIFT;
+-	nid = entry & ((1UL << NODES_SHIFT) - 1);
+-	entry >>= NODES_SHIFT;
+-	memcgid = entry & ((1UL << MEM_CGROUP_ID_SHIFT) - 1);
+-	entry >>= MEM_CGROUP_ID_SHIFT;
++	if (mem_cgroup_disabled()) {
++		int nid = entry & ((1UL << NODES_SHIFT) - 1);
+ 
+-	*memcgidp = memcgid;
+-	*pgdat = NODE_DATA(nid);
++		entry >>= NODES_SHIFT;
++		*pgdatp = NODE_DATA(nid);
++	} else {
++		*pgdatp = NULL;
++	}
+ 	*evictionp = entry;
+-	*workingsetp = workingset;
++}
++
++/*
++ * Resolve a shadow to the lruvec whose eviction clock produced it.
++ * Caller must hold rcu_read_lock().
++ */
++static struct lruvec *shadow_lruvec(const struct workingset_shadow *shadow, pg_data_t *pgdat)
++{
++	struct obj_cgroup *objcg = workingset_shadow_objcg(shadow);
++
++	if (objcg)
++		return obj_cgroup_lruvec(objcg);
++	if (mem_cgroup_disabled())
++		return mem_cgroup_lruvec(NULL, pgdat);
++	return NULL;
+ }
+ 
+ #ifdef CONFIG_LRU_GEN
+@@ -253,9 +277,8 @@ static void lru_gen_eviction(struct folio *folio,
+ 	struct mem_cgroup *memcg;
+ 	struct pglist_data *pgdat = folio_pgdat(folio);
+ 	struct obj_cgroup *objcg;
+-	unsigned short memcg_id;
+ 
+-	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS >
++	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS + NODES_SHIFT >
+ 		     BITS_PER_LONG - max(EVICTION_SHIFT, EVICTION_SHIFT_ANON));
+ 
+ 	rcu_read_lock();
+@@ -272,10 +295,9 @@ static void lru_gen_eviction(struct folio *folio,
+ 
+ 	hist = lru_hist_from_seq(min_seq);
+ 	atomic_long_add(delta, &lrugen->evicted[hist][type][tier]);
+-	memcg_id = mem_cgroup_private_id(memcg);
+ 	rcu_read_unlock();
+ 
+-	shadow->val = pack_shadow(memcg_id, pgdat, token, refs & 1, type);
++	shadow->val = pack_shadow(pgdat, token, refs & 1, type);
+ 	shadow->objcg = objcg;
+ }
+ 
+@@ -283,26 +305,25 @@ static void lru_gen_eviction(struct folio *folio,
+  * Tests if the shadow entry is for a folio that was recently evicted.
+  * Fills in @lruvec, @token, @workingset with the values unpacked from shadow.
+  */
+-static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
+-				unsigned long *token, bool *workingset, bool file)
++static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
++				struct lruvec **lruvec, unsigned long *token,
++				bool *workingset, bool file)
+ {
+-	int memcg_id;
++	pg_data_t *pgdat;
+ 	unsigned long max_seq;
+-	struct mem_cgroup *memcg;
+-	struct pglist_data *pgdat;
+-
+-	unpack_shadow(shadow, &memcg_id, &pgdat, token, workingset);
+ 
+-	memcg = mem_cgroup_from_private_id(memcg_id);
+-	*lruvec = mem_cgroup_lruvec(memcg, pgdat);
++	unpack_shadow(shadow->val, &pgdat, token, workingset);
++	*lruvec = shadow_lruvec(shadow, pgdat);
++	if (!*lruvec)
++		return false;
+ 
+ 	max_seq = READ_ONCE((*lruvec)->lrugen.max_seq);
+-	max_seq &= (file ? EVICTION_MASK : EVICTION_MASK_ANON) >> LRU_REFS_BITS;
++	max_seq &= shadow_eviction_mask(file) >> LRU_REFS_BITS;
+ 
+ 	return abs_diff(max_seq, *token >> LRU_REFS_BITS) < MAX_NR_GENS;
+ }
+ 
+-static void lru_gen_refault(struct folio *folio, void *shadow)
++static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
+ {
+ 	bool recent;
+ 	int hist, tier, refs;
+@@ -355,13 +376,14 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
+ 
+ static void lru_gen_eviction(struct folio *folio, struct workingset_shadow *shadow) {}
+ 
+-static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
+-				unsigned long *token, bool *workingset, bool file)
++static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
++				struct lruvec **lruvec, unsigned long *token,
++				bool *workingset, bool file)
+ {
+ 	return false;
+ }
+ 
+-static void lru_gen_refault(struct folio *folio, void *shadow)
++static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
+ {
+ }
+ 
+@@ -409,7 +431,6 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+ 	struct obj_cgroup *objcg;
+ 	unsigned long eviction;
+ 	struct lruvec *lruvec;
+-	int memcgid;
+ 
+ 	/* Folio is fully exclusive and pins folio's memory cgroup pointer */
+ 	VM_BUG_ON_FOLIO(folio_test_lru(folio), folio);
+@@ -425,12 +446,9 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+ 	objcg = lruvec_tryget_objcg(lruvec);
+ 	if (!mem_cgroup_disabled() && !objcg)
+ 		return;
+-	/* XXX: target_memcg can be NULL, go through lruvec */
+-	memcgid = mem_cgroup_private_id(lruvec_memcg(lruvec));
+ 	eviction = atomic_long_read(&lruvec->nonresident_age);
+-	eviction >>= bucket_order[file];
+ 	workingset_age_nonresident(lruvec, folio_nr_pages(folio));
+-	shadow->val = pack_shadow(memcgid, pgdat, eviction,
++	shadow->val = pack_shadow(pgdat, eviction,
+ 				  folio_test_workingset(folio), file);
+ 	shadow->objcg = objcg;
+ }
+@@ -439,7 +457,7 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
+  * workingset_test_recent - tests if the shadow entry is for a folio that was
+  * recently evicted. Also fills in @workingset with the value unpacked from
+  * shadow.
+- * @shadow: the shadow entry to be tested.
++ * @shadow: the shadow entry and its recorded eviction cgroup.
+  * @file: whether the corresponding folio is from the file lru.
+  * @workingset: where the workingset value unpacked from shadow should
+  * be stored.
+@@ -447,54 +465,44 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
   *
-- *   Memcg ID is embedded in SHADOW_VAL.
-+ *   The slot's charged owner is recorded in the cluster's owner_map.
-  *
-  * - PFN: Swap slot is in use, and cached. Memcg info is recorded on the page
-  *   struct.
-@@ -322,62 +317,20 @@ static inline void __swap_table_clear_zero(struct swap_cluster_info *ci,
- #endif
- }
- 
--#ifdef CONFIG_MEMCG
--static inline void __swap_cgroup_set(struct swap_cluster_info *ci,
--		unsigned int ci_off, unsigned long nr, unsigned short id)
-+static inline int __swap_cgroup_set(struct swap_cluster_info *ci,
-+		unsigned int ci_off, unsigned long nr, struct obj_cgroup *objcg)
+  * Return: true if the shadow is for a recently evicted folio; false otherwise.
+  */
+-bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+-				bool flush)
++bool workingset_test_recent(const struct workingset_shadow *shadow,
++			    bool file, bool *workingset, bool flush)
  {
- 	lockdep_assert_held(&ci->lock);
--	VM_WARN_ON_ONCE(ci_off >= SWAPFILE_CLUSTER);
--	if (WARN_ON_ONCE(!ci->memcg_table))
--		return;
--	do {
--		ci->memcg_table->id[ci_off++] = id;
--	} while (--nr);
-+	return objcg_map_set(&ci->owner_map, ci_off, nr, objcg,
-+			     SWAPFILE_CLUSTER, GFP_ATOMIC);
- }
+-	struct mem_cgroup *eviction_memcg;
++	struct mem_cgroup *eviction_memcg = NULL;
+ 	struct lruvec *eviction_lruvec;
++	pg_data_t *pgdat;
+ 	unsigned long refault_distance;
+ 	unsigned long workingset_size;
+ 	unsigned long refault;
+-	int memcgid;
+-	struct pglist_data *pgdat;
+ 	unsigned long eviction;
  
--static inline unsigned short __swap_cgroup_get(struct swap_cluster_info *ci,
--					       unsigned int ci_off)
-+static inline struct obj_cgroup *__swap_cgroup_clear(struct swap_cluster_info *ci,
-+						     unsigned int ci_off,
-+						     unsigned long nr)
+ 	if (lru_gen_enabled()) {
+ 		bool recent;
+ 
+ 		rcu_read_lock();
+-		recent = lru_gen_test_recent(shadow, &eviction_lruvec, &eviction,
+-					     workingset, file);
++		recent = lru_gen_test_recent(shadow, &eviction_lruvec,
++					     &eviction, workingset, file);
+ 		rcu_read_unlock();
+ 		return recent;
+ 	}
+ 
+ 	rcu_read_lock();
+-	unpack_shadow(shadow, &memcgid, &pgdat, &eviction, workingset);
+-	eviction <<= bucket_order[file];
++	unpack_shadow(shadow->val, &pgdat, &eviction, workingset);
+ 
+ 	/*
+-	 * Look up the memcg associated with the stored ID. It might
+-	 * have been deleted since the folio's eviction.
+-	 *
+-	 * Note that in rare events the ID could have been recycled
+-	 * for a new cgroup that refaults a shared folio. This is
+-	 * impossible to tell from the available data. However, this
+-	 * should be a rare and limited disturbance, and activations
+-	 * are always speculative anyway. Ultimately, it's the aging
+-	 * algorithm's job to shake out the minimum access frequency
+-	 * for the active cache.
+-	 *
+-	 * XXX: On !CONFIG_MEMCG, this will always return NULL; it
+-	 * would be better if the root_mem_cgroup existed in all
+-	 * configurations instead.
++	 * The per-node objcg identifies both memcg and node without recycling
++	 * IDs. A NULL objcg means memcg is disabled (node ID is packed in the
++	 * shadow) or the owner was not recorded (treat as not recent).
+ 	 */
+-	eviction_memcg = mem_cgroup_from_private_id(memcgid);
+-	if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
+-		eviction_memcg = NULL;
++	eviction_lruvec = shadow_lruvec(shadow, pgdat);
++	if (eviction_lruvec) {
++		eviction_memcg = lruvec_memcg(eviction_lruvec);
++		if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
++			eviction_lruvec = NULL;
++	}
+ 	rcu_read_unlock();
+ 
+-	if (!mem_cgroup_disabled() && !eviction_memcg)
++	if (!eviction_lruvec)
+ 		return false;
+ 	/*
+ 	 * Flush stats (and potentially sleep) outside the RCU read section.
+@@ -509,7 +517,6 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+ 	if (flush)
+ 		mem_cgroup_flush_stats_ratelimited(eviction_memcg);
+ 
+-	eviction_lruvec = mem_cgroup_lruvec(eviction_memcg, pgdat);
+ 	refault = atomic_long_read(&eviction_lruvec->nonresident_age);
+ 
+ 	/*
+@@ -528,8 +535,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+ 	 * longest time, so the occasional inappropriate activation
+ 	 * leading to pressure on the active list is not a problem.
+ 	 */
+-	refault_distance = ((refault - eviction) &
+-			    (file ? EVICTION_MASK : EVICTION_MASK_ANON));
++	refault_distance = (refault - eviction) & shadow_eviction_mask(file);
+ 
+ 	/*
+ 	 * Compare the distance to the existing workingset size. We
+@@ -565,7 +571,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
+  * evicted folio in the context of the node and the memcg whose memory
+  * pressure caused the eviction.
+  */
+-void workingset_refault(struct folio *folio, void *shadow)
++void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow)
  {
- 	lockdep_assert_held(&ci->lock);
--	VM_WARN_ON_ONCE(ci_off >= SWAPFILE_CLUSTER);
--	if (unlikely(!ci->memcg_table))
--		return 0;
--	return ci->memcg_table->id[ci_off];
--}
--
--static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info *ci,
--						 unsigned int ci_off,
--						 unsigned long nr)
--{
--	unsigned short old = __swap_cgroup_get(ci, ci_off);
--
--	if (!old)
--		return 0;
--	do {
--		VM_WARN_ON_ONCE(ci->memcg_table->id[ci_off] != old);
--		ci->memcg_table->id[ci_off++] = 0;
--	} while (--nr);
--
--	return old;
--}
--#else
--static inline void __swap_cgroup_set(struct swap_cluster_info *ci,
--		unsigned int ci_off, unsigned long nr, unsigned short id)
--{
-+	return objcg_map_clear(&ci->owner_map, ci_off, nr, SWAPFILE_CLUSTER);
- }
+ 	bool file = folio_is_file_lru(folio);
+ 	struct mem_cgroup *memcg;
+@@ -827,29 +833,13 @@ static struct lock_class_key shadow_nodes_key;
  
--static inline unsigned short __swap_cgroup_get(struct swap_cluster_info *ci,
--					       unsigned int ci_off)
--{
--	return 0;
--}
--
--static inline unsigned short __swap_cgroup_clear(struct swap_cluster_info *ci,
--						 unsigned int ci_off,
--						 unsigned long nr)
--{
--	return 0;
--}
--#endif
--
- #endif
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index bad1e45878cc..456a7111c536 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -431,10 +431,7 @@ static void swap_cluster_free_table(struct swap_cluster_info *ci)
+ static int __init workingset_init(void)
  {
- 	struct swap_table *table;
+-	unsigned int timestamp_bits, timestamp_bits_anon;
+ 	struct shrinker *workingset_shadow_shrinker;
+-	unsigned int max_order;
+ 	int ret = -ENOMEM;
  
--#ifdef CONFIG_MEMCG
--	kfree(ci->memcg_table);
--	ci->memcg_table = NULL;
--#endif
-+	objcg_map_destroy(&ci->owner_map, SWAPFILE_CLUSTER);
+ 	BUILD_BUG_ON(BITS_PER_LONG < EVICTION_SHIFT);
+-	/*
+-	 * Calculate the eviction bucket size to cover the longest
+-	 * actionable refault distance, which is currently half of
+-	 * memory (totalram_pages/2). However, memory hotplug may add
+-	 * some more pages at runtime, so keep working with up to
+-	 * double the initial memory by using totalram_pages as-is.
+-	 */
+-	timestamp_bits = BITS_PER_LONG - EVICTION_SHIFT;
+-	timestamp_bits_anon = BITS_PER_LONG - EVICTION_SHIFT_ANON;
+-	max_order = fls_long(totalram_pages() - 1);
+-	if (max_order > (BITS_PER_LONG - EVICTION_SHIFT))
+-		bucket_order[WORKINGSET_FILE] = max_order - timestamp_bits;
+-	if (max_order > timestamp_bits_anon)
+-		bucket_order[WORKINGSET_ANON] = max_order - timestamp_bits_anon;
+-	pr_info("workingset: timestamp_bits=%d (anon: %d) max_order=%d bucket_order=%u (anon: %d)\n",
+-		timestamp_bits, timestamp_bits_anon, max_order,
+-		bucket_order[WORKINGSET_FILE], bucket_order[WORKINGSET_ANON]);
++	pr_info("workingset: timestamp_bits=%u (anon: %u)\n",
++		fls_long(shadow_eviction_mask(true)),
++		fls_long(shadow_eviction_mask(false)));
  
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	kfree(ci->zero_bitmap);
-@@ -458,9 +455,6 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- 				    gfp_t gfp, bool locked)
- {
- 	struct swap_table *table = NULL;
--#ifdef CONFIG_MEMCG
--	struct swap_memcg_table *memcg_table = NULL;
--#endif
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	unsigned long *zero_bitmap = NULL;
- #endif
-@@ -477,14 +471,6 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- 	if (!table)
- 		goto lock;
- 
--#ifdef CONFIG_MEMCG
--	if (!mem_cgroup_disabled()) {
--		memcg_table = kzalloc_obj(*ci->memcg_table, gfp);
--		if (!memcg_table)
--			goto lock;
--	}
--#endif
--
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	zero_bitmap = bitmap_zalloc(SWAPFILE_CLUSTER, gfp);
- 	if (!zero_bitmap)
-@@ -511,10 +497,7 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- 
- 	/* The cluster must be empty and not on any list during allocation. */
- 	VM_WARN_ON_ONCE(!cluster_is_empty(ci));
--#ifdef CONFIG_MEMCG
--	VM_WARN_ON_ONCE(ci->memcg_table);
--	ci->memcg_table = memcg_table;
--#endif
-+	VM_WARN_ON_ONCE(!objcg_map_empty(&ci->owner_map));
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	VM_WARN_ON_ONCE(ci->zero_bitmap);
- 	ci->zero_bitmap = zero_bitmap;
-@@ -528,9 +511,6 @@ static int swap_cluster_alloc_table(struct swap_info_struct *si,
- 	return 0;
- 
- free:
--#ifdef CONFIG_MEMCG
--	kfree(memcg_table);
--#endif
- #if !SWAP_TABLE_HAS_ZEROFLAG
- 	bitmap_free(zero_bitmap);
- #endif
-@@ -561,11 +541,12 @@ static void swap_cluster_assert_empty(struct swap_cluster_info *ci,
- 			bad_slots++;
- 		else
- 			WARN_ON_ONCE(!swp_tb_is_null(swp_tb));
--		WARN_ON_ONCE(__swap_cgroup_get(ci, ci_off));
-+		WARN_ON_ONCE(objcg_map_get(&ci->owner_map, ci_off));
- 	} while (++ci_off < ci_end);
- 
- 	WARN_ON_ONCE(bad_slots != (swapoff ? ci->count : 0));
- 	WARN_ON_ONCE(nr == SWAPFILE_CLUSTER && ci->extend_table);
-+	WARN_ON_ONCE(nr == SWAPFILE_CLUSTER && !objcg_map_empty(&ci->owner_map));
- }
- 
- /*
-@@ -1998,7 +1979,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
- 				 unsigned int ci_start, unsigned int nr_pages)
- {
- 	unsigned long old_tb;
--	unsigned short batch_id = 0, id_cur;
-+	struct obj_cgroup *batch_objcg = NULL, *objcg_cur;
- 	unsigned int ci_off = ci_start, ci_end = ci_start + nr_pages;
- 	unsigned long ci_head = cluster_offset(si, ci);
- 	unsigned int batch_off = ci_off;
-@@ -2006,6 +1987,7 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
- 	VM_WARN_ON(ci->count < nr_pages);
- 
- 	ci->count -= nr_pages;
-+	rcu_read_lock();
- 	do {
- 		old_tb = __swap_table_get(ci, ci_off);
- 		/*
-@@ -2022,20 +2004,21 @@ void __swap_cluster_free_entries(struct swap_info_struct *si,
- 			__swap_table_clear_zero(ci, ci_off);
- 
- 		/*
--		 * Uncharge swap slots by memcg in batches. Consecutive
--		 * slots with the same cgroup id are uncharged together.
-+		 * Uncharge swap slots by memcg in batches. Consecutive slots
-+		 * with the same cgroup are uncharged together.
- 		 */
--		id_cur = __swap_cgroup_clear(ci, ci_off, 1);
--		if (batch_id != id_cur) {
--			if (batch_id)
--				mem_cgroup_uncharge_swap(batch_id, ci_off - batch_off);
--			batch_id = id_cur;
-+		objcg_cur = __swap_cgroup_clear(ci, ci_off, 1);
-+		if (batch_objcg != objcg_cur) {
-+			if (batch_objcg)
-+				mem_cgroup_uncharge_swap(batch_objcg, ci_off - batch_off);
-+			batch_objcg = objcg_cur;
- 			batch_off = ci_off;
- 		}
- 	} while (++ci_off < ci_end);
- 
--	if (batch_id)
--		mem_cgroup_uncharge_swap(batch_id, ci_off - batch_off);
-+	if (batch_objcg)
-+		mem_cgroup_uncharge_swap(batch_objcg, ci_off - batch_off);
-+	rcu_read_unlock();
- 
- 	swap_range_free(si, ci_head + ci_start, nr_pages);
- 	swap_cluster_assert_empty(ci, ci_start, nr_pages, false);
+ 	workingset_shadow_shrinker = shrinker_alloc(SHRINKER_NUMA_AWARE |
+ 						    SHRINKER_MEMCG_AWARE,
 
 -- 
 2.56.1
