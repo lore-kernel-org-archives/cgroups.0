@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796757936;
-	b=GEHeqc+3U0qnAaOqRroUFuf3w+g57Px/WLVo09GDLCT6UmrqkqTpTbBPXp7+nCwIqoMA
-	 h3yxmvgh8pkNmGnmFmbl/6m+qZsD3FciGT8glONeeV6k2VMBGIk2QBfU95y8r3FRGBrPF
-	 +s9tRwsaGYJp9/DLFwXlRBhlrt9XZ1YzWtCJch2cgVxgluhkaWoTNKq4hg5ib26MhoLfS
-	 m8J3mUecIqWC5OeqMinuEMHRPysYQa4EXXG2UMc2Th+slYHsCqExlbUP2z/DTXI/dSpye
-	 XMtBXdNXQ5SI/qlONnTN9wZO7Z3gCM2LNodyXfeVsQk2IEu3TD8t816bnhM+kCy0Zmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757936;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=NFUoA5+NspbFql5CaWrlSgYWlgzV+Xcu+xu9ckIPjIU=;
-	b=yym3pEysuMEILPgU//tF3FeqRfjeAuYM2xWJzx9GlvykfSrWk0dOwwH3Rfoeteyl21D/
-	 +6/axn4yGHaHW9kG+TK+aLUTa/Xf8yf6KcEwxkSbARR7DsiRlydPWBhqg0FgtPIeZ9wTt
-	 5oGxG0LmInETkA5gC9tu4XA/2mOL2jBzzFQgBAKdXUYT+v3U3JMTyvAaY+17WnRB+4mqt
-	 ZviEH76M2e/mtpR1CifcPv8/MHK9y4TpUGudhZKwAuDltsbwASwNWbPKrsMmYRomriRE4
-	 236YYLeunbmhuDOyMgCeWaox6EOeKNcq3pTHEMSgfjeOSAuBKDeh57Lh34/lcxqM3gQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dL7OkqSO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEAD606A31D;
-	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dL7OkqSO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796757936;
-	b=x6GZCIUuM0D3G8nfm68qkwbCmDlLjYcYwjJECtdAy/13etePWr2Y2n0mCDVYQuq1dqe2
-	 XvV6aaEBmmMijZKV7VY+Z+RoNrqs7+PX6G5T3NvaZ1oDsBRrD2nf2s3yr1h+oNmY8u/+3
-	 8oXiwSW1pK7NZTKE2LQ38d1jH70mmrAYuxUHRcacmGrbFoSmRiV7Srwhzu+dlPxUxgys4
-	 hNomfYrI+hNa/LMrsh+6VGhq2KYXzuKC5q2Y6EumXcObuBaU7EEt+RManEHCdjfUteZkY
-	 uMp1RVBUiqRbVbpC7K/oqQPLriSbO9TTVsMqwoAuUv1662hzER1hnub0skoJeK1f2HA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796757936;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=NFUoA5+NspbFql5CaWrlSgYWlgzV+Xcu+xu9ckIPjIU=;
-	b=HCwP2ACLBSMYL6sISrDei+n6FKYB2OwmiWzKhTFJwBrmj45nt/BWJ4ghsrnwrZSWd7Rw
-	 ntTsmzHklCSifNL3pkqPg4IuwcnfC603rsSAjyx5T7wV1O17P80FXrBQyf9SOCNXxig51
-	 Yl5YxJuBHEm+QJWNAV3s14tSFDiubt6oufsL/jFHch9LMKNXOP0URIeuydVO8onMvWN9J
-	 E3rfRAaC8L+lF36FD7iqx8rwVv+fhZ4l1uEmKZ5R90GNe2iiH7h68NZmmBesotiW3c9Ii
-	 hLH69PioaefFmCpSePjB3ybFR8BgyMeKtGFnR+AgrDTkqjGBSLcKilDKr1DsWmsZHSw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796758031;
+	b=kWGJ0ogj2Y34yh6Cx5zBH3T/d+00lXX7NRl2o6xMlRLjuqH1FyQBBwDD/BMATJAhEGUN
+	 u/f8Z12ypG1EnMzqPVrZV6oHE1EYNE10JDiLwpBKz+fyKUp3dbMBw93sbxVXqzKkRyToK
+	 L2tBBhqCw2SABrQUvvnbWlfEbzQJ5QphqG/0IAkKyM+Uhsn2ZK/X3ByevbLu9MhbnDIRI
+	 mfM3o6hJta5eJogmwF2ZBmWFlg41SzFhiboCe6vNUSa04ueiOV7NnD0AQ46ZAKMfOb6o5
+	 YnfAfaiasESsaJ6dxo/V7xxh+ZwZTiLHXgu6d8/2g/g/MSEHndXXgXjmJk4XnBuzTbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758031;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+	b=MR0p+0eHOh+17dcpnYGUvbIv+DRcMdslYN6550r0CPVv5lFIJ+Lphh7jFep9epzKWl0J
+	 NjA80s8P38QhAExiHeuAaXaqjEHZT3OVZePL2ukuQeLUCKWeP898g8Csn0nRTZBoW5LVZ
+	 HKRd35LIHOL1lgn698FB2muUfcF0angf+o21+y5cxaSC8V9HcoYc+f16QMos6HZ5aSKke
+	 1ads+Qw4W8izRp0zONFrLMKqQ1yFnL9u6ECTLUUxWVu9o31qQ4+IWNZPRhCmx73xJy+O5
+	 UrrfmeuZHbFPSnM8svke7YK049eOWD46SzXLlX5w7xa3espq3PQ2tUBDQAM9bRZrpIQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SO75TO0T;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C008A1F0092B;
-	Tue,  8 Dec 2026 19:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757936;
-	bh=NFUoA5+NspbFql5CaWrlSgYWlgzV+Xcu+xu9ckIPjIU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=dL7OkqSOUq4qJQMqL99WPX33WwDeDh05vLykypYOkUHl8QwSW3NpryBGBI5LRsD3p
-	 k88rkwaDaydKdGhVqKfYc5QT13aKV0G0cfT4Msu51RTMu/c6GIPWgZAY+HpXfoD3pv
-	 ZkxHEg3lHQ/eJyFoSVKezbDSZqtkRvM/BQWPt0ke2bgAiS0tPbg05JyoXNPzzXU2/Y
-	 bssDLyTAS/7l5GqeKl8bGv2R6eiVZtDM/nK9FdMCyB7uGVqR6v26wqmN8atP7s61eG
-	 fcANRC/nUlM8tUn+1C2F9pn3bDheC1U/LwBqZh32tFbE7FdobeJIrrb4dTqF6YBhbU
-	 VmMVywQHyeXNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3DBCB514F5;
-	Tue,  8 Dec 2026 19:25:35 +0000 (UTC)
-From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Subject: [PATCH RFC 0/9] mm: introduce objcg map to lift the 64K memcg
- limit and shrink swap metadata
-Date: Wed, 09 Dec 2026 03:25:17 +0800
-Message-Id: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710F7606A334
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 19:27:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710F7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SO75TO0T
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f22a8515eso15972885a.2
+        for <cgroups@vger.kernel.org>; Tue, 08 Dec 2026 11:27:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796758029; x=1797362829; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+        b=SO75TO0TmnPdUfP6mWZIhz/3RnTaxKMiVT0u8NV1TXDb41IngRK4G7gY5/avMuhGGK
+         FrX+ZF5BoDLpDqX0sME4nUJBTLrv4Zp9fZcV5lcxnU1hhxH4SPWRJqKHGvE3kBOkjak3
+         E5QJJRGVN1Dg/qHfsZ58PivpF1JKnm/f4yw+Fpmfwmsi5X2lQeAmGGv+Cj96fSZ/zY/H
+         sbBdgAYYisHf39KsOLRozFRascKoMIZnZkPBcCNqPJEOKTjcHKQpPXC85oIK7rpD1qMT
+         pHUkpYejzpSmrCw8Nmvxc0evj/2aj3l2+upLAF2YU2xbANA/cN0LrcqjtmUYoVK5e5YI
+         uoLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796758029; x=1797362829;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+        b=gqZLmGCjhn+WZ7lcGchwyn/vBLbm95yjSqXd+14+HNvVlrZUm9XUlr1TuT6D+t1DiW
+         OUE/tE35WGNoQjLyKf2TBe6k33U1jcND757g3LLknZfjrdeN5G1nuuFW63iWVolK3tvI
+         nNToCKvdS9nRMEuhoBxoDc7qLi+PFNJwRl6SV9NyBX32dvxPkWDM/whDiri2SCU/vWXl
+         KxAiepboYXQcChAbnzvQIqKhMLuQzbAZsB/r05XQgCcQdqPqpthU5ny4cIBpUwk36PNg
+         b6USPRVeGc85iR2VF3DxlrbskjnLoNoJhhi8jcIt5BtPBHiXeKqQbCY09F+ewjQy8FRm
+         t7fw==
+X-Forwarded-Encrypted: i=1; AL+hErENmldkbYQv4PsjfitBwOaFxOGNSjAXuqFD6MYRZbS+4CndXuGKJ/EYPP5IYcmOvDak4oCadXRT@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SfZlbuW7gK8Oz0bKySXaMxeUauy5I5/F2FopCjQbGoK/wzC2A
+	NDhb0ibdIKED6M+BkF9dbNIpClnEuuqdzxMXx3zDNNzTIDGezg9b9X0xoyCTVpZnHb8=
+X-Gm-Gg: AZFdTZcWhGSLRzdmEf6smatYOcTWm1T23qWMYvPS1ffr3DhN3AjKmYuInTArhSae+js
+	dmS9gD4Fn8aepY14cUfbm4IuNuGjhpGsTcaXGKDzXFdMCpAVC93YpzHQDwFBhgYg7bqZO/PvM2c
+	M2Kz3fzuN5Gd3ewmvPKs4m8nLVh5qY5NyJ6TWbd+NSfiqqi5Pe8aYZxsQeHbbcMhIPFqM4eDnGa
+	OHO1GCY7zT5oTeDt8z0gjVYHNCzd6fZ4jA/iBa65b6scWNoIxe+1x1+jT304vOa2h3l8a+IeIPm
+	xDsnEKxfoNXqQWHA5ZAmid4OYo/EkTCeYrLo6o+5Ang0GUJ7dTWO5jIGSsYvFBfKii6oJfrJzwa
+	RC5Sxjl5b+5LJ3UBOFIUi7r2/R10Cds9060i0FnOfLnTtEF+VOebNv9/qo5mtvTv65QtTL5aJRB
+	M9wCdQrfIh0Hrkdw1TPxg0V979QbofTkOGFoLJAnUk51z8leitwnFPxAmtT9cSTgMBVdVWVDgl9
+	cb5B09WjfHWAIBep6J6v41t0/O8ssEMqKwDbsiIK3HXMTqU/Zc1QqdrXETxmFzL8+ZHP0QlTUoy
+	+cUYD27k1QUGRxt23AUKlAXSEqlrtxMomYD/Onbz6Xx50n/VUr1F3gIEwWdMwxvNCMBGN4/Ue3R
+	nEi674eM=
+X-Received: by 2002:a05:620a:2954:b0:94a:9a6f:a9d2 with SMTP id af79cd13be357-94ac2f44cb0mr94230185a.46.1796758029197;
+        Tue, 08 Dec 2026 11:27:09 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f82c7sm236885a.11.2026.12.08.11.27.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:27:08 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -86,217 +91,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwMT3SQT3fykrOR03dzEAl1LMzMzy0QDUwszQzMloJaCotS0zAqwcdF
- KQW7OSrEQweLSpKzU5BKQQUq1tQC73oJYdQAAAA==
-X-Change-ID: 20261204-b4-objcg-map-96669a058616
-To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
- Matthew Wilcox <willy@infradead.org>, Chris Li <chrisl@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
- Jan Kara <jack@suse.cz>, David Hildenbrand <david@kernel.org>, 
+Subject: Re: [PATCH 18/60] mm/khugepaged: base the recommended
+ min_free_kbytes on common memory
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: gourry@gourry.net, Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
  Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
- Michal Hocko <mhocko@suse.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=9136;
- i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=vEvoNXbKQgVN+eWyb0+hmtglSjKo/J5z3YYDoeBlIB4=;
- b=eLd5I9mRddX3D9WiidFlLA02j4TwAcswEnIY37ofx8zq+edDjd9X0696N9Rj29Ffn+wm2hsEf
- iQ/jodjBzZxAnE84B+v0FNy53vYkHw7QyVjol1PlJ2zJc9XRdPotXpK
-X-Developer-Key: i=kasong@tencent.com; a=ed25519;
- pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
-X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
- with auth_id=562
-X-Original-From: Kairui Song <kasong@tencent.com>
-Reply-To: kasong@tencent.com
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awMbTMt2M876rTy9@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <20261120-private_nodes_v6-v1-18-74f5f9a115c2@gourry.net>
+ <awMbTMt2M876rTy9@yury>
+Date: Tue, 08 Dec 2026 14:27:03 -0500
+Message-Id: <179675802355.2841792.17344328811543103384.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-This series introduces a per-container objcg ownership map (objcg_map),
-killing several birds with one stone.
+On 2026-11-22 11:41 -0500, Yury Norov wrote:
+> On Fri, Nov 20, 2026 at 01:09:09PM -0500, Gregory Price via B4 Relay wrote:
+> > From: "Gregory Price (Meta)" <gourry@gourry.net>
+> > 
+> > set_recommended_min_free_kbytes() reserves two pageblocks per populated
+> > zone to help THP allocations avoid fragmentation. The reserve serves
+> > ordinary allocations, which use only common memory, so count only the
+> > zones on N_MEMORY_COMMON nodes.
+> > 
+> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+> > ---
+> >  mm/khugepaged.c | 3 +++
+> >  1 file changed, 3 insertions(+)
+> > 
+> > diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> > index 2dc4245814df..a930d99f89da 100644
+> > --- a/mm/khugepaged.c
+> > +++ b/mm/khugepaged.c
+> > @@ -3151,6 +3151,9 @@ void set_recommended_min_free_kbytes(void)
+> >  	}
+> >  
+> >  	for_each_populated_zone(zone) {
+> > +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
+> > +			continue;
+> 
+> This is the 2nd time you add this check. Maybe fold it into the
+> for_each()? Assuming, you keep N_MEMORY meaning unchanged, that would
+> look like:
+> 
+>  #define for_each_populated_zone_state(zone, state)            \
+>          for (zone = (first_online_pgdat())->node_zones;       \
+>               zone;                                            \
+>               zone = next_zone(zone))                          \
+>                  if (!populated_zone(zone) ||                  \
+>                      !node_state(zone_to_nid(zone), state))    \
+>                          ; /* do nothing */                    \
+>                  else 
+>  
+>  #define for_each_populated_n_memory_zone(zone)                \
+>             for_each_populated_zone_state(zone, N_MEMORY)
+> 
+> 
 
-1. Shrinks swap metadata from 10 bytes to ~8.20 bytes/slot in the common
-   case (96 B per 512-slot cluster vs the 1 KiB swap_memcg_table),
-   cutting swap slab SUnreclaim by 55.5%.
+After taking another look, we only seem to use this check 2 or 3 times,
+it may not be worth the additional generalization.
 
-2. Lifts the 64K memcg-per-machine limit and fixes memcg creation
-   failures when swapped-out shmem or anon pages pin dying 16-bit memcg
-   IDs until the ID space runs dry, no more -EBUSY, we can have >64K
-   memcg now.
+I think i'm going to leave it for now, and if we decide the pattern is
+likely to repeat, we can add this cleanup on top - for now it's not
+much of a reduction.  Once things settle the patterns should be much
+clearer.
 
-   Verified with 67,000 swap-pinned memcgs, whereas baseline fails with
-   -EBUSY at 65,496.
-
-3. Frees up to 26 hard-coded bits wasted in every workingset shadow
-   (16-bit memcg ID + up to 10-bit node ID), giving 61-bit file / 56-bit
-   anon timestamps on 64-bit and removing bucket_order coarsening.
-
-4. Deletes the private memcg ID space.
-
-5. Memory usage is lower in optimal cases, keeps end-to-end throughput
-   neutral or slightly better (kbuild -1.2% real time, Valkey +0.8%
-   plain GET / +1.4% BGSAVE GET RPS), while speeding up 8-cgroup swap
-   (-2.3% in / -5.4% out real time), and 1,000-cgroup churn (-5.8% real
-   time) by avoiding private-ID XArray lookups and per-page ID refcounts.
-
-Unlike my previous attempt [1], eviction memcg and owner memcg are
-kept completely separate, preserving existing refault and cgroup semantics
-(aside from the single-page root edge case noted below). This also kills
-the 64K memcg limitation and improves performance, so it is generic
-infrastructure.
-
-This also enables the combination of refault distance with MGLRU's gen
-number, as now we have enough bits in shadow to store many more info
-now, which is also the planned next step [2].
-
-The main tradeoff is if a xa_node or swap cluster is shared by many
-cgroups, the memory usage will be higher. And xa_node is a little bit
-larger by default. It should be under control, and could be shrinked
-later, see the sections below.
-
-Design overview (See patch 1 for more detail)
----------------------------------------------
-
-Page cache shadow entries and swap slots both need to track a memory
-cgroup reference (for refault evaluation and swap ownership). Today
-that requires a dedicated 16-bit private memcg ID table per swap cluster
-plus up to 26 bits packed into every shadow entry (memcg ID and node
-ID), causing all the limitations above. Replacing that swap table
-naively with an array of memcg pointers would cost 8 bytes per slot.
-
-Instead of storing this info per slot, each fixed-size container embeds
-a single 8-byte tagged __rcu pointer (map->head in struct objcg_map) that
-chains a set of nodes (each node also holds a pointer to the next) in
-one of four states:
-
-- Empty (NULL): zero allocation, can be the head or end of the chain.
-  When set as the head, the container has no objcg owner.
-- Inline default node (__OBJCG_MAP_DEFAULT): a struct obj_cgroup pointer
-  tagged and stored inline, can be the head or end of the chain. When
-  set as the head, the container is owned solely by this objcg. When
-  set as the end of the chain, any slot without an owner in a preceding
-  node falls back to this objcg.
-- Bitmap node (struct objcg_map_node): an objcg pointer and a flexible
-  bitmap. Each set bit indicates that the corresponding slot in the
-  container is owned by that objcg.
-- Flat pointer array (__OBJCG_MAP_ARRAY, struct objcg_map_array):
-  best-effort O(1) fallback promoted once a chain reaches a certain
-  length (max(8, nbits / 32)), since an overly long chain wastes memory
-  and lookup efficiency compared to a plain array.
-
-Depending on the tail terminator, objcg_map supports sparse mode (NULL
-tail, used by swap clusters needing per-slot presence) and default-owner
-mode (seeded via objcg_map_set_default(), used by xa_nodes with external
-occupancy tracking and teardown on nr_values == 0).
-
-Performance and memory results
-------------------------------
-
-Measured on aarch64 (12 vCPU, 2 GiB RAM, 8 GiB zram) using alternating
-fresh-boot A/B pairs (5 pairs for microbenchmarks, 2 pairs ABBA for
-Valkey and kbuild), average result:
-
-- Memory (4 GiB swap, 2,048 clusters):
-  - kmalloc-1k (swap_memcg_table): +2,048 kB -> 0 kB (-100.0%, 5/5)
-  - kmalloc-96 (objcg_map_node):   0 kB      -> +196 kB
-  - Net SUnreclaim delta:          +3,265 kB -> +1,454 kB (-55.5%, 5/5)
-  - Struct sizes: struct obj_cgroup shrinks to 48 B, and struct
-    mem_cgroup drops private_id and private_id_objcg.
-
-- Microbenchmarks (swap & shadow, measuring real time):
-  - 8-cgroup swap:        in -2.3%, out -5.4%
-  - 1,000-cgroup churn:   224.7 -> 211.7 us/cg (-5.8%)
-
-- Valkey (2.4 GB dataset in 2 GB RAM + 8 GB zram):
-  - Plain GET (median):  583.3k -> 587.7k RPS (+0.8%)
-  - BGSAVE GET (median): 415.3k -> 421.1k RPS (+1.4%, p99 3.68 -> 3.18ms)
-  - 2.4 GB RDB load:     3.33s  -> 3.75s (one 4.18s outlier vs 3.32s)
-
-- Build kernel (-j12 tinyconfig in a 512M memcg, 5 builds average):
-  Before: 44.43s
-  After:  43.91s (-1.2%)
-
-Performance stays neutral to slightly better, while cutting swap slab
-memory usage significantly.
-
-Potential side effects and todo (and why they are under control)
-----------------------------------------------------------------
-
-- While shrinking struct obj_cgroup to 48 bytes, struct xa_node grows by
-  8 bytes (576 -> 584 B under CONFIG_MEMCG). This can likely be reclaimed
-  in follow-up work by unioning fields not needed together, avoiding the
-  extra space for non-page-cache XArrays, or removing deprecated fields.
-- Heavily shared containers: if many cgroups interleave slots in one
-  xa_node or swap cluster, a chain would degrade linearly in both time
-  and space. Promoting to __OBJCG_MAP_ARRAY caps lookup latency at O(1)
-  and worst-case memory at 544 B per xa_node (kmalloc-1k) / 4,128 B per
-  swap cluster (kmalloc-8k), which seems a reasonable ceiling when many
-  cgroups actively share a single container.
-- Allocation failure (-ENOMEM): __swap_cgroup_set() rolls back cleanly
-  and returns -ENOMEM so swap charging can undo the slot. Array
-  promotion uses GFP_NOWAIT | __GFP_NORETRY | __GFP_NOMEMALLOC and falls
-  back to prepending a small chain node (40 B for xa_node, 96 B for
-  swap) on failure. Only if that also fails is a shadow dropped to NULL
-  or an empty placeholder rather than misattributed.
-- Single-page root entries: a lone order-0 page-cache shadow at index 0
-  stored directly in xa_head (no xa_node) is kept without an owner.
-  This can be handled in a follow-up version without growing struct
-  inode/xarray by reusing mapping->host's existing slab obj_cgroup (or
-  something else?) when it matches the eviction objcg, flagged by a
-  shadow bit or falling back to a height-1 xa_node on mismatch.
-- The SHADOW_VALID_SHIFT part may also be dropped later by tweaking
-  swap table a bit.
-
-Link: https://lore.kernel.org/linux-mm/20260220-swap-table-p4-v1-0-104795d19815@tencent.com/ [1]
-Link: https://lore.kernel.org/all/CAMgjq7Deg+VT8SuGArC-BFF43E2_tKbrvsf=pbdaJBR3RAqp8Q@mail.gmail.com/ [2]
----
-Kairui Song (9):
-      mm/memcontrol: introduce objcg map
-      mm/memcontrol: record the NUMA node of each obj_cgroup
-      lib/xarray: track per-slot objcg owners
-      mm/swap: replace the per-cluster memcg id table with objcg_map
-      mm/workingset: hand the eviction objcg to the shadow container
-      mm/swap: keep an exception objcg_map for shadow eviction cgroups
-      mm/filemap: skip retrieving shadow when __GFP_WRITE is set
-      mm/workingset: drop the memcg ID and node ID from shadow entries
-      mm/memcontrol: remove the private memcg ID space
-
- MAINTAINERS                            |   3 +
- include/linux/memcontrol.h             |  96 +++++----
- include/linux/objcg_map.h              | 238 ++++++++++++++++++++++
- include/linux/pagemap.h                |   6 +-
- include/linux/swap.h                   |   8 +-
- include/linux/xarray.h                 |  66 ++++++
- lib/xarray.c                           |  31 +++
- mm/Makefile                            |   2 +-
- mm/filemap.c                           |  67 +++---
- mm/internal.h                          |  53 ++++-
- mm/memcontrol-v1.c                     |  28 ++-
- mm/memcontrol-v1.h                     |   7 -
- mm/memcontrol.c                        | 199 ++----------------
- mm/objcg_map.c                         | 362 +++++++++++++++++++++++++++++++++
- mm/swap.h                              |  22 +-
- mm/swap_state.c                        | 148 +++++++++-----
- mm/swap_table.h                        |  78 ++-----
- mm/swapfile.c                          |  54 ++---
- mm/vmscan.c                            |  11 +-
- mm/workingset.c                        | 232 +++++++++++----------
- tools/testing/shared/linux/objcg_map.h |   2 +
- tools/testing/shared/shared.mk         |   1 +
- 22 files changed, 1168 insertions(+), 546 deletions(-)
----
-base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
-change-id: 20261204-b4-objcg-map-96669a058616
-
-Best regards,
---  
-Kairui Song <kasong@tencent.com>
-
+-- 
+~Gregory
 
