@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.238
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728474;
-	b=rp3+sY4IZrzEjL15a65FYKx6/P+B2RgF6Qn507vxuWRPyKVGMzUoUpU93pogC6A0fMl9
-	 kgWVpd2YW6HpUaEWh8YW24Qb18nST/EdwDKgRfL+lpuBrZgEElo1jEGau2++SfCNXRvxy
-	 y5gdbfL9mdGxtltGbrj8vOIWhFRw+SMtSx4RTf63eDyiUYzNxElHp66kvUKZftbtrWXGV
-	 UYEvMP0aPoFD0QzkfSbgejMCuy3pPp1lXCg3yATt0wHrblgT1pc3AVWoKA0J6POikudzQ
-	 FyVkKsCQU2mpXy/uMN/9iNjSzBMq19On7PW9gvNEYdzBMmmqTPI/R+cnoXZQd3hC3/Q==
+	t=1796729386;
+	b=qNFxYHr2qnizEy9asdLZeSkomBPT9KpUrGPpgbpU7TEkRf1i4J3ihLA+i0SGPQztVfGy
+	 LR0y/Jl9elauCKfRaixQOAoayEDxUVEWF9to1GXymLCpqFQXKkZPZ88kJvwUQ7uzbf0dm
+	 ItDh4pjXDefCo6FuUpkPNMVwdBnNxH5Z4lBhzSUu14vm7/hVk8WpvTeAyx/BDC2u6Muze
+	 9ADUML2szteIjbH1bHzwN1BjXSA+m35XG44+hExaH5tymVEnWDQCtjSoKxujoBrTQ60NZ
+	 zeXAtXyleGYhGZwmnjq1qTuwzBmSvewSmsTq+d9Xg2JsyNlob6amsKtTYS6mNYuvGCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728474;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=DT56cJrOgORRALAx4k+sIPSJ3qUbS/5DYyQYlMBbZRQ=;
-	b=QiAJJLOztbfuyE4ve80egvpcrXnvZjF+eWgx560YSPxpeizLTbCICxp1bLbosNuDTwH8
-	 OjUEYzQ0sDxehuNHjjdCDzKyTtZz2vGJXyCAAAFIQTBtWB/pE051dT4yR2OjX96h3GqYG
-	 q1Kq4KCy4pm+aqZZtdDtmlxlKuD+A3uOGkS9UfcjOAvMIOVB3gdjLA81rcKicK7wTHsXU
-	 9gRRhVJH/L7tKsZGMrbCGF7/qkd0OLyR73XpleYw8G/If/GJkCllRJFHUR2+tH1RkvjXZ
-	 YeTVRrLdQM1/0phqHf1UBgXTukADemF3t1IY04z6SagF968lyeRplsn3lUAqlLTUjrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729386;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VNbOf8s02+IQI8kvdoVZzzPP/SYr3T2r+iC4ePRtMXY=;
+	b=DZZoh+Bkda4sbKnMaAXilGBQlv34ZIuxpm7j53z/rCQIVYuWzMYuuaWr2kr3fYt/DOB2
+	 jwS6KrFi989Vu3+nizbpVdle3j6cQjlgNvM4BNVe/V7yjSoV6MgWYajNs7LPyTISHNP/b
+	 cysnm5FOEn43JMkEwe7BwfSWcFrQUOxRYzLgmWOimb6QPfXEuCa9ZnB7sUT62lJv679S4
+	 4ymaTDZAujoaOIZYGjdZ383frF9OfekxndtIygYR+T1+pAPZVYSD/4HBRSYZGOOIlfu4v
+	 Up7+CQmIis2euu1BWhTK5cZaCeq8JMufnYJmrwsajDNExMnuU4tBd6VYH2a414Bep/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXYmnkdQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SJ9Xc3wy;
+	arc=none smtp.remote-ip=91.218.175.238
+Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DF0606A330;
-	Tue,  8 Dec 2026 11:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E93606A31D
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 11:29:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8E93606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXYmnkdQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F711F00A07;
-	Tue,  8 Dec 2026 11:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796728473;
-	bh=DT56cJrOgORRALAx4k+sIPSJ3qUbS/5DYyQYlMBbZRQ=;
-	h=From:Date:Subject:To:Cc;
-	b=PXYmnkdQ0SI7SfpVAtpZFU0RoMDB8v+s8UYrwu5pIVd85EL/vgSYQLte4/32l+K2Q
-	 R1zFtx3FWTnfD3Ce9uMUHJtykkeQvhug0ifFkMe3xCtSx/JpL0R3/F6cXqpR8yZhnB
-	 0UmwXeKhdH931NMvGeN7Zu24GnbKigKCiSdhcWASZknm9K5KPCGdtWNUl6bQmEySbR
-	 KdPwa85c1OGHra878fmM0C8sTcZ3Z4iROdD2JlOrV/rg7tregLWI+ZsVMf35tKD3C0
-	 qQ9chKC78afkQIMDhGSyRGevLqiyaOcFpCZkhPAEqOUv5qYP76yPvaAN8Z/JLhDNhc
-	 ozE4ctmyoQCBA==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Tue, 08 Dec 2026 11:14:27 +0000
-Subject: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
- reparenting for all zones
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SJ9Xc3wy
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mx94JXHVsNwTS03t4sxiFTnXMlkEnLl6D225PVfjua4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796729382; v=1; x=1797334182;
+ b=SJ9Xc3wyVGD9+3sP6twJqtE5yDBVvalmTs3x6npiTT+Ulw/jTggL7DhoeOb1BiHiLpRJhy6S
+ M9NDszFY+g9/cjN7uiJwqZ7rgh9EXQpx773gu2fdwUF6zL6O2wNn6TcFnwo/55dUjrW82zHlzzx
+ fQJJZy/oPwUZWGaOCxll3t/A=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4ce781bf427ec88b;
+	Tue, 08 Dec 2026 11:29:42 +0000
+X-Mizu-Trace-ID: 4ce781bf427ec88b
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH v8 00/14] cpuset: rework local partition logic
+Date: Tue,  8 Dec 2026 19:29:14 +0800
+Message-Id: <20261208112928.753766-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -53,157 +69,161 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAJLmF2sC/4WOyxKCMAxFf4Xp2jqhSimu/A/HRQsBqrwmBUaH4
- d8tZeVGlyfJPTcLc0gWHbtECyOcrbN95+F0iFhe665CbgvPTICQsYCUt1VDEyccNGE38tK+eHI
- GlFlhkkQB88GB0I+D9Mbaltf9uPN9X7rJPDAfN+12Xls39vQOL8xxCP1qm2MecwMq0wA6k2CuT
- 6QOm2NPVWiYxX+H8A6tTJmCLJWR4suxrusHkfSp3BgBAAA=
-X-Change-ID: 20261207-mglru-reparent-fix-540e69db5580
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
- Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-updates after memcg reparenting") made the MGLRU page table walker apply
-its deltas to the first non-dying memcg to make sure they are not lost
-on a child memcg whose memory might have been reparented already.
+From: Ridong Chen <chenridong@xiaomi.com>
 
-This implies that the parent of a dying memcg may have inconsistent
-lrugen->nr_pages[] until the child is reparented. The deltas are applied
-to the parent first, and then the child's folios and nr_pages[] are
-moved to the parent at memcg offlining, so the stats become consistent
-again.
+This is v8 of the cpuset local partition rework [1], which I started
+while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
+preparatory changes at the start of the series have been posted
+separately, last as [2], and merged into cgroup. This version is based
+on cgroup/for-7.5 and only has the part that consolidates the partition
+state changes into common helpers, the remaining parts will follow.
 
-However, if either 1) MGLRU is turned off or 2) all memory of a zone is
-offlined while the child memcg waits for offlining with its deltas
-already applied to the parent, nr_pages[] stay inconsistent and will
-never recover. This also leads to inconsistent Active/Inactive LRU stats.
+The partition state of a cpuset is currently changed in many places, and
+local and remote partitions are handled by different code.
+update_parent_effective_cpumask() alone handles five partcmd_* commands
+for local partitions, while the remote partition helpers open code the
+same updates of partition_root_state, prs_err, effective_xcpus,
+subpartitions_cpus and isolated_cpus.
 
-This shows up as a warning in lru_gen_exit_memcg() when freeing the
-child (it triggers even when MGLRU is off) due to a non-zero value
-in lrugen->nr_pages[]:
+The idea is to have one set of common helpers to enable, disable and
+update a partition. Local and remote partitions only do their own
+validation and then call these helpers, and all partition related
+state is set or changed only inside them. After this series:
 
-  WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
-  Workqueue: cgroup_free css_free_rwork_fn
-  RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
-  Call Trace:
-   <TASK>
-   mem_cgroup_css_free+0xc0/0x190
-   css_free_rwork_fn+0x121/0xfa0
-   process_one_work+0x98b/0x18b0
-   worker_thread+0x4e6/0xdb0
-   kthread+0x314/0x3f0
-   ret_from_fork+0x5dc/0x770
+     update_prstate()        update_cpumask()
+     update_cpumasks_hier()  cpuset_hotplug_update_tasks()
+                          |
+          +---------------+---------------+
+          |                               |
+          v                               v
+  +-------------------+         +--------------------+
+  |  local partition  |         |  remote partition  |
+  |                   |         |                    |
+  | validate_local_   |         | remote_partition_  |
+  |     partition()   |         |     enable()       |
+  | local_partition_  |         | remote_cpus_       |
+  |     enable()      |         |     update()       |
+  |     update()      |         |                    |
+  +-------------------+         +--------------------+
+          |                               |
+          +---------------+---------------+
+                          |
+                          v
+  +------------------------------------------------+
+  |  partition_enable()                            |
+  |  partition_disable()                           |
+  |  partition_update()                            |
+  +------------------------------------------------+
+                          |
+                          |  partition state, only changed here
+                          v
+  +------------------------------------------------+
+  |  cpuset:  partition_root_state, prs_err,       |
+  |           remote_partition, effective_xcpus,   |
+  |           exclusive_cpus                       |
+  |  global:  subpartitions_cpus, isolated_cpus    |
+  +------------------------------------------------+
 
-Fix this by 1) calling lru_gen_reparent_memcg() even when MGLRU is
-turned off, and by 2) walking all zones as pointed out by Sashiko [1].
+  partition_enable()  - make a cpuset a valid partition root, or switch
+                        a valid partition between root and isolated
+  partition_disable() - make a partition a member or invalid, give its
+                        CPUs back to the parent and propagate the change
+  partition_update()  - update the exclusive CPUs of a valid partition
 
-When MGLRU is off, its folio lists are already empty and only
-nr_pages[] and the active/inactive LRU stats are affected. This adds
-a slight overhead in the reparenting path when MGLRU is
-disabled at runtime. But let's fix the correctness problem and avoid
-optimizing it prematurely with additional complexity.
+A partition is disabled with partition_disable() directly, for both
+local and remote partitions, as giving the CPUs back to the parent needs
+no partition specific handling.
 
-Skip gens with zero nr_pages[] but only after splicing the list, as
-it may still hold folios of another generation. Document that as well
-as it is not immediately obvious.
+With this, every caller follows the same pattern (validate, then
+enable/disable/update), and it is much easier to see where and why a
+partition state changes.
 
-Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
----
-This was found while testing Kairui's MGLRU-FG v8 series. The series did
-not introduce the problem but patch 7 made it much easier to reproduce
-the problem as it exposes a new path (folio_mark_accessed()) to the race.
----
-Changes in v3:
-- Call lru_gen_reparent_memcg() also when MGLRU is off instead of
-  adding lru_gen_reparent_size() (Baoquan He, Qi Zheng).
-  - Thanks for voting for a simpler fix! I'm now happy <3
-  - And apologies for causing bit of noise at -rc6.
-- Explain why the !nr_pages check comes after splicing the list (Qi Zheng)
-- Drop tags from Chris Down and Kairui Song as the code has changed,
-  and collect tag from Qi Zheng.
-- Re-tested and confirmed the two cases described in the changelog
-  are resolved.
-- Link to v2: https://patch.msgid.link/20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org
----
- mm/memcontrol.c |  2 ++
- mm/vmscan.c     | 13 ++++++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+Patches 1-3 introduce the common helpers and patches 4-6 use them for
+remote partitions. Patches 7-12 add validate_local_partition(),
+local_partition_enable() and local_partition_update() and convert the
+local partition paths, including the hotplug path, to them. Patch 13
+removes update_parent_effective_cpumask() and the partition_cmd enum.
+Patch 14 revives an invalid local partition with the same rule as a
+new one.
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index ec5acc3f8303..5f067a8e7e42 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
-+			/* MGLRU may have left nr_pages[] behind */
-+			lru_gen_reparent_memcg(memcg, parent, nid);
- 		}
- 
- 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a44cdbb30569..5fa48a903eed 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4772,13 +4772,19 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
- 		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
--		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
--		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-+		int child_lru_active, parent_lru_active;
- 
- 		/* Assuming that child pages are colder than parent pages */
- 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
- 				      &parent_lrugen->folios[gen][type][zone]);
- 
-+		/* nr_pages can be 0 while the list holds folios of another gen */
-+		if (!nr_pages)
-+			continue;
-+
-+		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-+		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-+
- 		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
- 		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
- 			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-@@ -4800,7 +4806,8 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
- 	child_lruvec = get_lruvec(memcg, nid);
- 	parent_lruvec = get_lruvec(parent, nid);
- 
--	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
-+	/* Walk all zones as unmanaged zones may still have nonzero nr_pages[] */
-+	for (zid = 0; zid < MAX_NR_ZONES; zid++)
- 		for (type = 0; type < ANON_AND_FILE; type++)
- 			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
- 
+Patches 1-13 are meant to be functionally equivalent, except that a
+local partition is handled with the same rules on all paths:
 
----
-base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
-change-id: 20261207-mglru-reparent-fix-540e69db5580
+ - A valid local partition updated by its parent or by hotplug is
+   validated with the same checks as on the other paths.
+ - A local partition invalidated by hotplug clears its effective_xcpus
+   like any other invalid partition, and the effective_xcpus of its
+   children follow it.
+ - The failure reason of an invalid partition is kept more accurately.
+   For example, PERR_CPUSEMPTY of a partition with empty cpuset.cpus
+   and cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS
+   when its parent changes.
 
-Best regards,
---  
-Cheers,
-Harry / Hyeonggon
+Patch 14 changes the revival rule: an invalid local partition without
+cpuset.cpus.exclusive no longer needs its cpuset.cpus not to overlap
+with any sibling, and is revived with the CPUs not used exclusively by
+its siblings, the same as a new partition.
+
+The remaining parts of the rework, e.g. validate_remote_partition(),
+removing the partition field updates left outside the helpers and
+simplifying update_prstate(), will be posted as a follow-up series.
+
+test_cpuset_prs.sh passes with this series applied, with no boot option,
+with isolcpus=10-11 and with nohz_full=8-11.
+
+Changes in v8:
+  - Address the review comments from Sashiko and Waiman.
+  - Add patch 14 to drop the exclusivity check left only on the
+    partition revival path.
+  - Link to v7: https://lore.kernel.org/all/20261207030509.3673785-1-ridong.chen@linux.dev/
+
+Changes in v7:
+  - Rebase onto the latest cgroup/for-7.5.
+  - Split v6 patch 11 into adding and using local_partition_update().
+  - Address the review comments from Sashiko, Waiman and Guopeng.
+  - Link to v6: https://lore.kernel.org/all/20261129024431.2485721-1-ridong.chen@linux.dev/
+
+Changes in v6:
+  - Rebase onto cgroup/for-7.5.
+  - Address the review comments from Sashiko and Guopeng.
+  - Link to v5: https://lore.kernel.org/all/20261114083124.1340140-1-ridong.chen@linux.dev/
+
+Changes in v5:
+  - Drop the RFC tag and rebase onto cgroup/for-7.4-fixes, which has
+    patches 1-3 of v4 merged [2]. Only post patches 4-14 of v4.
+  - Call partition_disable() directly, instead of local_ and
+    remote_partition_disable().
+  - Add validate_local_partition() in a separate patch.
+  - Keep PERR_CPUSEMPTY for empty cpumasks (Sashiko).
+  - Add __maybe_unused to unused helpers (Guopeng).
+  - Link to v4: https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+
+[1] https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+[2] https://lore.kernel.org/all/20261112031931.2815548-1-ridong.chen@linux.dev/
+
+Ridong Chen (14):
+  cpuset: introduce partition_enable()
+  cpuset: introduce partition_disable()
+  cpuset: introduce partition_update()
+  cpuset: use partition_enable() for remote partition enablement
+  cpuset: use partition_disable() for remote partition disablement
+  cpuset: use partition_update() for remote partition update
+  cpuset: introduce validate_local_partition()
+  cpuset: introduce local_partition_enable()
+  cpuset: use partition_disable() for local partition disablement
+  cpuset: use partition_disable() to invalidate local partition
+  cpuset: introduce local_partition_update()
+  cpuset: use local_partition_update() to update local partition
+  cpuset: remove update_parent_effective_cpumask
+  cpuset: revive invalid local partitions like new ones
+
+ kernel/cgroup/cpuset.c | 823 ++++++++++++++++++-----------------------
+ 1 file changed, 353 insertions(+), 470 deletions(-)
+
+
+base-commit: d2184674694f407e88b378f1f99b88d20e01d9da
+-- 
+2.34.1
 
