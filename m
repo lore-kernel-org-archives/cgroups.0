@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712446;
-	b=Jq6YMnPEky25P+YLjPYEj6kIgMiRrbosAz5NaUngk6kaDVTaTsP5JfhY36pTfMubWNT9
-	 AUMDZnMsZw93gQu/QxRMQM5bYZ/Czsykdyo5n7KGczlQ6wneamNXAdazQVNpK+nhZ/I+E
-	 Y4iQIIB7pNDd9NhJp9Z0apiyqgsQxvr0C7TEnLnvrYgBr3gsbmD3YwVi5+1JHW24yzspF
-	 ihWQfy0kG/QjrQWJuY/fNXiFeAuX89fyLLr5+PQA/f1Bqv133B5rlK0yQrEfNvXwZgDEN
-	 Ypo8Q6Eyg1vuHJVLOmS896J7IeFg4CFunEGeUNd5fnyxQyd8DLP28CFcomiBZAHqLVw==
+	t=1796712453;
+	b=NvnVbFAuEbTapCY0SAqVpYBhZ0Lm8dNbjCBjKe7i1I6Uk4yg80OnL0MSXkwsAs3ni7uE
+	 ahh1IEGR2Ma5JoB0tDHgh503qBe33j8AofK51XOyxv28YDvuWZ4x4/vic87D/AjgH+On3
+	 U8VfJkK+x6mtTXLV11CzvDb3d/yclmq1UhAruOcOkQ/cmbK6N90hV0Lv0BBRBZwELJh+O
+	 eL+1g/Arh+eiqCxWZ0Eurs6pkkIBHr7jhRRB0zvO1YZHq5lyxCjMhj5BbfNHVls4u46F0
+	 EGErsN0eUk9s/fjxFRMdooAgS60rnnLtYo04gJ6aHOEIL4PihYTYTJZYZ89tUq/HXjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712453;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OJ5j+5SRZO9Ma2F6GLXCNCLXX9cSaiY5La+ve3fr6lU=;
-	b=vHvbZNgTtzR5czxY8RDKIHexhe3VaihkDhp+iR8WvRnMeARkIDavRK9NQ3ds1/0UwW7e
-	 eHeFg4QerMlmp3inMpgLsSTf7y43ths79pJuMfvCErSKdC7oAy/pQoMufm5eHH6/Pj2Ub
-	 5og/O8aLlQ2lHhFXO7yOKEf493ILGaaORS9QPb2dEr9l9mKC64Cp8IsIvA1Flrf+AweOF
-	 8mUv/Inf/8o/uOlp/v+FdhNK55jMaY/KkdGif0Jxqeh89lmMih32xS5Yz67/HkH7DhI6c
-	 X6SJk2jIDx4v1b/IvSEqcRqPqOpf3t2I4FlaVTrqQkiIhHOl1hljdbV8Gc49ocjQjiQ==
+	bh=35rmBIuOBEgHPbiMN385h++vKGnAYPd0jl67WOPioUQ=;
+	b=HHpg8/mpAcUzzltu+R8hAQApZoVWD82zelB7xvUEENi8RTPzE1ls3IHF7gZzSQbRYgJ6
+	 iQrffxo6y37F6NJhb9wTisXbh0NUQ9DmOx48FLeXgxUok0FIsOkq/Nnd+nukZYuP1dFPX
+	 xV1gNoS6mmlKzxXuaE9KagCbqAOOlrL9hUplvSRAuR1PuUuC/NujwZUSi5au4ktPgxvkM
+	 PVcGZEScUMsdvMzXJBDW+ufg9WdGmyIddtwdOTXWtkCg2Qe7PesUO3MGWD43xqytLu3za
+	 FXHHa8zgavCjEHGkK6Bu5H6Ex7Xsb1bPZHxt7ZPZUV7ZAM1dL/jB+qvE0WIFJHtjBSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E8GIRop9;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OCFw/Au+";
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD3E606A32D;
-	Tue,  8 Dec 2026 06:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD3E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 638DB606A33F;
+	Tue,  8 Dec 2026 06:47:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 638DB606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E8GIRop9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OCFw/Au+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796712445; x=1828248445;
+  t=1796712452; x=1828248452;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=OJ5j+5SRZO9Ma2F6GLXCNCLXX9cSaiY5La+ve3fr6lU=;
-  b=E8GIRop9CJgJ/4Kxlww3c633USAFgHyAc7/iaRQdB2Ulyeax853M/f7g
-   Rgv6B2CMbP4MyDGoSpx9MOirymzYBgcnKHQB/EQ/mQgWIXnpLPldRTUwQ
-   kuo017RlOJEajTlVS3dCQxKLe9XOOv5P6AwX75SjpcZ4jKnobfgvffxrO
-   +9tCmGR1avx+yxrzbXdyIOCpLtmslxp8eyjAjppGefR6DCULuEJz50pwo
-   pUWWkcXZ9obWsVNCiMP1+VCu1ZrsPMZ/lSIP7lBA2M3nFJD48kvX86Mzw
-   XrtKp1MsXvgAJtJWjrQPufdQHXPi7iX9YfisANljkzr6gb9/Dwdy9qQyf
+  bh=35rmBIuOBEgHPbiMN385h++vKGnAYPd0jl67WOPioUQ=;
+  b=OCFw/Au+5EOTQFAa76d379RJsUGjpAZ1FhSfX2Xm29UUOFNhJbsyWZTc
+   Cz3WFTkt1VoyP9puCZE6on/eqt4S1yG80uTTIREApBvrieTSicgtzDW/d
+   IUtvOwKviwYQurJGOix1Y3x+/byR0kDD0LzbhN0advLKvCPtVf9Io+ns8
+   MFEHWaNYbq39iTG5WqtHjJsgBkOQX6PmYRa9Vb9ItpeoxEqnSfm4NB7nY
+   s/aVZRWjEL+LX4plwpoDP6+ZmP49TS9gSKGqggzUvu7xowE/8WZ6noumk
+   kAGmHcSrtiSDaQhLCrPWfgkR5bo4Ny5CHVq2FJCDaQZGczAmiUN63zkKN
    w==;
-X-CSE-ConnectionGUID: WdvMK/F9T7etZ3UQ+toE8g==
-X-CSE-MsgGUID: Pdm1tRVmROysJoAGVUi1Eg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543193"
+X-CSE-ConnectionGUID: Spyvd3HkRyOgZYL+xUGlyw==
+X-CSE-MsgGUID: z4HCvhTBRBW/NhkzoKP5Kg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543205"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5543193"
+   d="scan'208";a="5543205"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:24 -0800
-X-CSE-ConnectionGUID: WukBAlAGSS+AtBqOEnDTLw==
-X-CSE-MsgGUID: 75eU9fehQfOImFPziFCpbw==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:31 -0800
+X-CSE-ConnectionGUID: gxOQWJMzSrKaVnDysv7L+A==
+X-CSE-MsgGUID: Zfy5RyacQVipDiApMZRIDw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15194144"
+   d="scan'208";a="15194172"
 Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:18 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:25 -0800
 From: Kris Pan <kris.pan@intel.com>
 To: Thomas Gleixner <tglx@kernel.org>
 Cc: Kris Pan <kris.pan@intel.com>,
@@ -77,16 +77,21 @@ Cc: Kris Pan <kris.pan@intel.com>,
 	linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	netdev@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-doc@vger.kernel.org,
-	Marc Zyngier <maz@kernel.org>,
 	Radu Rendec <radu@rendec.net>,
-	Valentin Schneider <vschneid@redhat.com>
-Subject: [RFC PATCH 3/8] genirq: Filter unmanaged IRQ affinity against runtime isolation
-Date: Tue,  8 Dec 2026 14:44:08 +0800
-Message-ID: <20261208064413.1613273-4-kris.pan@intel.com>
+	Joerg Roedel <joro@8bytes.org>,
+	Steve Wahl <steve.wahl@hpe.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	iommu@lists.linux.dev,
+	linux-hyperv@vger.kernel.org
+Subject: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
+Date: Tue,  8 Dec 2026 14:44:09 +0800
+Message-ID: <20261208064413.1613273-5-kris.pan@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208064413.1613273-1-kris.pan@intel.com>
 References: <20261208064413.1613273-1-kris.pan@intel.com>
@@ -101,927 +106,562 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An interrupt whose affinity includes a CPU handed to a cpuset isolated
-partition still receives work from that CPU.  Runtime isolation has to
-steer the programmed affinity away from it.
+x86_vector_activate() allocates an initial APIC vector before
+irq_setup_affinity() runs, so the initial target can be a runtime
+isolated CPU even though later affinity updates are filtered.
 
-irq_isolation_select_mask() subtracts the runtime isolated set from the
-requested mask.  A mask without an isolated CPU is left alone, so
-boot-time isolcpus=domain CPUs are never stripped from an unaffected
-request.  When an automatic placement loses every online target it
-falls back to the online HK_TYPE_DOMAIN CPUs, preferring the device
-node and then the other nodes the request covers; an explicit request
-keeps its mask.  An automatic placement without an online target is
-relocated even when no CPU of it is runtime-isolated: the affinity
-update would otherwise fail with -EINVAL and leave it stuck, while an
-explicit request without an online target keeps the upstream failure.
+Evaluate the policy from the descriptor's own irq_data, the outermost
+level on the device side, so the filterability walk sees the
+intermediate domains.  x86_vector_activate() runs with the vector
+level's irq_data (the root, whose parent_data is NULL), so resolve the
+descriptor's own irq_data first and gate the filtered fallbacks on the
+same check.
 
-An automatic placement records the mask handed to the chip: the request
-was a hint, so the filtered or relocated mask becomes
-desc->irq_common_data.affinity and the notifier, the reverse map and
-the drivers which compare the recorded affinity with smp_processor_id()
-follow the delivery without a second placement mask.  An explicit
-request is recorded as passed; the emergency paths below record the
-request when they keep the current placement or retry it.  A chip which
-defers the move holds the request as the pending mask and notifies
-again once the move is programmed, so a consumer which follows the
-notifier converges on the placement.
+Use the shared isolation selection helper for the initial vector, then
+try the node-local and global online fallbacks with only the
+runtime-isolated CPUs removed before the upstream unfiltered ones.  An
+explicit request whose filtered mask has no vector left is retried with
+the full request before any CPU outside it; an automatic placement
+keeps the filtered fallback and may relocate.  Boot-time
+isolcpus=domain CPUs stay valid fallback targets, and an isolated CPU
+in the local node is not picked while a housekeeping CPU exists
+elsewhere.
 
-irq_setup_affinity() narrows a request to the device node.  An explicit
-request which also covers another node keeps the wider mask when every
-requested target on the device node is runtime-isolated: the filter
-does not fall back for an explicit request, so the narrowed mask would
-have nothing but an isolated target.  A default placement and a driver
-hint are still narrowed, and the exception requires a filterable chain.
+Opt lapic_controller into IRQCHIP_AFFINITY_FILTERABLE and mark the
+forwarding levels above it IRQCHIP_AFFINITY_PASSTHROUGH: the x86
+IO-APIC, MSI, HPET and UV chips, and the Intel VT-d, AMD-Vi and Hyper-V
+interrupt-remapping chips.  They program their routing state from the
+mask they are handed and never re-derive the delivery target from the
+recorded request; without them the walk would disable filtering on
+every machine which boots with VT-d or AMD-Vi.
 
-Define IRQCHIP_AFFINITY_FILTERABLE for delivery irqchips which can take
-a filtered or relocated mask, and IRQCHIP_AFFINITY_PASSTHROUGH for the
-forwarding levels between the descriptor and the delivery chip.  The
-walk follows parent_data from desc->irq_data and stops at the
-FILTERABLE level, which owns the delivery target; every forwarding
-level on that path which implements .irq_set_affinity must be
-PASSTHROUGH or use the generic irq_chip_set_affinity_parent()
-forwarder.  An unmarked level on the path keeps filtering off for the
-whole chain, so a new or unaudited stack does not silently receive a
-filtered mask.
+Device MSI chips behind DMAR/AMDVI take the core's default forwarder,
+which the core marks when it installs it.  The generic
+irq_chip_set_affinity_parent() forwarder needs no mark, so the Hyper-V
+PCI MSI parents stay filterable.  The Hyper-V synthetic IOAPIC chip is
+not a pure forwarder: hyperv_ir_set_affinity() only accepts CPUs in
+ioapic_max_cpumask, i.e. 8-bit APIC IDs, and the isolation fallback can
+relocate an automatic request outside that range, so it is deliberately
+left unmarked and its chain stays unfiltered.
 
-A filtered mask can exhaust the vector space of its targets, and
-isolation is a soft-avoid policy, not a reason to break a working
-configuration.  An automatic placement widens to the online
-HK_TYPE_DOMAIN CPUs, honouring irq_default_affinity first and the full
-housekeeping set second, and never uses a boot-time isolcpus=domain CPU
-as an emergency target.  An explicit request is never widened and only
-loses the filter.  A widened mask which adds no CPU outside the mask
-which just failed is not handed to the chip again.  The full widening
-also compares against the original request, because the
-irq_default_affinity stage replaces the candidate and may have dropped
-a CPU the initial placement already tried.  When the widening attempts
-still return -ENOSPC, an automatic placement whose current target is
-online and outside the runtime-isolated set keeps that placement, since
-retrying could move it onto an isolated CPU; it records the request,
-and a later placement event re-evaluates it.
+A re-activation which has to move the vector because its previous
+target is now isolated schedules the cleanup of the old vector itself.
+Activation runs while the interrupt is shut down, so no interrupt can
+arrive on the old vector to complete the move from its ack path, and
+the interrupt-remapping chips do not run their set_affinity wrapper
+either; the old vector would otherwise leak and leave every later
+set_affinity at -EBUSY.
+
+activate_reserved() suppresses its vector-exhaustion warning when an
+automatic placement ended up on a valid housekeeping CPU outside its
+request; a genuine -ENOSPC fallback and an unfiltered chain still warn.
+
+Allocate the isolation mask only when CONFIG_CPU_ISOLATION is enabled.
+arch_early_irq_init() has no error path, so a failed allocation
+disables x86 IRQ isolation filtering and logs an error.
 
 Signed-off-by: Kris Pan <kris.pan@intel.com>
 ---
- Documentation/core-api/irq/irq-affinity.rst |  14 +
- drivers/irqchip/irq-msi-lib.c               |   5 +-
- include/linux/irq.h                         |  64 ++++
- kernel/irq/Makefile                         |   1 +
- kernel/irq/debugfs.c                        |  12 +
- kernel/irq/internals.h                      |  42 +++
- kernel/irq/isolation.c                      | 354 ++++++++++++++++++++
- kernel/irq/manage.c                         | 180 +++++++---
- kernel/irq/migration.c                      |  15 +
- kernel/irq/msi.c                            |  11 +-
- 10 files changed, 649 insertions(+), 49 deletions(-)
- create mode 100644 kernel/irq/isolation.c
+ arch/x86/kernel/apic/io_apic.c          |   6 +-
+ arch/x86/kernel/apic/msi.c              |  17 +-
+ arch/x86/kernel/apic/vector.c           | 216 ++++++++++++++++++++++--
+ arch/x86/kernel/hpet.c                  |   3 +-
+ arch/x86/platform/uv/uv_irq.c           |   1 +
+ drivers/iommu/amd/init.c                |   3 +-
+ drivers/iommu/amd/iommu.c               |   1 +
+ drivers/iommu/hyperv/hv-irq-remap-x86.c |   1 +
+ drivers/iommu/intel/irq_remapping.c     |   2 +
+ include/linux/irq.h                     |   6 +
+ kernel/irq/isolation.c                  |   5 +
+ 11 files changed, 243 insertions(+), 18 deletions(-)
 
-diff --git a/Documentation/core-api/irq/irq-affinity.rst b/Documentation/core-api/irq/irq-affinity.rst
-index 671604c7395fe..2247731940075 100644
---- a/Documentation/core-api/irq/irq-affinity.rst
-+++ b/Documentation/core-api/irq/irq-affinity.rst
-@@ -18,6 +18,20 @@ to all non-active IRQs. Once IRQ is allocated/activated its affinity bitmask
- will be set to the default mask. It can then be changed as described above.
- Default mask is 0xffffffff.
+diff --git a/arch/x86/kernel/apic/io_apic.c b/arch/x86/kernel/apic/io_apic.c
+index 7d7175d012288..d5f0c78bcb6f8 100644
+--- a/arch/x86/kernel/apic/io_apic.c
++++ b/arch/x86/kernel/apic/io_apic.c
+@@ -1860,7 +1860,8 @@ static struct irq_chip ioapic_chip __read_mostly = {
+ 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
+ 	.irq_get_irqchip_state	= ioapic_irq_get_chip_state,
+ 	.flags			= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MOVE_DEFERRED |
+-				  IRQCHIP_AFFINITY_PRE_STARTUP,
++				  IRQCHIP_AFFINITY_PRE_STARTUP |
++				  IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
  
-+On an irqchip which advertises ``IRQCHIP_AFFINITY_FILTERABLE``, genirq may
-+program a mask different from the requested one: while the request keeps an
-+online CPU outside a runtime-isolated ``cpuset`` partition, the
-+runtime-isolated CPUs are removed from the mask handed to the chip.  An
-+automatic placement (the default mask, a driver hint or a core-managed
-+restore) records the mask which was programmed, and
-+``/proc/irq/IRQ#/smp_affinity`` reports it.  An explicit request keeps its
-+mask, so the file keeps reporting the request while the chip is programmed
-+with the subset.  See Documentation/admin-guide/cpu-isolation.rst.
-+
-+The ``-ENOSPC`` emergency fallback is the exception: when the widened mask
-+cannot be programmed and the current placement is kept, or when the request
-+itself is retried as the last resort, the request is recorded instead.
-+
- Here is an example of restricting IRQ44 (eth1) to CPU0-3 then restricting
- it to CPU4-7 (this is an 8-CPU SMP box)::
+ static struct irq_chip ioapic_ir_chip __read_mostly = {
+@@ -1874,7 +1875,8 @@ static struct irq_chip ioapic_ir_chip __read_mostly = {
+ 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
+ 	.irq_get_irqchip_state	= ioapic_irq_get_chip_state,
+ 	.flags			= IRQCHIP_SKIP_SET_WAKE |
+-				  IRQCHIP_AFFINITY_PRE_STARTUP,
++				  IRQCHIP_AFFINITY_PRE_STARTUP |
++				  IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
  
-diff --git a/drivers/irqchip/irq-msi-lib.c b/drivers/irqchip/irq-msi-lib.c
-index a1e12aa820e7d..5109ed6802c1a 100644
---- a/drivers/irqchip/irq-msi-lib.c
-+++ b/drivers/irqchip/irq-msi-lib.c
-@@ -114,8 +114,11 @@ bool msi_lib_init_dev_msi_info(struct device *dev, struct irq_domain *domain,
- 	 * tells you that affinity is not a thing -- for example when
- 	 * everything is muxed behind a single interrupt.
- 	 */
--	if (!chip->irq_set_affinity && !(info->flags & MSI_FLAG_NO_AFFINITY))
-+	if (!chip->irq_set_affinity && !(info->flags & MSI_FLAG_NO_AFFINITY)) {
- 		chip->irq_set_affinity = msi_domain_set_affinity;
-+		/* Forwarder only; the parent owns the destination. */
-+		chip->flags |= IRQCHIP_AFFINITY_PASSTHROUGH;
-+	}
+ static inline void init_IO_APIC_traps(void)
+diff --git a/arch/x86/kernel/apic/msi.c b/arch/x86/kernel/apic/msi.c
+index da5f44a80313f..30ba0f545a8c2 100644
+--- a/arch/x86/kernel/apic/msi.c
++++ b/arch/x86/kernel/apic/msi.c
+@@ -213,11 +213,23 @@ static bool x86_init_dev_msi_info(struct device *dev, struct irq_domain *domain,
+ 		/* Only the vector domain can have the ANY token */
+ 		if (WARN_ON_ONCE(domain != real_parent))
+ 			return false;
++		/*
++		 * This level installs its own forwarder, so it carries the
++		 * PASSTHROUGH mark itself; the mark which the core adds
++		 * only covers the levels which take the default.
++		 */
+ 		info->chip->irq_set_affinity = msi_set_affinity;
+-		info->chip->flags |= IRQCHIP_MOVE_DEFERRED;
++		info->chip->flags |= IRQCHIP_MOVE_DEFERRED |
++				     IRQCHIP_AFFINITY_PASSTHROUGH;
+ 		break;
+ 	case DOMAIN_BUS_DMAR:
+ 	case DOMAIN_BUS_AMDVI:
++		/*
++		 * The device MSI chip takes the core's default forwarder.
++		 * msi_domain_update_chip_ops() installs
++		 * msi_domain_set_affinity() and marks it PASSTHROUGH in
++		 * the same step, so this level needs no mark of its own.
++		 */
+ 		break;
+ 	default:
+ 		WARN_ON_ONCE(1);
+@@ -317,7 +329,8 @@ static struct irq_chip dmar_msi_controller = {
+ 	.irq_compose_msi_msg	= dmar_msi_compose_msg,
+ 	.irq_write_msi_msg	= dmar_msi_write_msg,
+ 	.flags			= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MOVE_DEFERRED |
+-				  IRQCHIP_AFFINITY_PRE_STARTUP,
++				  IRQCHIP_AFFINITY_PRE_STARTUP |
++				  IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
  
- 	/*
- 	 * If the parent domain insists on being in charge of masking, obey
-diff --git a/include/linux/irq.h b/include/linux/irq.h
-index f485369b1b4f7..48a5a1d865edf 100644
---- a/include/linux/irq.h
-+++ b/include/linux/irq.h
-@@ -569,6 +569,44 @@ struct irq_chip {
-  * IRQCHIP_AFFINITY_PRE_STARTUP:      Default affinity update before startup
-  * IRQCHIP_IMMUTABLE:		      Don't ever change anything in this chip
-  * IRQCHIP_MOVE_DEFERRED:	      Move the interrupt in actual interrupt context
-+ * IRQCHIP_AFFINITY_FILTERABLE:       Delivery chip accepts a filtered or
-+ *                                    relocated affinity mask instead of the
-+ *                                    requested one.  Set it on the level
-+ *                                    which programs the delivery target; the
-+ *                                    core walks the parent chain from
-+ *                                    desc->irq_data and stops there.  Every
-+ *                                    forwarding level between the
-+ *                                    descriptor and the terminal which
-+ *                                    implements .irq_set_affinity must be
-+ *                                    PASSTHROUGH, but a level which uses the
-+ *                                    generic irq_chip_set_affinity_parent()
-+ *                                    helper counts as PASSTHROUGH without a
-+ *                                    mark and does not disable filtering.
-+ *                                    An unmarked *custom* forwarder on that
-+ *                                    path disables filtering for the chain.
-+ *                                    A chip which derives
-+ *                                    routing from irq_common_data.affinity
-+ *                                    must not opt in.  The opt-in also
-+ *                                    covers the initial placement: the
-+ *                                    activation path must respect the
-+ *                                    runtime isolation filter before the
-+ *                                    first affinity request runs.
-+ * IRQCHIP_AFFINITY_PASSTHROUGH:      Forwarding level above a filterable
-+ *                                    delivery chip.  The level programs its
-+ *                                    routing state from the mask it is
-+ *                                    handed (the IO-APIC route entry, the
-+ *                                    IRTE or the MSI message) and never
-+ *                                    re-derives the delivery target from
-+ *                                    irq_common_data.affinity.  A level
-+ *                                    which derives routing from the
-+ *                                    preserved request must not carry the
-+ *                                    flag.  A level whose
-+ *                                    .irq_compose_msi_msg derives the
-+ *                                    destination from
-+ *                                    irq_common_data.affinity must not carry
-+ *                                    it either: composition has to use the
-+ *                                    effective affinity or the mask the
-+ *                                    level was handed.
+ static int dmar_msi_init(struct irq_domain *domain,
+diff --git a/arch/x86/kernel/apic/vector.c b/arch/x86/kernel/apic/vector.c
+index bddc544653999..3e0dcfd507197 100644
+--- a/arch/x86/kernel/apic/vector.c
++++ b/arch/x86/kernel/apic/vector.c
+@@ -9,6 +9,8 @@
   */
- enum {
- 	IRQCHIP_SET_TYPE_MASKED			= (1 <<  0),
-@@ -584,6 +622,8 @@ enum {
- 	IRQCHIP_AFFINITY_PRE_STARTUP		= (1 << 10),
- 	IRQCHIP_IMMUTABLE			= (1 << 11),
- 	IRQCHIP_MOVE_DEFERRED			= (1 << 12),
-+	IRQCHIP_AFFINITY_FILTERABLE		= (1 << 13),
-+	IRQCHIP_AFFINITY_PASSTHROUGH		= (1 << 14),
- };
- 
- #include <linux/irqdesc.h>
-@@ -611,6 +651,30 @@ extern int irq_set_affinity_locked(struct irq_data *data,
- 				   const struct cpumask *cpumask, bool force);
- extern int irq_set_vcpu_affinity(unsigned int irq, void *vcpu_info);
- 
-+/* Runtime IRQ isolation for cpuset isolated partitions. */
-+#ifdef CONFIG_CPU_ISOLATION
-+bool irq_isolation_active(void);
-+bool irq_isolation_can_filter(struct irq_data *data);
-+bool irq_isolation_select_mask(struct irq_data *data,
-+			       const struct cpumask *src,
-+			       struct cpumask *out);
-+
-+#else
-+static inline bool irq_isolation_active(void) { return false; }
-+static inline bool irq_isolation_can_filter(struct irq_data *data)
-+{
-+	return false;
-+}
-+
-+static inline bool irq_isolation_select_mask(struct irq_data *data,
-+					     const struct cpumask *src,
-+					     struct cpumask *out)
-+{
-+	return false;
-+}
-+
-+#endif
-+
- #if defined(CONFIG_SMP) && defined(CONFIG_GENERIC_IRQ_MIGRATION)
- extern void irq_migrate_all_off_this_cpu(void);
- extern int irq_affinity_online_cpu(unsigned int cpu);
-diff --git a/kernel/irq/Makefile b/kernel/irq/Makefile
-index 0e5df962a1497..e56b62d954d99 100644
---- a/kernel/irq/Makefile
-+++ b/kernel/irq/Makefile
-@@ -13,6 +13,7 @@ obj-$(CONFIG_GENERIC_MSI_IRQ) += msi.o
- obj-$(CONFIG_GENERIC_IRQ_IPI) += ipi.o
- obj-$(CONFIG_GENERIC_IRQ_IPI_MUX) += ipi-mux.o
- obj-$(CONFIG_SMP) += affinity.o
-+obj-$(CONFIG_CPU_ISOLATION) += isolation.o
- obj-$(CONFIG_GENERIC_IRQ_DEBUGFS) += debugfs.o
- obj-$(CONFIG_GENERIC_IRQ_MATRIX_ALLOCATOR) += matrix.o
- obj-$(CONFIG_IRQ_KUNIT_TEST) += irq_test.o
-diff --git a/kernel/irq/debugfs.c b/kernel/irq/debugfs.c
-index e899bb524d850..6d8269f712ea3 100644
---- a/kernel/irq/debugfs.c
-+++ b/kernel/irq/debugfs.c
-@@ -54,6 +54,8 @@ static const struct irq_bit_descr irqchip_flags[] = {
- 	BIT_MASK_DESCR(IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND),
- 	BIT_MASK_DESCR(IRQCHIP_IMMUTABLE),
- 	BIT_MASK_DESCR(IRQCHIP_MOVE_DEFERRED),
-+	BIT_MASK_DESCR(IRQCHIP_AFFINITY_FILTERABLE),
-+	BIT_MASK_DESCR(IRQCHIP_AFFINITY_PASSTHROUGH),
- };
- 
- static void
-@@ -178,6 +180,16 @@ static int irq_debug_show(struct seq_file *m, void *p)
- 			    ARRAY_SIZE(irqdata_states));
- 	seq_printf(m, "node:     %d\n", irq_data_get_node(data));
- 	irq_debug_show_masks(m, desc);
-+#ifdef CONFIG_CPU_ISOLATION
-+	/*
-+	 * Report the decision of the parent-chain walk, not the individual
-+	 * chip flags: the chain is filterable only when the levels above
-+	 * the FILTERABLE terminal agree.  This is a property of the chain,
-+	 * so print it whether the static key is on or not.
-+	 */
-+	seq_printf(m, "isolation: %s\n", irq_isolation_can_filter(data) ?
-+		   "filterable" : "unfiltered");
-+#endif
- 	irq_debug_show_data(m, data, 0);
- 	return 0;
- }
-diff --git a/kernel/irq/internals.h b/kernel/irq/internals.h
-index 06cfa77409022..65e0ad3a89838 100644
---- a/kernel/irq/internals.h
-+++ b/kernel/irq/internals.h
-@@ -186,6 +186,48 @@ extern int irq_setup_affinity(struct irq_desc *desc);
- static inline int irq_setup_affinity(struct irq_desc *desc) { return 0; }
- #endif
- 
-+#ifdef CONFIG_CPU_ISOLATION
-+/*
-+ * Pure policy cores.  @def is irq_default_affinity, @hk the
-+ * HK_TYPE_DOMAIN housekeeping mask and @onl cpu_online_mask.  The
-+ * wrappers pass the live masks; the KUnit tests pass synthetic ones so
-+ * that they need no live cpuset partition.
-+ */
-+bool __irq_isolation_select_mask(struct irq_data *data,
-+				 const struct cpumask *src,
-+				 struct cpumask *out,
-+				 const struct cpumask *def,
-+				 const struct cpumask *hk,
-+				 const struct cpumask *onl);
-+bool __irq_isolation_fallback_mask(struct irq_data *data,
-+				   const struct cpumask *src,
-+				   const struct cpumask *def,
-+				   const struct cpumask *hk,
-+				   const struct cpumask *onl,
-+				   struct cpumask *mask);
-+bool __irq_isolation_widen_mask(bool auto_placed, bool full,
-+				const struct cpumask *req,
-+				const struct cpumask *def,
-+				const struct cpumask *hk,
-+				const struct cpumask *onl,
-+				struct cpumask *out);
-+bool irq_isolation_widen_mask(struct irq_desc *desc, bool full,
-+			      const struct cpumask *req, struct cpumask *out);
-+bool irq_isolation_target_valid(struct irq_data *data);
-+#else
-+static inline bool irq_isolation_widen_mask(struct irq_desc *desc, bool full,
-+					    const struct cpumask *req,
-+					    struct cpumask *out)
-+{
-+	return false;
-+}
-+
-+static inline bool irq_isolation_target_valid(struct irq_data *data)
-+{
-+	return false;
-+}
-+#endif
-+
- #define for_each_action_of_desc(desc, act)			\
- 	for (act = desc->action; act; act = act->next)
- 
-diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
-new file mode 100644
-index 0000000000000..c5cda68e7af84
---- /dev/null
-+++ b/kernel/irq/isolation.c
-@@ -0,0 +1,354 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Runtime IRQ isolation for cpuset isolated partitions.
-+ *
-+ * The isolated set is not stored here: the filter derives it from the
-+ * housekeeping masks, and irq_do_set_affinity() programs the resulting
-+ * mask.
-+ */
-+
-+#include <linux/cpumask.h>
-+#include <linux/interrupt.h>
-+#include <linux/irq.h>
+ #include <linux/interrupt.h>
+ #include <linux/irq.h>
 +#include <linux/irqdesc.h>
-+#include <linux/rcupdate.h>
-+#include <linux/sched.h>
 +#include <linux/sched/isolation.h>
-+#include <linux/static_key.h>
-+#include <linux/topology.h>
-+
-+#include "internals.h"
-+
-+static DEFINE_STATIC_KEY_FALSE(irq_isolation_key);
-+
-+bool irq_isolation_active(void)
-+{
-+	return static_branch_unlikely(&irq_isolation_key);
-+}
+ #include <linux/seq_file.h>
+ #include <linux/init.h>
+ #include <linux/compiler.h>
+@@ -41,6 +43,24 @@ struct irq_domain *x86_vector_domain;
+ EXPORT_SYMBOL_GPL(x86_vector_domain);
+ static DEFINE_RAW_SPINLOCK(vector_lock);
+ static cpumask_var_t vector_searchmask;
++#ifdef CONFIG_CPU_ISOLATION
++static cpumask_var_t vector_isolation_mask;
 +
 +/*
-+ * Return true when @mask contains a CPU of @node.  cpumask_of_node() is
-+ * cleared for the CPUs of a node when they go offline, so a request which
-+ * still covers the node would look empty there and lose its node
-+ * preference.  cpu_to_node() stays valid for offline CPUs.
++ * Return the scratch mask for the runtime IRQ isolation filter, or NULL
++ * when CPU isolation is disabled or the mask could not be allocated.
 + */
-+static bool irq_isolation_covers_node(const struct cpumask *mask, int node)
++static struct cpumask *irq_isolation_scratch(void)
 +{
-+	unsigned int cpu;
++	return cpumask_available(vector_isolation_mask) ?
++	       vector_isolation_mask : NULL;
++}
++#else
++static inline struct cpumask *irq_isolation_scratch(void)
++{
++	return NULL;
++}
++#endif
+ static struct irq_chip lapic_controller;
+ static struct irq_matrix *vector_matrix;
+ #ifdef CONFIG_SMP
+@@ -284,11 +304,50 @@ static int assign_irq_vector(struct irq_data *irqd, const struct cpumask *dest)
+ 	return ret;
+ }
+ 
++/*
++ * The isolation policy is evaluated from the descriptor's own irq_data,
++ * the outermost level on the device side: the filterability walk then
++ * follows parent_data to the delivery chip.  x86_vector_activate() runs
++ * with the vector level's irq_data (the root; its parent_data is NULL), so
++ * a walk from there would only see the vector chip and bypass the
++ * FILTERABLE/PASSTHROUGH contract of the intermediate domains.
++ */
++static struct irq_data *irq_isolation_policy_data(struct irq_data *irqd)
++{
++	struct irq_desc *desc = irq_data_to_desc(irqd);
 +
-+	for_each_cpu_and(cpu, mask, cpu_possible_mask) {
-+		if (cpu_to_node(cpu) == node)
-+			return true;
-+	}
-+
-+	return false;
++	return desc ? &desc->irq_data : irqd;
 +}
 +
-+/*
-+ * Compute the fallback mask for an auto-placed IRQ.  @src is the requested
-+ * mask.  Must never return a boot-time isolcpus=domain CPU.
-+ *
-+ * The policy cores take every mask as an argument: @def is
-+ * irq_default_affinity, @hk the HK_TYPE_DOMAIN housekeeping mask and @onl
-+ * cpu_online_mask.  The wrappers pass the live masks under the RCU read
-+ * lock which protects them; the KUnit tests pass plain masks and need no
-+ * live cpuset partition.
-+ */
-+bool __irq_isolation_fallback_mask(struct irq_data *data,
-+				   const struct cpumask *src,
-+				   const struct cpumask *def,
-+				   const struct cpumask *hk,
-+				   const struct cpumask *onl,
-+				   struct cpumask *mask)
++static const struct cpumask *
++irq_isolation_affinity_mask(struct irq_data *data)
 +{
++	const struct cpumask *affmsk = irq_data_get_affinity_mask(data);
++	struct cpumask *scratch = irq_isolation_scratch();
++
++	if (!scratch || !irq_isolation_active() || !irqd_can_balance(data) ||
++	    irqd_affinity_is_managed(data))
++		return affmsk;
++
++	lockdep_assert_held(&vector_lock);
++	if (irq_isolation_select_mask(data, affmsk, scratch))
++		affmsk = scratch;
++	return affmsk;
++}
++
+ static int assign_irq_vector_any_locked(struct irq_data *irqd)
+ {
++	bool isolate, node_tried = false;
++	const struct cpumask *affmsk;
++	struct cpumask *scratch;
++	struct irq_data *policy;
 +	int node;
 +
-+	cpumask_and(mask, def, hk);
-+	cpumask_and(mask, mask, onl);
-+	if (cpumask_empty(mask))
-+		cpumask_and(mask, hk, onl);
-+	if (cpumask_empty(mask))
-+		return false;
-+
-+	/*
-+	 * Prefer the device node when the request covers it: a request
-+	 * which spans several nodes must not be parked on the lowest
-+	 * numbered one.  A queue which a driver hinted onto another socket
-+	 * does not cover the device node and keeps that hint below.  Walk
-+	 * the nodes the request covers, not its CPUs: a socket-sized
-+	 * request would otherwise repeat the node mask test for every one
-+	 * of its CPUs.
-+	 */
-+	node = irq_data_get_node(data);
-+	if (node != NUMA_NO_NODE && irq_isolation_covers_node(src, node) &&
-+	    cpumask_intersects(mask, cpumask_of_node(node))) {
-+		cpumask_and(mask, mask, cpumask_of_node(node));
-+		return true;
-+	}
-+
-+	for_each_online_node(node) {
-+		if (!irq_isolation_covers_node(src, node))
-+			continue;
-+		if (cpumask_intersects(mask, cpumask_of_node(node))) {
-+			cpumask_and(mask, mask, cpumask_of_node(node));
-+			return true;
-+		}
-+	}
-+
-+	node = irq_data_get_node(data);
-+	if (node != NUMA_NO_NODE) {
-+		const struct cpumask *node_mask = cpumask_of_node(node);
-+
-+		if (cpumask_intersects(mask, node_mask))
-+			cpumask_and(mask, mask, node_mask);
-+	}
-+	return true;
-+}
-+
-+/*
-+ * irq_chip_set_affinity_parent() only exists with hierarchical domains.
-+ * Keep the test out of the function body so a !CONFIG_IRQ_DOMAIN_HIERARCHY
-+ * build does not reference the symbol.
-+ */
-+#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
-+static bool irq_isolation_generic_forwarder(struct irq_chip *chip)
-+{
-+	return chip->irq_set_affinity == irq_chip_set_affinity_parent;
-+}
-+#else
-+static inline bool irq_isolation_generic_forwarder(struct irq_chip *chip)
-+{
-+	return false;
-+}
-+#endif
-+
-+bool irq_isolation_can_filter(struct irq_data *data)
-+{
-+	/*
-+	 * The flag is owned by the chip which actually routes the
-+	 * interrupt.  A FILTERABLE level is terminal: it owns the delivery
-+	 * target, so the walk stops there; the parent levels beyond it are
-+	 * not part of the affinity decision (an ITS LPI never reaches the
-+	 * GIC level, for example).  Every forwarding level between
-+	 * desc->irq_data and the terminal which implements
-+	 * .irq_set_affinity must be PASSTHROUGH; the generic
-+	 * irq_chip_set_affinity_parent() forwarder counts without a mark
-+	 * and does not disable filtering.  An unmarked *custom* forwarder
-+	 * on that path disables filtering for the chain.  A level which
-+	 * does not implement .irq_set_affinity is not part of the affinity
-+	 * path and is skipped, matching irq_chip_set_affinity_parent().
-+	 */
-+	for (; data; data = irqd_get_parent_data(data)) {
-+		if (!data->chip || !data->chip->irq_set_affinity)
-+			continue;
-+		if (data->chip->flags & IRQCHIP_AFFINITY_FILTERABLE)
-+			return true;
-+		if (data->chip->flags & IRQCHIP_AFFINITY_PASSTHROUGH)
-+			continue;
-+		/*
-+		 * irq_chip_set_affinity_parent() only forwards to the
-+		 * parent and derives no state from the mask, so it is a
-+		 * passthrough by construction.  Recognising it keeps every
-+		 * domain which uses the generic helper from needing a
-+		 * hand-written mark; a custom forwarder still has to
-+		 * declare itself.
-+		 */
-+		if (irq_isolation_generic_forwarder(data->chip))
-+			continue;
-+		return false;
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Apply the runtime-isolation policy to @src and store the mask to program
-+ * in @out.  @out must contain the runtime-isolated set on entry and is
-+ * replaced by the policy mask when the function returns true; on a false
-+ * return @out is scratch and must not be used.
-+ *
-+ * Returns false when @src is unaffected or when no online target remains.
-+ *
-+ * @out must not alias @src.
-+ */
-+bool __irq_isolation_select_mask(struct irq_data *data,
-+				 const struct cpumask *src,
-+				 struct cpumask *out,
-+				 const struct cpumask *def,
-+				 const struct cpumask *hk,
-+				 const struct cpumask *onl)
-+{
-+	bool auto_placed;
-+
-+	cpumask_andnot(out, src, out);
-+	auto_placed = irq_affinity_is_auto(irq_data_to_desc(data));
-+	/*
-+	 * Do not touch masks which contain no runtime-isolated CPU.  Doing
-+	 * so would also strip boot-time isolcpus=domain CPUs from an
-+	 * otherwise unaffected request.  An automatic request without an
-+	 * online target is the exception: leaving it untouched would make
-+	 * irq_do_set_affinity() fail with -EINVAL.  The fallback below
-+	 * relocates it to an online housekeeping CPU instead.
-+	 */
-+	if (cpumask_equal(out, src) &&
-+	    (!auto_placed || cpumask_intersects(out, onl)))
-+		return false;
-+
-+	/*
-+	 * A remaining online target keeps the boot isolcpus=domain CPUs in
-+	 * the mask, for explicit and automatic placements alike.  Only when
-+	 * runtime isolation removed every online target may an automatic
-+	 * placement be redirected to online HK_TYPE_DOMAIN CPUs; an
-+	 * explicit request which lost all targets is preserved.
-+	 */
-+	if (!cpumask_intersects(out, onl) && auto_placed)
-+		__irq_isolation_fallback_mask(data, src, def, hk, onl, out);
-+
-+	/*
-+	 * An explicit request which lost every online target, or an
-+	 * automatic placement without a housekeeping target, is kept as
-+	 * requested.  Report the mask as unchanged so that the caller does
-+	 * not retry it after -ENOSPC.
-+	 */
-+	if (!cpumask_intersects(out, onl))
-+		return false;
-+
-+	return true;
-+}
-+
-+/*
-+ * Apply the runtime-isolation policy to @data's requested affinity and
-+ * store the mask to program in @out.  Returns false if the chip is not
-+ * filterable, isolation is inactive, @src is unaffected, or no online
-+ * target remains in @src.
-+ *
-+ * @out must not alias @src.
-+ */
-+bool irq_isolation_select_mask(struct irq_data *data,
-+			       const struct cpumask *src, struct cpumask *out)
-+{
-+	const struct cpumask *hk;
-+	bool filtered;
-+
-+	if (!irq_isolation_active() || !irq_isolation_can_filter(data) ||
-+	    !irqd_can_balance(data) || irqd_affinity_is_managed(data))
-+		return false;
-+
-+	rcu_read_lock();
-+	housekeeping_runtime_isolated(out);
-+	hk = housekeeping_cpumask(HK_TYPE_DOMAIN);
-+	filtered = __irq_isolation_select_mask(data, src, out,
-+					       irq_default_affinity, hk,
-+					       cpu_online_mask);
-+	rcu_read_unlock();
-+
-+	return filtered;
-+}
-+
-+/*
-+ * Return true when the interrupt is programmed on an online CPU which
-+ * runtime isolation does not exclude.  An empty effective mask means the
-+ * chip does not report its placement; the caller may retry the request
-+ * then.
-+ *
-+ * Must be called with desc->lock held.
-+ */
-+bool irq_isolation_target_valid(struct irq_data *data)
-+{
-+	const struct cpumask *eff = irq_data_get_effective_affinity_mask(data);
-+	bool valid;
-+
-+	if (cpumask_empty(eff))
-+		return false;
-+
-+	rcu_read_lock();
-+	valid = cpumask_intersects(eff, cpu_online_mask) &&
-+		!housekeeping_runtime_isolated_intersects(eff);
-+	rcu_read_unlock();
-+
-+	return valid;
-+}
-+
-+/*
-+ * Return true when the emergency widening adds a CPU which the failed
-+ * placement did not try.  @auto_placed is the placement provenance, @def is
-+ * irq_default_affinity, @hk the HK_TYPE_DOMAIN mask and @onl cpu_online_mask;
-+ * @full selects the whole housekeeping set for the second retry.  The core
-+ * keeps no state of its own.  The live @hk pointer is protected by the
-+ * caller's RCU read lock; a plain mask needs no protection.
-+ */
-+bool __irq_isolation_widen_mask(bool auto_placed, bool full,
-+				const struct cpumask *req,
-+				const struct cpumask *def,
-+				const struct cpumask *hk,
-+				const struct cpumask *onl,
-+				struct cpumask *out)
-+{
-+	const struct cpumask *src;
-+	bool expanded = false;
-+	unsigned int cpu;
-+
-+	if (!auto_placed)
-+		return false;
-+
-+	src = full ? hk : def;
-+	for_each_cpu_and(cpu, src, hk) {
-+		if (!cpumask_test_cpu(cpu, onl) ||
-+		    cpumask_test_cpu(cpu, out))
-+			continue;
-+		/*
-+		 * The first placement already offered the request's
-+		 * housekeeping CPUs, so only a CPU outside @req makes the
-+		 * full widening worth a retry.  The wider mask built below
-+		 * still contains those CPUs; this test only decides whether
-+		 * the retry adds anything.
-+		 */
-+		if (full && cpumask_test_cpu(cpu, req))
-+			continue;
-+		expanded = true;
-+		break;
-+	}
-+	if (expanded) {
-+		cpumask_and(out, src, hk);
-+		cpumask_and(out, out, onl);
-+	}
-+
-+	return expanded;
-+}
-+
-+/**
-+ * irq_isolation_widen_mask - Next emergency mask after a failed placement
-+ * @desc:	Interrupt descriptor
-+ * @full:	Use the whole housekeeping set instead of irq_default_affinity
-+ * @req:	The requested mask the first placement was derived from
-+ * @out:	Holds the mask which just failed; replaced by the wider one
-+ *
-+ * An automatically placed interrupt may widen the search to the online
-+ * housekeeping CPUs when its filtered placement has no vector left.  The
-+ * administrator's irq_default_affinity is honoured first, so an emergency
-+ * placement does not spill onto a CPU excluded with irqaffinity= while
-+ * another default CPU has a vector; @full selects the whole housekeeping
-+ * set for the second retry.  A mask which adds no CPU outside @out, or no
-+ * CPU outside @req for the full widening, is not worth a retry: the chip
-+ * would only rescan a vector matrix it already rejected.  The test and
-+ * the new mask are computed in one RCU read section.
-+ *
-+ * An explicit request is never widened here.
-+ *
-+ * Returns: true when @out was replaced with a mask which contains a CPU
-+ * which was not tried yet.
-+ */
-+bool irq_isolation_widen_mask(struct irq_desc *desc, bool full,
-+			      const struct cpumask *req, struct cpumask *out)
-+{
-+	bool expanded;
-+
-+	rcu_read_lock();
-+	expanded = __irq_isolation_widen_mask(irq_affinity_is_auto(desc), full,
-+					      req, irq_default_affinity,
-+					      housekeeping_cpumask(HK_TYPE_DOMAIN),
-+					      cpu_online_mask, out);
-+	rcu_read_unlock();
-+
-+	return expanded;
-+}
-diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index ae9eedf6f9664..0fdd78243a942 100644
---- a/kernel/irq/manage.c
-+++ b/kernel/irq/manage.c
-@@ -236,63 +236,118 @@ int irq_do_set_affinity(struct irq_data *data, const struct cpumask *mask, bool
- 	struct cpumask *tmp_mask = this_cpu_ptr(&__tmp_mask);
- 	struct irq_desc *desc = irq_data_to_desc(data);
- 	struct irq_chip *chip = irq_data_get_irq_chip(data);
--	const struct cpumask  *prog_mask;
-+	const struct cpumask *prog_mask = mask;
- 	int ret;
- 
- 	if (!chip || !chip->irq_set_affinity)
- 		return -EINVAL;
- 
--	/*
--	 * If this is a managed interrupt and housekeeping is enabled on
--	 * it check whether the requested affinity mask intersects with
--	 * a housekeeping CPU. If so, then remove the isolated CPUs from
--	 * the mask and just keep the housekeeping CPU(s). This prevents
--	 * the affinity setter from routing the interrupt to an isolated
--	 * CPU to avoid that I/O submitted from a housekeeping CPU causes
--	 * interrupts on an isolated one.
--	 *
--	 * If the masks do not intersect or include online CPU(s) then
--	 * keep the requested mask. The isolated target CPUs are only
--	 * receiving interrupts when the I/O operation was submitted
--	 * directly from them.
--	 *
--	 * If all housekeeping CPUs in the affinity mask are offline, the
--	 * interrupt will be migrated by the CPU hotplug code once a
--	 * housekeeping CPU which belongs to the affinity mask comes
--	 * online.
--	 */
--	if (irqd_affinity_is_managed(data) &&
--	    housekeeping_enabled(HK_TYPE_MANAGED_IRQ)) {
--		const struct cpumask *hk_mask;
--
--		hk_mask = housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-+	if (force) {
-+		/*
-+		 * Preserve the original force-affinity contract: the
-+		 * caller-supplied mask is passed through without online or
-+		 * policy filtering.  force is not the same as the hotplug
-+		 * emergency fallback.
-+		 */
-+		ret = chip->irq_set_affinity(data, mask, true);
-+	} else {
-+		if (irqd_affinity_is_managed(data) &&
-+		    housekeeping_enabled(HK_TYPE_MANAGED_IRQ)) {
-+			const struct cpumask *hk_mask;
-+
-+			hk_mask = housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-+			cpumask_and(tmp_mask, mask, hk_mask);
-+			if (!cpumask_intersects(tmp_mask, cpu_online_mask))
-+				prog_mask = mask;
-+			else
-+				prog_mask = tmp_mask;
-+		} else if (!irqd_affinity_is_managed(data) &&
-+			   irq_isolation_active() &&
-+			   irq_isolation_select_mask(data, mask, tmp_mask)) {
-+			prog_mask = tmp_mask;
-+		}
- 
--		cpumask_and(tmp_mask, mask, hk_mask);
--		if (!cpumask_intersects(tmp_mask, cpu_online_mask))
--			prog_mask = mask;
-+		if (cpumask_and(tmp_mask, prog_mask, cpu_online_mask))
-+			ret = chip->irq_set_affinity(data, tmp_mask, false);
- 		else
--			prog_mask = tmp_mask;
--	} else {
--		prog_mask = mask;
--	}
-+			ret = -EINVAL;
- 
--	/*
--	 * Make sure we only provide online CPUs to the irqchip,
--	 * unless we are being asked to force the affinity (in which
--	 * case we do as we are told).
--	 */
--	cpumask_and(tmp_mask, prog_mask, cpu_online_mask);
--	if (!force && !cpumask_empty(tmp_mask))
--		ret = chip->irq_set_affinity(data, tmp_mask, force);
--	else if (force)
--		ret = chip->irq_set_affinity(data, mask, force);
--	else
--		ret = -EINVAL;
-+		/*
-+		 * The filtered target may have exhausted its vectors.  This
-+		 * is a soft-avoid policy: an automatic placement may widen
-+		 * the search to the online housekeeping CPUs, which prefers
-+		 * a CPU outside the (possibly NUMA-node narrowed) request
-+		 * over an isolated CPU in it.  Boot-time isolcpus=domain
-+		 * CPUs are not housekeeping, so they are never used as an
-+		 * emergency target; the request itself is the last resort
-+		 * below.  An explicit request is never widened; it only
-+		 * loses the filter, as before.
-+		 */
-+		if (ret == -ENOSPC && !irqd_affinity_is_managed(data) &&
-+		    prog_mask != mask) {
-+			/*
-+			 * @prog_mask aliases @tmp_mask, which still holds
-+			 * the mask the chip just rejected; the helper
-+			 * compares the candidate against it and will not
-+			 * offer the same set again.
-+			 */
-+			if (irq_isolation_widen_mask(desc, false, mask, tmp_mask))
-+				ret = chip->irq_set_affinity(data, tmp_mask, false);
-+			if (ret == -ENOSPC &&
-+			    irq_isolation_widen_mask(desc, true, mask, tmp_mask))
-+				ret = chip->irq_set_affinity(data, tmp_mask, false);
-+			/*
-+			 * An automatic placement which is already programmed
-+			 * on an online CPU outside the runtime-isolated set
-+			 * keeps it: the widening above deliberately does not
-+			 * offer a boot-time isolcpus=domain CPU, but the
-+			 * request may contain one, and retrying the request
-+			 * would move a working placement onto an isolated
-+			 * CPU.  Accept the mask so that the caller records
-+			 * the request and aligns the IRQ threads; a later
-+			 * placement event re-evaluates it.
-+			 */
-+			if (ret == -ENOSPC && irq_affinity_is_auto(desc) &&
-+			    irq_isolation_target_valid(data)) {
-+				ret = IRQ_SET_MASK_OK;
-+				prog_mask = mask;
-+			}
-+			/*
-+			 * The last resort for both provenances: an automatic
-+			 * placement reaches this only when its current target
-+			 * is invalid, and an explicit request is authoritative
-+			 * and loses only the filter.  Hand the online part of
-+			 * the request to the chip even when the interrupt
-+			 * currently runs elsewhere.  The request is recorded as
-+			 * passed, so reset prog_mask to the request before
-+			 * the copy below.
-+			 */
-+			if (ret == -ENOSPC &&
-+			    cpumask_and(tmp_mask, mask, cpu_online_mask)) {
-+				ret = chip->irq_set_affinity(data, tmp_mask, false);
-+				if (ret >= 0)
-+					prog_mask = mask;
-+			}
-+		}
-+	}
- 
- 	switch (ret) {
- 	case IRQ_SET_MASK_OK:
- 	case IRQ_SET_MASK_OK_DONE:
--		cpumask_copy(desc->irq_common_data.affinity, mask);
-+		/*
-+		 * An automatic placement records the mask which was
-+		 * programmed: runtime isolation may have subtracted the
-+		 * isolated CPUs or relocated the placement, and the
-+		 * request was only a hint.  An explicit request is
-+		 * authoritative and is recorded as passed.  The keep
-+		 * branch above puts @prog_mask back to @mask, so it keeps
-+		 * the request too.  Copying the recorded mask onto itself
-+		 * is undefined, so only do it when something differs.
-+		 */
-+		if (irq_affinity_is_auto(desc) && prog_mask != mask)
-+			cpumask_copy(desc->irq_common_data.affinity, tmp_mask);
-+		else if (desc->irq_common_data.affinity != mask)
-+			cpumask_copy(desc->irq_common_data.affinity, mask);
- 		fallthrough;
- 	case IRQ_SET_MASK_OK_NOCOPY:
- 		irq_validate_effective_affinity(data);
-@@ -704,9 +759,40 @@ int irq_setup_affinity(struct irq_desc *desc)
++	policy = irq_isolation_policy_data(irqd);
+ 	/* Get the affinity mask - either irq_default_affinity or (user) set */
+-	const struct cpumask *affmsk = irq_data_get_affinity_mask(irqd);
+-	int node = irq_data_get_node(irqd);
++	affmsk = irq_isolation_affinity_mask(policy);
++	scratch = irq_isolation_scratch();
++	node = irq_data_get_node(irqd);
  
  	if (node != NUMA_NO_NODE) {
- 		const struct cpumask *nodemask = cpumask_of_node(node);
-+		bool narrow = cpumask_intersects(&mask, nodemask);
+ 		/* Try the intersection of @affmsk and node mask */
+@@ -302,13 +361,73 @@ static int assign_irq_vector_any_locked(struct irq_data *irqd)
+ 	if (!assign_vector_locked(irqd, vector_searchmask))
+ 		return 0;
  
--		/* make sure at least one of the cpus in nodemask is online */
--		if (cpumask_intersects(&mask, nodemask))
-+		/*
-+		 * Do not truncate an explicit request to the device node
-+		 * when runtime isolation took every CPU of that node the
-+		 * request covers away: the filter drops the isolated CPUs
-+		 * and a request which also covers another node keeps a
-+		 * usable target.  A default placement has no request of
-+		 * its own and is still narrowed, so its fallback keeps the
-+		 * upstream node locality.  An automatic request, including
-+		 * an irq_set_affinity_and_hint() request which carries
-+		 * IRQD_AFFINITY_SET, is narrowed like the default.  Only an
-+		 * explicit pin gets the cross-node exemption.  An unmarked
-+		 * chain does not filter at all and keeps the upstream
-+		 * narrowing.  Boot-time isolcpus=domain CPUs are not in the
-+		 * runtime set and keep it as well.
-+		 */
-+		if (narrow && irq_isolation_active() &&
-+		    irq_isolation_can_filter(&desc->irq_data) &&
-+		    irqd_has_set(&desc->irq_data, IRQD_AFFINITY_SET) &&
-+		    !irq_affinity_is_auto(desc)) {
-+			unsigned int cpu;
+-	if (node != NUMA_NO_NODE) {
+-		/* Try the node mask */
+-		if (!assign_vector_locked(irqd, cpumask_of_node(node)))
++	isolate = scratch && irq_isolation_active() &&
++		  irq_isolation_can_filter(policy) &&
++		  !irqd_affinity_is_managed(policy) && irqd_can_balance(policy);
 +
-+			narrow = false;
-+			rcu_read_lock();
-+			for_each_cpu_and(cpu, &mask, nodemask) {
-+				if (!housekeeping_runtime_isolated_cpu(cpu)) {
-+					narrow = true;
-+					break;
-+				}
-+			}
-+			rcu_read_unlock();
-+		}
-+		if (narrow)
- 			cpumask_and(&mask, &mask, nodemask);
++	/*
++	 * An explicit request is authoritative: if the filtered mask has
++	 * no vector left, try the full request before any CPU outside it.
++	 * An automatic placement may relocate to the housekeeping set.
++	 */
++	if (isolate && !irq_isolation_affinity_auto(policy) &&
++	    affmsk != irq_data_get_affinity_mask(policy)) {
++		cpumask_and(vector_searchmask,
++			    irq_data_get_affinity_mask(policy),
++			    cpu_online_mask);
++		if (!assign_vector_locked(irqd, vector_searchmask))
+ 			return 0;
  	}
- 	/*
-diff --git a/kernel/irq/migration.c b/kernel/irq/migration.c
-index f2b2929986ffa..3d589c6b89878 100644
---- a/kernel/irq/migration.c
-+++ b/kernel/irq/migration.c
-@@ -97,6 +97,21 @@ void irq_move_masked_irq(struct irq_data *idata)
- 			irqd_set_move_pending(data);
- 			return;
- 		}
-+		/*
-+		 * A chip which cannot move the interrupt in process context
-+		 * deferred the move: the notification queued when the
-+		 * affinity was requested reports the pending mask, i.e. the
-+		 * request.  The filter runs here and the recorded affinity
-+		 * is the mask which was programmed, so tell the consumer
-+		 * about the placement as well when the two differ.  A work
-+		 * item which has not run yet is coalesced and reports the
-+		 * recorded mask when it finally runs.
-+		 */
-+		if (!ret && desc->affinity_notify &&
-+		    irq_affinity_is_auto(desc) &&
-+		    !cpumask_equal(desc->irq_common_data.affinity,
-+				   desc->pending_mask))
-+			irq_affinity_schedule_notify_work(desc);
- 	}
- 	cpumask_clear(desc->pending_mask);
- }
-diff --git a/kernel/irq/msi.c b/kernel/irq/msi.c
-index b22d74496af1a..cbcc57fbfec18 100644
---- a/kernel/irq/msi.c
-+++ b/kernel/irq/msi.c
-@@ -858,8 +858,17 @@ static void msi_domain_update_chip_ops(struct msi_domain_info *info)
- 	struct irq_chip *chip = info->chip;
  
- 	BUG_ON(!chip || !chip->irq_mask || !chip->irq_unmask);
--	if (!chip->irq_set_affinity && !(info->flags & MSI_FLAG_NO_AFFINITY))
-+	if (!chip->irq_set_affinity && !(info->flags & MSI_FLAG_NO_AFFINITY)) {
- 		chip->irq_set_affinity = msi_domain_set_affinity;
-+		/*
-+		 * msi_domain_set_affinity() only hands the mask to the
-+		 * parent and rewrites the MSI message, so the level is
-+		 * transparent for the isolation filter.  Mark every chip
-+		 * which gets the default here instead of asking each
-+		 * architecture to annotate its MSI domains.
-+		 */
-+		chip->flags |= IRQCHIP_AFFINITY_PASSTHROUGH;
+-	/* Try the full online mask */
++	/*
++	 * Take a single snapshot of the runtime isolated set for both
++	 * fallbacks below.  Reading it twice could observe two different
++	 * isolation states, and the scratch buffer is no longer needed by
++	 * @affmsk at this point.
++	 */
++	if (isolate) {
++		rcu_read_lock();
++		housekeeping_runtime_isolated(scratch);
++		rcu_read_unlock();
 +	}
++
++	if (node != NUMA_NO_NODE && isolate) {
++		/*
++		 * Only runtime-isolated CPUs are excluded here.  Boot-time
++		 * isolcpus=domain CPUs must stay valid fallback targets,
++		 * exactly as without runtime isolation.
++		 */
++		cpumask_andnot(vector_searchmask, cpumask_of_node(node),
++			       scratch);
++		/*
++		 * When the node has no runtime-isolated CPU this is the same
++		 * mask as the upstream attempt further down; do not scan it
++		 * twice.
++		 */
++		node_tried = cpumask_equal(vector_searchmask,
++					   cpumask_of_node(node));
++		if (!cpumask_empty(vector_searchmask) &&
++		    !assign_vector_locked(irqd, vector_searchmask))
++			return 0;
++	}
++
++	if (isolate) {
++		cpumask_andnot(vector_searchmask, cpu_online_mask, scratch);
++		if (!cpumask_empty(vector_searchmask) &&
++		    !assign_vector_locked(irqd, vector_searchmask))
++			return 0;
++	}
++
++	/*
++	 * The filtered targets are exhausted, or isolation does not apply.
++	 * Retry the upstream unfiltered targets, but only after the
++	 * filtered global set: an isolated CPU in the local node must not
++	 * be preferred over a housekeeping CPU elsewhere.
++	 */
++	if (node != NUMA_NO_NODE && !node_tried) {
++		if (!assign_vector_locked(irqd, cpumask_of_node(node)))
++			return 0;
++	}
+ 	return assign_vector_locked(irqd, cpu_online_mask);
  }
  
- static struct irq_domain *__msi_create_irq_domain(struct fwnode_handle *fwnode,
+@@ -402,6 +521,48 @@ static void x86_vector_deactivate(struct irq_domain *dom, struct irq_data *irqd)
+ 	raw_spin_unlock_irqrestore(&vector_lock, flags);
+ }
+ 
++/*
++ * An automatic placement which lost every online target is relocated to
++ * the housekeeping set on purpose, so its effective affinity can be
++ * outside the requested mask without vector space being exhausted.  The
++ * suppression is limited to that case: the chain has to be filterable
++ * and balanceable, and the request itself must have no online,
++ * non-isolated CPU left.  A genuine -ENOSPC fallback on a filterable
++ * chain, and every relocation of an unfiltered or non-balanceable
++ * interrupt, still warns.
++ */
++static bool vector_isolation_relocated(struct irq_data *irqd)
++{
++	const struct cpumask *eff = irq_data_get_effective_affinity_mask(irqd);
++	const struct cpumask *req;
++	struct irq_data *policy;
++	bool relocated = false;
++	unsigned int cpu;
++
++	policy = irq_isolation_policy_data(irqd);
++	req = irq_data_get_affinity_mask(policy);
++
++	if (!irq_isolation_active() || !irq_isolation_affinity_auto(policy) ||
++	    irqd_affinity_is_managed(policy) ||
++	    !irq_isolation_can_filter(policy) || !irqd_can_balance(policy) ||
++	    cpumask_empty(eff))
++		return false;
++
++	rcu_read_lock();
++	if (!cpumask_intersects(eff, cpu_online_mask) ||
++	    housekeeping_runtime_isolated_intersects(eff))
++		goto out;
++
++	for_each_cpu_and(cpu, req, cpu_online_mask) {
++		if (!housekeeping_runtime_isolated_cpu(cpu))
++			goto out;
++	}
++	relocated = true;
++out:
++	rcu_read_unlock();
++	return relocated;
++}
++
+ static int activate_reserved(struct irq_data *irqd)
+ {
+ 	struct apic_chip_data *apicd = apic_chip_data(irqd);
+@@ -425,8 +586,10 @@ static int activate_reserved(struct irq_data *irqd)
+ 	 * Check to ensure that the effective affinity mask is a subset
+ 	 * the user supplied affinity mask, and warn the user if it is not
+ 	 */
+-	if (!cpumask_subset(irq_data_get_effective_affinity_mask(irqd),
+-			    irq_data_get_affinity_mask(irqd))) {
++	if (!ret &&
++	    !cpumask_subset(irq_data_get_effective_affinity_mask(irqd),
++			    irq_data_get_affinity_mask(irqd)) &&
++	    !vector_isolation_relocated(irqd)) {
+ 		pr_warn("irq %u: Affinity broken due to vector space exhaustion.\n",
+ 			irqd->irq);
+ 	}
+@@ -463,21 +626,39 @@ static int x86_vector_activate(struct irq_domain *dom, struct irq_data *irqd,
+ {
+ 	struct apic_chip_data *apicd = apic_chip_data(irqd);
+ 	unsigned long flags;
++	bool moved = false;
+ 	int ret = 0;
+ 
+ 	trace_vector_activate(irqd->irq, apicd->is_managed,
+ 			      apicd->can_reserve, reserve);
+ 
+ 	raw_spin_lock_irqsave(&vector_lock, flags);
+-	if (!apicd->can_reserve && !apicd->is_managed)
++	if (!apicd->can_reserve && !apicd->is_managed) {
+ 		assign_irq_vector_any_locked(irqd);
+-	else if (reserve || irqd_is_managed_and_shutdown(irqd))
++		moved = apicd->move_in_progress;
++	} else if (reserve || irqd_is_managed_and_shutdown(irqd)) {
+ 		vector_assign_managed_shutdown(irqd);
+-	else if (apicd->is_managed)
++	} else if (apicd->is_managed) {
+ 		ret = activate_managed(irqd);
+-	else if (apicd->has_reserved)
++	} else if (apicd->has_reserved) {
+ 		ret = activate_reserved(irqd);
++	}
+ 	raw_spin_unlock_irqrestore(&vector_lock, flags);
++	/*
++	 * The activation may have moved the vector away from a CPU which
++	 * runtime isolation took over.  This runs while the interrupt is
++	 * shut down, so no interrupt may arrive on the old vector and
++	 * complete the move from the ack path; the remapped chips which
++	 * complete it from their set_affinity wrapper do not run that
++	 * wrapper during activation either.  Schedule the cleanup so the
++	 * old vector does not leak; a later set_affinity can still see
++	 * -EBUSY until the timer frees it, but the leak no longer leaves
++	 * every call at -EBUSY.  The cleanup is deferred to the old CPU's
++	 * timer and waits for its IRR to drain, so the activation's IRTE
++	 * or MSI message update completes before the vector is freed.
++	 */
++	if (moved)
++		vector_schedule_cleanup(&apicd->hw_irq_cfg);
+ 	return ret;
+ }
+ 
+@@ -808,6 +989,16 @@ int __init arch_early_irq_init(void)
+ 	irq_set_default_domain(x86_vector_domain);
+ 
+ 	BUG_ON(!alloc_cpumask_var(&vector_searchmask, GFP_KERNEL));
++#ifdef CONFIG_CPU_ISOLATION
++	if (!zalloc_cpumask_var(&vector_isolation_mask, GFP_KERNEL)) {
++		pr_err("x86/apic: Failed to allocate the IRQ isolation mask\n");
++		/*
++		 * Without the scratch mask the vector fallback cannot
++		 * honour the filter, so do not advertise the contract.
++		 */
++		lapic_controller.flags &= ~IRQCHIP_AFFINITY_FILTERABLE;
++	}
++#endif
+ 
+ 	/*
+ 	 * Allocate the vector matrix allocator data structure and limit the
+@@ -1036,6 +1227,7 @@ static struct irq_chip lapic_controller = {
+ 	.irq_compose_msi_msg		= x86_vector_msi_compose_msg,
+ 	.irq_force_complete_move	= apic_force_complete_move,
+ 	.irq_retrigger			= apic_retrigger_irq,
++	.flags				= IRQCHIP_AFFINITY_FILTERABLE,
+ };
+ 
+ #ifdef CONFIG_SMP
+diff --git a/arch/x86/kernel/hpet.c b/arch/x86/kernel/hpet.c
+index 8dc7b710e1250..dcbf33e15774c 100644
+--- a/arch/x86/kernel/hpet.c
++++ b/arch/x86/kernel/hpet.c
+@@ -511,7 +511,8 @@ static struct irq_chip hpet_msi_controller __ro_after_init = {
+ 	.irq_set_affinity = msi_domain_set_affinity,
+ 	.irq_retrigger = irq_chip_retrigger_hierarchy,
+ 	.irq_write_msi_msg = hpet_msi_write_msg,
+-	.flags = IRQCHIP_SKIP_SET_WAKE | IRQCHIP_AFFINITY_PRE_STARTUP,
++	.flags = IRQCHIP_SKIP_SET_WAKE | IRQCHIP_AFFINITY_PRE_STARTUP |
++		 IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
+ 
+ static int hpet_msi_init(struct irq_domain *domain,
+diff --git a/arch/x86/platform/uv/uv_irq.c b/arch/x86/platform/uv/uv_irq.c
+index 4f200ac96ce08..8f810259092f0 100644
+--- a/arch/x86/platform/uv/uv_irq.c
++++ b/arch/x86/platform/uv/uv_irq.c
+@@ -70,6 +70,7 @@ static struct irq_chip uv_irq_chip = {
+ 	.irq_unmask		= uv_noop,
+ 	.irq_eoi		= apic_ack_irq,
+ 	.irq_set_affinity	= uv_set_irq_affinity,
++	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
+ 
+ static int uv_domain_alloc(struct irq_domain *domain, unsigned int virq,
+diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+index 58f63298493b4..9d910b0a6b1b2 100644
+--- a/drivers/iommu/amd/init.c
++++ b/drivers/iommu/amd/init.c
+@@ -2586,7 +2586,8 @@ static struct irq_chip intcapxt_controller = {
+ 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
+ 	.irq_set_affinity       = intcapxt_set_affinity,
+ 	.irq_set_wake		= intcapxt_set_wake,
+-	.flags			= IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_MOVE_DEFERRED,
++	.flags			= IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_MOVE_DEFERRED |
++				  IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
+ 
+ static const struct irq_domain_ops intcapxt_domain_ops = {
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 0f04013f590d4..9705831adef37 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -4285,6 +4285,7 @@ static struct irq_chip amd_ir_chip = {
+ 	.irq_set_affinity	= amd_ir_set_affinity,
+ 	.irq_set_vcpu_affinity	= amd_ir_set_vcpu_affinity,
+ 	.irq_compose_msi_msg	= ir_compose_msi_msg,
++	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
+ 
+ static const struct msi_parent_ops amdvi_msi_parent_ops = {
+diff --git a/drivers/iommu/hyperv/hv-irq-remap-x86.c b/drivers/iommu/hyperv/hv-irq-remap-x86.c
+index 4963c9ce05dc5..545529209d43f 100644
+--- a/drivers/iommu/hyperv/hv-irq-remap-x86.c
++++ b/drivers/iommu/hyperv/hv-irq-remap-x86.c
+@@ -256,6 +256,7 @@ static struct irq_chip hyperv_root_ir_chip = {
+ 	.irq_ack		= apic_ack_irq,
+ 	.irq_set_affinity	= hyperv_root_ir_set_affinity,
+ 	.irq_compose_msi_msg	= hyperv_root_ir_compose_msi_msg,
++	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
+ 
+ static int hyperv_root_irq_remapping_alloc(struct irq_domain *domain,
+diff --git a/drivers/iommu/intel/irq_remapping.c b/drivers/iommu/intel/irq_remapping.c
+index 25c26f706984a..c9483bb0c6961 100644
+--- a/drivers/iommu/intel/irq_remapping.c
++++ b/drivers/iommu/intel/irq_remapping.c
+@@ -1282,6 +1282,7 @@ static struct irq_chip intel_ir_chip = {
+ 	.irq_set_affinity	= intel_ir_set_affinity,
+ 	.irq_compose_msi_msg	= intel_ir_compose_msi_msg,
+ 	.irq_set_vcpu_affinity	= intel_ir_set_vcpu_affinity,
++	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
+ 
+ /*
+@@ -1326,6 +1327,7 @@ static struct irq_chip intel_ir_chip_post_msi = {
+ 	.irq_set_affinity	= intel_ir_set_affinity,
+ 	.irq_compose_msi_msg	= intel_ir_compose_msi_msg,
+ 	.irq_set_vcpu_affinity	= intel_ir_set_vcpu_affinity,
++	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
+ };
+ 
+ static void fill_msi_msg(struct msi_msg *msg, u32 index, u32 subhandle)
+diff --git a/include/linux/irq.h b/include/linux/irq.h
+index 48a5a1d865edf..3c64b19313a1a 100644
+--- a/include/linux/irq.h
++++ b/include/linux/irq.h
+@@ -655,6 +655,7 @@ extern int irq_set_vcpu_affinity(unsigned int irq, void *vcpu_info);
+ #ifdef CONFIG_CPU_ISOLATION
+ bool irq_isolation_active(void);
+ bool irq_isolation_can_filter(struct irq_data *data);
++bool irq_isolation_affinity_auto(struct irq_data *data);
+ bool irq_isolation_select_mask(struct irq_data *data,
+ 			       const struct cpumask *src,
+ 			       struct cpumask *out);
+@@ -666,6 +667,11 @@ static inline bool irq_isolation_can_filter(struct irq_data *data)
+ 	return false;
+ }
+ 
++static inline bool irq_isolation_affinity_auto(struct irq_data *data)
++{
++	return false;
++}
++
+ static inline bool irq_isolation_select_mask(struct irq_data *data,
+ 					     const struct cpumask *src,
+ 					     struct cpumask *out)
+diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
+index c5cda68e7af84..a8fc2c3e2bd36 100644
+--- a/kernel/irq/isolation.c
++++ b/kernel/irq/isolation.c
+@@ -26,6 +26,11 @@ bool irq_isolation_active(void)
+ 	return static_branch_unlikely(&irq_isolation_key);
+ }
+ 
++bool irq_isolation_affinity_auto(struct irq_data *data)
++{
++	return irq_affinity_is_auto(irq_data_to_desc(data));
++}
++
+ /*
+  * Return true when @mask contains a CPU of @node.  cpumask_of_node() is
+  * cleared for the CPUs of a node when they go offline, so a request which
 -- 
 2.43.0
 
