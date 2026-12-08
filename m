@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758031;
-	b=kWGJ0ogj2Y34yh6Cx5zBH3T/d+00lXX7NRl2o6xMlRLjuqH1FyQBBwDD/BMATJAhEGUN
-	 u/f8Z12ypG1EnMzqPVrZV6oHE1EYNE10JDiLwpBKz+fyKUp3dbMBw93sbxVXqzKkRyToK
-	 L2tBBhqCw2SABrQUvvnbWlfEbzQJ5QphqG/0IAkKyM+Uhsn2ZK/X3ByevbLu9MhbnDIRI
-	 mfM3o6hJta5eJogmwF2ZBmWFlg41SzFhiboCe6vNUSa04ueiOV7NnD0AQ46ZAKMfOb6o5
-	 YnfAfaiasESsaJ6dxo/V7xxh+ZwZTiLHXgu6d8/2g/g/MSEHndXXgXjmJk4XnBuzTbQ==
+	t=1796761137;
+	b=4CiWTvasVW3DvfYAJOYsj+LMdWW+I1abyPsu/OslV8xYxxDKTqfv0P2jMNYlMuS3BMq+
+	 2I5AcxpJsUUzxP71ZPzhcz6jSbovyKm0umplVKSKuRShYv5dI/l0939pjwPf5GK5oh2Vy
+	 4HsmLWCgsU7KXsz23xe8E4i3Bhq41WCo6l+9Fa89nNJqRyPg+YI2Zh8oH8DeIu/wfSSKE
+	 V058LNqI9nFx4TfK/zvGDeFgYaeDrJEN2O4/cdPdb6td48FY61tKkwxxhlH7Ucb7F9xoz
+	 YPYmsePI2kvlP5LW1w7QYl92wZaC/v69fcl8WrCGQTNbpUY3N8jZ/DDvw6HTwJ1xjYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758031;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
-	b=MR0p+0eHOh+17dcpnYGUvbIv+DRcMdslYN6550r0CPVv5lFIJ+Lphh7jFep9epzKWl0J
-	 NjA80s8P38QhAExiHeuAaXaqjEHZT3OVZePL2ukuQeLUCKWeP898g8Csn0nRTZBoW5LVZ
-	 HKRd35LIHOL1lgn698FB2muUfcF0angf+o21+y5cxaSC8V9HcoYc+f16QMos6HZ5aSKke
-	 1ads+Qw4W8izRp0zONFrLMKqQ1yFnL9u6ECTLUUxWVu9o31qQ4+IWNZPRhCmx73xJy+O5
-	 UrrfmeuZHbFPSnM8svke7YK049eOWD46SzXLlX5w7xa3espq3PQ2tUBDQAM9bRZrpIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761137;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=R3a4dqHu1tRUWPZ3Ca0rNUALWypiFkaWdsjnyseC6OE=;
+	b=lvSt5frleyJmJN0+hSLSbc4z0FeKFFkyHysWkiEXeturZ1qws44wmIT0mlFIubCLk3+p
+	 ihp35blzI8elGpW2ZXitX4birUY48HzCetx61aCvQhyrvZVUEGs+o/dGYGURj8F0OVEo8
+	 b+H8LcmboFXB56uxLviGdEMyv7v9l13zif/2Ny0N/QVVo29AiKvrGvJPmaCa9ckZJl3ac
+	 dWKa9l+ZVdF6/hCS0KFDBHGPut/Wz9lGkzczOiGwK/buCR8drSWIAjf0DdenoHn8sIyvt
+	 NOV4rigBPorBF1pTToqcfo1Iof7ElWb8hbjWmkH+SfysnCX20Mbh+keUoUtYPJ1pViQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SO75TO0T;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxYQrNb+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710F7606A334
-	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 19:27:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710F7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE43B606A330
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 20:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SO75TO0T
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f22a8515eso15972885a.2
-        for <cgroups@vger.kernel.org>; Tue, 08 Dec 2026 11:27:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796758029; x=1797362829; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
-        b=SO75TO0TmnPdUfP6mWZIhz/3RnTaxKMiVT0u8NV1TXDb41IngRK4G7gY5/avMuhGGK
-         FrX+ZF5BoDLpDqX0sME4nUJBTLrv4Zp9fZcV5lcxnU1hhxH4SPWRJqKHGvE3kBOkjak3
-         E5QJJRGVN1Dg/qHfsZ58PivpF1JKnm/f4yw+Fpmfwmsi5X2lQeAmGGv+Cj96fSZ/zY/H
-         sbBdgAYYisHf39KsOLRozFRascKoMIZnZkPBcCNqPJEOKTjcHKQpPXC85oIK7rpD1qMT
-         pHUkpYejzpSmrCw8Nmvxc0evj/2aj3l2+upLAF2YU2xbANA/cN0LrcqjtmUYoVK5e5YI
-         uoLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758029; x=1797362829;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
-        b=gqZLmGCjhn+WZ7lcGchwyn/vBLbm95yjSqXd+14+HNvVlrZUm9XUlr1TuT6D+t1DiW
-         OUE/tE35WGNoQjLyKf2TBe6k33U1jcND757g3LLknZfjrdeN5G1nuuFW63iWVolK3tvI
-         nNToCKvdS9nRMEuhoBxoDc7qLi+PFNJwRl6SV9NyBX32dvxPkWDM/whDiri2SCU/vWXl
-         KxAiepboYXQcChAbnzvQIqKhMLuQzbAZsB/r05XQgCcQdqPqpthU5ny4cIBpUwk36PNg
-         b6USPRVeGc85iR2VF3DxlrbskjnLoNoJhhi8jcIt5BtPBHiXeKqQbCY09F+ewjQy8FRm
-         t7fw==
-X-Forwarded-Encrypted: i=1; AL+hErENmldkbYQv4PsjfitBwOaFxOGNSjAXuqFD6MYRZbS+4CndXuGKJ/EYPP5IYcmOvDak4oCadXRT@vger.kernel.org
-X-Gm-Message-State: APuU4Z8SfZlbuW7gK8Oz0bKySXaMxeUauy5I5/F2FopCjQbGoK/wzC2A
-	NDhb0ibdIKED6M+BkF9dbNIpClnEuuqdzxMXx3zDNNzTIDGezg9b9X0xoyCTVpZnHb8=
-X-Gm-Gg: AZFdTZcWhGSLRzdmEf6smatYOcTWm1T23qWMYvPS1ffr3DhN3AjKmYuInTArhSae+js
-	dmS9gD4Fn8aepY14cUfbm4IuNuGjhpGsTcaXGKDzXFdMCpAVC93YpzHQDwFBhgYg7bqZO/PvM2c
-	M2Kz3fzuN5Gd3ewmvPKs4m8nLVh5qY5NyJ6TWbd+NSfiqqi5Pe8aYZxsQeHbbcMhIPFqM4eDnGa
-	OHO1GCY7zT5oTeDt8z0gjVYHNCzd6fZ4jA/iBa65b6scWNoIxe+1x1+jT304vOa2h3l8a+IeIPm
-	xDsnEKxfoNXqQWHA5ZAmid4OYo/EkTCeYrLo6o+5Ang0GUJ7dTWO5jIGSsYvFBfKii6oJfrJzwa
-	RC5Sxjl5b+5LJ3UBOFIUi7r2/R10Cds9060i0FnOfLnTtEF+VOebNv9/qo5mtvTv65QtTL5aJRB
-	M9wCdQrfIh0Hrkdw1TPxg0V979QbofTkOGFoLJAnUk51z8leitwnFPxAmtT9cSTgMBVdVWVDgl9
-	cb5B09WjfHWAIBep6J6v41t0/O8ssEMqKwDbsiIK3HXMTqU/Zc1QqdrXETxmFzL8+ZHP0QlTUoy
-	+cUYD27k1QUGRxt23AUKlAXSEqlrtxMomYD/Onbz6Xx50n/VUr1F3gIEwWdMwxvNCMBGN4/Ue3R
-	nEi674eM=
-X-Received: by 2002:a05:620a:2954:b0:94a:9a6f:a9d2 with SMTP id af79cd13be357-94ac2f44cb0mr94230185a.46.1796758029197;
-        Tue, 08 Dec 2026 11:27:09 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f82c7sm236885a.11.2026.12.08.11.27.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:27:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxYQrNb+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 546C61F00A1A
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 20:18:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761137;
+	bh=R3a4dqHu1tRUWPZ3Ca0rNUALWypiFkaWdsjnyseC6OE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=IxYQrNb+NpVT5jeEykzdAVmtXLlPQ3+0GEjFtnO6HEIa4qbxDZA7kI+hZb4Z8TAdp
+	 QW7CMeWvYpGEqQbf/88a/Tox8p4QnD9b9EXzBtR1vzkPYjcIe/kxgZWBOlevWw3jVq
+	 6b+rpgpQSTztdu3Cr0e30XLSUZbtwMQzjNi7cm0V6wYYv2H/Xc4j0UFsv7f3nJAsvt
+	 KA9OMlSp6Cxk8EiC40uhqq4UOq487uFc7UQpo7FVMqYamq5sB5m1x+ith7qDaqJ+wY
+	 JxOiDEX/KNePpa77qDQZaj2wbRWnc5YytKkoyNik3vYPfFvbDYKhgYwLt5yC65BGg4
+	 RwxQw0tabpOtA==
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921d1820958so15280786d6.1
+        for <cgroups@vger.kernel.org>; Tue, 08 Dec 2026 12:18:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHBXUMEekYcLFiUOKA/4dSzbTD6CbmOqgHVPvRK284rv9xiP0o4rJ2qOppW37NOB0mAyd4j/Nxr@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLx4NzCIVJnPKUQGx9MtbnCAmqr0ucmCg/nbhIvbrLwUeE1796
+	wmTdnz2AWufBAfnjn1fiAT/pXwR1S3KgZ3gjBPLOtNaldspZVYfHuqdxErC3sjp9R9VQBHHVHBH
+	i/GtDglxbGaBOIH9Rf93v30tOlMzABm0=
+X-Received: by 2002:a05:6214:1c46:b0:921:7c97:3f9d with SMTP id
+ 6a1803df08f44-923b48b5099mr55138476d6.15.1796761136532; Tue, 08 Dec 2026
+ 12:18:56 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -89,123 +59,116 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 18/60] mm/khugepaged: base the recommended
- min_free_kbytes on common memory
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: gourry@gourry.net, Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
- Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
- Youngjun Park <youngjun.park@lge.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
- driver-core@lists.linux.dev, damon@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org
-In-Reply-To: <awMbTMt2M876rTy9@yury>
-References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
- <20261120-private_nodes_v6-v1-18-74f5f9a115c2@gourry.net>
- <awMbTMt2M876rTy9@yury>
-Date: Tue, 08 Dec 2026 14:27:03 -0500
-Message-Id: <179675802355.2841792.17344328811543103384.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+ <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
+ <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org> <axezbfycwzxsFa87@KASONG-MC4>
+In-Reply-To: <axezbfycwzxsFa87@KASONG-MC4>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 9 Dec 2026 04:18:44 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wRL6JH8RAr8Fd=Vp825LBO5FarHNu-E3cfsVRPor0ZDw@mail.gmail.com>
+X-Gm-Features: Aa3M54ri8nYDtYWb6IVNNEgigiFLwLUibu8gmhla4E9N5FPyRv07x0iiqKwlsik
+Message-ID: <CAGsJ_4wRL6JH8RAr8Fd=Vp825LBO5FarHNu-E3cfsVRPor0ZDw@mail.gmail.com>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, "Harry Yoo (Meta)" <harry@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Meta kernel team <kernel-team@meta.com>, 
+	Linux-MM <linux-mm@kvack.org>, 
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, stable@vger.kernel.org, 
+	Chris Down <chris@chrisdown.name>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-11-22 11:41 -0500, Yury Norov wrote:
-> On Fri, Nov 20, 2026 at 01:09:09PM -0500, Gregory Price via B4 Relay wrote:
-> > From: "Gregory Price (Meta)" <gourry@gourry.net>
-> > 
-> > set_recommended_min_free_kbytes() reserves two pageblocks per populated
-> > zone to help THP allocations avoid fragmentation. The reserve serves
-> > ordinary allocations, which use only common memory, so count only the
-> > zones on N_MEMORY_COMMON nodes.
-> > 
-> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-> > ---
-> >  mm/khugepaged.c | 3 +++
-> >  1 file changed, 3 insertions(+)
-> > 
-> > diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> > index 2dc4245814df..a930d99f89da 100644
-> > --- a/mm/khugepaged.c
-> > +++ b/mm/khugepaged.c
-> > @@ -3151,6 +3151,9 @@ void set_recommended_min_free_kbytes(void)
-> >  	}
-> >  
-> >  	for_each_populated_zone(zone) {
-> > +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
-> > +			continue;
-> 
-> This is the 2nd time you add this check. Maybe fold it into the
-> for_each()? Assuming, you keep N_MEMORY meaning unchanged, that would
-> look like:
-> 
->  #define for_each_populated_zone_state(zone, state)            \
->          for (zone = (first_online_pgdat())->node_zones;       \
->               zone;                                            \
->               zone = next_zone(zone))                          \
->                  if (!populated_zone(zone) ||                  \
->                      !node_state(zone_to_nid(zone), state))    \
->                          ; /* do nothing */                    \
->                  else 
->  
->  #define for_each_populated_n_memory_zone(zone)                \
->             for_each_populated_zone_state(zone, N_MEMORY)
-> 
-> 
+On Wed, Dec 9, 2026 at 2:09=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrote=
+:
+>
+> On Mon, Dec 07, 2026 at 10:07:21PM +0800, Andrew Morton wrote:
+> > On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
+> >
+> > > > ---
+> > > >
+> > > >
+> > >
+> > > Hi Harry,
+> > > Out of curiosity, in what scenarios do we actually need to switch bet=
+ween
+> > > MGLRU and CLRU dynamically at runtime?
+> > > This has turned into quite a monster, with tons of corner cases.
+> >
+> > Very good question.  Claude:
+> >
+> > : You asked this in March [1] and so did Michal [2], in the thread for
+> > : a6a8c087dce0 ("mm/mglru: fix cgroup OOM during MGLRU state switching"=
+).
+> > : What I can find:
+> > :
+> > : - Server fleets which can't reboot to change it.  Yafang said they ar=
+e
+> > :   enabling MGLRU on Kubernetes production servers that way, and want =
+to
+> > :   turn it off again where a workload gets worse [3][4].  Kairui said
+> > :   they keep a fix for the switch downstream, as a fallback in case
+> > :   MGLRU doesn't work well.
+>
+> Honest, at least for Kubernetes, using MGLRU is just a terrible idea
+> until the FG series lands. We have disabled all MGLRU deployment for
+> public k8s services last year due to the workingset issue:
+>
+> See some report from other third parts:
+> https://github.com/GoogleCloudPlatform/cluster-toolkit/pull/4255
+> https://github.com/kubernetes/kubernetes/issues/127844
+>
+> Which I also described how FG fixes these issue in the cover letter.
+>
+> Switching the LRU at runtime is usually a even worse idea... Basically
+> it shuffles the metrics and leave almost *every* folio and shadow in
+> a wrong hotness status or with malformed info.
+>
+> So I hope we can patch it to a actually usable status and make it
+> usable by default before others :/
+>
+> > :
+> > : - Android.  init.rc writes /sys/kernel/mm/lru_gen/enabled whenever th=
+e
+> > :   persist.device_config.mglru_native.lru_gen_config property changes
+> > :   [5].  That is an experiment flag, so it happens on a running device=
+.
+>
+> And android don't switch it at runtime, right? I think Barry know more
+> about this.
 
-After taking another look, we only seem to use this check 2 or 3 times,
-it may not be worth the additional generalization.
+Right. Android doesn't switch between CLRU and MGLRU at runtime.
+It uses device properties to configure certain settings at boot
+time, but those settings typically remain unchanged at runtime.
 
-I think i'm going to leave it for now, and if we decide the pattern is
-likely to repeat, we can add this cleanup on top - for now it's not
-much of a reduction.  Once things settle the patterns should be much
-clearer.
+There are still some phones on the market using CLRU, mainly for
+two reasons:
 
--- 
-~Gregory
+1. Some older products are running older kernels and have already
+   been tuned around CLRU.
 
+2. Some relatively newer products have encountered issues with
+   MGLRU, such as insufficient anonymous memory reclaim, as Zicheng
+   pointed out at LSF/MM 2025[1]. However, this issue should largely
+   be addressed by the swappiness fix series.
+
+Also, CLRU doesn't work particularly well with the per-PID memcg
+model that Android is moving towards. Unlike MGLRU, CLRU lacks
+an LRU of memcg LRUs and the associated rotation mechanism.
+With several hundred memcgs, reclaim can become quite inefficient
+under CLRU.
+
+So I expect almost all Android phones to eventually move to MGLRU.
+
+[1] https://docs.google.com/presentation/d/1hUogz6InyLn13c8CjHuvEIzE4rT7saV=
+RUV6xpWZoNfQ/edit?slide=3Did.g3ddb7916804_2_27#slide=3Did.g3ddb7916804_2_27
+
+Thanks,
+Barry
