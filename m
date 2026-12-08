@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731405;
-	b=u4rnNl45T9zEdpz21RTrjByOixGcAMuvPiLA4P7AKUpHH7jEG2qjWV6iIJTPMmnCDLRS
-	 zCDy03zgjVnr/epHtt1hpITTaNh9CgCMebWyZv1lC1h46nX/0b176jTKfO9jqV4YVdbmT
-	 ZC/V6fKU86he2snj/M8Q8Thw3wKzP5pzIq15E5knOIhm4/9JxK6qWqiuBOQ9dQFAidSoL
-	 jncAQLIK5nuXKKC0X5efovNu9/H6Fv4ulNrv6q4slFExVKKe/fV3/eTPa9pPYYULOrYu8
-	 AiBdttDXZ1TEKGVfqh9wuaT+PKkN2hXTksVx8xpJBIl6nCddDyAQC0Ue2BgnDdKEDTQ==
+	t=1796731474;
+	b=c47DaGzfG9X02d+CETC2YYmLK+5gZcygYwYWRTITiHjp0lO6LwlngHueZq2LZu7VM4z8
+	 UmZXXo7Wb56fTpymj5Ema68K1JMZb913IkjbbX2fUGJzpD0DcYVoH6qiT031RM5N+PGJi
+	 SiqT/VLrXTI4sjiMxAp2WRT45y/f0kFPiyW6kSA3PlL5jCxZuiKyBNBJFgfJVUeXBZaVE
+	 cos0/cqqGGneEq3KWKurNrKgdjdm58wSFXWmnLT9g+TAn+cIdg4cxwPMwzMMkpEPf42Jo
+	 mZdl2CBNTwAaTdqyo1kQcX8JtfnJlmhkpGqx5pecLycF0pCpADGOeTTVJGqCHYJOy1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731405;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=2tCBeS0V/vwxuA11EJSxaI4dIklex/BZh5Btkf+q9sM=;
-	b=egSU196LLqUjv00Octk6VSAHoCzAywpRbbzTdBfRhr/de5AD58dfrq+6AuCeEdVqsxc5
-	 zFCOfGVSf177P4JGjquLHwPKITkcXEFWFypSIZnvEqrrwi9eE6BHq92fJh73I8Pn2CmmY
-	 fvtABgoC1llArNwyDF3bPKPUAeV6Pp3wdWSXoIHy5bPDm+U6Zdaa4uitNseYsa4TCRkAC
-	 S7Yn2Zak1izsZ4a0/QJ477z047Cl75IAiDP8E6WA/8r/HmNLIa/T2JxE0Q944qcv9VUuN
-	 0nzJLzdLcTEcqyrifKumPAfaAfHa7YpgBIdZr9rY8BFVXb6NMUOGJpmat8Pa7w7XByg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731474;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+6tsbtEiAvzJ69Kn3+PEyR8k9V+9KE8ObQMaMSpXTkU=;
+	b=36W2bpn8k12yZrsRMBmdfMlw0nucRgg1uJ1eB31WL/bIMDfH8Uj5meYPqTeNzvMor2uk
+	 9Ke60D0brmheOZdowSgIXJC9W6wsiZa6R5GC1TseRjMQwboIlOD9DOSBhNJYtMCUumhZp
+	 RSR9MYjolR57BmoCq1XbqZE9t3724EQly1jyv+C7y16INd97vs7SzFIMd6lCsncAxdMZj
+	 oF6igTInTf4BlEB79tEA51MY4nv3JooE4pgqBDpg2ZMbnLCs7HOLTAcwUuT+mjKA3Gf1+
+	 OwIn1cfDSZ25gvHWqSktmkZzld4DxnlJuEwFD2PEXOVTrs53sSuOZvNdL2xuIv4XUJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7;
-	arc=none smtp.remote-ip=95.215.58.13
-Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVtUr7Pq;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EAD606A32F
-	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 12:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55EAD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C60606A32D
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 12:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02C60606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oRpShfc2aFsoBYrz+FNmEUWfaS0PXJUJL3Sgj35FQ/I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796731402; v=1; x=1797336202;
- b=Y9N3pbS7nYRxG/3ReD1+BXYYyvKbKBLd6ZBVjWp+FPEtkUoWv3uWcNpYmvitipb6H8kI3TvK
- Sfo06Z0lhY6d/TfcDbWBbA0AVMzX2CMaaZXlHkRxyllgfq+/3Cz92H2lrqk2ZH5DcxyhgnehMZ7
- Rm8+ToH9jrV9oBt/s0PEpSTU=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fb53cfe7eba579ce;
-	Tue, 08 Dec 2026 12:03:22 +0000
-X-Mizu-Trace-ID: fb53cfe7eba579ce
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 08 Dec 2026 07:03:08 -0500
-Subject: [PATCH v2] perf/core: Skip cgroup attach IPIs while
- perf_sched_events is disabled
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVtUr7Pq
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so37382205e9.2
+        for <cgroups@vger.kernel.org>; Tue, 08 Dec 2026 04:04:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796731472; x=1797336272; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+6tsbtEiAvzJ69Kn3+PEyR8k9V+9KE8ObQMaMSpXTkU=;
+        b=mVtUr7PqpWgucK3fCIwGd7TA3g0cEeocvOIgBcBbIRbgnNkWmn8S4IDISxSIfmJZvE
+         rYe/EF1hNY+dVB8/68/1c8ubxg4bAwFRtlnCIn1dh1B+vlpIRVilphMU5s3ZMqnNvjNZ
+         2PIgllBkH4cqBOsCDEtLcY979RkJjvBtPLYNijNPoQirtiIQILhbspGsH9vHticAYAMi
+         HRwxXV5CeUvxsiob6kjDyHu63w9KWha+dvKgA3BsNm6fCHuLAw+mqCoEE0WMV4yFsapV
+         ul3P/AEQcFcJV11GQhzMm5BMDE2fD5/E7mFwh/CxN5am3ZelWC06HBQcEqFvroJEuYrD
+         QrsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796731472; x=1797336272;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+6tsbtEiAvzJ69Kn3+PEyR8k9V+9KE8ObQMaMSpXTkU=;
+        b=pL8OMP+lcoodRC5TRsm8US07GOsKuHiwtg1PWi4utZmz9GXyZXb14epO3eNH8BlGPm
+         19jfak6QpOTHEdPxwvr5HmbE97mh7F0bjl2ywtiRM+nXD26kGDGdCzIV35l79bFhlWJJ
+         UndRM8UY4QNSljty7DKskDMVNHrSNwRsAHb1jOab7jgffe7POabNR/zAJeUwLs7siZEn
+         zPG8/CPqG4wmTiN3QE6ogwv6rJZ920PEuVhWFh9qeNJ450XAv5QY2GmXUpNShvRR+tZ7
+         yeEMEge4ZVTo0hZQ6W9kptdDFPqWgXJSOLm+0VNsD/zvA2ZLCFVztH8JxdkbjaScaSQ5
+         iyRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGa1ScGYTNR924cdAtd+0y7DEGA4XSgqkuSKZDfNM3JL7zGumTGdzJFObXaoRwUhuQvlnnSS8u+@vger.kernel.org
+X-Gm-Message-State: APuU4Z/B4SycK/psbolz6RBy078SjgEAQzyDfz6krAf5SvUY4OTP/4Dc
+	lHHaqBfblhdLYozAwh3yKTLPY9adsSHyFcwEhJZcVQSIIhzeFeyZup1k
+X-Gm-Gg: AZFdTZcVtwwHMO3QT3bfZFpFyy9uJlcyxskSrDd5krRjl02gphQLrJblHIFNaGlm4E/
+	1bUIHXIW+a4Xlu4MptQFTsEauZq4kJX+T+PHg66g0wIAGAabhTLX/3ovN+Nj9dH/0A9xVMkDJSm
+	xzNzK53XGVvv9vJRoTb99fXHI6SQIKchyTRdKc8CORGfE4z9t76zrGjvhCb9naojFm8jioLAkf2
+	BQhf/2lYYzwV7dKPWqAG159Gv1ZSGj2D90vZ2eJxu7GrmeeaF82oP1+G4MZwL23KgKH8HoJibrE
+	vtgUkur3iMCXfCyfOT5VbaWL0+rz8ITUBwaDMClDDIjrvhtaj24KuOeaqtcxPSo/6fClwY024NF
+	CJbxNE2SpoivFwdrm4tLOBiZ3nh4Qeuu9P7hI0aAYsjJZimDZM/hJq3kywSPLjT+ugmiA3llCOF
+	jJzMZRK+EoCs8C+HotodVpxJHtLolokJWowkVULhKmnJ+oiwp1bd3FplwYKc0H5tqSup1yyxErl
+	Gp79Dwfc9SrlcZRfiCTsqUXfVeT3Zl2rApJaXtKiEU422i6JXoQ65FHo/zFxS4JUYbeW0Kb1eXA
+	IhBg9+QgTKBZi5W0t3EgsHZLDhzYxNBpGptPqR6pF0PbJcnwe+asvoyzodyLz9sVMNIc
+X-Received: by 2002:a05:600c:630a:b0:4a2:133:45e1 with SMTP id 5b1f17b1804b1-4bbeb8b91d1mr270732485e9.24.1796731472056;
+        Tue, 08 Dec 2026 04:04:32 -0800 (PST)
+Received: from lima-fedora ([185.184.13.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c3b1easm75008825e9.10.2026.12.08.04.04.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:04:31 -0800 (PST)
+Date: Tue, 8 Dec 2026 13:04:29 +0100
+From: Mihail Mihov <mihovmihailp@gmail.com>
+To: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, mingo@kernel.org, longman@redhat.com, chenridong@huaweicloud.com, 
+	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, jstultz@google.com, qyousef@layalina.io, 
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] core scheduling latency with idle load
+Message-ID: <axfvE38cSESrMvtc@lima-fedora>
+References: <20260605105513.354837583@infradead.org>
+ <20260605124052.227463677@infradead.org>
+ <avt_mdiPQ5gwAisa@lima-fedora>
+ <add0d6ee-c28d-4274-b8d1-58638abac47a@amd.com>
+ <741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info>
+ <20261207144704.GR2668564@noisy.programming.kicks-ass.net>
+ <62eceff0-a653-4511-b87a-6df547c78ef5@amd.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -60,104 +107,23 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-feat-perf-cgroup-attach-ipi-v2-1-089bf143da09@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAPvxF2sC/33NQQ6CMBCF4auQWTuGKYjoynsYFk07wCQGmrY0G
- MLdrSRuXf5v8b0NAnvhAPdiA89JgsxTDnUqwIx6GhjF5gZVqoZIldizjujY92gGPy8OdYzajCh
- OULWqrq4XW9tbBVlwnntZD/3Z5R4lxNm/j7NE3/Xn0l83ERLqkhtbGcOtpcdLpmU9W07Q7fv+A
- QxE2UTGAAAA
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-Cc: Tanushree Shah <tshah@linux.ibm.com>, Tejun Heo <tj@kernel.org>, 
- cgroups@vger.kernel.org, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <62eceff0-a653-4511-b87a-6df547c78ef5@amd.com>
 
-The perf_event controller is implicitly enabled on cgroup v2, so moving
-tasks to another cgroup calls perf_cgroup_attach(). For every migrated
-thread, it calls task_function_call(), which sends a synchronous IPI to
-the CPU the thread last ran on, so that a CPU counting cgroup events
-switches to the new cgroup if the thread is running there.
+Hi Prateek,
 
-Without cgroup events, no CPU tracks a cgroup and perf_cgroup_switch()
-returns right away, yet every thread still costs an IPI. Moving a
-process with hundreds of threads, such as an inference server, then
-takes milliseconds, all with cgroup_threadgroup_rwsem held for writing,
-which blocks fork() and exit() on the whole system.
+On Tue, Dec 08, 2026 at 09:34:23AM +0530, K Prateek Nayak wrote:
+>  /*
+>   * se_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if needed.
+>   */
+> -static void se_fi_update(const struct sched_entity *se, unsigned int fi_seq,
+> -			 bool forceidle)
+> +static void cfs_rq_fi_update(struct cfs_rq *cfs_rq, unsigned int fi_seq, bool forceidle)
 
-Return early when perf_sched_events is disabled. Per-task events, such
-as those of "perf stat -p", enable the key as well, so the IPIs are
-still sent while any of them exists. A cgroup event enables the key and
-waits for a grace period before it is installed. With a full barrier
-before the key check, the grace period orders the cgroup changes of the
-migrated tasks before the installation, so the event picks up the new
-cgroup of the task running on its CPU.
+The comment above the function still uses the old name,
+se_fi_update(), and "in a CFS hierarchy". In cfs_prio_less() the comment
+also mentions se_fi_update().
 
-Moving a process with sleeping threads between two cgroups 100 times,
-20 ms apart, while another process forks and reaps children in a loop,
-base and patched kernels alternating over 2 rounds of 3 runs, median of
-the 6 runs and range in parentheses. Each move also waits about 7 ms for
-a grace period to take cgroup_threadgroup_rwsem. Median time per move:
-
-  threads        before (ms)       after (ms)   change
-        1      7.8 (7.3-7.9)    7.9 (7.8-7.9)      +1%
-       16      8.8 (8.6-9.1)    7.9 (7.8-7.9)     -11%
-      128   14.0 (13.7-14.7)    7.9 (7.8-8.0)     -44%
-      512   25.1 (24.5-26.1)   9.9 (9.8-10.0)     -61%
-
-99th percentile of fork() and waitpid() in the other process:
-
-  threads        before (ms)      after (ms)   change
-        1      3.8 (3.5-5.3)   3.6 (3.5-3.7)      -5%
-       16      4.1 (3.8-5.0)   3.7 (3.6-3.8)     -11%
-      128     9.8 (9.5-10.1)   3.7 (3.6-3.8)     -63%
-      512   21.6 (20.8-22.7)   4.8 (4.7-4.9)     -78%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-Acked-by: Tanushree Shah <tshah@linux.ibm.com>
----
-V1 -> V2:
-- Note that per-task events enable perf_sched_events too (Tanushree Shah)
-
-v1: https://lore.kernel.org/r/20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev
----
- kernel/events/core.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index e870f12c3ad81..a5a9161bab31c 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -15617,6 +15617,17 @@ static void perf_cgroup_attach(struct cgroup_taskset *tset)
- 	struct task_struct *task;
- 	struct cgroup_subsys_state *css;
- 
-+	/*
-+	 * A cgroup event enables perf_sched_events and waits for a grace
-+	 * period in account_event() before it is installed, so with the key
-+	 * disabled no CPU tracks a cgroup yet. Order the cgroup changes of the
-+	 * migrated tasks before the key check, pairing with that grace period,
-+	 * so that the event picks up the new cgroup of the running task.
-+	 */
-+	smp_mb();
-+	if (!static_branch_unlikely(&perf_sched_events))
-+		return;
-+
- 	cgroup_taskset_for_each(task, css, tset)
- 		task_function_call(task, __perf_cgroup_move, task);
- }
-
----
-base-commit: 5f22fb20497f4983094131f00a734362300d22d2
-change-id: 20261120-feat-perf-cgroup-attach-ipi-2824375d4d93
-
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+Thanks,
+Mihail
