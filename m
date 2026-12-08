@@ -1,67 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766213;
-	b=0Vs0tixOdvD3qQ5MWox3QONfSNwI/PkWc5FvYheQAsCrtVEux9EZwmmc0BJJn24vcuAb
-	 2rJVuqBNqM5aSJfN30g/o7jHn1toLdm5QyHXe5MejreXApnlme74Ny90WFmmWeqDzjjaV
-	 8M10z1ZDh/toyO5UsZMBiKbKdAKh2ZPikdo0USTaAr29Uto8XBEKj4ypKIOjcKlGp+RDc
-	 aD/ULefHsI7dvpK8r1FECWQ7yqcRE4NrdutsNuhZv2JgjlEWZrdxisFh90GOLqpEkXpoa
-	 RPOylogxJ7EESCmTUq10duLvlv62346u0ul+qJ1BMoFKDEiSjwRlMB0iIvcba+54nag==
+	t=1796767184;
+	b=uRBwFlN5VC1sRyIj9SuZMEvdLwq4Im7UTB0OixPmLcKIsBO/bdLhcW/UzpAEl22Y52ee
+	 EmM58geJjkrLXVQgmgic4WpemaEkfLEy2RK253sLjKWuBZUc4jueytQRmfrY2TFN35ud2
+	 VGul8ISr21xlJx0T9Gn2hpPoZQQbDW5zrxuRxyrrO34dgRCFPiv73xerbWug8r630DvEL
+	 HoLH6S0Zmj2tXIwxJqcs0jwBmUnIg08nZWvVVYPEyKQYYHPb/8/PgfPwyrt4mHaUcQTk/
+	 VVvplVcjHmf2oF1hSbO1PXw6XQrb2E1XfrzD+UunB0yVIc/Xo57hxxDyICtZBV5HAfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766213;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=30ee55VJLSNMfs1cZ8X6PRTFBHIdbPXsofAuOiycLOM=;
-	b=HtKnlP3IYbNEEijWeoB3SSCNqby0dHZMTLPtSw7HcEZxWzcKhYQ9rVkKz1ZNIs5U4/IS
-	 Ds/ma8KAmSsfY5JGscusn7zShAIfidkhfwIvehQAHULAWzrpwivVxmjOr0ra/+d1aUSfV
-	 svaWMiU4t8/jKbGcu1tZ4AB+X/L+yfm/jfIPC6gfi1uJoUDVI9ScoBeIgDLHRfQgETnqM
-	 lNqkgyKDoEs5rkkicZ5n92ljKWA7qS54KSXnRipf+ntUbOEXSuERTey2K5/H1orsXNu50
-	 KQBr8NmEJUrACmxGLG/E8wfRrxLTlKU03EL7yslIVrH7boFnAvUPbj6R4T5f4jn09IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767184;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DkC9lGW2v/Fm6fuQXVz0qMx512mlh1pLh4YZwyO/3Zg=;
+	b=miHrywWAnm/rjhsnpWZEfSDwYP2na2KXmkA0x5ndP5idY8UFuuIQ01iuM2QaOVdOf1LN
+	 fHl+pZfeA9XdiT0RRuEx4gqWW6r/nGrY5e0RyQA6ET6pQmXAdZlgzZIO9UO4nbxaaKjCG
+	 DOIQY7/AquDQFbdklRJ9q1c9azxhsTXWn8Xi/1oX5C4Nfa9euaCBB4cPZFQxYFYnTxBAw
+	 AbrurvHyDCud7Gi+NxEfTnQg9bayeVznTQp9E9E8GPJV0Kqru4RDfVu3rKGhYj3Aryna/
+	 QcfNQSrrM3dHY+eulyrLN4mtRSenQbOh3uGA6WxfOMV2pcE6Syh15RtHj3za6cY2ORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr;
-	arc=none smtp.remote-ip=91.218.175.242
-Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKeow5ui;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382AD606A31D
-	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 21:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D192B606A32F
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 21:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=EWwZ/YrEg6DooP8R1za+SSYhv4xzzihiqWRNF574S14=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796766211; v=1; x=1797371011;
- b=DbHlQUPr2p+WesPqeunA4yV0/tf01PhGoaBSXpMn/+q54xpDiKfUpMT9h0j2uzT4QRCfbw6h
- WcqCdPfnmOvHBDZb0FZQ/sFOfbtWtGP4zD053U9AJs7UPaVE3o6PefDHEVYVpXmf0RKQe6QtUM2
- fJsFT1wN7TjWweuVm4SnAdG4=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 39c9c5e70c31326f;
-	Tue, 08 Dec 2026 21:43:31 +0000
-X-Mizu-Trace-ID: 39c9c5e70c31326f
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 13:43:29 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
-Message-ID: <axh5roIsqZNBvXkO@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
- <20261204184041.1489976-12-shakeel.butt@linux.dev>
- <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKeow5ui
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 950FD1F00A1C
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 21:59:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796767184;
+	bh=DkC9lGW2v/Fm6fuQXVz0qMx512mlh1pLh4YZwyO/3Zg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CKeow5uiIoe3CpwjUjisQHLjvsa8pT6HQDPud9RRRK7lPMEwb/0pNPoXI8nZFc1o4
+	 69nNdKdmpiFKuNG6DrmiZOsi0mCHypY4L9Cl+MiQPkFnLj20PBztbx8iDindOdDGO3
+	 zMbtObHirR4sL9f70xpDmp3gYSa32C277WI7VkaE/rRlgwifP1hIgEdZQ0j9tXkIRw
+	 aIGE/nwoYt5TuKWx1aWSZ4emv4rweY9L2Tf5e4ZUc/iQFBR8JU6bAdyGgOyOUpkrFp
+	 VcQ5K30XfeHW+UBFrb9dGDPt5OSGhBudJEzY765Mat6Ax4Of8Q4UdyWyxiksyccnaU
+	 RK7Yov119T91A==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f20b304c0so31138185a.3
+        for <cgroups@vger.kernel.org>; Tue, 08 Dec 2026 13:59:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFAyHqMCP7q/Sl3dlq6a9txm5BIEOShdN9xAmXGe96XEhz6crx9SmZnpdvA22XSunBpy4iiWEjz@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXTKQzLTgvGlK3uAa2EFAfiI7B9W5M4MdcWsKnEo8DtzB/6d61
+	FTfH18eVPl9drnUHE4gPa2xfAopSQCUlJBPacneap7WbLNQjHtbEmrz4pKIEmEq4NuPo5YX9xsk
+	OLs9ZFXXGldkZVRru+vRtc7qv3SqyL7s=
+X-Received: by 2002:a05:622a:2282:b0:535:1f7a:e29c with SMTP id
+ d75a77b69052e-55e7da5f5bdmr5975711cf.37.1796767183636; Tue, 08 Dec 2026
+ 13:59:43 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -71,82 +59,98 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
+References: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
+In-Reply-To: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 9 Dec 2026 05:59:32 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
+X-Gm-Features: Aa3M54ogb6f3dW4pKv14sYB3ITLxgaz7xR_0_b8-4z2wjYZp0i7K0hQUx9TXtWM
+Message-ID: <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
+Subject: Re: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
+ reparenting for all zones
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, 
+	linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Tue, Dec 8, 2026 at 7:14=E2=80=AFPM Harry Yoo (Meta) <harry@kernel.org> =
+wrote:
+>
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
+>
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
+>
+> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+> offlined while the child memcg waits for offlining with its deltas
+> already applied to the parent, nr_pages[] stay inconsistent and will
+> never recover. This also leads to inconsistent Active/Inactive LRU stats.
+>
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
+>
+>   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kwo=
+rker/2:0/32
+>   Workqueue: cgroup_free css_free_rwork_fn
+>   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>   Call Trace:
+>    <TASK>
+>    mem_cgroup_css_free+0xc0/0x190
+>    css_free_rwork_fn+0x121/0xfa0
+>    process_one_work+0x98b/0x18b0
+>    worker_thread+0x4e6/0xdb0
+>    kthread+0x314/0x3f0
+>    ret_from_fork+0x5dc/0x770
+>
+> Fix this by 1) calling lru_gen_reparent_memcg() even when MGLRU is
+> turned off, and by 2) walking all zones as pointed out by Sashiko [1].
+>
+> When MGLRU is off, its folio lists are already empty and only
+> nr_pages[] and the active/inactive LRU stats are affected. This adds
+> a slight overhead in the reparenting path when MGLRU is
+> disabled at runtime. But let's fix the correctness problem and avoid
+> optimizing it prematurely with additional complexity.
+>
+> Skip gens with zero nr_pages[] but only after splicing the list, as
+> it may still hold folios of another generation. Document that as well
+> as it is not immediately obvious.
+>
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg repa=
+renting")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [=
+1]
+> Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 
-Thanks a lot Tejun for really awesome suggestions. One point below:
+It seems to me that this patch addresses two distinct issues.
+Calling lru_gen_reparent_memcg() in memcontrol.c addresses yet
+another issue with the monster that is MGLRU runtime switching,
+while walking all zones in lru_gen_reparent_memcg() fixes the
+relatively straightforward issue with offlined zones.
 
-On Tue, Dec 08, 2026 at 08:14:03AM -1000, Tejun Heo wrote:
-> Hello,
-> 
-> On Fri, Dec 04, 2026 at 10:40:40AM -0800, Shakeel Butt wrote:
-> > cgroup_mutex kept the cgroup and its subtree stable, and blocked
-> > migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
-> > kill. Replace it:
-> 
-> I don't think we need to replace most of these. They were extra semantics
-> that we got out of holding cgroup_mutex. The only guarantee we need is that
-> every task which is in the subtree at the time of the kill gets killed.
-> When a task moving into or out of the subtree, whether through migration
-> or CLONE_INTO_CGROUP, races a kill, the order between the two can't be
-> strictly defined and either outcome is fine.
-> 
-> The same goes for a switch to threaded during a kill. A thread which joins
-> the cgroup afterwards is a task moving into the subtree, and it's fine if
-> its process gets killed. Refusing cgroup.kill on a cgroup which is already
-> threaded or below one is enough.
-> 
-> So, the races that need covering are forks and migrations within the
-> subtree. For migrations, can't we do something similar to what we do for
-> forks: detect any migration within the subtree and walk again if there was
-> one? Migration is a cold path after all. Something like:
-> 
-> 	/*
-> 	 * In struct cgroup. Changes whenever a task moves between two
-> 	 * css_sets which are both in the subtree.
-> 	 */
-> 	seqcount_spinlock_t subtree_migrate_seq;
-> 
-> 	/*
-> 	 * In cgroup_migrate_execute() and, for CLONE_INTO_CGROUP,
-> 	 * cgroup_post_fork(), under css_set_lock.
-> 	 */
-> 	for (i = 1; i <= min(src->level, dst->level); i++) {
-> 		if (src->ancestors[i] != dst->ancestors[i])
-> 			break;
-> 		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
-> 	}
-> 
-> 	/* cgroup_kill() */
-> 	do {
-> 		seq = read_seqcount_begin(&cgrp->subtree_migrate_seq);
-> 		/* walk the subtree */
-> 	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
-> 
-> All the signals then come from the writer, so cgroup_kills, the writer pid
-> and the forced SIGKILL decisions wouldn't be needed, and neither would the
-> EBUSY on the switch to threaded and CGRP_THREADED.
-> 
-> For forks, kill_seq had a single writer because of cgroup_mutex. Maybe add
-> a per-cgroup mutex which __cgroup_kill() holds while walking the cgroup's
-> tasks? Then, kill_seq can be the seqcount from the 02/12 thread and
-> nr_killing isn't needed.
+Ideally, these could be split into two separate patches, though
+I don't feel strongly about it since both fixes address similar
+accounting issues.
 
-I want to avoid any mutex in this code path as I plan to expose this to BPF
-based oom-killer. I will see what I can do here.
+Also, reading through this code has completely drained me.
+These corner cases are real brain-burners.
+There goes my energy budget for the day. :-)
 
-> 
-> AFAICS, cgroup_post_fork() then only needs to test the kill_seq of the
-> parent's cgroup, for CLONE_INTO_CGROUP too. If the parent's cgroup was
-> walked before the fork sampled kill_seq, the fork fails on the pending
-> SIGKILL. If it's walked between the sample and the child being linked,
-> kill_seq changes. If it's walked after that, the kill is still running and
-> sees the link in subtree_migrate_seq. That would take out subtree_kill_seq
-> and nr_subtree_kills too.
-> 
-> Thanks.
-> 
-> --
-> tejun
+Reviewed-by: Barry Song <baohua@kernel.org>
