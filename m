@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729450;
-	b=AW2DZOM6oV0xHzRiThY5DtI8P2sc3+JsRvGPQwV4ESMJ6lnU+hDbmaT0+eC/PFJm1MRK
-	 gjymiuyWSluJUdxYIUgrgQ2suzgKD8XW+W1+O02KL2pte4HQ2pQyzG0lIJF8QwsoUxPdJ
-	 Kb54STj3y/R6QxzDsrLpp2VaH6Z9z0354Lhw9hCZkjjkK1VS/US/x3SfScbU04TzSBGGI
-	 8NgpqXtIv+QGx+jzvzJs36OdjH16vrH+x4E2ZvQUEWA/OhpJEvWmnxNWdh6865PgTG7Kd
-	 ZRN/2L+J01Z72rGjJkPfqcKbeH4uZlepcx7IrNwWayfcBI+btMvvfOtx8JBAwk17+Tw==
+	t=1796729454;
+	b=5S/JDegSRbJNRGXCkK9HXZNtDagnx3cV9z5C0pZx/zG9y1VUJs/gHLOdXz7o8/2hp6Gj
+	 4YfD9Ngz9P1JRkZfvFqk0tt1S5y/S3iybFOe79PpHLiUc8JLR6Y0vyiNMMEt1NQ2yirco
+	 nOtoIJNlDcnHOm/AtYJPsyugr8n+Mv6XMl/PmPHVP5a8z1GCwTTvhryS6Xjl5hrwwpQMI
+	 yyis3XetPZDycP6RSb4zNSA9/znsApG89+IGt5QEIp6yyxUpGHXSqC9RiV2nYBF89CdTh
+	 4PaP/Wn+amvQzr16P13scf9RL7oISQoVo4Fh97H6pyp2PEtxSXCeOTNFvMgSpUYRG4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729454;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Rk8TghxEDqWLpOwVhRj5lxqLpg9gDLAK5CpkusA6lIc=;
-	b=tIYNO2f2UTtY/ukcC2yStHcPN+Fdvit/95MhEZ6qbKzcvKeRuXzBjkfzx0W2pQGpxk3g
-	 cWk2L6ol4qu2GAY7hGcz50RHhm41CklkgEtBAsHrv6WbblB0ibGCy1RdxpxzoH37zmFow
-	 JUGtr5JbpsvN8bAEaZ/ybESr5KKW0aLw9Iq0+Sz2C5uvIu97z7qG6soXjCSgUgoRYVwN4
-	 7i2yVFFTr15JPq282kzLdOz4SgkJ8YhOQdj6WwTsnwUb8omRjQl+mlNZYXeXdf2N7ckiT
-	 0nV35/iyAYWQB2xSKS0bv8gsiUBZXe5pd/dKfP9Uward2x2CPNOrordAk36NuL6eUQw==
+	bh=L74M2CKi7DUyhGPc/xF4jMsLlF5kqIrDW0H74RGDQPA=;
+	b=OEgJY9Onk+HffxQWabjU56V0mX46Gud6gTAM35Mk+B0+uNqfSnFEjOPQU+PYjB1Z/qlL
+	 zq7/VBRPuGdEnsS3JB5lRfA79A97f9uJJnkLEA84cY96n310TxTItA/GFxF3c+B5dkRWE
+	 atDcvYYHrb3WltFucE3d9tS/J01ij9wCZ1jX0+uWl00VDdS/iFfKYaCylpUcS1klPdW7k
+	 MVN0MMfe3WuUpgT4LN53gHzeFbXHBL/f/DWtZV+OLA6vCXx2Me07ZwdZt3k+ue3IDq3f1
+	 c3NnfZjGZ0OC2O055rOfzssjzqjejKa9Vl/UBbz3azTguMWagk6MtD0nRHGDCNsL11A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JlE1fKUa;
-	arc=none smtp.remote-ip=95.215.58.230
-Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xdvqtWCs;
+	arc=none smtp.remote-ip=95.215.58.233
+Received: from mta1.migadu.com (out-233.mta1.migadu.com [95.215.58.233])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F54606A33B
-	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 11:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F54606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DAD606A682
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 11:30:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DAD606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JlE1fKUa
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xdvqtWCs
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o06PTTfMdkw7/1lDpKtrMxuG7GlEEglGq4PuLT0UGoU=;
+DKIM-Signature: a=rsa-sha256; bh=lr1uukYoeWq2ZFQHlzT2G0k35i4Oydp2gcDJgQQb+Hw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796729447; v=1; x=1797334247;
- b=JlE1fKUarrfy05brYyTFyBnMuMySEQc4h0eajJrQzVd0oUUr0b5rbajRDyvlSuZnP0Q0fdZ6
- PLY+ndLvJElsHMRWSnkaZlLkFO78NnYAhbv1xSHLxBQNOzZD1/CNfQqkqDrJa5ECWRm8fTlEvOa
- xz5oftS7lyLJFIt8p9lsl3LY=
+ t=1796729451; v=1; x=1797334251;
+ b=xdvqtWCsro4BXAJ93BeL9llYKMjaYoWugTkofC3diK6WS3cO/CB/EzpLUABHQbHT8bZbX0b6
+ U0OaHsbEy8pgLAEdwI7gjp1j5+cH4bouIxZwK05IPnvkSzYgh8t0FOCfU36DJQags+nPkMLhcHq
+ pE/dp4CVPEcjmYGjAbsC3LxQ=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e5f5e65edc79ae7;
-	Tue, 08 Dec 2026 11:30:47 +0000
-X-Mizu-Trace-ID: 9e5f5e65edc79ae7
+Received: by smtp.migadu.com with ESMTPS id 59c070fe10e3d21b;
+	Tue, 08 Dec 2026 11:30:51 +0000
+X-Mizu-Trace-ID: 59c070fe10e3d21b
 X-Migadu-Flow: FLOW_OUT
 From: Ridong Chen <ridong.chen@linux.dev>
 To: Waiman Long <longman@redhat.com>,
@@ -57,9 +57,9 @@ Cc: Ridong Chen <ridong.chen@linux.dev>,
 	linux-kernel@vger.kernel.org,
 	Guopeng Zhang <zhangguopeng@kylinos.cn>,
 	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH v8 11/14] cpuset: introduce local_partition_update()
-Date: Tue,  8 Dec 2026 19:29:25 +0800
-Message-Id: <20261208112928.753766-12-ridong.chen@linux.dev>
+Subject: [PATCH v8 12/14] cpuset: use local_partition_update() to update local partition
+Date: Tue,  8 Dec 2026 19:29:26 +0800
+Message-Id: <20261208112928.753766-13-ridong.chen@linux.dev>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208112928.753766-1-ridong.chen@linux.dev>
 References: <20261208112928.753766-1-ridong.chen@linux.dev>
@@ -76,152 +76,194 @@ Content-Transfer-Encoding: 8bit
 
 From: Ridong Chen <chenridong@xiaomi.com>
 
-Introduce local_partition_update() and __local_partition_update() to
-replace the partcmd_update handling of update_parent_effective_cpumask()
-without and with a new cpumask respectively. They are used in the next
-patch.
+Replace the partcmd_update handling of update_parent_effective_cpumask()
+with local_partition_update() in update_cpumasks_hier() and
+cpuset_hotplug_update_tasks(), and with __local_partition_update() in
+partition_cpus_change().
 
-__local_partition_update() validates the new effective exclusive CPUs
-with validate_local_partition(), the same checks as for a new
-partition, then:
+In cpuset_hotplug_update_tasks(), local_partition_update() handles
+both the invalidation and the revival of a local partition. A top level
+partition is still disabled directly with PERR_HOTPLUG when
+subpartitions_cpus becomes empty, and a nested one is invalidated with
+PERR_INVPARENT by local_partition_update(). The load balance flag is
+updated after a direct disable.
 
- - if the validation fails, a valid partition is invalidated with
-   partition_disable() and its load balance flag is updated, while an
-   invalid partition only has its error code updated. The error code
-   is kept if the parent is not a valid partition root, e.g. for a
-   remote partition invalidated by hotplug, as the cpuset can't become
-   a valid local partition anyway.
- - if the validation passes, an invalid partition becomes valid again
-   with partition_enable(), and a valid partition has its CPUs updated
-   with partition_update(). The tasks and siblings are only updated
-   if the effective_cpus of the parent is changed.
+There are a few behavior changes, so that a local partition is handled
+the same way on all paths:
 
-An invalid partition owns no CPU, so tmp->delmask is cleared for it.
-Otherwise the housekeeping check would count its CPUs as released and
-skip the check for the remaining housekeeping CPUs, as the old
-partcmd_update path did not pass a delmask for an invalid partition
-either.
+ - A valid partition updated by its parent or by hotplug is validated
+   with the same checks as on the other paths. So hotplug may also
+   invalidate it for a housekeeping conflict, e.g. when an isolated
+   partition would be left with no active housekeeping CPU outside.
+ - A partition invalidated by hotplug clears its effective_xcpus like
+   any other invalid partition, unless cpuset.cpus.exclusive is set.
+   So it is revived if cpuset.cpus.exclusive, or cpuset.cpus if that
+   is empty, has an active CPU under a valid parent, and validated as
+   a new partition. If the revival fails, the error code is updated
+   to the current reason.
+ - The effective_xcpus of a cpuset that is not a valid partition is
+   updated on hotplug as well, the same as update_cpumasks_hier()
+   does, so it follows the parent's and is cleared for a child
+   partition invalidated in place.
 
-local_partition_update() computes the new effective exclusive CPUs
-with compute_excpus() as before. As in the old partcmd_update path, the
-sibling exclusivity check is only done for an invalid partition with an
-empty cpuset.cpus.exclusive under a valid parent, as a valid partition
-has passed it already. The check is done in local_partition_update()
-itself, as __local_partition_update() is also called for a cpuset.cpus
-change, where validate_change() has done it.
+As partition_disable() and partition_enable() may update effective_cpus
+directly, the tasks are always updated in cpuset_hotplug_update_tasks()
+when the partition state is changed.
 
 Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 ---
- kernel/cgroup/cpuset.c | 96 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
+ kernel/cgroup/cpuset.c | 90 ++++++++++++++++++++++--------------------
+ 1 file changed, 48 insertions(+), 42 deletions(-)
 
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 01bb93c7a2b3..46e6da07bfff 100644
+index 46e6da07bfff..052f0281353d 100644
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -2083,6 +2083,102 @@ static int local_partition_enable(struct cpuset *cs,
- 	return 0;
+@@ -2163,7 +2163,7 @@ static bool is_user_xcpus_exclusive(struct cpuset *cs)
+ 	return exclusive;
  }
  
-+/**
-+ * __local_partition_update - Update local partition configuration
-+ * @cs: Target cpuset to update
-+ * @xcpus: New exclusive CPUs mask for the partition (NULL to keep current)
-+ * @excpus: New effective exclusive CPU mask
-+ * @tmp: Temporary mask storage for intermediate calculations
-+ *
-+ * Validate the new CPUs, then invalidate, revive or update the partition.
-+ *
-+ * Return: Partition error code (PERR_NONE indicates success)
-+ */
-+static int __local_partition_update(struct cpuset *cs, struct cpumask *xcpus,
-+				    struct cpumask *excpus, struct tmpmasks *tmp)
-+{
-+	struct cpuset *parent = parent_cs(cs);
-+	int part_error = PERR_NONE;	/* Partition error? */
-+	int old_prs, new_prs;
-+
-+	lockdep_assert_cpuset_lock_held();
-+	/* For local partition only */
-+	if (WARN_ON_ONCE(is_remote_partition(cs) || cs_is_member(cs)))
-+		return PERR_NONE;
-+
+-static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
++static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+ {
+ 	/*
+ 	 * Reviving an invalid partition without cpuset.cpus.exclusive also
+@@ -2216,9 +2216,9 @@ static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpma
+  * check for error and so partition_root_state and prs_err will be updated
+  * directly.
+  */
+-static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+-					   struct cpumask *newmask,
+-					   struct tmpmasks *tmp)
++static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
++							  struct cpumask *newmask,
++							  struct tmpmasks *tmp)
+ {
+ 	struct cpuset *parent = parent_cs(cs);
+ 	int adding;	/* Adding cpus to parent's effective_cpus	*/
+@@ -2614,12 +2614,12 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+ 		rcu_read_unlock();
+ 
+ 		if (update_parent) {
+-			update_parent_effective_cpumask(cp, partcmd_update, NULL, tmp);
++			local_partition_update(cp, tmp);
+ 			/*
+ 			 * Capture current partition_root_state as it may have
+ 			 * changed. Always recompute effective cpumask as tmp->new_cpus
+ 			 * may be clobbered when update_sibling_cpumasks() is called
+-			 * within update_parent_effective_cpumask().
++			 * within local_partition_update().
+ 			 */
+ 			new_prs = cp->partition_root_state;
+ 			compute_effective_cpumask(tmp->new_cpus, cp, parent);
+@@ -2778,8 +2778,8 @@ static void partition_cpus_change(struct cpuset *cs, struct cpuset *trialcs,
+ 					   trialcs->effective_xcpus, tmp);
+ 	} else {
+ 		if (!trialcs->prs_err)
+-			update_parent_effective_cpumask(cs, partcmd_update,
+-							trialcs->effective_xcpus, tmp);
++			__local_partition_update(cs, trialcs->exclusive_cpus,
++						 trialcs->effective_xcpus, tmp);
+ 		else if (is_partition_valid(cs))
+ 			partition_disable(cs, -cs->partition_root_state,
+ 					  trialcs->prs_err, tmp);
+@@ -4231,56 +4231,62 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+ 	static nodemask_t new_mems;
+ 	bool cpus_updated;
+ 	bool mems_updated;
+-	int partcmd = -1;
+ 	struct cpuset *parent;
++	int old_prs;
+ 
+ 	wait_attach_done_lock();
+ 	parent = parent_cs(cs);
 +	old_prs = cs->partition_root_state;
-+	/* An invalid partition is validated with its valid state */
-+	new_prs = old_prs < 0 ? -old_prs : old_prs;
-+	cpumask_andnot(tmp->addmask, excpus, cs->effective_xcpus);
-+	/* An invalid partition owns no CPU to give back */
-+	if (is_partition_valid(cs))
-+		cpumask_andnot(tmp->delmask, cs->effective_xcpus, excpus);
-+	else
-+		cpumask_clear(tmp->delmask);
-+	part_error = validate_local_partition(cs, new_prs, excpus, tmp->delmask);
-+	if (part_error) {
-+		/*
-+		 * An invalid partition only updates its error code, and
-+		 * keeps it if the parent is not a valid partition root.
-+		 */
-+		if (is_partition_valid(cs)) {
-+			partition_disable(cs, -new_prs, part_error, tmp);
+ 	compute_effective_cpumask(&new_cpus, cs, parent);
+ 	compute_effective_nodemask(&new_mems, cs, parent);
+ 
+-	if (!tmp || !cs->partition_root_state)
++	if (!tmp || !old_prs)
+ 		goto update_tasks;
+ 
+-	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
+-				       (cpumask_empty(&new_cpus) &&
+-					partition_is_populated(cs, NULL)))) {
+-		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+-				  tmp);
+-		compute_effective_cpumask(&new_cpus, cs, parent);
++	if (is_remote_partition(cs)) {
++		if (cpumask_empty(subpartitions_cpus) ||
++		    (cpumask_empty(&new_cpus) &&
++		     partition_is_populated(cs, NULL))) {
++			partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
 +			update_partition_sd_lb(cs, old_prs);
-+		} else if (is_partition_valid(parent)) {
-+			WRITE_ONCE(cs->prs_err, part_error);
++			compute_effective_cpumask(&new_cpus, cs, parent);
 +		}
-+		return part_error;
-+	}
-+
-+	/* Revive an invalid partition, or update the CPUs of a valid one */
-+	if (is_partition_invalid(cs)) {
-+		partition_enable(cs, parent, new_prs, excpus);
++		goto update_tasks;
+ 	}
+ 
+ 	/*
+-	 * Force the partition to become invalid if either one of
+-	 * the following conditions hold:
+-	 * 1) empty effective cpus but not valid empty partition.
+-	 * 2) parent is invalid or doesn't grant any cpus to child
+-	 *    partitions.
+-	 * 3) subpartitions_cpus is empty.
++	 * subpartitions_cpus is cleared when top_cpuset runs out of CPUs.
++	 * Nested partitions are left to local_partition_update().
+ 	 */
+-	if (is_local_partition(cs) &&
+-	    (!is_partition_valid(parent) ||
+-	     tasks_nocpu_error(parent, cs, &new_cpus) ||
+-	     cpumask_empty(subpartitions_cpus)))
+-		partcmd = partcmd_invalidate;
+-	/*
+-	 * On the other hand, an invalid partition root may be transitioned
+-	 * back to a regular one if its effective xcpus has an active CPU.
+-	 */
+-	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
+-		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
+-		partcmd = partcmd_update;
+-
+-	if (partcmd >= 0) {
+-		update_parent_effective_cpumask(cs, partcmd, NULL, tmp);
+-		if (is_partition_valid(cs) || (partcmd == partcmd_invalidate)) {
+-			compute_effective_cpumask(&new_cpus, cs, parent);
+-			cpuset_force_rebuild();
+-		}
++	if (is_local_partition(cs) && parent == &top_cpuset &&
++	    cpumask_empty(subpartitions_cpus)) {
++		partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
 +		update_partition_sd_lb(cs, old_prs);
-+	} else if (!partition_update(cs, new_prs, xcpus, excpus, tmp)) {
-+		return PERR_NONE;
-+	}
++	} else if (is_partition_valid(cs) ||
++		   (is_partition_valid(parent) &&
++		    cpumask_intersects(user_xcpus(cs), cpu_active_mask))) {
++		/* Only try to revive an invalid partition with an active user CPU */
++		local_partition_update(cs, tmp);
+ 	}
+ 
++	compute_effective_cpumask(&new_cpus, cs, parent);
 +
-+	cpuset_update_tasks_cpumask(parent, tmp->addmask);
-+	update_sibling_cpumasks(parent, cs, tmp);
-+	return PERR_NONE;
-+}
-+
-+static bool is_user_xcpus_exclusive(struct cpuset *cs)
-+{
-+	struct cpuset *parent = parent_cs(cs);
-+	struct cgroup_subsys_state *css;
-+	struct cpuset *child;
-+	bool exclusive = true;
-+
-+	rcu_read_lock();
-+	cpuset_for_each_child(child, css, parent) {
-+		if (child == cs)
-+			continue;
-+		if (!cpusets_are_exclusive(cs, child)) {
-+			exclusive = false;
-+			break;
-+		}
-+	}
-+	rcu_read_unlock();
-+	return exclusive;
-+}
-+
-+static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
-+{
+ update_tasks:
+-	cpus_updated = !cpumask_equal(&new_cpus, cs->effective_cpus);
 +	/*
-+	 * Reviving an invalid partition without cpuset.cpus.exclusive also
-+	 * requires its cpuset.cpus not to overlap with any sibling.
++	 * The parent may have cleared its effective_xcpus or invalidated cs
++	 * in place, update it as update_cpumasks_hier() does.
 +	 */
-+	if (is_partition_invalid(cs) && cpumask_empty(cs->exclusive_cpus) &&
-+	    is_partition_valid(parent_cs(cs)) && !is_user_xcpus_exclusive(cs)) {
-+		WRITE_ONCE(cs->prs_err, PERR_NOTEXCL);
-+		return PERR_NOTEXCL;
++	if (cpuset_v2() && !is_partition_valid(cs)) {
++		spin_lock_irq(&callback_lock);
++		if (!cpumask_empty(cs->exclusive_cpus))
++			compute_excpus(cs, cs->effective_xcpus);
++		else
++			cpumask_clear(cs->effective_xcpus);
++		spin_unlock_irq(&callback_lock);
 +	}
-+
-+	compute_excpus(cs, tmp->new_cpus);
-+	return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
-+}
-+
- /**
-  * update_parent_effective_cpumask - update effective_cpus mask of parent cpuset
-  * @cs:      The cpuset that requests change in partition root state
++	/* A partition state change may have updated effective_cpus already */
++	cpus_updated = cs->partition_root_state != old_prs ||
++		       !cpumask_equal(&new_cpus, cs->effective_cpus);
+ 	mems_updated = !nodes_equal(new_mems, cs->effective_mems);
+ 	if (!cpus_updated && !mems_updated)
+ 		goto unlock;	/* Hotplug doesn't affect this cpuset */
 -- 
 2.34.1
 
