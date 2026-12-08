@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681555;
-	b=n6rl3x0gCbsFT4NKNixNpucV0rjWzWsRWIxOAWHq4zhurtWuwlo+w+oKDVRiuxc+mphP
-	 eGh1VnL9nGqLAuVrPmoQSFo0hovJfbvWI3iE7E6gzl/BWFkZnWgVHYncrblY0ms4dEHGn
-	 zSV4pDMFOneztgbicWxVCmIauFKUJ1Re8lYiO+UP/0iKEx185a1IZp+rTIae8cPtPY6r7
-	 ZVGUpAbqqjtcLdK4YyCVveUAKvhUCsmWO58/O7fhxu1tJoqUepyQXBMKhWKc4CN0KpFr7
-	 ISEFIC2lQ8VBioEWTTGyYiBiA8+JD2NEZlXvv7YDBXz1tFyztLktl7iHn8+T71xOehg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681555;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3N8/AxAmSRyhS6KaZMWx5jKoOX/4VYRPb2Jk2GLv2As=;
-	b=BqjqF0g0Mtsu76BHYmU28fQ8Ijb16K1dc0dZboxFeq9zFHxOiEB515/Oq+P6iHpBjTlq
-	 w7OvyYLU/8NV10L+SMs6onQXzNtMwPvBqzeb92ThFc8UUDV9r4GsH2YXbLmjcN7q+RGuF
-	 N3Bb+J3/ZG7dtZgY9fwy3JRh1EQFt7Y9912afOffID59EcclLNGVpxfQfoCkgyI7seUkj
-	 pRfBf4ZbimlGXl42YuF77ZKVXSDo2QLI3Ek4xCIpwsK95pxrxmNL5QWyf1ZS3KmtGd+jC
-	 k/Lpb7bP6leU2P8szvGWA6d8bHDwj0j5Whqqz4Sdv7/Y3u28JThxVsnThQdfbdVpt5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1YQIu6g;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796692270;
+	b=rv9j1O83cg8FPS1uERd2gfWNFUAYZhxuSayMoedv1zYAoOC/+I8+pwVBYuhsqPKyiklu
+	 7D+msaqhAR/auFj9MQPTKosH9FdcgU73gvISySDf3m+WGzsTkk6gzSD7QiWQ3nk6tVFt0
+	 H4gZtSsiXwcsZxL3AfuTb1kwMgIL1OXhe9mfJAaYPzdmY+CxE8pwZfT0ltpR08Uw4Y9WA
+	 YzPyQnN2ts9jkDTkC4bdRICQRTMEX9v4m8eb4M40Den1vu70PjghZcqhGFURzpfLJRFS2
+	 TeOCNpa963iVxhcfLVOQcJrc/p0/ck7p/Orf0aVXbT7TkVWXufqxcUbzMLaFDZZI3bQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692270;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JSvMYD570R2KiMstxqTfHdin7H29ddOBjZcCEAv5Dn4=;
+	b=ozkoW1Pw05+Hy87CS2w03x1ZNSU1gwX30KrL4QvrENBbACLjN3QbGDKTEsphKzCR/vwG
+	 8b0oMrdEPCRvWwhCwL88MocQZ4V+c/c6mRuKEv/MlHtNgA2bfmeYlQkyBbKULAIourI5k
+	 uUS08fmLW3wRygZBajd052aW6zNc0E0zs/Cd1plcJPRY1erSxCAqfChPTMDRiJxYW0g3n
+	 zIkQzYkbRGudkUuG2osk/ihlfzx23Az8Fbjw9blenyVe+S1HLb8S+7w4Sl1kNbPUzJmBr
+	 y7THRU2OEbEWWXwtAgWNObRbWMKBH/15NPZ0Id463w9tsGh1M7NY8t3bL9wF36WNVbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXbOdaz0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F8C606A31D;
-	Mon,  7 Dec 2026 22:12:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C49606A31D;
+	Tue,  8 Dec 2026 01:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1YQIu6g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF8C1F00936;
-	Mon,  7 Dec 2026 22:12:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXbOdaz0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796692270;
+	b=l7cLNCLOCdveESFV5eNwYAbqexQHcHsKkdTS4CGO1Eh5vtJI/SNL1KYPk0KBUicrQPY9
+	 4RvXQD6iJiLWi9LLsXn4aXirU83zKfNmklfOIfNnIT/1659Iti48zeJrRIE4J8i0ilLtz
+	 0qJDZgdaxk9UBUbVp2EIq8zJFc66VUOHxccc3cz2skeWwbQ8MypujbIuv5vV3EjpNtNUK
+	 PVd8cbkUyKzoKew+KqeobiXYzGF0G0Se/2rgIcUwUeibJnc96D5rGwrIaiaVdDm36Si6u
+	 4hUrE8t2aRAr0kfyXldfVwE6OeSQLlI3x6nAKuaNBpCcoXwIxkIz7Ly+uhs68tPxtAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796692270;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=JSvMYD570R2KiMstxqTfHdin7H29ddOBjZcCEAv5Dn4=;
+	b=d1Qey+/pz7dGUdFER6miPfFJ9o04/uI5zbMFFUDCfKm0cUL+W2U844y72fwLpY1Y6OZh
+	 P/JbQ5d56fdq4v5lXIqUWvZngJYSM1mlXdGLoqcXSYmzmcsEtTXyepjqEsO9k1jnMmiFh
+	 HYJhtgZq8IPa7qqeNPB5kG/azTpqhhywNRun/Mwpg7uxm+huoZYiKasi3Zl0HZW285ul8
+	 YgYuwd9XPm38Y90eX6JOlFvawBHXJVWyuaL1WY9EiDYOTIS7UkS0B6fHMigR0MxHDBe7k
+	 Y71YSNaVnrpPs7zNUd6WQ8fQ2i2qe9Btuo2FrcG4hIYLe83ntsR6V9JmLahyWehwPKQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E304C1F0092B;
+	Tue,  8 Dec 2026 01:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681555;
-	bh=3N8/AxAmSRyhS6KaZMWx5jKoOX/4VYRPb2Jk2GLv2As=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B1YQIu6gwE9MLbsyP2SvTSF1sTqppwgVsIMx3K0kG35WUQpYnjtaqGVoeHi6h3DDD
-	 iLYuRpAxoOo/MtmQa745byIYO5jlcG2pFPi0HWUv7nd1yllcDwjL5x5A47IGExW4Y5
-	 HSj4jxGBiJiGVFTEKNWoG+vTSq0e1e/2L1ym3FeMJswSU4ks5r06z+7B21oWzLrmKU
-	 ff50e4KTI2kVIkBHqDz/uCp4ydzXsYNJUIpqCDXRRQN5YLFIUNL8wWEFe0XdweSbFS
-	 otZx0l5AQbKapIhPIqvNu0Z3XOgM/01DTGlW6oBHazyEq0A3s6stMgVfJzfrF10S/r
-	 A3/ZydkE1mm1w==
-Date: Mon, 7 Dec 2026 22:12:33 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axctWWujs0DKWQF4@thinkstation>
-References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+	s=k20260515; t=1796692270;
+	bh=JSvMYD570R2KiMstxqTfHdin7H29ddOBjZcCEAv5Dn4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZXbOdaz0TEBaoSAWIkyxb+hprapua+Jz/wJ9UbsHwi+kX8Xn0gZ+F1I+TcoWrDU4g
+	 6A+qJHKEzECQ2VJN8zNUsZZIzWFi8uFb+43FC/gF7bqysV1+nXlHC6ukVw2ZjRZt+D
+	 W8efc2QWQnqlZ7mrQXFPjMwM1tcr2L1Ctv8Vqd63tbHpKfAx/STKshgrZdZE2vPwQ2
+	 Dq0VK1D0UkeFwOcjCawuMvgRhStFfLK1iPZ7LMNXH/+6U6cp4B4ta9bJ06t/x2cSQD
+	 n+jDOMCCbzbqqA9fyj4YNVMrhf4J54wFS6LgheVbOnMQN5Oj+uj+6IzN1B3JTeg/8v
+	 JPKtiLIEevJdQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F4C250FD5;
+	Tue,  8 Dec 2026 01:11:09 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Tue, 08 Dec 2026 10:11:09 +0900
+Subject: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
+ objcg
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -65,130 +83,196 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+X-B4-Tracking: v=1; b=H4sIACxZF2sC/x3MQQqAIBBA0avErBNMKKSrRAsbJxsSFaUIpLsnL
+ d/i/wqFMlOBuauQ6ebCMTQMfQd4mOBIsG0GJdU0KKnFmYwjdDleSRjvIwoa7TZtI6pdI7QuZdr
+ 5+Z/L+r4f64biAWMAAAA=
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Matthew Wilcox <willy@infradead.org>, Zi Yan <ziy@nvidia.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796692268; l=6152;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=XfPSO/9D/2FqqFJc2ZzYWOZud2Pv3eGadVkuniQymRU=;
+ b=HZS/hIMQd7cKeOeRU0EzwusauJHooOXFomKvCzfRAingXrDUhVEqiZjZonrAkN1LxiZt+jeEw
+ SPXiElxEJx5AruWMXj77Y4Xta97Co9swVk1/BUlXThE9QBb4FxUBnc5
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 09:07:25PM +0000, Harry Yoo (Meta) wrote:
-> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
-> updates after memcg reparenting") made the MGLRU page table walker apply
-> its deltas to the first non-dying memcg to make sure they are not lost
-> on a child memcg whose memory might have been reparented already.
-> 
-> This implies that the parent of a dying memcg may have inconsistent
-> lrugen->nr_pages[] until the child is reparented. The deltas are applied
-> to the parent first, and then the child's folios and nr_pages[] are
-> moved to the parent at memcg offlining, so the stats become consistent
-> again.
-> 
-> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
-> offlined while the child memcg waits for offlining with its deltas
-> already applied to the parent, nr_pages[] stay inconsistent and will
-> never recover. This also leads to inconsistent Active/Inactive LRU stats.
-> 
-> This shows up as a warning in lru_gen_exit_memcg() when freeing the
-> child (it triggers even when MGLRU is off) due to a non-zero value
-> in lrugen->nr_pages[]:
-> 
->   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
->   Workqueue: cgroup_free css_free_rwork_fn
->   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
->   Call Trace:
->    <TASK>
->    mem_cgroup_css_free+0xc0/0x190
->    css_free_rwork_fn+0x121/0xfa0
->    process_one_work+0x98b/0x18b0
->    worker_thread+0x4e6/0xdb0
->    kthread+0x314/0x3f0
->    ret_from_fork+0x5dc/0x770
-> 
-> Split __lru_gen_reparent_memcg() into __lru_gen_reparent_folios() and
-> __lru_gen_reparent_size(), and add lru_gen_reparent_size() to move only
-> the sizes. Move nr_pages[] during reparenting even when MGLRU is turned
-> off at runtime.
-> 
-> As pointed out by Sashiko [1], walk all zones (not just managed ones)
-> during reparenting. This means __lru_gen_reparent_folios() will now go
-> through all zones, but the reparenting path should not be frequent
-> enough for that to matter in practice.
-> 
-> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-> Acked-by: Kairui Song <kasong@tencent.com>
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
-> This was found while testing Kairui's MGLRU-FG v8 series. The series did
-> not introduce the problem but patch 7 made it much easier to reproduce
-> the problem as it exposes a new path (folio_mark_accessed()) to the race.
-> ---
->
-> Changes in v2:
-> - Skip gens with zero nr_pages in __lru_gen_reparent_size() (Qi Zheng)
-> - Walk all zones instead of managed ones only when moving nr_pages[] (Sashiko)
->   - I was able to reproduce the issue (quite artificially by inserting
->     delays) without disabling MGLRU and confirmed it's fixed by this patch.
-> - Collect tags (Chris Down, Kairui Song)
-> - Link to v1: https://patch.msgid.link/20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org
+From: Daejun Park <daejun7.park@samsung.com>
 
-Now Sashiko looks happy, good.
+page_cgroup_ino() can see a free page as a folio and then load its
+memcg_data after prep_compound_page() made it a first tail page. There
+memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+objcg pointer. Reading /proc/kpagecgroup as root then oopses.
+print_page_owner_memcg() can oops the same way.
 
-I'm bit less happy because I feel like I'm overcomplicating the fix to
-optimize things prematurely.
+A PageTail() recheck after the load misses a folio that is freed
+again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+page_owner tests the same bit to print "Slab cache page", so also
+check PageSlab() there.
 
-This should do the job.
-Or did I finally lose my mind?
+Fixes: 4996fc547f5b ("mm: let _folio_nr_pages overlay memcg_data in first tail page")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org/
+Cc: stable@vger.kernel.org # 6.15+
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+Tested on x86_64 with KASAN (mm-new) in an 8-vCPU QEMU guest: six
+threads read /proc/kpagecgroup at head + 1 of PFNs where another
+thread keeps faulting THPs in and unmapping them. Base oopsed in 4 of
+4 runs of 300 s, this patch in none. With a test-only udelay(200)
+before the memcg_data load, base oopsed after 0.23 s and this patch
+ran 300 s without one. Not tested on big endian.
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index ec5acc3f8303..5f067a8e7e42 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
-+			/* MGLRU may have left nr_pages[] behind */
-+			lru_gen_reparent_memcg(memcg, parent, nid);
- 		}
+The huge_memory.c hunk updates a comment from "mm/huge_memory: set
+memcg_data before a split page leaves the folio". With this patch,
+that patch and "mm/page_owner: also check PageTail before reading
+memcg_data" only make a split report the memcg (by code reading).
+---
+ include/linux/memcontrol.h |  6 +++++-
+ include/linux/mm.h         |  2 +-
+ include/linux/mm_types.h   | 14 +++++++++++++-
+ mm/huge_memory.c           |  2 +-
+ mm/internal.h              |  2 +-
+ mm/page_owner.c            |  6 ++++--
+ 6 files changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 72a2a385b3..2ac07098ab 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -365,7 +365,11 @@ struct mem_cgroup {
+ extern struct mem_cgroup *root_mem_cgroup;
  
- 		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a44cdbb30569..26f05db685c9 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4772,13 +4772,18 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
+ enum page_memcg_data_flags {
+-	/* page->memcg_data is a pointer to an slabobj_ext vector */
++	/*
++	 * page->memcg_data is a pointer to an slabobj_ext vector. The first
++	 * tail page of a large folio also has this bit set, in _nr_pages,
++	 * and holds no pointer.
++	 */
+ 	MEMCG_DATA_OBJEXTS = (1UL << 0),
+ 	/* page has been accounted as a non-slab kernel page */
+ 	MEMCG_DATA_KMEM = (1UL << 1),
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index abd427c136..7f03468a11 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1913,7 +1913,7 @@ static inline unsigned int folio_large_order(const struct folio *folio)
+ #ifdef NR_PAGES_IN_LARGE_FOLIO
+ static inline unsigned long folio_large_nr_pages(const struct folio *folio)
+ {
+-	return folio->_nr_pages;
++	return folio->_nr_pages & ~1UL;
+ }
+ #else
+ static inline unsigned long folio_large_nr_pages(const struct folio *folio)
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 4c576e24ce..026f8de2b7 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -462,7 +462,14 @@ struct folio {
+ 			atomic_t _refcount_1;
+ 	/* public: */
+ #ifdef NR_PAGES_IN_LARGE_FOLIO
+-			unsigned int _nr_pages;
++			/*
++			 * Overlays memcg_data, which lockless PFN walkers
++			 * read when they see this page as a folio.
++			 * folio_set_order() sets bit 0, MEMCG_DATA_OBJEXTS,
++			 * so they find no objcg pointer. unsigned long keeps
++			 * it in bit 0 of memcg_data on big endian too.
++			 */
++			unsigned long _nr_pages;
+ #endif /* NR_PAGES_IN_LARGE_FOLIO */
+ 	/* private: the union with struct page is transitional */
+ 		};
+@@ -524,6 +531,11 @@ FOLIO_MATCH(flags, _flags_1);
+ FOLIO_MATCH(compound_info, _head_1);
+ FOLIO_MATCH(_mapcount, _mapcount_1);
+ FOLIO_MATCH(_refcount, _refcount_1);
++#ifdef CONFIG_MEMCG
++FOLIO_MATCH(memcg_data, _nr_pages);
++static_assert(sizeof_field(struct folio, _nr_pages) ==
++	      sizeof_field(struct page, memcg_data));
++#endif
+ #undef FOLIO_MATCH
+ #define FOLIO_MATCH(pg, fl)						\
+ 	static_assert(offsetof(struct folio, fl) ==			\
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 15acb509d3..2b19b56080 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3860,7 +3860,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+ 		 * clear_compound_head() makes new_folio visible as a folio to
+ 		 * lockless, reference-free PFN walkers. In the first tail page,
+ 		 * memcg_data overlays folio->_nr_pages. Set it before clearing
+-		 * compound_head so readers cannot mistake _nr_pages for an objcg.
++		 * compound_head so readers get the folio's memcg, not none.
+ 		 */
+ 		new_folio->memcg_data = folio->memcg_data;
+ #endif
+diff --git a/mm/internal.h b/mm/internal.h
+index 8942e57744..df0a04e920 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -785,7 +785,7 @@ static inline void folio_set_order(struct folio *folio, unsigned int order)
  
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
- 		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
--		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
--		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-+		int child_lru_active, parent_lru_active;
+ 	folio->_flags_1 = (folio->_flags_1 & ~0xffUL) | order;
+ #ifdef NR_PAGES_IN_LARGE_FOLIO
+-	folio->_nr_pages = 1U << order;
++	folio->_nr_pages = (1UL << order) | 1;
+ #endif
+ }
  
- 		/* Assuming that child pages are colder than parent pages */
- 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
- 				      &parent_lrugen->folios[gen][type][zone]);
+diff --git a/mm/page_owner.c b/mm/page_owner.c
+index 4c040a06f3..d249c2fc4c 100644
+--- a/mm/page_owner.c
++++ b/mm/page_owner.c
+@@ -575,9 +575,11 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
+ 	if (!memcg_data || PageTail(page))
+ 		goto out_unlock;
  
-+		if (!nr_pages)
-+			continue;
-+
-+		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
-+		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
-+
- 		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
- 		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
- 			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-@@ -4800,7 +4805,7 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
- 	child_lruvec = get_lruvec(memcg, nid);
- 	parent_lruvec = get_lruvec(parent, nid);
++	/* MEMCG_DATA_OBJEXTS is also set in a first tail page's _nr_pages */
+ 	if (memcg_data & MEMCG_DATA_OBJEXTS) {
+-		ret += scnprintf(kbuf + ret, count - ret,
+-				"Slab cache page\n");
++		if (PageSlab(page))
++			ret += scnprintf(kbuf + ret, count - ret,
++					"Slab cache page\n");
+ 		goto out_unlock;
+ 	}
  
--	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
-+	for (zid = 0; zid < MAX_NR_ZONES; zid++)
- 		for (type = 0; type < ANON_AND_FILE; type++)
- 			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
 
+---
+base-commit: c3d678a97d8033920cf1ce048dc5aea22c9c81ea
+change-id: 20261208-kpagecgroup-alloc-e5db6b5c2f8c
 
+Best regards,
 -- 
-Cheers,
-Harry / Hyeonggon
+Daejun Park <daejun7.park@samsung.com>
+
+
