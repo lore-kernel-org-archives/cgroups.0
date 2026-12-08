@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698713;
-	b=dZRCCiSy2Zu4MJHh8883V4LS4sCdk8+IJHb3VbQ57PIh7Kz/L+DWLgHSK0F5WbxSKwN/
-	 3FZ2E8p/TfhxN1x+kYNmnY/QLB3x+72e7aUCYPZbnprLIly0Phe2CdFnZaizPP2WW4L1b
-	 m+Rtyh1xuq0Epq7ynpR/u3/+vZ8s1FyU4OupszauNHXHIPp91JsKI+AQDWwxBkzFjXbqX
-	 ErjRky8QpP75lYXJaa4TTmkA6DI9/IT6XkXRbiVvqSk+4vMHEOqc3Upg1/Nj2JGgWEsEt
-	 rERAr+O3JZMUmGnJ7vsLc4NPl6Pk/w/rbmIfjQuJ6EVab8gR7F9laE6knunLaB+o1Ig==
+	t=1796698793;
+	b=BaHg0fIJGcqKtyzjpCexCTK3vVGoFLOcPT8D832DyHUNLwSCjlK74b9R2iLk2gq7s7b8
+	 V0SLPAijyd4bIq1oV0crjKa7n8YhZSzZd3wbLAJnaITL9ng7TlHlzlKLynmVjNSBqwA++
+	 qRFDw7ixspcFKP9K9HBi0xW4Lirtnv9l9/AxtNDgmmStBWnpzYpGy/Fi2vGK08qyrHdjW
+	 4Ktz+yrF/52IYANTwrOHij0n9I3ZSMdTLxbmO4cf7vP8oCd3Q5WnmC6lrVxWekyfTA1EK
+	 +bQ/n28VscMGRJ4HtjAZuzUkMlzfHJ6iM+RKM6xj6T/A/JK4nyFA7u7KtvK1WW9bXvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698793;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
 	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=AszqYacMO6SRN1Vl2yxHidp3n+Wn3oW+RIF7eL0a8K4=;
-	b=3KpBHhWAn5l5TvzoHjpwacPQ6pPwhWTRo2RAcV9N/3hdwyRMZOc3izrcgZdG30SQbhKK
-	 cdjOn9OoCKEhD6i/qaxYRhdBuayKKhEOSNfxsbCqXs7mhVFke+x8mY0qB2Hf3eCJ5pX6A
-	 lAenS2QWpP7lJwDxD2qeXv7LZJGcJrFSd+5/LnWYhspsgSlTleZKLysIWhSh2qwYe0WXV
-	 bt4Yb89W6Q5BRy6IoBf3nWzwIPmDxMYmSflZZoeASwRSRQn5+TOgbh7wLOvMOHMyQuNI5
-	 D+K0X0iyUraVUsYcy8Y/mqhgVytVhprLpU7un1TfCcuqjxOH/yAIlxG3JHr9t3KUyxw==
+	bh=3p/nsu5QKaLV9493dgL02zUC+6V4T2jkxJ2rKOJijwc=;
+	b=RmllNpvDzTgQfZLYx+Zd8kZk/1c0laSHlq8tNRBvjr6heebjJAVRIeeKD65FZ22GFDY5
+	 W1wDEoHcj0H5bbZwOIfUSjeauTwlHs0+yIxxQtfUVLZD/oi2AyKhqPt8E5MjulaKBqf5z
+	 98Vd9JcAgqTx54Yu6CJrng0+rnfzLp2pheaFw6FVSznO11JN4tS+d08nCZWzdsj7g28Cb
+	 GQU4oK4i/2SvMc2JhC5h2niLyC47JtSqn5tQ5h5Ykf7u6KI6kBTtkBhAYdWwnsmaHskEV
+	 glPOiM6Kj66libZYLOwwyeguLWuZl6KZepoAg/EeVFfcLOS8E7roMDnDRa+v9gwx6Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VnrQ9k75;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=umN1dSEB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283E4606A31D;
-	Tue,  8 Dec 2026 02:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A6A606A31D;
+	Tue,  8 Dec 2026 02:59:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VnrQ9k75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA3A1F0092B;
-	Tue,  8 Dec 2026 02:58:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=umN1dSEB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E641F00936;
+	Tue,  8 Dec 2026 02:59:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796698712;
-	bh=AszqYacMO6SRN1Vl2yxHidp3n+Wn3oW+RIF7eL0a8K4=;
+	d=linux-foundation.org; s=korg; t=1796698792;
+	bh=3p/nsu5QKaLV9493dgL02zUC+6V4T2jkxJ2rKOJijwc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VnrQ9k75g9atiM9c8+ArWgdHSYOFxk5hr+4xaFGolu22r4uJZoDCMmxO5qOKY/tk6
-	 wW4NlVUpT1fw4OQNwKY7vjU29QLwtpugrT9uGGnpKFC1wSPazy2wzryf0EO3E7Cb2H
-	 1htXNVpZUNfuO6WAYqje8ylVFV3tb2mGGB7HJyfo=
-Date: Mon, 7 Dec 2026 18:58:31 -0800
+	b=umN1dSEBjKC5CNDy0V3xUu5qoN9s8u7ejT2MQUkg8bpis1XEzZ8q0TvBowm8YZ9jj
+	 TsP/pgXm55qkc/+3SY+JK/ZGOH/etP/pZ3Sqmi8vISeGQTcSWmAgxRDMkYo9PksWZu
+	 4aTIB+PGATCvHTJN9JdSIKBMDZW54llT8yNDcqWc=
+Date: Mon, 7 Dec 2026 18:59:51 -0800
 From: Andrew Morton <akpm@linux-foundation.org>
-To: daejun7.park@samsung.com
-Cc: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>,
- David Hildenbrand <david@kernel.org>, Matthew Wilcox <willy@infradead.org>,
- Zi Yan <ziy@nvidia.com>, Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner
- <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
- Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: Harry Yoo <harry@kernel.org>, Kairui Song <kasong@tencent.com>, Barry
+ Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>,
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, Ryan
- Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song
- <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, Suren Baghdasaryan <surenb@google.com>, Brendan
- Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, Sashiko
- <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
- objcg
-Message-Id: <20261207185831.ec705da03a14188e0c416ced@linux-foundation.org>
-In-Reply-To: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
-References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ kernel-team@meta.com, linux-mm@kvack.org, cgroups@vger.kernel.org,
+ stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-Id: <20261207185951.a0ed404bf5ae3510967811c8@linux-foundation.org>
+In-Reply-To: <axdh31IhAVHrPvkS@fedora>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+	<axctWWujs0DKWQF4@thinkstation>
+	<axdh31IhAVHrPvkS@fedora>
 X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -73,36 +71,26 @@ Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 08 Dec 2026 10:11:09 +0900 Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org> wrote:
+On Tue, 8 Dec 2026 09:48:15 +0800 Baoquan He <baoquan.he@linux.dev> wrote:
 
-> From: Daejun Park <daejun7.park@samsung.com>
+> > Now Sashiko looks happy, good.
+> > 
+> > I'm bit less happy because I feel like I'm overcomplicating the fix to
+> > optimize things prematurely.
 > 
-> page_cgroup_ino() can see a free page as a folio and then load its
-> memcg_data after prep_compound_page() made it a first tail page. There
-> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
-> print_page_owner_memcg() can oops the same way.
-> 
-> A PageTail() recheck after the load misses a folio that is freed
-> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
-> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
-> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
-> page_owner tests the same bit to print "Slab cache page", so also
-> check PageSlab() there.
+> After fighting with Sashiko for a while, I personally feel that we should
+> not follow Sashiko's threats and suggestions completely. We need to find a
+> balance between maintainability, readability, and closing every gap to make
+> the code bulletproof in theory.
 
-Thanks.
+Please yes, it's advisory - don't make undesirable changes just to shut
+it up.
 
-Changelog is a bit painful, sorry.  "mm: fix /proc/kpagecgroup oops
-during large folio allocation" would be more typical.
+> Sometimes, when a scenario is very unlikely
+> to happen in practice but closing it would greatly increase code complexity,
+> we should have the courage to say no to Sashiko. Personal opinion.
 
-And let's lead with the important info:
-
-: Reading /proc/kpagecgroup can oops when a large folio is allocated at
-: the same time.  Reading the page_owner debugfs file can oops in the
-: same way.  Both need root.
-
-The mm/huge_memory.c hunk alters a comment which was added by
-mm-unstable's "mm/huge_memory: set memcg_data before a split page
-leaves the folio".  That's undesirable for a cc:stable patch, but I'm
-thinking we don't need cc:stable for this.
-
+Well.  "unlikely to happen in practice" isn't the threshold nowadays. 
+Another question is whether LLM-using bad actors who are using
+LLM-crafted code with 16 CPUs for an hour can hit it and cause trouble
+when they do so.
