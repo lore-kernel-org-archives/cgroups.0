@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729465;
-	b=P8gOi0CYtleuDX5s98U2fk9k1rT6oDINr9XCz1jJrVzWn2c5CaGG2efCgWcyz6UFVW0W
-	 U/9NZeTTZVzdCbSEfGZMqSiPwph+7AKY1wGUrXok0Suctq7J5HZ/l3gqEmWbtuemUIyMn
-	 A/gu5qz5UHt1ORkSA3rq3eKnUhfTnCWhCilFNk53+8XCQlYFEVR1rDum72nDmDSfs3EqQ
-	 e9SQvkUsWWRqgWyqRGO6qjpxDxaUcBIWJ+kvS2os2PqWs4G8ETviPe1ZB2f72gaJFuFS3
-	 m3wc5TmntPyjjA0NWITq1vF86DarcuCGlvNRGzXOl9yKLywOxqWlc8V7u5kPaQu7ktw==
+	t=1796731405;
+	b=u4rnNl45T9zEdpz21RTrjByOixGcAMuvPiLA4P7AKUpHH7jEG2qjWV6iIJTPMmnCDLRS
+	 zCDy03zgjVnr/epHtt1hpITTaNh9CgCMebWyZv1lC1h46nX/0b176jTKfO9jqV4YVdbmT
+	 ZC/V6fKU86he2snj/M8Q8Thw3wKzP5pzIq15E5knOIhm4/9JxK6qWqiuBOQ9dQFAidSoL
+	 jncAQLIK5nuXKKC0X5efovNu9/H6Fv4ulNrv6q4slFExVKKe/fV3/eTPa9pPYYULOrYu8
+	 AiBdttDXZ1TEKGVfqh9wuaT+PKkN2hXTksVx8xpJBIl6nCddDyAQC0Ue2BgnDdKEDTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731405;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Jq2ANukPi2/slJFqWMh/enuBM4+umofwmE1AtMxDllM=;
-	b=ojIbggz4xQRQg6AvV91Y5t7zGVv8B+AQPEzDFRRs6HYgb/sA41P1oE3seNxBoAY+oZ4n
-	 a2rdmin8VIWuylCMpy6DYJT+jPqHJin3pKObG9ZgA/1C7UKySICzqXJaHy8gbEc3EJAKL
-	 GvyTURKENlfn86EtVpcogm4flyxNg3YbVEq2MamuoxmVszUU31Y1ciOHSqKPbSOsPrDDd
-	 K/aX1eNRAFNTgXz0AzRzZBWc57V7N2F9FauMUjFvMc7Zf6uYUIJhOeWU/nzicXEPw5IFp
-	 fez63Viy3dVS4AX6b1CsrP8W2eJ0btubLUQgYhadTOGwPo2ITQ5rEO0dML8QI4cDNcg==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=2tCBeS0V/vwxuA11EJSxaI4dIklex/BZh5Btkf+q9sM=;
+	b=egSU196LLqUjv00Octk6VSAHoCzAywpRbbzTdBfRhr/de5AD58dfrq+6AuCeEdVqsxc5
+	 zFCOfGVSf177P4JGjquLHwPKITkcXEFWFypSIZnvEqrrwi9eE6BHq92fJh73I8Pn2CmmY
+	 fvtABgoC1llArNwyDF3bPKPUAeV6Pp3wdWSXoIHy5bPDm+U6Zdaa4uitNseYsa4TCRkAC
+	 S7Yn2Zak1izsZ4a0/QJ477z047Cl75IAiDP8E6WA/8r/HmNLIa/T2JxE0Q944qcv9VUuN
+	 0nzJLzdLcTEcqyrifKumPAfaAfHa7YpgBIdZr9rY8BFVXb6NMUOGJpmat8Pa7w7XByg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9CcAIIx;
-	arc=none smtp.remote-ip=95.215.58.242
-Received: from mta1.migadu.com (out-242.mta1.migadu.com [95.215.58.242])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7;
+	arc=none smtp.remote-ip=95.215.58.13
+Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB7E606A31D
-	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 11:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB7E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EAD606A32F
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 12:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55EAD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d9CcAIIx
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IbHQLKTxhXE3nsBeHenZb6+x6O5h+Jq5MgtbgLdGPXI=;
+DKIM-Signature: a=rsa-sha256; bh=oRpShfc2aFsoBYrz+FNmEUWfaS0PXJUJL3Sgj35FQ/I=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796729462; v=1; x=1797334262;
- b=d9CcAIIxFMFRXz7msrWbfNeX/dEJ/DNyM0Uq8owc3CZhgsGXs28vtbl+gLS9Pwqc1gkhDZXr
- XAVckXsNByOiNmwrYDNuYTGbPUBqn9lVc9q8RzfI/4H3VtBIMBjwRXQtNl1gh2Q2iElpELV+a9J
- IWFLcFVCMx8p1xwKHwyFSXMI=
+ t=1796731402; v=1; x=1797336202;
+ b=Y9N3pbS7nYRxG/3ReD1+BXYYyvKbKBLd6ZBVjWp+FPEtkUoWv3uWcNpYmvitipb6H8kI3TvK
+ Sfo06Z0lhY6d/TfcDbWBbA0AVMzX2CMaaZXlHkRxyllgfq+/3Cz92H2lrqk2ZH5DcxyhgnehMZ7
+ Rm8+ToH9jrV9oBt/s0PEpSTU=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d5dbcee076b1beb8;
-	Tue, 08 Dec 2026 11:31:02 +0000
-X-Mizu-Trace-ID: d5dbcee076b1beb8
+Received: by smtp.migadu.com with ESMTPS id fb53cfe7eba579ce;
+	Tue, 08 Dec 2026 12:03:22 +0000
+X-Mizu-Trace-ID: fb53cfe7eba579ce
 X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Waiman Long <longman@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH v8 14/14] cpuset: revive invalid local partitions like new ones
-Date: Tue,  8 Dec 2026 19:29:28 +0800
-Message-Id: <20261208112928.753766-15-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208112928.753766-1-ridong.chen@linux.dev>
-References: <20261208112928.753766-1-ridong.chen@linux.dev>
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Tue, 08 Dec 2026 07:03:08 -0500
+Subject: [PATCH v2] perf/core: Skip cgroup attach IPIs while
+ perf_sched_events is disabled
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -72,126 +60,104 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-feat-perf-cgroup-attach-ipi-v2-1-089bf143da09@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAPvxF2sC/33NQQ6CMBCF4auQWTuGKYjoynsYFk07wCQGmrY0G
+ MLdrSRuXf5v8b0NAnvhAPdiA89JgsxTDnUqwIx6GhjF5gZVqoZIldizjujY92gGPy8OdYzajCh
+ OULWqrq4XW9tbBVlwnntZD/3Z5R4lxNm/j7NE3/Xn0l83ERLqkhtbGcOtpcdLpmU9W07Q7fv+A
+ QxE2UTGAAAA
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>
+Cc: Tanushree Shah <tshah@linux.ibm.com>, Tejun Heo <tj@kernel.org>, 
+ cgroups@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-From: Ridong Chen <chenridong@xiaomi.com>
+The perf_event controller is implicitly enabled on cgroup v2, so moving
+tasks to another cgroup calls perf_cgroup_attach(). For every migrated
+thread, it calls task_function_call(), which sends a synchronous IPI to
+the CPU the thread last ran on, so that a CPU counting cgroup events
+switches to the new cgroup if the thread is running there.
 
-An invalid local partition with an empty cpuset.cpus.exclusive has to
-pass an exclusivity check to become valid again: its cpuset.cpus must
-not overlap with the cpuset.cpus or cpuset.cpus.exclusive of any
-sibling. Creating a new local partition has no such check.
-local_partition_enable() just takes the CPUs not used exclusively by
-its siblings, as computed by compute_excpus(), and fails only if none
-is left.
+Without cgroup events, no CPU tracks a cgroup and perf_cgroup_switch()
+returns right away, yet every thread still costs an IPI. Moving a
+process with hundreds of threads, such as an inference server, then
+takes milliseconds, all with cgroup_threadgroup_rwsem held for writing,
+which blocks fork() and exit() on the whole system.
 
-The check came with the CS_CPU_EXCLUSIVE flag, which used to be set on
-a partition root and required its cpuset.cpus not to overlap with any
-sibling, both when it was created and when it was revived. The flag was
-removed from v2 by commit 85ad3963de96 ("cgroup/cpuset: Remove
-CS_CPU_EXCLUSIVE handling code from v2"), so a new partition no longer
-has the check, but the revival path kept it.
+Return early when perf_sched_events is disabled. Per-task events, such
+as those of "perf stat -p", enable the key as well, so the IPIs are
+still sent while any of them exists. A cgroup event enables the key and
+waits for a grace period before it is installed. With a full barrier
+before the key check, the grace period orders the cgroup changes of the
+migrated tasks before the installation, so the event picks up the new
+cgroup of the task running on its CPU.
 
-So a partition invalidated by CPU hotplug can stay invalid after its
-CPUs come back, while the same configuration could be created anew.
-For example, A1 and A2 are siblings under the root cgroup. A1 is a
-root partition with cpuset.cpus 4-5, an empty cpuset.cpus.exclusive
-and a task in it, and A2 is a member with cpuset.cpus 6:
+Moving a process with sleeping threads between two cgroups 100 times,
+20 ms apart, while another process forks and reaps children in a loop,
+base and patched kernels alternating over 2 rounds of 3 runs, median of
+the 6 runs and range in parentheses. Each move also waits about 7 ms for
+a grace period to take cgroup_threadgroup_rwsem. Median time per move:
 
-  # echo 0 > /sys/devices/system/cpu/cpu4/online
-  # echo 0 > /sys/devices/system/cpu/cpu5/online
-  A1: root invalid, cpuset.cpus.exclusive.effective is empty
-  # echo 4 > A2/cpuset.cpus.exclusive
-  # echo 1 > /sys/devices/system/cpu/cpu4/online
-  # echo 1 > /sys/devices/system/cpu/cpu5/online
-  A1: root invalid (Cpu list in cpuset.cpus not exclusive)
+  threads        before (ms)       after (ms)   change
+        1      7.8 (7.3-7.9)    7.9 (7.8-7.9)      +1%
+       16      8.8 (8.6-9.1)    7.9 (7.8-7.9)     -11%
+      128   14.0 (13.7-14.7)    7.9 (7.8-8.0)     -44%
+      512   25.1 (24.5-26.1)   9.9 (9.8-10.0)     -61%
 
-A1 can't be revived, as its cpuset.cpus overlaps with the
-cpuset.cpus.exclusive of A2, though a new partition with the same
-cpuset.cpus would be created with CPU 5.
+99th percentile of fork() and waitpid() in the other process:
 
-The check is also done before the other checks, so it may report
-PERR_NOTEXCL while the partition can't be revived for another reason,
-e.g. PERR_NOCPUS.
+  threads        before (ms)      after (ms)   change
+        1      3.8 (3.5-5.3)   3.6 (3.5-3.7)      -5%
+       16      4.1 (3.8-5.0)   3.7 (3.6-3.8)     -11%
+      128     9.8 (9.5-10.1)   3.7 (3.6-3.8)     -63%
+      512   21.6 (20.8-22.7)   4.8 (4.7-4.9)     -78%
 
-Drop the exclusivity check, so that an invalid partition is revived
-with the same rule as a new one, with the CPUs not used exclusively by
-its siblings. In the example, A1 becomes a valid partition of CPU 5
-when the CPUs come back, and A2 keeps CPU 4.
-
-With no check left, remove is_user_xcpus_exclusive() and
-cpusets_are_exclusive(). PERR_NOTEXCL is no longer reported, but is
-kept as its string is part of the user interface.
-
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Acked-by: Tanushree Shah <tshah@linux.ibm.com>
 ---
- kernel/cgroup/cpuset.c | 45 ------------------------------------------
- 1 file changed, 45 deletions(-)
+V1 -> V2:
+- Note that per-task events enable perf_sched_events too (Tanushree Shah)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 0fb08ad3eb9b..92eb276c8e32 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -690,21 +690,6 @@ static inline bool xcpus_empty(struct cpuset *cs)
- 	       cpumask_empty(cs->exclusive_cpus);
- }
+v1: https://lore.kernel.org/r/20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev
+---
+ kernel/events/core.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index e870f12c3ad81..a5a9161bab31c 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -15617,6 +15617,17 @@ static void perf_cgroup_attach(struct cgroup_taskset *tset)
+ 	struct task_struct *task;
+ 	struct cgroup_subsys_state *css;
  
--/*
-- * cpusets_are_exclusive() - check if two cpusets are exclusive
-- *
-- * Return true if exclusive, false if not
-- */
--static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
--{
--	struct cpumask *xcpus1 = user_xcpus(cs1);
--	struct cpumask *xcpus2 = user_xcpus(cs2);
--
--	if (cpumask_intersects(xcpus1, xcpus2))
--		return false;
--	return true;
--}
--
- /**
-  * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
-  * @trial:	the trial cpuset to be checked
-@@ -2132,38 +2117,8 @@ static int __local_partition_update(struct cpuset *cs, struct cpumask *xcpus,
- 	return PERR_NONE;
++	/*
++	 * A cgroup event enables perf_sched_events and waits for a grace
++	 * period in account_event() before it is installed, so with the key
++	 * disabled no CPU tracks a cgroup yet. Order the cgroup changes of the
++	 * migrated tasks before the key check, pairing with that grace period,
++	 * so that the event picks up the new cgroup of the running task.
++	 */
++	smp_mb();
++	if (!static_branch_unlikely(&perf_sched_events))
++		return;
++
+ 	cgroup_taskset_for_each(task, css, tset)
+ 		task_function_call(task, __perf_cgroup_move, task);
  }
- 
--static bool is_user_xcpus_exclusive(struct cpuset *cs)
--{
--	struct cpuset *parent = parent_cs(cs);
--	struct cgroup_subsys_state *css;
--	struct cpuset *child;
--	bool exclusive = true;
--
--	rcu_read_lock();
--	cpuset_for_each_child(child, css, parent) {
--		if (child == cs)
--			continue;
--		if (!cpusets_are_exclusive(cs, child)) {
--			exclusive = false;
--			break;
--		}
--	}
--	rcu_read_unlock();
--	return exclusive;
--}
--
- static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
- {
--	/*
--	 * Reviving an invalid partition without cpuset.cpus.exclusive also
--	 * requires its cpuset.cpus not to overlap with any sibling.
--	 */
--	if (is_partition_invalid(cs) && cpumask_empty(cs->exclusive_cpus) &&
--	    is_partition_valid(parent_cs(cs)) && !is_user_xcpus_exclusive(cs)) {
--		WRITE_ONCE(cs->prs_err, PERR_NOTEXCL);
--		return PERR_NOTEXCL;
--	}
--
- 	compute_excpus(cs, tmp->new_cpus);
- 	return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
- }
+
+---
+base-commit: 5f22fb20497f4983094131f00a734362300d22d2
+change-id: 20261120-feat-perf-cgroup-attach-ipi-2824375d4d93
+
+Best regards,
 -- 
-2.34.1
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
