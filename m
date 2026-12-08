@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763507;
-	b=IsqJoW9heFUnPhbzDtt7zKkmhubl6HStGYgja6S0he99VT0nkxUC+oOygaHF1DkhCbY2
-	 T6c4EhuQsRJCSsOP2+1tyw7QwDFQLv27GY90yQ5Zldce9FkEaLTauHn4GVIa2CXNkZods
-	 qQQ3vjwoJV+26l9F3AYKbtaAWmONhmbmal7cEamj3hSKe4GR+T+l7UhMJXiqTAuinnCHn
-	 TH40z6NH/n2cJ7KlrtRf2DZ/7RalzloMBdWheOxzgVNd3Cd8Ci5cUBf31aUhhwV71KzGx
-	 zL9WlmyLXNxs8lm0FVZYppBDP4qulmhFuf4c6SmPXH5AbL+7cz07aTlONHTCHAXEjeg==
+	t=1796766213;
+	b=0Vs0tixOdvD3qQ5MWox3QONfSNwI/PkWc5FvYheQAsCrtVEux9EZwmmc0BJJn24vcuAb
+	 2rJVuqBNqM5aSJfN30g/o7jHn1toLdm5QyHXe5MejreXApnlme74Ny90WFmmWeqDzjjaV
+	 8M10z1ZDh/toyO5UsZMBiKbKdAKh2ZPikdo0USTaAr29Uto8XBEKj4ypKIOjcKlGp+RDc
+	 aD/ULefHsI7dvpK8r1FECWQ7yqcRE4NrdutsNuhZv2JgjlEWZrdxisFh90GOLqpEkXpoa
+	 RPOylogxJ7EESCmTUq10duLvlv62346u0ul+qJ1BMoFKDEiSjwRlMB0iIvcba+54nag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763507;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=7dqx5+4uWcHnRsGlgFRUOaj3I/ybYrFulIA6O1sEpok=;
-	b=CKkgN0Mz/EWFS6VMR1YNmARhrfviZpqfdm3/YALXnyf6eUJjZyiiEjhGoNM3PV5XfAsE
-	 wb3evI9i2bHteD+gSVlKg+zy7Ri8mrI2NKrHLaDGZ4AZoC3fGPocUTTnsIOsGLwzBysdt
-	 zxy3VCkw3j+WCSJGmv+NI63zdBSxGtMGnVTeLFFBq4DABgnBxFsc4NrbmWqcux3weBXvD
-	 7Kg0MenMKOT4lgSiobvOoQQMZlZO1dYlmgH9nZI+17ouxFn5/JuphO6/ZyDqJakkNqqt0
-	 OqYU+rXnZO500CzkXGeEDBG3K82pIMP2oX7V42MIOa+Kz0j74kRM/WusRxPoEFNZcSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766213;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=30ee55VJLSNMfs1cZ8X6PRTFBHIdbPXsofAuOiycLOM=;
+	b=HtKnlP3IYbNEEijWeoB3SSCNqby0dHZMTLPtSw7HcEZxWzcKhYQ9rVkKz1ZNIs5U4/IS
+	 Ds/ma8KAmSsfY5JGscusn7zShAIfidkhfwIvehQAHULAWzrpwivVxmjOr0ra/+d1aUSfV
+	 svaWMiU4t8/jKbGcu1tZ4AB+X/L+yfm/jfIPC6gfi1uJoUDVI9ScoBeIgDLHRfQgETnqM
+	 lNqkgyKDoEs5rkkicZ5n92ljKWA7qS54KSXnRipf+ntUbOEXSuERTey2K5/H1orsXNu50
+	 KQBr8NmEJUrACmxGLG/E8wfRrxLTlKU03EL7yslIVrH7boFnAvUPbj6R4T5f4jn09IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYivfhVb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr;
+	arc=none smtp.remote-ip=91.218.175.242
+Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2C3606A33B;
-	Tue,  8 Dec 2026 20:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382AD606A31D
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 21:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYivfhVb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2DB51F0092B;
-	Tue,  8 Dec 2026 20:58:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763506;
-	bh=7dqx5+4uWcHnRsGlgFRUOaj3I/ybYrFulIA6O1sEpok=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=nYivfhVbDUxCUHRkUtOGmsxum0XDsVwVnFRVWxR3LL5Ee1n7blDf6rJV5xJg8VzzM
-	 k9qxCTZ2tJOs0u4mMjfH9RRjNQbkTzzt0i7+6++BzLhLEOyDqXeVdmC1aBeKwVE6As
-	 RGAR+1cdQbqKJu6t0Y/OtzXWeIkQE89xRwFl1YKaFYTBzlDUR/GCbp1Q+RQcPqWgUb
-	 ytJ9PG+Bj5DOQMdPq4WfhWrjq82zgPUV1Vgv73DAsDl/I8dObW80WdGnIykb5JfQA6
-	 nJbRy+Y5hCjDpPmEa3zePb3361q4mLlThCVWNOFAI0kNqJtSKPtDrKFV2lvOqX5GLj
-	 UagcP1/N4eWhA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Kris Pan <kris.pan@intel.com>
-Cc: Kris Pan <kris.pan@intel.com>, Ingo Molnar <mingo@redhat.com>, Borislav
- Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H.
- Peter Anvin" <hpa@zytor.com>, Peter Zijlstra <peterz@infradead.org>,
- Frederic Weisbecker <frederic@kernel.org>, Tejun Heo <tj@kernel.org>,
- Waiman Long <longman@redhat.com>, Michal =?utf-8?Q?Koutn=C3=BD?=
- <mkoutny@suse.com>,
- x86@kernel.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- netdev@vger.kernel.org, Radu Rendec <radu@rendec.net>
-Subject: Re: [RFC PATCH 2/8] genirq: Track automatic vs. explicit affinity
- provenance
-In-Reply-To: <20261208064413.1613273-3-kris.pan@intel.com>
-References: <20261208064413.1613273-1-kris.pan@intel.com>
- <20261208064413.1613273-3-kris.pan@intel.com>
-Date: Tue, 08 Dec 2026 21:58:22 +0100
-Message-ID: <87v753ij69.ffs@fw13>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DbHlQUPr
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EWwZ/YrEg6DooP8R1za+SSYhv4xzzihiqWRNF574S14=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796766211; v=1; x=1797371011;
+ b=DbHlQUPr2p+WesPqeunA4yV0/tf01PhGoaBSXpMn/+q54xpDiKfUpMT9h0j2uzT4QRCfbw6h
+ WcqCdPfnmOvHBDZb0FZQ/sFOfbtWtGP4zD053U9AJs7UPaVE3o6PefDHEVYVpXmf0RKQe6QtUM2
+ fJsFT1wN7TjWweuVm4SnAdG4=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 39c9c5e70c31326f;
+	Tue, 08 Dec 2026 21:43:31 +0000
+X-Mizu-Trace-ID: 39c9c5e70c31326f
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 13:43:29 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 11/12] cgroup: don't hold cgroup_mutex for cgroup.kill
+Message-ID: <axh5roIsqZNBvXkO@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+ <20261204184041.1489976-12-shakeel.butt@linux.dev>
+ <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -65,258 +71,82 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9b1c11ee7065e9ad9d8b66fbad4019e9@kernel.org>
 
-On Tue, Dec 08 2026 at 14:44, Kris Pan wrote:
 
-This patch does too many things at once and is unreviewable. As I
-skimmed through it I give you a few comments and I have questions about
-the overall design or the lack of it.
+Thanks a lot Tejun for really awesome suggestions. One point below:
 
-> diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
-> index cd5689e383b00..55da84041d991 100644
-> --- a/kernel/irq/cpuhotplug.c
-> +++ b/kernel/irq/cpuhotplug.c
-> @@ -56,6 +56,9 @@ static bool migrate_one_irq(struct irq_desc *desc)
->  	struct irq_chip *chip = irq_data_get_irq_chip(d);
->  	bool maskchip = !irq_can_move_pcntxt(d) && !irqd_irq_masked(d);
->  	const struct cpumask *affinity;
-> +	bool was_auto = irq_affinity_is_auto(desc);
-> +	bool had_set = irqd_has_set(d, IRQD_AFFINITY_SET);
-> +	bool provenance = false;
->  	bool brokeaff = false;
->  	int err;
->  
-> @@ -122,6 +125,19 @@ static bool migrate_one_irq(struct irq_desc *desc)
->  		}
->  		affinity = cpu_online_mask;
->  		brokeaff = true;
-> +		/*
-> +		 * The kernel replaces the request with the online mask, so
-> +		 * the recorded mask is no longer the administrator's pin.
-> +		 * Record the placement as automatic, exactly like
-> +		 * irq_setup_affinity() does for a request which lost every
-> +		 * online target; otherwise a later isolation filter treats
-> +		 * the rewritten mask as an explicit request and can program
-> +		 * a runtime-isolated CPU while a housekeeping CPU is
-> +		 * online.
-> +		 */
-> +		irqd_clear(d, IRQD_AFFINITY_SET);
-> +		irq_affinity_set_auto(desc);
-> +		provenance = true;
->  	}
->  	/*
->  	 * Do not set the force argument of irq_do_set_affinity() as this
-> @@ -142,6 +158,11 @@ static bool migrate_one_irq(struct irq_desc *desc)
->  
->  		affinity = cpu_online_mask;
->  		brokeaff = true;
-> +		if (!provenance) {
-> +			irqd_clear(d, IRQD_AFFINITY_SET);
-> +			irq_affinity_set_auto(desc);
-> +			provenance = true;
-> +		}
->  
->  		err = irq_do_set_affinity(d, affinity, false);
->  	}
-> @@ -150,6 +171,12 @@ static bool migrate_one_irq(struct irq_desc *desc)
->  		pr_warn_ratelimited("IRQ%u: set affinity failed(%d).\n",
->  				    d->irq, err);
->  		brokeaff = false;
-> +		if (provenance) {
-> +			if (had_set)
-> +				irqd_set(d, IRQD_AFFINITY_SET);
-> +			if (!was_auto)
-> +				irq_affinity_clr_auto(desc);
-> +		}
+On Tue, Dec 08, 2026 at 08:14:03AM -1000, Tejun Heo wrote:
+> Hello,
+> 
+> On Fri, Dec 04, 2026 at 10:40:40AM -0800, Shakeel Butt wrote:
+> > cgroup_mutex kept the cgroup and its subtree stable, and blocked
+> > migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
+> > kill. Replace it:
+> 
+> I don't think we need to replace most of these. They were extra semantics
+> that we got out of holding cgroup_mutex. The only guarantee we need is that
+> every task which is in the subtree at the time of the kill gets killed.
+> When a task moving into or out of the subtree, whether through migration
+> or CLONE_INTO_CGROUP, races a kill, the order between the two can't be
+> strictly defined and either outcome is fine.
+> 
+> The same goes for a switch to threaded during a kill. A thread which joins
+> the cgroup afterwards is a task moving into the subtree, and it's fine if
+> its process gets killed. Refusing cgroup.kill on a cgroup which is already
+> threaded or below one is enough.
+> 
+> So, the races that need covering are forks and migrations within the
+> subtree. For migrations, can't we do something similar to what we do for
+> forks: detect any migration within the subtree and walk again if there was
+> one? Migration is a cold path after all. Something like:
+> 
+> 	/*
+> 	 * In struct cgroup. Changes whenever a task moves between two
+> 	 * css_sets which are both in the subtree.
+> 	 */
+> 	seqcount_spinlock_t subtree_migrate_seq;
+> 
+> 	/*
+> 	 * In cgroup_migrate_execute() and, for CLONE_INTO_CGROUP,
+> 	 * cgroup_post_fork(), under css_set_lock.
+> 	 */
+> 	for (i = 1; i <= min(src->level, dst->level); i++) {
+> 		if (src->ancestors[i] != dst->ancestors[i])
+> 			break;
+> 		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
+> 	}
+> 
+> 	/* cgroup_kill() */
+> 	do {
+> 		seq = read_seqcount_begin(&cgrp->subtree_migrate_seq);
+> 		/* walk the subtree */
+> 	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
+> 
+> All the signals then come from the writer, so cgroup_kills, the writer pid
+> and the forced SIGKILL decisions wouldn't be needed, and neither would the
+> EBUSY on the switch to threaded and CGRP_THREADED.
+> 
+> For forks, kill_seq had a single writer because of cgroup_mutex. Maybe add
+> a per-cgroup mutex which __cgroup_kill() holds while walking the cgroup's
+> tasks? Then, kill_seq can be the seqcount from the 02/12 thread and
+> nr_killing isn't needed.
 
-That's the best you could come up with?
+I want to avoid any mutex in this code path as I plan to expose this to BPF
+based oom-killer. I will see what I can do here.
 
-1) Clearing the IRQD_AFFINITY_SET bit is required for consistency
-   independent of this. So this want's to be split out into a standalone
-   patch.
-
-2) This whole provenance dance is tasteless hackery
-
-   I assume you want the flags cleared for irq_do_set_affinity(), but
-   you can simply expand that function with a 'mode' argument which
-   tells it what to do.
-
-   Then none of this nonsense is required and irq_do_set_affinity() can
-   update the flags on success.
-
-3) The extra state bit handling is even more tasteless
-
-   Interrupts can have the following affinity states:
-
-        - AUTO
-        - SET
-        - MANAGED
-
-   Which all are involved in this magic. So it's actually about three
-   bits which need to be looked at.
-
-   IRQD_AFFINITY_SET has no reason to exist in irq_data. There is a
-   single user in tree (arch/mips/bcm63xx/irq.c) which reads it for the
-   completely wrong reasons. That's trivial enough to fix. Nothing uses
-   the setter (the code which used to use both was removed years ago).
-   The rest is just debugfs output and that's irrelevant and no stable
-   ABI.
-
-   The managed bit has to stay there, but that's a setup only assignment.
-
-   So the obvious solution is to add a 'affinity_state' member to struct
-   irq_desc and store the state in it. Then all of this operates on a
-   single state storage which avoids the complete provenance hack
-   because irq_do_set_affinity() can operate on the provided mode for
-   selecting a CPU and then do:
-
-           desc->aff_state = new_state;
-   
-   _AFTER_ the affinity was updated successfully.
-
-> @@ -536,6 +537,14 @@ static int alloc_descs(unsigned int start, unsigned int cnt, int node,
->  		desc = alloc_desc(start + i, node, flags, mask, owner);
->  		if (!desc)
->  			goto err;
-> +		/*
-> +		 * A managed interrupt is placed by irq_create_affinity_masks()
-> +		 * (MSI or core affinity allocation, not only blk-mq) and does
-> +		 * not take part in the runtime isolation filter.  It must not
-> +		 * be reported as automatically placed.
-> +		 */
-> +		if (irqd_affinity_is_managed(&desc->irq_data))
-> +			irq_affinity_clr_auto(desc);
-
-It'd be too obvious to do it where the descriptor is initialized, right?
-
->  		irq_insert_desc(start + i, desc);
->  		irq_sysfs_add(start + i, desc);
->  		irq_add_debugfs_entry(start + i, desc);
-> diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-> index ec3ecb0e48cec..ae9eedf6f9664 100644
-> --- a/kernel/irq/manage.c
-> +++ b/kernel/irq/manage.c
-> @@ -452,6 +452,10 @@ int irq_update_affinity_desc(unsigned int irq, struct irq_affinity_desc *affinit
->  		}
->  
->  		cpumask_copy(desc->irq_common_data.affinity, &affinity->mask);
-> +		if (!affinity->is_managed)
-> +			irq_affinity_set_auto(desc);
-> +		else
-> +			irq_affinity_clr_auto(desc);
-
-Sigh.
-
->  		/* Restore the activation state */
->  		if (activated)
-> @@ -461,16 +465,58 @@ int irq_update_affinity_desc(unsigned int irq, struct irq_affinity_desc *affinit
->  	return -EINVAL;
->  }
->  
-> +enum irq_affinity_origin {
-> +	IRQ_AFFINITY_SET_AUTO,
-> +	IRQ_AFFINITY_RESTORE_AUTO,
-> +	IRQ_AFFINITY_CLEAR_AUTO,
-> +};
-> +
->  static int __irq_set_affinity(unsigned int irq, const struct cpumask *mask,
-> -			      bool force)
-> +			      bool force, enum irq_affinity_origin origin)
->  {
->  	struct irq_desc *desc = irq_to_desc(irq);
-> +	bool old_auto;
-> +	int ret;
->  
->  	if (!desc)
->  		return -EINVAL;
->  
->  	guard(raw_spinlock_irqsave)(&desc->lock);
-> -	return irq_set_affinity_locked(irq_desc_get_irq_data(desc), mask, force);
-> +	old_auto = irq_affinity_is_auto(desc);
-> +	switch (origin) {
-> +	case IRQ_AFFINITY_SET_AUTO:
-> +		/*
-> +		 * Managed interrupts never carry the automatic placement
-> +		 * bit: irq_update_affinity_desc() clears it when the
-> +		 * descriptor becomes managed, and a driver hint on an
-> +		 * MSI-X vector must not set it again.
-> +		 */
-> +		if (!irqd_affinity_is_managed(&desc->irq_data))
-> +			irq_affinity_set_auto(desc);
-> +		break;
-> +	case IRQ_AFFINITY_RESTORE_AUTO:
-> +		/*
-> +		 * Leave the provenance alone.  Restoring a recorded
-> +		 * automatic placement must not turn an explicit pin which
-> +		 * was set in the meantime back into automatic placement:
-> +		 * a /proc/irq/N/smp_affinity write stays authoritative
-> +		 * across a device reset.  The bit is already set when the
-> +		 * placement is still automatic, so there is nothing to do.
-> +		 */
-> +		break;
-> +	case IRQ_AFFINITY_CLEAR_AUTO:
-> +		irq_affinity_clr_auto(desc);
-> +		break;
-> +	}
-> +
-> +	ret = irq_set_affinity_locked(irq_desc_get_irq_data(desc), mask, force);
-> +	if (ret) {
-> +		if (old_auto)
-> +			irq_affinity_set_auto(desc);
-> +		else
-> +			irq_affinity_clr_auto(desc);
-> +	}
-
-More of the same....
-
-> +	return ret;
->  }
-  
-> +int irq_restore_affinity_auto(unsigned int irq, const struct cpumask *cpumask)
-> +{
-> +	return __irq_set_affinity(irq, cpumask, false,
-> +				  IRQ_AFFINITY_RESTORE_AUTO);
-> +}
-
-Unused function until the networking patch ... So why is this here?
-
-> @@ -628,7 +709,20 @@ int irq_setup_affinity(struct irq_desc *desc)
->  		if (cpumask_intersects(&mask, nodemask))
->  			cpumask_and(&mask, &mask, nodemask);
->  	}
-> -	return irq_do_set_affinity(&desc->irq_data, &mask, false);
-> +	/*
-> +	 * Read IRQD_AFFINITY_SET after the block above: it may have been
-> +	 * cleared because the requested targets are offline, in which case
-> +	 * this placement is automatic again.
-> +	 */
-> +	old_auto = irq_affinity_is_auto(desc);
-> +	set_auto = !irqd_has_set(&desc->irq_data, IRQD_AFFINITY_SET) &&
-> +		   !irqd_affinity_is_managed(&desc->irq_data);
-> +	if (set_auto)
-> +		irq_affinity_set_auto(desc);
-> +	ret = irq_do_set_affinity(&desc->irq_data, &mask, false);
-> +	if (ret && set_auto && !old_auto)
-> +		irq_affinity_clr_auto(desc);
-> +	return ret;
-
-And another instance of the same bit fiddling. At least at this point
-you should have started to think about whether your copy & pasta orgy is
-the right approach.
-
-The way how something like this is approached is to make an inventory of
-the existing mechanism and constrast it to the design goal. Then sit
-down and think how the code can be refactored to make this work.
-
-And this refactoring wants to be done in small, reviewable and easy to
-understand steps, which at the very end make it easy to integrate the
-new functionality. Bonus points when you manage it to make the code
-simpler and easier to understand.
-
-Just sprinkling random crap all over the place until it "works" by some
-definition of "works" is not cutting it.
-
-Thanks,
-
-        tglx
+> 
+> AFAICS, cgroup_post_fork() then only needs to test the kill_seq of the
+> parent's cgroup, for CLONE_INTO_CGROUP too. If the parent's cgroup was
+> walked before the fork sampled kill_seq, the fork fails on the pending
+> SIGKILL. If it's walked between the sample and the child being linked,
+> kill_seq changes. If it's walked after that, the kill is still running and
+> sees the link in subtree_migrate_seq. That would take out subtree_kill_seq
+> and nr_subtree_kills too.
+> 
+> Thanks.
+> 
+> --
+> tejun
