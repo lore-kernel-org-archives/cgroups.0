@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796761489;
-	b=n0MZQtHBBwvy9I2qUznSb39vpfPwgBU3khdvvvlV+HVIoUPD7FgKQ83QNzL13hVJNGza
-	 2VW4WVfzZw7x5YsM6OpHxXEad58UxY0MCNgYQDEydomwvHmFVjB7WR+SeHbyLQbo2HTFB
-	 BXHFT5pXhGY2C2/uoXP6eJ+m+irTxzdEmtuuAoLMTM5SjauB5lG7D0UhwniVs+WZUJkIp
-	 LVCKgH0WbTUiQLYaGPAvujZf2JYO8RRAshw1hTfRRUFVIngWgZL5loU04z9/nasLsQwh8
-	 rfef0m2dqQpO+M06gPB5NiyLdptR+VMJ3WdWXVCTfkm7tbhEliCjq6+3gJU701erz1Q==
+	b=PA2A5r20vFlbmfY1/uMmSirQ0gtEeDrO9H63jOvDyY2DoDkYjoLGyq9RwX0QKZMTvm9A
+	 xr0r9ReKxwFau4NNMgML20uzZ5kCrnHzt99Mu3BR7pA0R/fYKXfpdTIafOeXY4sQ3ZQh5
+	 NrhnMuzHsyJhe3MMJkitiDObvpnKppPxRtG5qQOqwCpizPZGXPoBgNA7fPFr962XF3+ug
+	 pvzMf2lST78APKaJLymK2nTQC6oi0s+PDSPLReLc9RnjiRrIQzZvIn+VTw+spp0EQ6dbY
+	 ZpV+7mWLnTv5sOsNuZIczmxANsXWfQxjEPgobP9o89u9kCbj6VuvjvYwz5v9ncZx3rg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796761489;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jDAdnW9W6NAR+kul9duaiRXtgYtHuxhsgWqF9bMA2p0=;
-	b=LJDtKAprBTzN8cHb1XhdngFJePsy/YARsDzwj66k/ayQK0kRBmHZ1XaBSj7gyBW/7Mvg
-	 6a4tV5GV0kL8TgpLnMjUR/4VkgX1PF+NH4u1cRZpPrBUs+KpAZkFE1S9AMEcO/+1TAfuz
-	 SvT+HQvmnkIZHJu3ogy8CWxrcGDmqBnY2F9LZ/gw8hJnXV7nDTI2ElGMD4/nhXn3A/wmI
-	 2SXCT3QZHUVim9liodur5tacUvgKGQ7j3gC4BobDmjWXq7HvMu8iVyhDUQ9YPkCmBRtYd
-	 e+zGdKWhVuTw4ZaTaDvoxJTgmkTfuDNyuMhea0QgG8ffclFVZXGdKMnwGPjXJrFKQaA==
+	bh=Dn3f9P2um6U5XyRVrFNqtssqROBv8F4tlfUbPXaqHK0=;
+	b=c4OucQ8dDtfxqyDmeY6Jhd1jFSKwNtH+OXavNcpZpgx+Zchlki0ORYOnFGEDyJ4EuSw7
+	 uR5LUNf/4DsJuE/B0UZtfAoFGtUj+4m6Tt82cd5x/lMc0spi9tXl/FPSI47RYGfB9nQrs
+	 /+PS8mteWuOGN2SugYTTxgWDcJd9nCHK1I7JKTvQs02udMbGu91bZ62TL2nSuN6V3WV5G
+	 B6wK9sTadxGfNySyZDsk4PzWXAUzd8TXNHeVpYtSoOnZAyuVaaAbzjX8VvmBjcWFAFKbz
+	 5Qv45Sr7UwojUa/NMm/BxmfedUdoQwo+Uqi5bkyKpE21MsBzfnV2jX4X21UVwK9UlNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRW0CVpe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzKmnk0w;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BDA606A682;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E85606A6B4;
 	Tue,  8 Dec 2026 20:24:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRW0CVpe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzKmnk0w
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796761489;
-	b=G8xiasQ7k30vSrzK+a7U78YCo9PDq6EsN1CL4Avjg7Tzh+1QEjwAHAX7LmWIVT/a910K
-	 9e9kcHqCJXjBqHWMYu/4zDL7ZL/bJkXUxYtdy71CJ9VaI4YjgJVPe4/DCgQ4M8jxgACtv
-	 NMnXm+eFVH7pNjL5C5u7pDc8MMghfWAKVMAAbZR6uMwqowX0DlVBUHFixs1PfiLF5dopB
-	 zXAuKd4yrHVrDoya5ks30AiYW5ESz6RAK6vltrnnPBxU5kth+oYgC8je+D9cqtcGDZ+yK
-	 qIAcWSPrRV6Sf/qJVnfGQsZhWIoc2wPCowQUAXlXLYdyLcsq7s4vvc5Rf4n8cGJHjXA==
+	b=lF9uEfM9dwgzydSRBFvv8SJ/yz5EwC2ZcYlOVziT35Xi7bWtss4bXAF0xAqgYlYvu59E
+	 WT0U3OdrSa+Q+uqrwqRpGWELXSQcxeaYkKO/Zybfv0QDlifSs5y+KnTxnxUaMI8C/h/1t
+	 NAtEmg8c4FnGF8bSo0Bu+CwSrWZBKhX8VgXvOWAz3hMnnGkWzjkIkaxksBo9BG5OyBxhp
+	 Hi0CsBh+jAZ2FcGa00WpeGP8Vg5Dre9TuyaRSd8YLjklAU1TrRqtPrJ8qsKcnIPIUoPFn
+	 CoqOlQWZV5p5tXZOMCgO+JoRvXwfnD8ricrcArIwVM7uWijJiRtjTDJnUIzF+OfUFtQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796761489;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jDAdnW9W6NAR+kul9duaiRXtgYtHuxhsgWqF9bMA2p0=;
-	b=fVveSiCdRAJpAFQv2r18eRy58LZI1ZAUsu3V4Niw2ZyWDBXTq5uy7w4Mh3yAcVUx2RJ1
-	 GWucRqoMH8qSz10AJkPdKdVHevdCcRMnpVqNjB21uuCFR2D9q417kr+XwCTlWQC5rK48G
-	 9OcxnJux7XwHSKeaaXbBZZeq4h9UbbmMzoVbO/UqNdNiOAAzt4aSyP8UgwGbdqNUf7wkk
-	 7oOpJUhEbbpQycnMDXKT8Oh3cjPPq+Yl3TN9rVboQiGPh83e9gkWQdzKRQoE4Xx1lpj6X
-	 P8SAWgIrqkZ1WfuD2o9TFzcdkhQgY7NnNAQn8+lEYrTqHI5OhtTMKnCHcnUqVlM0j5Q==
+	bh=Dn3f9P2um6U5XyRVrFNqtssqROBv8F4tlfUbPXaqHK0=;
+	b=MA9L+uoYh73qeMOp7cw+ZUzFDwm84KuDhEAOvv2yC9PVxs3aR5L4PBoSid2SkFMcHQtU
+	 5ePNyPnOwY9NzxHbXQJo9wZjciUC5QG8KfhUF3MyYB0lca221CR8RZ6/GWY6zXE2FzoOc
+	 IKnfN96UWYC+MBjfyvDfDJ1UpmBcdjvOXwex43D0jGH7oTFvb3ZDEgQTukeuF/XJv2Mte
+	 Q4CfcEUA2s4jV/oBgSUzXFYdlkz5AHs+xZ0GN4UsnWbrdadQyy1q5EVgLQ2kU7zUoHhHB
+	 JKn6xz+XdqvbqBdQC49mj9a+Jv+52MCSUn8xTOqkVmPmVIM3jd5/XAxlkmyEn0WMeMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D64E71F00A15;
-	Tue,  8 Dec 2026 20:24:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D50FC1F00A24;
+	Tue,  8 Dec 2026 20:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796761489;
-	bh=jDAdnW9W6NAR+kul9duaiRXtgYtHuxhsgWqF9bMA2p0=;
+	bh=Dn3f9P2um6U5XyRVrFNqtssqROBv8F4tlfUbPXaqHK0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fRW0CVpeqRtd/nrFtxDBj8mmEMo+W6wcfnvUUEi6ks8oGiulMeEAoEfJ9cV3zMd4v
-	 /oMBmQTdWR3feytzt9wg2/B/DMFC2u6ZaR9rql3V+O7Bri8YusYCy+JFf3EROjRgFB
-	 MdRBS3qIM8mQ2EzE6/h/vENeOmQrE7VPdQfm3ky8nkCu00MZEBaSxbi7JlF0ovtfgI
-	 Thh10ye97kBju2CF6KD6eQM7FLlKa/8XM/ANQtGT2nCPTOCeP0HZtLSUvfCmV5WBk0
-	 BRBy7gZG9wyCP3NgSBN1WD9IUfujMvNqsLffhP2b4ip34P1IIIb7Eb8/uV3Mk+H2JB
-	 MImG+MiCXI25w==
+	b=OzKmnk0wnF5tJ0bx/ylbmHz7STeRbVHmNuZgxjfUp+GpJK/ETpVfLpl2LBLFMmHd6
+	 KvvIHiXSuIwVggmweI3b6qepgB2Nu+WYZDWF3/bNBLbZ4Igmg/HqF1kKUwrhlyw48C
+	 PUXwvaGv/8B6qw+E7cZywQh4Acn7oD+kBBmwaI23OPmkEyupGC9B4Vs5T6DUTkkovy
+	 czTicOaKmZXlxEtsHYgs3xmQ9wIHTm4oCLoQ/IYXyoFhD3+iDDliZcsdPTEOorlZOY
+	 5Vq4zMmCApX5xBNRZ+nETWiUUH7vam8wF7DXwXAEEdgKbHQG5Gd9NN4mLe6XdheYW7
+	 jXNuDzLe7p5lA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 40CB651573;
+	by lkml.kernel.org (Postfix) with ESMTP id 9B3805157A;
 	Tue,  8 Dec 2026 20:24:40 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 04:24:41 +0800
-Subject: [PATCH v9 11/19] mm/mglru, smaps: convert to LRU refs based
+Date: Wed, 09 Dec 2026 04:24:43 +0800
+Subject: [PATCH v9 13/19] mm/khugepaged: convert to LRU refs based
  operations for MGLRU
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mglru-fg-v9-11-9a20fce0c70d@tencent.com>
+Message-Id: <20261209-mglru-fg-v9-13-9a20fce0c70d@tencent.com>
 References: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 In-Reply-To: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 To: linux-mm@kvack.org
@@ -118,11 +118,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=4214;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=1413;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=BSaVOcyfx9+TCk5iiUz/DOmtt5MWELs9CTjhkB5tb9w=;
- b=/VIWWys8AMTcB8tohxxMuiZkbW74dvkSUHTDBi5zFqPxD1801xAHWeBuEE5smMF91Yn1X/dvZ
- KGc1OGW3eqaC/DnFNtn18k81htwY5h+fgP0+33ES0r23dmCO0dIkyDA
+ bh=cQAcnNasFU01mvUvCF9GvuMPL667mUAjek+BDTy8wbQ=;
+ b=Xp4aI2wT2eIhd9D4E3F/gfUEuOKlT7VkQI0S2JoY0lk+gD0FWQFZy+QeYcN5jNR8BcHaYyoex
+ 23KTh+ElNvFBQtiLuxxZsiLtcul8v2AnPlSLZ0b+FQGfd/OStnmlh5c
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -133,119 +133,37 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-PG_referenced is only the lowest bit of the folio LRU refs count
-(LRU_REFS_FLAGS) now, and MGLRU never kept it stable: promotion used to
-clear it, and now it toggles as the count grows. But with the LRU
-referenced count as a stable API now, we can use two helpers to provide
-in-kernel users a stable and sane reading of the referenced status of
-an LRU managed folio.
+For MGLRU, PG_referenced is only the lowest bit of the folio LRU refs
+count, so folios with nonzero even refs no longer have the bit set.
+folio_pte_referenced() testing the raw bit misses hot folios at
+refs 2, 4 or 6, under-counting the referenced folios of a candidate range
+and aborting otherwise good collapses with SCAN_LACK_REFERENCED_PAGE.
 
-Add folio_test_lru_refs() and folio_clear_lru_refs(), which cover the
-PG_young page-idle hint and use the refs count when MGLRU is enabled and
-PG_referenced otherwise, and switch the smaps paths over to them.
+Test the refs count directly when MGLRU is enabled, mirroring the
+smaps conversion with folio_test_lru_refs(), which also covers PG_young.
+The classical LRU keeps the plain bit test.
 
-Convert smaps as the first user of them. MGLRU now reports every folio
-with a nonzero count, so the reading no longer flickers and clearing no
-longer results in an ambiguous status.
-
-The classical LRU case is unchanged, and its internals keep using the
-raw PG_referenced helpers.
-
+Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- fs/proc/task_mmu.c        |  8 +++-----
- include/linux/mm_inline.h | 35 +++++++++++++++++++++++++++++++++++
- 2 files changed, 38 insertions(+), 5 deletions(-)
+ mm/khugepaged.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 4de6814b984f..1a3e04c4fd78 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -890,7 +890,7 @@ static void smaps_account(struct mem_size_stats *mss, struct page *page,
- 
- 	mss->resident += size;
- 	/* Accumulate the size in pages that have been accessed. */
--	if (young || folio_test_young(folio) || folio_test_referenced(folio))
-+	if (young || folio_test_lru_refs(folio))
- 		mss->referenced += size;
- 
- 	/*
-@@ -1693,8 +1693,7 @@ static int clear_refs_pte_range(pmd_t *pmd, unsigned long addr,
- 
- 		/* Clear accessed and referenced bits. */
- 		pmdp_test_and_clear_young(vma, addr, pmd);
--		folio_test_clear_young(folio);
--		folio_clear_referenced(folio);
-+		folio_clear_lru_refs(folio);
- out:
- 		spin_unlock(ptl);
- 		return 0;
-@@ -1722,8 +1721,7 @@ static int clear_refs_pte_range(pmd_t *pmd, unsigned long addr,
- 
- 		/* Clear accessed and referenced bits. */
- 		ptep_test_and_clear_young(vma, addr, pte);
--		folio_test_clear_young(folio);
--		folio_clear_referenced(folio);
-+		folio_clear_lru_refs(folio);
- 	}
- 	pte_unmap_unlock(pte - 1, ptl);
- 	cond_resched();
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 7e3241e6cf74..f63999662f77 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -9,6 +9,7 @@
- #include <linux/string.h>
- #include <linux/userfaultfd_k.h>
- #include <linux/leafops.h>
-+#include <linux/page_idle.h>
- 
- /**
-  * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
-@@ -519,6 +520,40 @@ static inline void folio_inc_lru_refs_fast(struct folio *folio)
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- }
- 
-+/**
-+ * folio_test_lru_refs - Test if an LRU managed folio has been referenced.
-+ * @folio: The folio to test.
-+ *
-+ * Returns true if the MGLRU refs count is nonzero, or PG_referenced is set,
-+ * which is also correct for the non-MGLRU case, or if PG_young is set. Kept
-+ * as a separate helper, to avoid splattering the lru_gen_enabled() static key.
-+ */
-+static inline bool folio_test_lru_refs(const struct folio *folio)
-+{
-+	if (folio_test_young(folio))
-+		return true;
-+	if (lru_gen_enabled())
-+		return folio_lru_refs(folio) > 0;
-+	return folio_test_referenced(folio);
-+}
-+
-+/**
-+ * folio_clear_lru_refs - Clear the referenced state of an LRU managed folio.
-+ * @folio: The folio to clear.
-+ *
-+ * Reset the MGLRU refs count to zero, or clear PG_referenced, leaving
-+ * PG_workingset alone for the non-MGLRU case, and clear PG_young. Kept as a
-+ * separate helper just like folio_test_lru_refs().
-+ */
-+static inline void folio_clear_lru_refs(struct folio *folio)
-+{
-+	folio_test_clear_young(folio);
-+	if (lru_gen_enabled())
-+		folio_set_lru_refs(folio, 0);
-+	else
-+		folio_clear_referenced(folio);
-+}
-+
- static __always_inline
- void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index c27c967d3b66..9fdbf2f148e2 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -579,7 +579,7 @@ static bool folio_pte_referenced(struct folio *folio,
+ 		struct vm_area_struct *vma, unsigned long addr, pte_t pteval)
  {
+ 	/* The folio was referenced previously ... */
+-	if (folio_test_young(folio) || folio_test_referenced(folio))
++	if (folio_test_lru_refs(folio))
+ 		return true;
+ 	/* ... or the PTE mapping was recently used */
+ 	return pte_young(pteval) || mmu_notifier_test_young(vma->vm_mm, addr);
 
 -- 
 2.56.1
