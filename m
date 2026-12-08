@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796757941;
-	b=Q1Uk8SrEfLarl+NWpnH2t0imJAcRmhndewE7ierwEALuJAfygTDKs8s3XqeYU3IoVBui
-	 7yw+uDCaNRZD+S58Pc5MR2qlOqWJXp9Y7TuuuWius0Gkut44QD+YnkIpiM0rRrtMRe4kB
-	 +Q/V8XZ4Ic+Ug0VbHVDYXDqM101nN37wImy55NbFPUb9875jBOIODYcYOxfmnBsy3yVDK
-	 3sZAhiYKqqYFFg/DS1kk4GGw3Hgcz0SAF6e0rHWUpkETLBNgoP/DbOLhM5MsuQBxTQUz1
-	 zeiGEtrBV03XWNRuSKSKBN/gAzWNPOrrxf96btXDywNDXyaQ7sYMyNGRZPdp2z5NTNw==
+	t=1796757939;
+	b=VK6axtLSR+0wI8sdP4/55pAjTxWUJbm2q9ac6vKkyCzMDlZud354rf2fbjbSNkGptRYj
+	 EAhyUyaS72nhUMNblqRsZh1RyBJow1oUqUCXjop//jFajDD1xSghJNt30DAOGTEWeQF4S
+	 NdxIC/1jq5egyDbYa/hfUlv967z2nOYedVm5F3KamBMRaOLs+iqmfmqcvHz2hod+JX7co
+	 pVIM/rmKLp0r5657HfDl6Z++HUmAXzNsTTw6KgluCVBRJMBIgxRLAt1j0RMNwlwcXuRsO
+	 1sc//dT8aKqJUYENKSuucFlqN4SrbrEySyK8WB9v15c15T7DdzZ48noAC4VK3cbd3fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757939;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
-	b=u9hVjLZgiR8cOFU1iwhE0zximm3YGvwwxoSTKjQPCA+tSiQRolxAccS9jCO1QsBpJiNh
-	 5t5sekrOtDQdnJ9a43rtvjnqKF6kc1psFBX2G6+/Uj5bjgT/oBqFaOG0S/CmlPRu7z9/6
-	 ydpeejBQxyc9MSMY892JCU21ICNJI2ZnrXZrehpva1C+hskQ0gUf8XUaEgkOAAuyb0iKp
-	 dzTTRoYGZ7nPeRsyZBhmKnza2xMJeHKff8KrTeU13c1523N/U0QuBE8f1yT8crZLwJ2DI
-	 GFVvkX4iPpWT/iRu4vWNp6izvUyuo6rxBprrRO+X+yrg3JthGOh8c7yWtTez8K/QZ5g==
+	bh=fdui6zRmAJWO3vaidImFq0u+HZYuFU7/rlDgm1kFZ+U=;
+	b=lA1NJuRYALLLBJ8MQ5GnUdEK/erxFLs5EXL9a9H6I3thAVqY5Llkn1zWA6MOzGl6Uy4p
+	 suFs3/Fp5KCyXLPHpz4CRcO5Sbprv5HXZjOX8fkUT9L9irorjsjVuIUSILzt1hQWTPEWy
+	 7pC4PiWqDr9haN0OmLLu5MbZX3Rf6KIkXatI9E0wkfpxdlK23d4kwij5h2q9ZJEG1szD3
+	 4CBNVAxQOzwHBP/puFkSdy3TCsB8WNIkbcXa5R6T2FH298n+/ddpwH+5USoORklrrLy4l
+	 iBE6QhXWtovqRMVOYTvlD9N9xj1I3k3Gp26fvtxELlccFYlcFXcRF0gF62a0h/3rJYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPaOmKk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQhF9S2s;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C71260A2607;
-	Tue,  8 Dec 2026 19:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805CC606A684;
+	Tue,  8 Dec 2026 19:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPaOmKk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQhF9S2s
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796757941;
-	b=TtoKEfddt2DHIcImU6n/zSU5cyLNrc1xKp7cTAYfzOu1q9qXW8GKif4dIKPKAbCDscce
-	 XZuIgM5BKqE+fpVwu8ms36pBv56bzaaGzuRmUJBROLK3X2sVgVw+qq1voI9jnMKARKVVI
-	 xR/WdGNvwMJRnmhay/b/S14uQoaG8UbY/+TjtuDq0/S4xzrSXhcNDNVt8ty0YiqCNOOPH
-	 PUfA2oBLvWGTFkPqYfniU06B+z9YKxMPTgJQtU4PXaZyWkdO3IQu9pCI7Q2FeOXIgQfUy
-	 1bjmNJrJDEpNFw9/nfT5arhUzZl5iWxnAyXhlMv+avObufdJ2vPNOfskrIXInSpPsJw==
+	t=1796757939;
+	b=Ei6jxdhDmQYzJF2w0C/94mE0mfSmZxBYye2JAzJTwh9Isd8cs8V8cOCcwLBuhLVWgN4q
+	 ZvNPf6vzjPLfzCpXaqkxbhbmJxTIjZNEDGFIfqiEwxDeQZGlp4EMlYsmyh6CMGz18B0lF
+	 QoSIYcKLPQhBRlzefB/5pOeranPQygu4Ct4wUUFLPqD3JDWuaPU7tNjrSwrWdX590TJBC
+	 4steH4dm1lgGqw3alZZwoRLhrNtDiGLV5RTFmIHhgTNx9qbcx3YKPZlTFh9zFlV+MjuYZ
+	 x8C4UCX71qC2rlu6d6hbDyf3mTRW6jyqmTIJS262kLpV0xOdr48FDzwjmU7MtV74fng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796757941;
+	c=relaxed/relaxed; t=1796757939;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
-	b=zuFrmiKMevVBfU1TXNNeHWLyQA6inmAUjZxIJuSl1xW3yiY1OXm+xtjmf4ZEYR3f3eO2
-	 4QBTXS5R1gbfV1rBNZ2RiUgiiM0d8yo6jmMTtghvg0c0tSbO54O/g338uFQ8iYbsoBrk1
-	 +sQE18ECUh0I5Cy1d0FlK80iroktybzx2I/ctGRutJYTjs1PZn6mtrnXN7qnNj6nkTo5l
-	 p4v4KMAp/FhL9KhekG7nqxjJpZxulOMr73THLV1F27oDn8JbHyoN5F7d/GBA9irvONYYw
-	 46jm45DHouNzh0+WTu31uMVIOak1IV8cjImkJgeFlRQfcyrDJ+JD1T1rHWkBv3yWe1Q==
+	bh=fdui6zRmAJWO3vaidImFq0u+HZYuFU7/rlDgm1kFZ+U=;
+	b=xF/ZoSWzPa9l6uOLvyTM2F2OlN2ebTXfptbdxRWvC36zXW50nHyefUSLmK86IANFIuUO
+	 Q0ZGV9dIC+4+UYDXjbPvJ0AeuCXMSom3kL242dpEM7ZdvZXqLx9gYcxYZUHqDnndFPh04
+	 FnEaYymABQgPJfKKhPmosOsCbxbRi7ou9zpY4qxLOQtzPMiUY3+MpVfSdYvriZFUrR8f5
+	 jiovv1UZDwholTwvME3bf6jihbISEw7p/MXHM0aVfxsU2W0r4JA/t4fKu+8vWXXucMAml
+	 uQpmzoKSzriRdjvJV/NoV4pF+HH+1uCEdUU1mypyM4C6UDtMyN7S3tYzNPFsqKRqvzQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 18B5F1F00A1A;
-	Tue,  8 Dec 2026 19:25:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757941;
-	bh=jK8mbSDF0OjLsLtkbVwGwdK9SvYXj82Z6D2PngS9r5c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jZPaOmKkI3am8ZcYLMbNBNu3twdTgF4UF9agaAuqpgkq4fZ0xvKU0YJmHRaVNLuxT
-	 4V4YGnm1W2nEzGPF4EX7Ba2LEylfE9OdwKv/MlVswQTePaFNIQCpKMno37AFevNFTm
-	 La4aULYm5Vr8UPo2+inFCttSmSf4kTkmQi87kf8jaRUBGJ79T/EM5N80nG2VBrenyd
-	 Scq+qUcgnbbCzpUJ3S9SN59AzD5Zb+rGEre+pcmNtSW80/u/vFj2c8itsmSpg14Z5w
-	 oYaoC175ewW8Px6W3RkUwXydNbAMrso98uyC8G09C/enT+rHk/m5CsDmHkLu6b4AK6
-	 Jt3y4/15ONXmQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F093551515;
+	by smtp.kernel.org (Postfix) with ESMTPS id 270AB1F00936;
 	Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757939;
+	bh=fdui6zRmAJWO3vaidImFq0u+HZYuFU7/rlDgm1kFZ+U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BQhF9S2sRoxLitZiaaJHyRxUTH04a+M2vhp3YWZ6uJhvPiLyw9xExAIwQa9kzx1Yf
+	 0iPGcekPOj0H2Y4b8SZcIqI5g6wqLjsQrve9CwXjD3F43J64DXpARDfW/xLFVoDaVF
+	 DgKpF+HBvaA8jkKNSqur1bIKAMydSF21buIPTCOA+FjQrjL1V8N63Kf0mxvVpqRYyE
+	 85KTB2i0oeAVy/a08m7w41MnBaBkmjN1+4nHOGqTxy4oLGtg+sNYuv6XrtdQ9XfPV6
+	 bnp2gC4+WGX8FKHq+a4wquXUp8+Gub1VhBsaHM4WjZ7QrgDwPZKh/uxYYhtY13sQw1
+	 EN2NwSwNI5SEQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A8270514F9;
+	Tue,  8 Dec 2026 19:25:35 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 03:25:25 +0800
-Subject: [PATCH RFC 8/9] mm/workingset: drop the memcg ID and node ID from
- shadow entries
+Date: Wed, 09 Dec 2026 03:25:18 +0800
+Subject: [PATCH RFC 1/9] mm/memcontrol: introduce objcg map
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-objcg-map-v1-8-a896dc7ca970@tencent.com>
+Message-Id: <20261209-b4-objcg-map-v1-1-a896dc7ca970@tencent.com>
 References: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 In-Reply-To: <20261209-b4-objcg-map-v1-0-a896dc7ca970@tencent.com>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
@@ -104,11 +103,11 @@ Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
  linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
  Michal Hocko <mhocko@suse.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=22817;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796757933; l=25069;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=K3HSWX1Gj0W81djsm3I7vWn8Sak1cM6SKzDzj/qT5So=;
- b=chsB4pCgR5tctpqselS89DIgDu47XZ6LnU6R7Psj1/6zVqUB86HNmAO/S75XF3WB7tG7G5nzs
- BG/m3RiiSYyCnuh1lWLnwlescttNxGmLPP2Aq+lgYSMCYXjA2hIA9AM
+ bh=CCa3+f5wx1GpJYK9dw9Yv+c6d7W5IApcN11pp/akAA0=;
+ b=TvO9Zbf8zUmbwwMiCf9qdYGbK+lIzkF0Jq5gYnn8FtUtgp/AynGdIeCT6viNuqAVXq9jqgRkR
+ 2/W8HKpVEalCLIbDWyZbiFQ0aStcV4Efv13dUpdFOLap7a0a9vJ46FN
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -119,602 +118,726 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-The xa_node objcg_map and the cluster owner_map/shadow_map now record the
-eviction obj_cgroup, so the packed memcg ID and node ID are redundant.
-Resolve the lruvec with obj_cgroup_lruvec() and pass struct
-workingset_shadow around instead of a bare value.
+Introduce a compact per-container ownership map (struct objcg_map) for
+fixed-size slot containers (64-slot XArray nodes and 512-slot swap
+clusters) to associate each slot with a pinned struct obj_cgroup without
+packing a private memcg ID into every slot.
 
-Reserve one always-set value bit so a packed shadow can never equal
-xa_mk_value(0), which the swap table reserves for an empty placeholder.
-Timestamps widen to 61 bits (file) and 56 bits (anon) on 64-bit with
-memcg enabled, so bucket_order coarsening goes away; without memcg only
-NODES_SHIFT is packed.  A shadow stored directly in xa_head has no node to
-hold an owner and stays unattributable for now.
+A container embeds a zero-initialized tagged __rcu pointer forming a
+chain. Each entry is in one of four states:
+
+- Empty (NULL): no records, zero allocation. Can only appear as an empty
+  map or the tail terminator of a chain.
+- Default node: an inline tagged obj_cgroup pointer covering all unset
+  slots with zero allocation. Can only sit at the tail of a chain, and
+  clearing all overrides collapses the map back to it automatically.
+- Chain node: a bitmap node holding one obj_cgroup reference and a
+  per-slot bitmap (fitting in kmalloc-96 for 512-slot swap clusters) for
+  each owning memcg. Empty nodes are detached and RCU-freed on clear.
+- Array: can only sit alone at the head, replacing the entire chain. When
+  too many memcgs share a container (max(8, nbits / 32) chain nodes),
+  convert the chain into a flat pointer array on a best-effort basis
+  without tapping memory reserves to avoid O(N) lookups and memory bloat,
+  keeping any default owner tagged in arr->next and falling back to a
+  chain node on allocation failure. Auto-freed when its last override is
+  cleared, collapsing back to the default or NULL.
+
+The tail terminator naturally supports two usage modes:
+
+- Sparse mode (NULL tail, no objcg_map_set_default() call): only set
+  slots have an owner, unset slots return NULL, and objcg_map_clear()
+  returns the previous owner once and NULL thereafter (e.g. swap
+  clusters, which need per-slot presence).
+- Default-owner mode (seeded via objcg_map_set_default()): unset slots
+  inherit the default with zero allocation, only differing slots allocate
+  overrides, and objcg_map_clear() returns NULL for default slots (e.g.
+  XArray nodes, which track occupancy externally and call
+  objcg_map_destroy() once empty).
+
+We rely on callers to clear any previous owner before recording a new one,
+so setting or clearing a contiguous slot range stays simple and fast
+without resolving cross-node conflicts. And this convention fits very
+well with all current planned users.
+
+Writers hold the container spinlock, and readers run under the container
+spinlock or RCU. objcg_map_clear() and lockless RCU lookups return an
+unpinned pointer valid only for inspection under RCU.
 
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/pagemap.h |   2 +-
- mm/filemap.c            |  44 ++++++++----
- mm/internal.h           |  19 ++++-
- mm/swap_state.c         |   2 +-
- mm/swap_table.h         |  12 +++-
- mm/workingset.c         | 188 +++++++++++++++++++++++-------------------------
- 6 files changed, 146 insertions(+), 121 deletions(-)
+ MAINTAINERS                |   2 +
+ include/linux/memcontrol.h |  10 +-
+ include/linux/objcg_map.h  | 238 +++++++++++++++++++++++++++++
+ mm/Makefile                |   2 +-
+ mm/objcg_map.c             | 362 +++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 611 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 6d790558cb01..a949cb86b03a 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -1355,7 +1355,7 @@ loff_t mapping_seek_hole_data(struct address_space *, loff_t start, loff_t end,
- 
- /* Must be non-static for BPF error injection */
- int __filemap_add_folio(struct address_space *mapping, struct folio *folio,
--		pgoff_t index, gfp_t gfp, void **shadowp);
-+		pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp);
- 
- bool filemap_range_has_writeback(struct address_space *mapping,
- 				 loff_t start_byte, loff_t end_byte);
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 1e12e8f8064a..5cb0b270e330 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -851,7 +851,7 @@ void replace_page_cache_folio(struct folio *old, struct folio *new)
- EXPORT_SYMBOL_GPL(replace_page_cache_folio);
- 
- noinline int __filemap_add_folio(struct address_space *mapping,
--		struct folio *folio, pgoff_t index, gfp_t gfp, void **shadowp)
-+		struct folio *folio, pgoff_t index, gfp_t gfp, struct workingset_shadow *shadowp)
- {
- 	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
- 	bool huge;
-@@ -876,10 +876,10 @@ noinline int __filemap_add_folio(struct address_space *mapping,
- 	for (;;) {
- 		int order = -1;
- 		void *entry, *old = NULL;
-+		struct obj_cgroup *objcg = NULL;
- 
- 		xas_lock_irq(&xas);
- 		xas_for_each_conflict(&xas, entry) {
--			old = entry;
- 			if (!xa_is_value(entry)) {
- 				xas_set_err(&xas, -EEXIST);
- 				goto unlock;
-@@ -888,8 +888,12 @@ noinline int __filemap_add_folio(struct address_space *mapping,
- 			 * If a larger entry exists,
- 			 * it will be the first and only entry iterated.
- 			 */
--			if (order == -1)
-+			if (!old) {
-+				old = entry;
- 				order = xas_get_order(&xas);
-+				if (shadowp)
-+					objcg = xas_get_objcg(&xas);
-+			}
- 		}
- 
- 		if (old) {
-@@ -913,13 +917,20 @@ noinline int __filemap_add_folio(struct address_space *mapping,
- 				}
- 				xas_reset(&xas);
- 			}
--			if (shadowp)
--				*shadowp = old;
- 		}
- 
-+		/*
-+		 * Pin the shadow's objcg before xas_store() clears its map bit
-+		 * and potentially drops the last reference.
-+		 */
-+		if (shadowp && old)
-+			workingset_shadow_init(shadowp, old, objcg);
-+
- 		xas_store(&xas, folio);
--		if (xas_error(&xas))
-+		if (xas_error(&xas)) {
-+			workingset_shadow_release(shadowp);
- 			goto unlock;
-+		}
- 
- 		mapping->nrpages += nr;
- 
-@@ -959,7 +970,7 @@ ALLOW_ERROR_INJECTION(__filemap_add_folio, ERRNO);
- int filemap_add_folio(struct address_space *mapping, struct folio *folio,
- 				pgoff_t index, gfp_t gfp)
- {
--	void *shadow = NULL;
-+	struct workingset_shadow shadow = {};
- 	int ret;
- 	struct mem_cgroup *tmp;
- 	bool kernel_file = test_bit(AS_KERNEL_FILE, &mapping->flags);
-@@ -988,14 +999,15 @@ int filemap_add_folio(struct address_space *mapping, struct folio *folio,
- 		 * get overwritten with something else, is a waste of memory.
- 		 */
- 		WARN_ON_ONCE(folio_test_active(folio));
--		if (shadow)
--			workingset_refault(folio, shadow);
-+		if (shadow.val)
-+			workingset_refault(folio, &shadow);
- 		folio_add_lru(folio);
- 		if (kernel_file)
- 			mod_node_page_state(folio_pgdat(folio),
- 					    NR_KERNEL_FILE_PAGES,
- 					    folio_nr_pages(folio));
- 	}
-+	workingset_shadow_release(&shadow);
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(filemap_add_folio);
-@@ -4733,7 +4745,7 @@ static void filemap_cachestat(struct address_space *mapping,
- 
- 		if (xa_is_value(folio)) {
- 			/* page is evicted */
--			void *shadow = (void *)folio;
-+			struct workingset_shadow shadow;
- 			bool workingset; /* not used */
- 
- 			cs->nr_evicted += nr_pages;
-@@ -4742,7 +4754,6 @@ static void filemap_cachestat(struct address_space *mapping,
- 			if (shmem_mapping(mapping)) {
- 				/* shmem file - in swap cache */
- 				swp_entry_t swp = radix_to_swp_entry(folio);
--				struct workingset_shadow swp_shadow;
- 
- 				/* swapin error results in poisoned entry */
- 				if (!softleaf_is_swap(swp))
-@@ -4758,12 +4769,15 @@ static void filemap_cachestat(struct address_space *mapping,
- 				 * invalidation, so there might not be
- 				 * a shadow in the swapcache (yet).
- 				 */
--				if (!swap_cache_get_shadow(swp, &swp_shadow))
-+				if (!swap_cache_get_shadow(swp, &shadow))
- 					goto resched;
--				shadow = swp_shadow.val;
--			}
-+			} else
- #endif
--			if (workingset_test_recent(shadow, true, &workingset, false))
-+			{
-+				shadow.val = (void *)folio;
-+				shadow.objcg = xas_get_objcg(&xas);
-+			}
-+			if (workingset_test_recent(&shadow, true, &workingset, false))
- 				cs->nr_recently_evicted += nr_pages;
- 
- 			goto resched;
-diff --git a/mm/internal.h b/mm/internal.h
-index 375a0b378013..f055b1276ad2 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -50,6 +50,19 @@ static inline struct obj_cgroup *workingset_shadow_objcg(const struct workingset
- 	return IS_ENABLED(CONFIG_MEMCG) && shadow ? shadow->objcg : NULL;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 87fd8c40cad4..9bdd35494ada 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6874,11 +6874,13 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
+ S:	Maintained
+ F:	Documentation/admin-guide/cgroup-v1/memory.rst
+ F:	include/linux/memcontrol.h
++F:	include/linux/objcg_map.h
+ F:	include/linux/page_counter.h
+ F:	include/trace/events/memcg.h
+ F:	mm/memcontrol-v1.c
+ F:	mm/memcontrol-v1.h
+ F:	mm/memcontrol.c
++F:	mm/objcg_map.c
+ F:	mm/page_counter.c
+ F:	samples/cgroup/*
+ F:	tools/testing/selftests/cgroup/memcg_protection.m
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 72a2a385b357..506a8b0174f9 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -814,10 +814,16 @@ static inline void obj_cgroup_get(struct obj_cgroup *objcg)
+ 	obj_cgroup_get_many(objcg, 1);
  }
  
-+/*
-+ * Initialize an owned shadow, taking a reference on @objcg. Must be paired
-+ * with workingset_shadow_release().
-+ */
-+static inline void workingset_shadow_init(struct workingset_shadow *shadow,
-+					  void *val, struct obj_cgroup *objcg)
-+{
-+	if (objcg)
-+		obj_cgroup_get(objcg);
-+	shadow->val = val;
-+	shadow->objcg = objcg;
+-static inline void obj_cgroup_put(struct obj_cgroup *objcg)
++static inline void obj_cgroup_put_many(struct obj_cgroup *objcg,
++				       unsigned long nr)
+ {
+ 	if (objcg && !obj_cgroup_is_root(objcg))
+-		percpu_ref_put(&objcg->refcnt);
++		percpu_ref_put_many(&objcg->refcnt, nr);
 +}
 +
- static inline void workingset_shadow_release(struct workingset_shadow *shadow)
- {
- 	if (!shadow)
-@@ -59,12 +72,12 @@ static inline void workingset_shadow_release(struct workingset_shadow *shadow)
- 	shadow->objcg = NULL;
- }
- 
--bool workingset_test_recent(void *shadow, bool file, bool *workingset,
--			    bool flush);
-+bool workingset_test_recent(const struct workingset_shadow *shadow,
-+			    bool file, bool *workingset, bool flush);
- void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages);
- void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
- 			 struct workingset_shadow *shadow);
--void workingset_refault(struct folio *folio, void *shadow);
-+void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow);
- void workingset_activation(struct folio *folio);
- 
- /* mm/folio.c */
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 50a4412fe2fd..ef938ecc78ad 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -535,7 +535,7 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 
- 	/* Run before memcg1_swapin() clears ci->owner_map (which pins shadow.objcg). */
- 	if (shadow.val)
--		workingset_refault(folio, shadow.val);
-+		workingset_refault(folio, &shadow);
- 	/* memsw uncharges swap when folio is added to swap cache */
- 	memcg1_swapin(folio);
- 
-diff --git a/mm/swap_table.h b/mm/swap_table.h
-index d333a7c2dad0..d6c424386390 100644
---- a/mm/swap_table.h
-+++ b/mm/swap_table.h
-@@ -143,6 +143,7 @@ static inline unsigned long shadow_to_swp_tb(void *shadow, unsigned char flags)
- 	BUILD_BUG_ON((unsigned long)xa_mk_value(0) != SWP_TB_SHADOW_MARK);
- 
- 	VM_WARN_ON_ONCE(shadow && !xa_is_value(shadow));
-+	VM_WARN_ON_ONCE(shadow == (void *)SWP_TB_SHADOW_MARK);
- 	VM_WARN_ON_ONCE(shadow && ((unsigned long)shadow & SWP_TB_FLAGS_MASK));
- 
- 	return (unsigned long)shadow | SWP_TB_SHADOW_MARK | __flags_to_swp_tb(flags);
-@@ -193,9 +194,16 @@ static inline struct folio *swp_tb_to_folio(unsigned long swp_tb)
- 
- static inline void *swp_tb_to_shadow(unsigned long swp_tb)
- {
-+	unsigned long shadow;
-+
- 	VM_WARN_ON(!swp_tb_is_shadow(swp_tb));
--	/* No shift needed, xa_value is stored as it is in the lower bits. */
--	return (void *)(swp_tb & ~SWP_TB_FLAGS_MASK);
-+	/*
-+	 * No shift needed, xa_value is stored as it is in the lower bits.
-+	 * SWP_TB_SHADOW_MARK alone (xa_mk_value(0)) represents an empty
-+	 * placeholder with no shadow recorded.
-+	 */
-+	shadow = swp_tb & ~SWP_TB_FLAGS_MASK;
-+	return shadow == SWP_TB_SHADOW_MARK ? NULL : (void *)shadow;
- }
- 
- static inline unsigned char __swp_tb_get_count(unsigned long swp_tb)
-diff --git a/mm/workingset.c b/mm/workingset.c
-index c6f62c1b1341..cadc97aea670 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -181,10 +181,15 @@
-  * refault distance will immediately activate the refaulting page.
-  */
- 
--#define WORKINGSET_SHIFT 1
-+/*
-+ * Reserve a non-zero valid bit above the xa_value marker so a packed shadow
-+ * can never equal xa_mk_value(0), which the swap table reserves for an empty
-+ * placeholder slot with no shadow recorded.
-+ */
-+#define SHADOW_VALID_SHIFT	1
-+#define WORKINGSET_SHIFT	1
- #define EVICTION_SHIFT	((BITS_PER_LONG - BITS_PER_XA_VALUE) +	\
--			 WORKINGSET_SHIFT + NODES_SHIFT + \
--			 MEM_CGROUP_ID_SHIFT)
-+			 SHADOW_VALID_SHIFT + WORKINGSET_SHIFT)
- #define EVICTION_SHIFT_ANON	(EVICTION_SHIFT + SWAP_COUNT_SHIFT)
- #define EVICTION_MASK	(~0UL >> EVICTION_SHIFT)
- #define EVICTION_MASK_ANON	(~0UL >> EVICTION_SHIFT_ANON)
-@@ -196,44 +201,63 @@
- #define LRU_REFS_BITS ((LRU_REFS_WIDTH + 2) - 1)
- 
- /*
-- * Eviction timestamps need to be able to cover the full range of
-- * actionable refaults. However, bits are tight in the xarray
-- * entry, and after storing the identifier for the lruvec there might
-- * not be enough left to represent every single actionable refault. In
-- * that case, we have to sacrifice granularity for distance, and group
-- * evictions into coarser buckets by shaving off lower timestamp bits.
-+ * When memcg is disabled, no objcg exists so we pack only the NUMA node
-+ * ID into the shadow value. And anon shadow reserves some bits for swap
-+ * counting.
-  */
--static unsigned int bucket_order[ANON_AND_FILE] __read_mostly;
-+static inline unsigned long shadow_eviction_mask(bool file)
++static inline void obj_cgroup_put(struct obj_cgroup *objcg)
 +{
-+	unsigned long mask = file ? EVICTION_MASK : EVICTION_MASK_ANON;
- 
--static void *pack_shadow(int memcgid, pg_data_t *pgdat, unsigned long eviction,
-+	if (mem_cgroup_disabled())
-+		mask >>= NODES_SHIFT;
-+	return mask;
-+}
-+
-+static void *pack_shadow(pg_data_t *pgdat, unsigned long eviction,
- 			 bool workingset, bool file)
- {
--	eviction &= file ? EVICTION_MASK : EVICTION_MASK_ANON;
--	eviction = (eviction << MEM_CGROUP_ID_SHIFT) | memcgid;
--	eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
-+	eviction &= shadow_eviction_mask(file);
-+	if (mem_cgroup_disabled())
-+		eviction = (eviction << NODES_SHIFT) | pgdat->node_id;
- 	eviction = (eviction << WORKINGSET_SHIFT) | workingset;
-+	eviction = (eviction << SHADOW_VALID_SHIFT) | 1;
- 
- 	return xa_mk_value(eviction);
++	obj_cgroup_put_many(objcg, 1);
  }
  
--static void unpack_shadow(void *shadow, int *memcgidp, pg_data_t **pgdat,
-+static void unpack_shadow(void *shadow, pg_data_t **pgdatp,
- 			  unsigned long *evictionp, bool *workingsetp)
- {
- 	unsigned long entry = xa_to_value(shadow);
--	int memcgid, nid;
--	bool workingset;
- 
--	workingset = entry & ((1UL << WORKINGSET_SHIFT) - 1);
-+	entry >>= SHADOW_VALID_SHIFT;
-+	*workingsetp = entry & ((1UL << WORKINGSET_SHIFT) - 1);
- 	entry >>= WORKINGSET_SHIFT;
--	nid = entry & ((1UL << NODES_SHIFT) - 1);
--	entry >>= NODES_SHIFT;
--	memcgid = entry & ((1UL << MEM_CGROUP_ID_SHIFT) - 1);
--	entry >>= MEM_CGROUP_ID_SHIFT;
-+	if (mem_cgroup_disabled()) {
-+		int nid = entry & ((1UL << NODES_SHIFT) - 1);
- 
--	*memcgidp = memcgid;
--	*pgdat = NODE_DATA(nid);
-+		entry >>= NODES_SHIFT;
-+		*pgdatp = NODE_DATA(nid);
-+	} else {
-+		*pgdatp = NULL;
-+	}
- 	*evictionp = entry;
--	*workingsetp = workingset;
-+}
+ static inline bool mem_cgroup_tryget(struct mem_cgroup *memcg)
+diff --git a/include/linux/objcg_map.h b/include/linux/objcg_map.h
+new file mode 100644
+index 000000000000..3612564d7660
+--- /dev/null
++++ b/include/linux/objcg_map.h
+@@ -0,0 +1,238 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _LINUX_OBJCG_MAP_H
++#define _LINUX_OBJCG_MAP_H
++
++#include <linux/gfp_types.h>
++#include <linux/rcupdate.h>
++#include <linux/types.h>
++
++struct obj_cgroup;
 +
 +/*
-+ * Resolve a shadow to the lruvec whose eviction clock produced it.
-+ * Caller must hold rcu_read_lock().
++ * Per-container object cgroup ownership map (struct objcg_map).
++ *
++ * Maps each slot [0, nbits) of a fixed-size container (64-slot xa_node or
++ * 512-slot swap cluster) to a pinned struct obj_cgroup using a single pointer
++ * embedded in the container. The low two pointer bits distinguish four states:
++ *
++ *   1) Empty (map->head == NULL):
++ *        map->head = NULL
++ *
++ *   2) Inline default node (bit 0 set, __OBJCG_MAP_DEFAULT):
++ *        map->head = (struct obj_cgroup *) | 1    (stored inline, no alloc)
++ *        No wrapper struct is allocated: the struct obj_cgroup pointer itself
++ *        is tagged inline inside map->head (or in the tail node->next or
++ *        arr->next). Unset slots fall back to this objcg. Prepending an
++ *        override chain node moves this tagged pointer into node->next as the
++ *        tail of (3), and clearing all overrides collapses the chain back to
++ *        (2) automatically.
++ *
++ *   3) Bitmap chain (low bits 00, struct objcg_map_node):
++ *        map->head --> [ node: B | bitmap ]
++ *                           | next
++ *                           v
++ *                      [ node: C | bitmap ] --> NULL or inline default (2)
++ *        Each chain node holds one objcg reference and a bitmap of its slots
++ *        (fitting in kmalloc-96 for 512-slot swap clusters). An empty chain
++ *        node is removed and RCU-freed on clear while leaving node->next
++ *        intact for lockless readers.
++ *
++ *   4) Flat pointer array (bit 1 set, __OBJCG_MAP_ARRAY):
++ *        map->head --> [ array | slots[0..nbits-1] ] --> NULL or default (2)
++ *        Best-effort O(1) fallback promoted once a chain reaches
++ *        max(8, nbits / 32) chain nodes (8 for xa_node, 16 for swap),
++ *        allocated opportunistically without tapping memory reserves and
++ *        falling back to prepending a chain node on failure. Any default
++ *        owner stays tagged inline in arr->next (unset slots fall back to it),
++ *        and clearing the last override RCU-frees the array and collapses back
++ *        to (2) or NULL automatically.
++ *
++ * Two usage modes are supported depending on the tail terminator:
++ *
++ *   - Sparse mode (tail is NULL, no objcg_map_set_default() call): only
++ *     explicitly set slots have an owner. Unset slots read back as NULL, and
++ *     objcg_map_clear() returns the previous owner once and NULL thereafter.
++ *     Used when the caller needs per-slot presence (e.g. swap cluster maps).
++ *   - Default-owner mode (tail is (2), seeded via objcg_map_set_default()):
++ *     unset slots inherit the default owner with zero allocation, only
++ *     differing slots allocate override entries, and objcg_map_clear() returns
++ *     NULL for default slots. Used when the caller tracks slot occupancy
++ *     externally and calls objcg_map_destroy() once empty (e.g. xa_node).
++ *
++ * Embedded maps must be zero-initialized before use. Callers must clear any
++ * previous owner of a slot before recording a new one. Writers hold the
++ * container spinlock, and readers run under the container spinlock or
++ * locklessly under rcu_read_lock().
 + */
-+static struct lruvec *shadow_lruvec(const struct workingset_shadow *shadow, pg_data_t *pgdat)
-+{
-+	struct obj_cgroup *objcg = workingset_shadow_objcg(shadow);
++#ifdef CONFIG_MEMCG
 +
-+	if (objcg)
-+		return obj_cgroup_lruvec(objcg);
-+	if (mem_cgroup_disabled())
-+		return mem_cgroup_lruvec(NULL, pgdat);
++/*
++ * Tagged node pointers stored in map->head, node->next, and arr->next.
++ * Low two bits (free on slab-aligned pointers) encode the node kind:
++ *   00 - NULL (empty/tail) or struct objcg_map_node * (bitmap chain node)
++ *   01 - inline default node (struct obj_cgroup * | 1, no wrapper struct)
++ *   10 - struct objcg_map_array * | 2 (flat pointer array, head only)
++ */
++#define __OBJCG_MAP_DEFAULT	0x1UL
++#define __OBJCG_MAP_ARRAY	0x2UL
++#define __OBJCG_MAP_TAG_MASK	(__OBJCG_MAP_DEFAULT | __OBJCG_MAP_ARRAY)
++
++struct objcg_map {
++	void __rcu *head;
++};
++
++int __objcg_map_set(struct objcg_map *map, unsigned int start,
++		    unsigned int nr, struct obj_cgroup *objcg,
++		    unsigned int nbits, gfp_t gfp);
++struct obj_cgroup *__objcg_map_clear(struct objcg_map *map, unsigned int start,
++				     unsigned int nr, unsigned int nbits);
++struct obj_cgroup *__objcg_map_get(void *head, unsigned int bit);
++void __objcg_map_destroy(struct objcg_map *map, unsigned int nbits);
++
++/**
++ * objcg_map_set_default() - Set an inline default owner on an empty map.
++ * @map: Empty ownership map (container spinlock held).
++ * @objcg: Default object cgroup (non-NULL, a reference is taken).
++ *
++ * Opts @map into default-owner mode: @objcg is tagged inline inside map->head
++ * with no node allocation, unset slots inherit @objcg, and objcg_map_clear()
++ * returns NULL for default slots. Callers must track slot occupancy externally
++ * and release @objcg via objcg_map_destroy() once no tracked slots remain.
++ */
++void objcg_map_set_default(struct objcg_map *map, struct obj_cgroup *objcg);
++
++static inline bool __objcg_map_node_is_default(const void *node)
++{
++	return (unsigned long)node & __OBJCG_MAP_DEFAULT;
++}
++
++/* Also accepts NULL, returning NULL. */
++static inline struct obj_cgroup *__objcg_map_node_as_default(void *node)
++{
++	return (struct obj_cgroup *)((unsigned long)node & ~__OBJCG_MAP_DEFAULT);
++}
++
++static inline void *__objcg_map_node_mk_default(struct obj_cgroup *objcg)
++{
++	return (void *)((unsigned long)objcg | __OBJCG_MAP_DEFAULT);
++}
++
++static inline bool objcg_map_empty(const struct objcg_map *map)
++{
++	return !rcu_access_pointer(map->head);
++}
++
++/**
++ * objcg_map_set() - Record an owner across a contiguous slot range.
++ * @map: Ownership map (container spinlock held).
++ * @start: First slot index.
++ * @nr: Number of contiguous slots.
++ * @objcg: Owning object cgroup to record (non-NULL).
++ * @nbits: Total slot capacity of the container.
++ * @gfp: Allocation flags if a chain node must be allocated.
++ *
++ * Caller must clear any previous owner of [@start, @start + @nr) first, as
++ * objcg_map_set() does not resolve conflicting bits across chain nodes.
++ *
++ * Return: 0 on success, or -ENOMEM on allocation failure (@map unchanged).
++ */
++static inline int objcg_map_set(struct objcg_map *map, unsigned int start,
++				unsigned int nr, struct obj_cgroup *objcg,
++				unsigned int nbits, gfp_t gfp)
++{
++	void *head = rcu_access_pointer(map->head);
++
++	if (head != __objcg_map_node_mk_default(objcg))
++		return __objcg_map_set(map, start, nr, objcg, nbits, gfp);
++	return 0;
++}
++
++/**
++ * objcg_map_clear() - Clear ownership across a contiguous slot range.
++ * @map: Ownership map (container spinlock held).
++ * @start: First slot index.
++ * @nr: Number of contiguous slots.
++ * @nbits: Total slot capacity of the container.
++ *
++ * All slots in [@start, @start + @nr) must share the same recorded owner
++ * (or all have no non-default owner recorded).
++ *
++ * Return: Previous non-default owner, or NULL. The returned pointer is
++ * unpinned (the map may have dropped the last reference and queued it for
++ * RCU freeing), so callers must only inspect it under RCU and must not
++ * take or drop a reference on it.
++ */
++static inline struct obj_cgroup *objcg_map_clear(struct objcg_map *map,
++						 unsigned int start,
++						 unsigned int nr,
++						 unsigned int nbits)
++{
++	void *head = rcu_access_pointer(map->head);
++
++	if (head && !__objcg_map_node_is_default(head))
++		return __objcg_map_clear(map, start, nr, nbits);
 +	return NULL;
- }
- 
- #ifdef CONFIG_LRU_GEN
-@@ -253,9 +277,8 @@ static void lru_gen_eviction(struct folio *folio,
- 	struct mem_cgroup *memcg;
- 	struct pglist_data *pgdat = folio_pgdat(folio);
- 	struct obj_cgroup *objcg;
--	unsigned short memcg_id;
- 
--	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS >
-+	BUILD_BUG_ON(LRU_GEN_WIDTH + LRU_REFS_BITS + NODES_SHIFT >
- 		     BITS_PER_LONG - max(EVICTION_SHIFT, EVICTION_SHIFT_ANON));
- 
- 	rcu_read_lock();
-@@ -272,10 +295,9 @@ static void lru_gen_eviction(struct folio *folio,
- 
- 	hist = lru_hist_from_seq(min_seq);
- 	atomic_long_add(delta, &lrugen->evicted[hist][type][tier]);
--	memcg_id = mem_cgroup_private_id(memcg);
- 	rcu_read_unlock();
- 
--	shadow->val = pack_shadow(memcg_id, pgdat, token, refs & 1, type);
-+	shadow->val = pack_shadow(pgdat, token, refs & 1, type);
- 	shadow->objcg = objcg;
- }
- 
-@@ -283,26 +305,25 @@ static void lru_gen_eviction(struct folio *folio,
-  * Tests if the shadow entry is for a folio that was recently evicted.
-  * Fills in @lruvec, @token, @workingset with the values unpacked from shadow.
-  */
--static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
--				unsigned long *token, bool *workingset, bool file)
-+static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
-+				struct lruvec **lruvec, unsigned long *token,
-+				bool *workingset, bool file)
- {
--	int memcg_id;
-+	pg_data_t *pgdat;
- 	unsigned long max_seq;
--	struct mem_cgroup *memcg;
--	struct pglist_data *pgdat;
--
--	unpack_shadow(shadow, &memcg_id, &pgdat, token, workingset);
- 
--	memcg = mem_cgroup_from_private_id(memcg_id);
--	*lruvec = mem_cgroup_lruvec(memcg, pgdat);
-+	unpack_shadow(shadow->val, &pgdat, token, workingset);
-+	*lruvec = shadow_lruvec(shadow, pgdat);
-+	if (!*lruvec)
++}
++
++/**
++ * objcg_map_destroy() - Tear down a map and release all references.
++ * @map: Ownership map (container spinlock held or exclusively owned).
++ * @nbits: Total slot capacity of the container.
++ */
++static inline void objcg_map_destroy(struct objcg_map *map, unsigned int nbits)
++{
++	if (!objcg_map_empty(map))
++		__objcg_map_destroy(map, nbits);
++}
++
++/**
++ * objcg_map_get() - Look up the object cgroup owning a slot.
++ * @map: Ownership map (container spinlock or rcu_read_lock() held).
++ * @bit: Slot index.
++ *
++ * Return: Owning object cgroup, or NULL if unrecorded. Callers must not
++ * drop a reference on it, and lockless RCU readers must not take one either
++ * as a concurrent clear may already have dropped the last reference.
++ */
++static inline struct obj_cgroup *objcg_map_get(const struct objcg_map *map, unsigned int bit)
++{
++	void *head = rcu_dereference_all(map->head);
++
++	if (__objcg_map_node_is_default(head))
++		return __objcg_map_node_as_default(head);
++	if (head)
++		return __objcg_map_get(head, bit);
++	return NULL;
++}
++
++#else /* !CONFIG_MEMCG */
++
++struct objcg_map {};
++
++static inline void objcg_map_set_default(struct objcg_map *map, struct obj_cgroup *objcg) {}
++static inline bool objcg_map_empty(const struct objcg_map *map) { return true; }
++static inline void objcg_map_destroy(struct objcg_map *map, unsigned int nbits) {}
++
++static inline int objcg_map_set(struct objcg_map *map, unsigned int start,
++				unsigned int nr, struct obj_cgroup *objcg,
++				unsigned int nbits, gfp_t gfp)
++{
++	return 0;
++}
++
++static inline struct obj_cgroup *objcg_map_clear(struct objcg_map *map,
++						 unsigned int start,
++						 unsigned int nr,
++						 unsigned int nbits)
++{
++	return NULL;
++}
++
++static inline struct obj_cgroup *objcg_map_get(const struct objcg_map *map, unsigned int bit)
++{
++	return NULL;
++}
++
++#endif /* CONFIG_MEMCG */
++
++#endif /* _LINUX_OBJCG_MAP_H */
+diff --git a/mm/Makefile b/mm/Makefile
+index f49994e61b03..47426749953c 100644
+--- a/mm/Makefile
++++ b/mm/Makefile
+@@ -104,7 +104,7 @@ obj-$(CONFIG_TRANSPARENT_HUGEPAGE) += huge_memory.o khugepaged.o
+ obj-$(CONFIG_PAGE_COUNTER) += page_counter.o
+ obj-$(CONFIG_LIVEUPDATE_MEMFD) += memfd_luo.o
+ obj-$(CONFIG_MEMCG_V1) += memcontrol-v1.o
+-obj-$(CONFIG_MEMCG) += memcontrol.o vmpressure.o
++obj-$(CONFIG_MEMCG) += memcontrol.o vmpressure.o objcg_map.o
+ ifdef CONFIG_BPF_SYSCALL
+ obj-$(CONFIG_MEMCG) += bpf_memcontrol.o
+ endif
+diff --git a/mm/objcg_map.c b/mm/objcg_map.c
+new file mode 100644
+index 000000000000..dd0eed0509c6
+--- /dev/null
++++ b/mm/objcg_map.c
+@@ -0,0 +1,362 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Object cgroup ownership maps (see include/linux/objcg_map.h).
++ */
++#include <linux/bitmap.h>
++#include <linux/gfp.h>
++#include <linux/memcontrol.h>
++#include <linux/mmdebug.h>
++#include <linux/objcg_map.h>
++#include <linux/rcupdate.h>
++#include <linux/slab.h>
++
++/* Bitmap chain node (low tag bits 00). */
++struct objcg_map_node {
++	struct obj_cgroup *objcg;
++	void __rcu *next;	/* Next bitmap node, inline default, or NULL */
++	struct rcu_head rcu;
++	unsigned long bitmap[];
++};
++
++/* Flat pointer array node (low tag bits 10, head only). */
++struct objcg_map_array {
++	void *next;		/* Tail: NULL or inline default node (immutable) */
++	unsigned int nr_used;
++	struct rcu_head rcu;
++	struct obj_cgroup *slots[];
++};
++
++static inline bool __objcg_map_node_is_array(const void *node)
++{
++	return (unsigned long)node & __OBJCG_MAP_ARRAY;
++}
++
++static inline struct objcg_map_array *__objcg_map_node_as_array(void *node)
++{
++	return (struct objcg_map_array *)((unsigned long)node & ~__OBJCG_MAP_ARRAY);
++}
++
++static inline void *__objcg_map_node_mk_array(struct objcg_map_array *arr)
++{
++	return (void *)((unsigned long)arr | __OBJCG_MAP_ARRAY);
++}
++
++/* Check the modified word first, scanning the full bitmap only when it hits 0. */
++static inline bool objcg_map_node_is_empty(const struct objcg_map_node *node,
++					   unsigned int hint_bit,
++					   unsigned int nbits)
++{
++	if (node->bitmap[BIT_WORD(hint_bit)])
 +		return false;
- 
- 	max_seq = READ_ONCE((*lruvec)->lrugen.max_seq);
--	max_seq &= (file ? EVICTION_MASK : EVICTION_MASK_ANON) >> LRU_REFS_BITS;
-+	max_seq &= shadow_eviction_mask(file) >> LRU_REFS_BITS;
- 
- 	return abs_diff(max_seq, *token >> LRU_REFS_BITS) < MAX_NR_GENS;
- }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
- {
- 	bool recent;
- 	int hist, tier, refs;
-@@ -355,13 +376,14 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 
- static void lru_gen_eviction(struct folio *folio, struct workingset_shadow *shadow) {}
- 
--static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
--				unsigned long *token, bool *workingset, bool file)
-+static bool lru_gen_test_recent(const struct workingset_shadow *shadow,
-+				struct lruvec **lruvec, unsigned long *token,
-+				bool *workingset, bool file)
- {
- 	return false;
- }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, const struct workingset_shadow *shadow)
- {
- }
- 
-@@ -409,7 +431,6 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
- 	struct obj_cgroup *objcg;
- 	unsigned long eviction;
- 	struct lruvec *lruvec;
--	int memcgid;
- 
- 	/* Folio is fully exclusive and pins folio's memory cgroup pointer */
- 	VM_BUG_ON_FOLIO(folio_test_lru(folio), folio);
-@@ -425,12 +446,9 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
- 	objcg = lruvec_tryget_objcg(lruvec);
- 	if (!mem_cgroup_disabled() && !objcg)
- 		return;
--	/* XXX: target_memcg can be NULL, go through lruvec */
--	memcgid = mem_cgroup_private_id(lruvec_memcg(lruvec));
- 	eviction = atomic_long_read(&lruvec->nonresident_age);
--	eviction >>= bucket_order[file];
- 	workingset_age_nonresident(lruvec, folio_nr_pages(folio));
--	shadow->val = pack_shadow(memcgid, pgdat, eviction,
-+	shadow->val = pack_shadow(pgdat, eviction,
- 				  folio_test_workingset(folio), file);
- 	shadow->objcg = objcg;
- }
-@@ -439,7 +457,7 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
-  * workingset_test_recent - tests if the shadow entry is for a folio that was
-  * recently evicted. Also fills in @workingset with the value unpacked from
-  * shadow.
-- * @shadow: the shadow entry to be tested.
-+ * @shadow: the shadow entry and its recorded eviction cgroup.
-  * @file: whether the corresponding folio is from the file lru.
-  * @workingset: where the workingset value unpacked from shadow should
-  * be stored.
-@@ -447,54 +465,44 @@ void workingset_eviction(struct folio *folio, struct mem_cgroup *target_memcg,
-  *
-  * Return: true if the shadow is for a recently evicted folio; false otherwise.
-  */
--bool workingset_test_recent(void *shadow, bool file, bool *workingset,
--				bool flush)
-+bool workingset_test_recent(const struct workingset_shadow *shadow,
-+			    bool file, bool *workingset, bool flush)
- {
--	struct mem_cgroup *eviction_memcg;
-+	struct mem_cgroup *eviction_memcg = NULL;
- 	struct lruvec *eviction_lruvec;
-+	pg_data_t *pgdat;
- 	unsigned long refault_distance;
- 	unsigned long workingset_size;
- 	unsigned long refault;
--	int memcgid;
--	struct pglist_data *pgdat;
- 	unsigned long eviction;
- 
- 	if (lru_gen_enabled()) {
- 		bool recent;
- 
- 		rcu_read_lock();
--		recent = lru_gen_test_recent(shadow, &eviction_lruvec, &eviction,
--					     workingset, file);
-+		recent = lru_gen_test_recent(shadow, &eviction_lruvec,
-+					     &eviction, workingset, file);
- 		rcu_read_unlock();
- 		return recent;
- 	}
- 
- 	rcu_read_lock();
--	unpack_shadow(shadow, &memcgid, &pgdat, &eviction, workingset);
--	eviction <<= bucket_order[file];
-+	unpack_shadow(shadow->val, &pgdat, &eviction, workingset);
- 
- 	/*
--	 * Look up the memcg associated with the stored ID. It might
--	 * have been deleted since the folio's eviction.
--	 *
--	 * Note that in rare events the ID could have been recycled
--	 * for a new cgroup that refaults a shared folio. This is
--	 * impossible to tell from the available data. However, this
--	 * should be a rare and limited disturbance, and activations
--	 * are always speculative anyway. Ultimately, it's the aging
--	 * algorithm's job to shake out the minimum access frequency
--	 * for the active cache.
--	 *
--	 * XXX: On !CONFIG_MEMCG, this will always return NULL; it
--	 * would be better if the root_mem_cgroup existed in all
--	 * configurations instead.
-+	 * The per-node objcg identifies both memcg and node without recycling
-+	 * IDs. A NULL objcg means memcg is disabled (node ID is packed in the
-+	 * shadow) or the owner was not recorded (treat as not recent).
- 	 */
--	eviction_memcg = mem_cgroup_from_private_id(memcgid);
--	if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
--		eviction_memcg = NULL;
-+	eviction_lruvec = shadow_lruvec(shadow, pgdat);
-+	if (eviction_lruvec) {
-+		eviction_memcg = lruvec_memcg(eviction_lruvec);
-+		if (eviction_memcg && !mem_cgroup_tryget(eviction_memcg))
-+			eviction_lruvec = NULL;
++	if (nbits <= BITS_PER_LONG)
++		return true;
++	return bitmap_empty(node->bitmap, nbits);
++}
++
++static inline unsigned int objcg_map_array_threshold(unsigned int nbits)
++{
++	return max(8U, nbits / 32);
++}
++
++static void objcg_map_node_free(struct objcg_map_node *node)
++{
++	obj_cgroup_put(node->objcg);
++	kfree_rcu(node, rcu);
++}
++
++/* Detach @node without clearing @node->next so lockless readers can finish. */
++static void objcg_map_node_remove(struct objcg_map *map,
++				  struct objcg_map_node *prev,
++				  struct objcg_map_node *node, void *next)
++{
++	if (prev)
++		rcu_assign_pointer(prev->next, next);
++	else
++		rcu_assign_pointer(map->head, next);
++	objcg_map_node_free(node);
++}
++
++/* May run during unlocked exclusive teardown (e.g. container free). */
++static void objcg_map_chain_free(void *head)
++{
++	void *cur = head;
++
++	while (cur && !__objcg_map_node_is_default(cur)) {
++		struct objcg_map_node *node = cur;
++
++		cur = rcu_dereference_raw(node->next);
++		objcg_map_node_free(node);
 +	}
- 	rcu_read_unlock();
- 
--	if (!mem_cgroup_disabled() && !eviction_memcg)
-+	if (!eviction_lruvec)
- 		return false;
- 	/*
- 	 * Flush stats (and potentially sleep) outside the RCU read section.
-@@ -509,7 +517,6 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
- 	if (flush)
- 		mem_cgroup_flush_stats_ratelimited(eviction_memcg);
- 
--	eviction_lruvec = mem_cgroup_lruvec(eviction_memcg, pgdat);
- 	refault = atomic_long_read(&eviction_lruvec->nonresident_age);
- 
- 	/*
-@@ -528,8 +535,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
- 	 * longest time, so the occasional inappropriate activation
- 	 * leading to pressure on the active list is not a problem.
- 	 */
--	refault_distance = ((refault - eviction) &
--			    (file ? EVICTION_MASK : EVICTION_MASK_ANON));
-+	refault_distance = (refault - eviction) & shadow_eviction_mask(file);
- 
- 	/*
- 	 * Compare the distance to the existing workingset size. We
-@@ -565,7 +571,7 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
-  * evicted folio in the context of the node and the memcg whose memory
-  * pressure caused the eviction.
-  */
--void workingset_refault(struct folio *folio, void *shadow)
-+void workingset_refault(struct folio *folio, const struct workingset_shadow *shadow)
- {
- 	bool file = folio_is_file_lru(folio);
- 	struct mem_cgroup *memcg;
-@@ -827,29 +833,13 @@ static struct lock_class_key shadow_nodes_key;
- 
- static int __init workingset_init(void)
- {
--	unsigned int timestamp_bits, timestamp_bits_anon;
- 	struct shrinker *workingset_shadow_shrinker;
--	unsigned int max_order;
- 	int ret = -ENOMEM;
- 
- 	BUILD_BUG_ON(BITS_PER_LONG < EVICTION_SHIFT);
--	/*
--	 * Calculate the eviction bucket size to cover the longest
--	 * actionable refault distance, which is currently half of
--	 * memory (totalram_pages/2). However, memory hotplug may add
--	 * some more pages at runtime, so keep working with up to
--	 * double the initial memory by using totalram_pages as-is.
--	 */
--	timestamp_bits = BITS_PER_LONG - EVICTION_SHIFT;
--	timestamp_bits_anon = BITS_PER_LONG - EVICTION_SHIFT_ANON;
--	max_order = fls_long(totalram_pages() - 1);
--	if (max_order > (BITS_PER_LONG - EVICTION_SHIFT))
--		bucket_order[WORKINGSET_FILE] = max_order - timestamp_bits;
--	if (max_order > timestamp_bits_anon)
--		bucket_order[WORKINGSET_ANON] = max_order - timestamp_bits_anon;
--	pr_info("workingset: timestamp_bits=%d (anon: %d) max_order=%d bucket_order=%u (anon: %d)\n",
--		timestamp_bits, timestamp_bits_anon, max_order,
--		bucket_order[WORKINGSET_FILE], bucket_order[WORKINGSET_ANON]);
-+	pr_info("workingset: timestamp_bits=%u (anon: %u)\n",
-+		fls_long(shadow_eviction_mask(true)),
-+		fls_long(shadow_eviction_mask(false)));
- 
- 	workingset_shadow_shrinker = shrinker_alloc(SHRINKER_NUMA_AWARE |
- 						    SHRINKER_MEMCG_AWARE,
++	if (__objcg_map_node_is_default(cur))
++		obj_cgroup_put(__objcg_map_node_as_default(cur));
++}
++
++static struct objcg_map_array *objcg_map_to_array(struct objcg_map *map,
++						  unsigned int nbits, gfp_t gfp)
++{
++	struct objcg_map_array *arr;
++	void *old_head, *cur;
++
++	gfp = GFP_NOWAIT | __GFP_NORETRY | __GFP_NOMEMALLOC | (gfp & __GFP_ACCOUNT);
++	arr = kzalloc(struct_size(arr, slots, nbits), gfp);
++	if (!arr)
++		return NULL;
++
++	old_head = rcu_dereference_all(map->head);
++	cur = old_head;
++	while (cur && !__objcg_map_node_is_default(cur)) {
++		struct objcg_map_node *node = cur;
++		unsigned int weight = 0;
++		unsigned long b;
++
++		for_each_set_bit(b, node->bitmap, nbits) {
++			VM_WARN_ON_ONCE(arr->slots[b]);
++			arr->slots[b] = node->objcg;
++			weight++;
++		}
++		VM_WARN_ON_ONCE(!weight);
++		if (weight) {
++			obj_cgroup_get_many(node->objcg, weight);
++			arr->nr_used += weight;
++		}
++		cur = rcu_dereference_all(node->next);
++	}
++
++	if (__objcg_map_node_is_default(cur))
++		obj_cgroup_get(__objcg_map_node_as_default(cur));
++	arr->next = cur;
++
++	rcu_assign_pointer(map->head, __objcg_map_node_mk_array(arr));
++	objcg_map_chain_free(old_head);
++	return arr;
++}
++
++void objcg_map_set_default(struct objcg_map *map, struct obj_cgroup *objcg)
++{
++	VM_WARN_ON_ONCE(!objcg_map_empty(map) || !objcg ||
++			((unsigned long)objcg & __OBJCG_MAP_TAG_MASK));
++	obj_cgroup_get(objcg);
++	rcu_assign_pointer(map->head, __objcg_map_node_mk_default(objcg));
++}
++
++/* Verify range is empty on set, or uniformly owned on clear. */
++static inline void objcg_map_debug_check_range(void *head, unsigned int start,
++					       unsigned int nr,
++					       bool allow_owner)
++{
++	unsigned int i, end = start + nr;
++	void *cur = head;
++	bool seen = false;
++
++	if (!IS_ENABLED(CONFIG_DEBUG_VM))
++		return;
++
++	if (__objcg_map_node_is_array(cur)) {
++		struct objcg_map_array *arr = __objcg_map_node_as_array(cur);
++		struct obj_cgroup *first = allow_owner ? arr->slots[start] : NULL;
++
++		for (i = start; i < end; i++)
++			VM_WARN_ON_ONCE(arr->slots[i] != first);
++		return;
++	}
++
++	while (cur && !__objcg_map_node_is_default(cur)) {
++		struct objcg_map_node *node = cur;
++
++		if (find_next_bit(node->bitmap, end, start) < end) {
++			VM_WARN_ON_ONCE(!allow_owner || seen ||
++					find_next_zero_bit(node->bitmap, end, start) < end);
++			seen = true;
++		}
++		cur = rcu_dereference_all(node->next);
++	}
++}
++
++static int objcg_map_prepend_node(struct objcg_map *map, unsigned int start,
++				  unsigned int nr, struct obj_cgroup *objcg,
++				  unsigned int nbits, gfp_t gfp)
++{
++	struct objcg_map_node *node;
++
++	node = kzalloc(struct_size(node, bitmap, BITS_TO_LONGS(nbits)), gfp);
++	if (!node)
++		return -ENOMEM;
++
++	/* Publish with range set so lockless readers never miss it. */
++	obj_cgroup_get(objcg);
++	node->objcg = objcg;
++	bitmap_set(node->bitmap, start, nr);
++	RCU_INIT_POINTER(node->next, rcu_access_pointer(map->head));
++	rcu_assign_pointer(map->head, node);
++	return 0;
++}
++
++static int objcg_map_set_array(struct objcg_map_array *arr,
++			       unsigned int start, unsigned int nr,
++			       struct obj_cgroup *objcg)
++{
++	unsigned int i;
++
++	if (arr->next == __objcg_map_node_mk_default(objcg))
++		return 0;
++
++	obj_cgroup_get_many(objcg, nr);
++	for (i = start; i < start + nr; i++)
++		WRITE_ONCE(arr->slots[i], objcg);
++	arr->nr_used += nr;
++	return 0;
++}
++
++int __objcg_map_set(struct objcg_map *map, unsigned int start,
++		    unsigned int nr, struct obj_cgroup *objcg,
++		    unsigned int nbits, gfp_t gfp)
++{
++	void *cur = rcu_dereference_all(map->head);
++	unsigned int nr_nodes = 0;
++
++	VM_WARN_ON_ONCE(!nr || start >= nbits || nr > nbits - start || !objcg);
++	objcg_map_debug_check_range(cur, start, nr, false);
++
++	if (__objcg_map_node_is_array(cur))
++		return objcg_map_set_array(__objcg_map_node_as_array(cur), start, nr, objcg);
++
++	while (cur && !__objcg_map_node_is_default(cur)) {
++		struct objcg_map_node *node = cur;
++
++		if (node->objcg == objcg) {
++			bitmap_set(node->bitmap, start, nr);
++			return 0;
++		}
++		nr_nodes++;
++		cur = rcu_dereference_all(node->next);
++	}
++
++	if (cur == __objcg_map_node_mk_default(objcg))
++		return 0;
++
++	if (nr_nodes >= objcg_map_array_threshold(nbits)) {
++		struct objcg_map_array *arr = objcg_map_to_array(map, nbits, gfp);
++
++		if (arr)
++			return objcg_map_set_array(arr, start, nr, objcg);
++	}
++
++	return objcg_map_prepend_node(map, start, nr, objcg, nbits, gfp);
++}
++
++static struct obj_cgroup *objcg_map_clear_array(struct objcg_map *map,
++						struct objcg_map_array *arr,
++						unsigned int start,
++						unsigned int nr)
++{
++	struct obj_cgroup *objcg = arr->slots[start];
++	unsigned int i;
++
++	if (!objcg)
++		return NULL;
++
++	for (i = start; i < start + nr; i++)
++		WRITE_ONCE(arr->slots[i], NULL);
++	obj_cgroup_put_many(objcg, nr);
++	VM_WARN_ON_ONCE(arr->nr_used < nr);
++	arr->nr_used -= nr;
++	if (!arr->nr_used) {
++		rcu_assign_pointer(map->head, arr->next);
++		kfree_rcu(arr, rcu);
++	}
++	return objcg;
++}
++
++struct obj_cgroup *__objcg_map_clear(struct objcg_map *map, unsigned int start,
++				     unsigned int nr, unsigned int nbits)
++{
++	void *cur = rcu_dereference_all(map->head);
++	struct objcg_map_node *prev = NULL;
++
++	VM_WARN_ON_ONCE(!nr || start >= nbits || nr > nbits - start);
++	objcg_map_debug_check_range(cur, start, nr, true);
++
++	if (__objcg_map_node_is_array(cur))
++		return objcg_map_clear_array(map, __objcg_map_node_as_array(cur), start, nr);
++
++	while (cur && !__objcg_map_node_is_default(cur)) {
++		struct objcg_map_node *node = cur;
++		void *next = rcu_dereference_all(node->next);
++
++		if (test_bit(start, node->bitmap)) {
++			struct obj_cgroup *objcg = node->objcg;
++
++			bitmap_clear(node->bitmap, start, nr);
++			if (unlikely(objcg_map_node_is_empty(node, start, nbits)))
++				objcg_map_node_remove(map, prev, node, next);
++			return objcg;
++		}
++		prev = node;
++		cur = next;
++	}
++
++	return NULL;
++}
++
++void __objcg_map_destroy(struct objcg_map *map, unsigned int nbits)
++{
++	/* Exclusive teardown needs no lock or RCU read lock. */
++	void *head = rcu_dereference_raw(map->head);
++
++	RCU_INIT_POINTER(map->head, NULL);
++
++	if (__objcg_map_node_is_array(head)) {
++		struct objcg_map_array *arr = __objcg_map_node_as_array(head);
++		struct obj_cgroup *batch = NULL;
++		unsigned int i, nr = 0, used = 0;
++
++		for (i = 0; i < nbits; i++) {
++			struct obj_cgroup *objcg = arr->slots[i];
++
++			if (objcg)
++				used++;
++			if (objcg == batch) {
++				nr++;
++				continue;
++			}
++			if (batch)
++				obj_cgroup_put_many(batch, nr);
++			batch = objcg;
++			nr = 1;
++		}
++		if (batch)
++			obj_cgroup_put_many(batch, nr);
++		VM_WARN_ON_ONCE(used != arr->nr_used);
++		obj_cgroup_put(__objcg_map_node_as_default(arr->next));
++		kfree_rcu(arr, rcu);
++		return;
++	}
++
++	objcg_map_chain_free(head);
++}
++
++/* Caller already ensured @head is non-NULL and not an inline default node. */
++struct obj_cgroup *__objcg_map_get(void *head, unsigned int bit)
++{
++	void *cur = head;
++
++	VM_WARN_ON_ONCE(!cur || __objcg_map_node_is_default(cur));
++
++	if (__objcg_map_node_is_array(cur)) {
++		struct objcg_map_array *arr = __objcg_map_node_as_array(cur);
++
++		return READ_ONCE(arr->slots[bit]) ?: __objcg_map_node_as_default(arr->next);
++	}
++
++	do {
++		struct objcg_map_node *node = cur;
++
++		if (test_bit(bit, node->bitmap))
++			return node->objcg;
++		cur = rcu_dereference_all(node->next);
++		if (__objcg_map_node_is_default(cur))
++			return __objcg_map_node_as_default(cur);
++	} while (cur);
++
++	return NULL;
++}
 
 -- 
 2.56.1
