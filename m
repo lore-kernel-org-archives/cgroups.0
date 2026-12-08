@@ -1,53 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754993;
-	b=g7fZHdSkn/8jcSzwuJxDCMTgB4ZvIQqR4VMat7HCLFsNKyfvhE8bIPC9P1qamMzdY5tl
-	 CiLn7dSC1Z/tcMfApdhK79ohPAstHpE2LMt0k92SDqOotvilF8teXYaanz4Ysy+ypECT3
-	 W5p3Sr/kCIYcJ3M9mrwKpBSrYJt6hAM2ikDoeXlx4Z29bfWqeCoeHyxKJHrA+NYL1fzLt
-	 x91NlLL99LoOOkb8N++asrsn6yoUF+6HyTOEym3LGYS6EqKcYgBJg/8ix3aACo9xRhokR
-	 OX9+lBV0+qIbF0pE5t13lmLzuyqMtqCHeokJD1BxHEx+Gb5+6Xd1gRfC7UNRMqbxfeg==
+	t=1796755404;
+	b=pxDqpXKoSsnCwiqAgD47xYi9r0N0zGYVr1wmTn9TjC3n+bkWiaYQy8lhYy4f9R/z9hPS
+	 TkWGSO+Rxcf4IrJe31T9bLHqo7/fZawwbz8h8K10exh53QXOrzG3mrPYZXLRDLLWCZPJz
+	 VUk+nrEgJNSJcpw9wQNgLF7kRTTjvmlHgzeB9gAQjOsbhpypgTPXxIYOONxAmtUTGJE+N
+	 DimF2//ve2AKWDi8wNBK32VSVDU1Dg6Ck2gxuMlrrm8x2Yb7AQI3mIuvdr/uaN2qQm7Km
+	 KaHymSdNSwwHNnHtvTQUDCaRxkA9e2kQe1RfkpyAyRqwJLCKZ6ZGHEaGCC7fKALWUTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754993;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mPg9gVClBRHoINYLX1K33W0345UQPPkrZ2a7tu2NGiA=;
-	b=d/y1j4Bl1nzHDTdFESbvu3sAKOBHDHCkFXbOXZdtKchDuvd7ooYoFIFIJf3GlBblDI6H
-	 aBIiDlaUkg3lsNA0mo8cETsON+VtkL6dyqqp0dfq1YeC3UcyYSjkVREBBS5ffheL2SBGW
-	 oZ7RvMzMFYtY6hgl5cklFssa25tQM+SESmHl4OJKlZvj84UaHpKMYHjhcI5qTeMuUW+wU
-	 5X2cWfIcSUxtzS3nYSnrPo58kZw0djhytATOuR8SVcye1gattSBqOkIKgxFUmdVYetHaB
-	 5dEPs/TvF9ekSLzGvGQbwSsaBo/AFeBa0bMLlwQt1ZZQpPmmL9yT49Z0hm2Tw2C1dhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755404;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Oc8lpdVhZ+qI9Pycl81Bq87T4Ohqc8zF0knwJ++uqtg=;
+	b=yoO8vGuwN944/EixnNIOb+BE+I84fWS7zvdMK5huuXxwjsfWMz1fwk4i6QzOeA3WyWn4
+	 ET8qVj9sGC96vDSeSQ+YikdC8pXilrT2515r3jSkAo61WdBw1/IFO6+L0GtG+x2s+PCSV
+	 Vk62kh5PQEhDlPq+7iKe1rkg2Rw6ADKa1ONLATYyqRfPEF/VxDXPo9g3qxuayLzgbny4Z
+	 Yzdw2ToPcofkNcgBO4d8jPqQdZEcJBzix+EhwgZbZRE/p93MoM7trz85qHR7pNsBV5Ywn
+	 f3+u9YkmtOiLgnS0ZrFp7rbqGVDYBmehWuLiZHSQuonVXzIcHcTW7RS+jvW0rQMEiUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRn5sPsh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAYRj+Bq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14416606A31D;
-	Tue,  8 Dec 2026 18:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26C4606A335;
+	Tue,  8 Dec 2026 18:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRn5sPsh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CAC51F0092B;
-	Tue,  8 Dec 2026 18:36:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAYRj+Bq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D5D1F0092B;
+	Tue,  8 Dec 2026 18:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754992;
-	bh=mPg9gVClBRHoINYLX1K33W0345UQPPkrZ2a7tu2NGiA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CRn5sPsh/ji9lYNqmfkUy7I6voYmNfQTuxD0B8m9L8ckU28FB0c1jo7+1Ko03av2x
-	 ynGqT7rpDe6xF4ceJvbUMQopDBajD5xBXDU20857LVzZmXjg6jjGC4icLDeN6Y9ESl
-	 Z7BQxuSveOTIGTrkotOFHB6w0qdtvzaaSu+8UVbyyOCrHW4Li3wMjJtAXgnpxWuC6d
-	 p2H4dQGERTI6Fo0VhhcimYkIc9hv+UztRykdbnpXYbndh1I0DAN/ws0oBjZC6layul
-	 jp4IvrvyctfBUppdwCvbQFCoiumlCHsrdvUhCgOTky/eYPmVK6jWBQlrP7/A5A8kEo
-	 yMAxnVhy4WvqQ==
-Date: Tue, 08 Dec 2026 08:36:31 -1000
-Message-ID: <2b4d6edf050b4cef91a689baf9a6e0e2@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
-In-Reply-To: <20261204184041.1489976-13-shakeel.butt@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-13-shakeel.butt@linux.dev>
+	s=k20260515; t=1796755403;
+	bh=Oc8lpdVhZ+qI9Pycl81Bq87T4Ohqc8zF0knwJ++uqtg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eAYRj+BqgLB/jLRxBYayFhVnuy60eWoNZ+cUK9jRtW0Aru8r8S95Z/NxP/ZDj3vhr
+	 vqf69z6Mt/cqphOqzg/c2iYO3KqLgUrCWu6n2ZYycVqVLnBJ5xusiGrxuB105+mJ/U
+	 Y96uVaky4K0itkcRGUk72FbNDgp59dLaeBLX8yY42xn8qnfQkllsouVMZMXgyCHEhS
+	 VH8MqktFRSIbiCv5FnfS9OUrS8dgG438y9Nqosiz+zbcDwQ8ECB2Fnri/WIdz1Fl/I
+	 jzNsZcuJEW7wC6WCnOP96ZbsPL3EK6Qk76ifetcOmo4ypgvfTI0NE8HhSSeLK1SBBC
+	 vffJ0h8koppbA==
+Date: Tue, 8 Dec 2026 18:43:21 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Barry Song <baohua@kernel.org>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Meta kernel team <kernel-team@meta.com>, 
+	Linux-MM <linux-mm@kvack.org>, 
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, stable@vger.kernel.org, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH mm-hotfixes v2] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axhNTcxU-BWU47mg@thinkstation>
+References: <20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org>
+ <CAGsJ_4yLKOUsYWuDekqLVFcw9_W3BRqYYaXrwdvXM9UoABHi0g@mail.gmail.com>
+ <20261207220721.d233851aaa3539032ef61eff@linux-foundation.org>
+ <axezbfycwzxsFa87@KASONG-MC4>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -58,53 +70,48 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <axezbfycwzxsFa87@KASONG-MC4>
 
-Hello,
+On Wed, Dec 09, 2026 at 02:09:08AM +0800, Kairui Song wrote:
+> On Mon, Dec 07, 2026 at 10:07:21PM +0800, Andrew Morton wrote:
+> > On Tue, 8 Dec 2026 16:22:28 +1300 Barry Song <baohua@kernel.org> wrote:
+> > 
+> > > > ---
+> > > >
+> > > >
+> > > 
+> > > Hi Harry,
+> > >
+> > > Out of curiosity, in what scenarios do we actually need to switch between
+> > > MGLRU and CLRU dynamically at runtime?
+> > > This has turned into quite a monster, with tons of corner cases.
 
-On Fri, Dec 04, 2026 at 10:40:41AM -0800, Shakeel Butt wrote:
-...
->  - Set the new state of every cgroup in the subtree first, and walk the
->    tasks after that. Otherwise a task that this write already froze could
->    move to a cgroup that the walk hasn't reached and run again until the
->    walk gets there. A task frozen by an earlier freeze of a nested cgroup
->    can still run again if it moves while the states are being set, until
->    the task walk reaches it.
+Hi Baoquan,
 
-I don't think the two passes are needed. css_sets are what tasks migrate
-from and into, and that happens under css_set_lock. With the freeze state
-under css_set_lock too, a migration always sees a definite state on the
-destination and cgroup_freezer_migrate_task() applies it, and the walk
-applies the state of the css_set that the task is on at that moment. A task
-can't be missed either way.
+I don't have a strong use case for this, it's just fixing a correctness
+problem I noticed :-)
 
-A task which moves ahead of the walk can run again until the walk reaches
-its new cgroup, but that's a migration racing a freeze and, like with
-cgroup.kill, either order is fine. So, can this stay a single pass which
-sets the state and walks the tasks one cgroup at a time? That would take
-out walk_seq, cgroup_freeze_seq and the skipping of empty subtrees along
-with the frozen state races between the two passes.
+> > But this patch isn't only about the switch - it's also about a zone
+> > losing all its memory before the child is reparented.
+> > 
+> > That being said, the patch is quite a pain for my merging and
+> > scheduling plans and it seems to be churning around a bit so I'd like
+> > to pull it out of 7.4-rcX hotfixes and into the upcoming 7.5-rc1 merge
+> > window.
+> 
+> I'll send a FG v9 very shortly, based on Harry's v3 I think, (I've just
+> done the re-testing after rebase to v2 and just saw v3..).
 
-Also, as everything in cgrp->freezer is under css_set_lock now, can you
-move CGRP_FREEZE and CGRP_FROZEN there from cgrp->flags? I'd rather not mix
-flags with different locking rules in one field. Something like the
-following, which follows the names in legacy_freezer.c and replaces
-->freeze and ->e_freeze too:
+Apologies for the trouble :')
 
-	/* cgroup->freezer.flags, protected by css_set_lock */
-	enum cgroup_freezer_flags {
-		/* cgroup.freeze of this cgroup is 1 */
-		CGRP_FREEZING_SELF	= (1 << 0),
-		/* the parent is freezing */
-		CGRP_FREEZING_PARENT	= (1 << 1),
-		/* all own tasks and all descendants are frozen */
-		CGRP_FROZEN		= (1 << 2),
+> The
+> conflict is purely because of code shuffle. So Harry's fix comes
+> first I think? The conflict is still trivial.
 
-		/* the cgroup's tasks have to freeze */
-		CGRP_FREEZING		= CGRP_FREEZING_SELF | CGRP_FREEZING_PARENT,
-	};
+That's the usual process I assume but I'm fine either way if it
+causes pain.
 
-Thanks.
-
---
-tejun
+-- 
+Cheers,
+Harry / Hyeonggon
