@@ -1,97 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796702676;
-	b=ty9denprhzyJIIkappCPystxCd5rAvjVab6YU9TGf//pHkf90KbGe2mbZ10NZSMNdJJv
-	 0LE/6nrrQbuPooeHlJL2lk+56TNiFy7cmmZCAvqzo2dNyDTCXP0OltJVPDyPikmyTbvw8
-	 99IdZwhedLP3JSFoziK1PE6SOjXI6xvaX+YvRYStq9EbCICEQYZPUaqMKCkekIvRQYP0S
-	 pxXoaYHHfr7jInw3mneTXq/yUsYM4ybuhyNaHGx1RmxYGBi1h10gGByAx6YkaeUY+Gq75
-	 3ttw6U3tlPz54xnJqwrP2n4/79i89Xs1nj51wIsRonOwv2V7rloOs3cpC4cgf4oDWvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796702676;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=c7CA0vOlZ5BXfE3vZFjFAmZbMYt3aSIMejzZF0T+HZA=;
-	b=g8fzkQlke1CNmpsTED4cnwCzNdRjj/5qoy5eC2WQmIOC44qcMLuOH2EYJ3vF4GES/wxC
-	 ZuG6Vl3Hz/V75/MTMMPAX2JEiWKQmaNzveFC/TwAxIHjjKb3lL355pzeLSphX6VGPDUXT
-	 ZQZuwkTbzf+yhKzcDpiyUnGeLmXy7WND9dLt+0uKACaC36EKJ4qkRAR7/beKGNvokLjVu
-	 W784JtQJmSCjv8viBmg4S4F8Pwt2+5B/gDx3j1qdpMBIBn0ge8m24FJ0S0x0eXkrZd/Gv
-	 8zei+FL3Rh5kUoalkaaArtdViItVrbmJoi/2ikJDFw0ZQNYH0z5cH44KfO5JZ0/T/uw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eGBLerzg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.21
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011021.outbound.protection.outlook.com [52.101.57.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796704232;
+	b=UHpSzV63PssyU6ffQD574s9dlWE9reJqQpysvLpKsuL+i0mwUggoQlgFl8HS/ITwgseB
+	 E+7+MauKCGVRj3HTNiy4D+fQ9Sp3j0va2IO3LN4Pi5Sqd3LPYWvvaxmxYNvwLDteYGhAt
+	 itv7PyhJsNwzbvlGM+OaKIpWxeN9+Z6pKyjwYpzLgA0KWDEEiEmETixUtC2A9hMmSD7GN
+	 X6NhdebwPl+6MZFv97gkIokvkFxOi8ZY/ddt+sZHV2D/KEknnwnEQTKMXUXKsBWGDmTBs
+	 ps7VTQ7jU0Us1GcmDMsDDk738VEjb9MipXx9E/c5zjyuuls0O5IstqoLzgkETXGcB8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796704232;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=/+ygjdETKVRGBS63s+OawNkKWA8qb/vLDaSFLXsWdT4=;
+	b=icYVSJxeSAPmZ604p0ydYr0G+4sIDlSjMD2b0oCDfhy/Tru+XL/J2J935Ef78/Z/KTJi
+	 gVn/jcSJoDIcgdmpfjFPP3VZ5PU7xGFMyXnNRSWUg+Nb42wleifGuFQsXEE2cCFgzOg8H
+	 /qLPuko6Ut/lq8fBNBkOHBWcN7WaC8uEmlm3QydyYbKlGS00r1HpRT4uTu+4qKQAy/HWb
+	 TTTINVLg4ogNxYnoBxMHxiX8toQjXgpOzeTmlMjbQEVn6kw8E2vmZC4b80i3iBthAW7Jc
+	 QERjcteFElbhqMtb7GJrjIwFn6FOWm/5GaUFdUS8qla6VoyOHX4g8u3RuH5uXZEO4Mw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=U7Z+lyEN;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504CC606A31D;
-	Tue,  8 Dec 2026 04:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 504CC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BE9606A686
+	for <cgroups@vger.kernel.org>; Tue,  8 Dec 2026 04:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BE9606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eGBLerzg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kYhryJLTbz6GTgs6S/6/jxkrEn6b7vqIonPsKc6m/JiITP+RPwqNYtF9FO5TuxloSjDDMkB9k8L04HVSyRmIsOHEaZ0khUhVEA+0N7BNqMl/rIF+Ps+tod0HEs29kY0pFxBZevT7Dr7NYHcWowlkx2SvEb5dYY62UI9uKcaI5lN4jTJV2T462ss5d6lCM9ZCdQsuC9Eg4z0eSjBSgmOupLJ8yB/4OTriUryDcSTBCDx2Z7R4QuJN3e2rJZD/ywZCIxtEbr1CxrJwMAEso9o5c5T1AzcP/wJH1zxZ1cvINVXz5UBDW67S4+eAfKuQCVYFpzMRjI/IXKZfxCTjJOt9MA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c7CA0vOlZ5BXfE3vZFjFAmZbMYt3aSIMejzZF0T+HZA=;
- b=m964LZVx23Mj+pTlVmlt4Asc9LcYAMKs2h7qMfLcZzWJV5kI8dLAMUvei19m/jIp1fTrldOufh4ISgmUTbVXYSOiFOwDmR07A91ZgF9j6nJQQyOQVaOm1eh1lq47PwngJdFV01SnvMnCnj1xwZiwNkQAJUbIxu1VMJc4yVVl2jR1ez9SivpPU9C9Skv4zRemRnbrIhAURmH+VniCN+M6VcUYRrDEspYKtBPkbqq3If5B5GgBFf3gnpXZYAXcKyJ9oZm3BDOG2Ujf8/odCmf5x1g5mmCdp+mWc5t6Swnigm7LtLiY7YZwXuqpmhGheziG3Mg7/k/oRoYbID7XBPF/dQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=infradead.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c7CA0vOlZ5BXfE3vZFjFAmZbMYt3aSIMejzZF0T+HZA=;
- b=eGBLerzgvmjpW8FV4LxVz2XpqnWZKlPhEcu2Tr7hvIeYIZcSfu96rQSIjaqJVHZD0lyQEW2g6mFv2fFnjn59shz44T0OaF6TuhTXmx/LqcjUTLcXd+nDzi/MadEgYkfuOJFi8O8eoMgz8t3YvHyIXr5wlvP+iJgmIEdLx1ZhEr0=
-Received: from CY5PR04CA0002.namprd04.prod.outlook.com (2603:10b6:930:1e::14)
- by SAAPR12MB370563.namprd12.prod.outlook.com (2603:10b6:802:303::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 04:04:31 +0000
-Received: from CY5PEPF00000E74.namprd02.prod.outlook.com
- (2603:10b6:930:1e:cafe::95) by CY5PR04CA0002.outlook.office365.com
- (2603:10b6:930:1e::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 04:04:31 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CY5PEPF00000E74.mail.protection.outlook.com (10.167.247.36) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 04:04:30 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 22:04:30 -0600
-Received: from [10.136.32.174] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 22:04:24 -0600
-Message-ID: <62eceff0-a653-4511-b87a-6df547c78ef5@amd.com>
-Date: Tue, 8 Dec 2026 09:34:23 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=U7Z+lyEN
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b10d24345dso33819427b3.3
+        for <cgroups@vger.kernel.org>; Mon, 07 Dec 2026 20:30:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796704230; x=1797309030; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/+ygjdETKVRGBS63s+OawNkKWA8qb/vLDaSFLXsWdT4=;
+        b=U7Z+lyENyK3qwYTWlcY+r36PHdkmnFyeNpuzzQacI95UUPeDG3vcUx1ZlZGDhTRRNy
+         PAA5+XoBJrmBJWixH9DWPsjOme0Q6SxvQ7lb+QLIOzw8MbtGcLcpYRdlvVQpVhCmjjee
+         llU28ZZFKPpY224l9QQCVEkJ7GD3gAsXnvXfU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796704230; x=1797309030;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/+ygjdETKVRGBS63s+OawNkKWA8qb/vLDaSFLXsWdT4=;
+        b=l6RHz3Bk09U5qa8SQdovZxak+6qoUFrCQzg9sBafPTpGqnxcGK+UOgC0/a6lXk7v60
+         vBuZlyekvGHd6ox9u71zvcsXjkK3bWZIBW0BIIjUp8CKamfsNs3hTDTLLdCfayxNy0Jf
+         3accGhjnG9ncPRmm3aa/xl8p0SDNqn9sX7D353tPFO9z4nyP5/B4k4Qy9solTHgiMj4f
+         wWZaleyNfTevhcjzRByzFwYUSRMwAYmqoTQJcbHhcCu4rSjTcaZqe7dzhiYZDP9yoQoD
+         4Bbn8xKiCQfyvwixZYJGVqg1vsuSAb14w7ahCn6LMjhDnIKVMxUJJB/u6X2Q5iV453MQ
+         Bh3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGlFQCYB4kHGF+WA7yHEZvunws6Jta9+36mi++9WH8SoHG0LuzF5uGgFmaG90LHeVQYx0MW8oy7@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuOc5QJhHPSPoacfYUNABqGruBYGT+UFA7NKXYmmW6bSEhGEqE
+	0TV0YJ5b8bYgILVKySHXC4RLayRTC+jkZaf2XTCi2v6jmSeO/w85I95bPe8BoQNX1JQ=
+X-Gm-Gg: AZFdTZcfqMub2srucE36sM/Cuw7P2u9uUAwFgOMOGrsl3VOZ6sZTi86+DtpiEcu4Qvc
+	rauCIKq4sr9r4f1zViRlEX4XA9+hTK+r2Kh40C2neYeX5ras507g9Cf5MstqDrEq11/daRRDnp5
+	UiX/nzq483bJY3ev3BnfAPiZdOfGpQ0j+bvuUeIaW+jyemvoI9JMxB6EpVX4g/YEx+SM3hMdEAd
+	qXdrpSHETD1lUnHvupHxh+vwInANT9bP7lX2LCRJH53ycQgq2PlF4zeMU5q8mOLO6Nxy0c2oa5B
+	rnb/D1mlFzxNb0CmaUjZy6c/dOs6g6rrHs47Wwlm0MaTxgRn9/fP/FUxZwIG+3TLDj2Co5czFYx
+	mzuKfU6rPWtQtTw6tPUm8Z7DRPfQ6ACU1y+uookX06HDs4zkLc0nA6W9DNL4lGXWS9lWz0xGbi3
+	6+QJAKNhDpxBbuwHXKwMUD98rkw0rQ0DYcYLkIryMK9HFeHeMjO2bORLxN1hxzoYmfP1D/tIxI5
+	iQLb33qUIoKaJ1faEuOhgrFhgVh2AT1DBnH+otmecVueCeEUVEsDSpPaeN5wzRcQ657YQyU6Klf
+	wA1Rkshr5+fF0o7yz6QsrhNkMvdqZoEUPSrjrA3NjtbN7N/1MJ6njpQkQl8zzm1enVelyNBH/0J
+	tfodhJ4NBXaINc1UrB6Vmc6xV9svB3xLaQ4yWQjpjtLdroR6Szj9U5Mba9sUQqlfBhr42KTswEn
+	aBEPHxEgGhd82Jrdd3JKRJ893FaHWEQ7DrgMvRdyVDFvoRVzCdAIWB1YC56DA80m7wAxiK4DRsc
+	HifSGzvgUeaYP/8U5K6QZeBg8z3A+QIw3+hrpU2HJr7
+X-Received: by 2002:a05:690c:9c06:b0:8b1:8738:bd32 with SMTP id 00721157ae682-8b659db0c96mr60974507b3.4.1796704230466;
+        Mon, 07 Dec 2026 20:30:30 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d36a34sm54730667b3.11.2026.12.07.20.30.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 20:30:29 -0800 (PST)
+Date: Mon, 07 Dec 2026 20:30:26 -0800
+Message-ID: <6343f6e1254d75be39b27e612af5845b4a951ad5.1796704193.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] mm: page_alloc: support __GFP_ACCOUNT in the bulk allocator
+To: Johannes Weiner <hannes@cmpxchg.org>,
+    Michal Hocko <mhocko@kernel.org>,
+    Roman Gushchin <roman.gushchin@linux.dev>,
+    Shakeel Butt <shakeel.butt@linux.dev>,
+    Andrew Morton <akpm@linux-foundation.org>,
+    Vlastimil Babka <vbabka@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+    Harry Yoo <harry@kernel.org>,
+    Suren Baghdasaryan <surenb@google.com>,
+    Michal Hocko <mhocko@suse.com>,
+    Brendan Jackman <brendan.jackman@linux.dev>,
+    Zi Yan <ziy@nvidia.com>,
+    cgroups@vger.kernel.org,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    axboe@kernel.dk,
+    urezki@gmail.com,
+    willy@infradead.org,
+    kernel-team@meta.com
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -101,206 +110,215 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] core scheduling latency with idle load
-To: Peter Zijlstra <peterz@infradead.org>, Thorsten Leemhuis
-	<regressions@leemhuis.info>
-CC: Mihail Mihov <mihovmihailp@gmail.com>, <mingo@kernel.org>,
-	<longman@redhat.com>, <chenridong@huaweicloud.com>, <juri.lelli@redhat.com>,
-	<vincent.guittot@linaro.org>, <dietmar.eggemann@arm.com>,
-	<rostedt@goodmis.org>, <bsegall@google.com>, <mgorman@suse.de>,
-	<vschneid@redhat.com>, <tj@kernel.org>, <hannes@cmpxchg.org>,
-	<mkoutny@suse.com>, <cgroups@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <jstultz@google.com>, <qyousef@layalina.io>,
-	<regressions@lists.linux.dev>
-References: <20260605105513.354837583@infradead.org>
- <20260605124052.227463677@infradead.org> <avt_mdiPQ5gwAisa@lima-fedora>
- <add0d6ee-c28d-4274-b8d1-58638abac47a@amd.com>
- <741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info>
- <20261207144704.GR2668564@noisy.programming.kicks-ass.net>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <20261207144704.GR2668564@noisy.programming.kicks-ass.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E74:EE_|SAAPR12MB370563:EE_
-X-MS-Office365-Filtering-Correlation-Id: f3330f8b-6623-4d7a-e5bd-08df54e05c5c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|7416014|1800799024|36860700016|30052699003|4143699003|11063799006|261009221727099003|261009223027099003|261009220027099003|261009221227099003|261009223327099003|261021121427099003|261021123027099003|13003099007|22082099003|18002099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	E6GYV74D4iHVi5HCClqHveWNgsoZmIGJ/ljzVKDJZMDRjjKn9XN6+0SZhJrOSRAexEtt4JG57an4Q9qqIm9ZmHOElH8iDPsXqE4qqf4wwtzJtIudT6ZrMGrrGexEV8aiEQFLriN5kC8BLsEg9+h7pQFoxVzrJNhWz5f1NXNWx2Kboq6s/Jb5cgez1chC9OYKHHvkRn3wjQ/1GNw7yKfJlSLJs8VS1IGQ+wCbUPvuXBZfcIG54W/mDQESd/UYRpBb+FThvmkC9drx1Ofi5oaW56VTrbUPE/ZN6hnpJ+Xf8sXynw4RklE2r4VcEeWnv+9j5Xu42RnDdgnNImcnEzdBnvZJgBK+zcSBxBHb63GsO/Xqyl1w/KvC+wFAAOPaXJvQeu551mDv8TMz8hGFg9xtQxeCi0qnG40hJusK942LX2/g0MW49wbYC7X6nS9szHMSHxurpeNZqLt1vGFMKxTh4h5brGWma8TltK0lfXlVofZogINI/wrbr7gBAok3R+a4MfPv0FTe+mVGeHQwhtpCgURGT4OHT896LTGBxz79Q0ye2qu8Ycaf07sbSxcD0h0jwZdqJXLEuAp2nu86zkSfrA980vX00POg9b0cI84OrKBjNhxvJXPt/Cku0K9JRycjBF2eZof6kWevh0Wp2gMs7KtGDE8cl20QBQ66+D9o9xI=
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(7416014)(1800799024)(36860700016)(30052699003)(4143699003)(11063799006)(261009221727099003)(261009223027099003)(261009220027099003)(261009221227099003)(261009223327099003)(261021121427099003)(261021123027099003)(13003099007)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	LviXyBMailMid65PvX/ZCiTD62swZ6JAzPA9jMaKEHKlT9cfihCQDL9a2D77eqEjFElv/N/zY6Fuiczh4GrZGf7CYsYupfd+IGmpmRQf8j24OXOYz/i1pJyHOLvVpOJjrDO1SvlHaRRcaSOYIrDB1lh+9ny8rJhcNv6/hbGKZQBZ8FoP9ZAsADMA8fyU8eroc9XlGcQQVn5xinpc28FxBubzOsLC3F3r+Kz1QlLfe4YRTtnh7+jkRSPg+Jrg+L7l/0CllmQVxdKq+FNCu0NH0zmrUcxQNqE77a3qxrwr6kPYjTsWD0pG7/a9ZjiOgTwH47/lyq/MITx65cGPtDgfvGdQ9hF/ttguhXuXilEG0/Fb8TMdiOhPzIMIbv8ncZgHKF1k/iGfieOnp9AzwVXHTCqZBN/u6Pmctmw/XM1H9FX+p5lonAPVvB+njzVadaRS
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 04:04:30.7972
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f3330f8b-6623-4d7a-e5bd-08df54e05c5c
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E74.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAAPR12MB370563
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hello folks,
+I ran into this while looking at adding charging for copy_splice_read().
+io_uring regions and the vfio migration drivers (mlx5 and virtio)
+already pass __GFP_ACCOUNT to alloc_pages_bulk(), so there's some demand
+for this beyond splice, it seems.
 
-On 12/7/2026 8:17 PM, Peter Zijlstra wrote:
-> On Mon, Dec 07, 2026 at 01:14:21PM +0100, Thorsten Leemhuis wrote:
->> On 11/17/26 11:22, K Prateek Nayak wrote:
->>> On 11/17/2026 3:52 AM, Mihail Mihov wrote:
->>>> On Fri, Jun 05, 2026 at 02:40:20PM +0200, Peter Zijlstra wrote:
->>>>> @@ -14893,30 +14803,8 @@ bool cfs_prio_less(const struct task_str
->>>> [...]
->>>>> -     se_fi_update(sea, rq->core->core_forceidle_seq, in_fi);
->>>>> -     se_fi_update(seb, rq->core->core_forceidle_seq, in_fi);
->>>>
->>>> In case it helps: adding these two calls back on v7.3.4 brought the
->>>> cookie p99 back to 55 us.
->>>
->>> I can confirm I see skipped cfs_rq->zero_vruntime_fi updates for root from
->>> cfs_prio_less() which would have previously bumped up the zero_vruntime_fi
->>> at common ancestor.
->>>
->>>> I don't know whether that is the right thing
->>>> to do, only that it changes this result.
->>>
->>> It might be since cfs_prio_less() would have compared the zero_vruntime_fi
->>> at common ancestor but now, everything is driven at root cfs_rq.
->>>
->>> That said, perhaps se_fi_update() could itself be optimized now with
->>> flattened pick. Could you try below changes a try:
->>>
->>>   (Prepared on top of v7.4-rc3; Lightly tested)
->>
->> Prateek, Mihail: was this ever applied or solved in a different way? I
->> nopticed that there were changes that address bugs in the culprit for
->> this regression, but from a quick look they look different. Ciao, Thorsten
-> 
-> It has not; Prateek, can you write a proper Changelog to go with it?
+Let's allocate the batch as usual and charge it afterwards with one
+obj_cgroup_charge().
 
-Sorry for the delay! Here is a patch based on tip:sched/urgent. It has
-been running fine for a couple of hours now with a sched-messaging
-coresched stress running in background alongside normal activity.
+The batch charge reclaims if it has to, but it doesn't retry, call the
+OOM killer or force the charge. When it fails, the pages are charged one
+at a time with the caller's gfp instead, as they are now, and those that
+still can't be charged are freed. So a cgroup that is at its limit with
+nothing to reclaim sees the same reclaim and OOM behaviour as before.
 
+A couple of things worth noting:
+
+1. Since the pages are allocated before they are charged, an accounted
+   request gets at most 512 pages per call. That bounds what a caller
+   can hold before its cgroup is charged for it. It also keeps callers
+   that were held to one page per call from now dilly dallying under the
+   pcp lock.
+2. The pages to charge have to be next to each other in the array.
+
+Here are numbers with gcc 16.2.1 on an i9-14900HX in a four level deep
+cgroup. The splice rows have a test patch that makes copy_splice_read()
+pass __GFP_ACCOUNT and top up a short batch one page at a time:
+
+                                           before  after  not charged
+    16 pages allocated and freed, ns/page     139     47           38
+    splice through a 64K pipe, MiB/s        22267  26773        29488
+    same in the root cgroup, MiB/s          24495  28995        29134
+
+Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-Date: Tue, 8 Dec 2026 02:50:44 +0000
-Subject: [PATCH] sched/core: Use root cfs_rq to track zero_vruntime_fi for
- core-wide pick
+This is based on mm-new with "memcg: speed up memcg_kmem_charge_page()
+and friends" [0] applied, and the numbers above were measured on it.
+That series charges kmem pages through the objcg stock and lets the
+stock hold whole pages.
 
-Prior to the introduction of flat cgroup pick, each cfs_rq with queued
-entity used to track the zero_vruntime at the force idle sequence. This
-information at common cgroup ancestor was used to select core-wide pick
-amongst the fair tasks.
+[0]: https://lore.kernel.org/r/cover.1796670031.git.chris@chrisdown.name
 
-With flattened pick, all the vruntime tracking is done exclusively at
-the root cfs_rq which should be the only entity tracking the
-zero_vruntime_fi to drive preemption / core-wide pick.
+ include/linux/memcontrol.h |  9 +++++++++
+ mm/memcontrol.c            | 41 ++++++++++++++++++++++++++++++++++++++
+ mm/page_alloc.c            | 28 ++++++++++++++++++++++----
+ 3 files changed, 74 insertions(+), 4 deletions(-)
 
-Rename se_fi_update() to cfs_rq_fi_update() which now updates the
-rq->cfs.zero_vruntime_fi. Rest of the core-wide pick already uses
-rq->cfs for all the decisions.
-
-During the conversion to flattened pick, the zero_vruntime_fi update in
-cfs_prio_less() was lost. Re-introduce it since cfs_prio_less() can be
-called during from task enqueue path when a new task is queued onto the
-rbtree via:
-
-  rb_sched_core_less()
-    __sched_core_less()
-      prio_less()
-        __prio_less()
-          cfs_prio_less()
-
-The first enqueue to an idle CPU must ensure the zero_vruntime_fi is
-reflected correctly in case the wakeup / migration doesn't preempt the
-core-wide pick readily.
-
-Following are tail latency results from cyclictest with these changes:
-
-o i7-1185G7 (4C/8T) (PREEMPT_LAZY, HZ=300) credits to Mihail:
-
-  kernel              no cookie  cookie
-  v7.4-rc3            53         3290
-  v7.4-rc3 + patch    53         54
-
-o 4th Generation AMD EPYC (PREEMPT_LAZY, HZ=250, HRTICK):
-
-  kernel              no cookie cookie
-  v7.4-rc6            63        3160
-  v7.4-rc6 + patch    63        64
-
-Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")
-Closes: https://lore.kernel.org/lkml/avt_mdiPQ5gwAisa@lima-fedora/
-Debugged-by: Mihail Mihov <mihovmihailp@gmail.com>
-Tested-by: Mihail Mihov <mihovmihailp@gmail.com>
-Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
----
- kernel/sched/fair.c | 24 +++++++++---------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
-
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index becbf92bb805..be1d29ad39be 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -15274,30 +15274,21 @@ static inline void task_tick_core(struct rq *rq, struct task_struct *curr)
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 72a2a385b357..f9c6f5654f02 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -1800,6 +1800,8 @@ static inline int shrinker_id(struct shrinker *shrinker)
+ bool mem_cgroup_kmem_disabled(void);
+ int __memcg_kmem_charge_page(struct page *page, gfp_t gfp, int order);
+ void __memcg_kmem_uncharge_page(struct page *page, int order);
++unsigned int __memcg_kmem_charge_bulk(struct page **pages,
++				      unsigned int nr_pages, gfp_t gfp);
+ 
  /*
-  * se_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if needed.
-  */
--static void se_fi_update(const struct sched_entity *se, unsigned int fi_seq,
--			 bool forceidle)
-+static void cfs_rq_fi_update(struct cfs_rq *cfs_rq, unsigned int fi_seq, bool forceidle)
+  * The returned objcg pointer is safe to use without additional
+@@ -1899,6 +1901,13 @@ static inline void __memcg_kmem_uncharge_page(struct page *page, int order)
  {
--	for_each_sched_entity(se) {
--		struct cfs_rq *cfs_rq = cfs_rq_of(se);
--
--		if (forceidle) {
--			if (cfs_rq->forceidle_seq == fi_seq)
--				break;
--			cfs_rq->forceidle_seq = fi_seq;
--		}
-+	if (forceidle && cfs_rq->forceidle_seq == fi_seq)
-+		return;
- 
--		cfs_rq->zero_vruntime_fi = cfs_rq->zero_vruntime;
--	}
-+	cfs_rq->forceidle_seq = fi_seq;
-+	cfs_rq->zero_vruntime_fi = cfs_rq->zero_vruntime;
  }
  
- void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi)
- {
--	struct sched_entity *se = &p->se;
--
- 	if (p->sched_class != &fair_sched_class)
- 		return;
- 
--	se_fi_update(se, rq->core->core_forceidle_seq, in_fi);
-+	cfs_rq_fi_update(&rq->cfs, rq->core->core_forceidle_seq, in_fi);
- }
- 
- bool cfs_prio_less(const struct task_struct *a, const struct task_struct *b,
-@@ -15315,6 +15306,9 @@ bool cfs_prio_less(const struct task_struct *a, const struct task_struct *b,
- 	cfs_rqa = &task_rq(a)->cfs;
- 	cfs_rqb = &task_rq(b)->cfs;
- 
-+	cfs_rq_fi_update(cfs_rqa, rq->core->core_forceidle_seq, in_fi);
-+	cfs_rq_fi_update(cfs_rqb, rq->core->core_forceidle_seq, in_fi);
++static inline unsigned int __memcg_kmem_charge_bulk(struct page **pages,
++						    unsigned int nr_pages,
++						    gfp_t gfp)
++{
++	return nr_pages;
++}
 +
+ static inline struct obj_cgroup *get_obj_cgroup_from_folio(const struct folio *folio)
+ {
+ 	return NULL;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index d47c1d98282e..de6be3856a28 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -3375,6 +3375,47 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
+ 	obj_cgroup_put(objcg);
+ }
+ 
++/**
++ * __memcg_kmem_charge_bulk: charge an array of order-0 kmem pages
++ * @pages: pages to charge
++ * @nr_pages: number of pages in @pages
++ * @gfp: reclaim mode
++ *
++ * Returns the number of pages that were charged, counted from the start of
++ * @pages. The caller has to free the rest.
++ */
++unsigned int __memcg_kmem_charge_bulk(struct page **pages,
++				      unsigned int nr_pages, gfp_t gfp)
++{
++	gfp_t batch_gfp = (gfp & ~(__GFP_NOFAIL | __GFP_HIGH)) | __GFP_NORETRY;
++	struct obj_cgroup *objcg;
++	unsigned int i;
++
++	objcg = current_obj_cgroup();
++	if (!objcg || obj_cgroup_is_root(objcg))
++		return nr_pages;
++
++	/* The objcg stock takes the number of bytes as an unsigned int */
++	if (nr_pages <= UINT_MAX >> PAGE_SHIFT &&
++	    !obj_cgroup_charge(objcg, batch_gfp, nr_pages << PAGE_SHIFT)) {
++		obj_cgroup_get_many(objcg, nr_pages);
++		for (i = 0; i < nr_pages; i++)
++			page_set_objcg(pages[i], objcg);
++		return nr_pages;
++	}
++
++	/*
++	 * Mimic the way retries, OOM kills, forced charges, etc work for single
++	 * pages
++	 */
++	for (i = 0; i < nr_pages; i++) {
++		if (__memcg_kmem_charge_page(pages[i], gfp, 0))
++			break;
++	}
++
++	return i;
++}
++
+ static struct obj_stock_pcp *trylock_stock(void)
+ {
+ 	if (local_trylock(&obj_stock.lock))
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index aa1ed599c7c6..51108e1ce179 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5187,6 +5187,12 @@ static inline bool prepare_alloc_pages(gfp_t gfp_mask, unsigned int order,
+ 	return true;
+ }
+ 
++/*
++ * A __GFP_ACCOUNT batch is allocated under the pcp lock and only charged once
++ * it is complete, so it can't be arbitrarily large.
++ */
++#define BULK_ACCOUNT_MAX_PAGES	512
++
+ /*
+  * __alloc_pages_bulk - Allocate a number of order-0 pages to an array
+  * @gfp: GFP flags for the allocation
+@@ -5222,6 +5228,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
+ 	unsigned int zonelist_iter_cookie;
+ 	int nr_populated = 0, nr_account = 0;
++	bool charge;
+ 
  	/*
- 	 * Find delta after normalizing se's vruntime with its cfs_rq's
- 	 * zero_vruntime_fi, which would have been updated in prior calls
+ 	 * Skip populated array elements to determine if any pages need
+@@ -5238,10 +5245,6 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	if (unlikely(nr_pages - nr_populated == 0))
+ 		goto out;
+ 
+-	/* Bulk allocator does not support memcg accounting. */
+-	if (memcg_kmem_online() && (gfp & __GFP_ACCOUNT))
+-		goto failed;
+-
+ 	/* Use the single page allocator for one page. */
+ 	if (nr_pages - nr_populated == 1)
+ 		goto failed;
+@@ -5261,6 +5264,10 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
+ 	gfp &= gfp_allowed_mask;
+ 	gfp = current_gfp_context(gfp);
++	charge = memcg_kmem_online() && (gfp & __GFP_ACCOUNT);
++	if (charge)
++		nr_pages = nr_populated + min(nr_pages - nr_populated,
++					      BULK_ACCOUNT_MAX_PAGES);
+ 	zonelist_iter_cookie = zonelist_iter_sample();
+ 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
+ 		goto out;
+@@ -5326,6 +5333,9 @@ retry_this_zone:
+ 
+ 		/* Skip existing pages */
+ 		if (page_array[nr_populated]) {
++			/* The pages to charge have to be next to each other */
++			if (charge && nr_account)
++				break;
+ 			nr_populated++;
+ 			continue;
+ 		}
+@@ -5354,6 +5364,16 @@ retry_this_zone:
+ 	__count_zid_vm_events(PGALLOC, zone_idx(zone), nr_account);
+ 	zone_statistics(preferred_zone, zone, nr_account);
+ 
++	if (charge) {
++		struct page **batch = page_array + nr_populated - nr_account;
++		int nr_charged = __memcg_kmem_charge_bulk(batch, nr_account, gfp);
++
++		while (nr_account-- > nr_charged) {
++			__free_page(page_array[--nr_populated]);
++			page_array[nr_populated] = NULL;
++		}
++	}
++
+ out:
+ 	return nr_populated;
+ 
 
-base-commit: c8d7d8951baad1e88a285148ced25a6173a70c00
+base-commit: 322dd7b72d346339df1dbcb3fd48a9842b8fa2a0
+prerequisite-patch-id: 213e8c8c84b6de5e90657657d822dff57955777c
+prerequisite-patch-id: 1a0f825ce22d567d33d0ec09ede4d81455038425
+prerequisite-patch-id: 477d03b4413a66ce16eeae204064778b78383469
+prerequisite-patch-id: 8499e9bc1751ff73c8ca923289dee4dad4b0b89b
 -- 
-Thanks and Regards,
-Prateek
+2.56.1
 
