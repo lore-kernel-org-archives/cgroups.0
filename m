@@ -1,75 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835368;
-	b=5d7HSpD3bZnkoPKnkTOqGB7SScwP49SXLgz4LXtRqKDuM8VYwV5kHousjzhF8M3uwjlZ
-	 r5qsjO9t3nlhX4pL4YsEQIvN/nHmWyTK2wcdvapN4rxm8jIAqD3X3Dn5toBZa3QxZHIhH
-	 hHfpUILlPZYonOot3QWk1hUW7CoNaDP9e/O/zeAiI4YBqo4KxHEd8rCy3Wi2Y6GI23Kro
-	 GgclPUpPCn62ghZS3zlHDmrtA7Oo4j7BSTxdzh9LYTTMrHbEVpt54qmR3HTTcI/Kv3//E
-	 mdiyLDSEvS0Q7x/7l50hqCNahAYWkA5hS5vGhn6UmSqzqIv9CYsrw9w8Jlifs7HtF3g==
+	t=1796837142;
+	b=GjxESmdHpDGl27ewkW+cKQM480pdLFPAoVSi7dhzK8lPQFEkv3eRIyWLuxxoruZCwgzx
+	 Kp5Uefu5LnOhiwd66NFaSN+2gmcD4cgyZ5/21CaQrEkhlPqFBU2WgUSleiODkCsf+FX3X
+	 RNf/YE9zNfKqdip9MikrL2g9UTa2X47Uq0lACTeqDUgOfjNjyYlDz0DHPlAXTJBT1VTcY
+	 kHYaKqpbUPgiVk7Eai2qoWa4UqPo348aG6mVXAuauoCGjDItGnM9uEhra/2YTtvytvUSc
+	 obISkgE92P6SzjqGIx95hQ/DzC6dRPaBVu5syKouS/4hZtopscy+IGyzIK+sxpsjWDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835368;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BpCd8XShPgXxKRE+lPjU/FO7OSy39bw7J9wtkQ6Ykn8=;
-	b=DEmc8XBCSjkKQuGTnsCsbpEB4sukZ6OIqg87NcJFMoxlx08MqLHtlEqP0mqnspRP4U1u
-	 Qi8CzMqKQ4BYA6VWYIG21mGKOVB7d7Qn0jd+1qwleicQwvGIS50LKFLfdklTfwthYV2mP
-	 DjNw59xnb9XhcfImikvIqXKKWM2BoGJN9KLq80TPCjYUElUSFNt+eV3MI3gIyN0XfetEO
-	 4UVgU9aG7h0hUi6y2dL08bYzMRL0L6QzdnSklXt5xvLePIkq17gvBGmF5/tUlQvwMjN4g
-	 t3/41AA44+xjJEZ6ZK6ZEfRn8Z3DyTIb8boDlbOuTcQKnQ53TnhKEqcJorR6gpmbf3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837142;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=kjYaUJ3b7yyUSdzItqFOB5w+VfFNOZn6bwPbeUmnKeI=;
+	b=orRnIepZu03v46H34vNZ25LWV8s/S5gXLwZUT3fVfIQCTKEaUmymNz/QQ3K/pLgNTyTi
+	 orl9HhAJajoyPEl26HNzThKllCzgwxgkWeXUFpaGEivAcecCpbl/hOoca6cTLYxJnZ5aZ
+	 cgdJDjipVoqR/hUFKIFrI1H5BdmeRY9avS/KLrFyYVVGSGT/aJxvJao3fzVrVEukaeK+0
+	 aahlgt9n34b2VsBBsBqLszkMSyrFQqUQ5T77i8YP7G+Ous4TIbqjP06qPycK4qpkNhLOH
+	 j0GxSTeKWxLFCT//g715iAcDdoUmSlEweGXa52/qHZba61ifjwDNfk4/ju/dqyJ3xqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="RboR/eQk";
-	arc=none smtp.remote-ip=95.215.58.131
-Received: from mta1.migadu.com (out-131.mta1.migadu.com [95.215.58.131])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fAz0BCIz;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F3C606A338
-	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 16:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F3C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AABD606A32D
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 17:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AABD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RboR/eQk
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YQ1jAzlzY0iyVRbaGKkIWG4Bc98PF6BIJe8P66Q8bsI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796835365; v=1; x=1797440165;
- b=RboR/eQkHDjfuz7DnERgY4oAt4WtigjEaHR5iGVLrCU+4/KEgTX4Hx7NEWTu0Fi0ZLVEsXU+
- Q/6jpZ+u1Un3v0peZrlErbnBd43G4k4K+RB1CMXxSzDfHj5u+Tc0KpQ5rGJWHKh0OUp3zKAOqjy
- NJxTHu3p+R1o++uOVdVSTTa8=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id afe259b89c8155e7;
-	Wed, 09 Dec 2026 16:56:04 +0000
-X-Mizu-Trace-ID: afe259b89c8155e7
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 8/8] cgroup/freezer: keep the freezer state in cgroup->freezer.flags
-Date: Wed,  9 Dec 2026 08:55:25 -0800
-Message-ID: <20261209165525.3433580-9-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261209165525.3433580-1-shakeel.butt@linux.dev>
-References: <20261209165525.3433580-1-shakeel.butt@linux.dev>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fAz0BCIz
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b30cbfa628so8726427b3.0
+        for <cgroups@vger.kernel.org>; Wed, 09 Dec 2026 09:25:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796837140; x=1797441940; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=kjYaUJ3b7yyUSdzItqFOB5w+VfFNOZn6bwPbeUmnKeI=;
+        b=fAz0BCIzjQ92EajiL52xabD0YdCpvxII6dRMvWDTdNNxae7ov3KuCOB5EX7LqXyKFP
+         G10z7kzAZ1fIM7ltfRtIGuNgUhHjRHbu/bIauXVBEm592tdWua1vW31RdH9XBcdlo21o
+         x4uwisVOxVDCdoMhlTmN7uMUCq9YWoIdPv/kQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796837140; x=1797441940;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kjYaUJ3b7yyUSdzItqFOB5w+VfFNOZn6bwPbeUmnKeI=;
+        b=GqZUtQagFwKU8cua+Zffv24g93XNOnfkNQlwp7pCDobFbPEgGT6dHDv6GwaCtjD51k
+         azfkKhGD0ltmBNL7BVPfSedaK6DX8LO11b4fzb3r5DI01CFGJX7Gsq9XcbrXVTQi5yqo
+         6RVar/4VgSd4O8YNTMd1nFo1jhnO/Ewt4yumeTXk6vCTBuxrYZMuF61PnZX/ybD5WzUh
+         ekLJlEb1C8PgIt+jnfDyoV9iNz+qaLGXyYdz/py2Rcao2nGg/4Ojd0sN8TPArP3GYQRJ
+         i+3NXFyO2elSg3gLcUTj0t1lu4n+ws3HM8dGMzuAIn3dz0pW6Tna/l4Sti4+lwH8W4vF
+         SxXw==
+X-Forwarded-Encrypted: i=1; AL+hErGp3ptr1kOsFIAG+hEd0+eeK0rAA/iRnR/SgafXpwv34d1US5xgk9zzOXanAN0AJW3Ap7jaDfV+@vger.kernel.org
+X-Gm-Message-State: APuU4Z8J/yjjTS3HTEdbrfgh2ojziPtwEfx/xMD6U9p1iYlU1tq/mdMX
+	RT5qOzqIVo3mdMS9nB2TMArI1yNx2jLJX9efUJ4l8Ucxv1MfqjbcSQ8amskVY5G9IPc=
+X-Gm-Gg: AZFdTZdJtSh8xgTuuwMnmwdIL9Az1Sf90jfYk5oUk+JwUPaYwHeLbK75syc0JAleKbO
+	G1PGp708kVWP5GW4nnvyHB3sVR7fE0OnDqO5BT9RKtJiJ8A7jT79cKa4jL6p1tJeBzA6Cg5q44I
+	GmZkzk5VnYr+w0wqDtcAhwADEfawf6Le0BM6/QsouCF7uGSSYRE2E3vpstQxPYlkXp7iNb8Kvsl
+	JVb9VF9wrPC06Dxk1CleE2DMNOeHGb2TN3GOaBu8aovh6jjR4ATJOLK7DRfVmy1qNsC8Q5FFrxC
+	wcwEgRKoRJyvWi07IU9jc+M7+McyjqgayTPxtt3ZWkhIIKhxkHL7xrgq/jqKX+rA0hb+VVNtvs7
+	GITq+DxeFKCkvvQCB0xSC/FfJgsjyJ7Q2nGDZ+7w2K1T6yVQG4DKqyABXkkYJ5CsLtu6bCfldH4
+	FiG4XzPoAXeSQnDhN5dwoGS/B19klGd+Q4Cx8DqtHEi7dcsgtRrASBks9p2ACfyD9ZS+EXd5C1i
+	bsqmhiMdnNG+yBsCUjSan4iLUiqq/Bl38FdUac84Ldlu0B+EwnGV9nnFnqj4wj+TwDj1+eIPmW8
+	jjaGctCFADxMRcqa5POL4rE+mY0AX7lKYhG9f0fnbRKud7A9Ly1OeDslT9zAX/yXnQbM9C8C1Cz
+	uSvSfkoTaxFM8JwUs7s1OauwGsqTUBQ0a0MHBFOYbpk/4s2EQFJR4LNlfS2BNq/TjY1bCk9vbTW
+	S2pAF1EaqDS5X7gxPfT9Ik1+mQmHk5t3Hn805gPGHoE6pRq6nZ2jQRtRWFiAc2yzA/3KiD/Dq0C
+	WoHVihB/bA83yGcsLkA2ADBaRbtcCzR1njLJdFk
+X-Received: by 2002:a05:690c:4392:b0:8b4:bc98:aa51 with SMTP id 00721157ae682-8b735b46cd6mr12703667b3.45.1796837140105;
+        Wed, 09 Dec 2026 09:25:40 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ed8b1sm12582297b3.38.2026.12.09.09.25.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:25:39 -0800 (PST)
+Date: Wed, 09 Dec 2026 12:25:37 -0500
+Message-ID: <90c77ebc66d42ed2f9a1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2] mm: page_alloc: support __GFP_ACCOUNT in the bulk
+ allocator
+To: Johannes Weiner <hannes@cmpxchg.org>,
+    Michal Hocko <mhocko@kernel.org>,
+    Roman Gushchin <roman.gushchin@linux.dev>,
+    Shakeel Butt <shakeel.butt@linux.dev>,
+    Andrew Morton <akpm@linux-foundation.org>,
+    Vlastimil Babka <vbabka@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+    Harry Yoo <harry@kernel.org>,
+    Suren Baghdasaryan <surenb@google.com>,
+    Michal Hocko <mhocko@suse.com>,
+    Brendan Jackman <brendan.jackman@linux.dev>,
+    Zi Yan <ziy@nvidia.com>,
+    cgroups@vger.kernel.org,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    axboe@kernel.dk,
+    urezki@gmail.com,
+    willy@infradead.org,
+    kernel-team@meta.com,
+    sashiko-bot@kernel.org
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -79,474 +112,226 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-The freezer state was split between cgroup->freezer.freeze and e_freeze,
-and the CGRP_FREEZE and CGRP_FROZEN bits of cgroup->flags. All of it is
-protected by css_set_lock now, while the other bits of cgroup->flags
-follow other rules. Keep it in one cgroup->freezer.flags field, with the
-names of legacy_freezer.c:
+I ran into this while looking at adding charging for copy_splice_read().
+io_uring regions and the vfio migration drivers (mlx5 and virtio)
+already pass __GFP_ACCOUNT to alloc_pages_bulk(), so there's some demand
+for this beyond splice, it seems.
 
- - CGRP_FREEZING_SELF: cgroup.freeze of the cgroup is 1 (was freeze).
- - CGRP_FREEZING_PARENT: the parent is freezing.
- - CGRP_FROZEN: all own tasks and all descendants are frozen.
- - CGRP_FREEZING: either of the first two (was e_freeze and CGRP_FREEZE).
+Let's allocate the batch as usual and charge it afterwards with one
+obj_cgroup_charge().
 
-CGRP_FREEZING changes together with the freeze time, in the freeze_seq
-section. cgroup.freeze and cgroup.events read the flags without a lock,
-as before.
+The batch charge reclaims if it has to (and may try once more after
+draining the stocks), but it doesn't call the OOM killer or force the
+charge. When it fails, the pages are charged one at a time with the
+caller's gfp instead, as they are now. Those that still can't be charged
+are freed.
 
-No functional change.
+So that is to say a cgroup that is at its limit with nothing to reclaim
+sees the same OOM and throttling semantics as before.
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+A couple of things worth noting:
+
+1. Since the pages are allocated before they are charged, an accounted
+   request gets at most 2M of pages per call. That bounds what a caller
+   can hold before its cgroup is charged for it. It also keeps callers
+   that were held to one page per call from now dilly dallying under the
+   pcp lock.
+2. The pages to charge have to be next to each other in the array.
+
+Here are numbers with gcc 16.2.1 on an i9-14900HX in a four level deep
+cgroup. The splice rows have a test patch that makes copy_splice_read()
+pass __GFP_ACCOUNT and top up a short batch one page at a time:
+
+                                           before  after  not charged
+    16 pages allocated and freed, ns/page     139     46           37
+    splice through a 64K pipe, MiB/s        22408  27895        29520
+    same in the root cgroup, MiB/s          24921  29589        29613
+
+Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- include/linux/cgroup-defs.h |  34 ++++++-----
- kernel/cgroup/cgroup.c      |  46 ++++++++-------
- kernel/cgroup/freezer.c     | 114 ++++++++++++++++++++----------------
- 3 files changed, 109 insertions(+), 85 deletions(-)
+v2:
 
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index f9e6a005a1b6..ba74a8d87f55 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -70,12 +70,6 @@ enum {
- 	 * specified at mount time and thus is implemented here.
- 	 */
- 	CGRP_CPUSET_CLONE_CHILDREN,
--
--	/* Control group has to be frozen. */
--	CGRP_FREEZE,
--
--	/* Cgroup is frozen. */
--	CGRP_FROZEN,
- };
- 
- /* cgroup_root->flags */
-@@ -451,19 +445,27 @@ struct cgroup_rstat_base_cpu {
- 	struct cgroup_base_stat last_subtree_bstat;
- };
- 
-+/* cgroup->freezer.flags, protected by css_set_lock */
-+enum cgroup_freezer_flags {
-+	/* cgroup.freeze of this cgroup is 1 */
-+	CGRP_FREEZING_SELF	= (1 << 0),
-+	/* the parent is freezing */
-+	CGRP_FREEZING_PARENT	= (1 << 1),
-+	/* all own tasks and all descendants are frozen */
-+	CGRP_FROZEN		= (1 << 2),
-+
-+	/* the cgroup's tasks have to freeze */
-+	CGRP_FREEZING		= CGRP_FREEZING_SELF | CGRP_FREEZING_PARENT,
-+};
-+
- struct cgroup_freezer_state {
- 	/*
--	 * freeze and e_freeze are protected by css_set_lock.  cgroup_freeze()
--	 * also holds cgroup_freeze_mutex when it changes them.  cgroup_create()
--	 * sets e_freeze of a new cgroup in the css_set_lock section that links
--	 * it to its parent.
-+	 * See enum cgroup_freezer_flags.  cgroup_freeze() also holds
-+	 * cgroup_freeze_mutex when it changes the CGRP_FREEZING bits, and
-+	 * cgroup_create() sets them for a new cgroup in the css_set_lock
-+	 * section that links it to its parent.
- 	 */
--
--	/* Should the cgroup and its descendants be frozen. */
--	bool freeze;
--
--	/* Should the cgroup actually be frozen? */
--	bool e_freeze;
-+	unsigned int flags;
- 
- 	/* Fields below are protected by css_set_lock */
- 
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index ef85b9cbcae9..14a5d7e83e03 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -3981,9 +3981,13 @@ static ssize_t cgroup_max_depth_write(struct kernfs_open_file *of,
- static int cgroup_events_show(struct seq_file *seq, void *v)
- {
- 	struct cgroup *cgrp = seq_css(seq)->cgroup;
-+	unsigned int flags;
-+
-+	/* a snapshot, the freezer flags change under css_set_lock */
-+	flags = data_race(cgrp->freezer.flags);
- 
- 	seq_printf(seq, "populated %d\n", cgroup_is_populated(cgrp));
--	seq_printf(seq, "frozen %d\n", test_bit(CGRP_FROZEN, &cgrp->flags));
-+	seq_printf(seq, "frozen %d\n", !!(flags & CGRP_FROZEN));
- 
- 	return 0;
- }
-@@ -4038,7 +4042,7 @@ static int cgroup_core_local_stat_show(struct seq_file *seq, void *v)
- 		sequence = read_seqcount_begin(&cgrp->freezer.freeze_seq);
- 		freeze_time = cgrp->freezer.frozen_nsec;
- 		/* Add in current freezer interval if the cgroup is freezing. */
--		if (test_bit(CGRP_FREEZE, &cgrp->flags))
-+		if (cgrp->freezer.flags & CGRP_FREEZING)
- 			freeze_time += (ktime_get_ns() -
- 					cgrp->freezer.freeze_start_nsec);
- 	} while (read_seqcount_retry(&cgrp->freezer.freeze_seq, sequence));
-@@ -4339,8 +4343,12 @@ bool cgroup_psi_enabled(void)
- static int cgroup_freeze_show(struct seq_file *seq, void *v)
- {
- 	struct cgroup *cgrp = seq_css(seq)->cgroup;
-+	unsigned int flags;
-+
-+	/* a snapshot, the freezer flags change under css_set_lock */
-+	flags = data_race(cgrp->freezer.flags);
- 
--	seq_printf(seq, "%d\n", READ_ONCE(cgrp->freezer.freeze));
-+	seq_printf(seq, "%d\n", !!(flags & CGRP_FREEZING_SELF));
- 
- 	return 0;
- }
-@@ -6232,23 +6240,21 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
- 	spin_lock_irq(&css_set_lock);
- 
- 	/*
--	 * New cgroup inherits effective freeze counter, and if the parent has
--	 * to be frozen, the child has too.  cgroup_freeze() doesn't hold
--	 * cgroup_mutex: inherit and become visible to its descendant walk in
--	 * the same css_set_lock section, so that the walk either sees the new
--	 * cgroup or the new cgroup sees the parent's new state.
-+	 * If the parent has to be frozen, the new cgroup has too.
-+	 * cgroup_freeze() doesn't hold cgroup_mutex: inherit and become
-+	 * visible to its descendant walk in the same css_set_lock section, so
-+	 * that the walk either sees the new cgroup or the new cgroup sees the
-+	 * parent's new state.
- 	 */
--	cgrp->freezer.e_freeze = parent->freezer.e_freeze;
--	if (cgrp->freezer.e_freeze) {
-+	if (parent->freezer.flags & CGRP_FREEZING) {
- 		/*
--		 * Set the CGRP_FREEZE flag, so when a process will be
-+		 * Set CGRP_FREEZING_PARENT, so when a process will be
- 		 * attached to the child cgroup, it will become frozen.
- 		 * At this point the new cgroup is unpopulated, so we can
- 		 * consider it frozen immediately.
- 		 */
--		set_bit(CGRP_FREEZE, &cgrp->flags);
-+		cgrp->freezer.flags = CGRP_FREEZING_PARENT | CGRP_FROZEN;
- 		cgrp->freezer.freeze_start_nsec = ktime_get_ns();
--		set_bit(CGRP_FROZEN, &cgrp->flags);
- 	}
- 
- 	for (i = 0; i < level; i++) {
-@@ -6260,7 +6266,7 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
- 		 * frozen descendant, but their state can't change because of
- 		 * this.
- 		 */
--		if (cgrp->freezer.e_freeze)
-+		if (cgrp->freezer.flags & CGRP_FROZEN)
- 			tcgrp->freezer.nr_frozen_descendants++;
- 	}
- 
-@@ -6569,7 +6575,7 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 		 * If the dying cgroup is frozen, decrease frozen descendants
- 		 * counters of ancestor cgroups.
- 		 */
--		if (test_bit(CGRP_FROZEN, &cgrp->flags))
-+		if (cgrp->freezer.flags & CGRP_FROZEN)
- 			tcgrp->freezer.nr_frozen_descendants--;
- 	}
- 
-@@ -7295,7 +7301,7 @@ void cgroup_post_fork(struct task_struct *child,
- 	__releases(&cgroup_threadgroup_rwsem) __releases(&cgroup_mutex)
- {
- 	bool kill_seq_changed = false;
--	unsigned long cgrp_flags = 0;
-+	bool freezing = false;
- 	bool kill = false;
- 	struct cgroup_subsys *ss;
- 	struct css_set *cset;
-@@ -7311,11 +7317,11 @@ void cgroup_post_fork(struct task_struct *child,
- 		struct cgroup *parent_cgrp = task_dfl_cgroup(current);
- 
- 		if (kargs->cgrp) {
--			cgrp_flags = kargs->cgrp->flags;
-+			freezing = kargs->cgrp->freezer.flags & CGRP_FREEZING;
- 			/* a move from the parent's cgroup, see cgroup_kill() */
- 			cgroup_subtree_migrated(parent_cgrp, kargs->cgrp);
- 		} else {
--			cgrp_flags = cset->dfl_cgrp->flags;
-+			freezing = cset->dfl_cgrp->freezer.flags & CGRP_FREEZING;
- 		}
- 
- 		/*
-@@ -7336,7 +7342,7 @@ void cgroup_post_fork(struct task_struct *child,
- 	}
- 
- 	if (!(child->flags & PF_KTHREAD)) {
--		if (unlikely(test_bit(CGRP_FREEZE, &cgrp_flags))) {
-+		if (unlikely(freezing)) {
- 			/*
- 			 * If the cgroup has to be frozen, the new task has
- 			 * too. Let's set the JOBCTL_TRAP_FREEZE jobctl bit to
-@@ -7429,7 +7435,7 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
- 
- 	WARN_ON_ONCE(cgroup_task_frozen(tsk));
- 	if (unlikely(!(tsk->flags & PF_KTHREAD) &&
--		     test_bit(CGRP_FREEZE, &task_dfl_cgroup(tsk)->flags)))
-+		     (task_dfl_cgroup(tsk)->freezer.flags & CGRP_FREEZING)))
- 		cgroup_update_frozen(task_dfl_cgroup(tsk));
- 
- 	spin_unlock_irqrestore(&css_set_lock, flags);
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 9ba22dd91163..320c02cda552 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -9,7 +9,7 @@
- #include <trace/events/cgroup.h>
+- Cap accounted requests at 2M instead of 512 pages (Sashiko)
+- Fix what the changelog says about the batch charge retrying (Sashiko)
+- Rebase onto v2 of the memcg series and measure again
+
+v1 at https://lore.kernel.org/r/6343f6e1254d75be39b27e612af5845b4a951ad5.1796704193.git.chris@chrisdown.name
+
+This is based on mm-new with v2 of "memcg: speed up
+memcg_kmem_charge_page() and friends" [0] applied, and the numbers above
+were measured on it. That series charges kmem pages through the objcg
+stock and lets the stock hold whole pages.
+
+[0]: https://lore.kernel.org/r/cover.1796765403.git.chris@chrisdown.name
+
+ include/linux/memcontrol.h |  9 +++++++++
+ mm/memcontrol.c            | 41 ++++++++++++++++++++++++++++++++++++++
+ mm/page_alloc.c            | 28 ++++++++++++++++++++++----
+ 3 files changed, 74 insertions(+), 4 deletions(-)
+
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index c0833d853da1..d818fbdb7776 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -1800,6 +1800,8 @@ static inline int shrinker_id(struct shrinker *shrinker)
+ bool mem_cgroup_kmem_disabled(void);
+ int __memcg_kmem_charge_page(struct page *page, gfp_t gfp, int order);
+ void __memcg_kmem_uncharge_page(struct page *page, int order);
++unsigned int __memcg_kmem_charge_bulk(struct page **pages,
++				      unsigned int nr_pages, gfp_t gfp);
  
  /*
-- * Update CGRP_FROZEN of cgroup.flag
-+ * Update CGRP_FROZEN of cgroup->freezer.flags
-  * Return true if flags is updated; false if flags has no change
-  */
- static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
-@@ -17,10 +17,13 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
- 	lockdep_assert_held(&css_set_lock);
- 
- 	/* Already there? */
--	if (test_bit(CGRP_FROZEN, &cgrp->flags) == frozen)
-+	if (!!(cgrp->freezer.flags & CGRP_FROZEN) == frozen)
- 		return false;
- 
--	assign_bit(CGRP_FROZEN, &cgrp->flags, frozen);
-+	if (frozen)
-+		cgrp->freezer.flags |= CGRP_FROZEN;
-+	else
-+		cgrp->freezer.flags &= ~CGRP_FROZEN;
- 
- 	cgroup_file_notify(&cgrp->events_file);
- 	TRACE_CGROUP_PATH(notify_frozen, cgrp, frozen);
-@@ -28,7 +31,7 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
- }
- 
- /*
-- * A cgroup is frozen when it has to be frozen (CGRP_FREEZE bit set), all of
-+ * A cgroup is frozen when it has to be frozen (CGRP_FREEZING), all of
-  * its own tasks are frozen and/or stopped, and all of its descendants are
-  * frozen.  A non-leaf cgroup can have tasks of its own: threaded cgroups always
-  * can, and domain cgroups can while no domain controller is enabled in their
-@@ -37,7 +40,7 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
- static bool cgroup_frozen_state(struct cgroup *cgrp)
+  * The returned objcg pointer is safe to use without additional
+@@ -1899,6 +1901,13 @@ static inline void __memcg_kmem_uncharge_page(struct page *page, int order)
  {
- 	/* __cgroup_task_count() walks the css_sets, test it last */
--	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
-+	return (cgrp->freezer.flags & CGRP_FREEZING) &&
- 	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
- 	       cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
- }
-@@ -122,7 +125,7 @@ void cgroup_leave_frozen(bool always_leave)
- 
- 	spin_lock_irq(&css_set_lock);
- 	cgrp = task_dfl_cgroup(current);
--	if (always_leave || !test_bit(CGRP_FREEZE, &cgrp->flags)) {
-+	if (always_leave || !(cgrp->freezer.flags & CGRP_FREEZING)) {
- 		cgroup_dec_frozen_cnt(cgrp);
- 		cgroup_update_frozen(cgrp);
- 		WARN_ON_ONCE(!current->frozen);
-@@ -167,54 +170,60 @@ static void cgroup_freeze_task(struct task_struct *task, bool freeze)
  }
  
- /*
-- * Set or clear CGRP_FREEZE on a cgroup whose effective freeze state changed.
-- * Read the clock here: a cgroup created during an unfreeze walk takes its
-- * freeze_start_nsec from the time it was created.
-+ * Set @flag, CGRP_FREEZING_SELF or CGRP_FREEZING_PARENT, of @cgrp to @set.
-+ * Return true if CGRP_FREEZING changed.  Read the clock here: a cgroup created
-+ * during an unfreeze walk takes its freeze_start_nsec from the time it was
-+ * created.
-  */
--static void cgroup_set_freeze(struct cgroup *cgrp, bool freeze)
-+static bool cgroup_set_freezing(struct cgroup *cgrp, unsigned int flag,
-+				bool set)
++static inline unsigned int __memcg_kmem_charge_bulk(struct page **pages,
++						    unsigned int nr_pages,
++						    gfp_t gfp)
++{
++	return nr_pages;
++}
++
+ static inline struct obj_cgroup *get_obj_cgroup_from_folio(const struct folio *folio)
  {
--	u64 now = ktime_get_ns();
-+	unsigned int old = cgrp->freezer.flags;
-+	unsigned int new = set ? old | flag : old & ~flag;
-+	bool freezing = new & CGRP_FREEZING;
-+	u64 now;
+ 	return NULL;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 5b6e9138c2e6..e37e317c5995 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -3385,6 +3385,47 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
+ 	obj_cgroup_put(objcg);
+ }
  
- 	lockdep_assert_held(&css_set_lock);
- 
-+	if (freezing == !!(old & CGRP_FREEZING)) {
-+		cgrp->freezer.flags = new;
-+		return false;
++/**
++ * __memcg_kmem_charge_bulk: charge an array of order-0 kmem pages
++ * @pages: pages to charge
++ * @nr_pages: number of pages in @pages
++ * @gfp: reclaim mode
++ *
++ * Returns the number of pages that were charged, counted from the start of
++ * @pages. The caller has to free the rest.
++ */
++unsigned int __memcg_kmem_charge_bulk(struct page **pages,
++				      unsigned int nr_pages, gfp_t gfp)
++{
++	gfp_t batch_gfp = (gfp & ~(__GFP_NOFAIL | __GFP_HIGH)) | __GFP_NORETRY;
++	struct obj_cgroup *objcg;
++	unsigned int i;
++
++	objcg = current_obj_cgroup();
++	if (!objcg || obj_cgroup_is_root(objcg))
++		return nr_pages;
++
++	/* The objcg stock takes the number of bytes as an unsigned int */
++	if (nr_pages <= UINT_MAX >> PAGE_SHIFT &&
++	    !obj_cgroup_charge(objcg, batch_gfp, nr_pages << PAGE_SHIFT)) {
++		obj_cgroup_get_many(objcg, nr_pages);
++		for (i = 0; i < nr_pages; i++)
++			page_set_objcg(pages[i], objcg);
++		return nr_pages;
 +	}
 +
-+	now = ktime_get_ns();
- 	write_seqcount_begin(&cgrp->freezer.freeze_seq);
--	if (freeze) {
--		set_bit(CGRP_FREEZE, &cgrp->flags);
-+	cgrp->freezer.flags = new;
-+	if (freezing)
- 		cgrp->freezer.freeze_start_nsec = now;
--	} else {
--		clear_bit(CGRP_FREEZE, &cgrp->flags);
-+	else
- 		cgrp->freezer.frozen_nsec +=
- 			now - cgrp->freezer.freeze_start_nsec;
--	}
- 	write_seqcount_end(&cgrp->freezer.freeze_seq);
-+	return true;
- }
- 
- /*
-- * Update the state of @cgrp after a change of its freeze or of its parent's
-- * e_freeze.  Return true if e_freeze changed.
-+ * Update the state of @cgrp after a change of its CGRP_FREEZING_SELF or of its
-+ * parent's CGRP_FREEZING, by setting @flag to @set.  Return true if
-+ * CGRP_FREEZING changed.
-  */
--static bool cgroup_apply_freeze(struct cgroup *cgrp)
-+static bool cgroup_apply_freeze(struct cgroup *cgrp, unsigned int flag,
-+				bool set)
++	/*
++	 * Mimic the way retries, OOM kills, forced charges, etc work for single
++	 * pages
++	 */
++	for (i = 0; i < nr_pages; i++) {
++		if (__memcg_kmem_charge_page(pages[i], gfp, 0))
++			break;
++	}
++
++	return i;
++}
++
+ static struct obj_stock_pcp *trylock_stock(void)
  {
--	bool e_freeze;
+ 	if (local_trylock(&obj_stock.lock))
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index aa1ed599c7c6..1009dc4c502b 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5187,6 +5187,12 @@ static inline bool prepare_alloc_pages(gfp_t gfp_mask, unsigned int order,
+ 	return true;
+ }
+ 
++/*
++ * A __GFP_ACCOUNT batch is allocated under the pcp lock and only charged once
++ * it is complete, so it can't be arbitrarily large.
++ */
++#define BULK_ACCOUNT_MAX_PAGES	(SZ_2M >> PAGE_SHIFT)
++
+ /*
+  * __alloc_pages_bulk - Allocate a number of order-0 pages to an array
+  * @gfp: GFP flags for the allocation
+@@ -5222,6 +5228,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
+ 	unsigned int zonelist_iter_cookie;
+ 	int nr_populated = 0, nr_account = 0;
++	bool charge;
+ 
+ 	/*
+ 	 * Skip populated array elements to determine if any pages need
+@@ -5238,10 +5245,6 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	if (unlikely(nr_pages - nr_populated == 0))
+ 		goto out;
+ 
+-	/* Bulk allocator does not support memcg accounting. */
+-	if (memcg_kmem_online() && (gfp & __GFP_ACCOUNT))
+-		goto failed;
 -
- 	lockdep_assert_held(&css_set_lock);
+ 	/* Use the single page allocator for one page. */
+ 	if (nr_pages - nr_populated == 1)
+ 		goto failed;
+@@ -5261,6 +5264,10 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
+ 	gfp &= gfp_allowed_mask;
+ 	gfp = current_gfp_context(gfp);
++	charge = memcg_kmem_online() && (gfp & __GFP_ACCOUNT);
++	if (charge)
++		nr_pages = nr_populated + min(nr_pages - nr_populated,
++					      BULK_ACCOUNT_MAX_PAGES);
+ 	zonelist_iter_cookie = zonelist_iter_sample();
+ 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
+ 		goto out;
+@@ -5326,6 +5333,9 @@ retry_this_zone:
  
--	e_freeze = cgrp->freezer.freeze ||
--		   cgroup_parent(cgrp)->freezer.e_freeze;
--	if (cgrp->freezer.e_freeze == e_freeze)
-+	if (!cgroup_set_freezing(cgrp, flag, set))
- 		return false;
+ 		/* Skip existing pages */
+ 		if (page_array[nr_populated]) {
++			/* The pages to charge have to be next to each other */
++			if (charge && nr_account)
++				break;
+ 			nr_populated++;
+ 			continue;
+ 		}
+@@ -5354,6 +5364,16 @@ retry_this_zone:
+ 	__count_zid_vm_events(PGALLOC, zone_idx(zone), nr_account);
+ 	zone_statistics(preferred_zone, zone, nr_account);
  
--	cgrp->freezer.e_freeze = e_freeze;
--	cgroup_set_freeze(cgrp, e_freeze);
--	if (e_freeze)
-+	if (cgrp->freezer.flags & CGRP_FREEZING)
- 		TRACE_CGROUP_PATH(freeze, cgrp);
- 	else
- 		TRACE_CGROUP_PATH(unfreeze, cgrp);
- 
- 	/*
--	 * Update the frozen state in the section that changes CGRP_FREEZE.  A
-+	 * Update the frozen state in the section that changes CGRP_FREEZING.  A
- 	 * fork or a migration that doesn't revisit the frozen state relies on a
--	 * cgroup without CGRP_FREEZE not being frozen.  Tasks that freeze or
-+	 * cgroup that isn't freezing not being frozen.  Tasks that freeze or
- 	 * thaw later update it again.
- 	 */
- 	cgroup_update_frozen(cgrp);
-@@ -222,7 +231,7 @@ static bool cgroup_apply_freeze(struct cgroup *cgrp)
- }
- 
- /*
-- * Freeze or unfreeze all tasks in the given cgroup after its CGRP_FREEZE
-+ * Freeze or unfreeze all tasks in the given cgroup after its CGRP_FREEZING
-  * changed.
-  */
- static void cgroup_do_freeze(struct cgroup *cgrp)
-@@ -248,7 +257,7 @@ static void cgroup_do_freeze(struct cgroup *cgrp)
- 		 */
- 		spin_lock_irq(&css_set_lock);
- 		tcgrp = task_dfl_cgroup(task);
--		cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &tcgrp->flags));
-+		cgroup_freeze_task(task, tcgrp->freezer.flags & CGRP_FREEZING);
- 		spin_unlock_irq(&css_set_lock);
- 	}
- 	css_task_iter_end(&it);
-@@ -272,11 +281,11 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
- 	/*
- 	 * It's not necessary to do changes if both of the src and dst cgroups
- 	 * are not freezing and task is not frozen, unless the task still has
--	 * the freeze trap set: an unfreeze clears CGRP_FREEZE before it gets
-+	 * the freeze trap set: an unfreeze clears CGRP_FREEZING before it gets
- 	 * to the tasks.
- 	 */
--	if (!test_bit(CGRP_FREEZE, &src->flags) &&
--	    !test_bit(CGRP_FREEZE, &dst->flags) &&
-+	if (!(src->freezer.flags & CGRP_FREEZING) &&
-+	    !(dst->freezer.flags & CGRP_FREEZING) &&
- 	    !task->frozen &&
- 	    /*
- 	     * The trap bit is set and cleared under css_set_lock, but other
-@@ -300,7 +309,7 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
- 	/*
- 	 * Force the task to the desired state.
- 	 */
--	cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &dst->flags));
-+	cgroup_freeze_task(task, dst->freezer.flags & CGRP_FREEZING);
- }
- 
- /*
-@@ -326,12 +335,11 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 	spin_lock_irq(&css_set_lock);
- 	if (cgroup_is_dead(cgrp))
- 		ret = -ENODEV;
--	if (ret || cgrp->freezer.freeze == freeze) {
-+	if (ret || !!(cgrp->freezer.flags & CGRP_FREEZING_SELF) == freeze) {
- 		spin_unlock_irq(&css_set_lock);
- 		goto out_unlock;
- 	}
--	WRITE_ONCE(cgrp->freezer.freeze, freeze);
--	applied = cgroup_apply_freeze(cgrp);
-+	applied = cgroup_apply_freeze(cgrp, CGRP_FREEZING_SELF, freeze);
- 	spin_unlock_irq(&css_set_lock);
- 
- 	/*
-@@ -339,8 +347,8 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 	 * cgroup, then of its tasks.  A task that moves to a cgroup that the
- 	 * walk hasn't reached gets that cgroup's old state and keeps it until
- 	 * the walk gets there.  That is a migration racing the freeze, and
--	 * either order is fine.  New cgroups inherit e_freeze from their parent
--	 * under css_set_lock and become visible to this walk in the same
-+	 * either order is fine.  New cgroups inherit CGRP_FREEZING from their
-+	 * parent under css_set_lock and become visible to this walk in the same
- 	 * critical section, see cgroup_create().  Removed cgroups are skipped.
- 	 * A cgroup removed during the walk only has exiting tasks, and
- 	 * cgroup_update_frozen() leaves it alone.
-@@ -369,18 +377,24 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 
- 		/* @cgrp changed above, in the section that tested it */
- 		spin_lock_irq(&css_set_lock);
--		if (cgroup_is_dead(dsct))
-+		if (cgroup_is_dead(dsct)) {
- 			changed = false;
--		else if (dsct == cgrp)
-+		} else if (dsct == cgrp) {
- 			changed = applied;
--		else
--			changed = cgroup_apply_freeze(dsct);
-+		} else {
-+			bool parent_freezing;
++	if (charge) {
++		struct page **batch = page_array + nr_populated - nr_account;
++		int nr_charged = __memcg_kmem_charge_bulk(batch, nr_account, gfp);
 +
-+			parent_freezing = cgroup_parent(dsct)->freezer.flags &
-+					  CGRP_FREEZING;
-+			changed = cgroup_apply_freeze(dsct, CGRP_FREEZING_PARENT,
-+						      parent_freezing);
++		while (nr_account-- > nr_charged) {
++			__free_page(page_array[--nr_populated]);
++			page_array[nr_populated] = NULL;
 +		}
- 		spin_unlock_irq(&css_set_lock);
- 
- 		/*
--		 * e_freeze is affected by parent's e_freeze and dst's freeze.
--		 * If old e_freeze eq new e_freeze, no change, its children
--		 * will not be affected. So do nothing and skip the subtree
-+		 * CGRP_FREEZING is affected by cgroup.freeze of @dsct and by its
-+		 * parent's CGRP_FREEZING.  If it doesn't change, the children
-+		 * are not affected either, so skip the subtree.
- 		 */
- 		if (!changed) {
- 			css = css_rightmost_descendant(css);
-@@ -409,8 +423,10 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 	 * nothing to wait for.
- 	 */
- 	if (!applied) {
--		TRACE_CGROUP_PATH(notify_frozen, cgrp,
--				  test_bit(CGRP_FROZEN, &cgrp->flags));
-+		/* a snapshot, CGRP_FROZEN changes under css_set_lock */
-+		bool frozen = data_race(cgrp->freezer.flags) & CGRP_FROZEN;
++	}
 +
-+		TRACE_CGROUP_PATH(notify_frozen, cgrp, frozen);
- 		cgroup_file_notify(&cgrp->events_file);
- 	}
+ out:
+ 	return nr_populated;
  
+
+base-commit: 5de611897f30f5c33d3bc62b67a5c51c225917b4
+prerequisite-patch-id: 213e8c8c84b6de5e90657657d822dff57955777c
+prerequisite-patch-id: 1a0f825ce22d567d33d0ec09ede4d81455038425
+prerequisite-patch-id: b79457852cd4d83ad0370eed3afdf388ec528387
+prerequisite-patch-id: 8c6cc69c3aa5b9829abe2580a53c899af6690acb
 -- 
-2.53.1-Meta
+2.56.1
 
