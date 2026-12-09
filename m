@@ -1,102 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796849814;
-	b=bRjJ2an4KTWhU+O49raYEl/z25lynFX48KquPl3TPonha4SBu5LSX0DXwm7Xreohl7fJ
-	 7M+7xg7tfZr4LCdTUcMlWlhjerRkkbeNzcSsaQRfY7ef3ctIgUi+UKED0WWzieJrUk5j8
-	 smncf0Q2FssssT/Wb6kXJavS0fbYHtyZiCMxXeU2C0QDH16YUsrspVyFBARnW6iX++jxd
-	 3m0IikiqkSc13rkk2+8AyJIo0jxPaeyP+nPNXb86T6oaJf0Y1lkyEKM3sG1ZvjqBXnrFC
-	 C2E9k4j08miojNhyEjxhguJBhKpSaPmA2ht4Jx2YCrqL0LqDfe9II2AlpQNunlE8haw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849814;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
-	b=h8KP6h6OFstnjJ7ork4lDdLtynlfUi1TyM1hi46APOnXNmI9/Jvgfy99jRPd9hiZvBmx
-	 jEn+dwWd/eENDak3vbYzqnbpS/yi+njmieTvqh+I78MSrrrY6YyaE4zxVxRUz2kX8XtJz
-	 CuG7stWbbIZKLX7e/cT0Zqaisc0bUGqcIxpBxpLmrSJzB4Z2wVS1LEXCNP0zdVbBSG1Gg
-	 +723SBBsa0LRCrRkzDlaez1MEVThhY93rVOqRYzpMjYFwvQeS9W1JDfEX1ouDZ8N3Yyd8
-	 OJWFc3qWOwh5wmVrmilj7W8djq63/utwJTm05DVzE3PmNui9STl7/PjiLmzeykK+FQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jHK6K7Wj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.115
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796850674;
+	b=hZ+xcW5VKOjOiTerYnrCRzQY93clEXRIwx6c6+yA2IJInQilInvD8Ldj9VprE+lexz6g
+	 cgB1QfSE0Ee5o8QFTBUDaXYDolq7wjdsp2yR+ncC5ZmR/KzwBo9dZROQ86R81eBf//HM5
+	 FWFtQJ9yQ2bHiBCA0f7qaibCXxR7/FHl4ZhflJe8Hkg0wo+d2nFaFZV8AZTDkXdDKrDkd
+	 DqejUT5OUKPRPPQ3mub6sSbytw7OvlU0FmyqlUbwMrLX6OuqwFBmpVnC6jvZxmOlLYlnd
+	 ZygOK91EVpih8/TPA8LSS80yh+g4krddQVnGksbY2PzgF/d5UYAKMutdYkWYysMDqPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850674;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KVwJO7Op+IFl29qKM3NiiBjvdV9IimjDl7c+x/1FfME=;
+	b=IC45hQHiL4Oa2U3NVhcY+SGL81sQHyNIz2ksitrM0abLNF3TCXnhWRahcL0f0LNs6esj
+	 AdT130J5teXZdOF0xglyeLO2rpsOvIfh21LMzd3B31nuA5uedyfu90e5QXoPRkA9I/adO
+	 xVzaTcvS8buZAcaVoxrPYDduRbBXCOgiYSy1ozrr+wJ1rxvtMBAalzC5EIWKXZZKjQOEN
+	 u+y0NT8y4O3KfMYcrVSPA/Lx50n08lMDLCYWLi2E62xlJCmpgG/dSi3CsoPaQ29Hnc2wD
+	 AwyaXfx/xkm2khX52aTd8E+tCg5PGGfO5JkJSKT2oPEPjJfvPyyFP3e8QX18S3bjN2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uj/o5YHZ";
+	arc=none smtp.remote-ip=95.215.58.115
+Received: from mta1.migadu.com (out-115.mta1.migadu.com [95.215.58.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81239606A323
-	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 20:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81239606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CD8606A325
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 21:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CD8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jHK6K7Wj
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a357b1c649so890721f8f.3
-        for <cgroups@vger.kernel.org>; Wed, 09 Dec 2026 12:56:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796849813; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JAPRvLVTDK4WHvzb7w/IAKKI2q2w+ZsX3PcO8LpsyMOvimxA2whvT48yNTt1TLFunf
-         VlHPpIVXdHq4RJ5pGnJPLg1ic35vcXt2UiRqX7Qd6WxB4G3gnpy/mBGpcbEP3En3yHh5
-         BX4sEgWWKHo/0UEFjOi4ovHpev75/KAtpd9h2BBHEg+lN5aNOAOuSlExIbjEjDibxXMg
-         2dkWJWxGvp3TX1A5vrIOm/CmEpl6/nySeGML9zPoJzdMDepo5c7J2NLxqzisInVG5g5h
-         3vAWXkqsW4x8O99NgerQLDe8uiyBxUjxPyn5bv2ZZ4ohGq2gvOy6uFskrbhYf/Qm7EGT
-         VRnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
-        fh=I8eL3ZxKXT9JNxsnDAcDhUhUc5Jw6bYDV8n3O5+jwC4=;
-        b=Z03K2eSsvwJZKmuCBDrDedjKMAuLa87FBHgkeZiX24yLd0GiA37vUE9XQvq3Ju2ZLZ
-         WhveKX+GW4fXbWkzvoXmkwNTZElRgmIn6RvESL1Q/xfol9PmkkUO3ODYOeD+7flKJId/
-         ZE6ai0Twu//cFJRY3USRgWP9TYJvHZ5BbLmUYBlC3uKLKt3lPANv1Ew4ve0zyTjo3lml
-         WtPEwP/6Qet8xih67dvKNkV9KaDTLYQ8LnaYeIg05wpifjWjs/gR7TLPEETBp9f6khZR
-         eMONig174E07rIQmtwMN8qJqNRLzWYDpL/VJSnkScFus/oxV2y9Q242HNC4GZp+KTJww
-         DGqg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796849813; x=1797454613; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
-        b=jHK6K7WjmKDY7jUX4WSmarFmoJfbZbhWBshNKTX+wTkDfiF5Fc1TPV9OOllRMwNrRL
-         q18BXETi07dgHbWWGaEl7AKMZKxHq9XOeDK2OicyheGxDWi7T3FD7Yzm18QqrMm0H+1f
-         /i19odcr2Kprm9YOc2Pc7yiMZ7cuCw+RZ3BvIHbBCvYE5yE0gx/1/Q3u3jKxNWrcjNoS
-         F9L/TvFW0Q4gDiDOfPEkVo3qXOFr7WuoLPSbxVvfgI3LqCwQ+WDZa4L/tLL+T59i2Lyl
-         GuMm3OzT+WIJQjhrDa+irwaVyxKp47rsAkJbuKWpR5pR0e1FTXmv/Pkz5HKnQOdoOP/Z
-         gcHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849813; x=1797454613;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
-        b=pDy0MzcTmPa4yyzVyXaAU0f5xmg4k8CF5wr47as78g/TJSWVt9EqcQV5JHA0A5FQsh
-         UP5+uIxqdviAZv44j5BLn6up787qmUg2rSsdTAN0OErmKNtHnG9Vd3KFbGzyVWNqTeWh
-         2pxU2aqc6pPHCvGS+g5qabQY74OChzi6y1Xfamj5HaSxz9FVYKyHK8ILMp5yPz0DVWJy
-         54HL5JOvwckac/r+iUcigD2dLW0kxjyLREVxYtJrmYTwXI9PkncLoycHkhAE9iDAZFYI
-         7Xb63i3HV+9zmZbF0GRVgLauuTtdCgXxglm+QeXOhApOF2UjEYTEMJz/tnQ88BkvuuEM
-         xmwg==
-X-Forwarded-Encrypted: i=1; AL+hErHYo2Q+uQv/9CScQkBBZ/5/hOLYQJsoNLFD1JKaCLurA0afOiMl1XjShvrFYQ35DamxgurdNleV@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLkVOuh0QIYnkuL29aPGA5NIUQcVhjRRbfVO2Qx360dvQAf65F
-	D86rrWIuU1UcB5rO961jWWtpFu2NpJYWdTJGxamfd43xIolmsakS+0ResdFBzOK0Rbk7TGLeTeR
-	2UbCJUmPVyvuaLnfRn1MaAi+3aWeJqa7TDK+t93I=
-X-Gm-Gg: AZFdTZf+m5zSGU9Ol3Y0A+BssCcdW6Agw8zgXd7K0uid9XoVmQLgJmCj04UT2xk+Q1l
-	0vDb4/TpFCBqlBAHkShtuPbtw1gG1PDCSowwHsfyofNXIsBJFr1z0q1AEzErHTBIh4VopF3ZOI8
-	erLVvm39GfpKshGk97YWPCS83prY1D3qLlriOxiTNFFd+18rR/FRVpdybdOYCKqhTKT8DV7PjQs
-	h9Q5d80qD38mHdVSMTabOp95Wq6y/OyThCfP/EwnVnXPCEojYqd5qAIrRKiLf36iC9GjDOHBzsK
-	CScwybmIumD1QV+CX4i3ShF8ixrZAbkrBGFqpO2JwV7M3S4ao0b7T1YXB/P+4kNMB9V6gHjwXcY
-	u1yzl7hBuhl+mYBTo7gHLbKmCZ6tYXFGXSWSWC4XrcCNa9R4wL5ShRCC7XOxKnyFseDT20vvM14
-	vLUjHLofgHUttNNJWwGd+Lyot5S/cJtBYmIFZQPOPQn0GhMfP6EgKWdySE1NHmAIATq29fdThBC
-	UiaOFHuHwDyLyKO95+h4XkGJ5M2LvkDRrLAk7sIYxeVar6b6fU+B2XOSwClR/YNhJIgPP4jquQ=
-X-Received: by 2002:a05:6000:4b06:b0:4b7:75cf:37fc with SMTP id
- ffacd0b85a97d-4e047fedb77mr7690642f8f.52.1796849812470; Wed, 09 Dec 2026
- 12:56:52 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uj/o5YHZ
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QPx22bd7XM+qJGefiP/5meCKRH5+P0lt3wVb8LfBCyE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796850671; v=1; x=1797455471;
+ b=uj/o5YHZL4SHdFuHhupla4LTuLc222QW1ZoqrKDV0Gin0jJq6bbVuTibUGf62YHwCqzw0+vX
+ Z2GY5TafhUPWIzV8i7RPbaOzBtB2sbagVUXuPgOdJOZxcdQ/IAUQqLt8k217LYfAS8VFtsed/cL
+ QPQCztxMu5B5AgioxneVI61E=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7efdf83f7b6abe0b;
+	Wed, 09 Dec 2026 21:11:10 +0000
+X-Mizu-Trace-ID: 7efdf83f7b6abe0b
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 13:11:07 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/4] memcg: cache whole pages in the per-CPU objcg
+ stock
+Message-ID: <axnD0aX7cuRJVeVG@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <070c84d893a085c73515f258fc8db1bad04be3b7.1796765404.git.chris@chrisdown.name>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -106,88 +71,48 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w> <20261209183228.1312235-1-liam@infradead.org>
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
-From: John Stultz <jstultz@google.com>
-Date: Wed, 9 Dec 2026 12:56:40 -0800
-X-Gm-Features: Aa3M54qQSDL843Tl_WeqcR2vmInQQ3twCF1P94l5iJdM2U9sVP8VZAR3Lkmoxgs
-Message-ID: <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
-To: "Liam R. Howlett (Google)" <liam@infradead.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, david@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, 
-	kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, 
-	hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
-	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, cgroups@vger.kernel.org, minchan@kernel.org, 
-	raging@google.com, ishitatsuyuki@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <070c84d893a085c73515f258fc8db1bad04be3b7.1796765404.git.chris@chrisdown.name>
 
-On Wed, Dec 9, 2026 at 10:32=E2=80=AFAM Liam R. Howlett (Google)
-<liam@infradead.org> wrote:
->
-> The volatile ranges RFC [1] wants a cache to be able to give buffers up
-> to reclaim and take them back before use.  The replies pointed to
-> MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
-> MADV_FREE today is to write to every page.
->
-> This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
+On Tue, Dec 08, 2026 at 08:10:07PM -0500, Chris Down wrote:
+> The per-CPU objcg stock holds less than a page of charge per slot. When
+> a slot is short, kmalloc() charges a page and leaves the unused charge
+> in the slot, and kfree() can then push it over the limit and uncharge
+> the page again. A loop can therefore unfortunately hit both slow paths
+> on every iteration. The same limit also unfortunately makes whole kmem
+> page charges bypass the stock.
+> 
+> To improve this, let's let slots keep whole pages and drop
+> allow_uncharge, and trim to 16 pages when a slot goes over 32. That
+> would constitute half the charge stock's per-slot limit, and be enough
+> to cycle all 16 pages of a default pipe through one slot once the next
+> patch uses the stock for kmem pages. Cached pages then stay charged and
+> count towards MEMCG_KMEM.
+> 
+> Offlining a memcg reparents its objcgs before draining the stocks, so
+> obj_cgroup_memcg() returns the parent by then and the descendant check
+> in the drain scan never selects their slots. Let's have the drain scan
+> also flush slots with whole pages on dying objcgs, so the offline drain
+> releases pages cached before offlining. __refill_obj_stock() checks
+> percpu_ref_is_dying() under the stock lock and uncharges whole pages for
+> dying objcgs, so a refill after the drain does not leave pages charged
+> to the parent.
+> 
+> The drain scan runs without the stock lock. If a refill sees the objcg
+> as live before offlining kills its percpu ref, the scan can then pass
+> that CPU before the refill updates nr_pages[]. This can leave up to 32
+> pages per slot charged to the parent until a later drain picks them up
+> through the same dying check.
+> 
+> In the same setup as in the previous patch, kmalloc() and kfree() pairs
+> take the following times in ns:
+> 
+>                                              before   after
+>     2048 bytes, straddling a page             82-98   40-44
+>     2048 bytes, other runs                    40-47   40-44
+>     256 bytes, not straddling                  40.8    40.9
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Very cool!
-
-> yet.  It marks the folios dirty, which reclaim already checks, so there
-> is no vma flag, no vma split or merge, no TLB flush and no change to
-> reclaim.  Pages that are already gone can be found with userfaultfd
-> missing faults.
-
-So, my involvement with volatile ranges was about a decade ago, and
-the userfaultd work was just landing back then, so forgive some of my
-ignorance!
-
-I suspect it might be worth adding some extra explanation here on
-expected usage with userfaultd, since a source of contention with the
-old volatile range series was around the different semantic modes it
-might provide so that userland could know if it needed to re-generate
-data.
-
-Initially it was just a binary return value when the range was marked
-non-volatile (UNFREE here) if the entirety of the range was in-tact or
-not. So applications knew if they needed to re-fill the buffer before
-they used it - lets call this the "simple" method..
-
-Then folks proposed an optional "lazy" method where you didn't
-necessarily need to mark a volatile marked range as  non-volatile, you
-just used the range and we'd hit the task with SIGBUS if it traversed
-a discarded page. From there in the signal handler the application
-could mark the range non-volatile (which still would return that pages
-were discarded) and re-fill.  This method seemed very useful, but also
-was also pretty complex to explain and seemed to give reviewers the
-most pause.
-
-It looks with this series, working with userfaultd would require the
-common usage be closer to the second lazy method, as (if I'm reading
-it right) the UNFREE doesn't seem to return any detail as if a page in
-the range was discarded.
-
-This may be a little more complex for applications to utilize. As it
-seems to require them to always have an async design around the task
-being stopped on a fault (potentially even after UNFREE was called)
-and having the userfautltd thread to id the buffer and do the re-fill
-(or I guess have SIGBUS handler with UFFD_FEATURE_SIGBUS?).
-
-So I wonder if it might still be useful to have some return value from
-MADV_UNFREE to signal pages had been discarded?
-
-That might widen its use for folks who are more comfortable with the
-"simple" method managing things on a per-buffer basis rather than the
-more complex page granular "lazy" method.
-
-Though, I may be just reading this wrong, so apologies for jumping in
-with a very out-dated and foggy memory!  Either way, I'm excited to
-see efforts on this sort of feature continue and very happy to see
-others make progress where I couldn't.
-
-thanks
--john
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
