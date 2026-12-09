@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796841189;
-	b=QtMciEB+Cko9GxtdTMpXXhzOmbmrlIaA+94JTg8TNZbXCoZ2wWqbfJEkbT7jdu12WRn2
-	 hRqiKbCfp4gXcwm3WfqFTLoVPwh2OTuYjUfJ5UGK40yERjU+84r7BZohqVcg++OX3Rdcq
-	 VWAKcHKUoq/dQxQzF6TI6IZoRrqeOBJO1ut+Vck7TXNEeivo+cp8WC1Dx6wwpXn2dE1lj
-	 FICET5go24azn7JhRcM/icy/SLPQxmiG5tZ5vr7mgXyx4SF0OkqUNdlBRr+VL8jWs3Kyj
-	 RDs9ZlmvrYt25jkMDiIEftnZNL7yvTk+kD+7qlQ/y0SafcpjwGmPa3pzVsmjqBlVYmQ==
+	b=ZP+CoxdqaICB5fh1cY4QMULpNsldgGwcVoLO2vPxDVjPcNg/Pj4L+kiNHdCr3LAiIXKY
+	 xcjh9z9GYz/3aKFPP9GhWnjRTZ721ad/ug/YvvGQdRsc4bQWrLJrz6htQyxFBuNqNH8jX
+	 Vew/RiLixs3+kHTi8Rx0RKLdZqf7DEUBwKj8Nhm5YOTZ/Ub/lxS/TjKUc9KSV+uHofFYy
+	 UXH0Vdn1B53a47w+j6GiSoKkchIlJaSRO5vYbhFZIZfNzXyvt+g7yaVlLcIMCPk74ELwC
+	 43V5LNtYDQ4htozHBDZUfJNpVXDE1E9jczTqHHKWQuTZGCXrSWMjTloKAiLFLCMBJ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796841189;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=47zqIpMfA+T0C+/e9wEI/sk4hPtV3uNS12hUlPbXdAk=;
-	b=kYiO1gJbK/OeD/To+LOqGGcHIaVQhSXLPCkzS6+nHwqu+/k26Mqlld13OsJNQWCqLURN
-	 YAPJNOMJgRX0f3NBFQMfZ4VCNv//xX5aqpSDvvszWWR+SAB3LcOLg0jAqheYhYzKG2ol4
-	 nmrPyc/zh/E4fMZBoROry2BHrnwbwFSxufAU08FV2QYFOxufgcA2xKH/F+doCqa2ohah0
-	 JpcgLsuYwcfdvwaUXksts+rI6FkDnfRUkbHTaK1DlnKw8bErir/kFAZXEAmrkWj63eNBU
-	 kWFTolaYctJo6cvl69RTMQvCxQEt2kboTJWZ1O3toa6l2Baq9tYNn6l4UQjFD+eE+XA==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+	b=uwnZ+JJUjBF0euI6XveEmfkBxdYzb3GKQk97S7i9OWGNnIzjVKgvxNaDsTsm41guN/UG
+	 CoYjnDtXA8u3N2+49W9tPLr0DaoF/IsW24EUpYIcZwATxf//bCEp3xD0teKKzGc5ZGbXT
+	 JuJpQFTA9S0eRXRJiFnKqoLbeopCToFp690Y4Jx8w6OKgm/UMJX9utGMXF79jvj33Wqqs
+	 OvcyQdy5ZnWG/JIDvPl9JheTzAIq7jJ2PqQtiKseWEDhIQYZqWzj5DWaGENujE4G8fmM/
+	 gQ05uzJFe4KvjEUue5p/yb+GOaQoKmzJnUWB1C81QaJEcfjaTUHzlm3Zr4LElXCP+cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="qLrxN6/1";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="XTNtlf/c";
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EDB60A2626;
-	Wed,  9 Dec 2026 18:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EDB60A2626
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6723260A2629
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 18:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6723260A2629
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qLrxN6/1
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=47zqIpMfA+T0C+/e9wEI/sk4hPtV3uNS12hUlPbXdAk=; b=qLrxN6/1ojxCYcyaW2rRukkw+x
-	6BC5/Wcn4AnDgJAZY/lWVa6OUthVzJjM7Gur70LBmoIDhp7DS9wsh6pUbrMomVlnZydv5jp6bCDcB
-	DoeGdvGzAGl8mL+KlA8VBLAom7hEmFMrt98NsrHKZFBMTwUtAbX48DaUgz0Db5Ps2Jh34M3MmPuYs
-	+xbBhkFSUX4DiXea5R3589EU9N9sqDzyVlOwxwZu8OR0yZgZeed/Oj6I0NcWwbgqi+7ZhYRtVFeGL
-	EaCD8b0ZuxltI7P/QhUxlifKwj3R+pb2TjazC+VkfN1KoohrYeCO4oskrOHOL2WQ8XDr3zLCpH6Zi
-	DX9NL6JQ==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMTS-0000000CyLc-0xMa;
-	Wed, 09 Dec 2026 18:33:06 +0000
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: Hirotaka Yamagata <hiro@pisnp.net>
-Cc: ljs@kernel.org,
-	david@kernel.org,
-	akpm@linux-foundation.org,
-	linux-api@vger.kernel.org,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	arnd@arndb.de,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	jstultz@google.com,
-	minchan@kernel.org,
-	raging@google.com,
-	ishitatsuyuki@google.com,
-	"Liam R. Howlett (Google)" <liam@infradead.org>
-Subject: [RFC PATCH 4/5] mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under userfaultfd
-Date: Wed,  9 Dec 2026 13:32:27 -0500
-Message-ID: <20261209183228.1312235-5-liam@infradead.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XTNtlf/c
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57ea02bd004so1077291b6e.0
+        for <cgroups@vger.kernel.org>; Wed, 09 Dec 2026 10:33:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796841188; x=1797445988; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+        b=XTNtlf/cvdChMPV5anWctlUZQpVVi+KyUmxzHAkqf9zBe+pLCpCoisO5yyUlInoVPN
+         XdtB4EfjjdLiXtiuCgafnYnq/23LrEsjgihbG38ZVaabps1mZxmqekD+n+eY4MPJANLk
+         a/IRut7Z3KWvMpHJ8/py2fvcORsoYR3cvLWADvJAIrOARelphyKR0AT2lOvuvmkCQG/V
+         Ms2AAtj0X+FzqZDogDqWb81PJTwkwIEZneXgy764Mzx94zdih7ktnl8ccpkhbxp5AAOf
+         lfFKeJGBdmx2jSEWdUJGmI3HFBLJOD3rINZknnaHAZ8H92nwZorx7TKICTl6+sEdBmHm
+         ea5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841188; x=1797445988;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+        b=hs3WSt39GBc+ZZNjuYeDLkVaRd2zK5v10cg7NAswvnN19o0uEivwpXCwFCBT47LYSD
+         s0P9UpN5jiDWyrpl/SWAoxcdXAN966fVf7P92d7K30Vm4bd1XaTxBqbMNLSzCZ5QChe/
+         f/HLzMuc4rX6/xwG7gieJPZwDRkgkHeuUk5+sgd5zythYcWv2YPiPWaLeQ9ipVl9X7h7
+         hsZr9Zc33vKOX7cZQhkn9dMldsj+IBmhPLofLwqkWSmVcIt9aWSOLLEJBKZ8PDjuMNwj
+         uesg0Tj5Pdwuwwk6wl3eYyxLLQ17smTMB5IrU2WdpTARLesj/inx1X5xYRuzZnHE+WYA
+         sg5A==
+X-Forwarded-Encrypted: i=1; AL+hErFJkM6KdU09CpCOAW8QDj/h1YhRyDQPyTOPAzF2CtAa5oNVoOcp8oW6O5aElWjRHHChekXJ86y7@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8drhAQPn6thUn09YMnjOx4CPORHbUvQyAEwXMudNfDlG1enEb
+	721iAzAF7FaLUo+weRiatL169w7wHNTA6xTijbH/TU2VcpCEhUfh5fa0MFgsqkFQIUtNBXwXW6F
+	ls/t6pD448A==
+X-Received: from iobgz1.prod.google.com ([2002:a05:6602:6701:b0:9ea:224b:fb62])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1984:b0:4c4:d8a0:2773
+ with SMTP id 5614622812f47-57f93de89d1mr3320765b6e.32.1796841187954; Wed, 09
+ Dec 2026 10:33:07 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:26 -0800
+In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -88,106 +78,145 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209183232.2129429-1-bgardon@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209183232.2129429-8-bgardon@google.com>
+Subject: [PATCH bpf-next v5 07/13] selftests/bpf: Add verifier negative tests
+ for BPF OOM ops
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-madvise() falls back to the mmap read lock for any vma registered with
-userfaultfd since userfaultfd_remove() drops the mmap lock to deliver
-UFFD_EVENT_REMOVE.  That only happens when UFFD_FEATURE_EVENT_REMOVE
-was requested, and MADV_UNFREE never calls it.
+Add verifier negative tests verifying BPF OOM safety boundaries:
+- bpf_oom_kill_process() is rejected from SEC("syscall"),
+- non-allowlisted sleepable kfuncs (bpf_copy_from_user_task_str()) and
+  dual-mode sleepable kfuncs (bpf_dynptr_from_file()) are rejected from
+  bpf_oom_ops handle_out_of_memory callbacks.
 
-Keep the per-vma lock for MADV_UNFREE, and for MADV_FREE when the
-context has no remove event.
-
-With three other threads in mmap() and munmap(), MADV_FREE + MADV_UNFREE
-on 64K of a userfaultfd range drops from 33502ns to 1467ns.
-
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
- include/linux/userfaultfd_k.h | 18 ++++++++++++++++++
- mm/madvise.c                  | 26 ++++++++++++++++++++++++--
- 2 files changed, 42 insertions(+), 2 deletions(-)
+ .../selftests/bpf/prog_tests/test_oom_neg.c   | 12 ++++++++++
+ .../bpf/progs/test_oom_fail_ops_dual_mode.c   | 23 ++++++++++++++++++
+ .../bpf/progs/test_oom_fail_ops_sleepable.c   | 24 +++++++++++++++++++
+ .../bpf/progs/test_oom_fail_syscall.c         | 15 ++++++++++++
+ 4 files changed, 74 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
 
-diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-index 2005d99e14d8d..76c6865857402 100644
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -254,6 +254,19 @@ static inline bool userfaultfd_armed(struct vm_area_struct *vma)
- 	return vma_test_any_mask(vma, __VMA_UFFD_FLAGS);
- }
- 
-+/*
-+ * vma_has_uffd_event_remove() - Check if userfaultfd_remove() sends an event.
-+ * @vma: The vma
-+ *
-+ * Return: true if the context has UFFD_FEATURE_EVENT_REMOVE.
-+ */
-+static inline bool vma_has_uffd_event_remove(struct vm_area_struct *vma)
-+{
-+	struct userfaultfd_ctx *uffd_ctx = vma->vm_userfaultfd_ctx.ctx;
+diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+new file mode 100644
+index 000000000000..779c4dd0aa4d
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+@@ -0,0 +1,12 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
++#include "test_oom_fail_syscall.skel.h"
++#include "test_oom_fail_ops_sleepable.skel.h"
++#include "test_oom_fail_ops_dual_mode.skel.h"
 +
-+	return uffd_ctx && (uffd_ctx->features & UFFD_FEATURE_EVENT_REMOVE);
++void test_oom_neg(void)
++{
++	RUN_TESTS(test_oom_fail_syscall);
++	RUN_TESTS(test_oom_fail_ops_sleepable);
++	RUN_TESTS(test_oom_fail_ops_dual_mode);
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+new file mode 100644
+index 000000000000..8b927595f428
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++
++char _license[] SEC("license") = "GPL";
++
++SEC("struct_ops.s/handle_out_of_memory")
++__failure __msg("calling kernel function bpf_dynptr_from_file is not allowed")
++int BPF_PROG(ops_call_dynptr_from_file, struct oom_control *oc,
++	     struct cgroup *cgrp)
++{
++	struct bpf_dynptr ptr;
++
++	return bpf_dynptr_from_file(NULL, 0, &ptr);
 +}
 +
- static inline bool vma_has_uffd_without_event_remap(struct vm_area_struct *vma)
- {
- 	struct userfaultfd_ctx *uffd_ctx = vma->vm_userfaultfd_ctx.ctx;
-@@ -398,6 +411,11 @@ static inline bool userfaultfd_armed(struct vm_area_struct *vma)
- 	return false;
- }
- 
-+static inline bool vma_has_uffd_event_remove(struct vm_area_struct *vma)
++SEC(".struct_ops.link")
++struct bpf_oom_ops fail_oom_ops_dual_mode = {
++	.name = "fail_ops_dual_mode",
++	.handle_out_of_memory = (void *)ops_call_dynptr_from_file,
++};
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+new file mode 100644
+index 000000000000..e7bde123e01b
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++
++char _license[] SEC("license") = "GPL";
++
++SEC("struct_ops.s/handle_out_of_memory")
++__failure __msg("calling kernel function bpf_copy_from_user_task_str is not allowed")
++int BPF_PROG(ops_call_copy_from_user_task_str, struct oom_control *oc,
++	     struct cgroup *cgrp)
 +{
-+	return false;
++	struct task_struct *task = bpf_get_current_task_btf();
++	char buf[16];
++
++	return bpf_copy_from_user_task_str(buf, sizeof(buf), NULL, task, 0);
 +}
 +
- static inline int dup_userfaultfd(struct vm_area_struct *vma,
- 				  struct list_head *l)
- {
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 35f2c7f2693c6..0940f28db71e1 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -1730,6 +1730,29 @@ static bool prepares_anon_vma(int behavior)
- 	}
- }
- 
-+/*
-+ * uffd_needs_mmap_lock() - Check if a userfaultfd vma needs the mmap lock.
-+ * @vma: The vma
-+ * @behavior: The madvise behaviour
-+ *
-+ * Return: true if the vma lock is not sufficient for @behavior.
-+ */
-+static bool uffd_needs_mmap_lock(struct vm_area_struct *vma, int behavior)
++SEC(".struct_ops.link")
++struct bpf_oom_ops fail_oom_ops = {
++	.name = "fail_ops_sleepable",
++	.handle_out_of_memory = (void *)ops_call_copy_from_user_task_str,
++};
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+new file mode 100644
+index 000000000000..e6aa7017f500
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include "bpf_misc.h"
++
++char _license[] SEC("license") = "GPL";
++
++SEC("syscall")
++__failure __msg("calling kernel function bpf_oom_kill_process is not allowed")
++int syscall_call_oom_kill_process(void *ctx)
 +{
-+	if (!userfaultfd_armed(vma))
-+		return false;
++	struct task_struct *task = bpf_get_current_task_btf();
 +
-+	switch (behavior) {
-+	case MADV_UNFREE:
-+		/* Nothing is removed */
-+		return false;
-+	case MADV_FREE:
-+		return vma_has_uffd_event_remove(vma);
-+	default:
-+		return true;
-+	}
++	return bpf_oom_kill_process(NULL, task, "disallowed");
 +}
-+
- /*
-  * We have acquired a VMA read lock, is the VMA valid to be madvise'd under VMA
-  * read lock only now we have a VMA to examine?
-@@ -1743,8 +1766,7 @@ static bool is_vma_lock_sufficient(struct vm_area_struct *vma,
- 	/* Remote processes unsupported. */
- 	if (current->mm != vma->vm_mm)
- 		return false;
--	/* Userfaultfd unsupported. */
--	if (userfaultfd_armed(vma))
-+	if (uffd_needs_mmap_lock(vma, madv_behavior->behavior))
- 		return false;
- 	/*
- 	 * anon_vma_prepare() explicitly requires an mmap lock for
 -- 
-2.47.3
+2.56.1.987.g2ec0ab4260-goog
 
