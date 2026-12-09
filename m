@@ -1,59 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839966;
-	b=FL6W2g6b8kU+/TyVOUm9EYNb9a73Gm8ucbK9VcEjc40QtAtxKdUVp+JFlPFgtQKi6fNr
-	 wWrTapEKf6k9w1iXc17bbkWy25UJO3TxpnZbROgqonrknnaZk5mjPTLzXYRKtX2na28XP
-	 8LZWY+N9W0Y5lysBAYUJsxzzxKYPG0DcSAwxjLbbCHkeB/6ek9Puz5SjPQBEI0+nTU9OX
-	 k6ZJWcunt/+7O2ZQAFpH/XNj5GrxCRis4HXzmSd4Y8z9JIuDkJqU9CrRx31pWlmK5G6Oz
-	 vP2DS93uFu6KXQwkWohCVJ3aZlbG/4ZdybQxIIUM/e5O+GmIHFmkdIVj6mbE7lM7n4g==
+	t=1796841173;
+	b=gag7MNGC28iYxK9NdcTATGk1zF8SRU88dIUvn3Az/fVHEyl0H4nyav5g5kAdntbgKihh
+	 4vNvA7Ag15dCTyUMwnuTY4DbU1N54sRPWVvM8R9GITVHA0joSJVMQf8w46MCq4BIzvEPy
+	 2Z7rpmv8NEhjchxXUzLSgr13CM4wZ+2zNZbD3Nzms8o5Wx1VzFNlki7BLwd6twK16xBbR
+	 9s6fBbrZLN0p6RD7SofUwt3Xk7IVFkikXQ4syBzmDA8tba7QXzGI25yvFBEp8WyWvOsIa
+	 u5QW1ug0/UrtTKG3K0Jgq5tsHRMyXMphkwTMk9mMPQCBD7CkxPDrTrDVzE4dgWyEsjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839966;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=5qK5nlRtUFXDb8Xjr0iV53E0U9In5q/me2vHMs2o2T8=;
-	b=xAtRc3H2aEAOEHzq0JJR93sWiDbqsuqxBCApkSQyarBO3hUDigb8jMqLvOpy+t6ZZbNu
-	 D8nYgF11UkkwdA4E+ms2/PNBgTM2Do/0yED4ZeEaLaiAErsTan9279oDEUutqRqjq4T6b
-	 P9BJeCKnTanAuPhbUcOoHAEGrT3qEdhhxzNdpqtugcxTwOtEfDxewdosoQxROH8J9+99O
-	 WOA4/tWSp2H66f13REY2BhC8FHISLx96aHb0SxgBRgJJ6KuF0wqPylPUCZwTpPlYtYkFf
-	 HcCpqxetBpkBR8oCrTGS2fNWE7I/XxC+if5p+dNr+gX4UcNLnx45oOP793MzNTb9ahQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841173;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9TYNdQ3QQ2B69/4hHV0iPBYdrmwTR4+ACI2CqgYKD5E=;
+	b=gRm5Zkvu6FlXgQgl62lGZnObr1T9Fv5yyPyqu256FVsvObQsX+bZyTNz8DoXJfuYmuty
+	 3ZocR5ShmOF8o0QrwxG8ReUP803t5EnEmr/8DU29q7hRTQQwQQDzAXs4aVxPHHAfmlpNL
+	 R7C1/DWjM28g686M1oarHwhHSegAxtIgYH0mbVTUNkNXDtwPI7YgodY5MavT7mfThfGyK
+	 9ZHITmbGQLrJ1cv3ZkzwQ4p45wi9BKRgpDEiBQ/WRwICPdMNNnjcWNKMMHnEoR2pxA3Vr
+	 Lz4/jjm+LeLOj+8aZ5mmsHIRmbrql5DLxOugiRjIbAUjcrnAgw5q/cpmjlgRmV9iZxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSKA3z30;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YtRlTjZi;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7403F606A31D;
-	Wed,  9 Dec 2026 18:12:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82147606A31D;
+	Wed,  9 Dec 2026 18:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82147606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSKA3z30
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0CE1F0092B;
-	Wed,  9 Dec 2026 18:12:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839966;
-	bh=5qK5nlRtUFXDb8Xjr0iV53E0U9In5q/me2vHMs2o2T8=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=KSKA3z30tfpbEpmZQCBR051PAbS7YvX68cc9SKbMZ6SqC5rr/X+G9P4JSKTj756+P
-	 +4w9JYuICmBbK5htLnnPevcLnVfVYK9LSH3zhwiZ2BBRYE0RgnuAOIGJsaQUlCFq9Q
-	 YYgIIqEmJr11Z1G6SuDDGc0lPjwuPFmgZzjUGd5sSfDXgQS63xI+dHngx5UwKVWRE3
-	 mCgfBLFE9rY1Xt0Zf68j9KQuvIz3iUBBsEzGZSAAc3XdHvzJx8/mF2xEitl/twcUFU
-	 vPsWjwHfeAygt80jQlOVwy8q9TMIci+c02lcpvTEIVsDXUoRDUPzYI4loqGjtnTIO+
-	 xkJsnwxWry7TQ==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 0E598CE054B; Wed,  9 Dec 2026 10:12:46 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:12:46 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Tejun Heo <tj@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org
-Subject: Re: [PATCH 1/3] rculist: introduce list_next_entry_circular_rcu()
-Message-ID: <8a6a6b63-33a2-48d7-8180-ad8e5fb8a216@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <axlw_LXTGRZynZLK@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YtRlTjZi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=9TYNdQ3QQ2B69/4hHV0iPBYdrmwTR4+ACI2CqgYKD5E=; b=YtRlTjZiABibCzMkgXD2YsmNDz
+	jHFg+ucGiF1ASu4E4n6SY2NmaWvwijRUr2qSgsFUxTzPn3P/5iufIeS7hW/cxnVVLRa/ynK4Ahekh
+	dWle7wPFU0ti5/ArLtUzQBNeSXNgVMbnnLr8DDmiS85GYSgK8DzCGXGjb3dbS971wkIjrgDunyGye
+	ufoIpv05eVXfa1Mqi4aAnT6pUtod78+b/seQGnbP+C6CCGrqzadLrZcRYWOOEkrXK/rFfPFxy/ije
+	BIpp1CA/G6FMZV5cCB6bbeLzrZjzdNvzPeKfOw8IzJYfoXA1zJOHi0EcSqGh6nN1pz43DE2VH2j0z
+	I9U4DcYA==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbMT9-0000000CyIe-1rvH;
+	Wed, 09 Dec 2026 18:32:47 +0000
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: Hirotaka Yamagata <hiro@pisnp.net>
+Cc: ljs@kernel.org,
+	david@kernel.org,
+	akpm@linux-foundation.org,
+	linux-api@vger.kernel.org,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	arnd@arndb.de,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeel.butt@linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	jstultz@google.com,
+	minchan@kernel.org,
+	raging@google.com,
+	ishitatsuyuki@google.com,
+	"Liam R. Howlett (Google)" <liam@infradead.org>
+Subject: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
+Date: Wed,  9 Dec 2026 13:32:23 -0500
+Message-ID: <20261209183228.1312235-1-liam@infradead.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -63,61 +88,80 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axlw_LXTGRZynZLK@redhat.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 04:17:16PM +0100, Oleg Nesterov wrote:
-> Add list_next_entry_circular_rcu(), an RCU-safe version of
-> list_next_entry_circular(). The next patch will add a user.
-> 
-> Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+The volatile ranges RFC [1] wants a cache to be able to give buffers up
+to reclaim and take them back before use.  The replies pointed to
+MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
+MADV_FREE today is to write to every page.
 
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
+yet.  It marks the folios dirty, which reclaim already checks, so there
+is no vma flag, no vma split or merge, no TLB flush and no change to
+reclaim.  Pages that are already gone can be found with userfaultfd
+missing faults.
 
-My guess is that you would like this one to go with the other two rather
-than via the RCU path.
+Patch 4 keeps the per-vma lock for MADV_FREE and MADV_UNFREE on a
+userfaultfd range, unless UFFD_FEATURE_EVENT_REMOVE is in use.
 
-							Thanx, Paul
+Patch 5 is an optimisation to skip the folio lock in MADV_FREE for
+exclusive folios.  The race with reclaim needs a close look.
 
-> ---
->  include/linux/rculist.h | 22 ++++++++++++++++++++++
->  1 file changed, 22 insertions(+)
-> 
-> diff --git a/include/linux/rculist.h b/include/linux/rculist.h
-> index e3bc44225692..b50175d07709 100644
-> --- a/include/linux/rculist.h
-> +++ b/include/linux/rculist.h
-> @@ -422,6 +422,28 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
->   * See list_first_or_null_rcu for an alternative.
->   */
->  
-> +/**
-> + * list_next_entry_circular_rcu - get the next element in list
-> + * @pos:	the type * to cursor.
-> + * @head:	the list head to take the element from.
-> + * @member:	the name of the list_head within the struct.
-> + *
-> + * Wraparound if pos is the last element (return the first element).
-> + *
-> + * This primitive may safely run concurrently with the _rcu list-mutation
-> + * primitives such as list_add_rcu() as long as it's guarded by rcu_read_lock(),
-> + * @head cannot become empty, and @pos is on @head or removed only via
-> + * list_del/replace_rcu() within the same RCU critical section.
-> + */
-> +#define list_next_entry_circular_rcu(pos, head, member)			\
-> +({									\
-> +	const struct list_head *__head = (head);			\
-> +	struct list_head *__next = READ_ONCE((pos)->member.next);	\
-> +	if (__next == __head)						\
-> +		__next = READ_ONCE(__head->next);			\
-> +	list_entry(__next, typeof(*(pos)), member);			\
-> +})
-> +
->  /**
->   * list_first_or_null_rcu - get the first element from a list
->   * @ptr:        the list head to take the element from.
-> -- 
-> 2.55.0
-> 
-> 
+Without tests, this is 199 lines added across 9 files.  Volatile ranges
+is 550 lines across 23 files.
+
+Time in ns to give up and take back a buffer, with both in one kernel
+(v7.3-rc1) on a 4 CPU VM, median of 3 runs:
+
+                                 folios   volatile   MADV_UNFREE
+  64K                                16       1035        481
+  16M                              4096      18288      61266
+  16M on 64K pages                  256          *      17139
+  16M on 2M pages                     8          *        550
+  64K, 3 threads in mmap/munmap      16      11981       1001
+  same, userfaultfd registered       16      13211       1007
+
+  * - not supported, volatile ranges only reclaims order-0 folios
+
+Volatile ranges splits and merges the vma on each call and walks every
+pte to take the buffer back.  MADV_UNFREE does work on the folios so
+there is a per-folio cost, which is faster for small buffers, when the
+mmap lock is contended, and on large folios.  It does not operate as
+well on many small folios.
+
+Reclaim and the fault path were not benchmarked.  Tested on x86_64.
+
+madvise(2) still needs an entry.
+
+[1] https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.net/
+
+Liam R. Howlett (Google) (5):
+  mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
+  selftests/mm: add a test for MADV_UNFREE
+  docs/proc: say what MADV_UNFREE does to LazyFree in smaps
+  mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under
+    userfaultfd
+  mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
+
+ Documentation/filesystems/proc.rst            |   4 +-
+ arch/alpha/include/uapi/asm/mman.h            |   1 +
+ arch/mips/include/uapi/asm/mman.h             |   1 +
+ arch/parisc/include/uapi/asm/mman.h           |   1 +
+ arch/xtensa/include/uapi/asm/mman.h           |   1 +
+ include/linux/userfaultfd_k.h                 |  18 ++
+ include/uapi/asm-generic/mman-common.h        |   1 +
+ mm/madvise.c                                  | 175 +++++++++-
+ tools/include/uapi/asm-generic/mman-common.h  |   1 +
+ tools/testing/selftests/mm/Makefile           |   2 +
+ .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
+ tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh     |   5 +
+ 13 files changed, 513 insertions(+), 4 deletions(-)
+ create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
+ create mode 100644 tools/testing/selftests/mm/madv_unfree.c
+
+
+base-commit: e685fdf67323bade713c5f81015eda5094b3261b
+-- 
+2.47.3
+
