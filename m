@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781351;
-	b=jaSX5Is7dzsODPqlrR5QE64XUEdhULFPzkfCxuplr3wUOKDaBS6kQ9MlwEjZDL2ZCYUd
-	 z3HxnJtYFNih0EZi5ubABz9jEKHXNgOhbDe/lzUTFbgw0tt/QX7sNF96Pd8mY1jqZv05T
-	 8cIVTpRr8uTaqVyYEsE7+Zg9cHrfoPAiKxSgUDDQ8jJ2dv/KTVXNFR7zYGoPLrTwvDu8C
-	 PxSm4DCiv+UGsuy3X+hyfvEXYf9W63ieTMqDvVSXVOrGcw1eXswY+LKvBvMc1gefCfGjg
-	 5Mw4N4ESBVo2wO4Zc6QusM1CdpIjZUkbGlF/qu/jCdWL4F3VZcV86o3JY+lsCH8RcKQ==
+	t=1796781444;
+	b=txeESVMBgZLmnfofZgMxXpMZf0y+GjTHNRaFL0uROvsZQcON6p/bm7t70WohwDhbzRWJ
+	 d10CVLE12ABODjWCZjpEwm58RS9HAl0zJvLhByoKxeKPtndffGlDyuCGKyo1qhJNb2a7c
+	 BWrDZ5fVH6krhaPR2ChpEIRObCTb1tvZyHz30Gd4cLRHqv2fWNqi5FDi/pErvKFfPiB4Y
+	 WqegZZUb+LWYLuGw7hV6Ur0IDoeXKB4qVnGzyx5lF90k4GurEWdrxqBv9t2jX1o5AI33I
+	 0Zj8f8ztMckAFr2wJbsK0ni23BKp69W3vpwq7mXJ+MwW4ram0XS3AFU+vWIQQST4D4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781351;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781444;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=T09wNcIM8IMDpAcYc1btzPFsCvNJDypz/pFzv/EG02Q=;
-	b=gfxPKmpl1vu4Jv2f38gb9k8RV3+O0d/b891c3ERfbkEjMg1eN/LdKwHROO4zAKThQXcG
-	 FGEU30xW+X0wmEdxPe9zaDVCZ/Eba/RbdGTJJLzQQxrkgjRdg1N9r0o++FJXwqQGMeunU
-	 M+iGqq2QuCrXCns24iCo4VpgrEHtXbMpTDfAT26T/dp2NZyk+kIq0zKNr0GP/hwvepWYd
-	 +VMuajFMHyO388CeaIIPacVDJG+/8aBPpKUTiMwGd5VmtakRS0coRsGD9znhmcfcn5opd
-	 FRXei8N6nMVA80zZ621SzaenSmZo5WCXr1t1Yzi34ilRwAK8aSi+UyP7eJHSF2+AmVg==
+	bh=SPU0p2CoDzVMZiIU2vDwHmdvFUIWBqTwF9+GEDP7muY=;
+	b=sf/enhMVJUepyIt/tEP1n7BHGggTS5XvhOv62dQLiC+YNhebq7vTgQ4ExrDFgp4sc1wf
+	 BRBVjPH5bzUAK3Ou9CCtcBn3HGqngLB38RTLTsHWQrkO1vjxxsBwal8RO/r9iU4VOWnHW
+	 QzNwJoMX5ikJI7lWhT/9A+XiFivv/7/fgEMgPE8UlBb10E/AbEbYkVwZrY0XHVuYLVaBV
+	 R35bAE7behlKEnFPVRFtaxkuGsxITNzvIOgu8GWAmZp3cFPCAHlIkRImWOeL+YJTkpP6o
+	 65iNae0SCR+BujrusQ1eQuQjjzZOFYwAU+b+b9ugGtjb8bLPhgIP2CxW5qV7EosdovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTBHoVaZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="v4ZeH/EQ";
+	arc=none smtp.remote-ip=91.218.175.223
+Received: from mta0.migadu.com (out-223.mta0.migadu.com [91.218.175.223])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16726606A31D;
-	Wed,  9 Dec 2026 01:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5005606A31D
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 01:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5005606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTBHoVaZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1B91F0092B;
-	Wed,  9 Dec 2026 01:55:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796781350;
-	bh=T09wNcIM8IMDpAcYc1btzPFsCvNJDypz/pFzv/EG02Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WTBHoVaZg+XDZCtmbfwZ+r1xRQhbo6jqbGKV//q419jvQrDe8nPmjxVQrh2YbOSN0
-	 aJRHPNfspWeIep0k6M4C14tlrzEWjo7DWGbF92lFh3GWhnMZIMM86U34OTfajX6NHC
-	 qA6lk/6zzX6MCcMYVIWT3BTvDIwE0Hk3/b9qHbqns6ikHKIreXDJ0moj025NkTJjxV
-	 Q06e+1SBM5JEV1011RHW1VvOkxEDAT3Mp6rR6GZbbEB2Zqnz+z57WRFlIJD4SxtHTl
-	 Qy6pe9NfYaRhNpI3ulCCFzRLEZzsX6SXekHAkYdqodil1rEN88oOr204w2P9Exq3tp
-	 S3r7Rd5URtYNw==
-From: SJ Park <sj@kernel.org>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Harry Yoo <harry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] mm: zswap: Add folio_memcg_zswap_writeback_enabled()
-Date: Tue,  8 Dec 2026 17:55:36 -0800
-Message-ID: <20261209015537.101700-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CAO9r8zMrJtYBUqETHexegfWPub+QWGFdCCvDxA4K5Ro4JpHO4A@mail.gmail.com>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v4ZeH/EQ
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uVRMpaueod6wBXN2RvoP6y6vWJ9eO6/1LA8eKPx+wn8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796781440; v=1; x=1797386240;
+ b=v4ZeH/EQDgAthn6Y0A/RCLImdZFdcAXqNo5GnSOuj98hzoNGUTCdl8S2W9WVjmEEhYskqOb5
+ whU4iUGkkxB2szaUcmB7z+dTTGnaVkT0D+9ATB+W0rnXKsF1zIkdocds55gNGR+US1OA7ugOCLn
+ rlAlxOHgi9TGERxR9/KxFpJU=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1facc6255e90d88b;
+	Wed, 09 Dec 2026 01:57:20 +0000
+X-Mizu-Trace-ID: 1facc6255e90d88b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <86aca336-0d10-4b46-8ce9-56888eb224e4@linux.dev>
+Date: Wed, 9 Dec 2026 09:57:12 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -71,27 +58,123 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 02/14] cpuset: introduce partition_disable()
+To: sashiko-reviews@lists.linux.dev
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-3-ridong.chen@linux.dev>
+ <sashiko-outbox-256387@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-256387@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, 8 Dec 2026 17:14:00 -0800 Yosry Ahmed <yosry@kernel.org> wrote:
 
-> On Tue, Dec 8, 2026 at 5:13 PM SJ Park <sj@kernel.org> wrote:
-[...]
-> > I'm not yet a big fan of guard()
+
+On 12/8/2026 8:08 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] cpuset: partition_disable() transiently exposes clobbered
+>    prs_err
+> --
 > 
-> I am curious why that is?
-
-Just because I was too layzy to learn the benefit of new things.  That's the
-only reason why I'm not "yet" a "big" fan ;)
-
+> commit 3dbc6a51fb7c4ff96eaa92ed14fb93b679407dbc
+> Author: Ridong Chen <chenridong@xiaomi.com>
 > 
-> (Thanks for taking a look!)
+> cpuset: introduce partition_disable()
+> 
+> This commit introduces partition_disable() to consolidate the state
+> updates, CPU reclamation, and hierarchy propagation performed when
+> disabling a local or remote cpuset partition.
+> 
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 503a8fdb32f50..c217520c0a903 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -1775,6 +1775,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
+> 
+> [ ... ]
+> 
+>> +	spin_lock_irq(&callback_lock);
+>> +	cs->remote_partition = false;
+> 
+> [ ... ]
+> 
+>> +	partition_state_update(cs, new_prs, prs_err);
+>> +	spin_unlock_irq(&callback_lock);
+>> +	/* Only a valid partition has a sched domain to remove */
+>> +	if (old_prs > 0)
+>> +		cpuset_force_rebuild();
+>> +
+>> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
+>> +	if (changed) {
+>> +		if (!parent)
+>> +			parent = &top_cpuset;
+>> +		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
+>> +		update_sibling_cpumasks(parent, cs, tmp);
+>> +		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
+>> +		WRITE_ONCE(cs->prs_err, prs_err);
+>> +	}
+>> +	notify_partition_change(cs, old_prs);
+>> +}
+> 
+> [Severity: Low]
+> Can concurrent readers of cpuset.cpus.partition observe a transiently
+> clobbered cs->prs_err during update_sibling_cpumasks()?
+> 
+> For a remote partition, parent is set to &top_cpuset and cs sits at
+> depth >= 2, so update_sibling_cpumasks() does not skip its ancestor.
+> When update_cpumasks_hier() descends to cs with cs->remote_partition
+> cleared, it overwrites cs->prs_err with PERR_NOTPART or PERR_INVPARENT.
+> 
+> CPU0                                    CPU1
+> partition_disable(cs, ...)
+>    cs->remote_partition = false
+>    partition_state_update(cs, ...)
+>    spin_unlock_irq(&callback_lock)
+>    update_sibling_cpumasks(&top_cpuset, ...)
+>      update_cpumasks_hier(...)
+>        WRITE_ONCE(cs->prs_err,
+>                   PERR_NOTPART)
+>        ... (sleepable task updates) ...  cpuset_partition_show(cs)
+>                                            READ_ONCE(cs->prs_err)
+>                                              <-- sees wrong error reason
+>    WRITE_ONCE(cs->prs_err, prs_err)
+> 
+> cpuset_partition_show() reads cs->partition_root_state and cs->prs_err
+> without cpuset_mutex or callback_lock.  During the sleepable walk, or
+> when a child partition notification wakes userspace, a reader can see
+> the wrong error reason before the final WRITE_ONCE() restores it.
+> 
+> Skipping the prs_err overwrite for cs in update_cpumasks_hier() would
+> avoid exposing the clobbered value.
+> 
 
-You're welcome!
+This is an existing issue, not introduced by this patch. For a remote
+partition, update_sibling_cpumasks() walks the children of top_cpuset
+to update the siblings. It only skips cs when cs is a direct child of
+top_cpuset, so for a deeper remote partition the walk descends through
+its ancestor and reaches cs, whose remote_partition flag has already
+been cleared. update_cpumasks_hier() then overwrites cs->prs_err with
+PERR_NOTPART or PERR_INVPARENT. The baseline remote_partition_disable()
+does the same walk, and update_prstate() restores prs_err afterwards,
+so the same window exists there.
 
+The final value is correct, and only the error reason shown in the
+window may be stale. I don't see a clean way to avoid it in this
+series, as update_cpumasks_hier() does not know which cpuset started
+the disablement.
 
-Thanks,
-SJ
+In a follow-up series, which will be sent after this series is merged,
+I plan to stop using update_sibling_cpumasks() to update sibling
+partitions. The walk will then no longer reach cs, and this issue
+will go away.
 
-[...]
+-- 
+Best regards
+Ridong
+
