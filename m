@@ -1,49 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859983;
-	b=4XQ6FKWQUUTv8xHpJrcOmy8ukv7Labsa44ULdfWEmC6y8DAHT/5rMBC9gkKnKuuGGG4R
-	 ydg1Fn8Ag9W/oFjUZWskfxu/ZTn3BqPhBwTMTLylsI01Kvne77laHOqiG14n+URAdDAHT
-	 vqIAYLuMRBZi79TwIvdP5AblzYIcB/9ZZG6JBhOKqfF3Uo/X1/M41suSSvLwlKBGRRpnk
-	 YBAu1jirjw3sT6USeQ+jlOnKjJYbuRDZtBGMhRi5mbacGhQ1JbCIAr5A36lHVJagKxCCT
-	 xQf2IRVmJ/gjox9R3Y4Cvj3VFcLoQ5S9a8xZ/+ukOQVbzgWaAGxX6sgZkH0p7AsNE5g==
+	t=1796860598;
+	b=J5CzNbVN0m0CIyrRdAuDbtWxZfb65aULam8UoAj1NmipVcU1b66oFnFsT8twiBMgSdm6
+	 oZfnThMM+FjHdFGYFIPtTOu+/21UmcxfimyetjZcJ6FnYoxBhG+7rI/SEgU3abmH0A48e
+	 LGZjAsIvckqpchlW50XoBCrTM/KRTDorgkNH9oIlkIkUx3EPJ3gjQrrDd0Mn5DJVIz5rd
+	 CP+sUNAyr9XBJOGfHaiLDERKKqYgGs6gQUhoo0oCFL9KZpKXZcqGm+XjFCylnHclXHs7J
+	 aJ0ynZ/s8NBwGoptBfBb0PeYTpABQ2XngtxgDUphr9BE5ETzWzzJE4QtNU0/CjF0tVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859983;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject;
-	bh=p48Kb13cMpf69Ec5F/lhaN8lXTYQEytuU6ZaksW3/S0=;
-	b=jioXBH79oQcxMmyPk/LJhmHtY33MDGR7pxFibNVsPNipxJL0swFijYG44GPsb1KJIloK
-	 +oE7jSPxFXKvUv+31xyYhCNoq5D3h0q2iklbP2ohkJR/oLlfgsPtmXpIBmjcq3gQ7nkF5
-	 2iAS+maMEbdgezpd8fUOX5C1RsazR9NwxcxRyXzEWwngU6g9jgdP7QDq0d8tueQur2h9u
-	 OuNRAOX2tHY7ZLrKkNwK8JKvXBkKORa/P4widP6Mzc2CVXdgKeX1pYTbDRLZQuByUQdMt
-	 r3FuF+1diFwO1/iLNi36b2RbvAQFoRCPpKhtezxpYAInfz9JDdN5KVKPAwnKk9yDp/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860598;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tmaVHfz6t8Ydl5CNkSedCHnBqExwdGVujZi2Et3GmZM=;
+	b=YPd64/f1h45GwxekdnoGQVCzAZevXmx07Yb3qVJdZ6HwT3cpc1r3PM8HnQCJoOO5BnVi
+	 KgJO2kzlYTHZLPmztNRbk/d9ZREn/qrdQbhK+rO2HGvD8zPA7D3rCc45CXu5Ah5RnCOi4
+	 bPcaf8V1pw9HuWoSD2yRPWJdkoHpdvibrAZCV3tPXcTZ+I70Cq1tWKWT0uFNASIVpxUOH
+	 fB39lXtxvxAa5izDadaBpboe2F1QOHTTbieC3n8H/3htWyNFiNrSXg/xmu0itQTT87Mnw
+	 j1WA4qh1ADIOExkZtNBzzoU95Gnm6PHrNO93/1KLjB4L049gcKhhqpy4qXvfJ9x4KXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZceiiA7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlIiLQx2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2AA8606A31A;
-	Wed,  9 Dec 2026 23:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D79606A31A;
+	Wed,  9 Dec 2026 23:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZceiiA7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3DC1F00A04;
-	Wed,  9 Dec 2026 23:46:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlIiLQx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07A271F00A04;
+	Wed,  9 Dec 2026 23:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859982;
-	bh=p48Kb13cMpf69Ec5F/lhaN8lXTYQEytuU6ZaksW3/S0=;
-	h=Date:From:To:Cc:Subject;
-	b=WZceiiA7g92757d8/VSQ06x9j0M9wwlnzQQxnRlfBG26taVlPc/ijbwS6+lvolzVJ
-	 kUeD3dbGp1akj/m7twsrgkADt4pgsw7rL4JpJaA2FY6QAs6LA16iq3dgrp5AqxleeI
-	 l0qPBZLz6FQ/ley9OPKv/6w00bYhpCVOzSdYHMDZ+ZoKDDbJjs2y8yEGhUUd4KjjPN
-	 SheSo+BjjTdKYdXCMWQTFsCd8CEuAQMuK/RcR/KjQgSGBuYaLkF5N2gF9qvwWa8pDW
-	 N/My5Ouejnfz6a0f/+mnSe9UH1sXv84WGLkjHO1W8poVafpLKQY2Q2D94luAetc0qS
-	 bVOxIX2uQh+bA==
-Date: Wed, 09 Dec 2026 13:46:22 -1000
-Message-ID: <f409217393b82b92cb64ae46ea10a36c@kernel.org>
+	s=k20260515; t=1796860598;
+	bh=tmaVHfz6t8Ydl5CNkSedCHnBqExwdGVujZi2Et3GmZM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=HlIiLQx2P3oF8SzA8FlkfnUyzebHKmGzDkwzYeMqv66R821S38maJYbjNFRg5EeUj
+	 vtFVB9N1X9lHoNgkPGxQecfNc8EJBiNbDdX2pElWhHh4zr3HsvcZJ+yqvrMa/t52qh
+	 TpIq4kUi7+WhxOaBQ+dllc9fHAF6ZTj4TPp+IKU+Y2uKDjlykbf0iMECxxt2/l+khQ
+	 FXGsXxoHKyh7PP5HX/OL73GODsDe4ct0rIa78Z5olyiHZ7Oxq7TrH15ntLrMYm1hTk
+	 Z+wpdU2Z4qxkLnTA2MSW7ugIzwcihOiRnEzkft95UA2usOtYGr1e9TyB26M0VZ2gbG
+	 zaUI9NrzYiSvA==
+Date: Wed, 09 Dec 2026 13:56:37 -1000
+Message-ID: <4ab6be5d4416b652b8b9c78bb8af994e@kernel.org>
 From: Tejun Heo <tj@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Waiman Long <longman@redhat.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] cgroup: Fixes for v7.4-rc6
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Chris Mason <mason@kernel.org>, brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, Felix Kuehling <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com, kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev, cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] introduce signal_struct->group_leader
+In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org> <axWGOnzsTXMjcyRj@redhat.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -52,41 +56,49 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hello,
+Hello, Oleg, Chris.
 
-The following changes since commit f7d2a428108d90a4e3fdd2c4d7e4660e780855ff:
+On Sun, Dec 06, 2026 at 04:58:50PM +0100, Oleg Nesterov wrote:
+> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+> free_task() to ensure that signal->group_leader still has ->cgroups
+> even if it has alredy exited/reaped but there is another reference
+> to its sub-thread which keeps ->signal.
 
-  cgroup: Preserve sign for fractional input (2026-12-03 09:26:08 -1000)
+A heads-up as it overlaps. I'm working on making signal_struct carry the
+process's cgroup membership. The leader stops being what tells which cgroup
+a process is in, because that goes wrong once the leader exits while its
+threads live on and get migrated.
 
-are available in the Git repository at:
+- signal_struct gets its own css_set pointer and is linked on the css_set.
+  It follows the leader while the leader is alive and stands on its own
+  afterwards. It's unlinked when the signal_struct is freed.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.4-rc6-fixes
+- Process walks (cgroup.procs, memcg OOM) iterate the signal_structs
+  instead of the leaders, which needs get/put for signal_struct outside
+  fork.c.
 
-for you to fetch changes up to 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe:
+Where it meets the above:
 
-  cgroup/freezer: test the freeze trap bit under siglock (2026-12-08 07:02:23 -1000)
+- Whoever wants the cgroup of a process can read it from signal_struct, so
+  a dead leader doesn't have to keep ->cgroups and cgroup_task_free()
+  wouldn't have to move for that.
 
-----------------------------------------------------------------
-cgroup: Fixes for v7.4-rc6
+- cset->dying_tasks, where the use-after-free sashiko reported is, exists
+  for process walks through leaders. I'm hoping to remove it. That depends
+  on how CSS_TASK_ITER_PROCS is kept working for BPF, which isn't sorted out
+  yet.
 
-- A cgroup.procs read could miss a process that never left the cgroup when
-  an attempt to migrate it failed in the middle of the read.
+- Both rework put_signal_struct(). If the last put also frees the leader,
+  that's fine for the iterator as long as it can drop its reference in
+  process context.
 
-- Freezer: a cgroup with both tasks of its own and child cgroups could
-  report frozen while part of its subtree was still running. Separately, a
-  task leaving the frozen state could race with a freeze request and return
-  to user space while counted as frozen.
+I'll post the patches soon.
 
-----------------------------------------------------------------
-Shakeel Butt (3):
-      cgroup: don't lose a task in css_task_iter when a migration fails
-      cgroup/freezer: check own tasks and descendants for the frozen state
-      cgroup/freezer: test the freeze trap bit under siglock
+Thanks.
 
- kernel/cgroup/cgroup.c  | 31 +++++++++++++++++++-
- kernel/cgroup/freezer.c | 76 ++++++++++++++++++++++---------------------------
- 2 files changed, 64 insertions(+), 43 deletions(-)
-
--- 
+--
 tejun
