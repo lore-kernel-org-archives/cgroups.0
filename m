@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841179;
-	b=e0zjN6hQLbJUJHnu1BQPeNYiM0/9T2GBOfLvAcHiChtI1EiRXRI7mbo2zW34EREHdDE6
-	 cKFHTlMEm634O5wHvq/SnEqzv6VUYlfsK9oyT6R6c6x9JuLFHJ4efdHbBZA/39DHPPvIx
-	 sUOXHMAc10ZzzlZenb/78l9BXcarWQpXVFWDGvgNDIJdgtcHMo+x91P5neYPtVLm+Q0JF
-	 xK5d3rVJe30eggZYRT3U5us9YBvxPpUdAjVCnvoiarB3iv1ORg0CSyCpyB0+eX1kCKL/Q
-	 luBZjp1cT5oLXEFp+xL8md/O+VAu2hf09+m46eU0TN4O/aOL8TQ6FaXM5YJQY97GMoA==
+	t=1796841181;
+	b=Sd1jCEv+LCotYYxs76Mb9Fnw2iCjzI4RRVRDsmR3pcTSFvZ1AMLLdHVOjEMWK5heYZBp
+	 YEtgQ0+zGqmBoalBMH/A8yOV/X1q2ktPkjmdi5Gq5draxxbj1KdenhGqblJLfbjiiWCuQ
+	 Bg4bDx+/79zccKHthj49WiJHwtDfYdXWDj6WybD3m5kAZ0tadJKqf/F3uMPphgP1jTyhe
+	 PB9jF6YYGoM7+Hn7DJxeaeWOtlSaUdVOuN5hA6DzdSU5joeWi1/R3BfyE3NLQGTnRuk1t
+	 +b85tJKxyr7K+Xfn/F2CwIrsQm6yHkzUH5uBYeynAFNaFJ9Fu7NxiD3ny2v/ETPJf5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841179;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nfWRaT8scukiz+jdOtMuWYF1ybCpUqndd/wXi0Mwce4=;
-	b=n2HarDbK2DOMU0P1radsYtF3cLAwlU2nCS1R2qgEQKdpORE2706o+NHYRaAQaZqKvp5B
-	 eAhwhwbJsxQVN33W88DyhEAtdNzpwYFjdRyWrtUSstCRO10fTsfKHpF79MGPL7Ocjyd0c
-	 aQAE4kNKIpSjnUc1E5/yeeQxcoGU2Iiso6GgEg5GWuHhe5WzOg5KZlZm5xtgD6drQea6G
-	 4gKz6a+CTuqFwUC6zDMdUnzsMoHvDvPSELuOBofE9ZE1r62fMnDqEwq0JIaEi87BY2fDP
-	 mNO8Xp894wWBgpNgbxx6LVBXEXJXCZgrKKTws5L/kIdCzWqWNWZG9MN+xqmhCrmmHiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=WhRT6zF0vjvfnzoRCQAhKmAmQ3ZkEFOnzKDeEhQfj0A=;
+	b=0TRM9p84RAXjvMZ+6ubaUWExBBLv8JdfsMwb0bzbZSzPs6EwJ5jKu20hEjSLQizGUINm
+	 zLCO0bQTUYCS0PsOUcVc7zwjjDz0eahJFCEIdkxcKaG4O0fVp34Wpqz0Qid7C1n1v5K9s
+	 DWr0hG+fruLRHV5E11qFSl+4Ya5NIZ7oEmWQ97Lzjtp38GjOaJKK5HX0ahSfBL/739f58
+	 fymvnnbb0qhHcgKwPkBy4wNCy9kBtrtSbUJJT4weftdp/rv7FMKdSbkMOId391NgPEI5a
+	 Y1t5V3DBDzeW9eR+Ku4WD2goxWsWYobJ/3WOR86Hwd1H9lbQxvsqaMO7kbVZ+akqrdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c0GxVQO9;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eXrocJhi;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B80606A31A;
-	Wed,  9 Dec 2026 18:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B80606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B53606A331
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 18:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B53606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c0GxVQO9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=nfWRaT8scukiz+jdOtMuWYF1ybCpUqndd/wXi0Mwce4=; b=c0GxVQO9FEUV4/g/FvP3CMhQmO
-	F6eg8uQe622xpvcmc/AVLVoi2G6wMYWJO4lkCcrLjufO+WKKxTrxAq1/LjYwj/Bh0gQoZTF6Xiwzw
-	5TbLgQ8ASYYOxXs+opOR8hleklQwC+Zpjf/AOzxliQ1WVFqoXJrGNgE/eJRhdxHFx16zFih7kO5+n
-	zJNwgk7OimqRoYIJ04jel5EqcT91mM3PyhMT5YpV2r9Ih9nEiMWDUD7SwdMtg5LOvTjfOO3FIm1o6
-	kuGa+etV8Cv28uQLEnFj5ANWnmKWm0mKOu8Y3P2g/G5gdGFAarqgl1jS1I6eTrPku6RdK0u/s4Y8Q
-	sKDNByAA==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMTI-0000000CyJk-1nF9;
-	Wed, 09 Dec 2026 18:32:56 +0000
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: Hirotaka Yamagata <hiro@pisnp.net>
-Cc: ljs@kernel.org,
-	david@kernel.org,
-	akpm@linux-foundation.org,
-	linux-api@vger.kernel.org,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	arnd@arndb.de,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	jstultz@google.com,
-	minchan@kernel.org,
-	raging@google.com,
-	ishitatsuyuki@google.com,
-	"Liam R. Howlett (Google)" <liam@infradead.org>
-Subject: [RFC PATCH 2/5] selftests/mm: add a test for MADV_UNFREE
-Date: Wed,  9 Dec 2026 13:32:25 -0500
-Message-ID: <20261209183228.1312235-3-liam@infradead.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eXrocJhi
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c467e19391so1727979b6e.3
+        for <cgroups@vger.kernel.org>; Wed, 09 Dec 2026 10:33:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796841179; x=1797445979; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WhRT6zF0vjvfnzoRCQAhKmAmQ3ZkEFOnzKDeEhQfj0A=;
+        b=eXrocJhiIehtk5NMKD7ncrFmvTyIf5zPkDo84Qe5hKDrfGceXzUwqoXLBg6rie9C6o
+         VUY21mjEW9HF0UscQ4+pMgV1fT0BHy99NN4tbHweD96vHbN70BB3idP475XOSsFgIhiw
+         jNifUCadPjDF/8c7y7lkg383Bvo7AO+Qk0qp04vEFJ3CfJfbUru2+gX+MsHlriXirPXj
+         pQsenfIL3//I+HEiotsvhblYxrObsH8fIDzhgmmu2/KAv1fXsm6YZUMzgqb/3mFV4vou
+         xoW4oml6VawpkzkFz8JBByPjK6VTpNggcfGxWkDkcpHhw5i7Qcyw/LDZoWa4NZjkURBT
+         p3oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841179; x=1797445979;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WhRT6zF0vjvfnzoRCQAhKmAmQ3ZkEFOnzKDeEhQfj0A=;
+        b=HruuoEgGc/JzhltVdPdJ+wUyTMMpnDju+kiEzidLfv2ClHPem7BaaSgPIfBWklkJU9
+         +9gH1mkqcpBKUoQh+ox2+eCFW5T77lFVM4ZQj4sRtTursK4tvjOWfWZCv1PhiyVRduma
+         ZbeC88jqY2gQCCadzNJlwgZkA8c9GUsuQnzVIpcNLrmHvlHKApTkBx1aRjRtrtfYj0ph
+         hF+zOK3ENDv1x2W0Zu1Qori7ewrHscCLFvRwLkXPHSN7X0ka4qSkNrs9mZ8sXQ/RN2cz
+         cob/7W3K2lFYS9ZmLr62MEw3FE9eHGbPFZPxTdt+y12Ki5Qoco/O7s/W4Akujjt1BV7j
+         8ZRg==
+X-Forwarded-Encrypted: i=1; AL+hErESs2LkFgedCk2pUf60Awpa5DB/GbBebntM14HWQpzm9mt+iahWb/Mm6HZTulTk94nrSO2hAHxa@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fR8N7k1zBH78mkCrGoprm2472bJaAOo2qg6/1ccKP09IsR2DT
+	5dCiwlKwmegJQoCWn2x1JF8ZAcb15w4VHN03l2gkCUSaSQryh6uIg+OrPVkbHt7xKpT9JIeC5Mr
+	GNjQKfciE1g==
+X-Received: from ilbdx6-n2.prod.google.com ([2002:a05:6e02:4206:20b0:54f:8d15:4dbc])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4fd2:b0:573:b907:d551
+ with SMTP id 5614622812f47-57f93b485f8mr2919296b6e.6.1796841179347; Wed, 09
+ Dec 2026 10:32:59 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:19 -0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -88,385 +75,338 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209183232.2129429-1-bgardon@google.com>
+Subject: [PATCH bpf-next v5 00/13] mm: BPF OOM
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Test that MADV_UNFREE keeps pages through MADV_PAGEOUT for small pages
-and PMD mapped huge pages, that pages already freed stay freed, and that
-shmem and droppable vmas are refused.
+This series adds support for reactive BPF OOM handling, and a
+built-in systemd-oomd style policy.
 
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+Note: To keep this series manageable, I split off the proactive OOM
+pieces:
+ - bpf_mem_cgroup_raise_max()
+ - bpf_out_of_memory()
+ - PSI tracepoint integration
+ - Proactive free memory threshold policy
+into a separate follow-up series. This series covers only the
+BPF OOM struct ops foundation and a built-in reactive policy.
+
+Motivation
+----------
+
+OOM handling must strike a balance between reliability, so as not to get
+stuck, and flexibility, so it handles specific workloads well.
+
+The in-kernel OOM killer does not make good enough decisions to be
+relied on when hosts are intentionally overcommitted. Shakeel put it
+well in his reply to the v4 cover letter:
+
+  "The current kernel OOM killer is conservative by design. It acts only
+  when reclaim fails, and then it only knows processes, not workloads.
+  This can keep the system in an unusable state for hours and may kill a
+  random process of a potentially higher-priority workload."
+
+To work around that, many (Meta, Android, Google, etc.) have moved to
+userspace OOM daemons such as oomd [3], systemd-oomd [4], and lmkd,
+which better understand workloads and cgroup hierarchies. However, under
+the very conditions they are meant to protect against, userspace daemons
+stall. Again, from Shakeel:
+
+  "With the push for aggressive overcommit, they are reaching a breaking
+  point. At Meta, we see oomd stuck in memory reclaim in syscalls and
+  heap allocations, and stuck behind global locks like cgroup_mutex and
+  kernfs_rwsem. It gets stuck exactly when it is needed. Today we need a
+  reliable OOM killer with the same flexibility and high-level knowledge
+  as userspace OOM killers."
+
+Moving OOM policy to BPF stops the OOM handler from getting stuck and
+makes it easier to enlighten. Past attempts to add more OOM heuristics
+to the kernel [1][2] showed that victim selection depends heavily on
+workload mix, NUMA topology, and cgroup hierarchy layout. In other
+words, there's no one-size-fits-all solution. Exposing a cgroup
+struct_ops interface (CGROUP_OOM_OPS / struct bpf_oom_ops) creates
+flexibility while keeping the existing kernel OOM killer as a simple,
+reliable fallback.
+
+This series, part 1 in a larger effort, delivers BPF for reactive OOMs
+and lays the foundation for proactive OOM handling.
+
+To make BPF OOM immediately usable without requiring clang or kernel
+sources on target machines, patches 8-12 provide a built-in
+systemd-oomd style policy compiled as an lskel. It is disabled and
+unloaded by default, can be enabled at boot via
+bpf_preload_oomd.enabled=1 or at runtime via
+/sys/module/bpf_preload_oomd/parameters/enabled, and can always be
+overridden by user-loaded bpf_oom_ops policies.
+
+Series Overview
+---------------
+
+- Patches 1-3: BPF preparation
+  - Mark struct oom_control::memcg as TRUSTED_OR_NULL
+  - Fix a -Wunused-value warning in the !CONFIG_BPF_SYSCALL
+    register_bpf_struct_ops() stub
+  - Add an is_kfunc_allowed() verifier hook for struct_ops programs
+- Patches 4-7: Core reactive BPF OOM infrastructure
+  - CGROUP_OOM_OPS struct_ops
+  - bpf_oom_kill_process() kfunc
+  - Cgroup hierarchy handling selftest
+  - Verifier negative tests
+- Patches 8-12: Built-in systemd-oomd style BPF OOM policy
+  - Kernel-internal cgroup struct_ops attach helper
+  - Standalone policy source under
+    kernel/bpf/preload/oom/reactive-systemd-oomd/
+  - Generated little/big endian lskel headers
+  - Lazy-loaded bpf_preload_oomd loader with bpffs map pinning
+  - User/built-in selftests
+- Patch 13: Documentation/bpf/bpf_oom.rst.
+
+Base Tree, Testing & Tooling
+----------------------------
+
+This series is based on bpf-next/master (commit c846c98451b9), which
+provides struct_ops support in light skeletons (commit 466ae6570ce8).
+
+Testing:
+- Built with LLVM=1, CONFIG_WERROR=y, CONFIG_PROVE_LOCKING=y, and
+  CONFIG_DEBUG_ATOMIC_SLEEP=y.
+- Ran BPF OOM selftests in virtme-ng (--cpus 4, --memory 4G) via
+  test_progs -t oom across oom, oomd (user_oomd and builtin_oomd), and
+  oom_neg (3 verifier rejection subtests) with zero lockdep,
+  atomic-sleep, or kernel warnings.
+
+Gemini was used to help implement the built-in lskel policy loader,
+split the proactive series, address v4 review feedback, run
+pre-submission reviews, and draft this cover letter and v5 changelog.
+Everything has been reviewed and verified by hand.
+
+[1]: https://lwn.net/ml/linux-kernel/20230810081319.65668-1-zhouchuyi@bytedance.com/
+[2]: https://lore.kernel.org/lkml/20171130152824.1591-1-guro@fb.com/
+[3]: https://github.com/facebookincubator/oomd
+[4]: https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html
+[5]: https://lore.kernel.org/all/20260917200542.3689605-1-ameryhung@gmail.com/
+
 ---
- tools/testing/selftests/mm/Makefile           |   2 +
- .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
- tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
- tools/testing/selftests/mm/run_vmtests.sh     |   5 +
- 4 files changed, 314 insertions(+)
- create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
- create mode 100644 tools/testing/selftests/mm/madv_unfree.c
 
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 675ec57d47dec..383b15a14d440 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -70,6 +70,7 @@ TEST_GEN_FILES += hugetlb-soft-offline
- TEST_GEN_FILES += khugepaged
- TEST_GEN_FILES += madv_cold_pageout
- TEST_GEN_FILES += madv_populate
-+TEST_GEN_FILES += madv_unfree
- TEST_GEN_FILES += map_fixed_noreplace
- TEST_GEN_FILES += map_populate
- ifneq (,$(filter $(ARCH),arm64 riscv riscv64 x86 x86_64 loongarch32 loongarch64))
-@@ -158,6 +159,7 @@ TEST_PROGS += ksft_ksm_numa.sh
- TEST_PROGS += ksft_madv_cold_pageout.sh
- TEST_PROGS += ksft_madv_guard.sh
- TEST_PROGS += ksft_madv_populate.sh
-+TEST_PROGS += ksft_madv_unfree.sh
- TEST_PROGS += ksft_memfd_secret.sh
- TEST_PROGS += ksft_memory_failure.sh
- TEST_PROGS += ksft_migration.sh
-diff --git a/tools/testing/selftests/mm/ksft_madv_unfree.sh b/tools/testing/selftests/mm/ksft_madv_unfree.sh
-new file mode 100755
-index 0000000000000..64f8648ea0406
---- /dev/null
-+++ b/tools/testing/selftests/mm/ksft_madv_unfree.sh
-@@ -0,0 +1,4 @@
-+#!/bin/sh -e
-+# SPDX-License-Identifier: GPL-2.0
-+
-+./run_vmtests.sh -t madv_unfree
-diff --git a/tools/testing/selftests/mm/madv_unfree.c b/tools/testing/selftests/mm/madv_unfree.c
-new file mode 100644
-index 0000000000000..a9aa2cbd0235e
---- /dev/null
-+++ b/tools/testing/selftests/mm/madv_unfree.c
-@@ -0,0 +1,303 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MADV_UNFREE: keep what is left of a range given up with MADV_FREE.
-+ *
-+ * MADV_PAGEOUT stands in for memory pressure: it has reclaim look at exactly
-+ * the pages of the range, and reclaim frees a lazyfree page where it would
-+ * write any other anonymous page to swap.
-+ */
-+
-+#define _GNU_SOURCE
-+#include "kselftest_harness.h"
-+#include <asm-generic/mman.h> /* Force the import of the tools version. */
-+#include <errno.h>
-+#include <sched.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <linux/mman.h>
-+#include <unistd.h>
-+#include "vm_util.h"
-+
-+#ifndef MADV_UNFREE
-+#define MADV_UNFREE 7
-+#endif
-+
-+#define FILL 0xa5
-+
-+static size_t page_size;
-+
-+static void fill(char *p, size_t len)
-+{
-+	size_t i;
-+
-+	memset(p, FILL, len);
-+	for (i = 0; i < len / page_size; i++)
-+		*(uint64_t *)(p + i * page_size) = i + 1;
-+}
-+
-+static bool page_intact(const char *p, size_t i)
-+{
-+	const char *page = p + i * page_size;
-+
-+	return *(const uint64_t *)page == i + 1 &&
-+	       (unsigned char)page[page_size - 1] == FILL;
-+}
-+
-+static bool page_zero(const char *p, size_t i)
-+{
-+	const char *page = p + i * page_size;
-+
-+	return *(const uint64_t *)page == 0 && page[page_size - 1] == 0;
-+}
-+
-+static size_t count_intact(const char *p, size_t len)
-+{
-+	size_t i, n = 0;
-+
-+	for (i = 0; i < len / page_size; i++)
-+		n += page_intact(p, i);
-+	return n;
-+}
-+
-+static size_t count_zero(const char *p, size_t len)
-+{
-+	size_t i, n = 0;
-+
-+	for (i = 0; i < len / page_size; i++)
-+		n += page_zero(p, i);
-+	return n;
-+}
-+
-+/*
-+ * A speculative reference can keep a page from being freed for a moment, so
-+ * try for a while, as droppable.c does.
-+ */
-+static bool pageout_until_zero(char *p, size_t len)
-+{
-+	int tries;
-+
-+	for (tries = 0; tries < 10; tries++) {
-+		if (madvise(p, len, MADV_PAGEOUT))
-+			return false;
-+		if (count_zero(p, len) == len / page_size)
-+			return true;
-+		sleep(1);
-+	}
-+	return false;
-+}
-+
-+static unsigned long lazyfree_kb(void)
-+{
-+	unsigned long kb = 0;
-+	char line[128];
-+	FILE *f;
-+
-+	f = fopen("/proc/self/smaps_rollup", "r");
-+	if (!f)
-+		return 0;
-+	while (fgets(line, sizeof(line), f))
-+		if (sscanf(line, "LazyFree: %lu kB", &kb) == 1)
-+			break;
-+	fclose(f);
-+	return kb;
-+}
-+
-+FIXTURE(unfree)
-+{
-+	char *area;	/* what was mapped */
-+	size_t area_len;
-+	char *p;	/* the part the tests use, aligned to its own size */
-+	size_t len;
-+};
-+
-+FIXTURE_VARIANT(unfree)
-+{
-+	bool thp;
-+};
-+
-+FIXTURE_VARIANT_ADD(unfree, small_pages)
-+{
-+	.thp = false,
-+};
-+
-+FIXTURE_VARIANT_ADD(unfree, huge_pmd)
-+{
-+	.thp = true,
-+};
-+
-+FIXTURE_SETUP(unfree)
-+{
-+	cpu_set_t one;
-+	int cpu;
-+
-+	page_size = getpagesize();
-+
-+	/*
-+	 * MADV_FREE moves pages to the lazyfree state through a per-CPU batch
-+	 * that later calls drain on the CPU they run on. Stay on one CPU so
-+	 * that the tests know which state they are looking at.
-+	 */
-+	cpu = sched_getcpu();
-+	if (cpu >= 0) {
-+		CPU_ZERO(&one);
-+		CPU_SET(cpu, &one);
-+		sched_setaffinity(0, sizeof(one), &one);
-+	}
-+
-+	self->len = read_pmd_pagesize();
-+	if (!self->len)
-+		self->len = 2UL << 20;
-+	self->area_len = 2 * self->len;
-+	self->area = mmap(NULL, self->area_len, PROT_READ | PROT_WRITE,
-+			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(self->area, MAP_FAILED);
-+	self->p = (char *)(((uintptr_t)self->area + self->len - 1) &
-+			   ~(self->len - 1));
-+
-+	if (madvise(self->p, self->len, MADV_UNFREE)) {
-+		ASSERT_EQ(errno, EINVAL);
-+		SKIP(return, "MADV_UNFREE is not supported");
-+	}
-+
-+	if (variant->thp) {
-+		if (madvise(self->p, self->len, MADV_HUGEPAGE))
-+			SKIP(return, "MADV_HUGEPAGE is not supported");
-+		fill(self->p, self->len);
-+		if (!check_huge_anon(self->p, self->len, 1, self->len))
-+			SKIP(return, "no huge page was given");
-+	} else {
-+		madvise(self->p, self->len, MADV_NOHUGEPAGE);
-+		fill(self->p, self->len);
-+	}
-+
-+	/* Does MADV_PAGEOUT free lazyfree pages here at all? */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	if (!pageout_until_zero(self->p, self->len))
-+		SKIP(return, "MADV_PAGEOUT does not free MADV_FREE pages here");
-+
-+	/*
-+	 * Looking at the freed pages mapped the zero page. Unmap it, so that
-+	 * filling the range again can be given a huge page again.
-+	 */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_DONTNEED), 0);
-+	fill(self->p, self->len);
-+	if (variant->thp && !check_huge_anon(self->p, self->len, 1, self->len))
-+		SKIP(return, "no huge page was given the second time");
-+}
-+
-+FIXTURE_TEARDOWN(unfree)
-+{
-+	munmap(self->area, self->area_len);
-+}
-+
-+/* The pages were only queued for the lazyfree state when MADV_UNFREE ran. */
-+TEST_F(unfree, kept_when_free_was_still_queued)
-+{
-+	int i;
-+
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_UNFREE), 0);
-+
-+	for (i = 0; i < 3; i++)
-+		ASSERT_EQ(madvise(self->p, self->len, MADV_PAGEOUT), 0);
-+
-+	ASSERT_EQ(count_intact(self->p, self->len), self->len / page_size);
-+}
-+
-+/* The pages were lazyfree already: smaps says so before, and not after. */
-+TEST_F(unfree, kept_when_already_lazyfree)
-+{
-+	unsigned long before, freed;
-+	int i;
-+
-+	before = lazyfree_kb();
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	/* The second call starts by draining what the first one queued. */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	freed = lazyfree_kb();
-+	if (freed != before + self->len / 1024)
-+		SKIP(return, "the pages did not all turn lazyfree (%lu kB of %zu)",
-+		     freed - before, self->len / 1024);
-+
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_UNFREE), 0);
-+	ASSERT_EQ(lazyfree_kb(), before);
-+
-+	for (i = 0; i < 3; i++)
-+		ASSERT_EQ(madvise(self->p, self->len, MADV_PAGEOUT), 0);
-+
-+	ASSERT_EQ(count_intact(self->p, self->len), self->len / page_size);
-+
-+	/* And it can be given up again. */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_TRUE(pageout_until_zero(self->p, self->len));
-+}
-+
-+/* Only the half that was taken back is kept. */
-+TEST_F(unfree, half)
-+{
-+	size_t half = self->len / 2;
-+
-+	if (variant->thp)
-+		SKIP(return, "one huge page is kept or freed as a whole");
-+
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_EQ(madvise(self->p, half, MADV_UNFREE), 0);
-+
-+	ASSERT_TRUE(pageout_until_zero(self->p + half, half));
-+	ASSERT_EQ(count_intact(self->p, half), half / page_size);
-+}
-+
-+/* What reclaim already freed is not brought back, and is usable again. */
-+TEST_F(unfree, freed_pages_stay_freed)
-+{
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_TRUE(pageout_until_zero(self->p, self->len));
-+
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_UNFREE), 0);
-+	ASSERT_EQ(count_zero(self->p, self->len), self->len / page_size);
-+
-+	fill(self->p, self->len);
-+	ASSERT_EQ(count_intact(self->p, self->len), self->len / page_size);
-+}
-+
-+TEST(refused)
-+{
-+	size_t len = 16 * getpagesize();
-+	char *p;
-+
-+	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS,
-+		 -1, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	if (madvise(p, len, MADV_UNFREE)) {
-+		ASSERT_EQ(errno, EINVAL);
-+		SKIP(return, "MADV_UNFREE is not supported");
-+	}
-+
-+	/* Nothing mapped. */
-+	ASSERT_EQ(munmap(p, len), 0);
-+	ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
-+	ASSERT_EQ(errno, ENOMEM);
-+
-+	/* Not anonymous memory in the kernel's sense: it is shmem. */
-+	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS,
-+		 -1, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
-+	ASSERT_EQ(errno, EINVAL);
-+	ASSERT_EQ(munmap(p, len), 0);
-+
-+	/* Droppable memory is freed whatever was written to it. */
-+	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_DROPPABLE,
-+		 -1, 0);
-+	if (p != MAP_FAILED) {
-+		ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
-+		ASSERT_EQ(errno, EINVAL);
-+		ASSERT_EQ(munmap(p, len), 0);
-+	}
-+}
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index 973cb715b3266..46d5defbed229 100755
---- a/tools/testing/selftests/mm/run_vmtests.sh
-+++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -53,6 +53,8 @@ separated by spaces:
- 	test madvise(2) MADV_GUARD_INSTALL and MADV_GUARD_REMOVE options
- - madv_populate
- 	test memadvise(2) MADV_POPULATE_{READ,WRITE} options
-+- madv_unfree
-+	test madvise(2) MADV_UNFREE
- - madv_cold_pageout
- 	test madvise(2) MADV_COLD and MADV_PAGEOUT
- - memfd_secret
-@@ -345,6 +347,9 @@ CATEGORY="madv_guard" run_test ./guard-regions
- # MADV_POPULATE_READ and MADV_POPULATE_WRITE tests
- CATEGORY="madv_populate" run_test ./madv_populate
- 
-+# MADV_UNFREE tests
-+CATEGORY="madv_unfree" run_test ./madv_unfree
-+
- # MADV_COLD and MADV_PAGEOUT tests
- CATEGORY="madv_cold_pageout" run_test ./madv_cold_pageout
- 
+Changelog
+---------
+
+v5:
+  1) Split off proactive OOM patches (bpf_mem_cgroup_raise_max(),
+     bpf_out_of_memory(), PSI tracepoint integration, and proactive free
+     memory threshold policy) into a separate follow-up series to make
+     this reactive series smaller and easier to review.
+  2) Added a built-in systemd-oomd style BPF OOM policy under
+     kernel/bpf/preload/oom/reactive-systemd-oomd/ using precompiled
+     light skeletons, with a lazy-loaded bpf_preload_oomd loader
+     (disabled/unloaded by default; enabled via
+     bpf_preload_oomd.enabled=1 or sysfs) and bpffs map pinning (Alexei
+     Starovoitov).
+  3) Extracted cgroup_bpf_struct_ops_attach_cgroup() so built-in cgroup
+     struct_ops policies can attach to the root cgroup without
+     overloading target_fd == 0 in UAPI.
+  4) Added is_kfunc_allowed() hook to struct bpf_verifier_ops (split
+     into a standalone prep patch) and rejected sleepable/dual-mode
+     kfuncs in non-sleepable bpf_oom_ops callbacks, with dedicated
+     verifier negative tests.
+  5) Fixed -Wunused-value warning in the !CONFIG_BPF_SYSCALL
+     register_bpf_struct_ops() stub.
+  6) Deduplicated test_oomd.c to include
+     kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c directly
+     and added the builtin_oomd selftest subtest.
+  v4: https://lore.kernel.org/all/20261202210415.517651-1-bgardon@google.com/
+
+v4:
+  1) Taken over from Roman Gushchin by Ben Gardon.
+  2) Rebased on top of cgroup struct_ops attachment infrastructure.
+     (commit 369d9dcd8fb8, Martin KaFai Lau, Amery Hung [5]) Dropped custom
+     cgroup struct_ops link patches, adopted CGROUP_OOM_OPS.
+  3) Dropped mem_cgroup_get_from_ino() and read_cgroup_file() selftest
+     helper patches (both merged upstream via Shakeel Butt and Jiayuan
+     Chen), and split the standalone libbpf -ENOMEM bugfix out to target
+     the bpf tree separately.
+  4) Dropped bpf_task_is_oom_victim() kfunc in favor of reading
+     task->signal->oom_mm directly (Matt Bobrowski, Alexei
+     Starovoitov, Michal Hocko).
+  5) Dropped oc->bpf_memory_freed dual-reporting check so handlers can
+     return > 0 to back off while a previously selected task exits
+     (Michal Hocko); treat only positive return values as handled so
+     negative errnos delegate cleanly.
+  6) Bypassed bpf_handle_oom() on SysRq-triggered OOMs (is_sysrq_oom(oc))
+     so SysRq-f remains an unconditional failsafe (Michal Hocko).
+  7) Hardened bpf_oom_ops: added .validate requiring
+     handle_out_of_memory, validated ops->name with bpf_obj_name_cpy(),
+     switched bpf_oom_func_proto() from tracing_prog_func_proto() to
+     curated bpf_base_func_proto(), walked offline cgroups up to the
+     nearest online ancestor, added lockdep_assert_held(&oom_lock), and
+     encapsulated sleepable RCU Tasks Trace helpers in
+     include/linux/bpf-cgroup.h.
+  8) Hardened bpf_oom_kill_process(): switched to find_lock_task_mm()
+     with MMF_OOM_SKIP and OOM_SCORE_ADJ_MIN checks under task_lock(),
+     enforced oc->memcg hierarchy containment via
+     mem_cgroup_task_in_hierarchy(), and fixed
+     bpf_oom_kfunc_filter() to check set membership with default-deny
+     (Martin KaFai Lau).
+  9) Hardened bpf_out_of_memory(): registered directly on
+     BPF_PROG_TYPE_SYSCALL and BPF_PROG_TYPE_TRACING (restricted to
+     BPF_TRACE_RAW_TP on btf_trace_psi_avgs_work_tp under
+     CONFIG_PSI && CONFIG_BPF_EVENTS), moved BPF_OOM_FLAGS_ALL outside
+     enum bpf_oom_flags, added oc->bpf_declared to prevent panic() and
+     sysctl_oom_kill_allocating_task, clamped oc->totalpages in
+     constrained_alloc(), normalized root_mem_cgroup to NULL, rejected
+     dying memcgs, and accounted MEMCG_OOM.
+  10) Switched psi_avgs_work from TRACE_EVENT() to bare DECLARE_TRACE()
+      (psi_avgs_work_tp) to avoid exporting a pointer-only tracefs ABI,
+      added include/trace/events/psi.h to MAINTAINERS, and guarded
+      psi_group::cgroup_id with CONFIG_CGROUPS.
+  11) Generalized selftests for parallel/multi-CPU execution (serial_test_*,
+      pipe-synchronized pre-allocation without cgroup freezing, SIGKILL
+      and runtime PSI checks).
+  12) Added systemd-oomd style BPF OOM policy selftest (Alexei
+      Starovoitov, Roman Gushchin).
+  13) Added bpf_oom_proactive_kill() for proactive OOM prevention without
+      select_bad_process() fallback or dump_header() noise, with selftest
+      and negative/verifier kfunc tests.
+  14) Added bpf_mem_cgroup_raise_max() kfunc in mm/bpf_memcontrol.c for
+      non-destructive memcg limit expansion during OOM (Michal Hocko),
+      with cgroup v2 and v1 support and selftest.
+  15) Added Documentation/bpf/bpf_oom.rst (Michal Hocko, Matt Bobrowski,
+      Hao Ge).
+  v3: https://lore.kernel.org/all/20260127024421.494929-1-roman.gushchin@linux.dev/
+
+v3:
+  1) Replaced bpf_psi struct ops with a tracepoint in psi_avgs_work() (Tejun H.)
+  2) Updated bpf_oom struct ops:
+     - removed bpf_oom_ctx, passing bpf_struct_ops_link instead (by Alexei S.)
+     - removed handle_cgroup_offline callback.
+  3) Updated kfuncs:
+     - bpf_out_of_memory() dropped constraint_text argument (by Michal H.)
+     - bpf_oom_kill_process() added check for OOM_SCORE_ADJ_MIN.
+  4) Libbpf: updated bpf_map__attach_struct_ops_opts to use target_fd. (by Alexei S.)
+  v2: https://lore.kernel.org/all/20251027231727.472628-1-roman.gushchin@linux.dev/
+
+v2:
+  1) A single bpf_oom can be attached system-wide and a single bpf_oom per memcg.
+     (by Alexei Starovoitov)
+  2) Initial support for attaching struct ops to cgroups (Martin KaFai Lau,
+     Andrii Nakryiko and others)
+  3) bpf memcontrol kfuncs enhancements and tests (co-developed by JP Kobryn)
+  4) Many small-ish fixes and cleanups (suggested by Andrew Morton, Suren Baghdasaryan,
+     Andrii Nakryiko and Kumar Kartikeya Dwivedi)
+  5) bpf_out_of_memory() is taking u64 flags instead of bool wait_on_oom_lock
+     (suggested by Kumar Kartikeya Dwivedi)
+  6) bpf_get_mem_cgroup() got KF_RCU flag (suggested by Kumar Kartikeya Dwivedi)
+  7) cgroup online and offline callbacks for bpf_psi, cgroup offline for bpf_oom
+  v1: https://lore.kernel.org/all/20250818170136.209169-1-roman.gushchin@linux.dev/
+
+v1:
+  1) Both OOM and PSI parts are now implemented using bpf struct ops,
+     providing a path for future extensions (suggested by Kumar Kartikeya Dwivedi,
+     Song Liu and Matt Bobrowski)
+  2) It's possible to create PSI triggers from BPF, no need for an additional
+     userspace agent. (suggested by Suren Baghdasaryan)
+     Also there is now a callback for the cgroup release event.
+  3) Added an ability to block on oom_lock instead of bailing out (suggested by Michal Hocko)
+  4) Added bpf_task_is_oom_victim (suggested by Michal Hocko)
+  5) PSI callbacks are scheduled using a separate workqueue (suggested by Suren Baghdasaryan)
+
+RFC:
+  https://lwn.net/ml/all/20250428033617.3797686-1-roman.gushchin@linux.dev/
+
+Ben Gardon (8):
+  bpf: fix -Wunused-value warning in register_bpf_struct_ops() stub
+  bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
+  selftests/bpf: Add verifier negative tests for BPF OOM ops
+  bpf, cgroup: add kernel-internal cgroup struct_ops attach helper
+  bpf, preload: add systemd-oomd style BPF OOM policy source
+  bpf, preload: add generated lskel headers for BPF OOM policy
+  bpf, preload: add bpf_preload_oomd loader and bpffs pinning
+  Documentation/bpf: Document BPF OOM handling and kfuncs
+
+Roman Gushchin (5):
+  bpf: mark struct oom_control's memcg field as TRUSTED_OR_NULL
+  mm, bpf: introduce BPF OOM struct ops
+  mm, bpf: introduce bpf_oom_kill_process() BPF kfunc
+  selftests/bpf: Add BPF OOM struct ops test
+  selftests/bpf: Add systemd-oomd style OOM policy test
+
+ Documentation/bpf/bpf_oom.rst                 |  117 ++
+ Documentation/bpf/index.rst                   |    1 +
+ MAINTAINERS                                   |    3 +
+ include/linux/bpf-cgroup-defs.h               |    1 +
+ include/linux/bpf-cgroup.h                    |   25 +-
+ include/linux/bpf.h                           |    6 +-
+ include/linux/bpf_oom.h                       |   44 +
+ include/linux/memcontrol.h                    |   20 +
+ include/linux/oom.h                           |   17 +
+ kernel/bpf/cgroup.c                           |  148 +-
+ kernel/bpf/inode.c                            |   61 +-
+ kernel/bpf/preload/Kconfig                    |   13 +
+ kernel/bpf/preload/Makefile                   |    4 +
+ kernel/bpf/preload/bpf_preload.h              |   16 +
+ .../bpf_preload_reactive_systemd_oomd.c       |  244 ++++
+ .../oom/reactive-systemd-oomd/.gitignore      |    1 +
+ .../oom/reactive-systemd-oomd/Makefile        |   67 +
+ .../preload/oom/reactive-systemd-oomd/README  |    5 +
+ .../oom/reactive-systemd-oomd/oomd.bpf.c      |  555 +++++++
+ .../preload/oom/reactive-systemd-oomd/oomd.h  |   30 +
+ .../oomd.lskel-big-endian.h                   | 1289 ++++++++++++++++
+ .../oomd.lskel-little-endian.h                | 1290 +++++++++++++++++
+ kernel/bpf/verifier.c                         |   28 +
+ mm/Makefile                                   |    3 +
+ mm/bpf_oom.c                                  |  214 +++
+ mm/oom_kill.c                                 |  117 ++
+ tools/testing/selftests/bpf/Makefile.skel     |    3 +
+ tools/testing/selftests/bpf/config            |    2 +
+ .../selftests/bpf/prog_tests/memory_holder.h  |  158 ++
+ .../selftests/bpf/prog_tests/test_oom.c       |  222 +++
+ .../selftests/bpf/prog_tests/test_oom_neg.c   |   12 +
+ .../selftests/bpf/prog_tests/test_oomd.c      |  408 ++++++
+ tools/testing/selftests/bpf/progs/test_oom.c  |  132 ++
+ .../bpf/progs/test_oom_fail_ops_dual_mode.c   |   23 +
+ .../bpf/progs/test_oom_fail_ops_sleepable.c   |   24 +
+ .../bpf/progs/test_oom_fail_syscall.c         |   15 +
+ tools/testing/selftests/bpf/progs/test_oomd.c |    2 +
+ 37 files changed, 5268 insertions(+), 52 deletions(-)
+ create mode 100644 Documentation/bpf/bpf_oom.rst
+ create mode 100644 include/linux/bpf_oom.h
+ create mode 100644 kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/.gitignore
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/Makefile
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/README
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.bpf.c
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.h
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.lskel-big-endian.h
+ create mode 100644 kernel/bpf/preload/oom/reactive-systemd-oomd/oomd.lskel-little-endian.h
+ create mode 100644 mm/bpf_oom.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memory_holder.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oomd.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oomd.c
+
+
+base-commit: c846c98451b96c2e3f0e7f792f7b3424b3b03479
 -- 
-2.47.3
-
+2.56.1.987.g2ec0ab4260-goog
