@@ -1,80 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845274;
-	b=Virhol9JErnIFOyaH8xHbQZbEy5e9y3Ky5+9RT+ajOukDZEO6H+SR6EeMhTxp/TuQEVM
-	 lnM09LJMBpL5/rwzZGucj+xkrYG+g/V1Zm73T6EUihTP+KcMqpqlUh4cQY05tYxOZWwoK
-	 7bHXqL1g1VQVT2oM41vc3RP92Phl4/bcigRiUFN1nEr4TF21VYp3qdCCD/LJx8/VIVPVj
-	 XbExlUFmRe+wbz2PyYfZXZbzcmxHIBNyIwPn0kIAbzJmfrbhcRkGgzOqJrUq4jS4mcZ8R
-	 y+AQLmnxbXaCLQJb4dDvVe/uaky8gS+ewSaezIKBQgMXBuo80FAH6ol6I1xpsGefFag==
+	t=1796845607;
+	b=B0KZr5xOb0bk/N2WcSscWH4r2Bv1AwsrWqYUQP7k9hpw2HRmtxhrz3ihdxIYfcxz119/
+	 zw7pPzRbVUA4b7voCDE/uU3CUd8/vqP2x27M9WmVSa4pkGGDTwKdola8WmUWF9wuCQ5FO
+	 Xy3NaVoym+rw2JR92KbjRnjVfeuspZIV5tje+cM+dCnknLG8NDtWo5ciMbhE+kJv/pSM1
+	 /bR8Zm6RSCCx0jIWb86obxBox0eBJVG5z5a58F2YG+aszHAYIouMEdyI7l0fEDW1/TbGN
+	 iUbJcXKxUZuAbS//4qmzSMsu6EkP3jsuX775IHUJdSZK8Plosm/nIDH7UzUvm29frMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845274;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=JKdnsVSfjcusPLQ5SVn1m7e/uT3o1sFZgRMEFFbRm3A=;
-	b=jacu5xVuLFi6qtP6SOkT5vK9fd1/NQvKDq1bbhfD2GRoQ59xBjxi+DY34fjYpV7f+7wT
-	 RMGbWscPc3kpUS3iBaIkI/N9r5tfuwa6D4WKgwulXjIB6Ul9iWQAHkJ7WmjhsdGsSumIG
-	 JmwqhmZuWXYkaOFPzKqQZSgWefBxwTxvfROD/Nhu75UioNhtgqV7e9dywDkpKLUulhROQ
-	 BA5p21lq2gRV1uFH769aknNetbILLaXjPTA/Rbnmo6zzMXEK58Zx+BR6adWn9Ffkf5iyf
-	 UEs5Oble+w/Rr31zY2uipZXfNURKo5NGA3C45scftCsHGA1nRYtvwI9z/dOkq68ui2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845607;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cKR5imV69Cg1klhj91lWQgaUByV3nmYNS6/Qu7mMlNY=;
+	b=NPHtW1t4twCMhPOOqAdd7b/DwgCQi3lW1Dajvd/xFzbxTcDjsPq91pwoauywa4sSH3oe
+	 V5brU0auQZHXGQFCY6Xw/ApL3qxtFnrTyHVHk84JAeAdwQpDUekCUs4hBthg8qDBYCSpc
+	 BVE+aHkU+PZ0MUD6mUewYJP4+Sk8xOyb0Z1b95Ubz0FD19zNCXc8jxyQrP/lkj9/4ToMv
+	 0iukXoX+YsdYB9SugZ5Sku02/HycS2yjRGMLSLQT3hGHBQMwBEbbAzu8atV6el4a2H+Gr
+	 7F1Z1vjoFZa7KHPn3b3IR6r9mkXPwm/tmzu2WniVgNugt0qJKXv36U3Sb4y4cJviq0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Aslh9EL9;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe;
+	arc=none smtp.remote-ip=91.218.175.97
+Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E41EF606A31A
-	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 19:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E41EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2F5606A31D
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 19:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Aslh9EL9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796845273;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JKdnsVSfjcusPLQ5SVn1m7e/uT3o1sFZgRMEFFbRm3A=;
-	b=Aslh9EL9X6DPqEEP53N+38ptyteYavORjqDOqAwhwz7/VnzbF5DNvBlOdlJWAAu3AV5Cha
-	GYU/OKD1GVOIWFxyVyMG0cQsk2PkC9qxA1Clnq5VE5mf5oIAvabNPdBKFhWVSjwC0bQlKR
-	JkEs0fVFlwIW0kQUxftUGW+2ZZirsu0=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-g5ntf5gFNtWTKX0iiaJWYw-1; Wed,
- 9 Dec 2026 19:41:06 +0000
-X-MC-Unique: g5ntf5gFNtWTKX0iiaJWYw-1
-X-Mimecast-MFC-AGG-ID: g5ntf5gFNtWTKX0iiaJWYw_1796845264
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CADCB191BF30;
-	Wed,  9 Dec 2026 19:41:03 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id AAD783000D9E;
-	Wed,  9 Dec 2026 19:41:01 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Wed,  9 Dec 2026 20:41:03 +0100 (CET)
-Date: Wed, 9 Dec 2026 20:41:00 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Tejun Heo <tj@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org
-Subject: Re: [PATCH 1/3] rculist: introduce list_next_entry_circular_rcu()
-Message-ID: <axmuzKDjpITTIXh8@redhat.com>
-References: <axlw_LXTGRZynZLK@redhat.com>
- <8a6a6b63-33a2-48d7-8180-ad8e5fb8a216@paulmck-laptop>
- <axmihekpNhK4km9t@redhat.com>
- <700a3e12-9d5b-4bba-9ef1-db84c5d49cf5@paulmck-laptop>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5VtXS6I5Pnd/eAxPXa3snsEX+EUcTzK7HZP9twJP36g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796845603; v=1; x=1797450403;
+ b=FZkmZgAeW9AOvBFy0KZoxXzauyzduBiknsGNE0Zfv6ZvzGWzTgEU+kbxKrbPCcaRoSNH7yUb
+ 3GWdEjw1nV2AqBIZ6OcaMdf3mU6FarsgUNjgIWoYlVFWAJxJGzhODDtJUReyfXQMbog0o11swLS
+ QyTi+GTUD2Rzua99BZ66SIPo=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1de6d014ffe7a236;
+	Wed, 09 Dec 2026 19:46:43 +0000
+X-Mizu-Trace-ID: 1de6d014ffe7a236
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 11:46:42 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
+ test_kmem_memcg_deletion
+Message-ID: <axmwDW83KU1bYhbz@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -86,20 +73,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <700a3e12-9d5b-4bba-9ef1-db84c5d49cf5@paulmck-laptop>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 
-On 12/09, Paul E. McKenney wrote:
->
-> > > My guess is that you would like this one to go with the other two rather
-> > > than via the RCU path.
-> >
-> > Yes ;) I hope none of the RCU experts will object.
->
-> No objection here.  Maybe that is my Christmas present to you?  ;-)
+On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
+> test_kmem_memcg_deletion removes 100 child cgroups and then expects
+> memory.current of their parent to be within 64 pages per CPU of what
+> memory.stat adds up to. That allows for the charge that each CPU caches
+> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
+> which is when the charge cached for it is given back, and the last
+> children go offline after the test has looked. In a guest with 2 CPUs I
+> saw this leave more than 128 pages in multiple runs:
+> 
+>     not ok 2 test_kmem_memcg_deletion
+> 
+> With the rest of this series kmem pages no longer use up the charge that
+> the charge stock holds for a cgroup, so even more of it is still there
+> when the cgroup is removed. Then it failed quite regularly.
+> 
+> To fix this let's look again for up to 3 seconds before failing.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Well... I suppose I can accept that... but only if you add "this is
-the most beautiful patch I've ever seen" to your Reviewed-by.
-
-Oleg.
-
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
