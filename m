@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829145;
-	b=jRiEEdxprFocI3iqbegR0NSzt7V8MhWNmCSm/hHukMIpfMgQ6B9CR9tlYJW9JcBQvb1/
-	 jsPV40EPvJmL8Rm8u8gt3nB+2avNH+JmkZHiKi8iS2Rdq9UHxkWMhkmJmT+9X4eXHjUwf
-	 puaikGPv97j7rh2YBDYBwkerEfrwFXGPgD83MjxAEpyNxuJrburTqgUQXjwKYoSd1mz39
-	 cFGjdDfG0gmPFlYolBMpxfS9CibRsY2R/qPaxLJlyiKRKeRgf9Jrwi8SOwOKE0YBe60/H
-	 L8Td/6mn7g1qUKxYbiP+Esl6X8Bitixuk4EeKh/nepPp8LrozHQxUhVpC3rD4h355yQ==
+	t=1796829448;
+	b=DCs4NIj750qAdi/gQCdgS9nI5KFq+98La/rVyVy3C4T9RrfQw898gOaDHkbRDYimGbEM
+	 MozgyIq9w/66UWbTC0vyWuk5TrZG/3zq5rVfkz0PnBt14oR2sWKn6OCx6MyEKjZDrrhpb
+	 e60Ak791k7C/1mxzfy2KeTcC0G2VifKAwOs1fzUs34IY/byuQOsUC4Opzh2opAnv31li2
+	 hiDKdvDdWaiyB4xDXSryfl7G38Jt1OKkQFJEASyDRCqmK2oOTqol+ZM1/OVlUEKb/z27D
+	 Ku/fSRJmtHzvb5fvPGRcKDCNwp/vDqUNkmC/X503QQK6QmZ1DH1XjgaEKvwCElLP9UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829145;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DTjR1TywXgAnV46BZBwfrOhJyucZ/psQ379ZoTjnkKE=;
-	b=J1H3WSiWWu/e6kfD2t6X32ib8WPPmaY0+cla8Ujg/jb0V2b5XkNXDP5wgj5VBGPDp98h
-	 F0kcMLJSgiCQyOgfP12mQl973rUadzVxQi0JdpfjWCePKJMzUCC3ujnGdWwMP0Que1rpc
-	 LF44mlQGSKv9zY2rFjHBOwsI6kVKxoTEYZFTidQeMko6X+Il12OGy4QTvphx2vBXgxLYe
-	 tu+ztI4PCcMXho3uU9mibPAOk6VA+G43VUYNkowZR4viDfjOahYQpG/aFlLW+akhwY4Xs
-	 KUC07QzmH3LIGuJg007/1M8izVg7icUwityn5ynhhDn+nyzNY61ABHy089aVMgWjzgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829448;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Scanned-By;
+	bh=LNQb+RqJohxp04QSIxr+Yg8T3WlRmOWFYfioYemkgHE=;
+	b=GvVStkqiSTVB8S8CRZRPff9dKfnYx0LvETUUBGYi0HsXY6pOIfW9l46b0NKUZbI2miti
+	 MjWACNJo0GoCKzrEu5jfhd7zM5SoHH1wGMh5KMOacN96nckdOOWusejRWRG9jmrXoLtnI
+	 y+UhqrO7zsaTUVIziGXcjmrbxMaZcIE0nuerX+Fvqy+4PB5NE6dETd+Sj2Nhf6ujsfwY6
+	 JXtbi6ik+kXZzmwkkEnYe4q4Y34ZMYttDfUztvHpTb9Q1rgLCu0NsfYxOJAVKZIZneEOq
+	 ywVq2zoPpHCyJ2A2GKtpJ/2pBvrk0w1f1kiNal2QqcI2tPABdDppjMclCBvM7DTa/kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2NPrMXz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q2JWR1NA;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7F8606A32D
-	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 15:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3CC606A32D
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 15:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE3CC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2NPrMXz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18DCC1F00936
-	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 15:12:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829145;
-	bh=DTjR1TywXgAnV46BZBwfrOhJyucZ/psQ379ZoTjnkKE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=W2NPrMXz6rFSh0Hd1JvP1IrzJuoNnY1tjLoKJUbqeq008C0V+fcUASlG4rTOCyst7
-	 yhXzWT1EnftTAn26TXvtDJveGEAy9/tIqKZAesIhTAomkL/TSrUUWY+lKMPGH2tvrU
-	 JI4DK/0I13iwc3Z/1lvkZX9fTiN7CZBFFeCmrHXQAKwtYySFZLT/4rbvjJErIFzChP
-	 4WGNGL7g8tiG8Aqp0K9hCDt4uttUihDpmugPa5GwZOX5zSYF2SIyrDCoJnjRW1DzTl
-	 1j1wvm2vozbddoZOeNwsEuBDQRSlsckl9fkcU4UJf4FCXmPnSu1uBkA0QlJDeytcjH
-	 e6Ft+5Kgb+UiQ==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so165067566b.1
-        for <cgroups@vger.kernel.org>; Wed, 09 Dec 2026 07:12:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGrD90Qdkn1eVFSFPmBjJuL3HQfD864XwM7VhOax/ms0fLopdcQXA9Ny0x+4FRHaCs1L3RsHrUH@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHxve673hEYLGJ+KIZPa5AT/YDAW0QSz1ZSPizzL+JZXdNWsHS
-	nW9SuIBc81cg/v20sHmwSelqJa5Sq/eDbzO7Bchlf0b4DAlKLDTlMMAkv61Qwlty4STHKkrBLls
-	IAuW+/RVkMjNIBWhty1XF2Pc4PH6uAZk=
-X-Received: by 2002:a17:907:3f96:b0:c55:7047:b951 with SMTP id
- a640c23a62f3a-c55960f9ee3mr236492066b.27.1796829144050; Wed, 09 Dec 2026
- 07:12:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q2JWR1NA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796829447;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=LNQb+RqJohxp04QSIxr+Yg8T3WlRmOWFYfioYemkgHE=;
+	b=Q2JWR1NAO5ztm/E3HKsLtqIA9E8lZ78XQFT+szJ2bvBMAOY4+8x1W+Nj84iyqjyZyKq5zs
+	8aC70MFnvBAYyV3C0M69t+VyG1LeSXVoWA0kbG7xO0UFic/LD1r2r+Q8KSY627ZmvDGLXI
+	u8T6m0QCG9DCrp+oieLCOZd0Eaeg24o=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-74-HfHyiQQpN3-WPUd_BAuC4g-1; Wed,
+ 9 Dec 2026 15:17:21 +0000
+X-MC-Unique: HfHyiQQpN3-WPUd_BAuC4g-1
+X-Mimecast-MFC-AGG-ID: HfHyiQQpN3-WPUd_BAuC4g_1796829440
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 19DF8183C2F6;
+	Wed,  9 Dec 2026 15:17:20 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id EAFE6BA4;
+	Wed,  9 Dec 2026 15:17:17 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Wed,  9 Dec 2026 16:17:19 +0100 (CET)
+Date: Wed, 9 Dec 2026 16:17:16 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	"Paul E. McKenney" <paulmck@kernel.org>, Tejun Heo <tj@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, rcu@vger.kernel.org
+Subject: [PATCH 1/3] rculist: introduce list_next_entry_circular_rcu()
+Message-ID: <axlw_LXTGRZynZLK@redhat.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,57 +78,52 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208222554.1468689-1-yosry@kernel.org> <20261208222554.1468689-2-yosry@kernel.org>
- <CAKEwX=N1dwxF9aF+DKHB1f33j_2HJ41L4oLve9fO=dOHMzCb0g@mail.gmail.com>
-In-Reply-To: <CAKEwX=N1dwxF9aF+DKHB1f33j_2HJ41L4oLve9fO=dOHMzCb0g@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 9 Dec 2026 07:12:09 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPQUwnhDoyy00nqMG_SN=zinYY2uy9i9fNXROS_GK7tYg@mail.gmail.com>
-X-Gm-Features: Aa3M54o0G7QrtRKWH1sG_GTtQ8VVW8YLRY8mRRPupE01c9a5-WndTMqa3-NY1UU
-Message-ID: <CAO9r8zPQUwnhDoyy00nqMG_SN=zinYY2uy9i9fNXROS_GK7tYg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] mm: zswap: Add folio_memcg_zswap_writeback_enabled()
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Harry Yoo <harry@kernel.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Wed, Dec 9, 2026 at 6:23=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote:
->
-> On Wed, Dec 9, 2026 at 5:26=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wro=
-te:
-> >
-> > A couple of callers of memcg_zswap_writeback_enabled() hold the RCU rea=
-d
-> > lock only across the call just to pass in folio_memcg() safely, which
-> > leads to annoying to read error paths.
->
-> nit: annoying read error paths? :)
+Add list_next_entry_circular_rcu(), an RCU-safe version of
+list_next_entry_circular(). The next patch will add a user.
 
-Oh no I meant that error paths are annoying to read :P
+Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+---
+ include/linux/rculist.h | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
->
-> >
-> > Add a folio_*() helper that takes in a folio and takes care of holding
-> > the RCU read lock.
-> >
-> > No functional change intended.
-> >
-> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
->
-> Reviewed-by: Nhat Pham <nphamcs@gmail.com>
->
-> [...]
->
-> >
-> > -       rcu_read_lock();
-> > -       if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
-> > -               rcu_read_unlock();
->
-> Yikes did I write this? :P
+diff --git a/include/linux/rculist.h b/include/linux/rculist.h
+index e3bc44225692..b50175d07709 100644
+--- a/include/linux/rculist.h
++++ b/include/linux/rculist.h
+@@ -422,6 +422,28 @@ static inline void list_splice_tail_init_rcu(struct list_head *list,
+  * See list_first_or_null_rcu for an alternative.
+  */
+ 
++/**
++ * list_next_entry_circular_rcu - get the next element in list
++ * @pos:	the type * to cursor.
++ * @head:	the list head to take the element from.
++ * @member:	the name of the list_head within the struct.
++ *
++ * Wraparound if pos is the last element (return the first element).
++ *
++ * This primitive may safely run concurrently with the _rcu list-mutation
++ * primitives such as list_add_rcu() as long as it's guarded by rcu_read_lock(),
++ * @head cannot become empty, and @pos is on @head or removed only via
++ * list_del/replace_rcu() within the same RCU critical section.
++ */
++#define list_next_entry_circular_rcu(pos, head, member)			\
++({									\
++	const struct list_head *__head = (head);			\
++	struct list_head *__next = READ_ONCE((pos)->member.next);	\
++	if (__next == __head)						\
++		__next = READ_ONCE(__head->next);			\
++	list_entry(__next, typeof(*(pos)), member);			\
++})
++
+ /**
+  * list_first_or_null_rcu - get the first element from a list
+  * @ptr:        the list head to take the element from.
+-- 
+2.55.0
 
-I think the RCU read lock requirement came in recently as part of the
-LRU reparenting changes.
+
