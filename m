@@ -1,67 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790489;
-	b=icorGkBjm4E2tebLeBCGfLFyqG3SC6i/qJk093Dyzn5vXs8xZja1Argga4XUs+2GWO3h
-	 +t/kXKTit1ZBsFLT2pEszvVTkFma1TF8vYZA3Iggrm92N4FgQJWlD/1FkG5KrQUBz8NkB
-	 +Lf5GTLM9B9KVHrxLZIjRIRA+xhZie4rOGq0njUN0C+c6MBHGnvQXiR7b8wBYk6wco/Iz
-	 yd6D/QV8lY9gNEYDMeboj0nV1T0Z+Rw6kdPMPgctSe8pFv2lFfjZCgyiYo/gl3LFFHGKE
-	 +rR1Sxtum+wjWupvk11Ozq07gjTesydBxl9emiZBfPxBnBRHvVaTKaF8BX7OHAYZ55Q==
+	t=1796793654;
+	b=RiFvQK1s0o/W5C3BChMxBxue85KeL1fXTsqIBYGQH0ZM38T6ugz8NtJpdUzZDEJJDphy
+	 5vE37kpsLMCksKClSWqO6aAvK8yXrbGJ+oNZMmg2Gknfsw1eJDcAgSqOyWLM4vcdFiNiG
+	 tZGFXJXiRDMQZzsZipNbBXIZ6btGLbqGnPWpI3h5fSOdBAxM+zAQugIPpjoD6X/izQhTX
+	 28HfWhmTBT6n8051yvau1W+evp+zPgxnhRHzVWLfmbH1sfmnqvGwSecFTktW6EYi940qy
+	 v4bPISjHsBxUaowg5ceP6ybBxjmKmy58K3F+m1n+MrvhEsU9QtDCbLvpuvYjlWyjKWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790489;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=awB/Rj8oZ7PYraHIo7AFSWuXOi5FfqA78MGEw3WDMw8=;
-	b=uvb3WcTvEYykgXj7fhqGFYElhT0R1shY0HXRbAK+YsodqCefbrOYXQju92thoBkjQHfl
-	 sUfSGrl8IswbIc2tVZsIvOTBS5JL6y6FjuUcnUUYruUL8IL0T40iR/4XjRuMVKZIPTGAX
-	 iBVAHn3LplNASgvMBniDxV4DQfYXq9Je71+b3LrVIO3Ith3fxvUocVwCFIELANI9guHID
-	 Mqi97ss6Q7yvI7zIc+Zq4stz4Yh9qypzPP+23TiIC+XhoG5PNZIAUsRJZIBpLvUPMnyS9
-	 6WuLFu0pC9VrOsnSuYK5EZIJWPstwi8HgAQGG5m6ZeJY7Gigsvlwjs/OhooQTG8yn6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793654;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DpnBGQc1q01k1vBMnQRUodmunvbOETtP3wr8zrUzyG4=;
+	b=BqUSYzAdoQWQL9iVSUS5gSb7mbL6SrWz/QP8RMEeF6/kXaIn+9GmwlvJ0ZU/F2g/oNx1
+	 x/k5ckqKqG2vxzB74npJrBBXZVQsN4I8pK8kAcGv8kZVEhjw1hl9lmPhRZCrx4b+H+re8
+	 Q4xDsf7MqKq52GxY670H68mQFucBHvv9kK41cflz3/YlnQphMBvq43lV+badSK5/n9Fuh
+	 Vu6i8ISr4WqIvAZBDIGUiz07aXKZ4DtXp1C+W8M8esFSetUGvmsFC3P66sUbI2vhPaChz
+	 UvnF1MSYxeiRhGq91ramxFB6DF9aFDB4SXY8Pzfamnps+3YAAEiOIE1xt0l14feHbdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RvB999Ij;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wBE1Ld1O;
+	arc=none smtp.remote-ip=91.218.175.186
+Received: from mta0.migadu.com (out-186.mta0.migadu.com [91.218.175.186])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC73A606A32D
-	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 04:28:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC73A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7315A606A31D
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 05:20:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7315A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RvB999Ij
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796790489;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=awB/Rj8oZ7PYraHIo7AFSWuXOi5FfqA78MGEw3WDMw8=;
-	b=RvB999Ijf8DOe12rUV1hjGXzxgMKBzodrDj1O6JieW+VTytETgeo9FoRS9lTkbeWonhfW3
-	su0O0mfhutYwkLUra6NXf8UErOR2a9/V5eVAEBtbyXR9hRP4rJRWGPZEnKq1GobcJxZMcN
-	ItbNZsk43w6+27DJU7aCyPBlXkEvdv8=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-395-JZf6N8A0NQahu119DWvPMA-1; Wed,
- 9 Dec 2026 04:28:02 +0000
-X-MC-Unique: JZf6N8A0NQahu119DWvPMA-1
-X-Mimecast-MFC-AGG-ID: JZf6N8A0NQahu119DWvPMA_1796790481
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 48C44192FDF4;
-	Wed,  9 Dec 2026 04:28:00 +0000 (UTC)
-Received: from [100.91.18.181] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3F74418004F8;
-	Wed,  9 Dec 2026 04:27:56 +0000 (UTC)
-Message-ID: <3d12d89c-48c9-4473-90da-2fad1b065efd@redhat.com>
-Date: Tue, 8 Dec 2026 23:27:55 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wBE1Ld1O
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NaS7znMUOOR6KPLZ9eifMROXZGA/7SW5+2Zu/lHIsuw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796793650; v=1; x=1797398450;
+ b=wBE1Ld1OOgCc5mD2dVUITZAmGEilJSEeZQrK4Rw95DtGMmPQqRPnhO4CROlKrWT1tGmbK9FE
+ j/+yP0QTy/d3tYLjZgw9O6bcGeZm17IgKMc0vN96hj0TMHN2u1e2x9gdU5WoRlNpINZsf1flBBt
+ ezfzarsprC/qr028AZZCDepY=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 18d5e213b41d8092;
+	Wed, 09 Dec 2026 05:20:50 +0000
+X-Mizu-Trace-ID: 18d5e213b41d8092
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 13:20:41 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com,
+	linux-mm@kvack.org, cgroups@vger.kernel.org,
+	Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
+Subject: Re: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axjlKQDGxI5jnwFY@fedora>
+References: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -71,124 +78,141 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 02/14] cpuset: introduce partition_disable()
-To: Ridong Chen <ridong.chen@linux.dev>, Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
-References: <20261208112928.753766-1-ridong.chen@linux.dev>
- <20261208112928.753766-3-ridong.chen@linux.dev>
-Content-Language: en-US
-From: Waiman Long <longman@redhat.com>
-In-Reply-To: <20261208112928.753766-3-ridong.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
 
-
-On 12/8/26 6:29 AM, Ridong Chen wrote:
-> From: Ridong Chen <chenridong@xiaomi.com>
->
-> Add partition_disable() to consolidate updates to key cpuset structures
-> during partition disablement, including:
-> 1. remote_partition
-> 2. effective_xcpus
-> 3. partition_root_state
-> 4. prs_err
->
-> Key operations performed:
-> 1. Cleaning up remote_partition
-> 2. Removing exclusive CPUs via partition_xcpus_del()
-> 3. Recomputing effective exclusive CPUs mask
-> 4. Updating partition state and error status
-> 5. Triggering scheduler domain rebuilds for a valid partition
-> 6. Sending partition change notifications
-> 7. Propagating the change of the parent's effective_cpus
->
-> Only the CPUs actually granted by the parent are given back, as the
-> parent may have shrunk. An invalid partition, or a partition under an
-> invalid parent, has already given back its exclusive CPUs, so there is
-> nothing to delete. A remote partition gets its CPUs from top_cpuset,
-> which owns all the CPUs.
->
-> effective_xcpus is only recomputed when exclusive_cpus is set. With an
-> empty exclusive_cpus, it is cleared by reset_partition_data() right
-> after, so the sibling scan in compute_excpus() would be wasted work
-> under callback_lock.
->
-> The parent is derived from @cs, top_cpuset for a remote partition.
-> When CPUs are given back, the change of the parent's effective_cpus is
-> propagated to the tasks of the parent and to its other children. A
-> member or an invalid partition only has its state updated, so that all
-> the callers can call partition_disable() directly.
->
-> The walk from top_cpuset may reach a remote partition being disabled
-> and reset its prs_err, so prs_err is set again after the propagation,
-> and the change is notified at the end with the final state.
->
-> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+On 12/08/26 at 11:14am, Harry Yoo (Meta) wrote:
+> When a memcg is dying, commit de4660898b7a ("mm: mglru: fix stale batch
+> updates after memcg reparenting") made the MGLRU page table walker apply
+> its deltas to the first non-dying memcg to make sure they are not lost
+> on a child memcg whose memory might have been reparented already.
+> 
+> This implies that the parent of a dying memcg may have inconsistent
+> lrugen->nr_pages[] until the child is reparented. The deltas are applied
+> to the parent first, and then the child's folios and nr_pages[] are
+> moved to the parent at memcg offlining, so the stats become consistent
+> again.
+> 
+> However, if either 1) MGLRU is turned off or 2) all memory of a zone is
+> offlined while the child memcg waits for offlining with its deltas
+> already applied to the parent, nr_pages[] stay inconsistent and will
+> never recover. This also leads to inconsistent Active/Inactive LRU stats.
+> 
+> This shows up as a warning in lru_gen_exit_memcg() when freeing the
+> child (it triggers even when MGLRU is off) due to a non-zero value
+> in lrugen->nr_pages[]:
+> 
+>   WARNING: mm/vmscan.c:6223 at lru_gen_exit_memcg+0x2e3/0x3c0, CPU#2: kworker/2:0/32
+>   Workqueue: cgroup_free css_free_rwork_fn
+>   RIP: 0010:lru_gen_exit_memcg+0x2e3/0x3c0
+>   Call Trace:
+>    <TASK>
+>    mem_cgroup_css_free+0xc0/0x190
+>    css_free_rwork_fn+0x121/0xfa0
+>    process_one_work+0x98b/0x18b0
+>    worker_thread+0x4e6/0xdb0
+>    kthread+0x314/0x3f0
+>    ret_from_fork+0x5dc/0x770
+> 
+> Fix this by 1) calling lru_gen_reparent_memcg() even when MGLRU is
+> turned off, and by 2) walking all zones as pointed out by Sashiko [1].
+> 
+> When MGLRU is off, its folio lists are already empty and only
+> nr_pages[] and the active/inactive LRU stats are affected. This adds
+> a slight overhead in the reparenting path when MGLRU is
+> disabled at runtime. But let's fix the correctness problem and avoid
+> optimizing it prematurely with additional complexity.
+> 
+> Skip gens with zero nr_pages[] but only after splicing the list, as
+> it may still hold folios of another generation. Document that as well
+> as it is not immediately obvious.
+> 
+> Fixes: de4660898b7a ("mm: mglru: fix stale batch updates after memcg reparenting")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/linux-mm/sashiko-outbox-253315@kernel.org [1]
+> Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->   kernel/cgroup/cpuset.c | 65 ++++++++++++++++++++++++++++++++++++++++++
->   1 file changed, 65 insertions(+)
->
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 503a8fdb32f5..c217520c0a90 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -1775,6 +1775,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
->   	notify_partition_change(cs, old_prs);
->   }
->   
-> +/**
-> + * partition_disable - Disable partition root state for a cpuset
-> + * @cs: The cpuset to disable partition for
-> + * @new_prs: New partition root state (should be non-positive)
-> + * @prs_err: Error code to set if disabling due to validation failure
-> + * @tmp: Temporary masks
-> + *
-> + * A valid partition gives its CPUs back to its parent (top_cpuset for a
-> + * remote partition), and the change is propagated down the hierarchy.
-> + */
-> +static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
-> +					     enum prs_errcode prs_err,
-> +					     struct tmpmasks *tmp)
-> +{
-> +	struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
-> +	int old_prs = cs->partition_root_state;
-> +	bool changed = false;
+> This was found while testing Kairui's MGLRU-FG v8 series. The series did
+> not introduce the problem but patch 7 made it much easier to reproduce
+> the problem as it exposes a new path (folio_mark_accessed()) to the race.
+> ---
+> Changes in v3:
+> - Call lru_gen_reparent_memcg() also when MGLRU is off instead of
+>   adding lru_gen_reparent_size() (Baoquan He, Qi Zheng).
+>   - Thanks for voting for a simpler fix! I'm now happy <3
+>   - And apologies for causing bit of noise at -rc6.
+> - Explain why the !nr_pages check comes after splicing the list (Qi Zheng)
+> - Drop tags from Chris Down and Kairui Song as the code has changed,
+>   and collect tag from Qi Zheng.
+> - Re-tested and confirmed the two cases described in the changelog
+>   are resolved.
+> - Link to v2: https://patch.msgid.link/20261207-mglru-reparent-fix-v2-1-a8bf706f8b62@kernel.org
+> ---
+>  mm/memcontrol.c |  2 ++
+>  mm/vmscan.c     | 13 ++++++++++---
+>  2 files changed, 12 insertions(+), 3 deletions(-)
+
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index ec5acc3f8303..5f067a8e7e42 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -313,6 +313,8 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+>  			lru_gen_reparent_memcg(memcg, parent, nid);
+>  		} else {
+>  			lru_reparent_memcg(memcg, parent, nid);
+> +			/* MGLRU may have left nr_pages[] behind */
+> +			lru_gen_reparent_memcg(memcg, parent, nid);
+>  		}
+>  
+>  		objcg = __memcg_reparent_objcgs(memcg, parent, nid);
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index a44cdbb30569..5fa48a903eed 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4772,13 +4772,19 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
+>  
+>  	for (gen = 0; gen < MAX_NR_GENS; gen++) {
+>  		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
+> -		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+> -		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+> +		int child_lru_active, parent_lru_active;
+>  
+>  		/* Assuming that child pages are colder than parent pages */
+>  		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
+>  				      &parent_lrugen->folios[gen][type][zone]);
+>  
+> +		/* nr_pages can be 0 while the list holds folios of another gen */
+> +		if (!nr_pages)
+> +			continue;
 > +
-> +	lockdep_assert_cpuset_lock_held();
-> +	WARN_ON_ONCE(new_prs > 0);
-> +	WARN_ON_ONCE(!cpuset_v2());
-> +	/*
-> +	 * When a CPU is offlined, top_cpuset may end up with no available CPUs,
-> +	 * which should clear subpartitions_cpus. We should not emit a warning for this
-> +	 * scenario: the hierarchy is updated from top to bottom, so subpartitions_cpus
-> +	 * may already be cleared when disabling a remote partition.
-> +	 */
-> +	if (!parent)
-> +		WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
-> +			     !cpumask_empty(subpartitions_cpus));
-To properly address this unexpected warning problem, we can set a 
-special flag when the subpartitions_cpus is cleared in this case. This 
-special flag can be checked as a condition within the WARN() and the 
-flag will be cleared at the end of cpuset_handle_hotplug(). That can be 
-done as a follow up patch.
+> +		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
+> +		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
 > +
-> +	spin_lock_irq(&callback_lock);
-> +	cs->remote_partition = false;
-> +	/* Only give back the CPUs granted by a valid parent, it may have shrunk */
-> +	if (is_partition_valid(cs) && (!parent || is_partition_valid(parent))) {
-> +		if (parent)
-> +			cpumask_and(cs->effective_xcpus, cs->effective_xcpus,
-> +				    parent->effective_xcpus);
-> +		changed = !cpumask_empty(cs->effective_xcpus);
-
-The variable name "changed" is a bit ambiguous about its true purpose. 
-Maybe you can change it to a more meaningful name like "parent_changed".
-
-Cheers,
-Longman
-
+>  		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
+>  		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
+>  			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
+> @@ -4800,7 +4806,8 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+>  	child_lruvec = get_lruvec(memcg, nid);
+>  	parent_lruvec = get_lruvec(parent, nid);
+>  
+> -	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+> +	/* Walk all zones as unmanaged zones may still have nonzero nr_pages[] */
+> +	for (zid = 0; zid < MAX_NR_ZONES; zid++)
+>  		for (type = 0; type < ANON_AND_FILE; type++)
+>  			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
+>  
+> 
+> ---
+> base-commit: 1bf8555f485409fa2e71c110155a355c07664f94
+> change-id: 20261207-mglru-reparent-fix-540e69db5580
+> 
+> Best regards,
+> --  
+> Cheers,
+> Harry / Hyeonggon
+> 
