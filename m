@@ -1,62 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806095;
-	b=aYP9/WNaKzHICaVvxbQPG0Sm4/MeUm7gAAnHExq3JtW4R+CFu9Qk9NThINtktOvO6sK7
-	 +Bx2Tby81oj80mizwSk1/j4PF4CSPiJoI4ysi+/b7Da57Sps15HbQBM1XfLztyBRtWwCp
-	 EaJyTbA5p/lGBeRmgpShIW/GWsiKNdUy5sD1wrfkpNsOyX/mJSuBXlPR3llH90ioP5unL
-	 AxDLKHUHEJ5oe4u5wTODKnaRwu6kJ8+zivIVJcTYXlRBen0BDBxReCemdv1atU5/lotPI
-	 jSlh9q8BUSmOT1gOnPlWlDST8K6yF0TFHzFEtWiHj1ToLP23uDgNMKAhrZcllo7F0Sw==
+	t=1796808566;
+	b=arubne8/i1gsXopbE7cSfgb9IHUoqgpfLaJxuUsdB4f8oLM+yzbfZiQJlzRQO7jm8Ip5
+	 dsvkhAq5NxihufRBqLAj1ZqxOMvlNBH9TAzw6gTRgA2DnZNG4/ZQllnv0Jxs/wExzPvHm
+	 gaG1p0V2xYY5X4OPYrR3ZrOVq2nGUZ4C2THIlMBldqoTsnNEMlsdZyh9bz4GBSmAZisUV
+	 kO8C7CuqDNUEW0WFu4/gdvmPq0UOlgaZFtDN0/0wmm5Cy2SGppAQ9mZz/rezYusczpSnp
+	 5paVR3MkpQJ1FEQgwG1idNCQ3nMyWVm5KEppOIuOz2cd0zZosE4HOOirwWbL6J1x1iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806095;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Nm/axZ43SBs7+Be2SnR8xP66WNMSuRrkqFGlwoahWNQ=;
-	b=HhB8Y7ypush9BW6r65E8WxhZisDTgzgQ0ZuJiXri9K0s+Thero8HQn1XQ0el1XbDdU+q
-	 ZcH3548FDl40yAITsw7YUtzynpSsU/S48Bi3aD/W1N2w8QLilvvwBEPDqltz+wobeKboG
-	 P8nFav1s8oB8vtUhRFWgp7Kbesog8NNitjLfbjZdgcQYJXOwaJrTJPcNuj1YFmSxbPWvX
-	 BCsO64yjHHL7gDyGOXrQkU0f42gIwfyahDUPUHvIUKtJsX4iwA5U17Bdwq4JdgxHSXLF4
-	 9QRgWIhybuPDXqosS+TFIIJLFNKefi3m+ppkvbX69ZEh2lMWjj7UNaAj/Stn20OrU+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808566;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=G/JvbSjVsFNRTvOxQPY7sW/QWQ39fXGJY0seWjJ/gFc=;
+	b=BXe9uTbN/LhMK8xtdVOYDTQDVvP51OeSAZ+vYiBJMOHUWzTYIJp0FrNSGzvKn4uDwOjv
+	 aUpCTQwmdBoZ0ilmF/ZgD2t5r7YmJ56NhZ6DhA0jNotq/m60g8T/tUG3WF6aCYjXwIfH3
+	 YMbvDrjH33nXpmkYPi3ZUfOfsoTmOqLl3t4Nhst7djND1DCKBGZVj9+g/4aqMT4ffb90z
+	 FxHe2EilnT5h2bbC9urFwbzGB5afRL1D00amQmqsvf0N4WSSIXVXTzuGZv7Wt1hc6F7sY
+	 H8ZF2qRKPmWHdLQ8tKj/j497YePychbcax+Ibhtgemjn2zts2BQJdOlFozmHS5GooPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAFWTWKx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YsJZ2AI/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED80606A68D;
-	Wed,  9 Dec 2026 08:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17287606A32F;
+	Wed,  9 Dec 2026 09:29:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAFWTWKx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F00A04;
-	Wed,  9 Dec 2026 08:48:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsJZ2AI/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD641F00936;
+	Wed,  9 Dec 2026 09:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796806095;
-	bh=Nm/axZ43SBs7+Be2SnR8xP66WNMSuRrkqFGlwoahWNQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HAFWTWKx+BxFS0kXVdg+4BIzF/UrAwDpnLeSkukimW09pDQLw54IXzLIXSD8qY7Pp
-	 azjEyEK7TK16mui/wM5ELjlZeB8JDTfpqi1MZp4X9nu3uMY4X4TNhd8oBQGUsUoVTm
-	 Lng9cWbjOIIC1auTb9GfaHeKnuNCNVtWn5g2lOmO4rROQOxWVXmPypBZmz5b9jft7N
-	 pjCCEjDMudWKt2ccv89nu4lN7hACklWubw2ekPvrHdXhA9IknsRBSkX6IeUEb+846h
-	 7SjbtRVu0oyE+XFawCSmr2Qw1+Xkf7I66qW81AGqbyuJLTbv+fpdiLKoliVrGwqBQI
-	 Xqkyxs7yKW9Zw==
-Subject: Re: [PATCH net-next v2 1/3] net: multicast: keep source filter state
- when adding a source fails
-From: netdev-bot+sashiko@kernel.org
-To: x-professor@outlook.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, 18983559317@163.com, hannes@cmpxchg.org,
- mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
- muchun.song@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 08:48:14 +0000
-Message-ID: <179680609401.3148.10932054759232148245@kernel.org>
-In-Reply-To: <20261205081907.2229988-1-x-professor@outlook.com>
-References: <20261205081907.2229988-1-x-professor@outlook.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796808565;
+	bh=G/JvbSjVsFNRTvOxQPY7sW/QWQ39fXGJY0seWjJ/gFc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=YsJZ2AI/zrhm5dQvVxYQJJeWjUc6DGXkgVpXq/PBO7nqK40sW/Ns/Ec3kH5L4tOoH
+	 5LDuF7uLnZliPoJgH+fp88JuRzH4SD3iaEshmraxw5BdTRqId1Y+r1ECXbmOLXotjo
+	 Cmj9mzatqIbkNW1N1Umqg5uOGhBFKs06+MmWWeYQZt+6qlDlMuIjcsip9eKpieQ2uo
+	 YOU65Lke0E75hX87jFtafxxWBx5Qv6mzmbhSgiOc5yj/UVCa2g2SImSN4e9mGIks6X
+	 xI1ucB2C8hVeNt0cYmukYRy+d8eWVkl49/9VUoLNUWf3j0A7ZhdxZgmo3S/MOhFfc/
+	 LYG+K28819thA==
+Message-ID: <1d6f8913-7f64-4f42-9d44-53089164d259@kernel.org>
+Date: Wed, 9 Dec 2026 10:29:16 +0100
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -66,163 +51,97 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm: fix /proc/kpagecgroup oops during large folio
+ allocation
+To: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>, Zi Yan <ziy@nvidia.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261209-kpagecgroup-alloc-v3-1-980183a117c8@samsung.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261209-kpagecgroup-alloc-v3-1-980183a117c8@samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 12/9/26 03:08, Daejun Park via B4 Relay wrote:
+> From: Daejun Park <daejun7.park@samsung.com>
+> 
+> Reading /proc/kpagecgroup can oops when a large folio is allocated at
+> the same time. Reading the page_owner debugfs file can oops in the
+> same way. Both need root.
+> 
+> page_cgroup_ino() can see a free page as a folio and then load its
+> memcg_data after prep_compound_page() made it a first tail page. There
+> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> objcg pointer.
+> 
+> A PageTail() recheck after the load misses a page that becomes a tail
+> and stops being one in between. Instead, decode the loaded value in both
+> readers with memcg_data_lockless_objcg(). It returns NULL for every
+> value _nr_pages can take. On 64-bit big endian it also returns NULL for
+> an objcg at a power of two up to MAX_FOLIO_NR_PAGES << 32. Non-kmem
+> folios charged to that objcg then read as uncharged.
 
-Low priority / nit picks for your consideration:
-
-- [Low] The commit fixes a bug that users can see but has no Fixes: tag
-  (and no stable Cc).
-
-Pre-existing issues:
-- [High] When gsr_interface is 0, ip6_mc_source() (net/ipv6/mcast.c) can
-  work on two different devices.
-
---
-
-net: multicast: keep source filter state when adding a source fails
-
-This commit reorders ip_mc_source() and ip6_mc_source() so that the
-socket source list is allocated before any state changes. The new filter
-mode reference is taken in the same ip_mc_add_src()/ip6_mc_add_src() call
-that adds the first source, and device update errors other than -ESRCH
-are now returned. The setsockopt() callers also drop a membership they
-just created if adding the source fails.
-
-> The device side of this was found with slab fault injection while
-> testing the next patches.
->
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
-
-[Severity: Low]
-Should this have a Fixes: tag? The user-visible bug is that an
-any-source membership can be left in INCLUDE {} and stop receiving the
-group.
-
-It comes from the empty-filter mode switch in ip_mc_source(), which runs
-before sock_kmalloc():
-
-	} else if (pmc->sfmode != omode) {
-		/* allow mode switches for empty-set filters */
-		ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 0, NULL, 0);
-		ip_mc_del_src(in_dev, &mreqs->imr_multiaddr, pmc->sfmode, 0,
-			NULL, 0);
-		pmc->sfmode = omode;
-
-That code goes back to the initial git import. The IPv6 copy in
-ip6_mc_source() is just as old. A tag like this would let stable and the
-backport tooling pick the fix up:
-
-  Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-
-The following patches in the series make these allocations memcg
-charged, so these failures will become more likely.
-
-> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-> index 03138d1d850d2..da456f006f859 100644
-> --- a/net/ipv6/mcast.c
-> +++ b/net/ipv6/mcast.c
-
-[ ... ]
-
-> @@ -485,8 +478,21 @@ int ip6_mc_source(int add, int omode, struct sock *sk,
->  	}
->  	newpsl->sl_addr[i - 1] = *source;
->  
-> -	/* update the interface list */
-> -	ip6_mc_add_src(idev, group, omode, 1, source, 1);
-> +	/* update the interface list; an empty filter takes the new mode
-> +	 * together with its first source
-> +	 */
-> +	err = ip6_mc_add_src(idev, group, omode, 1, source,
-> +			     pmc->sfmode == omode);
-> +	/* -ESRCH: no device entry for the group, update the socket only */
-> +	if (err && err != -ESRCH) {
-> +		sock_kfree_s(sk, newpsl,
-> +			     struct_size(newpsl, sl_addr, newpsl->sl_max));
-> +		goto done;
-> +	}
-> +	if (pmc->sfmode != omode) {
-> +		ip6_mc_del_src(idev, group, pmc->sfmode, 0, NULL, 0);
-> +		pmc->sfmode = omode;
-> +	}
-
-[Severity: High]
-This isn't a bug introduced by this patch, but when gsr_interface is 0,
-is idev guaranteed to be the device that holds pmc?
-
-In ip6_mc_source(), idev comes from a route lookup on the group:
-
-	idev = ip6_mc_find_idev(net, group, pgsr->gsr_interface);
-
-That goes through ip6_mc_find_idev()->ip6_mc_find_dev()->rt6_lookup()
-when ifindex is 0. The membership loop, however, skips the ifindex check
-in that case:
-
-	for_each_pmc_socklock(inet6, sk, pmc) {
-		if (pgsr->gsr_interface && pmc->ifindex != pgsr->gsr_interface)
-			continue;
-		if (ipv6_addr_equal(&pmc->addr, group))
-			break;
-	}
-
-So pmc can be the socket's membership on device A while idev is device B.
-
-If B has no entry for the group, ip6_mc_add_src() returns -ESRCH. The new
-code accepts that, but it still switches pmc->sfmode and installs newpsl.
-Device A keeps this socket's old EXCLUDE reference and never gets the
-source.
-
-On leave, __ipv6_sock_mc_drop()->ip6_mc_leave_src() runs against A with
-the new mode:
-
-	err = ip6_mc_del_src(idev, &iml->addr, iml->sfmode,
-			     psl->sl_count, psl->sl_addr, 0);
-
-Wouldn't that either return -EINVAL from the !pmc->mca_sfcount[sfmode]
-check and leak A's EXCLUDE count, or decrement another socket's INCLUDE
-count on A?
-
-If another socket already created an entry for the group on B, then both
-ip6_mc_add_src() and ip6_mc_del_src() succeed on B.
-
-For example, take an any-source membership on A and call
-MCAST_JOIN_SOURCE_GROUP with gsr_interface 0. The join returns
--EADDRINUSE, so drop_group stays false, and then this runs:
-
-	ip6_mc_add_src(B, group, MCAST_INCLUDE, 1, source, 0);
-	ip6_mc_del_src(B, group, MCAST_EXCLUDE, 0, NULL, 0);
-
-That removes the other socket's EXCLUDE reference and moves B to
-INCLUDE {S}. MCAST_BLOCK_SOURCE with gsr_interface 0 likewise adds an
-EXCLUDE count for S on B.
-
-ipv6_chk_mcast_addr() uses these device-level counts to decide local
-delivery:
-
-	rv = READ_ONCE(psf->sf_count[MCAST_INCLUDE]) ||
-		READ_ONCE(psf->sf_count[MCAST_EXCLUDE]) !=
-		READ_ONCE(mc->mca_sfcount[MCAST_EXCLUDE]);
-
-Could an unprivileged socket use this to make another user's socket on B
-stop receiving the group, or the source S? The later leave goes to A, so
-nothing seems to undo the changes on B.
-
-IPv4 doesn't appear to be affected. ip_mc_find_dev() writes the resolved
-ifindex back into imr, and ip_mc_source() matches pmc against it.
-
-The commit message describes the -ESRCH case like this:
-
-  "Return an error from the device update except -ESRCH, which means that
-  the device has no entry for the group.  That happens for example when an
-  IPv6 request with gsr_interface 0 resolves to a different device than
-  the membership's, and such calls have always succeeded."
-
-In that case the membership's own device does have an entry. Is it
-intended that pmc->sfmode is switched on this path without moving the
-reference on the membership's device?
+Why not simply trylock the folio and avoid all that?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205081856.2229881-1-x-professor%40outlook.com
+Cheers,
+
+David
