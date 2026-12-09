@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801863;
-	b=BH3AmfqcbKfipi+iCw4vSUJBhys8ix0Y2aYPbtYsntbFCAD3zNoGttJMdL7v0PNKh80D
-	 YNyzoRd+m0eNulL40i3O7O5a5sp4hoBJVOPg1MpErA7fNqQX+WDNzeQJyNTJ45oMtNHJU
-	 7sWlNJEwv6oWBK3l7u2Reyp9cmnKkMwsxHx7DhJPoRrkJ4sp3X40VtZ9et+jCetZE/nvh
-	 gsC0YBWzJ+6+jWBGkrbgMBl2e1/m6xTshPLOM3Fb6DB+w0HK2FADq7PiaDx7s1jjp/AaK
-	 ooWqf4CTxyVYYN3tkSRbbHU9lZnkrLDeimqi0ihDwqM12v+Y0Ur2ATo8MO/qA2Mp9vg==
+	t=1796803059;
+	b=dHGZ8GNmgtPPlYxZXFlBWl1F9DNyvzpYQ6Y6E1/+P1ofNS+PUjp43s+WmwWvA52OFGgt
+	 u6z59QM946JXgq+Wx/7Aenp3u74VB9vLj3m4SVhd8tf76G3xbrf37CC+YSUMDx7Om6BrB
+	 +ObPNTLy/J2SIridu1AdOmrnGWpoXRZxjqh6aEciCD2QuCJpPznL7Ex1jgCkDQ+uLHneK
+	 nLPwaxC5RT3RA3FvkkQBFkUltC3S2IPAnVEN/Eb5koj4OyxS5C48eJflqQVsn5is8LvJl
+	 KM1gn9cjA9No8YeLLpPJoHwy0fJ1mD2esFxC7dU1NdKzqk2st9bHyRo5L7qsjB1Lwvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801863;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
-	b=yNkbWyhLjbhzD5PZufT+PXAvjSEo7eRtlFwJEw6JQl3QITEO+jnni6gpZOYR93OOuDah
-	 TjL1IEOYQMlR/L5Lk1TAPlmFA91M/ujAIxyZrIzSUf8wG0keReBTcl1ptObc6HjTDXJKl
-	 LmOXXl8sRtymKyVSVWQkvEDp1COPyA6gXyDeOJpy/JJAxJRt4herFawqIVHcceJUo5b3x
-	 9GD9M5F4ugrDGeUHEni55cQIzL1iwoQGFyESFJEc8bdr+rcQ45kuh0A6rWQMBhgi9RxHr
-	 dHDxqawt1G8EPi0I4ixzt2ZfUqOTnSNAR3H4jlOznBnnJde0+T9YFnQ50os5UFUQ40w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803059;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dwVHVz8TC+CArpo2HX1tSpLb4IvhHDE3uKZxAFML1uE=;
+	b=EOUEzDwofis4/H7fULLFAICv7OGyftdNQocpi0h8C88EEjl9pCoT5rVUaJtFQWUb/8Ac
+	 eNFtByGhZN56Kr2UFjW9WchM/x9Eww7LOtE/ygh8IcyEDmtdKgk0tFUkd8AdtV7ut5bOo
+	 wlxRRP37j7wgusyAlWyp43NrOSfVgRpUHpR3IS0cZVPz8TT9uM32m1Ts+6vbX4DrdeyoU
+	 omtv8ni1QvcmRnKxh/CyCMiCdbBqpJW30LtF9qIzKS4OrpDH3pt5MBl4isFg/9Z1h6Kmy
+	 8M8RxonSkipY8+g8mRANTcSKz8Eb9pkkW9VroK++XS0CLR3q08djPqTvmBACIDJrWnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OmntTYWH;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=C0PTgaLG;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00D4606A339;
-	Wed,  9 Dec 2026 07:37:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00D4606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE5F606A688;
+	Wed,  9 Dec 2026 07:57:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE5F606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OmntTYWH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=C0PTgaLG
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796801858; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
-	b=OmntTYWHJA/nCm8pw6AT1uATCUQLMtHNwSCbbapLjxIgkR9QrELG9WZYmXAFFp42LzmWlxZtgZtmrxMUXFABDE7zhAq7ky9vhdeDlJJrPYiWPuJ2gzEPVnZqAnqeV+bhbMQOYpM1rLEdTBEFFZTrs0SKr5dEmToswiBQT6i21R4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R231e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGsT6Pn_1796801854;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGsT6Pn_1796801854 cluster:ay36)
+	t=1796803050; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=dwVHVz8TC+CArpo2HX1tSpLb4IvhHDE3uKZxAFML1uE=;
+	b=C0PTgaLG+yOQ0LGGtsvdhc6emOzQ8kgLv9/D1395Vky9yveQxcvsW85HFI8KYyiD7bPU6fDWNgqu1nWwChyPtTR+tjzSO+aai4i4VdlcZOxRDIPb6hKq42GSqBAbbNaBap2cWNV3dkiWNlNq5JXKTlJdwe2DszNi0H5TXnwoGl4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGsTDVe_1796803047;
+Received: from 30.246.177.79(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGsTDVe_1796803047 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 15:37:35 +0800
-Date: Wed, 9 Dec 2026 15:37:33 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	cgroups@vger.kernel.org, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
- objcg
-Message-ID: <axkFPXFc1YYA_nbR@U-V2QX163P-2032.local>
-References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
- <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
+          Wed, 09 Dec 2026 15:57:28 +0800
+Message-ID: <60290376-55c3-4c87-860e-5b6de4ee846d@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 15:57:27 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -81,120 +53,79 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
-
-On Mon, Dec 07, 2026 at 10:53:16PM -0500, Zi Yan wrote:
-> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
-> > From: Daejun Park <daejun7.park@samsung.com>
-> >
-> > page_cgroup_ino() can see a free page as a folio and then load its
-> > memcg_data after prep_compound_page() made it a first tail page. There
-> > memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-> > objcg pointer. Reading /proc/kpagecgroup as root then oopses.
-> > print_page_owner_memcg() can oops the same way.
-> >
-> > A PageTail() recheck after the load misses a folio that is freed
-> > again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
-> > instead, so the reader gets no memcg. Make _nr_pages an unsigned long
-> > to keep the bit in bit 0 of memcg_data on 64-bit big endian.
-> > page_owner tests the same bit to print "Slab cache page", so also
-> > check PageSlab() there.
-> 
-> Alternatively, can we limit the changes at reader side? I am not sure we
-> want to make setting _nr_pages complicated because of reference-less and
-> lockless readers.
-> 
-> I asked LLMs to come up with a reader-only fix. Since the overlaid
-> _nr_pages is always a power of two and no larger than
-> MAX_FOLIO_NR_PAGES:
-> 
-> 1. 1 << order on 64-bit little endian and 32-bit,
-> 2. (1 << order) << 32 on 64-bit big endian (the other half is 0, since
->    memcg_data is 0 when a page enters the allocator).
-> 
-> the reader rejects memcg_data if it matches either value above. A false
-> positive is only possible on 64-bit big endian, for an objcg sitting
-> exactly at such a power of two, and then the folio just reads as
-> uncharged.
-> 
-> The patch is below (the comments need a cleanup). A test on arm64
-> similar to Daejun's has shown that oops is eliminated after the patch is
-> applied. Two udelay(200)s are used in two separate runs, one in
-> page_cgroup_ino() between page_folio() and the memcg_data load, the
-> other in __split_folio_to_order() right after clear_compound_head() of
-> head + 1.
-> 
-> 
-> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> index 80a24aad35de1..a85952c977824 100644
-> --- a/include/linux/memcontrol.h
-> +++ b/include/linux/memcontrol.h
-> @@ -15,6 +15,7 @@
->  #include <linux/hardirq.h>
->  #include <linux/jump_label.h>
->  #include <linux/kernel.h>
-> +#include <linux/log2.h>
->  #include <linux/page_counter.h>
->  #include <linux/vmpressure.h>
->  #include <linux/eventfd.h>
-> @@ -24,6 +25,7 @@
->  #include <linux/page-flags.h>
->  #include <linux/shrinker.h>
->  #include <linux/irq_work_types.h>
-> +#include <asm/byteorder.h>
->  
->  struct mem_cgroup;
->  struct obj_cgroup;
-> @@ -508,6 +510,50 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
->  	return obj_cgroup_memcg(objcg);
->  }
->  
-> +/* Where folio->_nr_pages sits in the memcg_data word it overlays */
-> +#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
-> +#define MEMCG_DATA_NR_PAGES_SHIFT	32
-> +#else
-> +#define MEMCG_DATA_NR_PAGES_SHIFT	0
-> +#endif
-> +
-> +/**
-> + * memcg_data_lockless_objcg - decode memcg_data loaded without a reference
-> + * @memcg_data: page->memcg_data, loaded with READ_ONCE()
-> + *
-> + * A PFN walker that holds no folio reference can take the first tail page
-> + * of a large folio for a folio, and that page's memcg_data overlays
-> + * folio->_nr_pages. Rechecking PageTail() or similar after the load does
-> + * not help: the page can become a tail and stop being one again before the
-> + * recheck, and a split makes it stop being a tail without any free.
-> + *
-> + * Decide from the loaded value instead. Read through memcg_data, _nr_pages
-> + * is a power of two no larger than MAX_FOLIO_NR_PAGES, shifted into the
-> + * upper half on 64-bit big endian. A real memcg_data is 0, has
-> + * MEMCG_DATA_OBJEXTS set, or holds an object cgroup pointer, which is a
-> + * kernel address and so lies above that range on 32-bit and 64-bit little
-> + * endian. Should a pointer ever fall into it, the folio is only reported
-> + * as uncharged. This needs nothing from the paths that allocate, free or
-> + * split folios.
-> + *
-> + * The caller must hold the RCU read lock until it is done with the result.
-> + *
-> + * Return: the object cgroup @memcg_data points to, or NULL.
-> + */
-> +static inline struct obj_cgroup *
-> +memcg_data_lockless_objcg(unsigned long memcg_data)
-> +{
-> +	if (memcg_data & MEMCG_DATA_OBJEXTS)
-> +		return NULL;
-> +
-> +	/* The overlaid folio->_nr_pages of a first tail page */
-> +	if (is_power_of_2(memcg_data) &&
-> +	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
-> +		return NULL;
-I wonder whether we can use memcg_data < PAGE_OFFSET here without caring
-ENDIAN and 64/32 bit?
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] mm: list_lru: charge per-memcg lists and XArray nodes
+To: Johannes Weiner <hannes@cmpxchg.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Chris Mason <mason@kernel.org>, David Hildenbrand <david@kernel.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dave Chinner <david@fromorbit.com>, Harry Yoo <harry@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Kairui Song <kasong@tencent.com>,
+ Matthew Wilcox <willy@infradead.org>, Muchun Song <muchun.song@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>, Qinyun Tan <qinyuntan@linux.alibaba.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
+ <20261204173929.2355221-2-hannes@cmpxchg.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261204173929.2355221-2-hannes@cmpxchg.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-Regards
-Yin, Fengwei
 
+On 12/5/26 1:39 AM, Johannes Weiner wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> If many child cgroups each create files on many filesystems, they can
+> consume several times their parent's memory.max in kernel memory that is
+> not charged to any memory cgroup.
+> 
+> A memcg-aware list_lru needs one struct list_lru_memcg per memory
+> cgroup, and each superblock has two such list_lrus: its dentry LRU and
+> its inode LRU. __memcg_list_lru_alloc() allocates the struct when the
+> cgroup first allocates an object for that list_lru, and stores it in the
+> XArray lru->xa. The struct stays until the cgroup goes offline or the
+> list_lru is destroyed, even if the object is freed right away. So N
+> child cgroups that each create a file on each of M filesystems leave
+> 2 * N * M structs behind, plus the XArray nodes that hold them.
+> 
+> None of this memory is charged: __memcg_list_lru_alloc() masks
+> __GFP_ACCOUNT out of its gfp mask, and lru->xa lacks XA_FLAGS_ACCOUNT.
+> 
+> Charge the structs and the XArray nodes to the cgroup they belong to.
+> __memcg_list_lru_alloc() makes that cgroup the active memcg for the
+> duration and adds __GFP_ACCOUNT to its gfp mask, so the struct and
+> the nodes, which the XArray allocates itself, are billed to it rather
+> than to whichever task is running. This covers every list_lru,
+> whether the object came from kmem_cache_alloc_lru() or the caller
+> allocated the lists directly.
+> 
+> The deferred split lists are allocated right after a large folio was
+> charged. They now take the folio's gfp mask instead of GFP_KERNEL, so
+> a failed charge fails the way the folio's would, and the fault falls
+> back to smaller pages instead of invoking the OOM killer.
+> 
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Dave Chinner <david@fromorbit.com>
+> Cc: Harry Yoo <harry@kernel.org>
+> Cc: Hugh Dickins <hughd@google.com>
+> Cc: Kairui Song <kasong@tencent.com>
+> Cc: Matthew Wilcox <willy@infradead.org>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Qi Zheng <qi.zheng@linux.dev>
+> Cc: Qinyun Tan <qinyuntan@linux.alibaba.com>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> [hannes@cmpxchg.org: charge all callers, pass the folio's gfp for the deferred split lists]
+> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
+> ---
+
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
