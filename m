@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795399;
-	b=OXNuShQZFf7XI+jrEoSpnTaD+Cm8ZmFAetyZQSM/qzHLmqapC/OsEsg4c3z1XfPvlwtq
-	 ofBqGzIqA2pAv091oo8p/i5y3QqXRGCzU3302gM40I0EVSg0QDf9KO9poX34A0xReDpuo
-	 +qPQ4dZgFfwH4AH7lxn+zrOFtnTlzNespR5oMisdUOjBF682v9LepSEWTJ/ehRY/Swsml
-	 25qELwB4A9KJ0ipRu3Nm0o/pwBOzcVuh/zoBzZz75N+BqrlXNE1nNj9afNCYOqTXGZfeo
-	 7ac/feYUgeVA/tUyuZAeNzTIZtG0yHM9jdMOOSw4hxuj2eBanQ1ZJ0jK/cRO+3q1A2Q==
+	t=1796795461;
+	b=MdUrJrvXpUm3iuSmupQ8gzMwDpGYYF9ALOGa4aqVtITekFTwHzljvxQnTm6U05/my6bR
+	 D9qsQ1+dMUP2QcsdRDbn1Ro30iv5DaMpQHMVWI3aRnGIk7536DJYlWrGmyXp/CSMDkdwy
+	 DwpW0Z0fY8VItSXQ45N9hS0oChJAXxp7zvVpV5UrOwM3xCVOMt/T3ZtI+Q7lnnpafPUy0
+	 8tkxXfrcoimnIHv0b7gC5qhWfV0Eg4WnjU2teUmeMABOO9AGh9vhA2yu3XFBrrKegnOh8
+	 L8PPriq6VYGPwYgPC5gr/JovipIMyr3bRZxREYuKXV8ozdoG7wFf1tfP1zNV+9QeUmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795461;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=p8nRQaRAMb+ouutnze9MwXVywb2l80YmFrnALjmkcRY=;
-	b=YCGelg5mxQVNKPvfWdchooXlBPN50bDIflHWtRi9GsPRvUUOy/dlXEgKZ5SGCkbTMKDb
-	 67ktGO5KY9qV+PN3J7j8uABKUf0MCqOeiyQ7iv2fFpfheAeC2F0K0tXsHISsUEGzqRr8p
-	 D5+C5GpVSU4Tdkn8nOShfKlOtX+OsvxPPIq0rMzWFpSkdj5Fgv/dcxktCv6Ek1/nYxwiV
-	 SWRF4MTswYhpVSwvRfRdgL5uR+rhAqkCQ4+DDFEe8rfea2T3D9FelI7cfeI6zWVyIHwrw
-	 aBFbM1fK3N+AkbMV2Hr4nIf9R4CF7EauLcNzgX0137hnl318x4MBDkbHpEVN3vTZ1nQ==
+	bh=QfzDo10/D6820bbqjMye5P7/zwcacEYBl5AHkOhIWTo=;
+	b=LoLqvaVtmeiZXxUT1bK/7sQ9sINy2BNR3QkbBsGQbXZsEFWGWtd/G84AggdwXOWo5ula
+	 AEglIZGtgj0gVkCQ9UP+pHQTU4LhjNB1uWIjX6KRWMp87ovCw/8GKdSQD+i2Nlkd8At9m
+	 ZrSSwVcO6PBlpsbl9DwhGzu9YHsucdujyWCn4dpSLbjGfkD7x/EFPfxLDmww1KE9pgwmS
+	 22Ss+vY+wBwIIk2y1SAd0vK8ClMKa39fB+wCAa5mQQZK0OX9SQe7hEmWHnOBkPGnHkneR
+	 PUjrKgnudIKvTryfzeGkWQWA8BySBS8QBCE+Ul4d+2Hw11/Am0xEz7YvGEoTU2tlRtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ias9BeKl;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LSTy+K89;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5678B606A696
-	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 05:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5678B606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A33606A31D
+	for <cgroups@vger.kernel.org>; Wed,  9 Dec 2026 05:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A33606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ias9BeKl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LSTy+K89
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796795399; x=1828331399;
+  t=1796795462; x=1828331462;
   h=date:from:to:cc:subject:message-id;
-  bh=p8nRQaRAMb+ouutnze9MwXVywb2l80YmFrnALjmkcRY=;
-  b=ias9BeKliYPGzwhg3G2PeTWCWj5dpyeE7Th2DDQHPKdK974cnTvCEMDY
-   n4Lu0K+VxzFcPdpkTseTj5r/5cEhbqt7mgbK6gGr8XOnMg+dDx6McO59y
-   8HhOHxC0t9B96g1gtaNE10VWtH9vB9GpbZSyY4pr3mOOVNdNkujcKOaiY
-   Wy8wXyx+lC85UBZdRv2OvG4XEa7a0Gzbr+INA9L/KjcAvajd4OImnr1JE
-   z/EUVT47xyWj5nAmKjosZxlUUcGuDdYehspXEnSnRrk7rDmdg7eIpcUx6
-   VK/cNr9sBCkoyIeBTwTg1wkr2l2O/hKrwYm+l88ik8o/kd/KBz4p8Yltz
-   g==;
-X-CSE-ConnectionGUID: D+Osiw1yTiOlS6nlb0RfHA==
-X-CSE-MsgGUID: 99vLlEMWScCh0xB66HaLYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5694077"
+  bh=QfzDo10/D6820bbqjMye5P7/zwcacEYBl5AHkOhIWTo=;
+  b=LSTy+K893dvgXwskXJSjkZfMMEkmnMiSSKapb1o9CKo2sUOPt9q6Wn38
+   lcOoPLTmxGrTEiEGxEfq/nyAYP7Hz07qkcqp5ZanFzGrUKanRwZRyvuP2
+   Fv5CHuJKnIPssRjf/ZGZ6eaDFvB/ZjQpNi76751JelTXWGsaZ4UN1ZmGG
+   Z5U1oqMedBUk3VSAuSdeMjD+veQRL09P3haz1NIfG0tLCeExO9QCtrVMI
+   ciBoTM4nCstOiHjqBsxJPx2Z2KVCxV3qfSjU+iWMI7TRxJJgt9jC2/Mv8
+   sGS98KxQwfqcG0mFs1CRyB9VQwn8heqkvYxPh31Z81GHJ6Fu2CrcRh1jA
+   A==;
+X-CSE-ConnectionGUID: Fk1pv7WSQ9CNj4pxjv01rA==
+X-CSE-MsgGUID: 7O1Q6pFoSB2pfiemvrmA9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5735867"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5694077"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:49:58 -0800
-X-CSE-ConnectionGUID: G5Hc70B4Ru+2/Xl9/2DlGw==
-X-CSE-MsgGUID: hk44PsIhRUWa2jCppiB7yw==
+   d="scan'208";a="5735867"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:51:01 -0800
+X-CSE-ConnectionGUID: ZWi69gwIRum+qk8uzSirCg==
+X-CSE-MsgGUID: GWWNEIcCQCSTi56GEDIUyA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15191914"
+   d="scan'208";a="15693396"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 08 Dec 2026 21:49:58 -0800
+  by orviesa009.jf.intel.com with ESMTP; 08 Dec 2026 21:50:58 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbAYt-0000000021Q-2Lb4;
-	Wed, 09 Dec 2026 05:49:55 +0000
-Date: Wed, 09 Dec 2026 13:49:37 +0800
+	id 1xbAZr-0000000021z-3WG6;
+	Wed, 09 Dec 2026 05:50:55 +0000
+Date: Wed, 09 Dec 2026 13:50:48 +0800
 From: kernel test robot <lkp@intel.com>
 To: Tejun Heo <tj@kernel.org>
 Cc: cgroups@vger.kernel.org
-Subject: [tj-cgroup:for-7.4-fixes] BUILD SUCCESS
- 4e381a1ef59ed36fbfcbb2061bad057a3b496d92
-Message-ID: <20261209134937.1VtCXz02-lkp@intel.com>
+Subject: [tj-cgroup:for-next] BUILD SUCCESS
+ bff77620827a0ae64c04baa991a8cb7d7531d01f
+Message-ID: <20261209135048.w8om3vWP-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -80,12 +80,12 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git for-7.4-fixes
-branch HEAD: 4e381a1ef59ed36fbfcbb2061bad057a3b496d92  cgroup/freezer: check own tasks and descendants for the frozen state
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git for-next
+branch HEAD: bff77620827a0ae64c04baa991a8cb7d7531d01f  Merge branch 'for-7.4-fixes' into for-next
 
-elapsed time: 817m
+elapsed time: 818m
 
-configs tested: 268
+configs tested: 274
 configs skipped: 7
 
 The following configs have been built successfully.
@@ -265,6 +265,12 @@ s390                              allmodconfig    clang-17
 s390                               allnoconfig    clang-24
 s390                              allyesconfig    gcc-16.2.0
 s390                                 defconfig    gcc-16.2.0
+s390                  randconfig-2000-20261208    clang-24
+s390                  randconfig-2001-20261208    clang-19
+s390                  randconfig-2002-20261208    clang-17
+s390                  randconfig-2003-20261208    clang-24
+s390                  randconfig-2004-20261208    clang-17
+s390                  randconfig-2005-20261208    clang-24
 s390                  randconfig-2006-20261208    gcc-11.5.0
 s390                  randconfig-2007-20261208    gcc-11.5.0
 s390                  randconfig-2200-20261208    clang-24   smatch
