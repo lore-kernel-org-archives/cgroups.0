@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908770;
-	b=ZvcSIh0okdVN8pqjKPv/ejmmICpNWiQOWezHCVt6c+tR0i8kmK9sKYCtR5YN6daFR6m6
-	 rEhWCoW47bWaUImv02gA/FOjOc5vfrwQl3/WgnUEOkBoA2ZsvnFiHe79pWgTVxZHBBGGG
-	 JMugvPDpN7dDx/bAQtw0Ug0WWuE3auArAnSAyJz3L6TC8G0U65nSK7RPuDjED/lPTsmYc
-	 hpVz3ESBwHCEQFf9EOGYKKGnjD3nLaS+gJ2Zpd7ZjlTTbPjXkc8FduXS1jcdDq1uGMCs3
-	 n7ZkYFr4QiPjW9tTQHu3ZM8OWjpa7kjkA+v3matglcojskRHkv8ushnPmbCFMRov8kw==
+	t=1796908785;
+	b=OodG+D/fZZPFNsejVJbtcLv0SJEKKd6j+HG0wXHda/J/kGPmx//so8sQgHotUoN0PEu2
+	 5Y9G5MXnjN95OPek3xuSQpJbPlIxvwXspod3AfHyQMQ4LjhXXWuTPhSqZvfKT57UWdODm
+	 QTPHhDHsXj3TqGp2AAIskwChb1LmfI3fy7AqHlJS9Dylh06qtjYPN4sNLhD+xlQ+iYjW9
+	 lSKEmNXbIVrA+cgiwcTGKpQn6VjAaEFhWOUAvEylzvzZ7CvD995L29uKZS9BrgsQBsw0i
+	 lifhvvxY7k4E5sqG2qHVdbAY+JuBi0fU3LOUHoR4mS/XcrJA40CeTUT8rx/Cz5ALUGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908770;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:Content-Type:In-Reply-To:From:
-	 X-Mailer:X-Original-From:Content-Transfer-Encoding:To:Date:
-	 X-Lms-Return-Path:Cc:Subject:Mime-Version:References;
-	bh=6OX8yUvAMIsvDXJv5y08Mco6rxuR/Rzn2TWL15lyddM=;
-	b=BOZVaUGqJzqlGxg+zfwAkgwAYyuYgmroczzVQe8pu5eNViaWm+IA3iruWe/ws6IrLIJV
-	 oknZdpB3l/Vmsl6pMRoYgG4Gkylkj8sOu7FPk/M7zW3xUBV5N+YqVv05hMaud0OgxpdnF
-	 yaeWZ9LRg/txLTjRplO6xNApqHGp7sXRqqOskhWNW4Gjxakrl6rrUB6hV1HpZWgA4fwnq
-	 ZIyPBRUBuJDe8zaPq7A6fS0GGNdKeJHY7Z1hJLmEIKgLOy7Bq6EVPD/WcTxQrdC+W3Ibs
-	 KzCcavbUmBnM1Qz68782hF0X0yl/q45XI5zt4Sx+JPJi6d+aWWP6VROPN2M5wiNg3dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908785;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:X-Mailer:Content-Type:From:
+	 Message-Id:Mime-Version:X-Lms-Return-Path:In-Reply-To:Subject:Date:
+	 Content-Transfer-Encoding:References:X-Original-From;
+	bh=2Jcg9NbbNnNrIk5sPsSGClFfFlcRXALvj9pI9IuZ9vs=;
+	b=MbpONawA6o5qQcxvbDIISfjAhNUlpC/KQbQ5KSMkKA5DUZnhtbra9/GWZP9jrT7mDpMN
+	 sKUbLWBzwBUPzXiG2A3nR77or9Gzsp/Yoij7+bzFbOjRt4CwC4wTjVFNqvazLpPXDG/2q
+	 1zSC2lGpp33/TBm3Fo2nbGgfFqADc0/CGon7q5/C8on8TqlO5qeZa9+1c1fd1X21HFuXr
+	 +gP/Wu1iZLXSnD8EsWRlK316aYD8mB3nhJEZgaU8ne8TI2mZqv/E/9vHR4WD2GKbMChJ5
+	 4nAqlXAOsW0oVreoipDFSnG+xv1wwW2wEAmJ0cWFEiUdEaBc6A5+CZfbzGCV2651Opw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=cbJCiZUH;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ey8nCdP4;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BEDF606A325
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 13:19:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BEDF606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B295606A325
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 13:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B295606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=cbJCiZUH
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ey8nCdP4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796908765; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796908780; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=6OX8yUvAMIsvDXJv5y08Mco6rxuR/Rzn2TWL15lyddM=;
- b=cbJCiZUHcqTFpvxW+azp2Cieej+fOZj2g/yJ/92kH9B3QsKNcPJcfdN668jpPPEcimx83D
- 5ERoz2FIp7Tt+BOHZTfLul1nbnuV3G9ZGR4ZNeu+M8E3BGZiHkEGATq/MlrE5Pxkin5+Mq
- AmLo3zi/5bTDYe0pGwcQD9O1hrSz1r5RBKCeAEDjdbjnl4TSPnWTv63xhcbuybjfYZ9PTC
- N5bYH6h0fs+sNPJGrdrvoNR8ZrEnHk05KuYsqyHrl0A64h2HuUZbh/BPomECWRMxk38s/a
- 0yXtS0qHrpzmddX2GLsq6AIUirKvGdJosan+zsf0kefkjM8/hkf3+Y/RBY+K0g==
-Message-Id: <83cc6207df649073b0bba8d10c7d641c6bc25f6e.1796907506.git.changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <cover.1796907506.git.changfengnan@bytedance.com>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-X-Mailer: git-send-email 2.39.5
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-Content-Transfer-Encoding: 7bit
+ bh=2Jcg9NbbNnNrIk5sPsSGClFfFlcRXALvj9pI9IuZ9vs=;
+ b=ey8nCdP4jx88F4sG1EriTP9/sUePIoHOkxmAQppZDHNpdkxAZCoxWjL/JGquqW2VvkbNKs
+ 27c+DPIi41Pm/Tu92rp7ywBzqAW5EwGOyyn4RF/5UU0gNyP6/FnsWD9TAJs3Kyo6lHBQ+L
+ qjZeSwjZtwcDGrwOkbdVKeJuRAP/Oqh/PdwlvSwt03uBnOnl+4S6KmutSmuOEwG0kqHV6T
+ mkneYFJ6H4D4xusL54RhQsQMAsK5yXJeoAfEcJ6ciDD0tBfe9A9iAqueq3As2gHTzou/cS
+ d2qkcGB2ExKNRAfPj3mUnXy2ApMIFxQoJoDsMiBMOgSsBYFfMJPzDQ0uYvASKw==
 To: "Tejun Heo" <tj@kernel.org>, "Jens Axboe" <axboe@kernel.dk>
-Date: Thu, 10 Dec 2026 13:18:17 +0000
-X-Lms-Return-Path: <lba+26b1aa6db+b7c0d2+vger.kernel.org+changfengnan@bytedance.com>
 Cc: "Josef Bacik" <josef@toxicpanda.com>, "Yu Kuai" <yukuai@fygo.io>, 
 	"Christoph Hellwig" <hch@lst.de>, 
 	"Christian Brauner" <brauner@kernel.org>, 
@@ -60,7 +51,10 @@ Cc: "Josef Bacik" <josef@toxicpanda.com>, "Yu Kuai" <yukuai@fygo.io>,
 	"Paul E. McKenney" <paulmck@kernel.org>, <linux-block@vger.kernel.org>, 
 	<cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
 	"Fengnan Chang" <changfengnan@bytedance.com>
-Subject: [PATCH v2 3/4] blk-cgroup: update the blkg lookup hint from the I/O path
+X-Mailer: git-send-email 2.39.5
+Content-Type: text/plain; charset=UTF-8
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+Message-Id: <1f5451a45bf3f06626bce03025fe8afa0c7e3e6c.1796907506.git.changfengnan@bytedance.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -70,128 +64,88 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b1aa6ea+193987+vger.kernel.org+changfengnan@bytedance.com>
+In-Reply-To: <cover.1796907506.git.changfengnan@bytedance.com>
+Subject: [PATCH v2 4/4] block: check request adjacency before blk_rq_merge_ok()
+Date: Thu, 10 Dec 2026 13:18:18 +0000
+Content-Transfer-Encoding: 7bit
 References: <cover.1796907506.git.changfengnan@bytedance.com>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
 
-blkcg->blkg_hint is intended to bypass the radix tree lookup in
-blkg_lookup(), but blkg_lookup_create() only updates it when a blkg is
-already found there on a slow-path lookup, never when a new blkg is
-created.  Once a cgroup's blkg is created on the first I/O, subsequent
-lookups hit the RCU fast path and never enter blkg_lookup_create() again,
-leaving blkg_hint NULL for the lifetime of the cgroup unless two CPUs
-happen to race into blkg_lookup_create() for the same blkg.  Similarly,
-if a cgroup later shifts I/O to another disk whose blkg already exists,
-blkg_hint stays pinned to the old disk.
+blk_attempt_bio_merge() calls blk_rq_merge_ok() before checking whether
+the bio is adjacent to the request with blk_try_merge().  For random I/O
+almost every candidate request fails the sector adjacency check, yet
+blk_rq_merge_ok() still inspects the request and bio flags, cgroup
+association (blk_cgroup_mergeable()), crypto context, integrity, and
+write stream before blk_try_merge() immediately rejects the merge.
 
-When blkg_tryget_closest() finds a non-root blkg via the radix tree
-(blkg != blkcg->blkg_hint), update blkcg->blkg_hint via
-blkg_update_hint().  For a newly created blkg, the second I/O populates
-the hint; for a cgroup switching disks, the hint follows the active disk.
-Updates are rate-limited to once per 100 ms (unless blkg_hint is NULL)
-and use spin_trylock_irqsave(&blkg->q->queue_lock), avoiding lock-order
-conflicts with callers holding scheduler locks (such as bfq_bio_bfqg()
-under bfqd->lock) and cacheline bouncing when a cgroup interleaves across
-multiple disks.  Checking blkg->online under queue_lock preserves the
-existing blkg_destroy() invariant that blkg_hint never points to a
-destroyed blkg.
+Check blk_try_merge() first and call blk_rq_merge_ok() only when the bio
+is adjacent to the request (or eligible for discard merge).
+blk_try_merge() only reads rq->cmd_flags, rq->__sector, rq->__data_len,
+rq->q->limits.max_discard_segments, and bio->bi_iter with no side effects,
+so swapping the order does not change which requests can merge.
 
 Single-CPU t/io_uring 4K random reads pinned to one CPU on NVMe SSDs,
-PREEMPT_RCU, active non-root cgroup, IOPS and instructions/IO against
-patch 2:
+PREEMPT_RCU, active cgroups, IOPS change against patch 3:
 
-                     cgroup v1       cgroup v2
-  raw bdev, polled   +1.9% (-54)     +3.1% (-63)
-  raw bdev, IRQ      +0.9% (-58)     +0.9% (-53)
-  ext4, polled       +1.3% (-52)     +0.8% (-64)
-  xfs, polled        +1.1% (-52)     +1.1% (-52)
+                      non-root cgroup          root cgroup
+                      cgroup v1  cgroup v2     cgroup v1  cgroup v2
+  raw bdev, polled     +3.8%      +3.6%         +3.5%      +3.5%
+  raw bdev, IRQ        +1.8%      +2.1%         +2.2%      +1.9%
+  ext4, polled         +3.1%      +3.7%         +3.0%      +4.1%
+  xfs, polled          +2.6%      +2.9%         +2.8%      +2.7%
 
-Profile of the non-root cgroup runs, self % of cycles on the test CPU,
-patch 2 -> patch 3 (one perf record run each, "-" is not in the profile;
-xfs runs immediately after ext4 on a different NVMe SSD, exercising
-multi-disk blkg_hint switching):
+That saves 80-104 instructions per I/O on raw IRQ, ext4, and xfs (and
+120-245 on raw polled).
 
+Profile of the raw bdev polled case, self % of cycles on the test CPU,
+patch 3 -> patch 4 (one perf record run each, "-" is not in the
+profile):
+
+                                       non-root cgroup
                                   cgroup v1        cgroup v2
-  raw bdev, polled:
-    __radix_tree_lookup          0.61 ->    -     0.62 ->    -
-    radix_tree_lookup            0.17 ->    -     0.15 ->    -
-    bio_associate_blkg           0.89 -> 0.94     0.92 -> 0.86
-    blkg_update_hint                - ->    -        - ->    -
-  ext4, polled:
-    __radix_tree_lookup          0.50 ->    -     0.56 ->    -
-    radix_tree_lookup            0.09 ->    -     0.12 ->    -
-    bio_associate_blkg           1.07 -> 0.99     1.02 -> 0.96
-    blkg_update_hint                - -> 0.01        - ->    -
-  xfs, polled:
-    __radix_tree_lookup          0.82 -> 0.02     0.75 ->    -
-    radix_tree_lookup            0.20 ->    -     0.19 ->    -
-    bio_associate_blkg           1.06 -> 1.28     1.20 -> 1.17
-    blkg_update_hint                - -> 0.01        - ->    -
+  blk_rq_merge_ok                0.87 ->    -     0.94 ->    -
+  blk_integrity_merge_bio        0.11 ->    -     0.19 ->    -
+  blk_attempt_bio_merge          0.58 -> 0.32     0.60 -> 0.41
+  blk_try_merge                  0.27 -> 0.34     0.35 -> 0.27
+  blk_attempt_plug_merge         0.38 -> 0.17     0.33 -> 0.29
 
-On raw bdev IRQ, __radix_tree_lookup() similarly drops from 0.50%
-(cgroup v1) and 0.59% (cgroup v2) to not appearing in the profile.
+                                         root cgroup
+                                  cgroup v1        cgroup v2
+  blk_rq_merge_ok                0.91 ->    -     0.82 ->    -
+  blk_integrity_merge_bio        0.13 ->    -     0.21 ->    -
+  blk_attempt_bio_merge          0.53 -> 0.35     0.57 -> 0.44
+  blk_try_merge                  0.27 -> 0.27     0.31 -> 0.18
+  blk_attempt_plug_merge         0.31 -> 0.29     0.30 -> 0.31
 
 Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
 ---
- block/blk-cgroup.c | 28 ++++++++++++++++++++++++++++
- block/blk-cgroup.h |  1 +
- 2 files changed, 29 insertions(+)
+ block/blk-merge.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/block/blk-cgroup.c b/block/blk-cgroup.c
-index b588415779499..95bb626bcd5a3 100644
---- a/block/blk-cgroup.c
-+++ b/block/blk-cgroup.c
-@@ -2101,6 +2101,31 @@ void blkcg_add_delay(struct blkcg_gq *blkg, u64 now, u64 delta)
- 	atomic64_add(delta, &blkg->delay_nsec);
- }
- 
-+/*
-+ * blkg_destroy() clears blkcg->blkg_hint under queue_lock, so only set it
-+ * under queue_lock while @blkg is online.  Called from the I/O path (possibly
-+ * under bfqd->lock), so use trylock and rate-limit updates to avoid bouncing
-+ * the hint and lock when a cgroup interleaves across multiple disks.
-+ */
-+static noinline void blkg_update_hint(struct blkcg_gq *blkg)
-+{
-+	struct blkcg *blkcg = blkg->blkcg;
-+	unsigned long last = READ_ONCE(blkcg->blkg_hint_jiffies);
-+	unsigned long flags;
+diff --git a/block/blk-merge.c b/block/blk-merge.c
+index 501ddc01c4499..0e151ab45a436 100644
+--- a/block/blk-merge.c
++++ b/block/blk-merge.c
+@@ -1090,10 +1090,17 @@ static enum bio_merge_status blk_attempt_bio_merge(struct request_queue *q,
+ 						   unsigned int nr_segs,
+ 						   bool sched_allow_merge)
+ {
+-	if (!blk_rq_merge_ok(rq, bio))
++	enum elv_merge type = blk_try_merge(rq, bio);
 +
-+	if (rcu_access_pointer(blkcg->blkg_hint) &&
-+	    time_in_range_open(jiffies, last, last + HZ / 10))
-+		return;
-+
-+	if (!spin_trylock_irqsave(&blkg->q->queue_lock, flags))
-+		return;
-+	if (blkg->online) {
-+		rcu_assign_pointer(blkcg->blkg_hint, blkg);
-+		WRITE_ONCE(blkcg->blkg_hint_jiffies, jiffies);
-+	}
-+	spin_unlock_irqrestore(&blkg->q->queue_lock, flags);
-+}
-+
- /**
-  * blkg_tryget_closest - try and get a blkg ref on the closest blkg
-  * @bio: target bio
-@@ -2121,6 +2146,9 @@ blkg_tryget_closest(struct bio *bio, struct blkcg *blkcg)
- 		if (blkcg == &blkcg_root)
- 			return NULL;
- 		blkg = blkg_lookup_create(blkcg, bio->bi_bdev->bd_disk);
-+	} else if (blkcg != &blkcg_root &&
-+		   unlikely(blkg != rcu_access_pointer(blkcg->blkg_hint))) {
-+		blkg_update_hint(blkg);
- 	}
- 	while (blkg && !percpu_ref_tryget_live_rcu(&blkg->refcnt))
- 		blkg = blkg->parent;
-diff --git a/block/blk-cgroup.h b/block/blk-cgroup.h
-index ecd7efc8832b4..69eb1f9d07d58 100644
---- a/block/blk-cgroup.h
-+++ b/block/blk-cgroup.h
-@@ -98,6 +98,7 @@ struct blkcg {
++	/*
++	 * Check for a contiguous or discard merge first: it does not
++	 * dereference @rq->bio, whereas blk_rq_merge_ok() inspects @rq's first
++	 * bio and random I/O almost never finds a mergeable neighbor.
++	 */
++	if (type == ELEVATOR_NO_MERGE || !blk_rq_merge_ok(rq, bio))
+ 		return BIO_MERGE_NONE;
  
- 	struct radix_tree_root		blkg_tree;
- 	struct blkcg_gq	__rcu		*blkg_hint;
-+	unsigned long			blkg_hint_jiffies;
- 	struct hlist_head		blkg_list;
- 
- 	struct blkcg_policy_data	*cpd[BLKCG_MAX_POLS];
+-	switch (blk_try_merge(rq, bio)) {
++	switch (type) {
+ 	case ELEVATOR_BACK_MERGE:
+ 		if (!sched_allow_merge || blk_mq_sched_allow_merge(q, rq, bio))
+ 			return bio_attempt_back_merge(rq, bio, nr_segs);
 -- 
 2.39.5
