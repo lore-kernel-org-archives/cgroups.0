@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.214
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892301;
-	b=FQn34WEYO96UC7AFqGLg0MRDUoHOX/6++EPvtbwxSRfT4YgFXOaiZichSlXD8F9cDSJv
-	 KfrbYqbWMn5VKo3ig0oZlpRamUigOCVnuYRWYW5nHX1i8JFnBoKwYwb4BtGOeBEEWJxge
-	 4a+65NcUWvZRGbYxrgxRqd0idNAs/fZbATy4OFzzn/IrKKhnnIIvZcg8IUS00Fxq4BeJI
-	 YYMPqBvClECaIwH5lYgGJtkg9xqYbNOVPsjiH8FCv4SlYoyihR0Fj1MSjpl51kLnB6eNX
-	 do4IoJUTKp4A6C31Vo4essEahkm1MwIgeJc3VV4DCQHyazTnt3LtlaPUvYf22lUzKxA==
+	t=1796892771;
+	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
+	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
+	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
+	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
+	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892301;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=u0fSzKUFIInnJEj4Ebcm4UfJih75Mf+4kPWPb46z+9Q=;
-	b=ap5djDELofHiseOOQBv3jG4bLLPfHmuDPAV/4mmy0JJSWt2tT6XHqfHKw31WMOCnMPC3
-	 oHsV7u/krluUL0FYgoHpoI3CnV3V/gv3xCcQXvBKRvmMVO0PXiPifhMUUp0TC3Whkpro3
-	 HWMzWywHkgPVmn4+isE6KLxcF0mjJU91fLU6VZsMZysG460Al4v6ui7anLj6N1um2ZpWN
-	 1hYKn2Uofb+sf+yRnTmUGUH8RYw09hg2osEeBSHQjJggyLf1VQjQL8/iq4+yIN6JeKcst
-	 Q4430nWJB5PrFxJUs9bJqqyi1VF+QghXdZEP/HgpgtD+MB3cwVIxX0Iixuur4RazTCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
+	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
+	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
+	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
+	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vEZx0Nii;
-	arc=none smtp.remote-ip=91.218.175.214
-Received: from mta0.migadu.com (out-214.mta0.migadu.com [91.218.175.214])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0860B606A31A
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 08:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0860B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
+	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vEZx0Nii
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GQnvixkVSA7xY7aGwLH5Q/UYKdr9QwWJKYu9vtAIMu8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796892299; v=1; x=1797497099;
- b=vEZx0NiiyxPb24P/bjWgx67HaqYypeLy8G35eWxwUYy4LJqvMaAeaVDEEa8UUqQRV+N4dfii
- O0DFhkz7Z/WitPVWoMa61j6qEkkUIQKBBsTRtQBfKwLa7uo040rIOuVW+Zfvrm+L8ewgUDlERGE
- MPWb7JxovDHkSS69rNisB29c=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fa395b71e65aa123;
-	Thu, 10 Dec 2026 08:44:59 +0000
-X-Mizu-Trace-ID: fa395b71e65aa123
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
+	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892771;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
+	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
+	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
+	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
+	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
+	 AJEk0Gp0vtb9A==
+Date: Thu, 10 Dec 2026 09:52:27 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
+	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
+	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
+	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
+	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
+	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
+	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
+	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
+	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
+	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
+	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
+	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
+	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
+Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
+Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
+References: <cover.1796132090.git.info@massivetech.ru>
+ <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
+ <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -57,94 +103,26 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
- not dying"
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
-Date: Thu, 10 Dec 2026 16:44:44 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- Hui Zhu <zhuhui@kylinos.cn>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5A9E637A-7D7F-45DD-8C16-9A7611D21231@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
-To: Hui Zhu <hui.zhu@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 
+On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
+> Thanks for the patch! How did you generate it? I'm just slightly worried
+> that merging this is error prone - if this patch races with anybody adding
+> new user of these converted functions, we'll get mostly silent breakage.
+> More robust would be to add a newly named function like iget5_locked_err()
+> and iget_locked_err(), convert everybody and remove old functions, and then
+> in the next release rename iget5_locked_err() and iget_locked_err() back.
+> But I'm not sure if it's really worth the hassle - we don't get that many
+> new iget users. I guess up to Christian how he feels about merging this.
 
+That is an insane Cc/To list...
 
-> On Dec 10, 2026, at 16:38, Hui Zhu <hui.zhu@linux.dev> wrote:
->=20
-> From: Hui Zhu <zhuhui@kylinos.cn>
->=20
-> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
->=20
-> The dying-memcg stat redirection relies on a synchronization
-> contract: an updater that observes !CSS_DYING must land its
-> per-cpu increment before reparent_state_local() moves the local
-> stats to the parent.  The original code held rcu_read_lock()
-> across the check and the update, and the css kill path keeps at
-> least two RCU grace periods between setting CSS_DYING and
-> reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()),
-> which drains any in-flight updater.
->=20
-> The reverted commit dropped the RCU lock from the fast path and
-> only disabled preemption later, at get_cpu() inside
-> __mod_memcg_state().  On PREEMPT_RCU the updater can be preempted
-> between the CSS_DYING check and the update; the context switch
-> reports a quiescent state, the grace period completes, and
-> reparenting runs before the increment lands.  The delta is then
-> stranded in the dying child and lost permanently.  This affects
-> local stats only (cgroup v1 memory.stat, lruvec state_local/
-> shadow), typically via workingset_refault(); v2 hierarchical
-> stats uploaded through the rstat tree are unaffected.
-> CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as there is no
-> schedule point in the window.
->=20
-> An alternative fix was attempted: move get_cpu()/put_cpu() into
-> the helper and preempt_disable() before the CSS_DYING check, so
-> no quiescent state can be reported between check and update.
-> This closes the race but regresses the fast path.
->=20
-> Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with
-> PREEMPT_DYNAMIC + PREEMPT_RCU, CONFIG_MEMCG_V1=3Dy, classic LRU
-> (lru_gen=3D0) and preempt=3Dfull.  Correctness used a deterministic
-> A/B race test: a debug patch widens the check->update window of
-> workingset_refault() updates and counts increments that land
-> after reparenting (debugfs "stranded").  The optimized kernel
-> stranded 50/50 rounds (positive control); the preempt_disable
-> fix stranded 0/50, confirming it fixes the race.  Performance
-> used an anon churn benchmark (madvise(MADV_DONTNEED) + refault
-> loop in a memcg, pages/s median of 7 runs), with an A/B/A boot
-> order to cancel drift.  The fix measured ~1.2% slower than the
-> optimized kernel and ~0.5% slower than this revert (1172714 vs
-> 1178173 pages/s).
->=20
-> The unconditional rcu_read_lock() restored here is only a
-> nesting count under PREEMPT_RCU, so reverting fixes the race at
-> lower cost than the preempt_disable fix and avoids its
-> overhead.  Revert the optimization.
->=20
-> Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is =
-not dying")
-> Cc: stable@vger.kernel.org
-> Reported-by: Muchun Song <muchun.song@linux.dev>
-
-Reported by Sashiko ;)
-
-> Link: =
-https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
-
+Whenever feasible we won't do incremental conversions anymore. Part is
+LLMs now and the other part is that the actual conversion never happens
+and we sit around with gazillion helpers. Let's just convert everyone in
+one go. We don't get many new iget users. A new caller that still checks
+for NULL is easy enough to catch in -next. I'd rather not carry *_err()
+variants and then have the pinky-promise to fix it later.
