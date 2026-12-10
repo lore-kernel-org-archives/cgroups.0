@@ -1,54 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874500;
-	b=3oGNntyusNDNsj6tcAmNnur51yVqQ2YDs7Ru4qpTXb86HvtPKqhM13PfeR8EO3w2mgxJ
-	 XmJrPf7IczUeu3vtttbzWNdSdkYMnC7hxB5WRcDC91cj1CADkhYWPxNOdkFF0+Ve9pMBz
-	 uVG7OXdENX2uau194GPTuicBFE9ixa4q4Cphp/eiiD6oHO4iWfwOcfX98wwC77yRt7YLu
-	 sRNjfynzcNJY/xYN05Qs651bTx6+NS74QT2RDd6QO0vSxNJeJkBrlneoUb4zZugxVvYlR
-	 XRzgbRbDTSQr7jGYadEX8VsieXJns0CIFA1yUFJklvrJ1MIkJlCbccMEL+xE00F+UJA==
+	t=1796878163;
+	b=3goxqus8fJGjf41m3/GsPKyPP9xY3p630BjsgWXanF456b8Gdi3ewDAUzbdfkYK93ZQG
+	 cbyZ/NJrstmrs+FYMZSGO/pVSLZbDs+2cMTFfQxV/vILZeU5qpLuP5PKW7Zqz98EKB52/
+	 +0rhMvJ1Zt9XMElW7gcCGpBTzRmRy5dkqhVl7bDRvlq93s2qf2kIImr0AeBXREQ5Q958T
+	 yolOCkzQ67ozfOMU2zWAZEs1NXTqGC5/WGNeJGLIjAG5n5359YwpsAfiLrLQn3Kx2dil2
+	 Regmh3GinbV7BzWkX88o12yFevQ1LtM9Lg49e7jqfQQa9u1/BQNSlRbJIX5EMcT7Y+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874500;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mpmcnoQAUd5gLl/LeG9iYTD0EYywu3xTDOh/eY9JXcs=;
-	b=Je3jpeEyizL2rPwk78kJfd1zBIoHKZSS/5SKHbgP/tSJVkw349ElFz0QOL9OlsymXpMT
-	 H29LnwhFSSfyyvqF/dZ/pOXbOvMaTUqVOtuzJqNifaKIi/Wb5Fu3gfx+I5naNSPyVwEt/
-	 PlIo9+rVH6OEmkoJMDNadS+4ZBK1eI59dYxsB+uKlZPHwkORtc8fZbRYkPXNAGdJYDvU7
-	 MkQyrddrJega4A+Ylj9yQZ9Jdk1BZs8gGrhZgGzeJwfvYXhHr0nSla2DTXgZ6gmLsq3ny
-	 MPDb7K7qXqjDDCfxO3RbCcp1WMzgDPrI4G0onbOp7nTQO2YhmK52DIYJ9fqKngIarvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878163;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=VbOq3aq8ncxfd/JElw9S3S/JdXVJVJYfwU5U9Abz8xI=;
+	b=dI1eYXGb9Uob4ViSBmJkjEE2fH6jK8UUfPUQCEzWLswF6XsHaX8EbIdFsjz8FqbmeBXb
+	 THQvNQQr1+/E3bmAwiMbNhx/OJ1I5TpZLZnNqcsBWkCvjbOh9LQcJfKpl7AnHc9xUAbb0
+	 pKe3RENPHP/VELaT3wod6Jo7gQ2eYKan6Dw41GpAAc6FB7nEPSr5pXSARYpAs0gMUXb3T
+	 IyC6m6kXjpbxvuFurvFrhTgwoGvQj5adfpAOnaIwpP49gdsPB2B0C5OKe8U2iDmkoa3mx
+	 mh9h30j1ZGq/cfPcfY5S6HmYPxUPeoY1AO3sYSuPRkDRDLddBnpAlkQnmICA12o7kow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="xC0j/3O/";
-	arc=none smtp.remote-ip=91.218.175.124
-Received: from mta0.migadu.com (out-124.mta0.migadu.com [91.218.175.124])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lu7E+Mq6;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772E0606A325
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 03:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772E0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBDA606A323
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 04:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBDA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xC0j/3O/
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oXF4KKDp1MbAg3hGJKgzy90tgoIBX3kEwjZ3knKIxOY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796874496; v=1; x=1797479296;
- b=xC0j/3O/YtvpcZIQwLW0GMOiPYfDeTiH56pjy05R4v7bjMBLKZm3tKcjYUBd9rmfY7qPJAI8
- fZyL4Ef21MIwb+RqxKLkPg/2v4JHClvxNyusSBOoPnkEd/hN3ITluVPcVRh5H1KU9k2N3CMehN+
- jqFXbQu0mcxCJVreKjCfAXVw=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2127081b1882f23c;
-	Thu, 10 Dec 2026 03:48:16 +0000
-X-Mizu-Trace-ID: 2127081b1882f23c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6c7674f9-6bcf-47ba-a3b7-99f58c407c7e@linux.dev>
-Date: Thu, 10 Dec 2026 11:48:11 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lu7E+Mq6
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0621eec70so15116735ad.2
+        for <cgroups@vger.kernel.org>; Wed, 09 Dec 2026 20:49:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796878163; x=1797482963; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VbOq3aq8ncxfd/JElw9S3S/JdXVJVJYfwU5U9Abz8xI=;
+        b=lu7E+Mq6iqEVE/tdQHCx7MuyT5xrQBqdGki5je0ADiFdLTjQe+iaUG6Ph1/s4prDs5
+         5x02pSLWVX2J1V3Cgm++wXLS5CkPw9UXHk+kv9gge+KGNgpJ40KpyKdsXAF1AdIWOzEJ
+         JmFRjenpgaXjVSRPJX079Dxa2Yq62M84t2TlJBb52ZL9wRZjQvuNCAQ3x87QTGVp+EMV
+         GW490n8VjEtb+yU95FIq/uR9GFeRQ7ulKqqVXcJONB9MDVT5qJIH+3P4J3DlCWeUPDmT
+         04jO2fS3QOJ9+Id4GTdjqIWhMOP5T07DeN1jo6lFA+zvdkIz0CEpcrZX2XFel/+sfIAG
+         cFVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796878163; x=1797482963;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VbOq3aq8ncxfd/JElw9S3S/JdXVJVJYfwU5U9Abz8xI=;
+        b=WaEnrfAcbqH+FUf6sP9Yk3cQipT8tp279WVAxmpfx2jPiK1FqIgDsYDerGJ2t4ZTt/
+         Dw2qIJH9lhCYjfNnYte5xjRbOeD2k9QWHcruhyO6CNcBR6aFl8lCsRtU6aK1MjNzSgNh
+         mKIbwv/b3gFd3pj5ugOQxH4WlGBpgmsaD/egYa5PkxgQ5v5SsLotIbXAFRJvmxCiR33z
+         HRwJFGnSh02rFCKJ4LKIF1nksr3CgY/LXrqMuR7EA+940+DLzF6o9IQisJ1NvDMMEUlA
+         gJAG40ExAG//zKT5ixqbiWmLDUMY8vNBreF0Sntl48yk58qlfMnY/Za3RpjG8cqF399d
+         +3Vg==
+X-Forwarded-Encrypted: i=1; AL+hErFfJlYxPKOpRcwVqiXm1EWRVWfJpMiGmHEvywyKw8UDUSa/uUThX0t91LzeQADMaaHLkF7I/9U+@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZuYPPolIeUDi2mg8KOliX5vUNclBA9wAVr1lzveb5EKHlyfr5
+	G7+Or5jUfmBzRblfsf3wqaLG5/NphrPeveDUhOFDsJUDsfO0ojAjfC3H
+X-Gm-Gg: AZFdTZd1laZZ6ImGoIl/rEDJwsnj7MgcrFoSJv3lMFZogHzmYcAPDSWLYajQaLwBlU+
+	m5bKYonNfpTzDz8Cv54oZKjm1gVWh2UShfrrIKDw0lAP1HQDXNkJ+4GMA0ATF/EyJC2MYwIoJaP
+	uLyPpTRCezgROA4bs/VgjgxhhN2yXB9ri8dfVaQIiT6NUjKrRDfpbqeTwCkw/7XuRYJqszgNHZ9
+	tofRwwSc+3rKkzGO6sGctBYEh+p+MyosfPXOHQBojJuBBgaGfWIeL4ooDFcfHmEvQKVA3JxGXtr
+	04p8RSg8+GNP4THf64NiN4CnDWum4N9DIVnnfu6cJHVIQXfQZTo/YUFFrLmG7c3twLPtawthsJN
+	ISs0VuS1aorIO2y8eb8rDABOG+weBxhR5FHtGjzUx2OeqqonZd78RGiW0adDRJV04TzGj3ospGf
+	SLXib1vQo6/hb9v492vM5AQHMcF62wSCYU9pUk4o3eg5S9As9t957RpOABwxX21xHllcy+3MjdF
+	/bBeigU4J/ZkOrh66LivZtKgl0XbyOfEDIhQD3oXEJxOcjKxQ5+K9AOAlnbbNmm4KpzedsdPkai
+	4Py5/fneGwi3sawYKIT+bHLY9iEEbgIQGuFps9gO2pjG9CuELgP5AWFq7Zqul1h54BoVTudZ7g8
+	nm5BUM84utpHwUiFRmgNCLvFUa1A5ZIi22A==
+X-Received: by 2002:a17:902:c405:b0:2e2:c283:354f with SMTP id d9443c01a7336-2f42c53fb80mr50789435ad.28.1796878162476;
+        Wed, 09 Dec 2026 20:49:22 -0800 (PST)
+Received: from localhost ([153.61.198.250])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f7c65sm30221105ad.67.2026.12.09.20.49.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 20:49:22 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 04:49:21 +0000
+Message-Id: <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com>
+Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
+ Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
+ Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou"
+ <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>, "Lian
+ Wang" <lianux.mm@gmail.com>, <benbwgardon@gmail.com>,
+ <bpf@vger.kernel.org>, <linux-mm@kvack.org>, <cgroups@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v5 00/13] mm: BPF OOM
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Ben Gardon" <bgardon@google.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Johannes Weiner"
+ <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Shakeel Butt"
+ <shakeel.butt@linux.dev>, "Roman Gushchin" <roman.gushchin@linux.dev>,
+ "Tejun Heo" <tj@kernel.org>
+In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
+References: <20261209183232.2129429-1-bgardon@google.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -58,150 +115,140 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 14/14] cpuset: revive invalid local partitions like new
- ones
-To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
-References: <20261208112928.753766-1-ridong.chen@linux.dev>
- <20261208112928.753766-15-ridong.chen@linux.dev>
- <6644d6ff-467a-47f9-aec4-1ba910934b3a@redhat.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <6644d6ff-467a-47f9-aec4-1ba910934b3a@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+On Wed, Dec 09, 2026 at 10:32 AM Ben Gardon <bgardon@google.com> wrote:
+> To make BPF OOM immediately usable without requiring clang or kernel
+> sources on target machines, patches 8-12 provide a built-in
+> systemd-oomd style policy compiled as an lskel. It is disabled and
+> unloaded by default, can be enabled at boot via
+> bpf_preload_oomd.enabled=1 or at runtime via
+> /sys/module/bpf_preload_oomd/parameters/enabled, and can always be
+> overridden by user-loaded bpf_oom_ops policies.
 
+Thanks. It's getting there,
+but it's not quite out-of-the-box experience I was talking about.
 
-On 12/10/2026 5:31 AM, Waiman Long wrote:
-> On 12/8/26 6:29 AM, Ridong Chen wrote:
->> From: Ridong Chen <chenridong@xiaomi.com>
->>
->> An invalid local partition with an empty cpuset.cpus.exclusive has to
->> pass an exclusivity check to become valid again: its cpuset.cpus must
->> not overlap with the cpuset.cpus or cpuset.cpus.exclusive of any
->> sibling. Creating a new local partition has no such check.
->> local_partition_enable() just takes the CPUs not used exclusively by
->> its siblings, as computed by compute_excpus(), and fails only if none
->> is left.
->>
->> The check came with the CS_CPU_EXCLUSIVE flag, which used to be set on
->> a partition root and required its cpuset.cpus not to overlap with any
->> sibling, both when it was created and when it was revived. The flag was
->> removed from v2 by commit 85ad3963de96 ("cgroup/cpuset: Remove
->> CS_CPU_EXCLUSIVE handling code from v2"), so a new partition no longer
->> has the check, but the revival path kept it.
->>
->> So a partition invalidated by CPU hotplug can stay invalid after its
->> CPUs come back, while the same configuration could be created anew.
->> For example, A1 and A2 are siblings under the root cgroup. A1 is a
->> root partition with cpuset.cpus 4-5, an empty cpuset.cpus.exclusive
->> and a task in it, and A2 is a member with cpuset.cpus 6:
->>
->>    # echo 0 > /sys/devices/system/cpu/cpu4/online
->>    # echo 0 > /sys/devices/system/cpu/cpu5/online
->>    A1: root invalid, cpuset.cpus.exclusive.effective is empty
->>    # echo 4 > A2/cpuset.cpus.exclusive
->>    # echo 1 > /sys/devices/system/cpu/cpu4/online
->>    # echo 1 > /sys/devices/system/cpu/cpu5/online
->>    A1: root invalid (Cpu list in cpuset.cpus not exclusive)
->>
->> A1 can't be revived, as its cpuset.cpus overlaps with the
->> cpuset.cpus.exclusive of A2, though a new partition with the same
->> cpuset.cpus would be created with CPU 5.
->>
->> The check is also done before the other checks, so it may report
->> PERR_NOTEXCL while the partition can't be revived for another reason,
->> e.g. PERR_NOCPUS.
->>
->> Drop the exclusivity check, so that an invalid partition is revived
->> with the same rule as a new one, with the CPUs not used exclusively by
->> its siblings. In the example, A1 becomes a valid partition of CPU 5
->> when the CPUs come back, and A2 keeps CPU 4.
->>
->> With no check left, remove is_user_xcpus_exclusive() and
->> cpusets_are_exclusive(). PERR_NOTEXCL is no longer reported, but is
->> kept as its string is part of the user interface.
->>
->> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
->> ---
->>   kernel/cgroup/cpuset.c | 45 ------------------------------------------
->>   1 file changed, 45 deletions(-)
->>
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 0fb08ad3eb9b..92eb276c8e32 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
->> @@ -690,21 +690,6 @@ static inline bool xcpus_empty(struct cpuset *cs)
->>              cpumask_empty(cs->exclusive_cpus);
->>   }
->> -/*
->> - * cpusets_are_exclusive() - check if two cpusets are exclusive
->> - *
->> - * Return true if exclusive, false if not
->> - */
->> -static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
->> -{
->> -    struct cpumask *xcpus1 = user_xcpus(cs1);
->> -    struct cpumask *xcpus2 = user_xcpus(cs2);
->> -
->> -    if (cpumask_intersects(xcpus1, xcpus2))
->> -        return false;
->> -    return true;
->> -}
->> -
->>   /**
->>    * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
->>    * @trial:    the trial cpuset to be checked
->> @@ -2132,38 +2117,8 @@ static int __local_partition_update(struct cpuset *cs, 
->> struct cpumask *xcpus,
->>       return PERR_NONE;
->>   }
->> -static bool is_user_xcpus_exclusive(struct cpuset *cs)
->> -{
->> -    struct cpuset *parent = parent_cs(cs);
->> -    struct cgroup_subsys_state *css;
->> -    struct cpuset *child;
->> -    bool exclusive = true;
->> -
->> -    rcu_read_lock();
->> -    cpuset_for_each_child(child, css, parent) {
->> -        if (child == cs)
->> -            continue;
->> -        if (!cpusets_are_exclusive(cs, child)) {
->> -            exclusive = false;
->> -            break;
->> -        }
->> -    }
->> -    rcu_read_unlock();
->> -    return exclusive;
->> -}
->> -
->>   static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
->>   {
->> -    /*
->> -     * Reviving an invalid partition without cpuset.cpus.exclusive also
->> -     * requires its cpuset.cpus not to overlap with any sibling.
->> -     */
->> -    if (is_partition_invalid(cs) && cpumask_empty(cs->exclusive_cpus) &&
->> -        is_partition_valid(parent_cs(cs)) && !is_user_xcpus_exclusive(cs)) {
->> -        WRITE_ONCE(cs->prs_err, PERR_NOTEXCL);
->> -        return PERR_NOTEXCL;
->> -    }
->> -
->>       compute_excpus(cs, tmp->new_cpus);
->>       return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
->>   }
-> 
-> I have no objection to remove the exclusivity check. While at it, could you also 
-> remove the now  obsolete PERR_NOTEXCL error code and message?
-> 
-Thanks, will remove PERR_NOTEXCL and its message in the next version.
+To protect one service from the OOM killer the admin has to:
 
--- 
-Best regards
-Ridong
+  1. build with BPF_PRELOAD=y and BPF_PRELOAD_OOMD=y
+  2. echo 1 > /sys/module/bpf_preload_oomd/parameters/enabled
+  3. mount one more bpffs. populate_bpffs() pins the maps at mount time
+     only, and /sys/fs/bpf is mounted before step 2.
+  4. find the id of the cgroup and write it into oomd_policies
+  5. do step 4 again after a restart of the service.
+     The new cgroup has a new id.
 
+quite cumbersome.
+
+Steps 2-5 can go away.
+
+For example
+
+iirc systemd keeps ManagedOOMPreference= in the user.oomd_omit and
+user.oomd_avoid xattrs of the cgroup, so bpf_cgroup_read_xattr()
+can read them and do its thing.
+
+The unit files that people have today will start to work.
+
+Here is what to aim for:
+
+  the user wants to         the user does
+  ------------------------  ------------------------------------------
+  see the policy            bpftool link
+  turn it off               BPF_LINK_DETACH, or the boot param
+  load a different policy   BPF_LINK_UPDATE to another bpf_oom_ops map
+
+Whether to default bpf-oom on/off at boot time is arguable,
+but if people selected BPF_PRELOAD_OOMD=y, I think default=on is expected
+and bpf_preload_oomd.enabled=0 will turn it off.
+
+Also pls rebase
+
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index e4e680d..ecb5698 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -3265,7 +3265,11 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr
+ 		return err;
+ 	}
+
+-	cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
++	/* No target_fd: the root of the cgroup namespace of the caller */
++	if (attr->link_create.target_fd)
++		cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
++	else
++		cgrp = cgroup_get_from_path("/");
+ 	if (IS_ERR(cgrp)) {
+ 		err = PTR_ERR(cgrp);
+ 		goto cleanup;
+diff --git a/kernel/bpf/preload/Kconfig b/kernel/bpf/preload/Kconfig
+index aef7b0b..f7b4fe5 100644
+--- a/kernel/bpf/preload/Kconfig
++++ b/kernel/bpf/preload/Kconfig
+@@ -18,4 +18,11 @@ config BPF_PRELOAD_UMD
+ 	help
+ 	  This builds bpf_preload kernel module with embedded BPF programs for
+ 	  introspection in bpffs.
++
++config BPF_PRELOAD_OOMD
++	bool "Built-in systemd-oomd style BPF OOM policy"
++	depends on CGROUP_BPF && MEMCG && BPF_JIT && BPF_LSM && DEBUG_INFO_BTF
++	help
++	  Attach a systemd-oomd style BPF OOM policy to the root cgroup at boot.
++	  bpf_preload_oomd.enabled=0 on the kernel command line turns it off.
+ endif
+
+diff --git a/kernel/bpf/preload/bpf_preload_oomd.c b/kernel/bpf/preload/bpf_preload_oomd.c
+new file mode 100644
+index 0000000..ab78684
+--- /dev/null
++++ b/kernel/bpf/preload/bpf_preload_oomd.c
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++#include <linux/init.h>
++#include <linux/module.h>
++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
++#include "oom/reactive-systemd-oomd/oomd.lskel-little-endian.h"
++#else
++#include "oom/reactive-systemd-oomd/oomd.lskel-big-endian.h"
++#endif
++
++static bool enabled = true;
++module_param(enabled, bool, 0444);
++
++static int __init load(void)
++{
++	struct oomd_bpf *skel;
++	int err;
++
++	if (!enabled)
++		return 0;
++
++	skel = oomd_bpf__open_and_load();
++	if (!skel) {
++		err = -ENOMEM;
++		goto out;
++	}
++	/* bpftool generates it with target_fd == 0 */
++	err = oomd_bpf__attach(skel);
++	if (err)
++		goto out;
++	/*
++	 * This reference keeps the policy attached. The link has an ID. The user
++	 * sees it, detaches it or updates it to another bpf_oom_ops map.
++	 */
++	err = PTR_ERR_OR_ZERO(bpf_link_get_from_fd(skel->links.bpf_oomd_ops_fd));
++	/* The fd can be 0 this early and skel_closenz() skips 0, see bpf_preload_kern.c */
++	close_fd(skel->links.bpf_oomd_ops_fd);
++	skel->links.bpf_oomd_ops_fd = 0;
++out:
++	oomd_bpf__destroy(skel);
++	if (err)
++		pr_warn("failed to attach the OOM policy: %d\n", err);
++	enabled = !err;
++	return err;
++}
++late_initcall_sync(load);
+
+pw-bot: cr
