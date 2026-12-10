@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.214
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870912;
-	b=OHh/bokh0KxD81mLbWsbBUjqz4DhQeEnuG8wXfuMCxG/aiQzUcUhmXlK6l4C64xJFsRO
-	 fV13elFR7Ck5s40BF5YNzw2b9OVXLpzHa6aHxk+7btsnrupKLdQwgtY0Elj3nZqqCRO+D
-	 S2Sk1whMqufFuI9yeoaiU5ocH0MhOCs/toXVEaMLO9pwxs4Ai1yLRcYSOyOQjvk2YIZDV
-	 8kuVfC3DuZUh8F+vbqgAauxkUEpu7mat/GAtFW4bgPfkBO4UHD0rK5PPW5ggVAG4fwZuN
-	 nQIgj5DN4k5ykoRUdzUjgMmzgs8opUKqo4rfy53FKLncn1y+lgiSuOZ1SyhEIU1B3ng==
+	t=1796874379;
+	b=nP3Pb/whnrHmgUodo8xonXEaL2ptnAkY6svtsYrWSL8VFeJzFAAe31XfdHS1eA7dhMwb
+	 /8MLgw3t+c6Tkptl2tUj7Zfzr0MNMzAbMS408Ij79LcM6+mKe3T8teZJhqMLQwBfu9rg9
+	 QR5toolzPaoVRbxx9G/9LYZ71CFjzG0Vrmso4ZRHxZwA8QxjbtKgPW1nk5mkk9U9tEZFu
+	 ZVQLNW+3yfHZGRcJ58fupSMDMf9SIGrX664R715xMFtn1zqUwYKfNjvxP4xXijTs3XDfe
+	 KzFdaWvn1pgkeHo8X/sz5aM3di9gbLFNqUhGeCXvqSC3NF4PkV7+ff5BiVt04q2Zctw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874379;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=I6QH/S8eFaexfTg+qcICQxAS6LdiqLYH/VUhm9DDe+E=;
-	b=WcIuQGyq1JUb5DeecUCd55GbkxOeN90o8IJX7COKULVP/nXiFRDnpXeolkGdXtuuT81e
-	 ixhrBFDPnIiiEGPBoB5aTenKaMKbChKXEbS+EYdMQpjE3gyaN7Yy3YgDMm2oSVNxP5HuR
-	 rIA0nzvT/DCljoPFFgfQ9UJITcAoNKnNCqOUWbgKPSq4GRY7R12J9+kNPc8/gf9qsV9sc
-	 w9s4k0eIioQTTQEThn+O+3E7DClXGBxrMxoIbrBHkKdFdfo32kYIeurFaR8lUVbFAGo4f
-	 LKH3mlSVNG/ZHct9W+JxnxqPBa5XBHWknYnSndJ7JRrdDysolwzJMqVZ59TmKi/UcsQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8HdVX5hoxYhLouSfan3CzW0PjuF3gt1iMsR3wMAvzcc=;
+	b=ULCQJ4i0tMdLoIfHxlejbR+51LK95uiJPhypnUzZ8Lb0lN3bkhH3q9eXDHGP0nYXdKoO
+	 /tfVwmjtql2rHehM8RRUKXFXssOJh+YZMyZFeu3C6T4JrzXTWF1P165YG+Q/0H5eX4aF2
+	 7wgYQ/PCFFFO+UVPoN3Jji9ILdDh81cEjZjgxuE/7/aqQfiAZSCL1SQJf5rFsakeI3PZn
+	 9frSRKNu6yAY4O3z4E9JkbumRjquMtRDPWZ6awHRpHO8dEig/dFu4TtopRaAH8W5cnQYV
+	 NyvDKcqyGbam/a1U25YmrK580/q+V/b0xn+fH7vZeF7HIimkJW0kHnKVqGjNcYtRkGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HzFhOb0I;
-	arc=none smtp.remote-ip=95.215.58.113
-Received: from mta1.migadu.com (out-113.mta1.migadu.com [95.215.58.113])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HXvfnhVQ;
+	arc=none smtp.remote-ip=95.215.58.214
+Received: from mta1.migadu.com (out-214.mta1.migadu.com [95.215.58.214])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E095D606A325
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 02:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E095D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476E2606A31A
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 03:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 476E2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HzFhOb0I
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HXvfnhVQ
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bkvU+TU1K/xZVhgMUlftAAhzLGp3Pm4DYt84Z31MDb8=;
+DKIM-Signature: a=rsa-sha256; bh=3qvea7aGjnW6NCyxrvfI7mdCaHLGsJea1uJ7vmSBjZk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796870909; v=1; x=1797475709;
- b=HzFhOb0In+CeL/M094zopCyF2uRMnsZwureLSha5wGAGvCsOUraDdxhkJmrY2EXlWaF/QCIg
- AF3CZsv0m64mSRg5Za/INI/9UJPkUDQgDNaZ06xJdxToIQhGiP/27ylForVpmI8soOovIWCKb+m
- c/vz35+gBqZ8Uey1WAJVgErQ=
+ t=1796874376; v=1; x=1797479176;
+ b=HXvfnhVQVifHd3F4cGUcuYFsMxKbZDuZ14PSPR1cjkLjT3ThMJvfe5p2P969ImLkKAjRUunC
+ IbdhjZ/P6MDmkaMis3xA7enTlM8RLMub7EGmQqDFR4UiRKaOUtxn4ywnkeXKw58tZtP/R+Lg4Sc
+ N3XdQsjQsPQVIwg+Vwd6GUy0=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b4d8afd518159116;
-	Thu, 10 Dec 2026 02:48:29 +0000
-X-Mizu-Trace-ID: b4d8afd518159116
+Received: by smtp.migadu.com with ESMTPS id aff4738ab0398107;
+	Thu, 10 Dec 2026 03:46:16 +0000
+X-Mizu-Trace-ID: aff4738ab0398107
 X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+Message-ID: <9ec76cb0-87a0-4f7d-a59a-e4edef4e2948@linux.dev>
+Date: Thu, 10 Dec 2026 11:46:10 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -57,56 +57,86 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] selftests: cgroup: fix pipe fd leak in test_memcg_sock()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210010125.723547-1-studyjinhuang@gmail.com>
-Date: Thu, 10 Dec 2026 10:48:13 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <0F82A4FE-73FD-4F44-992F-21AB7AAB35C9@linux.dev>
-References: <20261210010125.723547-1-studyjinhuang@gmail.com>
-To: Jin Huang <studyjinhuang@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 03/14] cpuset: introduce partition_update()
+To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-4-ridong.chen@linux.dev>
+ <4527d8b6-6430-4152-b79f-cff27694fa52@redhat.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <4527d8b6-6430-4152-b79f-cff27694fa52@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
 
-> On Dec 10, 2026, at 09:01, Jin Huang <studyjinhuang@gmail.com> wrote:
->=20
-> test_memcg_sock() creates a pipe for each tcp_server child it starts,
-> through which the child reports whether it could set up its listening
-> socket. Two error paths jump to cleanup without closing that pipe:
->=20
-> - if cg_run_nowait() fails, both ends of the pipe are leaked;
-> - if the report cannot be read, e.g. because the child exited or was
->  killed before writing it, the read end is leaked.
->=20
-> The leaked fds stay open until test_memcontrol exits.
->=20
-> Close the remaining pipe ends on both error paths.
->=20
-> Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for =
-socket accounting")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: =
-https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+On 12/10/2026 5:50 AM, Waiman Long wrote:
+> On 12/8/26 6:29 AM, Ridong Chen wrote:
+>> From: Ridong Chen <chenridong@xiaomi.com>
+>>
+>> Introduce partition_update() to centralize updates to key cpuset structures
+>> during a partition update, including:
+>> 1. effective_xcpus
+>> 2. exclusive_cpus
+>>
+>> Key operations performed:
+>> 1. Adding and removing exclusive CPUs via partition_xcpus_add()/del()
+>> 2. Synchronizing the effective exclusive CPUs mask
+>> 3. Updating the exclusive CPUs mask when modification is required
+>> 4. Triggering scheduler domain rebuilds
+>>
+>> For a local partition, the CPUs to be added or deleted are restricted to
+>> those in the parent's effective_xcpus, as the parent may have shrunk.
+>> The function returns early if nothing is to be changed, and returns
+>> whether the effective_cpus of the parent is changed, so that the caller
+>> can skip propagating the change to the tasks and the siblings.
+>>
+>> The partition root state is unchanged by this function, so no partition
+>> change notification is sent.
+>>
+>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+>> Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+>> ---
+>>   kernel/cgroup/cpuset.c | 56 ++++++++++++++++++++++++++++++++++++++++++
+>>   1 file changed, 56 insertions(+)
+>>
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index c217520c0a90..37b04299a3c3 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -1840,6 +1840,62 @@ static void __maybe_unused partition_disable(struct 
+>> cpuset *cs, int new_prs,
+>>       notify_partition_change(cs, old_prs);
+>>   }
+>> +/**
+>> + * partition_update - Update an existing partition configuration
+>> + * @cs: The cpuset to update
+>> + * @prs: Partition root state (must be positive)
+>> + * @xcpus: New exclusive CPUs mask for the partition (NULL to keep current)
+>> + * @excpus: New effective exclusive CPUs mask
+>> + * @tmp: Temporary masks
+>> + *
+>> + * Updates partition-related fields. The CPUs in tmp->addmask are taken
+>> + * from the effective_cpus of the parent, or of top_cpuset for a remote
+>> + * partition, and the CPUs in tmp->delmask are given back to it. If that
+>> + * parent is top_cpuset, subpartitions_cpus is updated accordingly.
+> 
+>  From the function description, it is not clear that tmp masks carry information 
+> set by the callers. So saying @tmp is temporary masks isn't quite accurate. 
+> Could you clarify that in your next version?
+> 
+Thanks, you are right. tmp->addmask and tmp->delmask are set by the
+callers. Will update the comment in the next version as:
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+* @tmp: tmp->addmask and tmp->delmask hold the CPUs to be added and
+*       deleted, set by the caller
 
-Thanks.
+-- 
+Best regards
+Ridong
 
