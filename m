@@ -1,80 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924276;
-	b=IkzzMsNRHYzLHYnI9f+9KXF4MLeUdbUMaKplOY77U8PTEKeOyryKQ28JXf+erR3p/29R
-	 NT8qRipYjm8r3QG23SytxkWQ1SrG5qEO7n3KjMXa7DRbtg84Ekak4EGQ4Pe/QIf/KK1aI
-	 c7yHhboumMtRuM9Ni6Kw8zgULG91sMwUoOZEPeyjoT/Q4aFJf+9cfzcXXT59uNWjjcM7c
-	 icgM8iIpVnR6wheH8IxSpjfAL19tnOwcJRm7+lEVIWbKRYwQJVLsa2cJ4YN0hwU43LvMN
-	 /C2TOUuqPzZu60OxL5jphU0Ig/18WYCe9d9pjdg0UhTXlbvzMzLjwHFP1kRiPkwAtLA==
+	t=1796927190;
+	b=HSCcG+4vcVMRg2kSJtLAvUO0deodM6t9tV2m8KF2hMZuuN38G7MkqVnzcDc9BgH03QgP
+	 /IsSaY+vAWK+83djRVcsVS3Pp660om/Cl8NP8ksoRE6Mmondbo6YDM2YVJ+1lLspWwAeg
+	 A+2Z3lhaFoBHd/hEzmsjzp54Zmy2VT/Am1Oiz9MZJwQl9CHpSzu3SsutmgqQ21SMaiFXZ
+	 JSYYQ8UxdcrZpBo3gYhGaR0P948GiaKWe8MfgmkrCFw2jN8R64Y0lKg6cnmlbbqNeERTh
+	 I6gCw0PgCEg4z8+IcT+usrZt8qgEMUhDIDqoMvJT0i3ViPzAOlY1tz0/3EeRE2voyGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924276;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=0ci2BxP+Aq/0I7R0aDeeuSxXDsq8h1vDlnzSUeNqNtU=;
-	b=zdnONFX1UbrUr2MfJ+Ghf+D6xON4ivoQLgn50wftt8MnB+lX+6Uaf6MdMpab/Lq3ZpYC
-	 abU+/sCRPekp/hK83ywtya3dkLeas29mZx0+EBKCMR48/MyfzRINunzVZLZZMuJVarFLu
-	 H+aNDSHyygBkENgLhHEI7nNAAFVKyWP3F2Kb9VYP0489/VdKGdE+HybIhE5y8vsxkzFMM
-	 jtVNPTvfObhx8u7r9SrO2otT4mIr1J4mV4+oTH/4g/xlsozpUCtqozabRm2en4Lm0ovXL
-	 q70GakbMqnHOw0iZ3wbh29VHctDpKwTN0WAVx4+YUaZjwCuwc7Ypq61St+Esbv/QMnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927190;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NQ5Ojt3aSbF4vzgZdQjkHklqEjRqRUx/A0KcvEmlPC4=;
+	b=b+JbAZELuG+nk/YGXI9fnjDHRUVAtv5RPC5VeTOA8fa/jE0rbQ81EpSAnM63Ye1bWQn6
+	 NJ0oecExrmM35k6SWRVrZRxjSU3j/HlUUPpeZzNbH2Pj7/TUMBcF+JkTspYtJfGaFk8lZ
+	 EMIrzLZXotNCZvxkMukejrMTnKkiFIIYVmaU5ypaG2Eyik2TPZ1IJ3u3V6qyHwD/3wfrN
+	 5kFq5OAXkqIotBs0Slb60fjCkxG6aq6pWVgW9USVKSe9ThZfa3NFQ5kUbAkG9w2SEp+4H
+	 JTUvkyl1V45zbSLKLnGQfSxyTxRgYZN2EG0oEQhNx+/iHIs7+evjyYoGkpH6M4j31Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MNr3ykzO;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM2i5U2U;
+	arc=none smtp.remote-ip=74.125.227.201
+Received: from mail-pi2-f9.google.com (mail-pi2-f9.google.com [74.125.227.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70554606A31D
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 17:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70554606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6642F606A31D
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 18:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6642F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MNr3ykzO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796924274;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0ci2BxP+Aq/0I7R0aDeeuSxXDsq8h1vDlnzSUeNqNtU=;
-	b=MNr3ykzOMM04d8eXBEZGXZzd5snF51KsZ/N+7zjKNxaKYHd1UsnntkuPlXloA/HCO5ihB1
-	n41jzcQmiUcVdrxbkEw/My70KYIYAinQfN6Z4ZLlro2WCl6l0rFRjMhwaRFvXkg1yyOgzp
-	S8l8OBXMHtaGWnvlaQpdiA458V9jFdA=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-299-Idgb-bVgPhGDzqev0z4kzQ-1; Thu,
- 10 Dec 2026 17:37:49 +0000
-X-MC-Unique: Idgb-bVgPhGDzqev0z4kzQ-1
-X-Mimecast-MFC-AGG-ID: Idgb-bVgPhGDzqev0z4kzQ_1796924268
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E55E6189AFEE;
-	Thu, 10 Dec 2026 17:37:47 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B7F813001D02;
-	Thu, 10 Dec 2026 17:37:45 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Thu, 10 Dec 2026 18:37:47 +0100 (CET)
-Date: Thu, 10 Dec 2026 18:37:44 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, rcu@vger.kernel.org
-Subject: Re: [PATCH 2/3] change next_thread() to use
- list_next_entry_circular_rcu()
-Message-ID: <axrjaCkhJNwZWXut@redhat.com>
-References: <axlw_LXTGRZynZLK@redhat.com>
- <axlxEDtIlsvFOxc9@redhat.com>
- <c6650a47a4bed12425122cdee7b76a49@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM2i5U2U
+Received: by mail-pi2-f9.google.com with SMTP id 41be03b00d2f7-cdd9779aac8so41873a12.0
+        for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 10:26:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796927190; x=1797531990; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NQ5Ojt3aSbF4vzgZdQjkHklqEjRqRUx/A0KcvEmlPC4=;
+        b=aM2i5U2UiTVGT7R2oAtx+nRFz/Mg2O5Zv6sr+VV2TNtJad+i24OlNSTSJveqp41fV7
+         NqG3c1CkdK5a+Rcvsp5JGOcjiyyA2/UcTlJcq4qv+diB6fIEQofmqvJKDBAfoKDEgIT6
+         AnI37gfSJoLVXHCqF+qNk/FYq/8dbJYJu6IOE7nCEF8E5rLX0AoDBSZrjmVTYJ10TEJP
+         6U3iuHYxRIYyW/z+QWPS3EV2fzlY69E42Y4pbx2/lSyfUsh9rnc1Ocd7s0lsXTyRL+aS
+         hIpJYEFKgRcbNxjdjnTH9LRr++Z4autP8byuCz6fb6OYbPtvcnALs4gygbV0X8qN6W8F
+         YrYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927190; x=1797531990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NQ5Ojt3aSbF4vzgZdQjkHklqEjRqRUx/A0KcvEmlPC4=;
+        b=zEDFypwKAZoGcZOlkRZ6aytkIv7TyZt7FVobNGMwksKgP2DeIAZ23ltPWc3cN1ADv2
+         SQLOS2VF6az01A0/7QUmW1ioDFg4ELRtRePD7PBq4DihrxKp/5jWM6YgvVM9A+IBRRF2
+         gONLSorxx99OoEVN4JqHHVqOFkS0YPuOulitAG80u1cYRQfF2UllFRapEw7e11mOiCRA
+         8O8YoRZpsPmp3Bt8ttf6wuvMFujg0vyZ5lIYZOJOLZ9aI9HiojyhU0jWIemPXkKVYEh4
+         /Li9QoNBXoGoKvCBFpyBPJRjfuvx3gZTz96daRBCvimeATnv+eAx8fobuQwTu3efZc+N
+         jurg==
+X-Forwarded-Encrypted: i=1; AL+hErEuCOroZ6uu3bWOPcWYbVG6X0yaacKvGaoZBbC7YaSNzeD0JA/rJLuf+hCW2MzDmht61LE7JRL7@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XDj21iQFXVIHWe9P25fafkBU38IiD+clAdE3TBDc9z53YzO9c
+	HFrSAATuVc81jb7tJa04/i1u54MYViPRiN+mrxDldgGshLuorDoClLa4
+X-Gm-Gg: AZFdTZekTGJW163MpqOdZFJaDkXux15QEPBaaN49P4Ka7ARgoj8JfHRxnBz+bWdZzIK
+	86jPc69I9egPu1Y5KnGrbeeKEGngWdZmVuQKTI6kraTVlqedMCq/7k2kMJT9xbhDc1wtEeLTEay
+	ej27+9In297Src2tyDVwNguDY7bsmE43ApH87RJYcghfjZlOGXWMm+e0zlk7/fgs9I73CBN/GfE
+	1Bweu/AmbYvuPuECkWHewQjZVHvRBzIS2OcWzdQZaFiffqdC0oj/44qKzXZo+yvZyTVPcXfog+6
+	uobN85ADNwb5gfXPNDv26PHZjfwGO5LMHWwjqAXBv+cxCaRjDw0dBQvm1CtDK/MF/xri5tdsGAc
+	zW9mqFmrb4viaucBnJ4J8OlY0yB81dZXRWLYQDQ+Jfj0deDRWK1BZdfIkTtrwCtxIXT+ffG3VlT
+	ysDaz4gsi9MPCt6o+WnYWSMZ9oGMsBlA1BlpgQZ/E+yV8vrGClqkR7MjjlDmL9EmPobLz0fEoT1
+	uDNxQyO532WcIf+MFmuuYcSynz1ptN4o/FNTFEdyMlDpXTFXdYBphn8Ya9pruKGJ/7MCtu7dzNi
+	sFKNIMgOB6OUtbCGLqdoO4kMtdeVdIk6Uw4IRwN/2FM=
+X-Received: by 2002:a05:6a21:4eaf:b0:3eb:a7ca:4d71 with SMTP id adf61e73a8af0-41f334c2897mr68080637.43.1796927189552;
+        Thu, 10 Dec 2026 10:26:29 -0800 (PST)
+Received: from mac ([117.185.177.57])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475cfd8sm4054232a12.29.2026.12.10.10.26.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 10:26:29 -0800 (PST)
+From: mahuixin <enjoyyourlife615@gmail.com>
+To: tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com
+Cc: shuah@kernel.org,
+	roman.gushchin@linux.dev,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests/cgroup: wait for fresh freezer migration events
+Date: Fri, 11 Dec 2026 02:25:36 +0800
+Message-ID: <20261210182536.9044-1-enjoyyourlife615@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,38 +98,129 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c6650a47a4bed12425122cdee7b76a49@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Transfer-Encoding: 8bit
 
-On 12/09, Tejun Heo wrote:
->
-> On Wed, Dec 09, 2026 at 04:17:36PM +0100, Oleg Nesterov wrote:
-> > next_thread(p) assumes that p->group_leader is always the first entry
-> > on signal->thread_head. However, unless same_thread_group(current, p),
-> > this is not true during mt-exec. Thus, even with sighand->siglock held,
-> > while_each_thread()/for_other_threads() can loop forever: see commit
-> > bcf94025ade6 ("signal: fix lockup in complete_signal() racing with mt exec").
-> >
-> > The only problem is that list_next_entry_circular_rcu() expects
-> > ->thread_head to be non-empty, and as Nickolai Zeldovich pointed out,
-> > this is not necessarily true in the cgroup code if "leader" is already
-> > reaped. Change cgroup.c to use for_each_thread().
-> >
-> > TODO: update the comments above while_each_thread/for_other_threads.
-> > The former now has a single user, and should probably be killed.
-> >
-> > Signed-off-by: Oleg Nesterov <oleg@redhat.com>
->
-> For the cgroup part,
->
-> Acked-by: Tejun Heo <tj@kernel.org>
->
-> How do you want to route this? The cgroup changes don't depend on the rest,
-> so I can take them through the cgroup tree if that's easier.
+Moving a task into a frozen cgroup can change populated before
+the freezer reaches the requested state. cg_wait_for() only polls
+the inotify fd, so the first unread notification can wake all ten
+iterations without any change to frozen. This can make the
+migration selftest fail even though the task freezes successfully.
 
-Thanks Tejun! Christian, will you agree?
+Check the frozen state after migration and consume notifications
+before waiting again. Use a single ten-second deadline so unrelated
+notifications and interrupted polls do not extend the wait.
 
-Oleg.
+On arm64 Linux 7.0.14, a focused cgroup v2 test under CPU contention
+saw 12 false failures in 12 trials with the old wait and none with
+the revised wait. The revised wait also returns -ETIMEDOUT when
+the expected state is never reached.
+
+Codex helped identify the issue, draft the change, and implement
+and run the focused before-and-after test.
+
+Fixes: 5313bfe425c8 ("kselftests: cgroup: add freezer controller self-tests")
+Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
+---
+ tools/testing/selftests/cgroup/test_freezer.c | 58 +++++++++++++++----
+ 1 file changed, 46 insertions(+), 12 deletions(-)
+
+diff --git a/tools/testing/selftests/cgroup/test_freezer.c b/tools/testing/selftests/cgroup/test_freezer.c
+index 92dd743ca..7598c554c 100644
+--- a/tools/testing/selftests/cgroup/test_freezer.c
++++ b/tools/testing/selftests/cgroup/test_freezer.c
+@@ -8,8 +8,10 @@
+ #include <unistd.h>
+ #include <stdio.h>
+ #include <errno.h>
++#include <poll.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <time.h>
+ #include <sys/wait.h>
+ 
+ #include "kselftest.h"
+@@ -54,35 +56,67 @@ static int cg_freeze_nowait(const char *cgroup, bool freeze)
+ }
+ 
+ /*
+- * Attach a task to the given cgroup and wait for a cgroup frozen event.
+- * All transient events (e.g. populated) are ignored.
++ * Attach a task to the given cgroup and wait for the expected frozen state.
++ * Consume notifications so a change to populated cannot wake every poll.
+  */
+ static int cg_enter_and_wait_for_frozen(const char *cgroup, int pid,
+ 					bool frozen)
+ {
+-	int fd, ret = -1;
+-	int attempts;
++	struct pollfd pfd = { .events = POLLIN };
++	struct timespec start, now;
++	char events[4096];
++	long remaining;
++	s64 state;
++	int ret;
+ 
+-	fd = cg_prepare_for_wait(cgroup);
+-	if (fd < 0)
+-		return fd;
++	pfd.fd = cg_prepare_for_wait(cgroup);
++	if (pfd.fd < 0)
++		return pfd.fd;
+ 
+ 	ret = cg_enter(cgroup, pid);
++	if (ret)
++		goto out;
++	ret = clock_gettime(CLOCK_MONOTONIC, &start);
+ 	if (ret)
+ 		goto out;
+ 
+-	for (attempts = 0; attempts < 10; attempts++) {
+-		ret = cg_wait_for(fd);
+-		if (ret)
++	for (;;) {
++		state = cg_read_key_s64(cgroup, "cgroup.events", "frozen ");
++		if (state < 0 || state == frozen) {
++			ret = state < 0 ? state : 0;
+ 			break;
++		}
+ 
+-		ret = cg_check_frozen(cgroup, frozen);
++		ret = clock_gettime(CLOCK_MONOTONIC, &now);
+ 		if (ret)
++			break;
++		remaining = 10000 - (now.tv_sec - start.tv_sec) * 1000 -
++			    (now.tv_nsec - start.tv_nsec) / 1000000;
++		if (remaining <= 0) {
++			ret = -ETIMEDOUT;
++			break;
++		}
++
++		ret = poll(&pfd, 1, remaining);
++		if (!ret || (ret < 0 && errno == EINTR))
+ 			continue;
++		if (ret < 0)
++			break;
++		if (!(pfd.revents & POLLIN)) {
++			ret = -EIO;
++			break;
++		}
++		ret = read(pfd.fd, events, sizeof(events));
++		if (ret < 0 && errno == EINTR)
++			continue;
++		if (ret <= 0) {
++			ret = -EIO;
++			break;
++		}
+ 	}
+ 
+ out:
+-	close(fd);
++	close(pfd.fd);
+ 	return ret;
+ }
+ 
+
+base-commit: bdf68bbd018fd8d9ca507a412ab0a20508eace9a
+-- 
+2.50.1 (Apple Git-155)
 
