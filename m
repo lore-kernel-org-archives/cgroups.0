@@ -1,50 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.105.120.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899021;
-	b=dCUKtb1M6Z6EFQ/mmuHdWlweN/rzluV/eedVsqqQzTVH9uoXoMPEXV7iITpYtl1HUJ5d
-	 /clyMSLq5nqlnWf1cjba5k9/dFAY9vTnknOi3Be3VEiV1gb53LgPD0FEHEXQw9lBS8NRm
-	 H+vPXPruh0nqo3hjWrHWUGjBNDV9WzcIjJaBgHtdKeuBSQpfUi+FSFnansn/oUETuBDKA
-	 rsUrF1eDrnItV3NpczTx1vBYC1GndAJfChQ3tVuEv1McUJ+N9FzGl4eurZ4ssK2exUBB8
-	 zayZro7ASdngjJNk9tdA0cG86cr4QE6YTs9SnRRWv7mPsxxPjSum641+rSkryylBwKw==
+	t=1796900684;
+	b=YvL1rDLpzHyGyvKbO/lwScrGO7R9xtmT97CkrgiacJW79jH0OUe8pxR55aU8PVwOU/6f
+	 FEtYpNQiMmnyPWS/YKTTSW+LSGrB2qgQtQMkDF4IL+T+ERmqzzTBgGCdxu801Ew0AVHa2
+	 De3OjNUjOviJRQmAEgnyQ9lvsO+QCGn1HQbSZ323FlK6/5uWSnx6JjKo6mKjAPW/VYPIX
+	 X1pjp4AxbeG6xibPqZvumqJX9P5E1gnuLNhVPIGIBOSIhjK+1qnp770swegPnk494mEN/
+	 p5PPegknAm+RYgi0utWyeCTwASAHGbiyNMqIKCxw7ojZfFFAakA+p0tx5FxvIzJGHIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899021;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NJvQ2fcAmXgN+EFwMPYgYEfLFV7DRzOnVl6zyOmsORo=;
-	b=TqCrxpGylwUqHICBT6+Hls1TF0LwByERWCtQUKwJBMWna/wLjeC2EY6T6Dz80zFE3VgV
-	 DJfsUpHpSCRicsFEGUkJXF5/Y2+uB+xX222NF8wyHPP+3LGwvM68ErO+cqdVDkaRdo60j
-	 Y24KgXHLJOD/yyMYP8Kv176o7HblntvsGJaJLZFvlm0YLAikkRX9BUZYe7di57tYaC7AJ
-	 Y6hXtA4P392pikDeCLXcR3ntytEtX9nUuJeIoM0+w01kti0Odni+TmoSNojYJVnEL17De
-	 IbkIDSCTnimwcmfq9//QSch8RC81dvgxvh8tLigsodWxTfbYkfSQNHvRDfpl66pW8FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900684;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=iIjLZimYaMNB9Xl8RaQ1syqoqG6w05w7w4N/tRTaKEc=;
+	b=G78jtoJR34/JgGCqIBCIiIY2Cetcv0nEkWHzhCB+5Fof8knzQiREmpZIaxIAZJIkrW4H
+	 LiBTbWUNO4lvhIp5Xdwg5gCtqwo+NYCSK2984/kBzAVGEEPh4SSiT6HYaIW9Xl2Of51C/
+	 CWzKcbdmfTEWBrhDgQFlKt4M3sk0pRygMiI7VdCywfVyGL1afxSw79XLMiyGEpmrtcRq6
+	 Ye82v+b6ZfobPZC7hUxzpHi9pMwMHY9TfL6mTRPm2qeDbSj3GdTftRLA0D/0Um8kH6cgT
+	 lvi1bCEwj3ZhbkVz/QXYwmQZFhU4e4mb/wGTOlA1qu/UrMAxeZTjpfKyQogAMNEDOAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lankhorst.se;
-	spf=pass smtp.mailfrom=lankhorst.se;
-	dkim=pass header.d=lankhorst.se header.i=@lankhorst.se header.a=rsa-sha256 header.s=default header.b=jkRW0cf3;
-	arc=none smtp.remote-ip=141.105.120.124
-Received: from lankhorst.se (unknown [141.105.120.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ISnJONR0;
+	arc=none smtp.remote-ip=95.215.58.81
+Received: from mta1.migadu.com (out-81.mta1.migadu.com [95.215.58.81])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5C6606A339
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 10:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A5C6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lankhorst.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lankhorst.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E124606A31A
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 11:04:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E124606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lankhorst.se header.i=@lankhorst.se header.a=rsa-sha256 header.s=default header.b=jkRW0cf3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lankhorst.se;
-	s=default; t=1796899017;
-	bh=Kv1+ISRk1vRhGwhw4bJz2k3JKCZsmZLa2ehJNKPVFLk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jkRW0cf3b3Shbmfo4D2owszW16VnrTCldsw2RzzK4SsXkbpbPgRwGv1Qi6BKVvR/z
-	 lO7WCJ5/ywwV34srKg7trRyB7uPZE5jQ4p0zI7pC3H3FxYt/fkoVRkeSJVIs8CjW7h
-	 6nNMfmrWxh+RUgoVst851fIMlQZ7x1J5xb4Rrsgk9NEnrYkDG+sy8D86LTlNhTQDSP
-	 sOopkfMfrv5At2IOk7ljfROAti1L44tTKZ8FSmul4QHW34Sq9vpNmw9axcNo66x+0e
-	 pX0Lv1MGMKAgX13WIKcl6fzdD80WQi8KG7JhAR7Q7ihAcnl+6zfqc6cLa02N6jo1aT
-	 k7CJGbwUQu3Ug==
-Message-ID: <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
-Date: Thu, 10 Dec 2026 11:38:41 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ISnJONR0
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YRilSSRdCbPAGJCKqDJ3HtZXeJStzDt0JZJAg+o3GN8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796900681; v=1; x=1797505481;
+ b=ISnJONR0/8it7qdbp9gymlUrwZVNKnOqW7mHDMjsJpMh+qbxbANfqndafysNMx/npeRf9FJv
+ pu7WuM7EH8sd9qOaXchok8Rw0Epj5VfvcQBj8jcw5EBAt8hvUI5bGEdjELYhvmozFGf0yp5CQxd
+ CdyEj60HkRhKgvj/Fl4bKhP4=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id aeb526237807f02b;
+	Thu, 10 Dec 2026 11:04:40 +0000
+X-Mizu-Trace-ID: aeb526237807f02b
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 19:04:36 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Chris Li <chrisl@kernel.org>, Kairui Song <ryncsn@gmail.com>,
+	Luka Bai <lukafocus@icloud.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, Barry Song <baohua@kernel.org>,
+	YoungJun Park <youngjun.park@lge.com>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren =?utf-8?B?QmFnaGRhc2FyeWFu77+8?= <surenb@google.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>,
+	Wenchao Hao <haowenchao22@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Tejun Heo <tj@kernel.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Kunwu Chan <kunwu.chan@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>,
+	Yosry Ahmed <yosry@kernel.org>
+Subject: Re: Virtual Swap Sync
+Message-ID: <axqHN68Kjq-KuSau@fedora>
+References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
+ <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
+ <awfLp4H_pyefSM5v@fedora>
+ <CAKEwX=O2d4KKzvmReuv3x4TPX+NGSN4WUmuWY-OtANse+=sNVg@mail.gmail.com>
+ <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
+ <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
+ <CACePvbUtbMyqvVtTa4AdyiTqHfSUekv1FzHOAKPaEDh6v-B4Lw@mail.gmail.com>
+ <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,108 +102,135 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by
- another task be charged to?
-To: Brian Witte <brianwitte@mailfence.com>
-Cc: Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
- cgroups@vger.kernel.org
-References: <20261209034500.665907-1-brianwitte@mailfence.com>
- <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se>
- <20261209212725.81184-1-brianwitte@mailfence.com>
-Content-Language: en-US
-From: Maarten Lankhorst <dev@lankhorst.se>
-In-Reply-To: <20261209212725.81184-1-brianwitte@mailfence.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
 
-Hey,
+Hi Nhat,
 
-On 12/9/26 22:29, Brian Witte wrote:
-> Hi Maarten,
+On 12/04/26 at 11:58am, Nhat Pham wrote:
+> On Wed, Dec 2, 2026 at 5:47 PM Chris Li <chrisl@kernel.org> wrote:
+> >
+> >
+> > First of all, I want to apologize for the spamming created by the
+> > repeated event invite. Bad idea. Never again.
+> >
+> > For tomorrow's discussion agenda:
+> >
+> > Chris & Kairui: SEE principle:
+> > 1) Simple: Keep things as simple as possible
+> > 2) Enablement: Enable and serve more real-world use cases.
+> > 3) Efficient: If everything else is equal, faster execution and lower
+> > memory usage are better.
 > 
-> On 12/9/26 17:40, Maarten Lankhorst wrote:
->> Failing would mean glitching. Charging it only to the compositor would mean that process can go over limit.
+> Hi folks, thanks for showing up yesterday, and thanks Chris for hosting.
 > 
-> Thanks, the compositor case is a good one. Here's how I currently see
-> it, but I may well be missing something.
-> 
-> Charging the compositor is roughly what happens today:
-> 
->   client allocates     -> charged to client
->   evicted to GTT       -> charge dropped
->   compositor moves it  -> charged to compositor  (client escapes max)
-> 
-> With the charge kept on the creator, a limit hit would be the last
-> step rather than the first:
-> 
->   creator at dmem.max
->     -> evict the creator's other buffers
->     -> else try the next placement (GTT)
->     -> else fail
-> 
-> So a compositor texturing from the buffer should keep working, from
-> GTT (one run: 532 -> 40.5 GB/s, no failed submissions).
-> 
-> What I think can still fail:
-> 
->   scanout pin, dGPU      -> VRAM only, no GTT fallback
->   creator has nothing    -> nothing to evict
->   left to evict
->                          => atomic commit fails = your glitch
-> 
-> amdgpu, nouveau and xe (DGFX) seem to pin scanout to VRAM only. That's
-> from reading the code; I'm writing a test for it.
+> Regarding our resolution yesterday to come up with a list of core
+> usecases and feature - I'll reach out to Baoquan to see if we can
+> build a consensus on the core set of features first, or at least the
+> non-controversial ones :)
 
-Scanout in VRAM is usually a hard requirement on discrete. It's the only way it
-can guarantee the memory bandwidth.
 
-> 
-> One idea for that case only:
-> 
->   - driver sets a flag in ttm_operation_ctx on scanout pins
->   - pinner outside the creator's cgroup, eviction didn't help
->       -> charge the creator past dmem.max instead of failing
->   - overage <= what others have pinned, visible in dmem.current
->   - creator's next allocation evicts its own buffers first
-> 
-> CS and driver workers would stay held to the limit, since otherwise
-> a client could escape dmem.max through the compositor.
-> 
->> Maybe double charging shared buffers would solve this, so that all clients would have their own counters?
->> I don't think this would be a great solution either.
-> 
-> I agree it wouldn't be a great fit either:
-> 
->   - counters are hierarchical -> a common parent counts it twice
->   - a TTM resource has one pool -> whose min/max applies?
->   - the move-back question remains
-> 
-> To sum up, what I'd currently propose:
-> 
->   1. always charge the buffer's creator
->   2. enforce the creator's dmem.max, evicting and falling back first
->   3. for scanout pins on behalf of others, either
->        a) fail, and add an exception later, or
->        b) the ttm_operation_ctx flag above
-> 
-> Does that seem reasonable, and would you start with 3a or 3b? I'm
-> happy to wait for other opinions before posting anything.I've been playing around with an idea to add some pin accounting as well, just never had a reason to yet.
+I am glad you say so and agree to collaborate. I am waiting for your
+message on the proposal this week, hope you didn't go off on vacation
+for Christmas.
 
-It seems it would fit well here. We would basically have 2 forms of accounting:
-- Explicit pinning (eg user calls an ioctl to pin a BO
-- Implicit pinning (pagetables, display, cross-device non-dynamic dma-buf, etc)
+(TL,DR)
 
-The api would be charge_pin(size, explicit = true/false), to account for various behaviors.
+While waiting, I spent half day to adjust the xswap interface as vswap,
+retesting the whole series. Because you said that's very important to you.
+As I's said always, adjusting interface is quite easy, now xswap is
+created at boot and kept always, and it's 8PB big.
 
-Userspace would be able to control it by setting a r/w max_pin and a r/o currently_pinned member for each cgroup.
+As David suggested, we two will work together, so I reset some patches
+credit to you as author including foundation (phase I), writeback (phase II).
+I believe nobody knows xswap/vswap better than we do currently. Any issue
+reported to you or me later via patch contact, we can take care of it. By
+the way, I set all charging patches author to you, and I own zswap removing
+xarray part (phase IV), you can also take phase IV over since you are
+zswap maintainer, I believe you can handle it better.
 
-For implicit pinning, max default size would be infinite, and a prohibition for explicit pinning unless the max_pin member is set.
-I'm not sure whether a separate switch is required to requiring account for implicit pinning in the cgroup or not, it could be having a default behavior or an explicit max is enough.
+About size tuning interface, I own it now, we can discuss later. For
+turning xswap/vswap on/off, I still suggest adding one knob for now.
+Because it's new feature and not so stable, porting it to distros or
+production environment may risk. With a knob to turn it off when serious
+issue emerged and change to take the normal swap device, that will be
+more helpful. And back porting it to my company's distros is my plan.
+But w/o a knob, either I have to stop until one year or two years later
+xswap/vswap become stable enough, or I need add distros ONLY patches to
+add the knob.
 
-Kind regards,
-~Maarten Lankhorst
+In last meeting, you asked me in what condition you can win. In fact, what
+I want to say is that I've never thought of a total win. Community collaboration
+isn't a zero-sum game, where someone wins everything or loses everything.
+It can be a double win. The approach I've always offered is win-win: I provide
+the foundation which is the phase I, and you do the writeback afterward, phase II
+and III. As for removing xarray from zswap, we can discuss who does it. Right
+now what I have in mind is that we can work on each stage together. The
+foundation can be changed to your interface, name can be discussed. I am
+totally open minded. I never want you to lose, whenever you contact me to 
+talk about collaboration, this is my plan. I don't want to own this
+alone, we can work together to make it, it belongs to community. There
+are a lot of tasks in front of us, swap tier, swap ops adding, etc, etc.
+
+Please feel free to send me message privately or publicly, I will be on
+standby. If you agree with my proposal, we can start now. You choose to
+take over which stage of patches to post. I have no other plan in kernel
+for now, if you do go off on vacation, please let me know. 
+
+Below is the patch list you and me own just for your and your team's
+reference, the v9 code can be found at below. As you can see, except of
+three VM_SPARSE related patches, I leave some trivial patches and phase
+IV to myself.
+
+https://github.com/baoquan-he/linux.git xswap-v9
+
+Baoquan He (21):
+  mm/vmalloc: support vmalloc-backed VM_SPARSE areas
+  mm, swap: refactor free_swap_cluster_info to take swap_info_struct
+  mm, swap: use a VM_SPARSE cluster array for xswap devices
+  mm, swap: let the command line set the xswap device size
+  mm, swap: add CONFIG_XSWAP_DEFAULT_MAX
+  mm, swap: add xswap grow trigger on cluster allocation
+  mm, swap: add debugfs counters for xswap
+  mm, swap: prepare the folio-less allocation path for xswap
+  mm, swap: drop swap_folio_sector()
+  mm, swap: drop a stale xswap physical slot range before reallocating
+  mm, swap: publish the xswap backend owner before its reverse map
+  mm, swap: skip a NOFS backend for xswap physical writeback
+  mm, swap: pass the folio order through the swap slot allocator
+  mm, swap: allocate a multi-slot range without a folio
+  mm, swap: pass the folio order to the xswap physical backend
+  mm, swap: keep a per-cluster backend record for every swap device
+  mm, swap: encode the per-slot backend record
+  mm, swap: add accessors for the backend record
+  mm, zswap: index entries in the swap device's backend table
+  mm, swap: release a range of backend handles at once
+  mm, swap: only run the xswap backend hooks on xswap devices
+
+Nhat Pham (22):
+  mm: xswap support for zswap
+  mm, swap: widen swap_info_struct max/pages to unsigned long
+  mm, swap: create the xswap device at boot
+  mm, swap: do not give an xswap slot to a cgroup that cannot zswap
+  mm, swap: prepare the swap IO path for xswap backends
+  mm, swap: tag a swap table entry with its owning xswap entry
+  mm, swap: add a physical backend for xswap slots
+  mm, swap: support swapoff of an xswap physical backend
+  mm, swap: use the xswap physical backend
+  mm, swap: fall back to disk when zswap refuses an xswap page
+  mm, swap: reclaim physical slots backing cache-only xswap entries
+  mm, swap: enable large xswap folios with a contiguous physical slot
+    range
+  mm, swap: enable THP swapin for xswap entries
+  mm, swap: split the swap memcg charge helpers
+  mm, swap: do not charge zswap-backed xswap entries
+  mm, swap: charge an xswap entry when it gets physical backing
+  mm, swap: don't gate xswap on the physical swap free count
+  mm, swap: do not retake the cluster lock when uncharging an xswap slot
+  mm, swap: uncharge an xswap backend where its record is cleared
+  mm, swap: account xswap backends for cgroup v1
+  mm, swap: drop a refused xswap backend slot range directly
+  mm, swap: route xswap by the zswap eligibility without flushing
+
