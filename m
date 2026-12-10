@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891967;
-	b=RuBoXy9mW+Mqs4udxx5729yjCFfMCDiF24fPFyCNJgcjFSLYmgwr2z/cn3pUsTD5gpnI
-	 yFqGWQqE64jpmwQGOjpuLl8ckTWJtxnkZIZ1XoJBVWdPFERWe+XlOzCkbTimRPKr3mNt6
-	 6taM+nMaDNbDHljiuEuQmkCM8BRrsgei3y4CV+asMQAoidrHyCqA//VgRe7MFyrM1ZVGA
-	 TqxOwDSC5UXYwb5gF6pcO/ct/862Vxl+c2a1h3DIlxZ5BLQjB3x4pdgx4YJyyjkt22rsh
-	 ixwvSsA51zW2I/SnVUVTcExXJJ3/2IQEEJWDA+8M8ziHkdGpMyjFMam63jS1pksknRA==
+	t=1796892235;
+	b=JjqaEzsuj9u8rfoyaXIoSxIjZ06C8nw53VD81dcPzlxK2GK4yhEFHCviViCuYNcAfpAw
+	 vV/SUPVD8K8qBdwGt6rsaNk5zJFcXp+v108cMbRZvilPoZMqe+E0bIK4xN7aqVH5RhaiT
+	 FCIAG86yKQbg2f9tvrtgEq1DMeVLKLudIpAgYqEABkUqQcfmUGtrwfin6p4RVKZoKSfTu
+	 roA/tB6b9DseBYL+fZ8uApoSKLybviPRk9tGtDCcZF6AvZwybOrEPF6FsMVoLaUojs+6C
+	 gr6FBKpsh3cWUa0lDSPdvQcPNOHDn6s/ZAhkYHn0MwN2n47JIA8++XqZT35NS3xa+Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892235;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mabQUIfuMN/XuX0lNuPop/11ZHs8vRchHCFv2yvcBpw=;
-	b=nzt2IWuD7G17Wg4FvarC9erIZc0fUy4nPsX0R1ph7xGPkPuFEnnDx/wlG5bu2ErV8izU
-	 7f7cLriY7oJgb2wePPlCp5GjV0JenhuPenkHyTDjPax1dnpkqoN8IYiVM4hs2S3NJQGAU
-	 zJQGRAkokLgNZYL8OEQOdycx3bmOjcfPdPqRx0rOZRptKd7t0EVGF3zqdIEkuOaX8cQ6K
-	 bdWNCiQ6JdWEJR285K7CawHWrHP4dnPRM78NsIA+ljrbxxmElJtHRcek7O1jCDg3tcP6O
-	 WtIC5UiTJmpjPqC2FAYgIX3llNJ28XRNzhhGtrO4O9h0ouzqJ1s46FQh2HYUzAGyv4Q==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UEuUNCVLi7auh7Ihy/Y0Dpy4eDrwIexZAiyB39njdB8=;
+	b=KGbx/ZhqNCNCE5s+ZW/BT38UiONrtcYKOPcpjP8Pe+8G2B1ILD5qk7vWCyci1/pdPBeh
+	 +6Yb4ao/HW+4Kfu3ejuwz3Gv+cJLr4Meod3Es3nfDStZpWtCDzpZy8IEV7VUMinOLURaL
+	 3Tmy7U175MtpDEpEinHCiFjE2+LndlyRlHZ/66sD4zD2tF1/t8jRH5iYa9H09SzfJLbLD
+	 g7UambwPyfZtD9Z03Qwn54MmxRVs5I4EbgChTvEyKlJ7pgPEQhpUswdwyZZlWlqmgRFeO
+	 prV1SjG55Jzuy9nlpElGtGqI2Q4we8kTxDQyq8uhOnI2UpvdN+2T70jjYtSU5tilnhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7zvwHpI;
-	arc=none smtp.remote-ip=95.215.58.73
-Received: from mta1.migadu.com (out-73.mta1.migadu.com [95.215.58.73])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=psjMoldO;
+	arc=none smtp.remote-ip=95.215.58.203
+Received: from mta1.migadu.com (out-203.mta1.migadu.com [95.215.58.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AD7606A31A
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 08:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55AD7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E212606A330
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 08:43:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E212606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7zvwHpI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=psjMoldO
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+fxOuZqK35LXwmuTD9RZLmYeyM6f5GeSQLE4lwN1IS0=;
+DKIM-Signature: a=rsa-sha256; bh=FrHgk+7Z+GP0xsptdK88SEq4cBPtsz59/2bR1j+Roa0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891964; v=1; x=1797496764;
- b=W7zvwHpI6hZ+Rj35/SO8i7ljcjrdvZMUAGW0SoKDO4sGDRbB1sCRLBHFV15Ne65qwHWjarir
- 1SJ3ssDqHH8wv+qbvzy2E6zj5PJVLmcLZsKgzEpf9gXS3ptT+iRXEhpQHK4dvkdNoDQYXE9FKPN
- tvMf6Ft+IxYhhGWMcZ88mB4c=
+ t=1796892232; v=1; x=1797497032;
+ b=psjMoldOGozW00GugRnLBz8+++uJazgX5aP12PHLXJtyg+qF/vQ585kAk67yw/D7mJyCE1qz
+ Ix4ouTMyt7IK9BtoRxHgn4WmDti540YrgEaXxQ8JOTAWuDcJkzKD47igD5idD+2jKLP2nU+T8Ne
+ 9Z/cBC/P/Kz3neY0h1JO9RHM=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 2bf812f6b815b4f8;
-	Thu, 10 Dec 2026 08:39:24 +0000
-X-Mizu-Trace-ID: 2bf812f6b815b4f8
+Received: by smtp.migadu.com with ESMTPS id 3ed73072cffd9f48;
+	Thu, 10 Dec 2026 08:43:52 +0000
+X-Mizu-Trace-ID: 3ed73072cffd9f48
 X-Migadu-Flow: FLOW_OUT
-From: Hui Zhu <hui.zhu@linux.dev>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
-Date: Thu, 10 Dec 2026 16:38:55 +0800
-Message-ID: <20261210083855.482119-1-hui.zhu@linux.dev>
-X-Mailer: git-send-email 2.43.0
+Message-ID: <be67de98-e0b5-46a7-864c-ac4f6340653c@linux.dev>
+Date: Thu, 10 Dec 2026 16:43:45 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -70,99 +58,441 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/14] cpuset: remove update_parent_effective_cpumask
+To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-14-ridong.chen@linux.dev>
+Content-Language: en-US
+From: Guopeng Zhang <guopeng.zhang@linux.dev>
+In-Reply-To: <20261208112928.753766-14-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hui Zhu <zhuhui@kylinos.cn>
 
-This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
 
-The dying-memcg stat redirection relies on a synchronization
-contract: an updater that observes !CSS_DYING must land its
-per-cpu increment before reparent_state_local() moves the local
-stats to the parent.  The original code held rcu_read_lock()
-across the check and the update, and the css kill path keeps at
-least two RCU grace periods between setting CSS_DYING and
-reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()),
-which drains any in-flight updater.
+在 2026/12/8 19:29, Ridong Chen 写道:
+> From: Ridong Chen <chenridong@xiaomi.com>
+> 
+> Clean up by removing the update_parent_effective_cpumask() function.
+> Its logic has now been fully replaced and centralized by the new
+> helper functions.
+> 
+> The partition_cmd enum type is removed as well, as it is no longer
+> referenced.
+> 
+> Update the comment about where subpartitions_cpus and isolated_cpus are
+> updated, which is now done in the common partition helpers for both
+> local and remote partitions.
+> 
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> ---
+>  kernel/cgroup/cpuset.c | 336 +----------------------------------------
+>  1 file changed, 6 insertions(+), 330 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 052f0281353d..0fb08ad3eb9b 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -140,9 +140,9 @@ static cpumask_var_t cpuset_scratch_mask;
+>   */
+>  
+>  /*
+> - * For local partitions, update to subpartitions_cpus & isolated_cpus is done
+> - * in update_parent_effective_cpumask(). For remote partitions, it is done in
+> - * the remote_partition_*() and remote_cpus_update() helpers.
+> + * Updates to subpartitions_cpus & isolated_cpus for both local and remote
+> + * partitions are done in the partition_enable(), partition_disable() and
+> + * partition_update() helpers.
+>   */
+Hi,ridong
 
-The reverted commit dropped the RCU lock from the fast path and
-only disabled preemption later, at get_cpu() inside
-__mod_memcg_state().  On PREEMPT_RCU the updater can be preempted
-between the CSS_DYING check and the update; the context switch
-reports a quiescent state, the grace period completes, and
-reparenting runs before the increment lands.  The delta is then
-stranded in the dying child and lost permanently.  This affects
-local stats only (cgroup v1 memory.stat, lruvec state_local/
-shadow), typically via workingset_refault(); v2 hierarchical
-stats uploaded through the rstat tree are unaffected.
-CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as there is no
-schedule point in the window.
+Could this wording give the impression that subpartitions_cpus and isolated_cpus are only updated through these three helpers? cpuset_handle_hotplug() still 
+clears subpartitions_cpus, and compute_partition_effective_cpumask() and update_prstate() can still update isolated_cpus.
 
-An alternative fix was attempted: move get_cpu()/put_cpu() into
-the helper and preempt_disable() before the CSS_DYING check, so
-no quiescent state can be reported between check and update.
-This closes the race but regresses the fast path.
+Maybe we can clarify that this refers to updates related to partition CPU allocation and reclamation, or use some other wording?
+>  /*
+>   * Exclusive CPUs distributed out to local or remote sub-partitions of
+> @@ -1147,17 +1147,6 @@ void cpuset_update_tasks_cpumask(struct cpuset *cs, struct cpumask *new_cpus)
+>  	css_task_iter_end(&it);
+>  }
+>  
+> -/*
+> - * Commands for update_parent_effective_cpumask
+> - */
+> -enum partition_cmd {
+> -	partcmd_enable,		/* Enable partition root	  */
+> -	partcmd_enablei,	/* Enable isolated partition root */
+> -	partcmd_disable,	/* Disable partition root	  */
+> -	partcmd_update,		/* Update parent's effective_cpus */
+> -	partcmd_invalidate,	/* Make partition invalid	  */
+> -};
+> -
+>  static void update_sibling_cpumasks(struct cpuset *parent, struct cpuset *cs,
+>  				    struct tmpmasks *tmp);
+>  
+> @@ -1620,7 +1609,7 @@ static int compute_trialcs_excpus(struct cpuset *trialcs, struct cpuset *cs)
+>   * This has the side effect of invalidating valid child partition roots,
+>   * if necessary. Since it is called from either cpuset_hotplug_update_tasks()
+>   * or update_cpumasks_hier() where parent and children are modified
+> - * successively, we don't need to call update_parent_effective_cpumask()
+> + * successively, we don't need to call local_partition_update()
+>   * and the child's effective_cpus will be updated in later iterations.
+>   */
+>  static void compute_partition_effective_cpumask(struct cpuset *cs,
+> @@ -2179,319 +2168,6 @@ static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>  	return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
+>  }
+>  
+> -/**
+> - * update_parent_effective_cpumask - update effective_cpus mask of parent cpuset
+> - * @cs:      The cpuset that requests change in partition root state
+> - * @cmd:     Partition root state change command
+> - * @newmask: Optional new effective xcpus for partcmd_update
+> - * @tmp:     Temporary addmask and delmask
+> - * Return:   0 or a partition root state error code
+> - *
+> - * For partcmd_enable*, the cpuset is being transformed from a non-partition
+> - * root to a partition root. The effective_xcpus (cpus_allowed if
+> - * effective_xcpus not set) mask of the given cpuset will be taken away from
+> - * parent's effective_cpus. The function will return 0 if all the CPUs listed
+> - * in effective_xcpus can be granted or an error code will be returned.
+> - *
+> - * For partcmd_disable, the cpuset is being transformed from a partition
+> - * root back to a non-partition root. Any CPUs in effective_xcpus will be
+> - * given back to parent's effective_cpus. 0 will always be returned.
+> - *
+> - * For partcmd_update, if the optional newmask is specified, the cpu list is
+> - * to be changed from effective_xcpus to newmask. Otherwise, effective_xcpus
+> - * will be computed and a valid partition will be invalidated if it is the new
+> - * cpumask is empty. The cpuset should either be a valid or invalid partition
+> - * root. The partition root state may change from valid to invalid or vice
+> - * versa.
+> - *
+> - * For partcmd_invalidate, the current partition will be made invalid.
+> - *
+> - * The partcmd_enable* and partcmd_disable commands are used by
+> - * update_prstate(). An error code may be returned and the caller will check
+> - * for error.
+> - *
+> - * The partcmd_update command is used by update_cpumasks_hier() with newmask
+> - * NULL and update_cpumask() with newmask set. The partcmd_invalidate is used
+> - * by update_cpumask() with NULL newmask. In both cases, the callers won't
+> - * check for error and so partition_root_state and prs_err will be updated
+> - * directly.
+> - */
+> -static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+> -							  struct cpumask *newmask,
+> -							  struct tmpmasks *tmp)
+> -{
+> -	struct cpuset *parent = parent_cs(cs);
+> -	int adding;	/* Adding cpus to parent's effective_cpus	*/
+> -	int deleting;	/* Deleting cpus from parent's effective_cpus	*/
+> -	int old_prs, new_prs;
+> -	int part_error = PERR_NONE;	/* Partition error? */
+> -	int parent_prs = parent->partition_root_state;
+> -	bool nocpu;
+> -
+> -	lockdep_assert_cpuset_lock_held();
+> -	WARN_ON_ONCE(is_remote_partition(cs));	/* For local partition only */
+> -
+> -	/*
+> -	 * new_prs will only be changed for the partcmd_update and
+> -	 * partcmd_invalidate commands.
+> -	 */
+> -	adding = deleting = false;
+> -	old_prs = new_prs = cs->partition_root_state;
+> -
+> -	if (cmd == partcmd_invalidate) {
+> -		if (is_partition_invalid(cs))
+> -			return 0;
+> -
+> -		/*
+> -		 * Make the current partition invalid.
+> -		 */
+> -		if (is_partition_valid(parent))
+> -			adding = cpumask_and(tmp->addmask,
+> -					     cs->effective_xcpus,
+> -					     parent->effective_xcpus);
+> -		if (old_prs > 0)
+> -			new_prs = -old_prs;
+> -
+> -		goto write_error;
+> -	}
+> -
+> -	/*
+> -	 * The parent must be a partition root.
+> -	 * The new cpumask, if present, or the current cpus_allowed must
+> -	 * not be empty.
+> -	 */
+> -	if (!is_partition_valid(parent)) {
+> -		return is_partition_invalid(parent)
+> -		       ? PERR_INVPARENT : PERR_NOTPART;
+> -	}
+> -	if (!newmask && xcpus_empty(cs))
+> -		return PERR_CPUSEMPTY;
+> -
+> -	/*
+> -	 * Except for partcmd_disable and non-NULL newmask, use delmask
+> -	 * to compute the current effective xcpus value and use it for
+> -	 * tasks_nocpu_error check.
+> -	 */
+> -	if ((cmd != partcmd_disable) && !newmask) {
+> -		compute_excpus(cs, tmp->delmask);
+> -		nocpu = tasks_nocpu_error(parent, cs, tmp->delmask);
+> -	}
+> -
+> -	if (newmask) {
+> -		/*
+> -		 * Empty cpumask is not allowed
+> -		 */
+> -		if (cpumask_empty(newmask)) {
+> -			part_error = PERR_CPUSEMPTY;
+> -			goto write_error;
+> -		}
+> -		if ((parent_prs == PRS_ISOLATED) && (old_prs == -PRS_ROOT)) {
+> -			part_error = PERR_ISOPARENT;
+> -			goto write_error;
+> -		}
+> -
+> -		/*
+> -		 * partcmd_update with newmask:
+> -		 *
+> -		 * Compute add/delete mask to/from effective_cpus
+> -		 *
+> -		 * For valid partition:
+> -		 *   addmask = effective_xcpus & ~newmask
+> -		 *			      & parent->effective_xcpus
+> -		 *   delmask = newmask & ~effective_xcpus
+> -		 *		       & parent->effective_xcpus
+> -		 *
+> -		 * For invalid partition:
+> -		 *   delmask = newmask & parent->effective_xcpus
+> -		 *   The partition may become valid soon.
+> -		 *
+> -		 * Note that the no-cpu check is not repeated here:
+> -		 * validate_partition() has already evaluated
+> -		 * tasks_nocpu_error() with this very mask, and a failing
+> -		 * write is routed to partcmd_invalidate instead.
+> -		 */
+> -		if (is_partition_invalid(cs)) {
+> -			adding = false;
+> -			deleting = cpumask_and(tmp->delmask,
+> -					newmask, parent->effective_xcpus);
+> -		} else {
+> -			cpumask_andnot(tmp->addmask, cs->effective_xcpus, newmask);
+> -			adding = cpumask_and(tmp->addmask, tmp->addmask,
+> -					     parent->effective_xcpus);
+> -
+> -			cpumask_andnot(tmp->delmask, newmask, cs->effective_xcpus);
+> -			deleting = cpumask_and(tmp->delmask, tmp->delmask,
+> -					       parent->effective_xcpus);
+> -		}
+> -
+> -		/*
+> -		 * The new CPUs to be removed from parent's effective CPUs
+> -		 * must be present.
+> -		 */
+> -		if (deleting) {
+> -			cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
+> -			WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
+> -		}
+> -	} else {
+> -		/*
+> -		 * partcmd_update w/o newmask
+> -		 *
+> -		 * delmask = newly computed effective xcpus value
+> -		 *
+> -		 * This can be called from:
+> -		 * 1) update_cpumasks_hier()
+> -		 * 2) cpuset_hotplug_update_tasks()
+> -		 *
+> -		 * Check to see if it can be transitioned from valid to
+> -		 * invalid partition or vice versa.
+> -		 *
+> -		 * A partition error happens when parent has tasks and all
+> -		 * its effective CPUs will have to be distributed out.
+> -		 */
+> -		nocpu |= cpumask_empty(tmp->delmask);
+> -		if (nocpu) {
+> -			part_error = PERR_NOCPUS;
+> -			if (is_partition_valid(cs))
+> -				adding = cpumask_and(tmp->addmask,
+> -						     cs->effective_xcpus,
+> -						     parent->effective_xcpus);
+> -		} else if ((parent_prs == PRS_ISOLATED) &&
+> -			   ((old_prs == PRS_ROOT) || (old_prs == -PRS_ROOT))) {
+> -			/* Parent partition state changed to PRS_ISOLATED */
+> -			part_error = PERR_ISOPARENT;
+> -			if (old_prs == PRS_ROOT) {
+> -				cpumask_copy(tmp->addmask, cs->effective_xcpus);
+> -				adding = true;
+> -			}
+> -		} else if (is_partition_valid(cs) &&
+> -			   !cpumask_equal(tmp->delmask, cs->effective_xcpus)) {
+> -			/*
+> -			 * If there is an expansion of parent's effective_xcpus,
+> -			 * we may take more xcpus from parent. The parent's
+> -			 * effective_cpus should still have active CPUs or nocpu
+> -			 * should have been set. We also need to do a
+> -			 * housekeeping check for an isolated child with root
+> -			 * parent to make sure that it won't exhaust all the
+> -			 * active housekeeping CPUs.
+> -			 */
+> -			cpumask_andnot(tmp->addmask, cs->effective_xcpus, tmp->delmask);
+> -			if ((parent_prs == PRS_ROOT) && (old_prs == PRS_ISOLATED)) {
+> -				part_error = prstate_housekeeping_conflict(old_prs, parent_prs,
+> -								tmp->delmask, tmp->addmask);
+> -				if (part_error)
+> -					adding = cpumask_and(tmp->addmask, cs->effective_xcpus,
+> -							     tmp->delmask);
+> -			}
+> -			if (!part_error)
+> -				deleting = cpumask_andnot(tmp->delmask, tmp->delmask,
+> -							  cs->effective_xcpus);
+> -		} else if (is_partition_invalid(cs)) {
+> -			struct cgroup_subsys_state *css;
+> -			struct cpuset *child;
+> -			bool exclusive = true;
+> -
+> -			/*
+> -			 * Convert invalid partition to valid has to pass the
+> -			 * cpu exclusivity test when cpuset.cpus.exclusive is
+> -			 * empty as well as the housekeeping check.
+> -			 */
+> -			part_error = prstate_housekeeping_conflict(cs->partition_root_state,
+> -							parent_prs, tmp->delmask, NULL);
+> -			if (part_error)
+> -				goto write_error;
+> -
+> -			if (cpumask_empty(cs->exclusive_cpus)) {
+> -				rcu_read_lock();
+> -				cpuset_for_each_child(child, css, parent) {
+> -					if (child == cs)
+> -						continue;
+> -					if (!cpusets_are_exclusive(cs, child)) {
+> -						exclusive = false;
+> -						break;
+> -					}
+> -				}
+> -				rcu_read_unlock();
+> -			}
+> -			if (exclusive)
+> -				deleting = !cpumask_empty(tmp->delmask);
+> -			else
+> -				part_error = PERR_NOTEXCL;
+> -		}
+> -	}
+> -
+> -write_error:
+> -	if (part_error)
+> -		WRITE_ONCE(cs->prs_err, part_error);
+> -
+> -	if (cmd == partcmd_update) {
+> -		/*
+> -		 * Check for possible transition between valid and invalid
+> -		 * partition root.
+> -		 */
+> -		switch (cs->partition_root_state) {
+> -		case PRS_ROOT:
+> -		case PRS_ISOLATED:
+> -			if (part_error)
+> -				new_prs = -old_prs;
+> -			break;
+> -		case PRS_INVALID_ROOT:
+> -		case PRS_INVALID_ISOLATED:
+> -			if (!part_error)
+> -				new_prs = -old_prs;
+> -			break;
+> -		}
+> -	}
+> -
+> -	if (!adding && !deleting && (new_prs == old_prs))
+> -		return 0;
+> -
+> -	/*
+> -	 * Change the parent's effective_cpus & effective_xcpus (top cpuset
+> -	 * only).
+> -	 *
+> -	 * Newly added CPUs will be removed from effective_cpus and
+> -	 * newly deleted ones will be added back to effective_cpus.
+> -	 */
+> -	if (old_prs < 0 && new_prs > 0) {
+> -		/*
+> -		 * An invalid partition becomes valid again, its effective_xcpus
+> -		 * was cleared or recomputed when it was invalidated.
+> -		 */
+> -		partition_enable(cs, parent, new_prs, tmp->delmask);
+> -	} else {
+> -		spin_lock_irq(&callback_lock);
+> -		if (old_prs != new_prs)
+> -			cs->partition_root_state = new_prs;
+> -
+> -		/*
+> -		 * Adding to parent's effective_cpus means deletion CPUs from cs
+> -		 * and vice versa.
+> -		 */
+> -		if (adding)
+> -			partition_xcpus_del(old_prs, parent, tmp->addmask);
+> -		if (deleting)
+> -			partition_xcpus_add(new_prs, parent, tmp->delmask);
+> -
+> -		spin_unlock_irq(&callback_lock);
+> -	}
+> -
+> -	if (adding || deleting) {
+> -		cpuset_update_tasks_cpumask(parent, tmp->addmask);
+> -		update_sibling_cpumasks(parent, cs, tmp);
+> -	}
+> -
+> -	/*
+> -	 * For partcmd_update without newmask, it is being called from
+> -	 * cpuset_handle_hotplug(). Update the load balance flag and
+> -	 * scheduling domain accordingly.
+> -	 */
+> -	if ((cmd == partcmd_update) && !newmask)
+> -		update_partition_sd_lb(cs, old_prs);
+> -
+> -	notify_partition_change(cs, old_prs);
+> -	return 0;
+> -}
+> -
+>  /*
+>   * update_cpumasks_hier - Update effective cpumasks and tasks in the subtree
+>   * @cs:  the cpuset to consider
+> @@ -2554,7 +2230,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>  		/*
+>  		 * A partition with no effective_cpus is allowed as long as
+>  		 * there is no task associated with it. Call
+> -		 * update_parent_effective_cpumask() to check it.
+> +		 * local_partition_update() to check it.
+>  		 */
+>  		if (is_partition_valid(cp) && cpumask_empty(tmp->new_cpus)) {
+>  			update_parent = true;
+> @@ -2578,7 +2254,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>  
+>  update_parent_effective:
+>  		/*
+> -		 * update_parent_effective_cpumask() should have been called
+> +		 * local_partition_update() should have been called
+>  		 * for cs already in update_cpumask(). We should also call
+>  		 * cpuset_update_tasks_cpumask() again for tasks in the parent
+>  		 * cpuset if the parent's effective_cpus changes.
+Should this be __local_partition_update() instead? but that doesn't seem quite right either, since after the rework,partition_cpus_change() can 
+also call partition_disable() when handling an explicit CPU mask change.
 
-Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with
-PREEMPT_DYNAMIC + PREEMPT_RCU, CONFIG_MEMCG_V1=y, classic LRU
-(lru_gen=0) and preempt=full.  Correctness used a deterministic
-A/B race test: a debug patch widens the check->update window of
-workingset_refault() updates and counts increments that land
-after reparenting (debugfs "stranded").  The optimized kernel
-stranded 50/50 rounds (positive control); the preempt_disable
-fix stranded 0/50, confirming it fixes the race.  Performance
-used an anon churn benchmark (madvise(MADV_DONTNEED) + refault
-loop in a memcg, pages/s median of 7 runs), with an A/B/A boot
-order to cancel drift.  The fix measured ~1.2% slower than the
-optimized kernel and ~0.5% slower than this revert (1172714 vs
-1178173 pages/s).
+Maybe it's better to just describe what has already been done, e.g.:
+/*
+ * For an explicit CPU mask change, the partition update for cs
+ * has already been handled by partition_cpus_change().
+ * We should also call cpuset_update_tasks_cpumask() again for
+ * tasks in the parent cpuset if the parent's effective_cpus changes.
+ */
+or something along those lines.
 
-The unconditional rcu_read_lock() restored here is only a
-nesting count under PREEMPT_RCU, so reverting fixes the race at
-lower cost than the preempt_disable fix and avoids its
-overhead.  Revert the optimization.
-
-Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
-Cc: stable@vger.kernel.org
-Reported-by: Muchun Song <muchun.song@linux.dev>
-Link: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
----
- mm/memcontrol.c | 14 --------------
- 1 file changed, 14 deletions(-)
-
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 5b607a0269d9..6c5c7ef3f3d2 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -890,17 +890,6 @@ static long memcg_state_val_in_pages(int idx, long val)
- static inline struct mem_cgroup *
- get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
- {
--	/*
--	 * Fast path: the caller holds a reference to @memcg, so reading
--	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
--	 * is only needed to walk up to a non-dying ancestor, which
--	 * happens only while a memcg is actually being offlined.
--	 */
--	if (!memcg_is_dying(memcg)) {
--		*rcu_locked = false;
--		return memcg;
--	}
--
- 	rcu_read_lock();
- 	*rcu_locked = true;
- 
-@@ -912,9 +901,6 @@ get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
- 
- static inline void get_non_dying_memcg_end(bool rcu_locked)
- {
--	if (!rcu_locked)
--		return;
--
- 	rcu_read_unlock();
- }
- 
--- 
-2.43.0
-
+Thanks,
+Guopeng
