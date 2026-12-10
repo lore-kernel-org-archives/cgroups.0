@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908740;
-	b=tPg8wfttO0qLgh7aW59z9NG98IllrYm48YW1is/wvBG6wuNNBC9Vnmxl/e1x0r4L7Fgv
-	 aT4Z4nF41O0gYZpXzIWCLbXOPoRygq6/PBnjOu3aLb3aAcX8H2SEf79siqHOU2bQuz6mn
-	 vi9f+aIxnqKAPRzSXnxEyGwjZiZDIkbefbCJG7MxdovOK3wLvMBz5CtrbsDMTb7CqXGrE
-	 SHlxZmvOVhEPNxo0IB4oE71ImtfMggs7hsGU2IOnDl6rm21gAlRI6/Qf+v/j84yxh6Gtd
-	 InrqcePRKLG42ovfZGhbuFPCNRszT2PxE7+ySiz/5IBqwJcSlGVgE1T6gKZbDF+5kFg==
+	t=1796908755;
+	b=FOUmMWbzkq2R0X8r4E8HivTK9GlJnGD71h7PpF6DzF+vCFXssD4ahcdm7Z4u00gTnD1y
+	 7jJ2zwTpNkqRfBN+Gnrpj3+fy+1QmUBnqjJG9pWXfuRM+KKMHjy3l2iT2EiSGf5KVtQWo
+	 Amff1mnRte5+HMCiysJm72xOQufi0H9CUrRiGHq49NI6kaBFwmjTxsBMAer/tNAAz/ItG
+	 VxWXl4GanCMy2/GoFdOIevMx5xb/hGLOUV0YqOvbQnw8W7DC+me8D/HN4uBJ6+SS6aw0u
+	 EOF9D628uA/mApgZMOlVIPYtxUDt1m+lMaOmrNxKGgFSb7IcDa+r0dO648NCsBg+PfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908740;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:References:Content-Type:Date:
-	 Content-Transfer-Encoding:In-Reply-To:Subject:Cc:From:Mime-Version:
-	 X-Mailer:X-Original-From:To:X-Lms-Return-Path;
-	bh=2LFSmf7CroO5BoaZmLLLtlp+xHdf/yEBaO0OgNOhJg0=;
-	b=ro/+sVOg2b4MduN9ILRh7iFWWCeHv8YfdL7Lr73psRG2CYed2WP2NeKxyEZc9LPTNHYz
-	 5UVKpKRCyrXqWR2inP5wo5x8wKF6AgJB5VzvtnORvVS19hnbtzfyW/lHOo3o/fij3iURZ
-	 qSipfq2hfFgidHf4OddPbjHSOEKbgKk/eE7vIG/kglR2MYVj4eAwCi8BffcJXHarNMgUF
-	 sAWJqyRovQJ3ZR0BCd6cs8AnSoYXWdBi/DumKCl/jAxHH2GoSJYKrCIw+gUsFrYbmD8N5
-	 QmVSYI6hEOTbPZxjm2f2eHm286bJVi5QxEOsNOqpF/1BkADqIyZQmfybHZFLOQcmf3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908755;
+	h=DMARC-Filter:DKIM-Signature:To:From:X-Lms-Return-Path:Message-Id:
+	 In-Reply-To:Content-Transfer-Encoding:X-Mailer:Subject:Mime-Version:
+	 References:X-Original-From:Cc:Date:Content-Type;
+	bh=iESCLBItDBRNXgWDYhJMBZmtNRUDPx85PvnssD+Tl/o=;
+	b=ELGUfYdwkUlqBBoSmTqz69a5v8Uqzh59PF5rNLQhCGWcgh5fYvyEOwDpYcu802fXV7xF
+	 9CfL3ZXpxSZDVME7J24HeYxNWReGiupDxHZrkByRdFwhxrzOZXEfu/5MCLZZgFLxL4KCV
+	 D4DHHSP5SE5BFC/WhkVbmmCJEuX86mhN6ZperfgunwqlL03ZCFzfUisJ+aE+ImxVRlZAS
+	 40Q3wa3LdC6o7889Jot3wI8LewOA3XK7eBk1vVTBApkj/eNDdrxNZLeGRMD4KpNF/nyf9
+	 CcUtiiiaMWv4g3EwG2DPMTw268uqRI7OgqHpW9Ty235kjDbLs2V4OhT0OEMiREK803w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=brNj3Dzf;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=V667druD;
+	arc=none smtp.remote-ip=209.127.231.114
+Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F35606A69A
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 13:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3F35606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C340A606A32D
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 13:19:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C340A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=brNj3Dzf
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=V667druD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796908735; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796908750; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=2LFSmf7CroO5BoaZmLLLtlp+xHdf/yEBaO0OgNOhJg0=;
- b=brNj3DzfIjhnbnP/u51qPSI0q0sOhyOib6ofkq63BTaHHqrnWLW55Fh2RzBt78QwLJdawz
- OgFFqI98ZLPG85LiGHbKKm1n1HEwzaSM6qBE9tAt3mxvUNV20wiMF91b8vJG390i3YvXmB
- 6044djkCbTSTw3TyhsU2VqW/hgUz8NRCOhcjw7VCMcd2Wi0udMYl3PBsZUEk1teoyrbqkh
- FIL6mhi4nNIORBQOwTzd7HNE5eQvEg1miDi4p8nlnAqn5p3ZU6Nd3fw0pr2tKCwFLUg6BA
- jc91KJi2mlisJa4H4mlIzrtdXgeEaE8f+BQsqUV7uWc2fAtneeO1NYXfN4yQIw==
-Message-Id: <ade3533adc21df6770b8c0c3ef7c17c2160ac121.1796907506.git.changfengnan@bytedance.com>
-References: <cover.1796907506.git.changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 13:18:15 +0000
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <cover.1796907506.git.changfengnan@bytedance.com>
-Subject: [PATCH v2 1/4] blk-cgroup: skip bio association until a non-root blkcg is created
-Cc: "Josef Bacik" <josef@toxicpanda.com>, "Yu Kuai" <yukuai@fygo.io>, 
-	"Christoph Hellwig" <hch@lst.de>, 
-	"Christian Brauner" <brauner@kernel.org>, 
-	"Nilay Shroff" <nilay@linux.ibm.com>, 
-	"Paul E. McKenney" <paulmck@kernel.org>, <linux-block@vger.kernel.org>, 
-	<cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	"Fengnan Chang" <changfengnan@bytedance.com>
+ bh=iESCLBItDBRNXgWDYhJMBZmtNRUDPx85PvnssD+Tl/o=;
+ b=V667druD3U4V42uvZwKZc2wOJl/7oOHwTDzh3Sf9xfENRDg4rYUgmVxd1Sff8cXM3qRf3F
+ jlzypsBURTp3IdEwQQZX5YRz+olA4DOW3mQGgXhdrapPkpnZXqqwjM5Z8M9Yvqav/pc8x5
+ ZL5eeQVlzWFAHgh5031KG5GoBMuXRxabFEEX9i8u6fX06GKJDMis40C2NdCOZCvvKodXWL
+ we3Kg69o4Hy7GXaGgvms49232KPMJP8W+X+ZyJ0HR+VRI2eaNW2nWxUJqZyPIkXpfisAlo
+ wBkzXdJhgY6MMbXwEpT3JlJLvzOc/4MX4C+5jERm/gipAPNxvyrrMC8W9XM7PA==
+To: "Tejun Heo" <tj@kernel.org>, "Jens Axboe" <axboe@kernel.dk>
 From: "Fengnan Chang" <changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b1aa6cc+377e63+vger.kernel.org+changfengnan@bytedance.com>
+Message-Id: <e70bee24534d3ee5a0ae4b19db72e8cf8ba03ea5.1796907506.git.changfengnan@bytedance.com>
+In-Reply-To: <cover.1796907506.git.changfengnan@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.39.5
+Subject: [PATCH v2 2/4] blk-cgroup: unify bio blkg lookup into a single RCU path
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -67,304 +60,260 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5
+References: <cover.1796907506.git.changfengnan@bytedance.com>
 X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-To: "Tejun Heo" <tj@kernel.org>, "Jens Axboe" <axboe@kernel.dk>
-X-Lms-Return-Path: <lba+26b1aa6bd+1880d4+vger.kernel.org+changfengnan@bytedance.com>
+Cc: "Josef Bacik" <josef@toxicpanda.com>, "Yu Kuai" <yukuai@fygo.io>, 
+	"Christoph Hellwig" <hch@lst.de>, 
+	"Christian Brauner" <brauner@kernel.org>, 
+	"Nilay Shroff" <nilay@linux.ibm.com>, 
+	"Paul E. McKenney" <paulmck@kernel.org>, <linux-block@vger.kernel.org>, 
+	<cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	"Fengnan Chang" <changfengnan@bytedance.com>
+Date: Thu, 10 Dec 2026 13:18:16 +0000
+Content-Type: text/plain; charset=UTF-8
 
-When CONFIG_BLK_CGROUP=y is enabled, every bio associates with a blkg on
-initialization and drops that reference on completion even when the root
-blkcg is the only block cgroup on the system.
+In bio_associate_blkg(), looking up an existing blkg for a fresh bio
+currently takes a temporary css_tryget_online() / css_put() pair and
+enters multiple RCU read sections across bio_associate_blkg(),
+bio_associate_blkg_from_css(), blkg_tryget_closest(), and blkg_tryget()
+(or blkg_get() for root).  With PREEMPT_RCU, where rcu_read_lock() and
+rcu_read_unlock() are out-of-line calls, that is a noticeable share of
+the per-bio cost.
 
-Gate bio blkg association behind a file-local one-way static key
-blkcg_active_key that starts disabled and is enabled permanently in
-blkcg_css_online() before online_css() exposes the first non-root blkcg.
-Until then, bio->bi_blkg remains NULL and consumers whose NULL behavior
-differs from root treat NULL as the queue's root_blkg (or &blkcg_root /
-blkcg_root_css).  Consumers that already treat NULL identically to root
-(blk-iocost, blk-iolatency, bfq_bio_bfqg()) need no changes;
-blk_cgroup_mergeable() compares bi_blkg pointers directly, so bios
-issued on opposite sides of the one-time key enable simply do not merge
-with each other, which is harmless.  Bio release paths (bio_endio(),
-bio_uninit()) continue checking bio->bi_blkg directly so references are
-only put when acquired.  In bio_clone_blkg_association(), once the key
-is enabled, cloning from a non-passthrough source bio with a bdev and
-NULL bi_blkg (allocated before the switch) now associates the clone with
-the root blkg via bio_blkcg_css(src) instead of leaving it unchanged,
-consistent with NULL standing for root.
+Restructure blkg_tryget_closest() in place to take a non-NULL struct
+blkcg * and handle both root and non-root lookups under the caller's
+single rcu_read_lock() using percpu_ref_tryget_live_rcu(), moving
+q->queue_lock acquisition into blkg_lookup_create() (whose sole caller
+is blkg_tryget_closest()) and removing blkg_lookup_tryget().  Mark
+blkg_tryget_closest() __always_inline and blkg_lookup_create() noinline
+so the lookup fast path stays inline in bio_associate_blkg() while
+keeping creation and queue_lock handling out of line.  Using
+percpu_ref_tryget_live_rcu() instead of blkg_tryget() / blkg_get() also
+skips a dying blkg in favor of its parent and avoids dereferencing a
+NULL root_blkg during teardown.  Both bio_associate_blkg() and
+bio_associate_blkg_from_css() share this single path.  RCU keeps css
+alive during lookup and creation (blkg_alloc() still enforces
+css_tryget_online()), and once referenced the blkg itself pins the css,
+so bio_associate_blkg() no longer needs a temporary css reference.  For
+a dying non-root css in bio_associate_blkg(), fall back to &blkcg_root
+as before while leaving bio_associate_blkg_from_css() free to look up
+dying writeback cgroups.
 
 Single-CPU t/io_uring 4K random reads pinned to one CPU on NVMe SSDs,
-PREEMPT_RCU, root-only boot (cgroup_no_v1=blkio, num_cgroups == 1,
-blkcg_active_key disabled), against v7.4-rc4:
+PREEMPT_RCU, active cgroups (blkcg_active_key enabled), IOPS and
+instructions/IO against v7.4-rc4:
 
-  raw bdev, polled   +4.7%  (2.748M -> 2.875M IOPS, -226 insn/IO)
-  raw bdev, IRQ      +3.9%  (1.613M -> 1.676M IOPS, -189 insn/IO)
-  ext4, polled       +2.5%  (2.083M -> 2.135M IOPS, -186 insn/IO)
-  xfs, polled        +2.5%  (1.975M -> 2.024M IOPS, -196 insn/IO)
+                    non-root cgroup               root cgroup
+                     cgroup v1     cgroup v2       cgroup v1    cgroup v2
+  raw bdev, polled  +5.7% (-199)  +3.9% (-186)    +1.3% (-75)  +0.6% (-68)
+  raw bdev, IRQ     +3.6% (-172)  +3.6% (-170)    +1.2% (-79)  +1.3% (-71)
+  ext4, polled      +4.6% (-195)  +4.4% (-187)    +1.4% (-68)  +1.0% (-74)
+  xfs, polled       +2.9% (-186)  +2.3% (-176)    +0.5% (-72)  -0.3% (-66)
 
-Profile of the raw bdev polled root-only case, self % of cycles on the
-test CPU, v7.4-rc4 -> patch 1 (one perf record run each, "-" is not in
-the profile; BLK_CGROUP=n shown for reference):
+(Measured directly against patch 1 on cgroup v2, that is +3.2% to +7.3%
+and 176-210 fewer insn/IO in a non-root cgroup.)
 
-                                 v7.4-rc4 -> patch 1   BLK_CGROUP=n
-  __rcu_read_unlock                  1.65 -> 0.55          0.57
-  __rcu_read_lock                    0.78 -> 0.28          0.27
-  bio_associate_blkg_from_css        0.85 ->    -             -
-  bio_associate_blkg                 0.57 -> 0.12             -
-  blk_cgroup_bio_start               0.52 -> 0.16             -
-  bio_endio                          1.01 -> 0.89          0.89
-  bio_uninit                         0.37 -> 0.33          0.25
+Profile of the raw bdev polled case, self % of cycles on the test CPU,
+v7.4-rc4 -> patch 2 (one perf record run each, "-" is not in the
+profile):
 
-With non-root cgroups already active (cgroup v2), this patch alone is
--2.8% to +0.3% (+5 to +34 insn/IO in a non-root cgroup) against
-v7.4-rc4; patch 2 recovers this and turns it into a net gain.
+                                       non-root cgroup
+                                  cgroup v1        cgroup v2
+  __rcu_read_unlock              2.77 -> 1.46     2.48 -> 1.24
+  __rcu_read_lock                1.27 -> 0.68     1.32 -> 0.59
+  bio_associate_blkg             1.02 -> 0.89     1.04 -> 0.92
+  bio_associate_blkg_from_css    1.06 ->    -     1.11 ->    -
 
-Link: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@bytedance.com
-Suggested-by: Tejun Heo <tj@kernel.org>
+                                         root cgroup
+                                  cgroup v1        cgroup v2
+  __rcu_read_unlock              1.54 -> 1.22     1.61 -> 1.30
+  __rcu_read_lock                0.70 -> 0.71     0.82 -> 0.61
+  bio_associate_blkg             0.62 -> 0.76     0.69 -> 0.73
+  bio_associate_blkg_from_css    0.80 ->    -     0.72 ->    -
+
 Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
 ---
- block/bfq-cgroup.c          |  2 +-
- block/blk-cgroup-fc-appid.c |  6 ++--
- block/blk-cgroup.c          | 59 +++++++++++++++++++++++++++----------
- block/blk-cgroup.h          |  6 ++++
- block/blk-ioprio.c          |  4 ++-
- block/blk-throttle.c        |  2 +-
- block/blk-throttle.h        |  2 +-
- 7 files changed, 59 insertions(+), 22 deletions(-)
+ block/blk-cgroup.c | 106 ++++++++++++++++++---------------------------
+ 1 file changed, 41 insertions(+), 65 deletions(-)
 
-diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
-index ef9d63e8542ed..6039c6394689b 100644
---- a/block/bfq-cgroup.c
-+++ b/block/bfq-cgroup.c
-@@ -363,7 +363,7 @@ void bfqg_and_blkg_put(struct bfq_group *bfqg)
- 
- void bfqg_stats_update_legacy_io(struct request_queue *q, struct request *rq)
- {
--	struct bfq_group *bfqg = blkg_to_bfqg(rq->bio->bi_blkg);
-+	struct bfq_group *bfqg = blkg_to_bfqg(rq->bio->bi_blkg ?: q->root_blkg);
- 
- 	if (!bfqg)
- 		return;
-diff --git a/block/blk-cgroup-fc-appid.c b/block/blk-cgroup-fc-appid.c
-index 3ec21333f393b..e9546919bc99e 100644
---- a/block/blk-cgroup-fc-appid.c
-+++ b/block/blk-cgroup-fc-appid.c
-@@ -50,8 +50,10 @@ EXPORT_SYMBOL_GPL(blkcg_set_fc_appid);
-  */
- char *blkcg_get_fc_appid(struct bio *bio)
- {
--	if (!bio->bi_blkg || bio->bi_blkg->blkcg->fc_app_id[0] == '\0')
-+	struct cgroup_subsys_state *css = bio_blkcg_css(bio);
-+
-+	if (!css || css_to_blkcg(css)->fc_app_id[0] == '\0')
- 		return NULL;
--	return bio->bi_blkg->blkcg->fc_app_id;
-+	return css_to_blkcg(css)->fc_app_id;
- }
- EXPORT_SYMBOL_GPL(blkcg_get_fc_appid);
 diff --git a/block/blk-cgroup.c b/block/blk-cgroup.c
-index 5b7a32293dc6a..d5456eb9517ff 100644
+index d5456eb9517ff..b588415779499 100644
 --- a/block/blk-cgroup.c
 +++ b/block/blk-cgroup.c
-@@ -56,6 +56,9 @@ EXPORT_SYMBOL_GPL(blkcg_root_css);
- /* number of blkcgs with a non-zero congestion_count */
- atomic_t blkcg_nr_congested __read_mostly = ATOMIC_INIT(0);
- 
-+/* enabled when the first non-root blkcg comes online; never disabled */
-+static DEFINE_STATIC_KEY_FALSE(blkcg_active_key);
-+
- static struct blkcg_policy *blkcg_policy[BLKCG_MAX_POLS];
- 
- static LIST_HEAD(all_blkcgs);		/* protected by blkcg_pol_mutex */
-@@ -249,7 +252,7 @@ void blkcg_punt_bio_submit(struct bio *bio)
- {
- 	struct blkcg_gq *blkg = bio->bi_blkg;
- 
--	if (blkg->parent) {
-+	if (blkg && blkg->parent) {
- 		/*
- 		 * Once it is on the list, a run which is under way can submit
- 		 * @bio, and its reference goes when it completes.
-@@ -283,15 +286,20 @@ subsys_initcall(blkcg_punt_bio_init);
-  * bio_blkcg_css - return the blkcg CSS associated with a bio
-  * @bio: target bio
-  *
-- * This returns the CSS for the blkcg associated with a bio, or %NULL if not
-- * associated. Callers are expected to either handle %NULL or know association
-- * has been done prior to calling this.
-+ * This returns the CSS for the blkcg associated with a bio, %blkcg_root_css
-+ * for an unassociated non-passthrough bio with a bdev (see blkcg_active_key),
-+ * or %NULL otherwise. Callers are expected to either handle %NULL or know
-+ * association has been done prior to calling this.
+@@ -486,22 +486,23 @@ static struct blkcg_gq *blkg_create(struct blkcg *blkcg, struct gendisk *disk,
+  * Returns the blkg or the closest blkg if blkg_create() fails as it walks
+  * down from root.
   */
- struct cgroup_subsys_state *bio_blkcg_css(struct bio *bio)
+-static struct blkcg_gq *blkg_lookup_create(struct blkcg *blkcg,
+-		struct gendisk *disk)
++static noinline struct blkcg_gq *
++blkg_lookup_create(struct blkcg *blkcg, struct gendisk *disk)
  {
--	if (!bio || !bio->bi_blkg)
-+	if (!bio)
- 		return NULL;
--	return &bio->bi_blkg->blkcg->css;
-+	if (bio->bi_blkg)
-+		return &bio->bi_blkg->blkcg->css;
-+	if (bio->bi_bdev && !blk_op_is_passthrough(bio->bi_opf))
-+		return blkcg_root_css;
-+	return NULL;
- }
- EXPORT_SYMBOL_GPL(bio_blkcg_css);
+ 	struct request_queue *q = disk->queue;
+ 	struct blkcg_gq *blkg;
++	unsigned long flags;
  
-@@ -1474,8 +1482,11 @@ static int blkcg_css_online(struct cgroup_subsys_state *css)
- 	 * don't go offline while cgwbs are still active on them.  Pin the
- 	 * parent so that offline always happens towards the root.
- 	 */
--	if (parent)
-+	if (parent) {
- 		blkcg_pin_online(&parent->css);
-+		if (!static_key_enabled(&blkcg_active_key))
-+			static_branch_enable(&blkcg_active_key);
-+	}
- 	return 0;
+-	rcu_read_lock();
++	lockdep_assert_in_rcu_read_lock();
++
++	spin_lock_irqsave(&q->queue_lock, flags);
+ 	blkg = blkg_lookup(blkcg, q);
+ 	if (blkg) {
+ 		if (blkcg != &blkcg_root &&
+-		    blkg != rcu_dereference(blkcg->blkg_hint))
++		    blkg != rcu_access_pointer(blkcg->blkg_hint))
+ 			rcu_assign_pointer(blkcg->blkg_hint, blkg);
+-		rcu_read_unlock();
+-		return blkg;
++		goto out_unlock;
+ 	}
+-	rcu_read_unlock();
+ 
+ 	/*
+ 	 * Create blkgs walking down from blkcg_root to @blkcg, so that all
+@@ -533,6 +534,8 @@ static struct blkcg_gq *blkg_lookup_create(struct blkcg *blkcg,
+ 			break;
+ 	}
+ 
++out_unlock:
++	spin_unlock_irqrestore(&q->queue_lock, flags);
+ 	return blkg;
  }
  
-@@ -2141,7 +2152,7 @@ static inline struct blkcg_gq *blkg_tryget_closest(struct bio *bio,
+@@ -2098,53 +2101,29 @@ void blkcg_add_delay(struct blkcg_gq *blkg, u64 now, u64 delta)
+ 	atomic64_add(delta, &blkg->delay_nsec);
+ }
+ 
+-static inline struct blkcg_gq *blkg_lookup_tryget(struct blkcg_gq *blkg)
+-{
+-retry:
+-	if (blkg_tryget(blkg))
+-		return blkg;
+-
+-	blkg = blkg->parent;
+-	if (blkg)
+-		goto retry;
+-
+-	return NULL;
+-}
  /**
-  * bio_associate_blkg_from_css - associate a bio with a specified css
+- * blkg_tryget_closest - try and get a blkg ref on the closet blkg
++ * blkg_tryget_closest - try and get a blkg ref on the closest blkg
   * @bio: target bio
 - * @css: target css
-+ * @css: target css (%NULL means the root blkcg)
++ * @blkcg: target blkcg
   *
-  * Associate @bio with the blkg found by combining the css's blkg and the
-  * request_queue of the @bio.  An association failure is handled by walking up
-@@ -2149,14 +2160,18 @@ static inline struct blkcg_gq *blkg_tryget_closest(struct bio *bio,
-  * and q->root_blkg.  This situation only happens when a cgroup is dying and
-  * then the remaining bios will spill to the closest alive blkg.
-  *
-- * A reference will be taken on the blkg and will be released when @bio is
-- * freed.
-+ * Does nothing while blkcg_active_key is disabled (no non-root blkcg has been
-+ * created yet), leaving bio->bi_blkg %NULL to stand for root_blkg.  Once
-+ * active, a reference is taken on the blkg and released when @bio is freed.
+- * As the failure mode here is to walk up the blkg tree, this ensure that the
+- * blkg->parent pointers are always valid.  This returns the blkg that it ended
+- * up taking a reference on or %NULL if no reference was taken.
++ * Look up (or create) the blkg for (@blkcg, @bio) and take a live reference on
++ * it or the closest live ancestor.  Must be called under rcu_read_lock().
++ * Returns the blkg that it ended up taking a reference on or %NULL.
   */
+-static inline struct blkcg_gq *blkg_tryget_closest(struct bio *bio,
+-		struct cgroup_subsys_state *css)
++static __always_inline struct blkcg_gq *
++blkg_tryget_closest(struct bio *bio, struct blkcg *blkcg)
+ {
+ 	struct request_queue *q = bio->bi_bdev->bd_queue;
+-	struct blkcg *blkcg = css_to_blkcg(css);
+ 	struct blkcg_gq *blkg;
+-	unsigned long flags;
+ 
+-	rcu_read_lock();
+ 	blkg = blkg_lookup(blkcg, q);
+-	if (likely(blkg))
+-		blkg = blkg_lookup_tryget(blkg);
+-	rcu_read_unlock();
+-
+-	if (blkg)
+-		return blkg;
+-
+-	/*
+-	 * Fast path failed, we're probably issuing IO in this cgroup the first
+-	 * time, hold lock to create new blkg.
+-	 */
+-	spin_lock_irqsave(&q->queue_lock, flags);
+-	blkg = blkg_lookup_create(blkcg, bio->bi_bdev->bd_disk);
+-	if (blkg)
+-		blkg = blkg_lookup_tryget(blkg);
+-	spin_unlock_irqrestore(&q->queue_lock, flags);
++	if (unlikely(!blkg)) {
++		if (blkcg == &blkcg_root)
++			return NULL;
++		blkg = blkg_lookup_create(blkcg, bio->bi_bdev->bd_disk);
++	}
++	while (blkg && !percpu_ref_tryget_live_rcu(&blkg->refcnt))
++		blkg = blkg->parent;
+ 
+ 	return blkg;
+ }
+@@ -2167,17 +2146,18 @@ static inline struct blkcg_gq *blkg_tryget_closest(struct bio *bio,
  void bio_associate_blkg_from_css(struct bio *bio,
  				 struct cgroup_subsys_state *css)
  {
- 	struct blkcg_gq *old_blkg = bio->bi_blkg;
- 
-+	if (!static_branch_likely(&blkcg_active_key))
-+		return;
-+
- 	if (css && css->parent) {
- 		bio->bi_blkg = blkg_tryget_closest(bio, css);
- 	} else {
-@@ -2183,7 +2198,8 @@ void bio_associate_blkg(struct bio *bio)
- {
- 	struct cgroup_subsys_state *css;
- 
--	if (blk_op_is_passthrough(bio->bi_opf))
-+	if (!static_branch_likely(&blkcg_active_key) ||
-+	    blk_op_is_passthrough(bio->bi_opf))
- 		return;
- 
- 	if (bio->bi_blkg) {
-@@ -2210,8 +2226,14 @@ EXPORT_SYMBOL_GPL(bio_associate_blkg);
-  */
- void bio_clone_blkg_association(struct bio *dst, struct bio *src)
- {
--	if (src->bi_blkg)
--		bio_associate_blkg_from_css(dst, bio_blkcg_css(src));
-+	struct cgroup_subsys_state *css;
-+
-+	if (!static_branch_likely(&blkcg_active_key))
-+		return;
-+
-+	css = bio_blkcg_css(src);
-+	if (css)
-+		bio_associate_blkg_from_css(dst, css);
- }
- EXPORT_SYMBOL_GPL(bio_clone_blkg_association);
- 
-@@ -2226,18 +2248,23 @@ static int blk_cgroup_io_type(struct bio *bio)
- 
- void blk_cgroup_bio_start(struct bio *bio)
- {
--	struct blkcg *blkcg = bio->bi_blkg->blkcg;
--	int rwd = blk_cgroup_io_type(bio), cpu;
+-	struct blkcg_gq *old_blkg = bio->bi_blkg;
++	struct blkcg_gq *old_blkg;
 +	struct blkcg *blkcg;
-+	int rwd, cpu;
- 	struct blkg_iostat_set *bis;
- 	unsigned long flags;
  
--	if (!cgroup_subsys_on_dfl(io_cgrp_subsys))
-+	/* %NULL bi_blkg is root, whose stats come from system-wide IO stats */
-+	if (!bio->bi_blkg || !cgroup_subsys_on_dfl(io_cgrp_subsys))
+ 	if (!static_branch_likely(&blkcg_active_key))
  		return;
  
-+	blkcg = bio->bi_blkg->blkcg;
+-	if (css && css->parent) {
+-		bio->bi_blkg = blkg_tryget_closest(bio, css);
+-	} else {
+-		blkg_get(bdev_get_queue(bio->bi_bdev)->root_blkg);
+-		bio->bi_blkg = bdev_get_queue(bio->bi_bdev)->root_blkg;
+-	}
++	old_blkg = bio->bi_blkg;
++	blkcg = css ? css_to_blkcg(css) : &blkcg_root;
 +
- 	/* Root-level stats are sourced from system-wide IO stats */
- 	if (!cgroup_parent(blkcg->css.cgroup))
++	rcu_read_lock();
++	bio->bi_blkg = blkg_tryget_closest(bio, blkcg);
++	rcu_read_unlock();
+ 
+ 	/* @old_blkg may be the only thing which pins @css */
+ 	if (old_blkg)
+@@ -2190,31 +2170,27 @@ EXPORT_SYMBOL_GPL(bio_associate_blkg_from_css);
+  * @bio: target bio
+  *
+  * Associate @bio with the blkg found from the bio's css and request_queue.
+- * If one is not found, bio_lookup_blkg() creates the blkg.  If a blkg is
++ * If one is not found, blkg_lookup_create() creates the blkg.  If a blkg is
+  * already associated, the css is reused and association redone as the
+  * request_queue may have changed.
+  */
+ void bio_associate_blkg(struct bio *bio)
+ {
+-	struct cgroup_subsys_state *css;
+-
+ 	if (!static_branch_likely(&blkcg_active_key) ||
+ 	    blk_op_is_passthrough(bio->bi_opf))
  		return;
  
-+	rwd = blk_cgroup_io_type(bio);
+-	if (bio->bi_blkg) {
+-		css = bio_blkcg_css(bio);
+-		bio_associate_blkg_from_css(bio, css);
++	if (unlikely(bio->bi_blkg)) {
++		bio_associate_blkg_from_css(bio, bio_blkcg_css(bio));
+ 	} else {
++		struct blkcg *blkcg;
 +
- 	cpu = get_cpu();
- 	bis = per_cpu_ptr(bio->bi_blkg->iostat_cpu, cpu);
- 	flags = u64_stats_update_begin_irqsave(&bis->sync);
-diff --git a/block/blk-cgroup.h b/block/blk-cgroup.h
-index 1fd60cb4157c8..ecd7efc8832b4 100644
---- a/block/blk-cgroup.h
-+++ b/block/blk-cgroup.h
-@@ -459,6 +459,12 @@ static inline void blkcg_clear_delay(struct blkcg_gq *blkg)
- 		blkcg_dec_congestion_count(blkg->blkcg);
+ 		rcu_read_lock();
+-		css = blkcg_css();
+-		if (!css_tryget_online(css))
+-			css = NULL;
++		blkcg = css_to_blkcg(blkcg_css());
++		if (blkcg != &blkcg_root && unlikely(css_is_dying(&blkcg->css)))
++			blkcg = &blkcg_root;
++		bio->bi_blkg = blkg_tryget_closest(bio, blkcg);
+ 		rcu_read_unlock();
+-
+-		bio_associate_blkg_from_css(bio, css);
+-		if (css)
+-			css_put(css);
+ 	}
  }
- 
-+/* %NULL ->bi_blkg stands for the root blkg, see blkcg_active_key */
-+static inline struct blkcg_gq *bio_blkg(struct bio *bio)
-+{
-+	return bio->bi_blkg ?: bdev_get_queue(bio->bi_bdev)->root_blkg;
-+}
-+
- /**
-  * blk_cgroup_mergeable - Determine whether to allow or disallow merges
-  * @rq: request to merge into
-diff --git a/block/blk-ioprio.c b/block/blk-ioprio.c
-index 8fa8bca350629..e054933820379 100644
---- a/block/blk-ioprio.c
-+++ b/block/blk-ioprio.c
-@@ -132,7 +132,9 @@ static struct blkcg_policy ioprio_policy = {
- 
- void blkcg_set_ioprio(struct bio *bio)
- {
--	struct ioprio_blkcg *blkcg = blkcg_to_ioprio_blkcg(bio->bi_blkg->blkcg);
-+	struct ioprio_blkcg *blkcg =
-+		blkcg_to_ioprio_blkcg(bio->bi_blkg ? bio->bi_blkg->blkcg :
-+						     &blkcg_root);
- 	u16 prio;
- 
- 	if (!blkcg || blkcg->prio_policy == POLICY_NO_CHANGE)
-diff --git a/block/blk-throttle.c b/block/blk-throttle.c
-index c5e26551956ac..bfe1d241447bc 100644
---- a/block/blk-throttle.c
-+++ b/block/blk-throttle.c
-@@ -1814,7 +1814,7 @@ static bool tg_within_limit(struct throtl_grp *tg, struct bio *bio, bool rw)
- bool __blk_throtl_bio(struct bio *bio)
- {
- 	struct request_queue *q = bdev_get_queue(bio->bi_bdev);
--	struct blkcg_gq *blkg = bio->bi_blkg;
-+	struct blkcg_gq *blkg = bio_blkg(bio);
- 	struct throtl_qnode *qn = NULL;
- 	struct throtl_grp *tg = blkg_to_tg(blkg);
- 	struct throtl_service_queue *sq;
-diff --git a/block/blk-throttle.h b/block/blk-throttle.h
-index 1b5775771e078..45f30179fd9c0 100644
---- a/block/blk-throttle.h
-+++ b/block/blk-throttle.h
-@@ -171,7 +171,7 @@ static inline bool blk_should_throtl(struct bio *bio)
- 	if (!blk_throtl_activated(bio->bi_bdev->bd_queue))
- 		return false;
- 
--	tg = blkg_to_tg(bio->bi_blkg);
-+	tg = blkg_to_tg(bio_blkg(bio));
- 	if (!cgroup_subsys_on_dfl(io_cgrp_subsys)) {
- 		if (!bio_flagged(bio, BIO_CGROUP_ACCT)) {
- 			bio_set_flag(bio, BIO_CGROUP_ACCT);
+ EXPORT_SYMBOL_GPL(bio_associate_blkg);
 -- 
 2.39.5
