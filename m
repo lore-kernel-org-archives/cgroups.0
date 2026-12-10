@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940309;
-	b=gZWfGCqQInTXFojcKQvLsgqiSpWCpq5EhFoRmC4mwrpZnFxBwAktvko92vkImawPB++g
-	 ZlrJWqBiAr2BRpvxW/y/T5+Js+gt+4MRXhn6Jp8aZQNP7F6VqG+JKqKn/ir/TTQA5eTTO
-	 HgoQMic+b5H64lDEFzyLWwzplGN7WupqjL4Q3TUND1v4dMoN0X563cDxIdrRQtOwF97lq
-	 6OdHe+HbbRXsmQq11hPDSRtaur4SfQz82a6b+egR0b6SOApp2z674FcZbH+I8ZYntDD4E
-	 BXaBIBrdsuAqBX//WD6g4GT/qbSshsBfJa5tfZDXYLrh8FD+S+lUb6Zz1hmwNmQfqiA==
+	t=1796941582;
+	b=Lj8AR3U892qF8Uv8DqfRva8y4za5BL5U+ESyC8gAMBuU3E7LPldXvusBo5WPxMJKjdQc
+	 fBYvfU1YbE+/Z7sRet2PEunzai5GdewaaYir3dDKshOsas2+JxTXJkkG1cAFfMGd2S/xw
+	 wKikWxKHtttCvv7oIrKFUTBwgPdgJ7pCnAuIiIW8guOBd8NrYQzoc+4aWCHXxzvvD0khH
+	 KfZdaVE7W5kJ1ZvU+288yKwrABVTTXOUG6vuLlaUfmqtLwU8kA1JC8fxvzFM4B6j5wmni
+	 1EsQFnIf+2JDR47vtQQEfAd0L8/9eVV4aetk2XA1ol63NzskRpEBdoisQPGxcs25nvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940309;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CO-INDEX;
-	bh=UPdFo4Uh+ebDGIUdagYeDinSRHFcFU9rK0d5UDSCSWw=;
-	b=ST2biik1bIsJ1UvEQp9ABvqRW7HYWgD9hfTtC96GUQTxb1R3hPPt+Fd+9y6/MwSIenEU
-	 ehlzoi7FOj4ZK2Q+ed19uu3YDqxMPpymSHw6H6K5qweqAhQMGN7SD/TGkXJQTNZhV+54j
-	 cXn5IljBNbu6BaM28K536x8vZu2Ry93VwG01zKLnS81FtRo4Qwcn8vZbLJ0DQ0SrF6m/N
-	 EkQ+mbADYiQNSx4bWmKT2KS9zutEKBuIYMfUgdVS/O/bPPvUg5BImw+dK500Ucj9Dod/t
-	 cYS9Ml+hKj6R5atHxEKUyDR9/hfwrIRt1GsbnOKhKiFScEhxrG9hLO6frxIMKHcAuTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941582;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7199eotTsSLmQfmsJfqmmOTGUyztWiRDYweulQee5gc=;
+	b=41gK62E1zn8vG4H8ySa7lOfy9JvLvo8M6YFRWFTn6xsKyiBiWg87OlXsnR8Ub/qhJrV+
+	 CF51FGGJ9AcqOhasJ2uRHqgEoQUbPMfzaOtgTewZgvgUSq1eNALzDpydYFoT8TImZNGdB
+	 QYFVsZW87HqLs+dAyt6PfYSfBam9BmwtTYTogfUPeNDN2R4fbF1cvfEYL3OjH2iLoqlnL
+	 kTdeNSlHDvW6VXbPqr+DpwdTwIuGgTi+fBMszv9ygUTfFScKvlI6bjCVBgm0xXYVR09jS
+	 wvKZ04SUmt/rQTkIe+k4dAWPPTpuI8z8GjCseyUNk4CaXtHhvUFwqwyUlAdHgKRFLVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailfence.com;
-	spf=pass smtp.mailfrom=mailfence.com;
-	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=UxSP3CF0;
-	arc=none smtp.remote-ip=212.3.242.97
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LQe+CSyR;
+	arc=none smtp.remote-ip=95.215.58.183
+Received: from mta1.migadu.com (out-183.mta1.migadu.com [95.215.58.183])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D82606A31A
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 22:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D82606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D517606A31A
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 22:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D517606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=UxSP3CF0
-Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 1751E6D29;
-	Thu, 10 Dec 2026 23:05:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796940298;
-	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
-	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=UPdFo4Uh+ebDGIUdagYeDinSRHFcFU9rK0d5UDSCSWw=;
-	b=UxSP3CF0We7NifmFCGZlKRp4nfjG2/lwMrq8MiXCfudJJLCoeYY86x6XdZ31vLbr
-	bfzgS4dPZ2B8rby+9Z4SavDAvFbo/rlEBi0vXMi4HO/1u3Z2EI4AkV775EapGDivyvu
-	U3im02R3pjoLi6JpILztHMJV9hvzH7NdHqzB8Bf2UUT4vJH7wxDU4oCcYcH+YAnUCe+
-	YYK9IQ5OqrTNG03bfNLAwnXN/ymoLa/J7HD4cZAukx3+RGbdhv8rXp5ZobsB8E2g3Zb
-	TqHL9vzhvBks21APBL+Dwp9dfyN0TZOi2OfjucB28hg8TBmjtXvHHSZLFaYae9ySntJ
-	fPYy7U4rMg==
-Received: by smtp.mailfence.com with ESMTPSA ; Thu, 10 Dec 2026 23:04:56 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: Maarten Lankhorst <dev@lankhorst.se>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Natalie Vock <nat@pixelcluster.dev>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	cgroups@vger.kernel.org
-Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by another task be charged to?
-Date: Thu, 10 Dec 2026 23:04:58 +0100 (CET)
-Message-ID: <20261210220434.10197-1-brianwitte@mailfence.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
-References: <20261209034500.665907-1-brianwitte@mailfence.com> <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se> <20261209212725.81184-1-brianwitte@mailfence.com> <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LQe+CSyR
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Z9+tbwH6rER2i6CI3vc9F30jroiSerA3eubBwbNGwYU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796941579; v=1; x=1797546379;
+ b=LQe+CSyRtCTbkirFK5nsc6g2hxwy/sBVQjR4cvlcSGpN3Xw/9oXTtU7Dh3Pk76ADM7xWwsje
+ mGXdcw6xWApULprEq6kLAVUGPEXLEDsbQo8Ev9CEH1tOpHzbJ0yxzdUIOMoGl1t7aGdCoqN+wGR
+ GRwuv0c5WBwjpzr1Af+8UhcU=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7f960c889fb661be;
+	Thu, 10 Dec 2026 22:26:19 +0000
+X-Mizu-Trace-ID: 7f960c889fb661be
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 14:26:16 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+Message-ID: <axsm2AJF5bQbWe-P@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+ <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -73,47 +67,53 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CO-INDEX: ml7BAvpi319T5a21kfzHSTYStUKDmWXI4+wyB3uaSL4=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 
-Hi Maarten,
+On Thu, Dec 10, 2026 at 11:39:41AM -0800, Andrew Morton wrote:
+> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+> 
+> > From: Hui Zhu <zhuhui@kylinos.cn>
+> > 
+> > This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> > 
+> > [LLM-generated eye-glazing wall-of-words]
+> >
+> 
+> argh.
+> 
+> Please have that empathy thing.  Understand that your recipients are
+> humans who are buried in this llm-generated-etc.
+> 
+> The first thing we humans ask is "why should I care".  So tell us! 
+> Right there in the first paragraph in three lines or less!
+> 
+> Fortunately we recipients have LLMs too.  With some prodding, mine
+> produced this changelog:
+> 
+> : A memcg stat update which races with removal of that memcg can be lost
+> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
+> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
+> : 
+> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> : 
+> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
+> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
+> : check and the stat update.  The grace period which the css kill path
+> : waits for ends, reparent_state_local() moves the memcg's local stats to
+> : the parent and the update lands in the dead memcg.
+> : 
+> : Disabling preemption across the check and the update also fixes this,
+> : but it measured 0.5% slower than the revert.
+> 
+> What do we think of that replacement?
 
-On 12/10/26 11:38, Maarten Lankhorst wrote:
-> Scanout in VRAM is usually a hard requirement on discrete.
+Yes this seems much better and concise.
 
-Understood, no GTT fallback then.
-
-> I'm not sure whether a separate switch is required [...] it could be
-> having a default behavior or an explicit max is enough.
-
-Agreed on the split; an explicit max is enough: implicit pins counted,
-not limited, until someone sets one. With creator charging the pin
-counts against the pool that holds the charge (bo->resource->css), so
-a client buffer pinned by the compositor counts against the client,
-as in your 2025 xe patch [1].
-
-The scanout failure I reported isn't about pin counting. amdgpu's
-first scanout moves the buffer within VRAM to make it contiguous,
-and the new copy is charged before the old one is freed. Client at
-its limit, compositor in another cgroup, R9700, series at
-97101f08fa87, n = 10 each:
-
-  client's dmem.max               pin
-  current                         -ENOMEM
-  current + buffer size           OK
-  current, scanned out before     OK, no move
-  current, buffer evicted first   -ENOMEM
-
-Proposal: a display pin may take the second copy past dmem.max until
-the copy completes (~3 ms here), and an evicted buffer may come back
-past the creator's max by its size, shown in dmem.current. Everything
-else stays at the limit until max_pin exists.
-
-If that matches what you had in mind, I'll post the series with this
-as a ttm_operation_ctx flag. Or should it wait for charge_pin()?
-If you respin the 2025 pin series, I can run it on amdgpu with the
-same scanout test.
-
-[1] https://lore.kernel.org/all/20250819114932.597600-8-dev@lankhorst.se/
-
-Brian
+> 
+> All the words you sent are potentially useful to reviewers so please put
+> such material below the "---".  It is still accessible to interested
+> people who follow the patch's Link:
+> 
+> 
