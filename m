@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870718;
-	b=l9KoQXvOxFCZKUc2NPxqgdl49adYFsmY1NP0uFywN71vXTadxcCimbDaWg/s2HUKqyJf
-	 1Yj1JAqMQcSiZQcg/86JsT//oXzvsQWOZgPNw3lC974Ey4DnhnXTXYgdzmW+6cEL0af36
-	 pnIeScX0ty2RSqgfNKfP60pqneXXrtT5jb2dWtVqrW/BY6fVYYYffOlZ4IaL6llYHZqVP
-	 WWeCk9W7krVY0LR9Lp0YDDb+cjZr0v6eb6DVIz/b/uVOwfHaIRtnodJNXzQWBqRglTzPf
-	 vmorgzwdhveM9pJzcjFtWH0YigJ8rj6ndSttFoDYF9nmg9OizrjCAULWcAdmVtErZgA==
+	t=1796870780;
+	b=mjEFzjFt1FKL5vK/76CGJR55QS6nFU9KBM25ixTuNOeKRfFXjBAEQUTAOQv/3WPY//Gx
+	 PS6wcAETxYHSbdRPlO6uqEDgoRaHbDd9rfzVenMvvZYrsxwcnJUaAcrKXEq9Qjkyw+prX
+	 JcwSRIhejIj4udppTN8PBJmXtiaXyiQBuZ07I7xhR+GamJNe+878iADWqdAer8gJfUvpc
+	 OZipTtqHwADJluFqL4zmlrvShpZPuV2+A4xsX4F8IAFh6Sc6pVdbe+mqjJ8y3ARHawSjA
+	 R57vLOZnHV73OIBWf66cYufOVCiTGz2oq4JhTbDIxgigVeN+QYU9V7cLOf7dk88rZQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870780;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
-	b=jL6Ml67lhjsppnacN1lAu2szT7tOQpKxW4fwyqVhMJlIlf9fcz1kRmJ5wpUQLdxRlGAY
-	 fegqXUoTCXIE55UiEVI1tTuh09Rl8axeqVvJw9XEVlXkiw4+JQJ9i/hs8m7ppD1au0xoK
-	 yccV+JBSuEVWSq21OVV1koaHl2UcD0lFlxXqBfTFWyrgaWrNB8nogMc9ASaNxwVWbWT8G
-	 fKuVjH+RHexjfaFrNlXWa7oGT6VLg/PI/bb1BGk8wDvla+UPJ7AlXRlKKEB00y6tT/+8S
-	 cOj9M3qngV73+q9LqhQrh6haT+1qkEl9MGsOGH0Dq0ZdL9MFuTfvz1bLVPdpU9/0jYA==
+	bh=TywTenPDN3J1W0PFE6/Yd7R4NZR5RY2GKmZH3CqICBA=;
+	b=aHP1ms/D1SCKli/WBhmmXKMST3nTBtFwvHlS1ynSjsY7Fw2EbkXh38LkVwK+S/y7ubVL
+	 IwSRFN4c1ErZGGC2OUBjgD3bMSl5jUiOJaxzxtfv6bjRlSd1wzTH+CVBO1EuJHpUXGwWX
+	 DJxiSCKdjGGM5zvhk8MJbmMln3TZvHqkQlU9pmpHY7ySjod+KNAIQlNh3gZEKLhsQN3zq
+	 psN8xrVgZYBi1m6IDS3TjYOgbjGMffBKKy6UyAqzcY1aKTItGmM0IUG0nkDdYNmm8RZHF
+	 C5yKG5oiz1EweHPQO9zNi0sSB8TmGvdBH/OoQ9yP3BycZui0QaIyzIHKQ+tl4ZVnyXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nzly20Xl;
-	arc=none smtp.remote-ip=95.215.58.81
-Received: from mta1.migadu.com (out-81.mta1.migadu.com [95.215.58.81])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JQCEXThG;
+	arc=none smtp.remote-ip=91.218.175.195
+Received: from mta0.migadu.com (out-195.mta0.migadu.com [91.218.175.195])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F85606A329
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 02:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F85606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF139606A697
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 02:46:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF139606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nzly20Xl
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JQCEXThG
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
+DKIM-Signature: a=rsa-sha256; bh=TywTenPDN3J1W0PFE6/Yd7R4NZR5RY2GKmZH3CqICBA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796870716; v=1; x=1797475516;
- b=nzly20Xl55p5zjD2Fx1i2nYJ7tbTkUaY2Sk8l33WNTm6LS/+zIwWxzLOYPn8rab3eQvDuhXw
- csRkESBlndioa6g0yM6G04aXMHoPFDLdSD3AOELlPw1C/j+RBRL3Zz1HJ/HuXF5D5cpoR3H/R5V
- AzNR71G/i+YKBdnGZzVrTqWU=
+ t=1796870775; v=1; x=1797475575;
+ b=JQCEXThGeVsLkJC3RwGJa8jiiSAWPBVahC761URPAPs/ED6BN/FbYxP1/uN0B27Zr/sRP2QG
+ x8wffjexXCOWaYpoMo+y+PqT8f2cs5HlUYBAz/cyIasmrTsLdxuDWpHUafGtxIFgr1yGqZtXGlD
+ 1+KP7rKZNx5MGZPhhjf9rghE=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f69b036b15901f32;
-	Thu, 10 Dec 2026 02:45:15 +0000
-X-Mizu-Trace-ID: f69b036b15901f32
+Received: by smtp.migadu.com with ESMTPS id 0c7e93e6afb7a318;
+	Thu, 10 Dec 2026 02:46:14 +0000
+X-Mizu-Trace-ID: 0c7e93e6afb7a318
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,11 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 3/4] selftests: cgroup: check the initial memory.current
- read in tcp_client()
+Subject: Re: [PATCH 4/4] selftests: cgroup: don't report success when socket()
+ fails in tcp_client()
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
-Date: Thu, 10 Dec 2026 10:44:55 +0800
+In-Reply-To: <20261210-for-selftests-cgroup-v1-4-b433dc24dcbe@kylinos.cn>
+Date: Thu, 10 Dec 2026 10:45:28 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Michal Hocko <mhocko@kernel.org>,
@@ -80,9 +80,9 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linux-kernel@vger.kernel.org,
  Hongfu Li <lihongfu@kylinos.cn>
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <A280CF54-1B80-4947-AC56-43A1A63B9BC0@linux.dev>
+Message-Id: <65F09175-3AE9-46F0-A8F9-CD05043402E8@linux.dev>
 References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
- <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
+ <20261210-for-selftests-cgroup-v1-4-b433dc24dcbe@kylinos.cn>
 To: Hongfu Li <hongfu.li@linux.dev>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
@@ -92,18 +92,22 @@ X-Mailer: Apple Mail (2.3901.200.71.1.16)
 >=20
 > From: Hongfu Li <lihongfu@kylinos.cn>
 >=20
-> tcp_client() stores the result of cg_read_long(cgroup,
-> "memory.current") in the local variable allocated without checking
-> it. cg_read_long() returns -1 on a failed read, and that value is
-> then used as the baseline in "current - allocated", which becomes
-> current + 1 and shifts the socket accounting comparison by one byte.
+> getaddrinfo() returns 0 on success, so ret is still 0 (KSFT_PASS) when
+> tcp_client() continues with socket(). If socket() then fails, the
+> function jumps to free_ainfo and returns that value, so a failed
+> connection attempt is reported as KSFT_PASS. test_memcg_sock() then
+> trusts the result and calls waitpid() on a server that is still =
+blocked
+> in accept(), which hangs the test indefinitely.
 >=20
-> Bail out with KSFT_FAIL if the baseline could not be read.
+> Reset ret to KSFT_FAIL right after getaddrinfo() returns 0, so a
+> socket() failure is no longer reported as success.
 >=20
-> Fixes: 3360cd30a4c5 ("selftests: cgroup: fix unexpected failure on =
-test_memcg_sock")
+> Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for =
+socket accounting")
 > Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-Thanks.=
+Thanks.
+
