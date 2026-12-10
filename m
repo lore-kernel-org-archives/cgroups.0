@@ -1,102 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796937592;
-	b=YJUCJy/N/GROhJWEQ6d5WgovZo2rA6f7OLtR7o4rG4Mj0A1Iqxt2nAI9yOk20oWU7Dn8
-	 zEjn04NaA+ItMI83pwwdcfvKFGKFmXoBqqKPFrhwdwoFWUp3wM7ij1gw44zWEYtBwmmfe
-	 J2Sw0PmU81HV2ZB/PWPw4yWSfC8sVzoTR1kMdTvgSv8rHHwaU6ZJzhfi9tESOWFTnmPfO
-	 8wXKhKqhmz66ZqVhwmDXEphu+z4keW+H0XxarM/s6N3XSm5Vnetb9h924VROVl0Gi0INw
-	 L6gHcDZgVD9SI/oT1KhGm9YBIPNNndkPk359O/LNat4MAqXwhJ1L0pzry9m8xY7dGVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SDocXo9TlAG+b9jB+JmvysEU+Y5yx4UUo58yn7UoU0k=;
-	b=cqHjqFWIRZ5lEtcx5zlx4bkJqkouAUwR028gfCBERSQ6cT/vkoE6dAAOQwICo43ARgEC
-	 8UcQOvlMw4LkmSszsqNnFemMcAcCYCm0A+jPmtYtmj/VONU75ZD65GuGPPpQpLVlSSnUG
-	 kB6tK4ojSux0fMuejobVHYeFX3vGvdwOv8te92OC9UsxJUpw0D6fq42JYC6QZKD5MFrG3
-	 XX/bHazggwclMo2mPfpHIKFLMBWxTZLPEdJ2idLsC90vjB98wXeHjUfVvvRcCWFDUOaAR
-	 YCaD59b2pGvoh2YmghKhUGnaEvR1hXkH12t5JFGI8mt/SIptoZsu3NO1M4jR8i8pycw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XQZL3EOw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796940309;
+	b=gZWfGCqQInTXFojcKQvLsgqiSpWCpq5EhFoRmC4mwrpZnFxBwAktvko92vkImawPB++g
+	 ZlrJWqBiAr2BRpvxW/y/T5+Js+gt+4MRXhn6Jp8aZQNP7F6VqG+JKqKn/ir/TTQA5eTTO
+	 HgoQMic+b5H64lDEFzyLWwzplGN7WupqjL4Q3TUND1v4dMoN0X563cDxIdrRQtOwF97lq
+	 6OdHe+HbbRXsmQq11hPDSRtaur4SfQz82a6b+egR0b6SOApp2z674FcZbH+I8ZYntDD4E
+	 BXaBIBrdsuAqBX//WD6g4GT/qbSshsBfJa5tfZDXYLrh8FD+S+lUb6Zz1hmwNmQfqiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796940309;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CO-INDEX;
+	bh=UPdFo4Uh+ebDGIUdagYeDinSRHFcFU9rK0d5UDSCSWw=;
+	b=ST2biik1bIsJ1UvEQp9ABvqRW7HYWgD9hfTtC96GUQTxb1R3hPPt+Fd+9y6/MwSIenEU
+	 ehlzoi7FOj4ZK2Q+ed19uu3YDqxMPpymSHw6H6K5qweqAhQMGN7SD/TGkXJQTNZhV+54j
+	 cXn5IljBNbu6BaM28K536x8vZu2Ry93VwG01zKLnS81FtRo4Qwcn8vZbLJ0DQ0SrF6m/N
+	 EkQ+mbADYiQNSx4bWmKT2KS9zutEKBuIYMfUgdVS/O/bPPvUg5BImw+dK500Ucj9Dod/t
+	 cYS9Ml+hKj6R5atHxEKUyDR9/hfwrIRt1GsbnOKhKiFScEhxrG9hLO6frxIMKHcAuTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailfence.com;
+	spf=pass smtp.mailfrom=mailfence.com;
+	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=UxSP3CF0;
+	arc=none smtp.remote-ip=212.3.242.97
+Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8A3606A327
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 21:19:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E8A3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D82606A31A
+	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 22:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XQZL3EOw
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a9be758734so154136f8f.1
-        for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 13:19:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796937591; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GcCuEYcHSn6B+m/UqHUTlWmLhPn+ygPNrT4jlC9hBzj5Pc43wznopT7gx0k8C3jk1g
-         SL6ncyIlGm7A6f6ijDQVzRg2SOynYhUPZw8T8hGyuLGV53JQZBDVdsgWQqxtCbQqeQwT
-         O/N+xR5vwMwjfvaM4zrTRlJoJAx2TpmaTGhysTS1QdBXKTv5P7EDm+W/rdt46Etg65tB
-         Y2rZeiIu0sj8gOFuFMYXwvQDPftIsAbGzwtifZt2vycD1+/w1x4bRrZR/uNrPjQkAsqS
-         dbpkBiv1AEsh5EE7e8+JAqYPExDGxO1s3QWJeG+p5bfXjhzwEen6dhIgZwdVT+EbAkKz
-         5B2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SDocXo9TlAG+b9jB+JmvysEU+Y5yx4UUo58yn7UoU0k=;
-        fh=NOxA3a4vVPOYIKBL7OjmRX2yLz0GourKwhE8NxuCRBg=;
-        b=Mutu8f4z+nyPWiSwnRGEYymZugOSGTvIJ2tmMyuNn8K7kbcHl4T3CUa0jObF2hcby6
-         Tya/bYseT1gebtcnpsH7nvBtycYnxXpNM5va6k3v9chtVqqRHrXP7zbt37eY8terD1lI
-         s2tDg7dJBIE2fcsQ53RX9jLOBwRzhvrozZFW+HMOO1xXxZkA0kfM8gGDGncGWr3l2q9l
-         KIBa0RT29TlWfZpLD9KmuiXgzoX4WTcQw8uGjrXi9a973LBFwCWKaZTfT7FpEHO0qCrf
-         XMVMeRVcMjDVDeplZkpKyooqRhh7OQEf4Un1AsRxnZeSIFG1pZeT3jf+6xlVJWKZCsL+
-         dV5g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796937591; x=1797542391; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SDocXo9TlAG+b9jB+JmvysEU+Y5yx4UUo58yn7UoU0k=;
-        b=XQZL3EOwN1ysXu9Qt3oyr8vSzTMAQVLn7QSwrvwjlOSVqFd1poF3ozn4MavMvz3ZoJ
-         0EsXiF/mC5gt2Sp5TIqOU4oBfS7w5gixjtwzeAM3s8xKQA3tZlhxv5JkAvQl/g5cSkeg
-         3shyR5zaOPH6LKpYdp/egAIUNDhFQX2Se3+rrFccXCp9Nmod5/bUT0TSRdppi3MGwBlO
-         6SpWhkbArmLYr6fX1xYCBUbtm3yZd0AGqlIvTG677LHZQmQOAJ2DP0e/qIWnrtgKRS5n
-         GDKcwdPx6+RmX/S8TBcvte1UQ9NoseSb6+5ewYunQ8ox31f2WpiS6s2yOOjPAEaRq9gE
-         SrnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796937591; x=1797542391;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SDocXo9TlAG+b9jB+JmvysEU+Y5yx4UUo58yn7UoU0k=;
-        b=MV3x3ZhtrRspgh/q0E5BmlVQ+JLeF4J0MO6fdDygAH2KlSSqFLekqpp/6ZdIE/1Rr2
-         ggmXwT6h1AshnshESDd+7iq7e5Fx/nTnhUFYdEboQBd7EoQFzhO7CWwPkYy0nIJORk7J
-         +PLlq+tF1YnkVDx7CTWmVW3VWDpcCmp+Havwdg2OAu2W9A4RvSLmm8eltyEH0ly49m9w
-         i+8cRso/Dx9QZcKUbnHk+t8VvuZ3jKsRdZRcqftcblxyQ4s++NC15nxYqoW3+mNgMgq4
-         TOBB6exK4OmFXaYG3IHtrA0dNFyOnXE4U9+BcmvG72b+EHhaSQX1YRQrvjD/pSZysOZz
-         hJaw==
-X-Forwarded-Encrypted: i=1; AL+hErH2Z5Ndi3ZaTP54UGeZcMcyjCwTC9uErW/QcRM+EArOEKU5zhqPumAXYOKPZGPFfgLmu4C2gbpS@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sv0jTkT0fqjInIkpz54WzVgCC1EEBk6c0uAmgu/z21cUkjdXK
-	lvH7yVgH2uU4EYdlRAgfH4adPXo2mTbqantIlDCtAs43OCR3d2pKcEwiGlkt7scv1RqUn61WKSq
-	MUiDZD35B33eRweGxbltrb5s3/T8fCFblhI7WO8c=
-X-Gm-Gg: AZFdTZcW/IAqNI4Ela/WYgYrDLZJeptmjx+MirlqIy/+HCURBNoVGSiunXgAi2sp1Ke
-	LpbBiiYuDFUjrIv2FcQ7wUKqSxke6KUK5jMWnI1v3FbIBi04/EU5e5tBFaY7R8ye9sKQbK72LTt
-	t37pK91s6P2eeS9cR1rsQMYIeKQKKStN4icToZ8IiIy+834b64ARyWm0wvEaZ7VxlfQ4TTHszom
-	vWdXKieMq8J/MZQxnQ07lQdc4/qSJp+KuZ6EouluTdFP7VPxtpMcdIRpXd/D7jTB6Ypw+BZEr+I
-	3poFzBk2T9ElmmJBHhv6LzkBZ/K29QLLb3IHLhvfG3wffLKZ9Cl5QO++hfVVpQ9NGqr36Px9Kpb
-	CO8A91E8eDSXVfVssLT7a73Xpbx+eSPMiL2OUrV13qSKMJ9Rs1MVojhfx0pt7WrJyArysSg4T5X
-	pC5x791tfpK2X9qMi2zldJSho0y4kA5ciOYVlFIiP3V7n1w0jXQ85IbRtvKKUdDPj3hovBcyQOU
-	yIMa26OGCoKDGIKXD2kFeHBjoH/L5N/cQie2aureM1uwHdd3tuUbkkCZQVxA1qKr+wzpyJ/fq4=
-X-Received: by 2002:a05:600c:4e8c:b0:4bc:2633:65a7 with SMTP id
- 5b1f17b1804b1-4bc279fdd3amr11000565e9.7.1796937590409; Thu, 10 Dec 2026
- 13:19:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=UxSP3CF0
+Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 1751E6D29;
+	Thu, 10 Dec 2026 23:05:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796940298;
+	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
+	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
+	bh=UPdFo4Uh+ebDGIUdagYeDinSRHFcFU9rK0d5UDSCSWw=;
+	b=UxSP3CF0We7NifmFCGZlKRp4nfjG2/lwMrq8MiXCfudJJLCoeYY86x6XdZ31vLbr
+	bfzgS4dPZ2B8rby+9Z4SavDAvFbo/rlEBi0vXMi4HO/1u3Z2EI4AkV775EapGDivyvu
+	U3im02R3pjoLi6JpILztHMJV9hvzH7NdHqzB8Bf2UUT4vJH7wxDU4oCcYcH+YAnUCe+
+	YYK9IQ5OqrTNG03bfNLAwnXN/ymoLa/J7HD4cZAukx3+RGbdhv8rXp5ZobsB8E2g3Zb
+	TqHL9vzhvBks21APBL+Dwp9dfyN0TZOi2OfjucB28hg8TBmjtXvHHSZLFaYae9ySntJ
+	fPYy7U4rMg==
+Received: by smtp.mailfence.com with ESMTPSA ; Thu, 10 Dec 2026 23:04:56 +0100 (CET)
+From: Brian Witte <brianwitte@mailfence.com>
+To: Maarten Lankhorst <dev@lankhorst.se>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Natalie Vock <nat@pixelcluster.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	cgroups@vger.kernel.org
+Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by another task be charged to?
+Date: Thu, 10 Dec 2026 23:04:58 +0100 (CET)
+Message-ID: <20261210220434.10197-1-brianwitte@mailfence.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
+References: <20261209034500.665907-1-brianwitte@mailfence.com> <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se> <20261209212725.81184-1-brianwitte@mailfence.com> <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -106,56 +73,47 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org> <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
- <ap45rgsbojf3e7hh5lb3bdjnfn6j6b5svz3fxc6pxkvq6ctmde@qnl3qykjs56k>
-In-Reply-To: <ap45rgsbojf3e7hh5lb3bdjnfn6j6b5svz3fxc6pxkvq6ctmde@qnl3qykjs56k>
-From: John Stultz <jstultz@google.com>
-Date: Thu, 10 Dec 2026 13:19:38 -0800
-X-Gm-Features: Aa3M54qRPIYIu7CCymqXbUPG3MIA5Mv4VkGdTywOCwmiVFHqvLKnd4ULa8FFjWY
-Message-ID: <CANDhNCqB2dmF4sHE1gY3peFVUBJwQ_ed6NpJy9p1BgiLTA=6Ww@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
-To: "Liam R. Howlett (Google)" <liam@infradead.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, david@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, 
-	kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, 
-	hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
-	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, cgroups@vger.kernel.org, minchan@kernel.org, 
-	raging@google.com, ishitatsuyuki@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CO-INDEX: ml7BAvpi319T5a21kfzHSTYStUKDmWXI4+wyB3uaSL4=
 
-On Thu, Dec 10, 2026 at 6:51=E2=80=AFAM Liam R. Howlett (Google)
-<liam@infradead.org> wrote:
-> On 26/12/09 12:56PM, John Stultz wrote:
-> > This may be a little more complex for applications to utilize. As it
-> > seems to require them to always have an async design around the task
-> > being stopped on a fault (potentially even after UNFREE was called)
-> > and having the userfautltd thread to id the buffer and do the re-fill
-> > (or I guess have SIGBUS handler with UFFD_FEATURE_SIGBUS?).
-> >
-> > So I wonder if it might still be useful to have some return value from
-> > MADV_UNFREE to signal pages had been discarded?
->
-> I don't think this is too difficult to add.
->
-> ...but the migration of entires will delay the call return.
+Hi Maarten,
 
-Not sure I'm following this bit, I assume it's the cost of actually
-evaluating whether each entry is still there or not when marking
-UNFREE?
-I'll let others with better context comment if that's a problem, but I
-suspect its not a major dealbreaker as the old volatile ranges had to
-do a similar iterating over the range.
+On 12/10/26 11:38, Maarten Lankhorst wrote:
+> Scanout in VRAM is usually a hard requirement on discrete.
 
->
-> And never written pages would be reported as a lost page (does it
-> matter?)
+Understood, no GTT fallback then.
 
-I don't think so, you have to re-fill either way (or intentionally get
-zeroed pages).
+> I'm not sure whether a separate switch is required [...] it could be
+> having a default behavior or an explicit max is enough.
 
-thanks again!
--john
+Agreed on the split; an explicit max is enough: implicit pins counted,
+not limited, until someone sets one. With creator charging the pin
+counts against the pool that holds the charge (bo->resource->css), so
+a client buffer pinned by the compositor counts against the client,
+as in your 2025 xe patch [1].
+
+The scanout failure I reported isn't about pin counting. amdgpu's
+first scanout moves the buffer within VRAM to make it contiguous,
+and the new copy is charged before the old one is freed. Client at
+its limit, compositor in another cgroup, R9700, series at
+97101f08fa87, n = 10 each:
+
+  client's dmem.max               pin
+  current                         -ENOMEM
+  current + buffer size           OK
+  current, scanned out before     OK, no move
+  current, buffer evicted first   -ENOMEM
+
+Proposal: a display pin may take the second copy past dmem.max until
+the copy completes (~3 ms here), and an evicted buffer may come back
+past the creator's max by its size, shown in dmem.current. Everything
+else stays at the limit until max_pin exists.
+
+If that matches what you had in mind, I'll post the series with this
+as a ttm_operation_ctx flag. Or should it wait for charge_pin()?
+If you respin the 2025 pin series, I can run it on amdgpu with the
+same scanout test.
+
+[1] https://lore.kernel.org/all/20250819114932.597600-8-dev@lankhorst.se/
+
+Brian
