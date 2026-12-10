@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866261;
-	b=wFSGMtSKLI23fEWpFJU7ZFxQQ9TK/N2wn/X6qrsfjkOYwbOr7PZ56hxo5zQqchR2GF+7
-	 92yX9sMC/BnTmpYLwx3kpfKSIZ8yTgchFxhn3YpHngOzJMGeIrjKaVstANYaFAq7RQLML
-	 m78432PtV4lpU8Sp0+0yQft1vS66vY0UiqaCKAtTaKAbvQfdPOX+nG+cFiEzcqkd0KU/W
-	 dtMCsiM1/aRjg186bw+7QJB4bs3p7rtA23b89thH5qZmGbMgnM/q36PFPC1Y2j0vzGv6E
-	 jzZBsAyYg0qdKi5uv/FeBAHFe61pefhCESHQLA0Xrl+ZJa3lLdkZ/S6tUBYET6585kQ==
+	t=1796869069;
+	b=oPJHCopkN7vA2w68YYEDM4H8MZUP/Vvt2rqB5KSqlIZ9G0Qu4Umpl4ih+fmirYnFIdxW
+	 5FUZf1j1/dA6yMlTi7158q7uMOt62VbUd9h+HRsUXJnWBUUonRBTsM+PAi91avJ9E2xEt
+	 9adMBtATv8LWTmrxwmKVyamdwWqD3R90zzCF0KSHdqO7tfFfVNhGMsA1ezjmm8oLqZ8gT
+	 ts9RkYegZPHNlvNiHON61envVoork4BBQgQgqfWt0aawreFJ0PCpEIx/fZDBQWOh2+smb
+	 YmHhhaUqdFMU78UBL13VFbNlrM7C3KxVZUgoz2nUSSbtC75GtCvOf0wAbVSahp2hx+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866261;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869069;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=sr0rK0FmfLjnDlUi2w5ZawCidsmUHSgLb9wZix5wy6g=;
-	b=AJmnUMyKnroJ2WPj2veGZC1Iv2QF99rPrQKu3E/E+o4OM7hPlEugJqIfbgCBfTd6ZYCn
-	 SmKZXhBxjwd+SyzQ13xNYqtVPpJNtPEmo7ligMXhSr5S3ibaEE49LderX3tRG4nM4WUX5
-	 fuk9uuXmHrOrA8mOXQk4TElU3wHc6YvjsBr+zlAw29hz0sB0QTeF2RZwF9g+kTpfSS4sG
-	 5g6n+LaNU9CzzbLA6igKOFJz+Jh1hlArgQTxJsT8fjhGg4xtsrWyZfI6/wIbXJDPed9Kz
-	 kv/wtCRt2zO2+gVLC2bho+enHpYfrMPK3LoIGQSKVGRNP/YLQPYXuxuGg4j0Ord8tUw==
+	bh=iH36DIALvnuHIffonvF7UwNZzsNWA/7FmCIxVaTPyVw=;
+	b=Oy9N2+JEcVyxnEVL1t1SFHziE1xu9WURpHYMWmIZQtbRQdg47MTLbiLj/INXvuxBwaWz
+	 7IL7VACkcI1KozWbZnziCYfjp2NGSFEUF7MObOqedlW7JtF8K3MN9bKwJL2mAQqKwW56t
+	 XQK4+PpNGeW/o7H+2A7f4IWFWlq5sNjZqu+Zhmbk3AzSoAam5acBIahNh20LC8KZEEpNs
+	 /pSukR5Qmm/UVfYfQk+yavfilsRB3vqOrZrHZYXTX9y6JAhKS0ZXt78ebnT+DnOeaz1Sj
+	 glTJpcrmoj6Z0r9lBh76L7PTj2mKW8JhMpJurvaygoziwTHUdVnNloQsPUJJ4MMHQuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jMMDK2m1;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3GKCDfG;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BC5606A329;
-	Thu, 10 Dec 2026 01:30:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BC5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA95606A31D;
+	Thu, 10 Dec 2026 02:17:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jMMDK2m1
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796866258; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=sr0rK0FmfLjnDlUi2w5ZawCidsmUHSgLb9wZix5wy6g=;
-	b=jMMDK2m1YuSZ11YN+IchgE4kotIGCN3kP63EdkxFP1BDA8VHPL4102vAnpDXtY+xsGSBygTgxqpMzdnyvSkXFocUjO9Ilt3GKU9boFCJyWndW+2sicenu9yo5rlwDkjFaij7Dtt6gARx6YfduisGZaTo/RZpOa4l2/XzLBoU2fI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R711e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGuvbJZ_1796866254;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGuvbJZ_1796866254 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 09:30:55 +0800
-Date: Thu, 10 Dec 2026 09:30:53 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3GKCDfG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796869068; x=1828405068;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iH36DIALvnuHIffonvF7UwNZzsNWA/7FmCIxVaTPyVw=;
+  b=e3GKCDfGHKXbcdSKhfzSlzvazDOjWXT71zJlfBPvSfHHO9JYhjuIWAvN
+   6k4HOrsDk6ZJIfTZIXWyN9bClDYIyy/V2dWj/et6jPEFEhOoXkhvCnRax
+   +1a3wg6wUHrquhDF45emGYp2ZqKa0s2KQ2BbtSsUR8CB6llL3hFjJ3Ibq
+   MbcQZrm8CvB1o58nabKEYxoZ+ryVGIdLxmfX+iL2dF58w/gGxExhkqHwf
+   AczNjhpPDM8mN2p0raKZB4/SwDOX2ohsoCKSuMYzLPvsyYVFv1JswO6Gd
+   o/GVV2yZ2gKN75Ls8Kp7mUUnHq49rlIMSkuziOhxAFoL2K7VT3ZJc925R
+   A==;
+X-CSE-ConnectionGUID: 0ztUtDYpTRiYUlDyuKo5Zw==
+X-CSE-MsgGUID: Ugmsu0bhTLW86FnkvVo4ow==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5875718"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5875718"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:17:47 -0800
+X-CSE-ConnectionGUID: JwNwz11ZSRGLtU9M10cPWg==
+X-CSE-MsgGUID: jhJag02hSxC3MtONrrWj8Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15668875"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa001.jf.intel.com with ESMTP; 09 Dec 2026 18:17:43 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbTj1-000000004VH-2LpG;
+	Thu, 10 Dec 2026 02:17:39 +0000
+Date: Thu, 10 Dec 2026 10:17:06 +0800
+From: kernel test robot <lkp@intel.com>
+To: Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
+	Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>,
 	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	cgroups@vger.kernel.org, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
- objcg
-Message-ID: <axoAzfB3NSBDWYob@U-V2QX163P-2032.local>
-References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
- <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
- <axkFPXFc1YYA_nbR@U-V2QX163P-2032.local>
- <EAAC4E07-1C9E-408E-891E-00002B85A290@nvidia.com>
+	"T . J . Mercier" <tjmercier@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
+Message-ID: <20261210100239.wTsbEqh2-lkp@intel.com>
+References: <20261209165525.3433580-7-shakeel.butt@linux.dev>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -85,130 +96,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <EAAC4E07-1C9E-408E-891E-00002B85A290@nvidia.com>
+In-Reply-To: <20261209165525.3433580-7-shakeel.butt@linux.dev>
 
-On Wed, Dec 09, 2026 at 10:35:41AM -0500, Zi Yan wrote:
-> On 9 Dec 2026, at 2:37, YinFengwei wrote:
-> 
-> > On Mon, Dec 07, 2026 at 10:53:16PM -0500, Zi Yan wrote:
-> >> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
-> >>> From: Daejun Park <daejun7.park@samsung.com>
-> >>>
-> >>> page_cgroup_ino() can see a free page as a folio and then load its
-> >>> memcg_data after prep_compound_page() made it a first tail page. There
-> >>> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-> >>> objcg pointer. Reading /proc/kpagecgroup as root then oopses.
-> >>> print_page_owner_memcg() can oops the same way.
-> >>>
-> >>> A PageTail() recheck after the load misses a folio that is freed
-> >>> again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
-> >>> instead, so the reader gets no memcg. Make _nr_pages an unsigned long
-> >>> to keep the bit in bit 0 of memcg_data on 64-bit big endian.
-> >>> page_owner tests the same bit to print "Slab cache page", so also
-> >>> check PageSlab() there.
-> >>
-> >> Alternatively, can we limit the changes at reader side? I am not sure we
-> >> want to make setting _nr_pages complicated because of reference-less and
-> >> lockless readers.
-> >>
-> >> I asked LLMs to come up with a reader-only fix. Since the overlaid
-> >> _nr_pages is always a power of two and no larger than
-> >> MAX_FOLIO_NR_PAGES:
-> >>
-> >> 1. 1 << order on 64-bit little endian and 32-bit,
-> >> 2. (1 << order) << 32 on 64-bit big endian (the other half is 0, since
-> >>    memcg_data is 0 when a page enters the allocator).
-> >>
-> >> the reader rejects memcg_data if it matches either value above. A false
-> >> positive is only possible on 64-bit big endian, for an objcg sitting
-> >> exactly at such a power of two, and then the folio just reads as
-> >> uncharged.
-> >>
-> >> The patch is below (the comments need a cleanup). A test on arm64
-> >> similar to Daejun's has shown that oops is eliminated after the patch is
-> >> applied. Two udelay(200)s are used in two separate runs, one in
-> >> page_cgroup_ino() between page_folio() and the memcg_data load, the
-> >> other in __split_folio_to_order() right after clear_compound_head() of
-> >> head + 1.
-> >>
-> >>
-> >> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> >> index 80a24aad35de1..a85952c977824 100644
-> >> --- a/include/linux/memcontrol.h
-> >> +++ b/include/linux/memcontrol.h
-> >> @@ -15,6 +15,7 @@
-> >>  #include <linux/hardirq.h>
-> >>  #include <linux/jump_label.h>
-> >>  #include <linux/kernel.h>
-> >> +#include <linux/log2.h>
-> >>  #include <linux/page_counter.h>
-> >>  #include <linux/vmpressure.h>
-> >>  #include <linux/eventfd.h>
-> >> @@ -24,6 +25,7 @@
-> >>  #include <linux/page-flags.h>
-> >>  #include <linux/shrinker.h>
-> >>  #include <linux/irq_work_types.h>
-> >> +#include <asm/byteorder.h>
-> >>
-> >>  struct mem_cgroup;
-> >>  struct obj_cgroup;
-> >> @@ -508,6 +510,50 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
-> >>  	return obj_cgroup_memcg(objcg);
-> >>  }
-> >>
-> >> +/* Where folio->_nr_pages sits in the memcg_data word it overlays */
-> >> +#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
-> >> +#define MEMCG_DATA_NR_PAGES_SHIFT	32
-> >> +#else
-> >> +#define MEMCG_DATA_NR_PAGES_SHIFT	0
-> >> +#endif
-> >> +
-> >> +/**
-> >> + * memcg_data_lockless_objcg - decode memcg_data loaded without a reference
-> >> + * @memcg_data: page->memcg_data, loaded with READ_ONCE()
-> >> + *
-> >> + * A PFN walker that holds no folio reference can take the first tail page
-> >> + * of a large folio for a folio, and that page's memcg_data overlays
-> >> + * folio->_nr_pages. Rechecking PageTail() or similar after the load does
-> >> + * not help: the page can become a tail and stop being one again before the
-> >> + * recheck, and a split makes it stop being a tail without any free.
-> >> + *
-> >> + * Decide from the loaded value instead. Read through memcg_data, _nr_pages
-> >> + * is a power of two no larger than MAX_FOLIO_NR_PAGES, shifted into the
-> >> + * upper half on 64-bit big endian. A real memcg_data is 0, has
-> >> + * MEMCG_DATA_OBJEXTS set, or holds an object cgroup pointer, which is a
-> >> + * kernel address and so lies above that range on 32-bit and 64-bit little
-> >> + * endian. Should a pointer ever fall into it, the folio is only reported
-> >> + * as uncharged. This needs nothing from the paths that allocate, free or
-> >> + * split folios.
-> >> + *
-> >> + * The caller must hold the RCU read lock until it is done with the result.
-> >> + *
-> >> + * Return: the object cgroup @memcg_data points to, or NULL.
-> >> + */
-> >> +static inline struct obj_cgroup *
-> >> +memcg_data_lockless_objcg(unsigned long memcg_data)
-> >> +{
-> >> +	if (memcg_data & MEMCG_DATA_OBJEXTS)
-> >> +		return NULL;
-> >> +
-> >> +	/* The overlaid folio->_nr_pages of a first tail page */
-> >> +	if (is_power_of_2(memcg_data) &&
-> >> +	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
-> >> +		return NULL;
-> > I wonder whether we can use memcg_data < PAGE_OFFSET here without caring
-> > ENDIAN and 64/32 bit?
-> 
-> Are you assuming all kernel memory pointers are at or above PAGE_OFFSET?
-> BTW, I happen to find that on s390 PAGE_OFFSET can be 0. That alone
-> makes the check useless. I guess PAGE_OFFSET does not work all the time.
-Yes. You are right. s390 (and some others) can have PAGE_OFFSET set as 0.
-PAGE_OFFSET based check is not reliable.
+Hi Shakeel,
 
-Regards
-Yin, Fengwei
+kernel test robot noticed the following build warnings:
 
-> 
-> 
-> Best Regards,
-> Yan, Zi
+[auto build test WARNING on 84e7509ec95215c0b1de8318a69a3800e7f91581]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Shakeel-Butt/cgroup-kill-a-child-forked-while-cgroup-kill-runs/20261209-085518
+base:   84e7509ec95215c0b1de8318a69a3800e7f91581
+patch link:    https://lore.kernel.org/r/20261209165525.3433580-7-shakeel.butt%40linux.dev
+patch subject: [PATCH v4 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261210/20261210100239.wTsbEqh2-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210100239.wTsbEqh2-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261210100239.wTsbEqh2-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> Warning: kernel/cgroup/cgroup.c:2772 function parameter 'src' not described in 'cgroup_subtree_migrated'
+>> Warning: kernel/cgroup/cgroup.c:2772 function parameter 'dst' not described in 'cgroup_subtree_migrated'
+>> Warning: kernel/cgroup/cgroup.c:2772 expecting prototype for cgroup_migrate_execute(). Prototype was for cgroup_subtree_migrated() instead
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
