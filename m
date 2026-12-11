@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972769;
-	b=PTeyeo6tQxrwX3gHgc8kBMwmwr71yrwT0asZ7ih5zFPKfCa/kQe1TgOIvR/OBJfz4Igb
-	 Og2JRCE37aeaz63v8l44nHjawLUJykKGP7E3AqY16Q/hCCpD3K4cmtsusQ0lAh/H4AolI
-	 IGdxl5qeSL4kunYS7RmDo3uI8TnQn7qKKBElKIxVo+5DKELKQjp6zUpdWteSM6qobbwq8
-	 b9VrFE5T1djlkPANkRYqg6JWOIa4W1mkk1GF9DdKAPLNsrhSZ1oXw8UvcRY8OJMabncy5
-	 JjS4d0DY8aWLmLFG6swt8TIaBQ+ObWkKULde05jhvYz5RpT6YLska/rJQ47fS2AKu/A==
+	t=1796972764;
+	b=m6Gom96QVf9ueXNPzbjc+j+pqf3qtaEao1r9l0zsHHjNllJCSeENwzVCN59N9PN7jfWo
+	 eJXgQ7Vll6EypPOz5wIBqEivIW5kEDRufm4ZKYKFHrXM59YO69+llQxDwXLZilL0f0g76
+	 s7h9dopC6QwozTuu/Qc/GD+kxjJ24NhNyn8rqvG+JAb5onNNAVXnXe9p/1UOffR/4MeiQ
+	 JDzg03EicLWeQCVB0wmouxUvNni/L2kJzjJN+rBV/IINNOtizIDV2KF/UlauZwhiIZZv9
+	 glzp1Lj6foD9xKTc1wiOwjGttqPdZ7Jgu1IAJn/G6QdCOGOyMCjqq1qELUPZiKTIasA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972764;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
-	b=C3tkmAYQdalsbfCvzGOlFijiL+lHqK3qNjy2pgk5T6PkPH8SCD3MaL+rDlq8ai2vqu3r
-	 V6QYe8kdQuZ6mmlW4iktzojBmQEuF20nvvHQoQssFfgw5oZMTXrxbmA/w7XV1eKzyvedl
-	 utQGPyLl67dgUWwz8BtiryDPABmF6F/RUbB4h2AwJ+kg/LduvSj0vi4etoFf69sydmqwc
-	 I2Q3Dp5LYIEBaz7gM9VbA6Dzk5S8V1YPFX/AGK+atS+sCPuBJi5mT8cKMUgD0N0Xcuiat
-	 oHncLq3bd/DdaKhZG3YhVWWA7soQHDOEK+371BfK5POS3AdJ0ikJiXNnY+oBcoYk7Pw==
+	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
+	b=r8EASAGyjfDCo5VCXtNZZ2dIOhDQJDCJGbvy3lmFrV5Hk59HIbR74cvL5qfr04NByXMJ
+	 3FugnVaJGfBg/sLUFTKfuqyrmr9LpFCF1Ff/OfORwyI5whOaBQo+y4L7KltWccQhfvADL
+	 m2oYXP6zIlPP8tXXJl3PtKF5vb0TK6KPhUT0+IghUsLLHoihYiqj1r/GTH9fHHupBWxeU
+	 72CzU64BurpOQHWKNG3+EWxm01AYLK0XpPPQTlobwvYSmjys8UBu+tjR8az1M+6C7GIQ3
+	 LvzpXZcQMdbZJISU7EFljdpEzGSFE566kO7Uvw65XpoJXVC4QKNZzC6P3Gnv/1IkvyA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiX6HIK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AO1NnShW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0A46071DF5;
-	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668CB60A2622;
+	Fri, 11 Dec 2026 07:06:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiX6HIK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AO1NnShW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972769;
-	b=p8Y9NGwDee8pPrPnMr/yh7ko+tIlMSy9nUHxgBTQJaAddpDBhILjwY5AVXZqMzX+r6ID
-	 HiRkpgnZ9YK9D4FQVGWHF1fR5N+DF1ZhGQjyPWabTjJH9OSShf5QvhJKzWJMnco5dC7D3
-	 QN5OfhxXjADjfA725LDG9bzVbwG6IhcR/XnVS5midCr0JQuDXR0a9TMEgAn86R8P96gxb
-	 u5CLzOChgFxkbYgcOx7EVHePA7E4V2tk11leKDfJnPQ8iEMD83rQYqX8NMWVJafYpMR51
-	 3nWQJzWJS9AHiSkIPJBIjSEp8r5LgJzkp+6TH+M2p8m77Rg0jESr8i0YVt1YfEyUDoQ==
+	t=1796972764;
+	b=gBTkCELjgSEk2I+idfL4Q/+/NQhqm5cYrC1EX3k4t5f5EuAup+7g9azhXw9nZCERGH20
+	 ecMpSniT3v31PIUeOa4T7ZYFHKIAaAymXeKi345pHH74Ykn87b33SNwxTpg6wNf6Ia8/G
+	 losi1bppLM499Ofpxjfxc90D+Zy1AAMN7o1rh6suYOZmjMNpMIQdPidAGpNtfnuJgbWLp
+	 EToVIO7QbmDDuGJZDQlqVvR4UsVSloxejBIvpJUtm/ZJaKDQZaHUrtjnh+2CHZuN0zBDs
+	 dJ6IdheSLUk0xJixHkSrcZK/hL5LvK6elvXFTvJF/moVk/lSzGF8j/tF3214v12Fkag==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972769;
+	c=relaxed/relaxed; t=1796972764;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
-	b=NSzS35lvX4PpKVZi8kZN7N8P5zN29DbzZ/3ACh5xFJh1kzTlj0z/ZP1CfzudjsYDOAeK
-	 IDwBypkpre4+jFofaEyGyvZKgXWlkhRBANX4ucWTkdTt7sG8diNcOTFC2SD9HwiQ0QpMJ
-	 +dO1hSkFHOiZ/SU6li305afkwFsowFCC8tM/ZGsIC6MGFh8YrSaJbUl16w6WNWg3gfEV7
-	 4zQdOeECWXElS06JpWpFK3Zb618kFvDZ8dAY4H3nmGVi3ninN8LdJlPyMy94eMpDtaFMr
-	 X2V3V9sn4w3j4SKWVFxvPkgO+FietmoZ4LZlJSGq3b4uH5XuqrMfQkI9AAYEWlpRrgg==
+	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
+	b=xX/rAgHQeF9Gqcd0jJJn31VBa86Fts2OLXckLnEACtNf3eBUprW83dImNWDQwHWk9VoC
+	 c+u2cfhvBBrlR2nfH6jF8f+hlcGmq/wx6d8ZGqm/lZeRv2VHRfBSZQJrYQsT/KfAsEGtQ
+	 lDuXverNygbcqyWgAjBM6pul5HRW/cU/PogB/kgP16r972hTOPPTf2lr4xQLeKYB4cJtv
+	 NPBHipWqZHakEFIFH2N1stqYNRVNFGH6Wxaly7aYm5T/MUztWlLaQRaHicl3H1FJNoFoI
+	 7aMuF/91SMWXiUaTHf5Lt5Q1i+Y1qWjTHAfJIZVLWMaejf9RDDXVPI+0eIG2P41IcJw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DC5371F00ADC;
-	Fri, 11 Dec 2026 07:06:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 972451F02EC3;
+	Fri, 11 Dec 2026 07:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972769;
-	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
+	s=k20260515; t=1796972764;
+	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VpiX6HIK9oTjmRG+tfHtnx0P+m9kDw0Fab3pnmAucQGDGHdmEoGdn5FNGWW8spWlo
-	 mdjURALvqfrvwsjxC903REZN7w0jvidCKIanRYbaSLw8XMmEp6ZcbKTTVTjZJwoL/b
-	 FWx9t3xwZ5JUikt6avU+9pIuGJBMPKso6Niy6T/+ILJerCh9QoC9yp/2DmeuuF2T63
-	 6IGC85N3O9rWBWjjK0HYObDiwFI4lpZ/V6hiJ7m4V/0ZeGwJvskr4S2MvqwM6xDyaN
-	 XVVaTRKLl0cfgn/BdSzjcNfsmOCkGniQ2BrXKifA1DH3nXcR/NRbI7zbyf1A6l3E7L
-	 bByAbDOsleGDw==
+	b=AO1NnShWpeuxTbPNWxOwaMHkvSmrtLgMYxyBJoa9eMoWaCHlaLC+0Ye95OwVAjNHF
+	 cwWuw5JmdjARHivZOpGUJQjyxeTGagWedjGgh5MaU+U9DYX+jxHiJhprwguszeJvI3
+	 iICtojtDHHdFo7mxYyRy2f7usaz3NjuB+lRW7s5RFYPZhc/8rqwrHT/shjf8XnBfUW
+	 PF94TEjNSeJeOTY/Dv4Hr+DfLjgypRmhXkKrZq+LS38RYoEL6wY1l0ZO2CgwQfaZQ2
+	 OmgcRrWY/Y4XX0ckkHT6e/sIwZEj455JjXewDUFWCcKfR94f0ehJnqx/ouzrpa4N5d
+	 GaZSACxtb/aTw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF00852679;
-	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CA79152653;
+	Fri, 11 Dec 2026 07:05:27 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:28 -0500
-Subject: [PATCH v7 42/65] mm/page_alloc: relax a private request whose node
- becomes ineligible
+Date: Fri, 11 Dec 2026 02:05:18 -0500
+Subject: [PATCH v7 32/65] cgroup/cpuset: inherit common memory when a
+ nodemask is private only
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-42-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-32-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=6823;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=9873;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=SzOmIOHPk9xTopbQAUiM+PknkBXwPDmzcM4M8YBggqY=;
- b=JQVEolZNY8oF3JvfzdZUA0+elplW81FYdCDq7l9NWeMGKkKZ7hDxelMXCHGDzqCImRcMStM/i
- rzvYhM/i3LTCa1m9c3RS2QzBNP9hK/ZoRg8d/QWV9bUaQ5ZcO77A8l3
+ bh=VsKvePxGpTdE/8GZPovweWsp1DJpP+bvWkYB0KqdpKw=;
+ b=wfZXnuxIb+L/7Q2oIu/lzOCaPpvg3I9H7XYJtk0zvE+iIoQmDIJMOfQuCCsiBnYGP03sArZ6E
+ EjfZA7Z8UYUBVoA8mNuwiUnXhKtnedzJKuFSkN/Z3KjkXQmHXzyiPoj
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,184 +160,254 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-A private request allocates only from its node's private zonelist.
+cpuset.mems governs every N_MEMORY node, but ordinary allocations
+can use only N_MEMORY_COMMON memory.
 
-When a cpuset revokes the node or hotplug removes it, dropping the
-nodemask alone leaves the request on an unusable zonelist.
+An effective mask without N_MEMORY_COMMON nodes creates an unsatisfiable
+condition for ordinary system allocations, such as page tables. This
+can cause an unsatisfiable OOM or an infinite fault retry loop.
 
-Split the slowpath's cpuset retry check into a condition check and
-the actual relaxation.
+Treat a cpuset.mems mask without a common memory node as a condition
+to inherit the parent's common memory nodes.
 
-alloc_constraints_unreachable() keeps the existing cpuset intersection
-test for an ordinary nodemask.
+The inheritance behavior differs subtly between v1 and v2:
 
-check_retry_cpuset_zonelist() then checks the cpuset and zonelist
-cookies from the start of the slowpath attempt, and retries with the
-constraints unchanged if either changed.
+operation                             v1              v2
+ write {}, no tasks                 remain empty    inherit all
+ write {}, populated                -ENOSPC         inherit all
+ write {private}                    -ENOSPC         inherit common
+ write {outside parent}             -EACCES         inherit common
+ write {common, private}             normal intersection in both modes
+ task attach w/ {private}           -ENOSPC         use effective mask
+ {common, private}, unplug common   clear & move    keep & add common
+
+In the v2 {private} case, the cpuset inherits only the parent's common
+nodes and gains no access to unrelated private nodes. A request naming
+no node the parent allows does the same. Systems without private nodes
+are entirely unchanged by this commit.
+
+An actual empty request still inherits the parent's full effective mask.
+
+Example: (C=common, P=private)
+  parent.cpuset.mems = {C0, C1, P2, P3}
+  child.cpuset.mems  = {C0, P2}
+
+  /* User sets private-only mask */
+  echo {P2} > child.cpuset.mems
+  child.cpuset.mems  = P2
+  child.cpuset.effective_mems = {C0, C1, P2}
+
+      or
+
+  /* Hot-unplug removes C0 */
+  hotunplug {C0}
+  child.cpuset.mems  = {C0, P2}
+  child.cpuset.effective_mems = {C1, P2}
+
+      or
+
+  /* User clears the nodemask entirely */
+  echo {} > child.cpuset.mems
+  child.cpuset.effective_mems => {C0, C1, P2, P3}
+
+Private nodes are thus non-inheritable unless the nodemask is empty.
+
+Rejecting a private-only nodemask in v2 would be confusing (-EINVAL
+on a valid node) and inconsistent with hotplug, which can still leave
+a cpuset with only private memory. Resolve every case the same way:
+effective_mems inherits only the common nodes.
+
+Reject a private-only mask in v1 even if no task is attached: there is
+no inherited common fallback for future tasks. If hot-unplug leaves a
+v1 cpuset with only private memory, move its tasks to an ancestor.
+
+Automatic memory migration remaps only common nodes. Private nodes are
+never destinations, and migration does not touch pages on them. Strip
+private nodes from both masks before comparing them: a private node
+left in the source mask would shift the positional remap in
+do_migrate_pages() and move pages off a common node the cpuset still
+allows, and a change of private nodes alone would queue a migration
+with nothing to move.
+
+In guarantee_online_mems(), select an ancestor with effective common
+memory. This keeps the task's mems_allowed usable between offlining
+the last common node and updating the cpuset masks.
+
+Take only the ancestor's common nodes, and keep the cpuset's own
+private nodes. The ancestor's private nodes were never granted to
+the cpuset, so they're not inherited.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 73 +++++++++++++++++++++++++++++++++++++++++++++------------
- mm/page_alloc.h |  7 +++---
- 2 files changed, 62 insertions(+), 18 deletions(-)
+ kernel/cgroup/cpuset.c | 90 +++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 70 insertions(+), 20 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index bc19caaa0852..49fef3a6acfe 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -4740,9 +4740,20 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
- 	return ret;
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 089f22e4a71a..fd4ed5395359 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -534,22 +534,30 @@ static void guarantee_active_cpus(struct task_struct *tsk,
+ 
+ /*
+  * Return in *pmask the portion of a cpusets's mems_allowed that
+- * are online, with memory.  If none are online with memory, walk
+- * up the cpuset hierarchy until we find one that does have some
+- * online mems.  The top cpuset always has some mems online. With v2,
++ * are online, with memory.  If none of them is common memory, walk
++ * up the cpuset hierarchy until we find one that does have some.
++ * The top cpuset always has some common memory online. With v2,
+  * effective_mems should always contain online memory nodes except
+  * during the transition period where a memory node hotunplug operation
+  * is in progress.
+  *
+- * One way or another, we guarantee to return some non-empty subset
+- * of node_states[N_MEMORY].
++ * One way or another, we guarantee to return some subset of
++ * node_states[N_MEMORY] that includes common memory. Only the common nodes
++ * of an ancestor are taken: its private nodes were not granted to @cs.
+  *
+  * Call with callback_lock or cpuset_mutex held.
+  */
+ static void guarantee_online_mems(struct cpuset *cs, nodemask_t *pmask)
+ {
+-	while (!nodes_and(*pmask, cs->effective_mems, node_states[N_MEMORY]))
+-		cs = parent_cs(cs);
++	struct cpuset *anc = cs;
++	nodemask_t private;
++
++	while (!nodes_and(*pmask, anc->effective_mems,
++			  node_states[N_MEMORY_COMMON]))
++		anc = parent_cs(anc);
++
++	nodes_and(private, cs->effective_mems, node_states[N_MEMORY_PRIVATE]);
++	nodes_or(*pmask, *pmask, private);
  }
  
--static inline bool
--check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
-+/*
-+ * Whether the slowpath must drop its placement constraints to make progress.
-+ * A private request is unreachable once no node in its zonelist is in its
-+ * nodemask and allowed by the cpuset.
-+ */
-+static bool alloc_constraints_unreachable(gfp_t gfp,
-+					  const struct alloc_context *ac)
- {
-+	bool private_zlist;
-+	struct zoneref *z;
-+	struct zone *zone;
-+
-+	private_zlist = ac->alloc_flags & ALLOC_ZONELIST_PRIVATE;
-+
- 	/*
- 	 * It's possible that cpuset's mems_allowed and the nodemask from
- 	 * mempolicy don't intersect. This should be normally dealt with by
-@@ -4754,23 +4765,54 @@ check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
- 	 * when it does not intersect with the cpuset restrictions) or the
- 	 * caller can deal with a violated nodemask.
- 	 */
--	if (cpusets_enabled() && ac->nodemask &&
--			!cpuset_nodemask_valid_mems_allowed(ac->nodemask)) {
--		ac->nodemask = NULL;
--		return true;
-+	if (!private_zlist)
-+		return cpusets_enabled() && ac->nodemask &&
-+		       !cpuset_nodemask_valid_mems_allowed(ac->nodemask);
-+
-+	/* A strict local private request keeps its allocation domain. */
-+	if (gfp & __GFP_THISNODE)
-+		return false;
-+
-+	/*
-+	 * Any zone type counts: neither a GFP zone restriction nor an
-+	 * exhausted node makes a reachable node ineligible.
-+	 */
-+	for_each_zone_zonelist_nodemask(zone, z, ac->zonelist, MAX_NR_ZONES - 1,
-+					ac->nodemask) {
-+		if (!cpusets_enabled() ||
-+		    node_isset(zone_to_nid(zone), cpuset_current_mems_allowed))
-+			return false;
- 	}
-+	return true;
+ /**
+@@ -1688,22 +1696,40 @@ static void compute_effective_cpumask(struct cpumask *new_cpus,
+ 		cpumask_copy(new_cpus, parent->effective_cpus);
+ }
+ 
++/* @mems names private memory nodes but no common memory node. */
++static bool mems_private_only(const nodemask_t *mems)
++{
++	return nodes_intersects(*mems, node_states[N_MEMORY_PRIVATE]) &&
++	       !nodes_intersects(*mems, node_states[N_MEMORY_COMMON]);
 +}
 +
-+static bool check_retry_cpuset_zonelist(gfp_t gfp, struct alloc_context *ac,
-+					unsigned int cpuset_mems_cookie,
-+					unsigned int zonelist_iter_cookie)
-+{
-+	bool unreachable = alloc_constraints_unreachable(gfp, ac);
+ /**
+  * compute_effective_nodemask - Compute the effective nodemask of the cpuset
+  * @new_mems: the temp variable for the new effective_mems mask
+  * @cs: the cpuset the need to recompute the new effective_mems mask
+  * @parent: the parent cpuset
+  *
+- * For v2, the parent's effective_mems is inherited if nodemask is empty.
++ * A nodemask whose memory is all private cannot serve an ordinary allocation.
++ * In v2, a non-empty request retains the requested nodes granted by the parent
++ * and inherits the parent's nodes other than private ones.
++ * In v1, cpuset_hotplug_update_tasks() empties such a mask, so the tasks move
++ * to an ancestor.
+  */
+ static void compute_effective_nodemask(nodemask_t *new_mems,
+ 				       struct cpuset *cs, struct cpuset *parent)
+ {
+-	bool has_mems;
++	nodemask_t inherited;
  
- 	/*
- 	 * When updating a task's mems_allowed or mempolicy nodemask, it is
- 	 * possible to race with parallel threads in such a way that our
- 	 * allocation can fail while the mask is being updated. If we are about
- 	 * to fail, check if the cpuset changed during allocation and if so,
--	 * retry.
-+	 * retry. A zonelist rebuild is handled the same way. Use the cookies
-+	 * from the start of the attempt, so that a change racing with the
-+	 * reachability check above also retries with the constraints intact.
- 	 */
--	if (read_mems_allowed_retry(cpuset_mems_cookie))
-+	if (read_mems_allowed_retry(cpuset_mems_cookie) ||
-+	    check_retry_zonelist(zonelist_iter_cookie))
- 		return true;
-+	if (!unreachable)
-+		return false;
- 
--	return false;
-+	ac->nodemask = NULL;
-+	if (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE) {
-+		ac->alloc_flags &= ~ALLOC_ZONELIST_PRIVATE;
-+		ac->zonelist = node_zonelist(ac->preferred_nid, gfp);
+-	has_mems = nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
+-	if (!has_mems && is_in_v2_mode())
++	nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
++	if (!is_in_v2_mode())
++		return;
++	if (nodes_empty(cs->mems_allowed)) {
+ 		nodes_copy(*new_mems, parent->effective_mems);
++	} else if (nodes_empty(*new_mems) || mems_private_only(new_mems)) {
++		nodes_andnot(inherited, parent->effective_mems,
++			     node_states[N_MEMORY_PRIVATE]);
++		nodes_or(*new_mems, *new_mems, inherited);
 +	}
-+	return true;
  }
  
- static void check_alloc_stall_warn(gfp_t gfp_mask, const nodemask_t *nodemask,
-@@ -5051,8 +5093,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 	 * infinite retries. No "goto retry;" can be placed above this check
- 	 * unless it can execute just once.
- 	 */
--	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
--	    check_retry_zonelist(zonelist_iter_cookie))
-+	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
-+					zonelist_iter_cookie))
- 		goto restart;
+ /*
+@@ -2688,15 +2714,27 @@ static void cpuset_migrate_mm(struct mm_struct *mm, const nodemask_t *from,
+ 	}
  
- 	if (should_reclaim_retry(gfp_mask, order, ac, alloc_flags,
-@@ -5086,8 +5128,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 	 * Deal with possible cpuset update races or zonelist updates to avoid
- 	 * a unnecessary OOM kill.
- 	 */
--	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
--	    check_retry_zonelist(zonelist_iter_cookie))
-+	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
-+					zonelist_iter_cookie))
- 		goto restart;
+ 	mwork = kzalloc_obj(*mwork);
+-	if (mwork) {
+-		mwork->mm = mm;
+-		mwork->from = *from;
+-		mwork->to = *to;
+-		INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
+-		queue_work(cpuset_migrate_mm_wq, &mwork->work);
+-	} else {
++	if (!mwork) {
+ 		mmput(mm);
++		return;
+ 	}
++
++	/*
++	 * Private nodes are never migration destinations, and migration
++	 * leaves pages on them alone. Remap only common nodes, so a private
++	 * node in one mask cannot shift the positional remap of the others.
++	 */
++	nodes_andnot(mwork->from, *from, node_states[N_MEMORY_PRIVATE]);
++	nodes_andnot(mwork->to, *to, node_states[N_MEMORY_PRIVATE]);
++	if (nodes_equal(mwork->from, mwork->to)) {
++		kfree(mwork);
++		mmput(mm);
++		return;
++	}
++
++	mwork->mm = mm;
++	INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
++	queue_work(cpuset_migrate_mm_wq, &mwork->work);
+ }
  
- 	/* Reclaim has failed us, start killing things */
-@@ -5112,8 +5154,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- 	 * Deal with possible cpuset update races or zonelist updates to avoid
- 	 * a unnecessary OOM kill.
- 	 */
--	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
--	    check_retry_zonelist(zonelist_iter_cookie))
-+	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
-+					zonelist_iter_cookie))
- 		goto restart;
+ static void flush_migrate_mm_task_workfn(struct callback_head *head)
+@@ -2904,6 +2942,14 @@ static int update_nodemask(struct cpuset *cs, struct cpuset *trialcs,
+ 			  top_cpuset.mems_allowed))
+ 		return -EINVAL;
  
- 	/*
-@@ -5164,6 +5206,7 @@ static inline bool prepare_alloc_pages(gfp_t gfp_mask, unsigned int order,
- 		unsigned int *alloc_flags)
- {
- 	ac->highest_zoneidx = gfp_zone(gfp_mask);
-+	ac->preferred_nid = preferred_nid;
- 	ac->zonelist = select_zonelist(preferred_nid, gfp_mask, *alloc_flags);
- 	ac->nodemask = nodemask;
- 	ac->migratetype = gfp_migratetype(gfp_mask);
-diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-index c0a0e6abe4cd..3dd73ce641b5 100644
---- a/mm/page_alloc.h
-+++ b/mm/page_alloc.h
-@@ -73,11 +73,11 @@
-  * between functions involved in allocations, including the alloc_pages*
-  * family of functions.
++	/*
++	 * In v1, if a mask has no common memory nodes, it's treated as empty
++	 * because there is no effective-mems inherited fallback. As a result,
++	 * we treat this state the same as-if there was no memory at all.
++	 */
++	if (!is_in_v2_mode() && mems_private_only(&trialcs->mems_allowed))
++		return -ENOSPC;
++
+ 	/* No change? nothing to do */
+ 	if (nodes_equal(cs->mems_allowed, trialcs->mems_allowed))
+ 		return 0;
+@@ -3094,7 +3140,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 
+ /*
+  * Check to see if a cpuset can accept a new task
+- * For v1, cpus_allowed and mems_allowed can't be empty.
++ * For v1, cpus_allowed can't be empty and mems_allowed must have common memory.
+  * For v2, effective_cpus can't be empty.
+  * Note that in v1, effective_cpus = cpus_allowed.
   *
-- * nodemask, migratetype and highest_zoneidx are initialized only once in
-+ * migratetype, preferred_nid and highest_zoneidx are initialized only once in
-  * __alloc_pages() and then never change.
-  *
-- * zonelist, preferred_zone and highest_zoneidx are set first in
-- * __alloc_pages() for the fast path, and might be later changed
-+ * zonelist, nodemask, preferred_zone, highest_zoneidx and alloc_flags are set
-+ * first in __alloc_pages() for the fast path, and might be later changed
-  * in __alloc_pages_slowpath(). All other functions pass the whole structure
-  * by a const pointer.
-  */
-@@ -85,6 +85,7 @@ struct alloc_context {
- 	struct zonelist *zonelist;
- 	const nodemask_t *nodemask;
- 	struct zoneref *preferred_zoneref;
-+	int preferred_nid;
- 	int migratetype;
+@@ -3107,7 +3153,8 @@ static int cpuset_can_attach_check(struct cpuset *cs, struct cpuset *oldcs,
+ 	bool cpus_updated, mems_updated;
  
- 	/*
+ 	if (cpumask_empty(cs->effective_cpus) ||
+-	   (!is_in_v2_mode() && nodes_empty(cs->mems_allowed)))
++	   (!is_in_v2_mode() && (nodes_empty(cs->mems_allowed) ||
++				 mems_private_only(&cs->mems_allowed))))
+ 		return -ENOSPC;
+ 
+ 	if (!oldcs)
+@@ -3992,6 +4039,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+ 	parent = parent_cs(cs);
+ 	compute_effective_cpumask(&new_cpus, cs, parent);
+ 	compute_effective_nodemask(&new_mems, cs, parent);
++	/* A legacy cpuset left with only private memory moves its tasks. */
++	if (!is_in_v2_mode() && mems_private_only(&new_mems))
++		nodes_clear(new_mems);
+ 
+ 	if (!tmp || !cs->partition_root_state)
+ 		goto update_tasks;
 
 -- 
 2.56.1
