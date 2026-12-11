@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797019667;
-	b=c4Rnufn4+LjQN2WqlIRXqJXJOWatqjyqU+Zv5P8FNR4lQzxZp6xACNKZG80VUKre88Ay
-	 ZE54OhLYN6kvG/MikMFy/WSlrU7jqJVvyMLkOs9kZjkd6OuwziG2Sd2dqSW4eCjSorM+e
-	 Z7d5CYxpg9SEEDPi9yU9PVTYF3q4HDDd7IXyakRLV2M3rPEqIhjEs9SY5yQT87Kap4sHU
-	 cgJyaO9CpTF98TwI9RoHL0drUJ8yy1L32xAVsnrj3tHDH+RwkELu6teTv209mhO4C/IL5
-	 By5JZQlsUS2V9G7de6eMm9c7HYjkbr58Hr3lxD47RL4+ewBJB7ApfnbCiQEj1UIR6yw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-	b=huU51twiYYtzOsG9mEe8zJEsXtOj/GbYFXD1stlJC2ctuHsG1fQRhO8lyD99wMSeW4Kr
-	 +JPMnUHDwQdBT+RsLeEw1crT1/CUVYJS40EH+to50m3Z7EBLictpgoNSU4/iIijoN6v6x
-	 hHOdjZOA88Y3ICaQBwOWe939xRbUTPgCqvTf+Cl8KEsDkf7cSZ117hU53ZineNu1zPOM2
-	 FoEKHznckvK4YWCoL5Jv6l8B6fHxOb4KWcS8RfqfwB7T3iMeqN6JtMMWAZZvBZj2v7L/f
-	 wj5dbkxUMkBsqz9b26OJA4AA8fskUxZmVMYflB1yHpRmmmAAZSnEEEILDB958h9aoaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TGJbjBVt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797019824;
+	b=07FPPPORzfIt4G7402/nxl5VndelGcZIB0y6E/fapaykZUqy8/SbFXI+my8B9jK87o1T
+	 C3UvtC+cvNG2ZxTeNA7Aseve4P6+2wLk+bm5JoiF/Hwvx+ZIEFhsG2EfyWQgwVWxrCTjl
+	 olGLcYQtiTHF3Ny4Qm6LtcEu6ho8WVgFkWMm8ncAJvvEuZ4oZvcbePZrHeM0Ssu4VgaGv
+	 6sps5GeowMmS4LIDdKxDRI7URIlqBbi+89cEGfOb4RKemp1b/HHZ565BSLGYEMzIyv6Ne
+	 EFbxudJvgfiqLm3IzbtkixLMscMm4+TNKl5ctmKgxnNTYu2V5tEjtusPI1iH/4/x4jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019824;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=;
+	b=47iotum4QeVUYIeJAtGIx7kYgoDyAB/TpVmJddyInAUkChcsf1CH/h2m70reQBdeVgeF
+	 NlOCetcwOtAKWu/F46DI3QjwfXTa6LIv1ubD+VVZGJul5P3HJLgl5Oq12rMBZCwaxi9sw
+	 qGHSQVnOgedwJ16wmY6kLILc44X/WsaWog70AyzioXxmL/haRVmvcYqu4RrQDcp5++NIs
+	 NijjkNy/uoZoAWumhgove2w//TP7ul1NTkQOnEqVM/s1oej4tLeZsIgHd4/OTpSJYJs2c
+	 dbB7j+vI1fV4PyFwSdcgquO8Ln5rQ53a2IFqjsSIHv+W94D0iiZ6Sif7AXTKwIzrhFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD34606A325
-	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 20:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD34606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D8B606A31A;
+	Fri, 11 Dec 2026 20:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TGJbjBVt
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so10223825e9.3
-        for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 12:07:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797019665; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YIxKJKOnklUyKHTiIHyj7Hd3EIEn6+PgyuGS4YfmNWWUMfOExFn8wt8sJJNgLo1ReT
-         YAzrfLf/fc1HwwQeDLg9v5qNEoUzHosiXVUtnBqg17tn/+xD87O8AtwtK+k5dDTqzOAm
-         RsJzezUtJ30lUbfXiIqnRrEjCUXPgYPH1wlGi6v4fIACHNblo8DANHHCJIJb5BjsRpJg
-         1L8Xmo5UXY98j3rwsIe2Ga/0LY+2YMYYdgNHODck9galli7+E+7R4w9WJg1HWpFznoLT
-         fi416qZSmFhohVnHKXNfRWYipQF79lwIC9vy76qj+3aEzT7HuBUfZrIUHTbg3ZdbQ+f/
-         5xIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-        fh=uTadRscHbz3AMv99HknIV6zzgjCkm8gQxzgVYBQ8Nvk=;
-        b=fXDnzZur1lgZfNqNeCxz0y2Svtp/T8862t/wajNPfgiaOK8P2g9tA5ujUadUJpOGSJ
-         aQdUfDAPs3PA6OxlIZVkeByemAjkWJzJQwq75JPZCRaPLUJE8glNjVKPWmlJiKZeEAvl
-         NjOuO38UAXnfrMDSoVWgYJ0K0vd7Z6/wT0W4CD3wUYe2mtmm58Yj0XxICE/sRANm6vD3
-         gJNNBo+mbGIj6Zlli6U2iB0kmjQUmXqSuVwS47qADYXG78UPwT1wbhGLgZRtJ90wWYbD
-         kofSUo142Ak4TujcbarwjtQ4Q72h6KehBy6JdTaRPaGiLcrgdjLq6D65clxaNQoY4GAq
-         Fy2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797019665; x=1797624465; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-        b=TGJbjBVtV1i6tGtUaaN5GzDUVDrb0i+9tNVL8ZWTYMsxLyOre2y+dWRBDuLCfM4nfE
-         +zkDe/oEfclk0gHiLhZH9AYd2EoljWwLp+EdqfAMXv+3DvaScfP3sAz1xaOno0d/WNkt
-         Hzl9phDMFcdm6PoSY58wgqnLYA3ooPxCKEbceV9KR90Y2RXd0yIXtXVp3PCn+818EFFw
-         Bw8P48+dtcNK5TWQTSPs9tJs8dWKGufgtI3MU2HK7ljko9PIWtZVjc4Nw5LhW7PqQEwg
-         gURPql+28l600wE+e7MUKt62VwTAzzgIIZA8sV8jLKLuZwhKlGUDqm7eX5slbQZLm9rI
-         UWLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797019665; x=1797624465;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-        b=hVwQawMbk5sUSNBxpTkMUSHxPN6CyPl9Q7N9TO5gCjWmKRtFsNTUcHbvkBIEkU7CWj
-         cf6EPFCZ+uQs22KkV/w0Z9wZAPpoSVSQE6CG1QKk3Q8+zH/ghbA4A5AvmdlIIBXq3AyZ
-         rSXCx8q/jpCBrFkqif9mOtw26Ira4CQW61uDREaVubm6S+D07usUzOxT7XUbvMzenWP7
-         MK3foX20gXYw32FKdmvENUH+I/KLZQViMUHR3SMNuAihn1h01Kxq36KrAEQKihEwdaW/
-         g2suvg9rJqsyqtL1lT2vh4OuhtKgmhNu4Tx/fRrNziBs0ZS7iAJ4PY2m3Eslrsx67uzC
-         pQYQ==
-X-Forwarded-Encrypted: i=1; AL+hErGU8kfqlbxxFQRkVWQN5YMfTqTShSpPo01XgFHrWN5KOke3ywOcrgiD7i+E107KMWkOz7VS7vxM@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sArCwcnhm9t5Homs6GuswvUTQafxv6bonCG4lbhIPrITamUHW
-	6NlcnzZweIC4d4voWTw0oY1UtHc4xGcWiI+HghY2U2+gUY2qKxb3/tDp2IBKY1AUPW/f1DN+7fw
-	5B4rM/G+23cCCLF9pMdMVDRxrCHpIhe+P0q6n9DXS
-X-Gm-Gg: AZFdTZeJ32nZ6cq+sh+ADHoPq6oruYwAfG8DRhC1Qh3k/VRYDAHW7b7VQThdU2yvLwA
-	qWhtLl5sgepZt4HM2hGblS6mBN5GNrf9o9HkaOxyyd7siDD7qbz3R/osYorbKIn7Yl37kPAuf9f
-	Xe8Lb5UWA2mpkX6RZXNrXSAwaSgKyGfGvCyBu678sJ2M1Y3SYllrS/jSD87hB6uamn1G06CdvEN
-	xFxCFTsJ+BKGlANZxGrKmcOc+3/KV1pTXy3vwO3JLCCCyhfjPzyGnotf34DkbXr70NV0366mwLS
-	F8Ffdc9SblnFGVM4MnFYK8PqODQ781LilSikjRAhMeY6IVGML05Iz5Pu082P5DnwSWCJN2hI8Ig
-	he/Z34nkOz0jOljqYc12u7hD1A4ZNSevhNPlJJ1MQMvaF9qm4VZ24yJmWzR4=
-X-Received: by 2002:a05:600c:6994:b0:4bc:26ab:abc9 with SMTP id
- 5b1f17b1804b1-4bc27a12ee3mr75442695e9.19.1797019664950; Fri, 11 Dec 2026
- 12:07:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=; b=uziN462LwJIPTyZuZcnxF2c2+f
+	d8xBpxsTn2Gb4iM4KCsoDYytmZ/aJiOZmSe/enZs/dJmEhm8C4yR4iLddtEDr+87MCKXxejWL0b+B
+	TAmVjbVskpi7CO6AzxVoqXvggSZOPoS44F9lus6pC8g/nURQVMPnVXFwiGSzb2klJM8CW58TdJSrH
+	yKRliD5DGB4IRf7umSZ8AXQTBeWMMZWjXwZjjY7yzuohUlUmceesRIRWibzqC4gc48YZASMbbmaoG
+	k0N2RWOVO0sFjhEZU8up+pcg4fCwquNl/rHrk3YMoxKGf2vSu1M/zqR0C3DQ0PAlyJZaeflZlO7pd
+	5MqEp2Ow==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc6wc-00000001syk-2koZ;
+	Fri, 11 Dec 2026 20:10:18 +0000
+Date: Fri, 11 Dec 2026 15:10:14 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -104,94 +75,57 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209183232.2129429-1-bgardon@google.com> <20261209183232.2129429-10-bgardon@google.com>
- <axpCEDE0qg3Q4EhS@chrisdown.name>
-In-Reply-To: <axpCEDE0qg3Q4EhS@chrisdown.name>
-From: Ben Gardon <bgardon@google.com>
-Date: Fri, 11 Dec 2026 12:07:33 -0800
-X-Gm-Features: Aa3M54ope1H6Ph3h_BmwrJvn3eoeX0J35DxeGHuHWhazBQaklig4WpKJBjYzAQk
-Message-ID: <CANgfPd9JqJuBnbGB26rj9SFVDJ45iWsoP-z3mpKDOKnPxk50kg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v5 09/13] bpf, preload: add systemd-oomd style
- BPF OOM policy source
-To: Chris Down <chris@chrisdown.name>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>, JP Kobryn <jp.kobryn@linux.dev>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
 
-On Wed, Dec 9, 2026 at 10:09=E2=80=AFPM Chris Down <chris@chrisdown.name> w=
-rote:
->
-> Hi Ben,
->
-> I thought I'd chip in from systemd(-oomd) side. Given the title I get the
-> impression there's an attempt to instil some amount of similarity, so I
-> thought I'd have a brief look through and go over a few things I saw that
-> are a little different :-)
+On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> > On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+> >>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> >>> +++ b/mm/madvise.c
+> >>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+> >>>  		return -EINVAL;
+> >>>  }
+> >>>  
+> >>> +/*
+> >>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> >>> + * @folio: The folio
+> >>> + *
+> >>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> >>> + * marked even if it is not lazyfree yet.
+> >>> + */
+> >>> +static void madvise_unfree_folio(struct folio *folio)
+> >>> +{
+> >>> +	if (!folio_test_anon(folio))
+> >>> +		return;
+> >>> +
+> >>> +	if (!folio_test_dirty(folio))
+> >>> +		folio_mark_dirty(folio);
+> >>
+> >> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
+> >>
+> > 
+> > It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> > will now use one.
+> > 
+> >                                pte dirty   folio dirty   folio dirty
+> >                                                           + patch 5
+> >     64K                              922           683           490
+> >     1M                              2902          6493          4089
+> >     16M                            38996        102127         62346
+> >     64K, 3 other threads           10303          1377          1003
+> >     1M,  3 other threads           12191         11341          7440
+> >     16M, 3 other threads           65322        139170         87777
+> > 
+> > 
+> > 
+> > The pte is cheaper for a large buffer in a single threaded task, but it
+> > costs a TLB flush on the next MADV_FREE. 
+> 
+> You'd assume that if you unfree that you actually want to use it and write to it? :)
 
-Thank you for taking a look! I added you on my reply to Alexei in the
-cover letter too. I was not super familiar with systemd oomd so your
-perspective is very helpful.
+I guess if you want to use it instead of make better numbers for ASCII
+tables.. ;)
 
->
-> Ben Gardon writes:
-> >+static __u64 oomd_pgscan_delta(__u64 cgid, __u64 pgscan)
-> >+{
-> >+      __u64 *last =3D bpf_map_lookup_elem(&oomd_pgscan_state, &cgid);
-> >+      __u64 delta =3D pgscan;
->
-> This is a little different than how systemd-oomd does things. In oomd we
-> rank by reclaim over about ~the last second. Here the window is since the
-> last relevant OOM. So that has an interesting effect I would imagine, tha=
-t
-> an idle cgroup with old reclaim history is much more likely to get killed
-> first.
->
-> I suspect you want instead to have the policy have its own periodic sampl=
-e,
-> eg. from a bpf_timer.
-
-Good point and you are probably right. This wouldn't be too
-complicated to add and just cache in a BPF map. I'll extract the
-consideration of reclaim history to a separate patch to make things
-simpler.
-
->
-> >+ * Terminate an eligible task in the chosen cgroup. When memory.oom.gro=
-up is
-> >+ * enabled on chosen (or an ancestor), bpf_oom_kill_process() delegates
-> >+ * recursive group termination to the kernel OOM handler; otherwise it
-> >+ * terminates an eligible task in the chosen leaf cgroup, retrying up t=
-o
->
-> Hmm, don't you want oom.group semantics? We also do that on OOMPolicy=3Dk=
-ill.
-
-I'm not 100% sure what you mean. We do honor oom.group=3D1, it's just
-that the kernel handles it, the same way oom.group is usually handled.
-The divergence here from systemd oomd is that if oom.group is 0, we
-only terminate a single process versus systemd oomd terminates an
-entire leaf cgroup.
-Not sure there's an obvious answer as to which is better in this case.
-
->
-> >+ * - user-space-only systemd inputs such as ManagedOOMPreference/xattrs=
- can be
-> >+ *   supplied through oomd_policies, keyed by cgroup id;
->
-> I suspect like systemd-oomd you will want to only honour these on
-> root-owned cgroups, or users can omit their own delegated subtrees.
-
-Good point, I will remedy that!
+Thanks!
