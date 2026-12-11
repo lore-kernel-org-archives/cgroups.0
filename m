@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952272;
-	b=3l16U8fQn0UqON/P1BY3r1w2L2PbctarahYjbJ0QhalHIJ6hmrLK+/IhoAgEX7FO8rTL
-	 cOrEgCMcCHXyv+Ldw7ussCdm2Toz2K0jw3f5h52GWbmgVAT1oFL4BXhMJL7lpVju4Zxx1
-	 ORJQ+6FJV0PNXtQwrq8ny4Ebe49Xz5U1htI1/aIZknM6GjBqHZ0A8fauaWg3quSCIclcz
-	 jCh/+buWaZ5kDiF6qr2wGsBOM7CGGlVzPPDGXwGN2D5osUNQNIIsTYozTNYjc7Je5jU/O
-	 PbUzoSGRlQeECIlAd8Mp1ehZN+j13EHfi4lii7pDk/xB6LqCZOwCJGLH4JO+x/pyN8Q==
+	t=1796952279;
+	b=tivsYTokhp138enb1ba9HQt6pQHA9jPi+LXmVKbC0rbcHlZtj+7ztp/kK3V6knXe3Ijm
+	 k2QTXVqKa8x1K2gNdeeBTpV6G8pKKCv8TSvcLCkdlgb9/kMbShwgTCKXJr9VQZQKlV1H8
+	 mqBjiIvAOuMVVqRkPsrJnx5vbf2Jad/7xd/2zWASH/FXDENZbqzHsDw0k3rlkKOLRtSso
+	 Hw+clyocTx+fXEKUeYGiFoTREKooekPWMLb4uCd04wbStZX+iaE01Ypaj6VNjyEB3iNYz
+	 ztiq1wJJIyOl4sbaf9ciHR2SVZwhQzyEZFrJ1dFR7cUz0k+Qt3L0xit1JHJHpHQcaVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952279;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6TjXhpwIYFWArmEG97KjuQhtbnUHY+0oxCV33mCpoFo=;
-	b=tMsbZwCHsPdrUy6FX3npEQmq/lpe29FHTqzGDNz8h2//lXAZdYXS+lWV2zzhxzKmkZQ5
-	 QGRoKiw6TIm8pf1wcj56a/DZyfujsQq7ISEbG0LjyMivM48o9D4AId4du/52Nxw03dJTz
-	 /6cbFSEMniQLwjlYYgjL0hMbgHWyVz1daAzbi/7+jAUi47kfOANrrtH65ds5Au8/KixLL
-	 QJyJwAOOxdmgvQxzv712Rmo4e3F8GSaBVlgqDZDi6NWY8G3EpwAskUPWE2c87fbIf+2Ac
-	 YO+77yUnJqkNt4wfduUF1bQ0zZ2e4PquBU0RSBeA4+V8/+1H6+5aNUjoJut0V28JNXA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=5vdXQ/TwR2i4R2JaLETLPSE6RVQQ/jfZ8uQhCqG/ix0=;
+	b=1zk4YY76yl+C2bptr4WE4Pp3noLgT3V9utgHReI3T9hjnuhaeW1tKR4pAyKAQULlAisf
+	 Ii5OPshrZcaYovAjp77KzEjh5GnPR4A7/dde2JFSSaNvxL57dkT+omZY+QLH9CJew0t+V
+	 h1PITiPLHJMFeFD2iWkJW0+gK/i73Znjt4dxZP+8wU45z2sOXh79uu3LZ98K+Dq175Dqx
+	 /0I9lapZEoQpni3BvSWkapWYpR9qkal7P0JKDY44STzdekRUT7fpCvAwwixfVdFeQ2vOG
+	 BPRh/8gyUdWWwvUWtj3F5QXQMDTrwT7uo1GOvbYRtNpKtVUFJyLv9UQ1vULTxhLNdKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JTYweBZ7;
-	arc=none smtp.remote-ip=95.215.58.132
-Received: from mta1.migadu.com (out-132.mta1.migadu.com [95.215.58.132])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iHJ16fFS;
+	arc=none smtp.remote-ip=95.215.58.141
+Received: from mta1.migadu.com (out-141.mta1.migadu.com [95.215.58.141])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47395606A327
-	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 01:24:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47395606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCD3606A325
+	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 01:24:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CCD3606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JTYweBZ7
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iHJ16fFS
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KuoqNquxx4MK3J8AeRxE7swS5d0JxyHG5sqEEI48ZNg=;
+DKIM-Signature: a=rsa-sha256; bh=1sHr0zq2pCy6D0mIcjmfP+U1+s7Rif127rvXnRUmZ2k=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796952269; v=1; x=1797557069;
- b=JTYweBZ73VJTXk6U9ypLEfxKiXiEcRkxcaM0Djd97dVe4j3veDNq/2sbypzgDLQpWXOECAc5
- AR2h0X8L2hgKyQsNnK7aWmyYqLmIx4pIVzCSGwhCcSq3ELRYpVtqZrO965YXf0uX6jNzb6tPln0
- 3SAue24qwtoZCzLukWEi0ffU=
+ t=1796952277; v=1; x=1797557077;
+ b=iHJ16fFSFNGvkKD8tJONV5/A/KjQ/MucCRNoazA5WG5y5nG4cJbunNZlVG+DS5vO1CSAqGFc
+ lDRECZnig5xGBzhFoN8BmVD75vpZQb10HoV5BrSXM8oAEoKvF3WGUfhDteewjeLY2TAqK8chSUM
+ 1rIH+vpEqMW13quKtFgvDz9w=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f5866a1049a8d60b;
-	Fri, 11 Dec 2026 01:24:29 +0000
-X-Mizu-Trace-ID: f5866a1049a8d60b
+Received: by smtp.migadu.com with ESMTPS id c5707c4ca9cf1a3c;
+	Fri, 11 Dec 2026 01:24:36 +0000
+X-Mizu-Trace-ID: c5707c4ca9cf1a3c
 X-Migadu-Flow: FLOW_OUT
 From: Hongfu Li <hongfu.li@linux.dev>
-Subject: [PATCH v2 0/4] selftests: cgroup: fix error handling in
- test_memcontrol
-Date: Fri, 11 Dec 2026 09:23:58 +0800
-Message-Id: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
+Date: Fri, 11 Dec 2026 09:23:59 +0800
+Subject: [PATCH v2 1/4] selftests: cgroup: fix unsigned comparison in the
+ 50M charge checks
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -63,11 +62,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0K6dkxbiAFX3sOwkGEKVdKSTmkkh
- LsL6NLlS/5/bxFMwRKLa7aIQMmy9W4DfcoE9g/XEdh2Y6GlvigtSzA+ANNgInFkwC74aQTCihA
- LU5WGxHYdAxn7PrT3+ss8NU/CuLv2RW85+jAf3aT23S+h5P9EUiChKfK8RV202NDtNQ/WeT6jE
- /W6rh+liURmywAAAA==
-X-Change-ID: 20261208-for-selftests-cgroup-ec9ecc4f98fe
+Message-Id: <20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn>
+References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
+In-Reply-To: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
  Roman Gushchin <roman.gushchin@linux.dev>, 
  Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
@@ -80,45 +77,56 @@ Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Hongfu Li <lihongfu@kylinos.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796952262; l=1271;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796952262; l=1651;
  i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=KuoqNquxx4MK3J8AeRxE7swS5d0JxyHG5sqEEI48ZNg=;
- b=v1PDKVhhzHLL+9zM4VYIS6uNlaMdAysHAwFUowieGBb0ZHpURb8gI1fQc3T+/Kub7Mj2TqIyy
- LcJ0mQH6qvPAB6J57E22xUiCRtR3QPuWzoUT1WVNeHC7CRew1rPoRJ6
+ bh=LBLJtdU9zCEIQnGgwq3188uWYBiYrX3aMv5NVrxQyLs=;
+ b=Whxds2Qi0BF4j3Qj0KryZoe7uYxrIVRDqMBOYusg8jRWCSdzTld3pYY5MIBUu764d95I++Lct
+ 9xT/La11ToYC2BPNuGJDZxQswAmlVlEpvjVg2C8T7ssfNYTH8cLsH5E
 X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
  pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 
-This series fixes error-handling bugs in test_memcontrol.c. When a
-read or a syscall fails, the error is lost and the test reports a
-pass, hangs instead of failing, or fails for the wrong reason. No
-test expectation is changed.
+From: Hongfu Li <lihongfu@kylinos.cn>
 
-Patches:
-1/4 keep the 50M charge comparisons signed
-2/4 stop sending uninitialized stack memory from tcp_server()
-3/4 fail when the initial memory.current read fails
-4/4 report failure when socket() fails in tcp_client()
+alloc_anon_50M_check() and alloc_pagecache_50M_check() compare the
+signed long value returned by cg_read_long() against size, which is a
+size_t. The usual arithmetic conversions turn the comparison into an
+unsigned one, so a failed read (cg_read_long() returns -1) is promoted
+to ULONG_MAX and the "current < size" check is bypassed. The test then
+compares the charge against an invalid value and fails for the wrong
+reason.
 
+Keep the comparison signed so a read error takes the cleanup path.
+
+Fixes: 84092dbcf901 ("selftests: cgroup: add memory controller self-tests")
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 ---
-Changes in v2:
-- Patch 2/4: drop const from the static buffer, which avoids a 1 MiB
-  page cache charge to the test memcg on a cold cache.
-- Collected Acked-by tags.
+ tools/testing/selftests/cgroup/test_memcontrol.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-Hongfu Li (4):
-      selftests: cgroup: fix unsigned comparison in the 50M charge checks
-      selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
-      selftests: cgroup: check the initial memory.current read in tcp_client()
-      selftests: cgroup: don't report success when socket() fails in tcp_client()
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index bb673012dcf0..e91bd6f452a1 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -203,7 +203,7 @@ static int alloc_anon_50M_check(const char *cgroup, void *arg)
+ 		return -1;
+ 
+ 	current = cg_read_long(cgroup, "memory.current");
+-	if (current < size)
++	if (current < (long)size)
+ 		goto cleanup;
+ 
+ 	if (!values_close(size, current, 3))
+@@ -237,7 +237,7 @@ static int alloc_pagecache_50M_check(const char *cgroup, void *arg)
+ 		goto cleanup;
+ 
+ 	current = cg_read_long(cgroup, "memory.current");
+-	if (current < size)
++	if (current < (long)size)
+ 		goto cleanup;
+ 
+ 	file = cg_read_key_long(cgroup, "memory.stat", "file ");
 
- tools/testing/selftests/cgroup/test_memcontrol.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
----
-base-commit: 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d
-change-id: 20261208-for-selftests-cgroup-ec9ecc4f98fe
-
-Best regards,
---  
-Hongfu Li <lihongfu@kylinos.cn>
+-- 
+2.54.0
 
