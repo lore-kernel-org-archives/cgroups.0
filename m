@@ -1,58 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959533;
-	b=gxPqNAFvJf40D1vq+OFIfehRpdUN0b0llLAGrO72YpGqhAvGEU9/NXM4OFuV0qaDtU+h
-	 VRGVa/4JE4C/b6rDdDKoszvbe9e7d9htnBN/qvpgrUwbvEJ5ngUC/7roykbzW8HagWY/Z
-	 kHns/bi3ZHeopPD5gs1V15kqie9LaQIChDJBx1L1UmmIfcnKa/kaCFSBvW3K4XxzeU0MI
-	 EAzI3cTTE5Q3MnqeKq4VHNqZEcL6UQ+CwOjco2l/m+5Z2i2SfIps95W8vGmWrocngLuoI
-	 2MG3rwp3QMKXjgHImRjcUHsRGmIMqGcPcAelAPiYMkZPYe28afUPS8ovR6bh3zARlCw==
+	t=1796966558;
+	b=hrPGI5npBCigFBfQVG7H9oVcKCaF69bBNmfqxBjKeuE0y7e7PqCBOIQ+iJX6sgLJ9+4P
+	 cnG5bmuyGug2Xj+2s/LsFmnT2hW/jvyG9JuG7hpSK7Y+7jV2YnWeZAvyMinkQPVlzqmMK
+	 +YNnPMF2ZZxxxJ69EDVOelfiZULig63DzNQgchE28+BeTWNsU1xFWWGuKDb6CVqrjVypp
+	 CU/lu18YZ3TOWYjlSycZv70AZS1/bxEPFWwAQz3AAQXwedJs8IJIOHNZinW5+f2kDkC7H
+	 tEo4yZaeKolFmbECeUOQmKaQkp/sHu6f5qfAKWzw9KnrhreoWTdBxy5jiS9yfesloSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959533;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=785dvHWOSrDshhgaJQbDh96xk/xOp2RFuxMd5b/O46Q=;
-	b=YgHpz2RZ6B/ACBkWcE919Ac6nltC8T81yOlOSKwecXncyB0tfkLYxzuYNMHV7HqqeKd9
-	 D6uXeeqJpgLG8pSYDuIbV0PmPY+EpQfXD9OLsYCpU+J3ninC8EggPFYdeqhl636F6D+7I
-	 S2eYLjDYrzymfHG8MK+FXWjySahybx6dUahswGua9BzyX7gTORt/zA+9+RucGFdt+CR5U
-	 r3GDfVYDf5UHWvgr1AVHx8i/GzbwbHGWGqpqYK8pbOZJeXSSPlnPy8T2QlhFqX8yPDSnD
-	 uOxAxjMMbgItPP5zXNGvQd0TzClHIg+Rk1FCoi1b7GOEvapJBhK3Gt+cqqV3DaH1UEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966558;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=MsrtZJrnpRd9GWl+NZRR8jk0HIKOXUqgA7GKj8fMfRs=;
+	b=TXyWE86GKSjf2zjPggEUU3hboxbcNik7ao6llUoMMcPby9pR41ubyIIq0y6Sk1REnAev
+	 LG8cNmjZjPwblKfWpXI0XJvTaafumrH9/nuVRzhnhe2SRRNqHV7CTCIONEvQNc6KlzFFn
+	 axOxy7IFIMoQqqJyJ2CDy8z+KQwq6o1SxrFNFptLtm+L15KI7duzYfnpa42CvR6nvxxRt
+	 kkLMzGUMe9JY1uEsfSZ9Nfw5djLu6+a1ui01FYaNVcELhFHreTsaV1HS9y/ACITr4LilT
+	 /vYtm6EXjuNa35gVHKy3eTxiDD7suL/i50HIYxWitDBqaqRsvd+DvFK0R+vfCGUtlEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jjyJ3B+W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="Y/vqRSic";
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6246D606A31A;
-	Fri, 11 Dec 2026 03:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54D2606A31D
+	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 05:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54D2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jjyJ3B+W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4740F1F0092B;
-	Fri, 11 Dec 2026 03:25:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Y/vqRSic
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b51389f58cso5382597b3.3
+        for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 21:22:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796959532;
-	bh=785dvHWOSrDshhgaJQbDh96xk/xOp2RFuxMd5b/O46Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jjyJ3B+W1VzsUOdx4l8NPxmmHfSnS2WuJ/2S0FSf2W7pdJYFcBUtpe+qNV8/o9SdQ
-	 C2lZHf9yMGDZz69z0/+Ou20zub6p6x3Zs1gWtTc9QSXlbUk7Dfnj4heIO1YKidoOtO
-	 QL1quYwcuZzXrIMmDtOFV6CEVXqzJw3l75NEwO18=
-Date: Thu, 10 Dec 2026 19:25:31 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Muchun Song <muchun.song@linux.dev>
-Cc: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>,
- stable@vger.kernel.org
-Subject: Re: [PATCH] Revert
- "mm: memcg: skip the RCU lock when the memcg is not dying"
-Message-Id: <20261210192531.eab18d91d2400ef411dde389@linux-foundation.org>
-In-Reply-To: <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
-	<20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-	<5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=chrisdown.name; s=google; t=1796966556; x=1797571356; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MsrtZJrnpRd9GWl+NZRR8jk0HIKOXUqgA7GKj8fMfRs=;
+        b=Y/vqRSickQcOCforj6D7Ee7e5QyI29jmsRZ7IMXxv/ia85jn6h4F3jhevpUtMK7tUL
+         qy0FrVv4NM2cFthrkVgiB6C2IbMNrr7isTizYBJdrL66ceoWZC50GsXxO0edy8TkFCZT
+         pPYDnjQIT4THfbI/7f/WmH1Aeug7CEx3vAy7s=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796966556; x=1797571356;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MsrtZJrnpRd9GWl+NZRR8jk0HIKOXUqgA7GKj8fMfRs=;
+        b=LyjHlxKiOIOdOKLUBBcPcA+fNSoHIQrn+st2lE78KlW2Go27p+XYEfLCQYbE25gqDC
+         bP/jy3mlVlB5rX1utH08+qRUsvKhtTVkatS+6iz8FqKnnI09J9ybZpKoQeZ7YrhOeF+J
+         6qXGfRpQleYlh7IerzGR4KpK/gbT3WI3GJw+09kUhwffOUp55H0xBATOMGEQMHtsWNRD
+         3CXP1LVUBAaUtnBMd7Q5f5PbLx0dZnzrTEjUSJU8DdBGUqgPf7SPsrkznV+1xmpeoJGM
+         oIRiV0eIgqVzVREj1aPG6i3bxZw1VfP3xDKEHIwN1wobSMXmYtHzPu6cOjwsm5LFbvec
+         KWHA==
+X-Forwarded-Encrypted: i=1; AL+hErE6j46bD2zHhblhJETcRqPNtVrEwlK5dsqCIf0vMTY1jAkfofwEM6rqH0ASoaS2dXKUtl2MaaRP@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mUOrY02HckqvWO8fqKKlrSqjImH97npsgPMoO3FP2eKqj/bsH
+	BVtaBAEj+lqCkCsv1fXSDca6pnIgZWot18hpnSQc7CvKeWA4XfM3j9TmPaM3stgiWls=
+X-Gm-Gg: AZFdTZfJa0YnqeOKI1IMKxcyp/hheHHVycx5y33IHvdHKc7TQ59t/lPPNAQXAvdBFBc
+	/vAeOlv7mwPedhEGGxo7Pmh+zu4LhS2CaUy+O1hnmlFLTc4+cPovV78Clp7o66L8qf0sW3ifpwT
+	c0wSu9OxOAMN8y2by0LHhsYn9YgRBLXveDyoDpELDHhaDtW6LLfOS/cT+KtwUsum4ha1qXhqaZ1
+	/glWcwPOkCDdNkPMtrENUaNpXIIwYuT3lhm+4rpWvB941ef3aKUe7xzXZxMLzhyr+Ual9ve1057
+	lrdpNYB2U6zPMNpQ5YQi2omzfofOiv0xgS4jkjT4IQMB48CRtyK2OQxn5KErgerf2AhawqMeO0x
+	0uz1JqCSYTASZ0tyTqw7qfRKaoJNPFbedJL3yhn+w4TjGhdMzbtVYRxiHN9nopjItcPDKv5IWiS
+	0+uJY357Rv04huF+h6KAQ6nFKsgezsYy91eljiaz+kcIb2gdgnwBXTzDHq1bgs17FxOl9hbbpsJ
+	5IWXcZDpRPo170x6/nJl/ChHmwks2EcUlRZkAvGeim+mwcofwAidsp1ToVBC2Rm+BJBkP/csxAZ
+	8SWw+W+skeSXa5Qh6YAtuRQNcn3PBwfmlNg2F5yrM00O1Uwpnqn9Y0LunvYKLKV1mla1pSSpHn+
+	uvccMl0SPg0BMXBbQ0z3A0Rh3T4GK8xJMO//AuRL+dAKXZYDBiMTlLBm79TWTU78Mw0OfKc9ulL
+	iYMUV9KHAF1k1Q5WFsLeWAuPFkH+YjU/d96wU4IlDBAaihvUlZT596n04m+0tJ46Cw1nUKvj17F
+	UXNoOaCDsuN2AHJ/jk=
+X-Received: by 2002:a05:690c:a41a:10b0:8ae:4420:20ed with SMTP id 00721157ae682-8b75eb01302mr4890967b3.45.1796966556511;
+        Thu, 10 Dec 2026 21:22:36 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb683d9sm6008437b3.15.2026.12.10.21.22.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 21:22:35 -0800 (PST)
+Date: Fri, 11 Dec 2026 00:22:32 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Michal Hocko <mhocko@kernel.org>,
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Harry Yoo <harry@kernel.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Maarten Lankhorst <dev@lankhorst.se>, Maxime Ripard <mripard@kernel.org>,
+ Natalie Vock <nat@pixelcluster.dev>, Tejun Heo <tj@kernel.org>,
+ Oscar Salvador <osalvador@suse.de>, Balbir Singh <balbirs@nvidia.com>,
+ cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ kernel-team@meta.com
+Subject: Re: [PATCH v9 RESEND 5/7] mm/memcontrol: move memory stock to page
+ counters
+In-Reply-To: <20261207141943.3506310-6-joshua.hahnjy@gmail.com>
+References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
+ <20261207141943.3506310-6-joshua.hahnjy@gmail.com>
+Message-ID: <axuImGBdCaML7BMY@chrisdown.name>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -61,147 +111,30 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Fri, 11 Dec 2026 10:31:39 +0800 Muchun Song <muchun.song@linux.dev> wrote:
+Hi Joshua,
 
-> 
-> 
-> > argh.
-> > 
-> > Please have that empathy thing.  Understand that your recipients are
-> > humans who are buried in this llm-generated-etc.
-> > 
-> > The first thing we humans ask is "why should I care".  So tell us! 
-> > Right there in the first paragraph in three lines or less!
-> > 
-> > Fortunately we recipients have LLMs too.  With some prodding, mine
-> > produced this changelog:
-> > 
-> > : A memcg stat update which races with removal of that memcg can be lost
-> > : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
-> > : workingset shadow-node counts slightly off for good.  Found by Sashiko.
-> > : 
-> > : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-> > : 
-> > : That commit stopped taking rcu_read_lock() when the memcg is not dying.
-> > : With CONFIG_PREEMPT_RCU the task can then be preempted between that
-> > : check and the stat update.  The grace period which the css kill path
-> > : waits for ends, reparent_state_local() moves the memcg's local stats to
-> > : the parent and the update lands in the dead memcg.
-> > : 
-> > : Disabling preemption across the check and the update also fixes this,
-> > : but it measured 0.5% slower than the revert.
-> > 
-> > What do we think of that replacement?
-> 
-> Great.
+Joshua Hahn writes:
+>+	/*
+>+	 * With separate stocks, raw memory can exceed raw memsw, so memory can
+>+	 * fail first even when equal limits leave no room for swap. Don't swap
+>+	 * in that case, as if memsw had failed.
+>+	 */
+>+	if (READ_ONCE(memcg->memory.max) >= READ_ONCE(memcg->memsw.max))
+>+		return 0;
 
-Right.  I pasted in Harry's version instead :)
+Not that we care much about cgroup v1 any more, but this is another user
+visible v1 change from the separate stocks, so it's probably worth
+mentioning in the commit message next to the usage_in_bytes one.
 
-> Ever since AI came along, people's commit messages seem to carry way
-> more information, making them really hard to read.
+But other than that looks good to me, so:
 
-In some ways.  It used to be the case that a large part of my life was
-trying to turn non-English-speaking people's changelogs into something
-which I (and hopefully others) could understand.  No longer a problem!
+Reviewed-by: Chris Down <chris@chrisdown.name>
 
-I think the LLM-generated wall-of-words is potentially useful, but only
-to other LLMs.  So a happy compromise would be for us to put
-human-compatible text in the changelog and place the LLM stuff below
-the "---".  So recipients can then paste the whole thing into their own
-LLM and prod, poke, ask questions, seek alternatives, check prior
-mailing list discussions, etc.
+Thanks!
 
-
-Here's what I queued:
-
-From: Hui Zhu <zhuhui@kylinos.cn>
-Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
-Date: Thu, 10 Dec 2026 16:38:55 +0800
-
-This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-
-Commit 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is
-not dying") assumed that the RCU read lock is only needed for the walk
-from a dying memcg up to a non-dying ancestor, and skipped the RCU read
-lock when the memcg is not dying.
-
-The commit overlooked that the RCU read lock is required to guarantee
-that non-hierarchical stats are reparented and do not get lost. As a
-result, it broke the ordering between stat updates and reparenting.
-
-The sequence of memcg offlining is as follows:
-
-  1. Set CSS_DYING
-  2. Wait for RCU grace period
-  3. Do reparenting via mem_cgroup_css_offline()
-
-Paired with rcu_read_lock()/rcu_read_unlock() in the stat update path,
-this guarantees that either:
-
-  1) the updater sees CSS_DYING flag and redirects it to the first
-     non-dying ancestor, or
-
-  2) the update is applied to a memcg that may be dying, but if the
-     memcg dies in the meantime, RCU guarantees that the update
-     completes before reparenting, so it is reparented correctly.
-
-Without RCU, reparenting can complete between the dying check and the
-stat update, and the update is then lost in the dying memcg because its
-stats have already been moved to the parent.
-
-Revert the commit to ensure non-hierarchical stats do not get lost.
-
-[harry@kernel.org: redo changelog]
-Link: https://patch.msgid.link/20261210083855.482119-1-hui.zhu@linux.dev
-Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Muchun Song <muchun.song@linux.dev>
-Closes: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: <stable@vger.kernel.org>
-
- mm/memcontrol.c |   14 --------------
- 1 file changed, 14 deletions(-)
-
---- a/mm/memcontrol.c~revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying
-+++ a/mm/memcontrol.c
-@@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
- static inline struct mem_cgroup *
- get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
- {
--	/*
--	 * Fast path: the caller holds a reference to @memcg, so reading
--	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
--	 * is only needed to walk up to a non-dying ancestor, which
--	 * happens only while a memcg is actually being offlined.
--	 */
--	if (!memcg_is_dying(memcg)) {
--		*rcu_locked = false;
--		return memcg;
--	}
--
- 	rcu_read_lock();
- 	*rcu_locked = true;
- 
-@@ -937,9 +926,6 @@ get_non_dying_memcg_start(struct mem_cgr
- 
- static inline void get_non_dying_memcg_end(bool rcu_locked)
- {
--	if (!rcu_locked)
--		return;
--
- 	rcu_read_unlock();
- }
- 
-_
-
+Chris
