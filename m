@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972775;
-	b=wDU2Fi1fiF2WG2HWjaJCDgq5vkkiiDHwb4w15EgtPZH/7HaZ8vjtlB+STlV67kTTj5cx
-	 PiQkpWPmUoHvtlMdHd7DJK1FnglhtKA6IswJqu4TDn6KmtarM+GHuABn6jrK4TddbzxwD
-	 elJN+uNMTo3O94G03XPD99WdkrC+3IZVAHld1VRFBuVbXSOBhcuKwegrDiZn+tbIA4Ah8
-	 NbRhxkKq7/P88Kefx6BuJtjc8i1LCQ9XY3BnfYt74dxU6UYlvMGE1vpnzaFz5/A73aHqX
-	 2YKVGHX1PInmpvYWv6UnAu/jRT4gEOx+l3psJYjpMkatMZPGu7qvFmL0DKf9ydSE5zQ==
+	t=1796972794;
+	b=NqNpXFjygtcUvwJKDvO6yvRbH/sbZDLeloyXTj+ACwq9E967yyEJfIuvvn16tXeio/iv
+	 Gb6kBGFNvF9Nbpd4/sGcc7gNUoS7BeQKZj9W+lAh+4SHu5+UDIeWR8RVVOmaI6QjkKyo6
+	 mu/k0INxmQ1JobVBZtOATRN9x30Kfmx0SeXgAmjDlQkzqnF4SiFcAG8TAoT573GWlSEsB
+	 2o+212iqES5V46LhLvrdwcMUWyjxk7n5tl3RiLxOXL1pSOLbBysbj4Pui62pjmShHXDE1
+	 Qjowf3kc7+Uk1QzC4YQYjhW6Ehf2rB0bshnCOQ7bXxZp2JO62/stGEeh4TapQODzLeA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972794;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M32jH92GfG8HyTcBBGm5WpI8pGVxtk1QIma022m/Moc=;
-	b=2WdLilA+fx6/PoQ8d9xQXisfYQvqYI71UVtvin1ZRkHHusLJOZ0JSLW9dSLRl7QVnM8R
-	 LJBa437+t1uyYRX/vzM58jDoGjqy6q0A6NYisOvGKUygtZXal+qRcMmFmN7ROoN5H+3TU
-	 bwkmx9R5gAhRjn45vVkzT39oDOraTXLFkp/wzeb4E7ue/EMBfBbYY6awbuUnz6qc6aT+1
-	 WBXXSJLJK3VNC7Peu6jyd5YHsdSlbxjYUguf92RTrLhqwIty9/Dv3ySanzokT/wuhnk1C
-	 tFI/2QBC5RDEZ/FzydVsknpYN6isiIduDhV06DWtFKXm0OdYIWOOxBb3S0Bjur0gmvg==
+	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
+	b=NUnbT8TE1cmRUXZ8HkPaE/9jDcDM6ZnyWlF+7NlT6Ef+TdUiA+AQtzH+UshGR/J8SgTG
+	 xUS7iVvTk7stMEp+y5CXrZY4tLq8HtVnrUy4dblaUE2DN8N5/9NusGoCRD3jsc5M5JfMQ
+	 Etb1Agm/MHTM9vBvZm8U/FYZviZBzl/Hm7bqtV6akmzBqC88f98O4bXnr7vpFv5W4Z7NU
+	 pXU93YJ4Nke0Li9e+f5BACDiM2cxCJF1okB1zQZNIGwKiyXfs7vw6vAu85X74VYYnrvVd
+	 Exg2b4lmzmcAy0SDnBnPz6XBON75xcWSgRMpedPPuE0zf0Ocswox3P3Ewa9dcvkWQsA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfmqUTpg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXE1rINj;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7922606B5B7;
-	Fri, 11 Dec 2026 07:06:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706CF6076689;
+	Fri, 11 Dec 2026 07:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfmqUTpg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXE1rINj
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972774;
-	b=oy/BMvcLBnr/QjaXxyKS5bvE/mUiCD7uxjBwE4Hauq7TWACN/98CGsQsMIC65JiSLUv6
-	 2GBBgtlpzmp/iCQe6Py0NMDpUBkE5WN7dUEHXatF5TbzytMYX/NkRVCn2Glf2Z62k98he
-	 jZYgyCGkYbHoPi9HHWYDRUMUNnnPanCVKguMwskGI+K99CjrboVHDwb4VLE0aMV6SOKJX
-	 Ys6SqS45ZjSfo7rxq7OJlo9BV13O3SlyORVLd5Xjm46wPV8PTi7/0xZn/0WKOliZvaB2/
-	 pGkUdy/NLSuOuLU/Gy79XvV8u3ZBiH04IXYYOm49I0ZbOsD2O8syPat6WGVqo0sAJkg==
+	t=1796972794;
+	b=gwZb7s0BKcHvNOjz2GbBac0kBd7IiqgzpG2E0aApukrZRoYoAp//MQA5RygCIc7DfOKC
+	 IIFGvIx7Pqlt3J0Y+tKF1MwQCswbMyNAxQqXhgWjRHb3IuOMj4YPgX638PuV6VFM5P0g5
+	 w7hCth70ViySD7IiGfKJ9zgCLNP1OAcwCbz9MnwkyQcghxL5NwrfcHyRKaLmOphz8VxU2
+	 YjMYJ+UCmD2fHWVbIHUMOo/GNpIUnX8rP6CpEisYny18AJ8NFe2yAFmsNf94I5PM+0fJM
+	 Aez6D+Ny3Q5/13kkWE1DyeV2hSlALgn9m3cIowuFYG7gKoqneqXgueOyedYSkwrt8Vw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972774;
+	c=relaxed/relaxed; t=1796972794;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M32jH92GfG8HyTcBBGm5WpI8pGVxtk1QIma022m/Moc=;
-	b=wyUYGNHNPMJ4GCwTRH+fZLxqaiEiRhwU57YuEnQdGLZVfHF2fYoPxcZMI8SIZHmSJUZG
-	 Srw/6tlr5GXHPhm/ulsHLPynpNu5WbOxbSeqHEeNwSMPc+fErgbY332a8KlAVY70xj4LO
-	 1YkS+qxzKViHa5K+taKtDaH8MtEx8wDECSnNNGcrI3xePYVF3nqn5i+mh7scrPdj1E0LW
-	 Tn6v51hO4ekG49F/6NjsQQIh8DJTYXnYn6qIhya0otOE4NzHppFWrvWWvdCLNKn4KRYaT
-	 1nSfUc4QhSFa7fILHF3zJQBt7fvdhD5qWkNARVqDgmx4PODcrarAqss4Js/xk4Zxbfg==
+	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
+	b=Na63Ru7eUIhK/ZqqMsVuRZ59ya5G3UsBZsyrpuqeQ5Q3cC0j/PunZ1Br6JiJ/cZ7Wu2G
+	 YyQcwGPl06pvF5QstjD6UBA8k0g34mOqG2P7nwU0h/nRjiqEQIpoDGeCWKV7b3RjV1pG1
+	 a9az7TqW2Me4yfY79URejJb3pRcEvps88kkHHVNWbqvzbcF28wFif7BR2sFWVuS6vP0Cj
+	 SCHaR6MmpRY5zlqOvDvcpn7euFjlY7dNingGzBXWD4P7x1QZB46uY1qS0SUIojhFLaeDW
+	 IWOU3qJBQYCuI8EkyVV8Eaiwcewe5c1GAhjKUvy0xesAbWRsp1+XQlkUA995EXl1boA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 247E31F00AD7;
-	Fri, 11 Dec 2026 07:06:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD2D41F01559;
+	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972774;
-	bh=M32jH92GfG8HyTcBBGm5WpI8pGVxtk1QIma022m/Moc=;
+	s=k20260515; t=1796972793;
+	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jfmqUTpgz9o0LXyHwp4CE/QKAtXvICQlfP0xo9XVq1zSidgdMKiI9xNAw9vlC7wVT
-	 +XTsqwoWuouw3v5g94sANuprbYJGZizsJZzd9WCnE1QkyBDg6zscIYwkhTPXzzPU1Q
-	 yL5aeaQ9TNq3JT4vKHFDNBTAEOJEtxwwst5ScOqV8jLAV0WSgtig/Y3lv+85ynzg3o
-	 GEddGqB+NzRK6PKxI9JketI+2FVa+JMjYcALbfvojXfv5ZIZBMrxWo65FlYCUcLSPg
-	 gQNKQRMiZt9C8zvyzUbvYweElFbagbg57HLYZKhitGL06Eh3iM/STfFyITdExKquTm
-	 s+D8lcDdNssIw==
+	b=hXE1rINjil37njKBdfxvv6BUR5YjjHKgekBgySsuM3AZ7Mmkzy7/lnBaIysQxdtRc
+	 J1FoFOAb1hsS+a2E6K684TtlnP9yW/PncS/PCk3C2OMTIiOjCnrChfhS1NgPskX9XS
+	 hx3IYJHjXGHkA85HKmvZm5ZMzrdMnAuC9rpqIfKdKTLoeTzBMReGhAhe9MuzRyanmy
+	 ruIlel+QVgC8fMInhOIQCyRlWeutjyxy+Xn5WpxQy12JkuoD240wYJMt5CYZn5qeLd
+	 5GM5Ajbz4pn83LxxrWPjVfi9Wu/GnYWsJENWVtWmxewK7ehhX8Fb9F9XcfBx+c4f8N
+	 TZsYQimxmz2UA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 046985268C;
-	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 24C92526C7;
+	Fri, 11 Dec 2026 07:05:34 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:33 -0500
-Subject: [PATCH v7 47/65] mm/compaction: restrict compaction to
- N_MEMORY_COMPACTION
+Date: Fri, 11 Dec 2026 02:05:48 -0500
+Subject: [PATCH v7 62/65] selftests/dax: test private kmem devices and
+ services
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-47-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-62-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2489;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=20095;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=fbK2hpg/xu2LJ5quT010+4EMZEvDRqpk+vUO8CKBru4=;
- b=f/PLGtKOsvqao1xjNMKZry0fULTTUxCGrgrEb8wA3qwtOP8pikkcrkCpDf3h2Mw8UZ4xIF50X
- W6V3VZWy5tFByHkgSRpdxyD9d8Xi0acz/JQIKj9K8DG6uL+3oc17JLO
+ bh=ArfNvFi0oY7KXUkyVc39hmK1xWQuHrZALmC7DqaPPiQ=;
+ b=mqTcPGyNBdGeuL0wt3uoPH4GFCtMkX8IPy6ZS+Ho0rfZtnwH9SjcBkNXMtDPFYnBSVXnlC6XT
+ 5xZ5ixGjRQlD8pQCZYGS1r/77eEvvpvdrJju2RsCK5hLdwn9uHZy+//
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,76 +160,628 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Restrict compaction to N_MEMORY_COMPACTION instead of common memory:
-  - compact N_MEMORY_COMPACTION nodes for /proc/sys/vm/compact_memory.
-  - start kcompactd and trigger proactive compaction on those nodes.
+Test dax/kmem private mode on a device-dax instance:
+  - the private attribute across memory hotplug: private memory joins
+    has_private_memory, the mode changes only while unplugged, and
+    online common memory cannot become private. MemTotal grows when the
+    device's memory is onlined common, not when it is onlined private.
+  - services on the private node: kswapd and kcompactd run,
+    nodeN/reclaim and nodeN/compact are accepted, and HugeTLB pool
+    growth stays off the node. The per-node pool test first checks that
+    the same device grows the pool in common mode, and skips otherwise.
 
-Direct compaction is unchanged: an allocation compacts the zones on its
-zonelist, and a private node's zones are only on its private zonelist.
+The tests reconfigure a device, so they run only when DAX_KMEM_TEST_DEV
+names one (daxX.Y), or is "auto" to pick a device already bound to kmem
+whose memory is not online. Converting a device bound to another
+driver, whose contents are lost, must be asked for by name.
 
-nodeN/compact fails with -EOPNOTSUPP for private nodes without the
-state.
+The device's original configuration is restored on exit, and every
+restore step is checked: if one fails, the record is kept so the exit
+handler retries, and the failure is reported.
+
+Memory auto-onlining is turned off for the whole run, before kmem is
+loaded, and restored on exit. Otherwise a kmem probe can online the
+device's memory into a kernel zone as common memory, where unmovable
+allocations keep it from being unplugged to select private mode.
+
+The tests skip without memory hot-remove, and assume exclusive use of
+the machine and of the device.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/compaction.c     | 9 +++++----
- mm/memory_hotplug.c | 2 +-
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ tools/testing/selftests/dax/Makefile               |   3 +
+ tools/testing/selftests/dax/config                 |   2 +
+ tools/testing/selftests/dax/kmem_private.sh        | 120 +++++++++
+ .../testing/selftests/dax/kmem_private_services.sh | 133 ++++++++++
+ tools/testing/selftests/dax/private_node_common.sh | 292 +++++++++++++++++++++
+ 5 files changed, 550 insertions(+)
 
-diff --git a/mm/compaction.c b/mm/compaction.c
-index d59e9aa831ee..5bd2cc67555e 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -2963,7 +2963,7 @@ static int compact_nodes(void)
- 	/* Flush pending updates to the LRU lists */
- 	lru_add_drain_all();
+diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
+index 25a4f3d73a5b..55d2ba0de8d9 100644
+--- a/tools/testing/selftests/dax/Makefile
++++ b/tools/testing/selftests/dax/Makefile
+@@ -2,5 +2,8 @@
+ all:
  
--	for_each_node_state(nid, N_MEMORY_COMMON) {
-+	for_each_node_state(nid, N_MEMORY_COMPACTION) {
- 		ret = compact_node(NODE_DATA(nid), false);
- 		if (ret)
- 			return ret;
-@@ -2982,7 +2982,7 @@ static int compaction_proactiveness_sysctl_handler(const struct ctl_table *table
- 		return rc;
+ TEST_PROGS := dax-kmem-hotplug.sh
++TEST_PROGS += kmem_private.sh
++TEST_PROGS += kmem_private_services.sh
++TEST_FILES := private_node_common.sh
  
- 	if (write && sysctl_compaction_proactiveness) {
--		for_each_node_state(nid, N_MEMORY_COMMON) {
-+		for_each_node_state(nid, N_MEMORY_COMPACTION) {
- 			pg_data_t *pgdat = NODE_DATA(nid);
- 
- 			if (pgdat->proactive_compact_trigger)
-@@ -3028,7 +3028,8 @@ static ssize_t compact_store(struct device *dev,
- 	int nid = dev->id;
- 
- 	if (nid >= 0 && nid < nr_node_ids && node_online(nid)) {
--		if (node_state(nid, N_MEMORY_PRIVATE))
-+		if (node_state(nid, N_MEMORY) &&
-+		    !node_state(nid, N_MEMORY_COMPACTION))
- 			return -EOPNOTSUPP;
- 
- 		/* Flush pending updates to the LRU lists */
-@@ -3359,7 +3360,7 @@ static int __init kcompactd_init(void)
- {
- 	int nid;
- 
--	for_each_node_state(nid, N_MEMORY_COMMON)
-+	for_each_node_state(nid, N_MEMORY_COMPACTION)
- 		kcompactd_run(nid);
- 	register_sysctl_init("vm", vm_compaction);
- 	return 0;
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 9c442ac0f457..b21b8aa9a3ec 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1237,7 +1237,7 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
- 
- 	if (node_state(nid, N_MEMORY_COMMON))
- 		kswapd_run(nid);
--	if (node_state(nid, N_MEMORY_COMMON))
-+	if (node_state(nid, N_MEMORY_COMPACTION))
- 		kcompactd_run(nid);
- 
- 	if (node_arg.nid >= 0)
+ include ../lib.mk
+diff --git a/tools/testing/selftests/dax/config b/tools/testing/selftests/dax/config
+index 4c9aaeb6ceb4..42853ed9e99f 100644
+--- a/tools/testing/selftests/dax/config
++++ b/tools/testing/selftests/dax/config
+@@ -2,3 +2,5 @@ CONFIG_DEV_DAX=m
+ CONFIG_DEV_DAX_KMEM=m
+ CONFIG_MEMORY_HOTPLUG=y
+ CONFIG_MEMORY_HOTREMOVE=y
++CONFIG_NUMA=y
++CONFIG_COMPACTION=y
+diff --git a/tools/testing/selftests/dax/kmem_private.sh b/tools/testing/selftests/dax/kmem_private.sh
+new file mode 100755
+index 000000000000..4917188a3e6a
+--- /dev/null
++++ b/tools/testing/selftests/dax/kmem_private.sh
+@@ -0,0 +1,120 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Exercise the kmem "private" attribute across memory hotplug: when it may
++# change, and whether onlined memory joins has_private_memory or
++# has_common_memory.
++#
++# Needs root and DAX_KMEM_TEST_DEV=<daxX.Y|auto>, see private_node_common.sh.
++
++# shellcheck disable=SC1091
++DIR="$(dirname "$(readlink -f "$0")")"
++. "$DIR"/../kselftest/ktap_helpers.sh
++. "$DIR"/private_node_common.sh
++
++memtotal_kb()
++{
++	awk '/^MemTotal:/ { print $2 }' /proc/meminfo
++}
++
++node_memtotal_kb()
++{
++	awk '/MemTotal:/ { print $4 }' "$NODE_BASE/node$1/meminfo"
++}
++
++trap pn_cleanup EXIT
++pn_setup
++
++if ! echo unplugged > "$D/state" 2>/dev/null ||
++   pn_node_in "$PN" has_memory; then
++	ktap_exit_fail_msg "private memory cannot be unplugged"
++fi
++
++ktap_set_plan 9
++
++name="private mode can be selected while unplugged"
++if echo 0 > "$D/private" 2>/dev/null && echo 1 > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 1 ]; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="invalid private setting is rejected"
++if ! echo invalid > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 1 ]; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++mt_unplugged=$(memtotal_kb)
++name="private online publishes private memory"
++if echo online_movable > "$D/state" 2>/dev/null &&
++   pn_node_is_private "$PN" && ! pn_node_in "$PN" has_common_memory; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++mt_private=$(memtotal_kb)
++pn_total=$(node_memtotal_kb "$PN")
++
++# Writing the current value again is accepted.
++name="private mode cannot change while memory blocks exist"
++if ! echo 0 > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 1 ] && echo 1 > "$D/private" 2>/dev/null; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="unplug removes the private node from memory lists"
++if echo unplugged > "$D/state" 2>/dev/null &&
++   ! pn_node_in "$PN" has_memory &&
++   ! pn_node_in "$PN" has_private_memory; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="common mode preserves normal kmem behavior"
++if echo 0 > "$D/private" 2>/dev/null &&
++   echo online_movable > "$D/state" 2>/dev/null &&
++   pn_node_in "$PN" has_common_memory; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++# The node's meminfo counts private memory; MemTotal grows only with common.
++mt_common=$(memtotal_kb)
++name="only common memory counts toward MemTotal"
++if [ "${pn_total:-0}" -gt 0 ] &&
++   [ $((mt_private - mt_unplugged)) -lt $((pn_total / 2)) ] &&
++   [ $((mt_common - mt_unplugged)) -gt $((pn_total / 2)) ]; then
++	ktap_test_pass "$name"
++else
++	ktap_print_msg "MemTotal unplugged/private/common: $mt_unplugged/$mt_private/$mt_common kB"
++	ktap_print_msg "node $PN MemTotal $pn_total kB"
++	ktap_test_fail "$name"
++fi
++
++name="online common memory cannot be reclassified as private"
++if ! echo 1 > "$D/private" 2>/dev/null &&
++   [ "$(cat "$D/private")" = 0 ]; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++name="private mode can be restored through an unplug cycle"
++if echo unplugged > "$D/state" 2>/dev/null &&
++   echo 1 > "$D/private" 2>/dev/null &&
++   echo online_movable > "$D/state" 2>/dev/null &&
++   pn_node_is_private "$PN"; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++ktap_finished
+diff --git a/tools/testing/selftests/dax/kmem_private_services.sh b/tools/testing/selftests/dax/kmem_private_services.sh
+new file mode 100755
+index 000000000000..409963a2a98d
+--- /dev/null
++++ b/tools/testing/selftests/dax/kmem_private_services.sh
+@@ -0,0 +1,133 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check which MM services a private kmem node gets: no HugeTLB pool pages,
++# but kswapd, kcompactd and per-node compaction and reclaim.
++#
++# Needs root and DAX_KMEM_TEST_DEV=<daxX.Y|auto>, see private_node_common.sh.
++
++# shellcheck disable=SC1091
++DIR="$(dirname "$(readlink -f "$0")")"
++. "$DIR"/../kselftest/ktap_helpers.sh
++. "$DIR"/private_node_common.sh
++
++# Pool sizes to restore on exit, recorded before a pool is resized.
++pool_before=
++global_before=
++
++cleanup()
++{
++	[ -z "$pool_before" ] || echo "$pool_before" > "$pool" 2>/dev/null
++	[ -z "$global_before" ] || echo "$global_before" > "$global" 2>/dev/null
++	pn_cleanup
++}
++
++# Switch the device to private mode $1 and online it again.
++set_private()
++{
++	echo unplugged > "$D/state" 2>/dev/null &&
++		echo "$1" > "$D/private" 2>/dev/null &&
++		echo online_movable > "$D/state" 2>/dev/null
++}
++
++trap cleanup EXIT
++pn_setup
++
++ktap_set_plan 5
++
++# Use the default size: a gigantic page may not fit the device at all.
++hsize=$(awk '/^Hugepagesize:/ { print $2 }' /proc/meminfo)
++pool="$NODE_BASE/node$PN/hugepages/hugepages-${hsize}kB/nr_hugepages"
++global=/sys/kernel/mm/hugepages/hugepages-${hsize}kB/nr_hugepages
++name_node="per-node HugeTLB pool growth skips private memory"
++name_global="HugeTLB pool growth falls back to other nodes"
++if [ -z "$hsize" ] || [ ! -w "$pool" ] || [ ! -w "$global" ]; then
++	ktap_print_msg "HugeTLB pools unavailable"
++	ktap_test_skip "$name_node"
++	ktap_test_skip "$name_global"
++else
++	pool_before=$(cat "$pool")
++	global_before=$(cat "$global")
++
++	# Positive control: the same memory in common mode grows the pool.
++	control=
++	if set_private 0 && pn_node_in "$PN" has_common_memory &&
++	   echo $((pool_before + 8)) > "$pool" 2>/dev/null; then
++		control=$(cat "$pool")
++	fi
++	if ! echo "$pool_before" > "$pool" 2>/dev/null ||
++	   ! set_private 1 || ! pn_node_is_private "$PN"; then
++		ktap_exit_fail_msg "cannot restore private mode"
++	fi
++
++	if [ -z "$control" ] || [ "$control" -le "$pool_before" ]; then
++		ktap_print_msg "the device cannot grow the pool in common mode"
++		ktap_test_skip "$name_node"
++	else
++		echo $((pool_before + 8)) > "$pool" 2>/dev/null
++		after=$(cat "$pool")
++		echo "$pool_before" > "$pool" 2>/dev/null
++		if [ "$after" = "$pool_before" ]; then
++			ktap_test_pass "$name_node"
++		else
++			ktap_print_msg "private-node pool grew $pool_before->$after"
++			ktap_test_fail "$name_node"
++		fi
++	fi
++
++	echo $((global_before + 64)) > "$global" 2>/dev/null
++	gafter=$(cat "$global")
++	after=$(cat "$pool")
++	echo "$global_before" > "$global" 2>/dev/null
++	if [ "$gafter" -le "$global_before" ]; then
++		ktap_print_msg "HugeTLB pool could not grow on any node"
++		ktap_test_skip "$name_global"
++	elif [ "$after" = "$pool_before" ]; then
++		ktap_test_pass "$name_global"
++	else
++		ktap_print_msg "private-node pool grew $pool_before->$after"
++		ktap_test_fail "$name_global"
++	fi
++fi
++
++compact="$NODE_BASE/node$PN/compact"
++name="kswapd and kcompactd run for the private node"
++if ! pgrep -x "kswapd$PN" >/dev/null; then
++	ktap_print_msg "kswapd$PN is not running"
++	ktap_test_fail "$name"
++elif [ ! -e "$compact" ]; then
++	ktap_print_msg "kcompactd unavailable without compaction"
++	ktap_test_skip "$name"
++elif pgrep -x "kcompactd$PN" >/dev/null; then
++	ktap_test_pass "$name"
++else
++	ktap_print_msg "kcompactd$PN is not running"
++	ktap_test_fail "$name"
++fi
++
++name="private-node compaction is accepted"
++if [ ! -e "$compact" ]; then
++	ktap_print_msg "per-node compaction unavailable"
++	ktap_test_skip "$name"
++elif echo 1 > "$compact" 2>/dev/null; then
++	ktap_test_pass "$name"
++else
++	ktap_test_fail "$name"
++fi
++
++reclaim="$NODE_BASE/node$PN/reclaim"
++name="private-node reclaim is accepted"
++if [ ! -e "$reclaim" ]; then
++	ktap_print_msg "per-node reclaim unavailable"
++	ktap_test_skip "$name"
++elif err=$(export LC_ALL=C; echo 1M 2>&1 > "$reclaim"); then
++	ktap_test_pass "$name"
++elif [[ $err == *"Resource temporarily unavailable"* ]]; then
++	# An idle node may have nothing to reclaim.
++	ktap_test_pass "$name"
++else
++	ktap_print_msg "$err"
++	ktap_test_fail "$name"
++fi
++
++ktap_finished
+diff --git a/tools/testing/selftests/dax/private_node_common.sh b/tools/testing/selftests/dax/private_node_common.sh
+new file mode 100644
+index 000000000000..b30ad9684872
+--- /dev/null
++++ b/tools/testing/selftests/dax/private_node_common.sh
+@@ -0,0 +1,292 @@
++# SPDX-License-Identifier: GPL-2.0
++# shellcheck shell=bash disable=SC2034
++# Helpers shared by the kmem_private*.sh selftests, sourced after
++# ../kselftest/ktap_helpers.sh.
++#
++# DAX_KMEM_TEST_DEV=<daxX.Y|auto> opts into reconfiguring a device-dax
++# instance as private kmem memory. "auto" only uses a device already bound
++# to kmem whose memory is not online. A named device is used whatever its
++# driver and state: a device bound to another driver, such as device_dax, is
++# handed to the page allocator and its contents are lost. Either is restored
++# on exit.
++#
++# The tests assume exclusive use of the machine and of the device: no other
++# test instance, and no other user of the device or of the system-wide
++# settings they change (memory auto-onlining, HugeTLB pools, cgroup
++# controllers).
++#
++# pn_setup() sets D to the sysfs directory of that device and PN to its node.
++# Scripts restore the system with pn_cleanup() on exit.
++
++DAX_BASE=/sys/bus/dax/devices
++NODE_BASE=/sys/devices/system/node
++MEM_BASE=/sys/devices/system/memory
++
++# Whether nodelist $1 (e.g. "0-2,4") contains node $2.
++pn_nodelist_has()
++{
++	local nid=$2 token low high
++
++	for token in ${1//,/ }; do
++		low=${token%-*}
++		high=${token#*-}
++		if [ "$nid" -ge "$low" ] 2>/dev/null &&
++		   [ "$nid" -le "$high" ] 2>/dev/null; then
++			return 0
++		fi
++	done
++	return 1
++}
++
++# Whether node $1 is in the node state list $2, e.g. has_memory.
++pn_node_in()
++{
++	[ -r "$NODE_BASE/$2" ] &&
++		pn_nodelist_has "$(cat "$NODE_BASE/$2")" "$1"
++}
++
++pn_node_is_private()
++{
++	pn_node_in "$1" has_private_memory
++}
++
++# Whether memory hot-remove is supported, which unplugging kmem memory needs.
++pn_hotremove_supported()
++{
++	local f
++
++	for f in "$MEM_BASE"/memory*/removable; do
++		[ "$(cat "$f" 2>/dev/null)" = 1 ]
++		return
++	done
++	return 1
++}
++
++# Turn memory auto-onlining off for the rest of the test, so that binding kmem
++# adds memory offline. pn_cleanup() restores the recorded policy.
++pn_auto_online_off()
++{
++	[ -z "${PN_AUTO_ONLINE:-}" ] || return 0
++	PN_AUTO_ONLINE=$(cat "$MEM_BASE/auto_online_blocks" 2>/dev/null) ||
++		return 1
++	if ! echo offline > "$MEM_BASE/auto_online_blocks" 2>/dev/null; then
++		PN_AUTO_ONLINE=
++		return 1
++	fi
++}
++
++pn_auto_online_restore()
++{
++	[ -n "${PN_AUTO_ONLINE:-}" ] || return 0
++	echo "$PN_AUTO_ONLINE" > "$MEM_BASE/auto_online_blocks" 2>/dev/null ||
++		return 1
++	PN_AUTO_ONLINE=
++}
++
++# Record the original configuration of device $1, bound to driver $2, for
++# pn_unbind_kmem_private().
++pn_record_kmem()
++{
++	# Binding the recorded device again keeps its original configuration.
++	[ "${PN_DEV:-}" != "$1" ] || return 0
++	PN_DEV=$1
++	PN_ORIG_DRIVER=$2
++	PN_ORIG_STATE=$(cat "$1/state" 2>/dev/null)
++	PN_ORIG_PRIVATE=$(cat "$1/private" 2>/dev/null)
++	PN_NEW_ID=
++}
++
++# Bind device $1 to kmem, adding an ID only if kmem does not match it yet.
++# The probe adds the device's memory offline, as pn_setup() turned
++# auto-onlining off: memory onlined as common may not unplug again to select
++# private mode.
++pn_kmem_bind()
++{
++	local name=$1
++
++	echo "$name" > /sys/bus/dax/drivers/kmem/bind 2>/dev/null && return 0
++	echo "$name" > /sys/bus/dax/drivers/kmem/new_id || return 1
++	PN_NEW_ID=1
++}
++
++# Move device $1 from driver $2 to kmem and online it as private memory on
++# node $3.
++pn_online_private()
++{
++	local dev=$1 driver=$2 nid=$3 name
++
++	name=$(basename "$dev")
++	if [ "$driver" = kmem ]; then
++		echo unplugged > "$dev/state" || return 1
++	elif [ -n "$driver" ]; then
++		echo "$name" > "/sys/bus/dax/drivers/$driver/unbind" || return 1
++	fi
++	# A private node holds the memory of this device only.
++	if pn_node_in "$nid" has_memory; then
++		return 1
++	fi
++	if [ "$driver" != kmem ]; then
++		pn_kmem_bind "$name" || return 1
++	fi
++	echo unplugged > "$dev/state" &&
++		echo 1 > "$dev/private" &&
++		echo online_movable > "$dev/state" &&
++		pn_node_is_private "$nid"
++}
++
++# Online device $1 as private kmem memory, or return 1 if it is unusable.
++pn_bind_kmem_private()
++{
++	local dev=$1 name driver nid state
++
++	name=$(basename "$dev")
++	nid=$(cat "$dev/target_node" 2>/dev/null) || return 1
++	driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
++	state=$(cat "$dev/state" 2>/dev/null)
++	# Converting any other device to kmem must be asked for by name.
++	if [ "$DAX_KMEM_TEST_DEV" = auto ] && [ "$driver" != kmem ]; then
++		return 1
++	fi
++	if [ "$driver" = kmem ] && [ "$state" != unplugged ] &&
++	   [ "$state" != offline ]; then
++		# Leave online kmem memory alone unless it is ours or was named.
++		if [ "$DAX_KMEM_TEST_DEV" = auto ] &&
++		   [ "${PN_DEV:-}" != "$dev" ]; then
++			return 1
++		fi
++		if [ "$(cat "$dev/private" 2>/dev/null)" = 1 ] &&
++		   pn_node_is_private "$nid"; then
++			pn_record_kmem "$dev" "$driver"
++			return 0
++		fi
++	elif pn_node_in "$nid" has_memory; then
++		return 1
++	fi
++
++	pn_record_kmem "$dev" "$driver"
++	if ! pn_online_private "$dev" "$driver" "$nid" 2>/dev/null; then
++		pn_unbind_kmem_private || ktap_print_msg "cannot restore $name"
++		return 1
++	fi
++}
++
++# Restore the device recorded by pn_bind_kmem_private(), if any. Every step
++# must succeed before the record is dropped; otherwise keep it, so that a
++# later call can retry, and fail.
++pn_unbind_kmem_private()
++{
++	local dev=${PN_DEV:-} name driver
++
++	[ -n "$dev" ] || return 0
++	name=$(basename "$dev")
++	driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
++	if [ "$driver" = kmem ]; then
++		echo unplugged > "$dev/state" 2>/dev/null || return 1
++		if [ -n "$PN_ORIG_PRIVATE" ] &&
++		   [ "$(cat "$dev/private" 2>/dev/null)" != "$PN_ORIG_PRIVATE" ]; then
++			echo "$PN_ORIG_PRIVATE" > "$dev/private" 2>/dev/null ||
++				return 1
++		fi
++	fi
++	if [ "$PN_ORIG_DRIVER" = kmem ]; then
++		case "$PN_ORIG_STATE" in
++		unplugged) ;;
++		offline)
++			# Probing with auto-onlining off adds the blocks offline.
++			if [ "$driver" = kmem ]; then
++				echo "$name" > /sys/bus/dax/drivers/kmem/unbind \
++					2>/dev/null || return 1
++			fi
++			echo "$name" > /sys/bus/dax/drivers/kmem/bind \
++				2>/dev/null || return 1
++			;;
++		*)
++			echo "$PN_ORIG_STATE" > "$dev/state" 2>/dev/null ||
++				return 1
++			;;
++		esac
++		PN_DEV=
++		return 0
++	fi
++	if [ "$driver" = kmem ]; then
++		echo "$name" > /sys/bus/dax/drivers/kmem/unbind 2>/dev/null ||
++			return 1
++	fi
++	if [ -n "$PN_NEW_ID" ]; then
++		echo "$name" > /sys/bus/dax/drivers/kmem/remove_id 2>/dev/null ||
++			return 1
++		PN_NEW_ID=
++	fi
++	if [ -n "$PN_ORIG_DRIVER" ] && [ ! -e "$dev/driver" ]; then
++		echo "$name" > "/sys/bus/dax/drivers/$PN_ORIG_DRIVER/bind" \
++			2>/dev/null || return 1
++	fi
++	PN_DEV=
++}
++
++# Restore the device and memory auto-onlining, for the EXIT trap.
++pn_cleanup()
++{
++	local rc=0
++
++	if ! pn_unbind_kmem_private; then
++		ktap_print_msg "cannot restore ${PN_DEV:-the device}"
++		rc=1
++	fi
++	pn_auto_online_restore || rc=1
++	return "$rc"
++}
++
++pn_skip()
++{
++	ktap_skip_all "$1"
++	exit "$KSFT_SKIP"
++}
++
++# An explicitly selected device must provision, auto may find none.
++pn_skip_or_fail()
++{
++	if [ "$DAX_KMEM_TEST_DEV" = auto ]; then
++		pn_skip "$1"
++	fi
++	ktap_exit_fail_msg "$1"
++}
++
++# Print the KTAP header, check the prerequisites and bind a private kmem
++# device, setting D and PN.
++pn_setup()
++{
++	local dev nid
++
++	ktap_print_header
++	[ "$(id -u)" = 0 ] || pn_skip "must be run as root"
++	[ -n "${DAX_KMEM_TEST_DEV:-}" ] ||
++		pn_skip "set DAX_KMEM_TEST_DEV=<daxX.Y|auto> to select a test device"
++	[ -e "$NODE_BASE/has_private_memory" ] ||
++		pn_skip "kernel lacks private memory nodes"
++	# kmem's private attribute needs memory hot-remove to change mode.
++	pn_hotremove_supported || pn_skip "kernel lacks memory hot-remove"
++	# Loading kmem probes matching devices: keep their memory offline.
++	pn_auto_online_off || pn_skip "cannot turn memory auto-onlining off"
++	modprobe -q kmem 2>/dev/null
++	[ -d /sys/bus/dax/drivers/kmem ] || pn_skip "dax kmem driver unavailable"
++
++	for dev in "$DAX_BASE"/dax*; do
++		if [ "$DAX_KMEM_TEST_DEV" != auto ] &&
++		   [ "$(basename "$dev")" != "$DAX_KMEM_TEST_DEV" ]; then
++			continue
++		fi
++		nid=$(cat "$dev/target_node" 2>/dev/null) || continue
++		[ "$nid" -ge 0 ] 2>/dev/null || continue
++		if ! pn_bind_kmem_private "$dev"; then
++			# Only one device can be recorded for restoring.
++			[ -z "${PN_DEV:-}" ] ||
++				ktap_exit_fail_msg "cannot restore $(basename "$dev")"
++			continue
++		fi
++		D=$dev
++		PN=$nid
++		return 0
++	done
++	pn_skip_or_fail "no private kmem device"
++}
 
 -- 
 2.56.1
