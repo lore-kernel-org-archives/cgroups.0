@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008626;
-	b=u1u/zWiDBKVfHm2jLKGiCUNU42dOjtehuJ7MU6FXzdHr/+OaIzKN+920zR++ox2FYibp
-	 4tpqSnqLFwYUo578Ms0p5H3afT57yEcGBvpSIhW15F7gYLcJrRJeZs8A29KpRmCkcfcWh
-	 Pj/eiSVJeAvl4d57ekqqJQiKl5ZbPNUJ8AHGqvJa9nTnTcXbN4LpxE2H2Gw0CpH2fLjn5
-	 9SryjYoFCMT6/ynM6pMI/FdDNA7E1MjXaNn6x7HdwoF5OXBpVD1YO9MOikwGS78Q9TPPa
-	 GGkk+ehUWvMlQndYjc870Qtz97R5TmEycNci1yc+LyQjNnyBotGmy8RdhSHHLsJyisQ==
+	b=IlzSf08UInE51QsakAAkjrGsZ5Y2wDFMhqYrO0R0JJT+elqAFpwk2aiD3kELQbV92dh2
+	 yWMZ+zvqYg9HrRaydrew5fuL7aCMltf4rgf7BooVmN4GuKtBHznfrqZ3w1ygt1Wnv90f0
+	 B6C0nvw+RAnnZxVdO0Tr++oshkgSB2THTawptHwqCng/OdXtvA6Ke5l494zbcP/4SQjoy
+	 uLoaemOzvnrvcIFhjKvFrGC+nBP3F4UtbsvldLHaZyxBX/Qjtef+I+K7R3l9cpnjXZGea
+	 TQ+P1QA9km4PNbJhGQ+QWQ1k4z7NBW5EwA2u+nrd9e/rjPCFKH5VIGG5694DqSiAn9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008626;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7HIxoBX6pkNBar4bPTQlGJ2P3PCewL6N2LgTjw8Cvjo=;
-	b=3tLAVIO06Hu2/vT70q5FyHZy0FqAAOH4b0UNTOXh5r7UGw3ONvThVnNMn3/jMNu3xNsE
-	 U7QQlmfzpe6UJPwOyG8O0uEEuwM43T1vI0g++7ZWFV/M1GpSLYFo6Bq0j9wgFMuMTbgvd
-	 qTi+sDcnrMwe4WNrqgGEwyBjOdedclBaxrT3i4MImukco4bGZTqH80umoSA40PaX2BYqt
-	 nHyJ7oO4H8Vv8Yh9GL8P6OWOSVx1V8HK6dyFgd42q61LKvcaNaiRlGxcLd0cQKoXGNBMa
-	 LFttyXAZWLDwViKyEc6kmjSjywD18UkdEIVIalUNqAIeTeh84hZ85FIt7gQLZFkdANA==
+	bh=FR7i2jIjZfbAEYmdQ63n5Smoomkqu5fxxMB5oww8IRY=;
+	b=iQFEZtB4IDXWERjaOoebmTxTMqZXEyeAL7DUezwvH835PcX1aVzi1l7VFFBI1HuVw7Hh
+	 aI2t0WNF1nnrkRD7oMiwq0ky+krToHNzlEVyr+Z6E6BYQzdJsYLQhv+TRKuyO0viVzgMs
+	 yFYc+ycJDigGDozkFhz/GZMUDult7Hz+om4mKD0s/jjBJyxHFd5YxtHElfYVm7riOCGDj
+	 fMOacgcwoOlvRWh83cQA7hHNHMe6wXRVKJHL10Bz+GqmT4dNVB7X1IiUIo1VDq+rJwupR
+	 Yun/u19u8sR6992smMyfKz0AgzXqGLMcsYWyPPZMUFdnlviQl3+SGui8gSKX5xSVxzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=EiAymSc5;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VLr32aXu;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87DE606A6A6;
-	Fri, 11 Dec 2026 17:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A87DE606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70EC606A6A0;
+	Fri, 11 Dec 2026 17:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C70EC606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=EiAymSc5
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VLr32aXu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008617;
-	bh=7HIxoBX6pkNBar4bPTQlGJ2P3PCewL6N2LgTjw8Cvjo=;
+	s=smtpout1; t=1797008619;
+	bh=FR7i2jIjZfbAEYmdQ63n5Smoomkqu5fxxMB5oww8IRY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=EiAymSc5xN0zEO4f9xa9J6qBk1oRazO7EsAU2xVbXs5blVi5fwyOtFjjFP1JndFSd
-	 DUTIZ65zmrY9Dc4SszCYAeCNYtzYyKdZMKHNkjAr76qIDnN8AgDdvN9AbiXKvehDRb
-	 1VpnpNOCu8oCU4RW9NWJsVAIQzwcsp0lN4iHyAUfyz6fWnEpYvb3s86qi4oQVbQIgc
-	 u8OLBsXX9trUMVI3CowRiumoz+puVIlNpQ27BrWuog0eHcU746DUmyfxr6x16V65K7
-	 UaDTpLOXkHIAKNdYprrPQstdqgW5biHLO9aA4I+xBlcLRmyJv1az3/3n43KDyN98dS
-	 QZr1OYjkveZ4w==
+	b=VLr32aXu0Cx4Mws4qzFH20D6R/4BbcM9xeuGhTiArTcqxkk85rJbijKf4i303cb45
+	 /HW8w9ALtuCMdBFvhg8pQLlmnl2T+iTdhyPbYBJ/jkyxPsqX61N6C42A9MsJyhg0fB
+	 7PefxPwXDE7v4E9wpwz6HVstBkHe1EvtwfXoOA+L9IxtSE0gmGGOYKopXQPZMdap+7
+	 lcc+ZXcFOVYEecjh36LkT6uLQs8i1vS2j/tE/QpfVhSpaBsoULtK4ODZTCp4WuKNeN
+	 UUARJlf1qcuRewgEtAX5+AOg97G3YfVTW9AaTatcKssa7R3jmy0kPo3mt6gs/38hY2
+	 /5gx2Lcq1/EBg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB13W4QzfFZ;
-	Fri, 11 Dec 2026 12:03:37 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB32wtrzdRM;
+	Fri, 11 Dec 2026 12:03:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 08/58] sched/deadline: Leave an active task alone in the inactive timer
-Date: Fri, 11 Dec 2026 12:02:43 -0500
-Message-ID: <bdebfb5e734881488064e6a31f31fb035b8401ac.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 17/58] sched/deadline: Leave a released dead task out of a rebuild
+Date: Fri, 11 Dec 2026 12:02:52 -0500
+Message-ID: <029c2c2399058f879ea8cd162f540e069d8c7915.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,80 +101,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-inactive_task_timer() runs at the 0-lag time of a deadline task that
-blocked. A wakeup cannot cancel the timer once its handler runs. So
-task_contending() clears dl_non_contending. The comment there says that
-the handler then sees the flag clear, and leaves the active utilization
-alone.
+A rebuild of the root domains' accounting clears total_bw. Then it
+adds the dl_bw of each deadline task it finds. The walk of the task
+list, added earlier in this series, finds a dead task until it is
+reaped. By reading, the walk of each cpuset in mainline finds one too
+during its last schedule, if its process has other live threads. This
+holds since commit d245698d727a ("cgroup: Defer task cgroup unlink
+until after the task is done switching out").
 
-But the handler first checks whether the task left the class or is
-dying. It checks dl_non_contending after that. For a dying task, this
-first branch releases total_bw and clears the parameters, even if the
-task woke up in between. switched_to_dl() cannot cancel a running
-handler either, so a task that comes back into the class and then dies
-takes the same branch.
+At its last schedule, a dead task past its 0-lag time releases its
+bandwidth. Then it sets dl_bw to 0, under the same rq lock.
+dl_add_task_root_domain() took that lock, so it never saw the task in
+between. Commit 318e18ed22e8 ("sched/deadline: Walk up cpuset
+hierarchy to decide root domain when hot-unplug") reads the root
+domain from the cpuset of the task. It no longer takes the rq lock.
 
-T is a SCHED_DEADLINE task on CPU 1. It blocked before its 0-lag time,
-so dl_non_contending is set and its inactive timer is armed. The timer
-fires on CPU 0. CPU 0 is then delayed, for example by a preempted vCPU,
-and gets the rq lock of T only after T has exited:
+T exits on CPU 0, and CPU 1 rebuilds the accounting. bw is the dl_bw
+of T, and dl_bw_cpu the CPU recorded with it:
 
-  CPU 0                            CPU 1
-  inactive_task_timer() runs
-    task_rq_lock(T) waits
-                                   T wakes up
-                                     task_contending():
-                                       dl_non_contending = 0
-                                       cannot cancel the timer
-                                   T exits
-                                     do_task_dead():
-                                       T->__state = TASK_DEAD
-    gets the lock
-    T is TASK_DEAD:
-      releases total_bw
-      __dl_clear_params()
-                                     __schedule()
-                                       dequeue_task_dl(T)
-                                         task_non_contending():
-                                           dl_runtime == 0, returns
+  CPU 0 (T)                                  CPU 1 (rebuild)
 
-The last dequeue of T then leaves its bandwidth in running_bw and in
-this_bw of CPU 1. schedutil reads running_bw, so CPU 1 would keep a
-raised minimum frequency. GRUB would also reclaim less runtime there.
+  do_task_dead(): TASK_DEAD, under pi_lock
+  __schedule(): T's rq lock taken
+    task_non_contending(T)
+      dl_task_release_bw(T)
+        total_bw -= bw
+        dl_bw_cpu = -1
+                                             dl_rebuild_rd_accounting()
+                                               dl_clear_root_domains()
+                                                 total_bw reset
+                                               dl_add_task_root_domain(T)
+                                                 T's pi_lock taken
+                                                 dl_bw != 0
+                                                 total_bw += bw
+      dl_release_params(T): dl_bw = 0
 
-Fix this by leaving the task alone when it is in the class and
-dl_non_contending is clear. Its last dequeue then removes its
-bandwidth, as for any task that dies.
+The walk skips a task that released its bandwidth after the clear. T
+released it before, so the walk counts bw again, and nothing releases
+it. Until the next rebuild, sched_setattr() would fail with EBUSY for
+a deadline task that fits in the root domain. Taking one of its CPUs
+offline could fail too. This needs a deadline task to exit while a
+CPU hotplug or a cpuset partition change rebuilds the accounting.
 
-The Sashiko AI review of this series found this case by reading. It was
-not reproduced.
+Fix this by leaving out a dead task with no CPU recorded. The release
+clears dl_bw_cpu under dl_departed_lock, which the walk holds. So the
+walk needs no extra lock per task.
 
-Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
+These earlier patches of this series go to stable with this one:
+- "sched/deadline: Keep departing bandwidth across a root domain
+  rebuild"
+- "sched/deadline: Rebuild the root domains' accounting from the task
+  list"
+- "sched/deadline: Record the root domain holding a task's bandwidth"
+
+The Sashiko AI review of this series found this window, by reading.
+
+Fixes: 318e18ed22e8 ("sched/deadline: Walk up cpuset hierarchy to decide root domain when hot-unplug")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/sched/deadline.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 83817d707958..c698afb57ea5 100644
+index dc45753f811e..d285a12db42c 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2327,6 +2327,14 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
- 	if (dl_server(dl_se))
- 		goto no_task;
- 
-+	/*
-+	 * The task woke up, or came back into the class, while this handler
-+	 * waited for the rq lock. Leave it alone, even if it is dying: its
-+	 * last dequeue needs its parameters to remove its bandwidth.
-+	 */
-+	if (dl_task(p) && !dl_se->dl_non_contending)
+@@ -3930,6 +3930,20 @@ static void dl_add_task_root_domain(struct task_struct *p)
+ 		if (recorded < 0 || !cpu_active(recorded))
+ 			goto unlock;
+ 		cpu = recorded;
++	} else if (READ_ONCE(p->__state) == TASK_DEAD && p->dl.dl_bw_cpu < 0) {
++		/*
++		 * Skip a dead task that is not on the departed list and has
++		 * no CPU recorded. Either its last schedule released its
++		 * bandwidth and is about to set dl_bw to 0, so counting it
++		 * would leak. Or a move to a mask with no active CPU left
++		 * its bandwidth in no root domain, and it stays out. The
++		 * release clears dl_bw_cpu under dl_departed_lock, which
++		 * this walk holds, so this test needs no rq lock. A dead
++		 * task with a CPU recorded is counted: its last schedule
++		 * releases the bandwidth, or puts the task on the departed
++		 * list.
++		 */
 +		goto unlock;
-+
- 	if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
- 		struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
- 
+ 	}
+ 	rq = cpu_rq(cpu);
+ 	dl_b = &rcu_dereference_root_domain(rq->rd)->dl_bw;
 -- 
 2.47.3
 
