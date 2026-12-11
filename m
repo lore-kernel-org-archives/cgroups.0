@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956132;
-	b=BSexYaoiGs0JDUbD3UecNOANcMqIYFDQnNnehVMCkpNP8a7VI+WKmCO2w+8xnDBYCz7+
-	 FgybuTIMhdCC6TG9PxRZVBhnug/RlAt1ymHEWOxXOzth19Pag8T2Js1xPXDudkt2C6vSd
-	 OIAfIDYlan9vBn+W+dOJq+9lIdyeJD6pKWYYWreXVM+3pX9k6AxixTWdjibDxS7ALSxoN
-	 VB1GVIBnhSBQi49bT6rFCBjHuSldkiYqGNoBXkoZwLJ7yqMNgltuKy5g6Qc9pO0RMuMIL
-	 k2jCe+f6fdzj5BdcAivxZZD5dtYuLYDY8ZtP0HhaFhPxTTQ2I6nNDqG5hatbLqtFTww==
+	t=1796956321;
+	b=WWMxh1PiPMeCKA17nTuRs+fDyWR8UC/jzu507syXZw25pRvNHWTf6HBAnbIYBG8Z0Ebg
+	 DJalaWQXcOiO8IjD7I0VVOVl7j0oJKizd8HfWNNpMDU46z/R5ej6PtaybyKg7czlNagf2
+	 LuvrbbsDJcUsJdKzVR9UhZZ6c1R1GkUW3Aw7qM3PrOZtO2iAlt2X73wEJCxYA7pYqpmrT
+	 /f9BdqoAlwmK6NI07ofmL4L2Xv8MRNK5cK0IBh3CIAhCkJWf+rPAJoNdowqg8vwbcnfwB
+	 cTsnurZMJ0crg6HgsJjNVsXZ9Nz+qz42Oh29BHfcd8vU7RW/8M1d/8JDe/Bn55fFVZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956321;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=O5B9dfE1qEMx/egWLktYbeRjTlkjOx4rtaUn8XUMh/g=;
-	b=ciPGH/HQgKzUCUwFfmyVZwFZ9oTk2RvM0IZda3qB56s4dI3MWGy4MsOHzObi85Cae60R
-	 YrFmznt92lYRSoxdOmT0LPEypNgyUHY/r8P6fSP/6DS+Mlts8155eETS35S6KeBXatPxL
-	 ekn3lLQX1vb8TfMNSfOlzGxLGJnTjSz9+pMuSFWQGJiSGfAz6o6lIf1/e4/lROEJMRr64
-	 KSRcjblrMQ/mlOWRgBXtGa1wPeLJFjlIs3gjOMr3Yb/GjyypdIfF+pSRBsaKDoADoGVrg
-	 3YtKR9aLzIZcTdHgd+deCkXxwhJA+7LTlRiA3Vo2JPjRia6MRTBfa412WX74mROy0Jw==
+	bh=y3fOvnRcLg6VfWNGmxdtQ0KwAKLo6AssKb36YfzPhjc=;
+	b=XUnikcVV/VRA8Q0lcIdiLULWjHrdNi8X8OS07oHEClZWg/wFskDHObomWUL6tYb/JY0J
+	 7yX6/sC1EF8ZfGcA+bjaEAKu8W666UcB9EVbE3NB6a01Htun7mwi+G78/brhQns8DakuJ
+	 S5ut6PYVrGcAmIo/4mawPNbJuFoPt6MYZimPpeqSHP0KxqcW+8Jgn0B/4ScD1ejNQ1Rrq
+	 a7JA8DPH+TdkwOpnFSP70UvASqriwxR6/HWKIiJa439NYC1SP2popzyUSWyTGlrDFEu7u
+	 2f1CcQ6xIYySbZJdcFOlK49VQpVq79sIdH+5F7OfoFJSmTzVO7KAeXyRHTVF9vdkzOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mv13cLwF;
-	arc=none smtp.remote-ip=91.218.175.95
-Received: from mta0.migadu.com (out-95.mta0.migadu.com [91.218.175.95])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW;
+	arc=none smtp.remote-ip=91.218.175.112
+Received: from mta0.migadu.com (out-112.mta0.migadu.com [91.218.175.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC3BF606A31D
-	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 02:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC3BF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5488E606A31A
+	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 02:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5488E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mv13cLwF
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=O5B9dfE1qEMx/egWLktYbeRjTlkjOx4rtaUn8XUMh/g=;
+DKIM-Signature: a=rsa-sha256; bh=r+45GIBMm3o4fGwjfGu/Pt7SYU6zSTUQfvoKPoPn2z4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796956128; v=1; x=1797560928;
- b=Mv13cLwF2Wb2+Tz5fgCEy0BCag4Y/LDveKFcL2sWi7s70BLzAyFFHPJCCEC+rL5Sy1Iv1GG1
- JDip6cCJ9jU2wTiUJdEY9Mbf0QFH+BKXf3kYjyKPGUVMqFgRv2PT5JCwAKvdbTAeH14HYp0mu3a
- t7ylbzH5uh9e3IpXFUtaOnWw=
+ t=1796956318; v=1; x=1797561118;
+ b=l7ezF3OWcNzkH3giiGWl/PH01RUTJ83+6g21CvfOjVcofO0/7oHZxy842k6eY96MeGlVmrED
+ mwP3YjzTxlrabpjqdbT+BVaUA9wdMDeFf5enbOi70xX/LESCfm9hn4iZW7mwqwYOUpEqwdfN9Xg
+ 8Ndmz7EbgpD8i/C4pphpkUYQ=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5ab44e42de28c92c;
-	Fri, 11 Dec 2026 02:28:48 +0000
-X-Mizu-Trace-ID: 5ab44e42de28c92c
+Received: by smtp.migadu.com with ESMTPS id 21140e69e76ce613;
+	Fri, 11 Dec 2026 02:31:58 +0000
+X-Mizu-Trace-ID: 21140e69e76ce613
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,55 +58,76 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 2/4] selftests: cgroup: stop sending uninitialized
- stack memory in tcp_server()
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
-Date: Fri, 11 Dec 2026 10:28:20 +0800
+In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+Date: Fri, 11 Dec 2026 10:31:39 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
+ Hui Zhu <hui.zhu@linux.dev>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Michal Hocko <mhocko@kernel.org>,
  Roman Gushchin <roman.gushchin@linux.dev>,
  Shakeel Butt <shakeel.butt@linux.dev>,
- Tejun Heo <tj@kernel.org>,
- =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@linux.vnet.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Haifeng Xu <haifeng.xu@shopee.com>,
  cgroups@vger.kernel.org,
  linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5C18E107-AE57-4BF7-89A2-CFB4DF8FCAB0@linux.dev>
-References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
- <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
-To: Hongfu Li <hongfu.li@linux.dev>
+ Hui Zhu <zhuhui@kylinos.cn>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+ <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+To: Andrew Morton <akpm@linux-foundation.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 11, 2026, at 09:24, Hongfu Li <hongfu.li@linux.dev> wrote:
->=20
-> From: Hongfu Li <lihongfu@kylinos.cn>
->=20
-> tcp_server() declares a 1 MiB stack buffer inside its write loop and
-> hands it to write() without initializing it. tcp_client() throws the
-> received data away, but write() still copies the whole buffer to the
-> socket, so whatever the process left on its stack is sent to the peer,
-> and Valgrind reports the write() as using uninitialized memory.
->=20
-> The payload is irrelevant; use a zero filled buffer instead, which =
-also
-> moves the 1 MiB buffer out of the function's stack frame.
->=20
-> Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for =
-socket accounting")
-> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+> On Dec 11, 2026, at 03:39, Andrew Morton <akpm@linux-foundation.org> wrote:
+> 
+> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+> 
+>> From: Hui Zhu <zhuhui@kylinos.cn>
+>> 
+>> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+>> 
+>> [LLM-generated eye-glazing wall-of-words]
+>> 
+> 
+> argh.
+> 
+> Please have that empathy thing.  Understand that your recipients are
+> humans who are buried in this llm-generated-etc.
+> 
+> The first thing we humans ask is "why should I care".  So tell us! 
+> Right there in the first paragraph in three lines or less!
+> 
+> Fortunately we recipients have LLMs too.  With some prodding, mine
+> produced this changelog:
+> 
+> : A memcg stat update which races with removal of that memcg can be lost
+> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
+> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
+> : 
+> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> : 
+> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
+> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
+> : check and the stat update.  The grace period which the css kill path
+> : waits for ends, reparent_state_local() moves the memcg's local stats to
+> : the parent and the update lands in the dead memcg.
+> : 
+> : Disabling preemption across the check and the update also fixes this,
+> : but it measured 0.5% slower than the revert.
+> 
+> What do we think of that replacement?
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Great. Ever since AI came along, people's commit messages seem to carry way
+more information, making them really hard to read.
 
-Thanks.
+> 
+> All the words you sent are potentially useful to reviewers so please put
+> such material below the "---".  It is still accessible to interested
+> people who follow the patch's Link:
+> 
+> 
 
