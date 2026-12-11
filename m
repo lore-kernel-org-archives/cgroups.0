@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972795;
-	b=qfaEzu4HYtypVU8g/Me8rzPG55VdTofshLafurYsmfuYYJL4QLiRYxzVpV81qr2pYHCB
-	 1Ve3qQxaT+vAioSoQDL868zouXAHjDrr7Vzs1TcJkIsiMBpnfK+9xh5Kf8pRgqdP+WcnM
-	 Phg9g8xpWrdUdnpS4h2MEM41YNhfytwMy0nYxa/PWyttLy9Ixd6ML8xwcWnUa82G6Xttd
-	 /E7bTkB/vauUicMkEvgW4BO9dLDaU8mYPL5wNbapPD83jMHHYKGJeLHjRjHv9htbUzA9V
-	 8CTAzAUipR4vlUKoGEwhAlDrJ7/ICOLP5pCJgbwbG6PueVAldJl58tNQ2ahVO7eB+NQ==
+	t=1796972780;
+	b=naMxJMZY27RpaYtpP67dw+Jl6c7kV6MkUh9GaJJxgwcgavgw4bGLSDOvD2pY0ZcaWYKq
+	 tou0o6tfMAVjDSizofne0nGvy9MOWL8gUFWQ8MqVzUpU+5IpyPwnq9/OvIXPXZLzS4EBW
+	 EqKoQTHYE/Rbb7h3dyqRH4jczgnoiw6VUUxxAevndDh00UmVFGKGjddvdGi2pDRZaz1eM
+	 sMoKYgpF/Abz6a2/ibvvF7Yo6d7SHUS2DQvrYChVe1HEXWxcvmJU7w5J9btlnUdq54iyG
+	 BaFSIZmPruwWkz077Sw9Ux/UFdCa8DoWHtKFO67+KsFfWbhzwutmQ4X9GVtnr9g6i1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972780;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cTcdONLPzHqHWtbRE28iDDiOAJv5yTusyFRtX4xlQc4=;
-	b=dsLYLKXMFxusNh++S8WDsLOvIE7fkAgE5iCa1L55sDpFLSIDfKsEFHys1DgEOZCIRhMQ
-	 43Rzwot4lL6GluS/ZfgxI2M14hBIb5vN6mkVpgVFc0NuMcihSeqhoCSJkkWb/vb3Bt2Eu
-	 s21GgBsXoYYiQ6dwcD7TvkXDbvD8m0TzyX7G00qIs2vJt27sQwwnJT77llLJ8fEj7iJkD
-	 aOqfUTT60HAtbiPBs8904i9f1SvnmQyizvyjts9u12lQQgC4YxLUaRW+cj8J0BGR6jBzr
-	 uJ6ZUtfEmf/rlbKNKLE/x4/g1+15HzqBApUCe7LenXzPxrWn42moZCFVC2tkWY/Kyzg==
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
+	b=jQdp+ULYbmFRRCB0tHAa2TBKt/NIjHRwAKk+N1iqIt2HQ0OzLEZ404ZZFSX0pvjh1hhC
+	 Q0SgbvCZ9QlBV029/a2zSETfJqWRXjHsP2jfy3M8VCjdGUco3JhCJzENCZkOf1j/Ti4gx
+	 YNX3UGlj8DqnHgBuWe8SYaCx/BZ1zM/ZZJjgucdMFqUoh2ROxbNNZiYTfw7w1Frkl9B0q
+	 aIdkUoo4apF8RR2LWJQUR907JB5xfJrfaP03d60qu1gd2YC5HMXG/hRcf9gonV3ls2I5Q
+	 sI20cZnEH4p27ff6CSmHFQkkab4zTFS5WRQ57KFU5duy4sFfi/yIA8Rxv6/c+f7gvgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzHLEqcq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9766C608EC4B;
-	Fri, 11 Dec 2026 07:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E4560A263A;
+	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzHLEqcq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972795;
-	b=obgygn0nLsn7ln36xNyxqLVpw33DLLhxD42quIBW0aQb2sXVgxHjcc2V0Zm3BmreNZJK
-	 PLguY5ty6I2pbXkGW81nApEKEvN3KsU5+dG9Vp9jZmCeeZVvr+dIkMzIpwG7HBvsZ/u0G
-	 PVzjWEiGI0QQnLSKmUhAk9vLyLtWEj8nAn0tOvjDFX81FCWIr7GivtsnMM5s2EmsDehKF
-	 bFHXs5Lth91K+EWVGCL6PFgPuSlS3H+WDrIQMhKfJs3mxSdEslNE5W+Q3YPvfpK7GKMfs
-	 ZHSBwMmcTh6H/+4nBZw3GvQDREAqLvCZ96o6QdO9imI1PH6uD5hncVunw5LqW4kX2uQ==
+	t=1796972780;
+	b=u2oUO4q5T0CirsgxapGRDC3ghHQtnyfCmA7HAF5rz41DtKqj4SECRtar4TOjDboVIj6i
+	 yxs2qlIKpbPevcKOssl1O0fVHyZK/oC7/HvHEHuvtZ0y7wPaZ60OGyiIj13uRsi2cxp07
+	 yipYlccRHTwZ9I9Gfe1bISir1TXiz8FMG5T4dQyU63LuwJPRED2olqsFD+oYOi0sk+5v6
+	 6E2HCTLuR+BsiC5Mgab8TraWlxFqarmaHUgJPTv8HELi+kvEVnBvv7kq6lK+AtrqZIvi0
+	 m3j59SeDXTuLQOehJvkY8tQLGO4/V8EDyuAfFPtjWb2zKntdtNnzuo9aU9OCKVmYZhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972795;
+	c=relaxed/relaxed; t=1796972780;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cTcdONLPzHqHWtbRE28iDDiOAJv5yTusyFRtX4xlQc4=;
-	b=Pyjqsmzv1IF36MEdqY7SFBG1dWF1lqF5xy+RXl6zLddvvWGjSLGXez9nmTvGO2sPEvHT
-	 BaP6B4Yce4O++ExnF8JgZfiYA43jdEfCLaHmOT6KNnuuM0MNsHxjd/HP/lvvRkVqd4mS5
-	 rgVindoFioiUGT1z7yHc97hgM0yRwuUEuUvh2RQXTQ9QWJdCP/TNeQfH5J/TZSQR+pnOb
-	 LzujZ77bmhTmraSEp/DKb1TBsa9p4f+sL1fILK6XZqntNgUSCZZMgGFgCgi1g+3MmuQq4
-	 Pz5ql/Kitsnf4U6q3yzx8KVlYM8uQ3tZFWJBQCcQNJFxYFgM0KxUF/xLs0A0akG/E3A==
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
+	b=bitKG2hqjclH5vSfCaPsga6pStDK5WM0VFDBsS8GsI9fzpDZYoHP6PrFayflVx7tpmoR
+	 YKReSeesi3+dFLDHsVmrLZL8q3tlryxxLKwYWfbp3XN70RuiQwuBQYgTOqyloT8lVjmoB
+	 J9GCBReTKoCBo7iQIuzm0HkjJGmucJxJ0PaP2+OAD5Hw+y3HcGW/+YnFFHHRqJITXwXrf
+	 5IYT09a0IuiFLpqee0CmZnlDLi993WSAedQ9zNZxH+w+59IpbAaDdvjchhNOrrpPIxckq
+	 fuJnvTtOtqSPoJuTKw8NVQyO/TlsJOm2FB2QhOC3PO4D1V6Oo7AfPq17ZAKBDG+qbLw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A4C61F0093B;
-	Fri, 11 Dec 2026 07:06:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2D8B1F00A3F;
+	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972795;
-	bh=cTcdONLPzHqHWtbRE28iDDiOAJv5yTusyFRtX4xlQc4=;
+	s=k20260515; t=1796972780;
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SzHLEqcq3zRYr8rIA6DMGCjibl81ZiFMItg9JAWqeQXuVGACc3TEQM+uF95+4PcSs
-	 /fB8p3cZFvNII+6tdBe17GRkckNABs0mtETSPzaAL6ay/ApUHRxmwaXJmuvqRwNhaj
-	 sQapwqlHNq1b53Cj84+vlLMoyTuLqIOWz0BQJJwvlg83Lp2OCnT5AyKi8OmRGmTkJo
-	 cb370cb2Jhd1jwqzOWzb41amF4+l841TnM0p6PY7OPWLeGnu7I9sTEWYTdKM07xgeN
-	 ibDJTxuvmhTtYO5zJHEQc6f2H7/i2wKv3E70JFJU0cH8g5N/s5K5Fg60eN7lKLWhZJ
-	 qkke60jsU9CIA==
+	b=ItHItkM+m60AKyIOoJoIfo/wtWDK5E4SLM4QIjyGizJbPJH3Qh1jNtgkykdCdsfv8
+	 ++PEdjLAbtKGoMSDkmC0iLmTwz8oXGB8YtLZa7AFuJKdCCzMsYhxOFOYiR+e4D0CxJ
+	 /dtIubARKAzxb8XCiDmPiuREB168tQ+vPdij4FOKnnta1EM3UgXD3bmshlZJLh5CT9
+	 sJKsOcYHQBjvn67CqjXYaGKSxEEwVs4xGcxMBwi70boZQUkWWDR2RDylpEBFckr50k
+	 drLLsbTeDom2+PGcuDA+GIKf1s4SQey6MKamY4Mj6STQ4ooKeB6S/oxzBo8wRjMDAc
+	 Y9QRmv+/r0H/g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C5059526D3;
-	Fri, 11 Dec 2026 07:05:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 48B43526B7;
+	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:51 -0500
-Subject: [PATCH v7 65/65] Documentation/mm: describe private memory nodes
+Date: Fri, 11 Dec 2026 02:05:44 -0500
+Subject: [PATCH v7 58/65] mm/mempolicy: add MPOL_F_PRIVATE_NODES for
+ private node bindings
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-65-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-58-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972718; l=19731;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=12106;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=YdunVgh9cIPdwE8WA7velb+q42K2LY438y7dnuPFINg=;
- b=OVlkwocSnsVVaLEcF5XBXtr9xto5/KHhTnF+pNco8id6D8Ju55uRHP2zIm+EZX23eiSVD9ABj
- +wsjQ9l16L2DIQannTq7YliLq9jB5C2UNeSYokqCAGT5INQRu7CR/xB
+ bh=5SLTW1B1sCAv6Ssankl2YSqIF1Cd6P62SiThg+iJJNE=;
+ b=rQOe6P8u1bli2nHkz2Ld1EuvEo7CpamkoUsDiWsggGN+aHqvftzO4wLkXjZvDzoTMI74RaeRT
+ KlgxWGQNQJDA3+T+DpmSrALeoSbTXk/8LELrqg7Re4VQ0+NO9sdDMTo
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,382 +160,312 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Add Documentation/mm/numa_private_nodes.rst for administrators,
-covering:
-  - creating a private node with dax kmem private mode, and the zone
-    the online policies place it in.
-  - binding memory to it with MPOL_F_PRIVATE_NODES, MAP_NORESERVE for
-    bindings larger than common memory and swap, and explicit
-    migration.
-  - controlling access with cpusets.
-  - what happens when the node becomes unavailable or full.
-  - shared memory placement.
-  - which memory management services apply, the node's watermarks and
-    reserves, and how memory counters account private memory.
+Add support for MPOL_BIND on a single private memory node when
+mbind() is called with MPOL_F_PRIVATE_NODES.
 
-In both cgroup guides, document that cpuset memory migration never
-moves pages to or from a private node. Document how a private-only
-cpuset.mems gains the parent's common memory nodes in v2, and is
-rejected in v1.
+This carries a number of limitations:
+ - Singles nodes only because multi-node fallback is not possible
+   due to zonelist isolation
+
+ - No rebind on cpuset/hotplug can occur. MPOL_F_STATIC_NODES and
+   MPOL_F_RELATIVE_NODES cannot be selected with a private bind.
+
+ - cpuset suspending access to the bound node effectively suspends
+   the MPOL_BIND and the allocations will fall back to common memory.
+
+ - Bindings on private memory that exhausts the node results in
+   a SIGBUS instead of an OOM.
+
+ - MPOL_F_NUMA_BALANCING cannot be used with MPOL_F_PRIVATE_NODES
+   as numa balancing isn't support for private memory (yet).
+
+ - HugeTLB mappings are not supported (yet).
+
+ - set_mempolicy() (task policies) are not supported because kernel
+   allocations cannot target private nodes.
+
+ - home nodes also cannot be private nodes for similar reasons (this
+   will just always result in fallbacks to common anyway).
+
+MPOL_F_PRIVATE_NODES can be used to probe a private node for mempolicy
+support.
+
+proc/numa_maps now reports private bindings as "private".
+
+Document the flag in the admin guide.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/admin-guide/cgroup-v1/cpusets.rst |   8 +
- Documentation/admin-guide/cgroup-v2.rst         |  14 +-
- Documentation/mm/index.rst                      |   1 +
- Documentation/mm/numa_private_nodes.rst         | 281 ++++++++++++++++++++++++
- 4 files changed, 303 insertions(+), 1 deletion(-)
+ .../admin-guide/mm/numa_memory_policy.rst          |  22 +++++
+ include/uapi/linux/mempolicy.h                     |   4 +-
+ mm/mempolicy.c                                     | 100 +++++++++++++++++++--
+ 3 files changed, 116 insertions(+), 10 deletions(-)
 
-diff --git a/Documentation/admin-guide/cgroup-v1/cpusets.rst b/Documentation/admin-guide/cgroup-v1/cpusets.rst
-index fb3fb6fa88cb..451cf4aaa09f 100644
---- a/Documentation/admin-guide/cgroup-v1/cpusets.rst
-+++ b/Documentation/admin-guide/cgroup-v1/cpusets.rst
-@@ -653,6 +653,14 @@ the cpuset is preserved during these migration operations if possible.
- For example if the page was on the second valid node of the prior cpuset
- then the page will be placed on the second valid node of the new cpuset.
+diff --git a/Documentation/admin-guide/mm/numa_memory_policy.rst b/Documentation/admin-guide/mm/numa_memory_policy.rst
+index 90ab26e805a9..f2dc59cd6acc 100644
+--- a/Documentation/admin-guide/mm/numa_memory_policy.rst
++++ b/Documentation/admin-guide/mm/numa_memory_policy.rst
+@@ -341,6 +341,28 @@ MPOL_F_RELATIVE_NODES
+ 	MPOL_PREFERRED policies that were created with an empty nodemask
+ 	(local allocation).
  
-+Cpuset memory migration never moves pages to or from a private memory
-+node (see Documentation/mm/numa_private_nodes.rst). Pages on a private
-+node the cpuset no longer allows stay there until they are moved
-+explicitly or the node is offlined. Listing a private node in
-+'cpuset.mems' permits explicit private bindings to it, but tasks do not
-+otherwise allocate from it. Writing a 'cpuset.mems' that names only
-+private nodes fails with -ENOSPC.
++MPOL_F_PRIVATE_NODES
++	This flag binds a VMA to a single private memory node (see
++	Documentation/mm/numa_private_nodes.rst).  Without it, private
++	nodes in a policy's nodemask are ignored, as nodes outside the
++	task's cpuset are.
 +
- Also if 'cpuset.memory_migrate' is set true, then if that cpuset's
- 'cpuset.mems' file is modified, pages allocated to tasks in that
- cpuset, that were on nodes in the previous setting of 'cpuset.mems',
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index eeeaf635754c..bcb13a74dbbd 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2642,6 +2642,13 @@ Cpuset Interface Files
- 	tasks within the cgroup to be migrated to the designated nodes if
- 	they are currently using memory outside of the designated nodes.
++	Only mbind() with MPOL_BIND accepts the flag, and its nodemask
++	must name exactly one private node that permits userspace
++	placement.
++	A private binding is never rebound when the task's allowed nodes
++	change.  While its node is ineligible (outside the task's cpuset,
++	or no longer private memory that permits userspace placement),
++	the binding is suspended and allocations use common memory.  It
++	resumes when the node becomes eligible again.  If the node returns
++	as common memory, the binding acts as an ordinary binding to that
++	node.
++	get_mempolicy() reports the original nodemask.
++
++	MPOL_F_PRIVATE_NODES cannot be combined with
++	MPOL_F_STATIC_NODES, MPOL_F_RELATIVE_NODES or
++	MPOL_F_NUMA_BALANCING, and cannot be used on HugeTLB mappings.
++
+ Memory Policy Reference Counting
+ ================================
  
-+	This migration never moves pages to or from a private memory node
-+	(see Documentation/mm/numa_private_nodes.rst).  Pages on a private
-+	node removed from "cpuset.mems.effective" stay there until they are
-+	moved explicitly or the node is offlined.  Listing a private node in
-+	"cpuset.mems" permits explicit private bindings to it, but tasks do
-+	not otherwise allocate from it.
-+
- 	There is a cost for this memory migration.  The migration
- 	may not be complete and some memory pages may be left behind.
- 	So it is recommended that "cpuset.mems" should be set properly
-@@ -2668,7 +2675,12 @@ Cpuset Interface Files
- 	parent cgroup that will be available to be used by this cgroup.
- 	Otherwise, it should be a subset of "cpuset.mems" unless none of
- 	the memory nodes listed in "cpuset.mems" can be granted.  In this
--	case, it will be treated just like an empty "cpuset.mems".
-+	case, it will be treated just like an empty "cpuset.mems", except
-+	that the parent's private memory nodes are left out.
-+
-+	If the granted nodes are all private memory nodes, the parent's
-+	other memory nodes are added, so that tasks always have memory for
-+	ordinary allocations.
+diff --git a/include/uapi/linux/mempolicy.h b/include/uapi/linux/mempolicy.h
+index 7f6fc9599693..4dcdf8f68803 100644
+--- a/include/uapi/linux/mempolicy.h
++++ b/include/uapi/linux/mempolicy.h
+@@ -31,13 +31,15 @@ enum mempolicy_mode {
+ #define MPOL_F_STATIC_NODES	(1 << 15)
+ #define MPOL_F_RELATIVE_NODES	(1 << 14)
+ #define MPOL_F_NUMA_BALANCING	(1 << 13) /* Optimize with NUMA balancing if possible */
++#define MPOL_F_PRIVATE_NODES	(1 << 12) /* mbind() to a private memory node */
  
- 	Its value will be affected by memory nodes hotplug events.
+ /*
+  * MPOL_MODE_FLAGS is the union of all possible optional mode flags passed to
+  * either set_mempolicy() or mbind().
+  */
+ #define MPOL_MODE_FLAGS							\
+-	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING)
++	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING | \
++	 MPOL_F_PRIVATE_NODES)
  
-diff --git a/Documentation/mm/index.rst b/Documentation/mm/index.rst
-index e9ae5cd82163..ecb83e1bdbf6 100644
---- a/Documentation/mm/index.rst
-+++ b/Documentation/mm/index.rst
-@@ -66,6 +66,7 @@ documentation, or deleted if it has served its purpose.
-    mmu_notifier
-    multigen_lru
-    numa
-+   numa_private_nodes
-    overcommit-accounting
-    page_migration
-    page_frags
-diff --git a/Documentation/mm/numa_private_nodes.rst b/Documentation/mm/numa_private_nodes.rst
-new file mode 100644
-index 000000000000..20718fcbfd41
---- /dev/null
-+++ b/Documentation/mm/numa_private_nodes.rst
-@@ -0,0 +1,281 @@
-+.. SPDX-License-Identifier: GPL-2.0
+ /* Whether the nodemask is specified by users */
+ #define MPOL_USER_NODEMASK_FLAGS (MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES)
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 42afffa0e740..36a86404c319 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -451,9 +451,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return 0;
+ 
+-	/* Check N_MEMORY_COMMON */
+-	nodes_and(nsc->mask1,
+-		  cpuset_current_mems_allowed, node_states[N_MEMORY_COMMON]);
++	/* Private bindings name a private node; others use common memory. */
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		nodes_and(nsc->mask1, node_states[N_MEMORY_MEMPOLICY],
++			  node_states[N_MEMORY_PRIVATE]);
++	else
++		nsc->mask1 = node_states[N_MEMORY_COMMON];
++	nodes_and(nsc->mask1, nsc->mask1, cpuset_current_mems_allowed);
+ 	/*
+ 	 * Memory hot-remove can leave the cpuset with no common node for a
+ 	 * moment. A relative mask cannot be folded onto an empty set.
+@@ -494,6 +498,13 @@ static struct mempolicy *mpol_new(unsigned short mode, unsigned short flags,
+ 	}
+ 	VM_BUG_ON(!nodes);
+ 
++	/*
++	 * The private zonelist covers a single node, so a private bind must name
++	 * exactly one node; a memoryless bit would later widen the binding.
++	 */
++	if ((flags & MPOL_F_PRIVATE_NODES) && nodes_weight(*nodes) != 1)
++		return ERR_PTR(-EINVAL);
 +
-+====================
-+Private memory nodes
-+====================
+ 	/*
+ 	 * MPOL_PREFERRED cannot be used with MPOL_F_STATIC_NODES or
+ 	 * MPOL_F_RELATIVE_NODES if the nodemask is empty (local allocation).
+@@ -584,6 +595,9 @@ static void mpol_rebind_policy(struct mempolicy *pol, const nodemask_t *newmask)
+ 
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return;
++	/* Allocation checks a private binding against the current cpuset. */
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		return;
+ 	mpol_rebindable_mems(&mems, newmask);
+ 	if (!mpol_store_user_nodemask(pol) &&
+ 	    nodes_equal(pol->w.cpuset_mems_allowed, mems))
+@@ -1591,6 +1605,21 @@ static long do_mbind(unsigned long start, unsigned long len,
+ 	if (err)
+ 		goto mpol_out;
+ 
++	/* Private nodes cannot hold HugeTLB pages; this is unsupported. */
++	if (new && (new->flags & MPOL_F_PRIVATE_NODES)) {
++		vma_iter_init(&vmi, mm, start);
++		for_each_vma_range(vmi, vma, end) {
++			if (vma_is_hugetlb(vma)) {
++				err = -EINVAL;
++				break;
++			}
++		}
++		if (err) {
++			mmap_write_unlock(mm);
++			goto mpol_out;
++		}
++	}
 +
-+A private memory node is a NUMA node whose memory the kernel does not use for
-+ordinary allocations. Applications place memory there only by asking for that
-+node explicitly. This keeps specialized memory, such as HBM or coherent device
-+memory, visible as a NUMA node without making it a general fallback for every
-+allocation. Memory that is not private is called common memory.
+ 	/*
+ 	 * Lock the VMAs before scanning for pages to migrate,
+ 	 * to ensure we don't miss a concurrently inserted page.
+@@ -1775,6 +1804,11 @@ static inline int sanitize_mpol_flags(int *mode, unsigned short *flags)
+ 		return -EINVAL;
+ 	if ((*flags & MPOL_F_STATIC_NODES) && (*flags & MPOL_F_RELATIVE_NODES))
+ 		return -EINVAL;
++	/* A private binding is never rebound or balanced. */
++	if ((*flags & MPOL_F_PRIVATE_NODES) &&
++	    (*mode != MPOL_BIND ||
++	     (*flags & (MPOL_USER_NODEMASK_FLAGS | MPOL_F_NUMA_BALANCING))))
++		return -EINVAL;
+ 	if (*flags & MPOL_F_NUMA_BALANCING) {
+ 		if (*mode == MPOL_BIND || *mode == MPOL_PREFERRED_MANY)
+ 			*flags |= (MPOL_F_MOF | MPOL_F_MORON);
+@@ -1855,6 +1889,11 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned long, start, unsigned long, le
+ 			err = -EOPNOTSUPP;
+ 			break;
+ 		}
++		if ((old->flags & MPOL_F_PRIVATE_NODES) &&
++		    !node_isset(home_node, old->nodes)) {
++			err = -EINVAL;
++			break;
++		}
+ 		new = mpol_dup(old);
+ 		if (IS_ERR(new)) {
+ 			err = PTR_ERR(new);
+@@ -1892,6 +1931,10 @@ static long kernel_set_mempolicy(int mode, const unsigned long __user *nmask,
+ 	if (err)
+ 		return err;
+ 
++	/* A task policy also steers the task's kernel allocations. */
++	if (mode_flags & MPOL_F_PRIVATE_NODES)
++		return -EINVAL;
 +
-+The kernel manages a private node's memory with the usual page allocator. The
-+driver that provides the memory decides which memory management services the
-+node also gets. The dax kmem private mode described below enables reclaim,
-+compaction and explicit placement by applications.
+ 	err = get_nodes(&nodes, nmask, maxnode);
+ 	if (err)
+ 		return err;
+@@ -2128,7 +2171,8 @@ bool apply_policy_zone(struct mempolicy *policy, enum zone_type zone)
+ 	 * if policy->nodes has movable memory only,
+ 	 * we apply policy when gfp_zone(gfp) = ZONE_MOVABLE only.
+ 	 *
+-	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON].
++	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON], or with
++	 * the private N_MEMORY_MEMPOLICY nodes for MPOL_F_PRIVATE_NODES.
+ 	 * so if the following test fails, it implies
+ 	 * policy->nodes has movable memory only.
+ 	 */
+@@ -2486,6 +2530,35 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+ 	return page;
+ }
+ 
++/*
++ * Apply a private binding that policy_nodemask() resolved to @nodemask.
++ *
++ * While the bound node is private memory that permits memory policy, allocate
++ * from its private zonelist. While it is common memory, the binding acts like
++ * an ordinary one. Otherwise, or when policy_nodemask() ignored the binding,
++ * the binding is suspended: drop its nodemask and its home node, and allocate
++ * near @preferred_nid as if there were no policy.
++ */
++static nodemask_t *private_binding_nodemask(struct mempolicy *pol,
++		nodemask_t *nodemask, int preferred_nid, int *nid,
++		unsigned int *alloc_flags)
++{
++	int bound_nid = first_node(pol->nodes);
 +
-+``/sys/devices/system/node/has_private_memory`` lists the private nodes, and
-+``has_common_memory`` lists the others. Together they make up ``has_memory``.
++	if (nodemask) {
++		if (node_state(bound_nid, N_MEMORY_MEMPOLICY) &&
++		    node_state(bound_nid, N_MEMORY_PRIVATE)) {
++			*nid = bound_nid;
++			*alloc_flags = ALLOC_ZONELIST_PRIVATE;
++			return nodemask;
++		}
++		if (node_state(bound_nid, N_MEMORY_COMMON))
++			return nodemask;
++	}
++	*nid = preferred_nid;
++	return NULL;
++}
 +
-+Creating a private node
-+=======================
-+
-+Private memory is added through memory hotplug and requires ``CONFIG_NUMA``.
-+With ``CONFIG_DEV_DAX_KMEM`` and ``CONFIG_MEMORY_HOTREMOVE``, a device-dax
-+instance bound to ``kmem`` can be onlined as private memory. Select private mode
-+while the device's memory is unplugged::
-+
-+    echo unplugged > /sys/bus/dax/devices/daxX.Y/state
-+    echo 1 > /sys/bus/dax/devices/daxX.Y/private
-+    echo online_movable > /sys/bus/dax/devices/daxX.Y/state
-+
-+The ``private`` attribute defaults to 0, which keeps ordinary kmem behavior,
-+except on a node that already holds private memory, where it defaults to 1.
-+Its value can change only while the device is unplugged. Unbinding kmem
-+discards the setting. Bind the device with memory auto-onlining disabled, so
-+that its memory is not onlined as common memory first. Memory blocks that are
-+added offline can still be onlined by other means, such as a udev rule writing
-+``online``, which places them according to the memory online policy.
-+
-+Private memory does not count toward the ``auto-movable`` memory online
-+policy's ratio, since no kernel allocation can use it. Under that policy,
-+``online`` places private memory in ``ZONE_MOVABLE``, which keeps it reliably
-+offlinable, unless the ratio is 0 or its memory group already has memory in a
-+kernel zone. Under the default ``contig-zones`` policy, ``online`` usually
-+places it in a kernel zone.
-+
-+``ZONE_MOVABLE`` semantics apply to private memory as to any other: a
-+long-term pin (``FOLL_LONGTERM``, as used by RDMA, VFIO or io_uring fixed
-+buffers) migrates the page to common memory, and memory that cannot move,
-+such as guest_memfd memory, cannot use it. Memory that must stay pinnable in
-+place should be onlined with ``online_kernel``, at the cost of offline
-+reliability, since an unmovable allocation can then keep the memory from
-+being offlined.
-+
-+All System RAM on a node shares one configuration. Adding memory with a
-+different configuration to a node that already has System RAM fails with
-+``-EBUSY``. To change the configuration, remove every System RAM block on the
-+node first. Offlining the blocks is not enough, since offline blocks keep their
-+configuration so they can be onlined again.
-+
-+A private node may have CPUs. Like the CPUs of a memoryless node, they get
-+ordinary memory from the nearest common nodes.
-+
-+Using private memory
-+====================
-+
-+An application binds an anonymous or shmem-backed mapping to one private node
-+with ``mbind(2)``, passing ``MPOL_BIND | MPOL_F_PRIVATE_NODES``, before it
-+faults the pages in::
-+
-+    buf = mmap(NULL, length, PROT_READ | PROT_WRITE,
-+               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    /* mask contains exactly the chosen private node */
-+    mbind(buf, length, MPOL_BIND | MPOL_F_PRIVATE_NODES, mask, maxnode, 0);
-+    memset(buf, 0, length);
-+
-+``mmap(2)`` charges a writable private mapping against the commit limit before
-+``mbind(2)`` can bind it, and private memory does not count toward that limit
-+(see `Accounting`_). In the default overcommit mode,
-+``vm.overcommit_memory=0``, a mapping larger than common memory plus swap
-+therefore fails with ``-ENOMEM``. Add ``MAP_NORESERVE`` to the ``mmap(2)``
-+flags to create it. ``MAP_NORESERVE`` reserves nothing: a fault still gets
-+``SIGBUS`` when the private node is exhausted. With ``vm.overcommit_memory=1``
-+the flag is not needed. With ``vm.overcommit_memory=2`` it is ignored, and
-+private mappings share the global commit limit with ordinary mappings.
-+Raising ``vm.overcommit_kbytes`` makes room for them, but also for ordinary
-+mappings: there is no commit limit for a private node.
-+
-+``mbind(2)`` rejects a private binding with ``-EINVAL`` if:
-+
-+- the mask names more than one node, or a node that is not private memory
-+  with userspace placement enabled.
-+- the mode is not ``MPOL_BIND``, or the flag is combined with
-+  ``MPOL_F_STATIC_NODES``, ``MPOL_F_RELATIVE_NODES`` or
-+  ``MPOL_F_NUMA_BALANCING``.
-+- the mapping is a HugeTLB mapping. Private nodes hold no HugeTLB pages.
-+- the node is not in the caller's cpuset.
-+
-+Kernels without private node support reject the flag with ``-EINVAL``, so
-+applications can probe for it. ``get_mempolicy(2)`` reports the flag.
-+
-+Without ``MPOL_F_PRIVATE_NODES``, private nodes in a ``set_mempolicy(2)`` or
-+``mbind(2)`` mask are ignored, as nodes outside the cpuset are. A mask that
-+names only private nodes is therefore rejected with ``-EINVAL``.
-+``set_mempolicy(2)`` does not accept the flag, because a task policy also
-+applies to the kernel's allocations on behalf of the task. Preferred,
-+interleave and preferred-many policies, tmpfs ``mpol=`` mount options, HugeTLB
-+pools and automatic NUMA balancing use only common memory.
-+
-+``move_pages(2)`` and ``migrate_pages(2)`` can move pages to a private node
-+with userspace placement enabled, subject to their usual permission checks.
-+They take no flag. ``move_pages(2)`` rejects other private nodes with
-+``-ENODEV``, and ``migrate_pages(2)`` ignores them, as it ignores nodes outside
-+the caller's cpuset.
-+
-+Page cache for regular files is never allocated from private memory.
-+Copy-on-write pages of a private file mapping follow a binding like anonymous
-+memory, and explicit migration can move existing file pages to a private node.
-+A private binding on a shmem-backed mapping allocates its pages from the
-+private node, and reclaim swaps them out like other shmem pages.
-+
-+guest_memfd memory cannot be moved, so a binding places it on a private node
-+only if the node has memory in a kernel zone: memory onlined as
-+``online_kernel``, or as ``online`` under the default ``contig-zones`` online
-+policy.
-+
-+Controlling access
-+==================
-+
-+``cpuset.mems`` includes private nodes by default, so any task can bind to a
-+private node and use up its capacity. Use ``cpuset.mems`` to limit which tasks
-+may use a private node. Listing a private node in ``cpuset.mems`` permits
-+private bindings to it. Tasks do not otherwise allocate from it.
-+
-+In cgroup v2, a ``cpuset.mems`` that names only private nodes is accepted, and
-+the parent's common nodes are added to ``cpuset.mems.effective`` so that tasks
-+always have memory for ordinary allocations. The parent's other private nodes
-+are not added. An empty ``cpuset.mems`` inherits the parent's effective nodes,
-+private nodes included.
-+
-+In cgroup v1, writing a ``cpuset.mems`` that names only private nodes, or
-+attaching a task to such a cpuset, fails with ``-ENOSPC``. When memory hotplug
-+leaves a v1 cpuset with only private memory, its tasks move to an ancestor.
-+
-+Cpuset memory migration never moves pages to or from a private node.
-+Revoking a private node suspends bindings to it, and its existing pages stay
-+there until they are moved explicitly or the node is offlined.
-+
-+When a node becomes unavailable
-+===============================
-+
-+A private binding applies while its node is online private memory with
-+userspace placement enabled and the task's cpuset allows it. While it applies,
-+allocations use only that node and never fall back to common memory.
-+
-+Otherwise the binding is suspended and allocations use the task's common
-+memory. The binding is never rebound to another node. It applies again when
-+its node becomes available again. If the node comes back as common memory, the
-+binding acts like an ordinary binding to that node. ``get_mempolicy(2)`` keeps
-+reporting the original binding throughout.
-+
-+==============================  ==================  =========================
-+Event                           New allocations     Existing private pages
-+==============================  ==================  =========================
-+cpuset removes the node         common memory       stay on the node
-+cpuset allows the node again    the private node    not migrated back
-+node is being hot-removed       the private node    migrated to common memory
-+node is removed                 common memory       none remain
-+node returns as private memory  the private node
-+node returns as common memory   that common node
-+==============================  ==================  =========================
-+
-+While a node is being hot-removed, its free memory is no longer available, so
-+faults on mappings bound to it can fail with ``SIGBUS`` until removal finishes.
-+
-+Allocations that cannot use ``ZONE_MOVABLE``, such as guest_memfd memory, ignore
-+a binding to a private node whose memory is all movable and use common memory.
-+A long-term pin migrates a page out of ``ZONE_MOVABLE`` to common memory.
-+
-+An ordinary policy that is not rebound, such as a static binding or a shared
-+memory policy, can name a node that later comes back as private memory. If the
-+task may use no common node in such a policy, the policy is ignored and the
-+allocation uses common memory.
-+
-+Exhaustion and OOM
-+==================
-+
-+A private node is a fixed pool, like a HugeTLB pool. When the node is full and
-+reclaim cannot free enough memory on it, an allocation for a private binding
-+fails without invoking the OOM killer and without falling back to common
-+memory. An access that faults in user mode then gets ``SIGBUS``. Kernel
-+fault callers keep their usual allocation failure: ``MADV_POPULATE_READ``,
-+``MADV_POPULATE_WRITE`` and kernel requests to unshare a page return
-+``-ENOMEM``. Remote-access interfaces may translate the error or return a
-+short transfer. Allocations succeed again once memory on the node is freed.
-+
-+A failed attempt to allocate a huge page falls back to smaller pages as usual.
-+A memory cgroup charge that fails after a successful allocation is handled as
-+a memory cgroup OOM, not as private-pool exhaustion.
-+
-+kswapd on a private node that permits reclaim never invokes the OOM killer,
-+even when the multi-gen LRU's ``min_ttl_ms`` protects every page on the node.
-+
-+Private pages are charged to memory cgroups like other memory. Reaching a
-+memory cgroup limit causes reclaim and OOM handling as usual, and memcg reclaim
-+also reclaims private nodes that permit reclaim.
-+
-+Tasks whose cpusets overlap only on private nodes are not chosen as OOM victims
-+for each other.
-+
-+Shared memory
-+=============
-+
-+A private binding on a shmem-backed mapping, such as memfd, tmpfs or shared
-+anonymous memory, applies to the file's offset range, not to each task that
-+maps it. Whether a new page is allocated on the private node depends on the
-+cpuset of the task that faults it in. A task whose cpuset excludes the node
-+allocates the page on common memory, and every task that maps the file then
-+uses that page. A file can therefore hold both private and common pages.
-+
-+Shared pages keep using private memory until they are freed. Unmapping the
-+file does not free them while the file still exists or another task keeps it
-+open. Truncate the file or punch holes in it to return the memory.
-+
-+Memory management services
-+==========================
-+
-+kswapd and kcompactd run on a private node only if its driver enables reclaim
-+and compaction, as the dax kmem private mode does. Writing to ``nodeN/reclaim``
-+or ``nodeN/compact`` fails with ``-EOPNOTSUPP`` for a private node without the
-+service. ``MADV_COLD``, ``MADV_PAGEOUT`` and ``MADV_FREE`` act only on pages on
-+nodes that permit reclaim.
-+
-+A private node holds no emergency reserve. Its zones' minimum watermark is 0,
-+and allocations from it are never granted access to memory reserves. A node
-+that permits reclaim gets low and high watermarks, at which kswapd starts and
-+stops. The node's memory does not count toward ``min_free_kbytes`` or the
-+other system reserves.
-+
-+Free page reporting leaves private memory alone: its free pages are never
-+reported to the hypervisor.
-+
-+Private nodes are excluded from KSM merging, THP collapse, automatic NUMA
-+balancing, DAMON actions, demotion between memory tiers and HugeTLB pool
-+growth. A KSM page that is explicitly migrated to a private node remains
-+shareable while it is mapped.
-+
-+Memory hot-remove and soft offline migrate pages on a private node to common
-+memory. Pinned or otherwise unmovable pages can still prevent removal.
-+
-+Accounting
-+==========
-+
-+``MemTotal`` and ``MemFree`` in ``/proc/meminfo``, and the totals that
-+``sysinfo(2)`` reports, count common memory only, since only common memory
-+serves ordinary allocations. They also leave out private memory that
-+applications can bind to, such as dax kmem private memory: a mapping is
-+charged when it is created, before any binding, and the charge is not tied to
-+a node. The overcommit limit (``CommitLimit``), default tmpfs sizes, the zswap
-+pool limit, DAMON's free-memory watermarks and other limits sized from total
-+memory follow ``MemTotal``, so adding a private node does not raise them.
-+
-+``MemAvailable`` counts free memory and file pages on common nodes only. The
-+dirty page limits count free common memory and file pages on every node, since
-+file pages on a private node need writeback like any others.
-+
-+Other ``/proc/meminfo`` fields, such as ``AnonPages`` and the LRU sizes, count
-+pages on every node, private memory included. So do per-node statistics,
-+including ``nodeN/meminfo``, ``/proc/vmstat`` and ``memory.numa_stat``.
-+
-+Limitations
-+===========
-+
-+- A task's OOM score includes its resident private pages, although freeing
-+  them does not relieve a shortage of common memory. Since ``MemTotal`` leaves
-+  private memory out, ``/proc/<pid>/oom_score`` can exceed its documented
-+  maximum of 2000 for a task with more resident private memory than common
-+  memory and swap. Resident device-private memory is counted the same way.
-+- Commit accounting is not per node. There is no commit limit for a private
-+  node, and under strict overcommit private mappings share the global limit.
+ /**
+  * alloc_pages_mpol - Allocate pages according to NUMA mempolicy.
+  * @gfp: GFP flags.
+@@ -2499,10 +2572,15 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		struct mempolicy *pol, pgoff_t ilx, int nid)
+ {
++	unsigned int alloc_flags = ALLOC_DEFAULT;
++	int preferred_nid = nid;
+ 	nodemask_t *nodemask;
+ 	struct page *page;
+ 
+ 	nodemask = policy_nodemask(gfp, pol, ilx, &nid);
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		nodemask = private_binding_nodemask(pol, nodemask, preferred_nid,
++						    &nid, &alloc_flags);
+ 
+ 	if (pol->mode == MPOL_PREFERRED_MANY)
+ 		return alloc_pages_preferred_many(gfp, order, nid, nodemask);
+@@ -2524,24 +2602,26 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		    pol->mode != MPOL_WEIGHTED_INTERLEAVE &&
+ 		    (!nodemask || node_isset(nid, *nodemask))) {
+ 			/*
+-			 * First, try to allocate THP only on local node, but
++			 * First, try to allocate THP only on the selected node, but
+ 			 * don't reclaim unnecessarily, just compact.
+ 			 */
+ 			page = __alloc_frozen_pages_noprof(
+ 				gfp | __GFP_THISNODE | __GFP_NORETRY, order,
+-				nid, NULL, ALLOC_DEFAULT);
++				nid, (alloc_flags & ALLOC_ZONELIST_PRIVATE) ?
++					 nodemask : NULL, alloc_flags);
+ 			if (page || !(gfp & __GFP_DIRECT_RECLAIM))
+ 				return page;
+ 			/*
+ 			 * If hugepage allocations are configured to always
+ 			 * synchronous compact or the vma has been madvised
+ 			 * to prefer hugepage backing, retry allowing remote
+-			 * memory with both reclaim and compact as well.
++			 * memory with both reclaim and compact as well. A
++			 * private binding stays on its local zonelist.
+ 			 */
+ 		}
+ 	}
+ 
+-	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, ALLOC_DEFAULT);
++	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, alloc_flags);
+ 
+ 	if (unlikely(pol->mode == MPOL_INTERLEAVE ||
+ 		     pol->mode == MPOL_WEIGHTED_INTERLEAVE) && page) {
+@@ -3658,12 +3738,14 @@ void mpol_to_str(char *buffer, int maxlen, struct mempolicy *pol)
+ 		p += snprintf(p, buffer + maxlen - p, "=");
+ 
+ 		/*
+-		 * Static and relative are mutually exclusive.
++		 * Static, relative and private are mutually exclusive.
+ 		 */
+ 		if (flags & MPOL_F_STATIC_NODES)
+ 			p += snprintf(p, buffer + maxlen - p, "static");
+ 		else if (flags & MPOL_F_RELATIVE_NODES)
+ 			p += snprintf(p, buffer + maxlen - p, "relative");
++		else if (flags & MPOL_F_PRIVATE_NODES)
++			p += snprintf(p, buffer + maxlen - p, "private");
+ 
+ 		if (flags & MPOL_F_NUMA_BALANCING) {
+ 			if (!is_power_of_2(flags & MPOL_MODE_FLAGS))
 
 -- 
 2.56.1
