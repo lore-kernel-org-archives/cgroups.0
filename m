@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796945271;
-	b=dC8TZ0pm5SAvA+lM1JAK1JApKcofsDv3xw3V3DVp5sZ94jVH5IFweChwp1hr5+FYCFMU
-	 auqcdkLLHAHOvhT43vGEbqTPjVA+FwIJCFnUNkWH/LxDa7uowNmppzFQLYl9yblcXc3j5
-	 ZyOQzD0JIxq9kCFRsry1ZTww2SG1tNh0fGTucEfLbmmKKsQTwZkaMxhvqlKlU2EUXo5nE
-	 O2oBtgWuVgOzSYdPHvRSFG7OuaFmLWLcEOmpaac+WhvvVay/MtghcfXRthZhEW6TerjH7
-	 MbA3K6L8u3QFW4tuIJ4L/chGcKjLUgf5FuVgfoblLd4hshyuhWIDD1UKfe02NTVzQ+A==
+	t=1796952272;
+	b=3l16U8fQn0UqON/P1BY3r1w2L2PbctarahYjbJ0QhalHIJ6hmrLK+/IhoAgEX7FO8rTL
+	 cOrEgCMcCHXyv+Ldw7ussCdm2Toz2K0jw3f5h52GWbmgVAT1oFL4BXhMJL7lpVju4Zxx1
+	 ORJQ+6FJV0PNXtQwrq8ny4Ebe49Xz5U1htI1/aIZknM6GjBqHZ0A8fauaWg3quSCIclcz
+	 jCh/+buWaZ5kDiF6qr2wGsBOM7CGGlVzPPDGXwGN2D5osUNQNIIsTYozTNYjc7Je5jU/O
+	 PbUzoSGRlQeECIlAd8Mp1ehZN+j13EHfi4lii7pDk/xB6LqCZOwCJGLH4JO+x/pyN8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952272;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2tqmJTJuD0wrSo05ZR1Kmv3jyNTV1DTqx5Nzx40rMGI=;
-	b=3PTH/b/N5Pp3wPasTMf8qYq3LL3srctxIUtp6KlODeP9Ol18+aoLBgJW63atoRVr5IKX
-	 zjNjHZPNMsFjLbk9z7R9ue97X1nPJVc7ZWT83F2yUg2DhbPBsEHDvj+5olK4qUZxpHPXi
-	 O1Ow4m6RNBROkzHZIfqcDEJH5nvVX/HVDFmFfSc/bVQmM/5FxPrigUOuW3dTmNrPXwdIb
-	 uT2eBv7AEFhuMYLHKRnmS4oBL0K4DrZyi1URlB/GKI6fpFr9/gZU9d0rnSEVdt7EP9wDf
-	 UnWXz190bCL85aRMH1lJv9Du8lsuwGkNWbLlcv1q4DNr7pP1z+n78V0vcVa6AExwjBA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6TjXhpwIYFWArmEG97KjuQhtbnUHY+0oxCV33mCpoFo=;
+	b=tMsbZwCHsPdrUy6FX3npEQmq/lpe29FHTqzGDNz8h2//lXAZdYXS+lWV2zzhxzKmkZQ5
+	 QGRoKiw6TIm8pf1wcj56a/DZyfujsQq7ISEbG0LjyMivM48o9D4AId4du/52Nxw03dJTz
+	 /6cbFSEMniQLwjlYYgjL0hMbgHWyVz1daAzbi/7+jAUi47kfOANrrtH65ds5Au8/KixLL
+	 QJyJwAOOxdmgvQxzv712Rmo4e3F8GSaBVlgqDZDi6NWY8G3EpwAskUPWE2c87fbIf+2Ac
+	 YO+77yUnJqkNt4wfduUF1bQ0zZ2e4PquBU0RSBeA4+V8/+1H6+5aNUjoJut0V28JNXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WWy0iSTe;
-	arc=none smtp.remote-ip=91.218.175.53
-Received: from mta0.migadu.com (out-53.mta0.migadu.com [91.218.175.53])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JTYweBZ7;
+	arc=none smtp.remote-ip=95.215.58.132
+Received: from mta1.migadu.com (out-132.mta1.migadu.com [95.215.58.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC594606A31A
-	for <cgroups@vger.kernel.org>; Thu, 10 Dec 2026 23:27:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC594606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47395606A327
+	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 01:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47395606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WWy0iSTe
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JTYweBZ7
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zQYySqKDCMzYhy5b34UHwyEaKPo5W2y7FYgjsn3HBRI=;
+DKIM-Signature: a=rsa-sha256; bh=KuoqNquxx4MK3J8AeRxE7swS5d0JxyHG5sqEEI48ZNg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796945268; v=1; x=1797550068;
- b=WWy0iSTe0/K4oNjZGOxhmVpopCVPkYXlZC7QQEOyyTZOpXClNDEu+k5Q1BFp8PJHiSC4blsa
- 8kSF/BXeF/Vl6vsf8o6h9hDNSvd+J3V/mrZjFa4TDsLNe6ypLnXrczZJrSo+aRYgR8/CgFsp5uf
- YVXe0m/PykL/sf18EQdWqZG8=
+ t=1796952269; v=1; x=1797557069;
+ b=JTYweBZ73VJTXk6U9ypLEfxKiXiEcRkxcaM0Djd97dVe4j3veDNq/2sbypzgDLQpWXOECAc5
+ AR2h0X8L2hgKyQsNnK7aWmyYqLmIx4pIVzCSGwhCcSq3ELRYpVtqZrO965YXf0uX6jNzb6tPln0
+ 3SAue24qwtoZCzLukWEi0ffU=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3731109a462fc978;
-	Thu, 10 Dec 2026 23:27:48 +0000
-X-Mizu-Trace-ID: 3731109a462fc978
+Received: by smtp.migadu.com with ESMTPS id f5866a1049a8d60b;
+	Fri, 11 Dec 2026 01:24:29 +0000
+X-Mizu-Trace-ID: f5866a1049a8d60b
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 15:27:47 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>, 
-	Jori Koolstra <jkoolstra@xs4all.nl>, "T . J . Mercier" <tjmercier@google.com>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
-Message-ID: <axsySyCctqaVEBf2@linux.dev>
-References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
- <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+Subject: [PATCH v2 0/4] selftests: cgroup: fix error handling in
+ test_memcontrol
+Date: Fri, 11 Dec 2026 09:23:58 +0800
+Message-Id: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -67,39 +61,64 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0K6dkxbiAFX3sOwkGEKVdKSTmkkh
+ LsL6NLlS/5/bxFMwRKLa7aIQMmy9W4DfcoE9g/XEdh2Y6GlvigtSzA+ANNgInFkwC74aQTCihA
+ LU5WGxHYdAxn7PrT3+ss8NU/CuLv2RW85+jAf3aT23S+h5P9EUiChKfK8RV202NDtNQ/WeT6jE
+ /W6rh+liURmywAAAA==
+X-Change-ID: 20261208-for-selftests-cgroup-ec9ecc4f98fe
+To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Shuah Khan <shuah@kernel.org>, Mike Rapoport <rppt@linux.vnet.ibm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Haifeng Xu <haifeng.xu@shopee.com>
+Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Hongfu Li <lihongfu@kylinos.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796952262; l=1271;
+ i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
+ bh=KuoqNquxx4MK3J8AeRxE7swS5d0JxyHG5sqEEI48ZNg=;
+ b=v1PDKVhhzHLL+9zM4VYIS6uNlaMdAysHAwFUowieGBb0ZHpURb8gI1fQc3T+/Kub7Mj2TqIyy
+ LcJ0mQH6qvPAB6J57E22xUiCRtR3QPuWzoUT1WVNeHC7CRew1rPoRJ6
+X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
+ pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 
-On Sat, Dec 05, 2026 at 01:01:31AM -0800, Andrew Morton wrote:
-> On Fri,  4 Dec 2026 13:10:29 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
-> 
+This series fixes error-handling bugs in test_memcontrol.c. When a
+read or a syscall fails, the error is lost and the test reports a
+pass, hangs instead of failing, or fails for the wrong reason. No
+test expectation is changed.
 
-[...]
+Patches:
+1/4 keep the 50M charge comparisons signed
+2/4 stop sending uninitialized stack memory from tcp_server()
+3/4 fail when the initial memory.current read fails
+4/4 report failure when socket() fails in tcp_client()
 
-> For this series, thumbs up on A/B functionality/correctness testing:
+---
+Changes in v2:
+- Patch 2/4: drop const from the static buffer, which avoids a 1 MiB
+  page cache charge to the test memcg on a cold cache.
+- Collected Acked-by tags.
 
-Thanks for the testing.
+---
+Hongfu Li (4):
+      selftests: cgroup: fix unsigned comparison in the 50M charge checks
+      selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
+      selftests: cgroup: check the initial memory.current read in tcp_client()
+      selftests: cgroup: don't report success when socket() fails in tcp_client()
 
-[...]
- 
-> Not faster:
-> 
-> : On a stable cgroup directory with 2,048 children and one reader, the
-> : three-patch kernel fell from 3,457 to 2,797 listings/s with a 128-byte
-> : getdents64 buffer, a 19% loss.  With a 32 KiB buffer it fell from 6,090
-> : to 5,025 listings/s, a 17% loss.  The earlier 4,096-child A/B run also
-> : found a 19-23% slowdown.
-> : 
-> : The larger regression was in /sys/class/net with 1,001 devices hidden
-> : in other namespaces.  With one reader and a 32 KiB buffer, throughput
-> : fell from 85,008 to 24,595 listings/s, a 71% loss.  Across 1, 8, 32 and
-> : 64 readers and both buffer sizes, B was 56-71% slower than A.  This is
-> : consistent with the new walk searching the rbtree again for each hidden
-> : entry.
+ tools/testing/selftests/cgroup/test_memcontrol.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+---
+base-commit: 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d
+change-id: 20261208-for-selftests-cgroup-ec9ecc4f98fe
 
-It took sometime but I was able to reproduce this. I have to disable security
-mitigations to reproduce this. Somehow the SRSO return thunk was slowing down
-the previous code much more. I will fix in v2.
+Best regards,
+--  
+Hongfu Li <lihongfu@kylinos.cn>
 
-Shakeel
