@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972749;
-	b=3uOsawhfNdr71FJ1Mv/gViTfRDQfov9WSZceKJpcebm2dUxuZPWKeLRjJnc00hiO+i4q
-	 jB2SbhvCldFGS8l9X+s/06JM+P5yXB753gZIdln4ZupNzN+tpvKKUsvvNeJhJAD9uBtUw
-	 eneeiS8hR9BVJOo8+sKMQVtDkNjjmQtfHAZB7Fw2SMXFYcgpdhYeuqXqaKjwfYyW3XYoq
-	 l26lDt0rRv3m0p0Uj2AJSa5ksOrUcePQ1InflA6V0rdiFQC4lwSq22QzVDgoWOCD73Q/V
-	 e0lgHsUHlkgKVzoUi7YPNhsY6wtuEqZvY7Av7tpVBeYxrLn8Tk5dfHMpSB4TK7wrNRw==
+	t=1796972744;
+	b=RgQqYx6OZpeLworEfzF3alkyaimfJyqS80gph/DAOMomSnnrhqlJK707sprVMXEXUhBq
+	 Ltu78WVMZx5RSMpVVCrFxioKSd00lVeVglaJod6zG+tkZhJq1asXG3rwZqmI26goeEFpj
+	 vU7CTNHWDmvXJiTG0NMpJBYb0MnfL8r9pocZQ8wmGaVwnNUEKQ07DibJbgR2xGH/S/PK6
+	 UvE3TqWRYWhVCPLQdw6gpqir4B3EbGNGV8ANP77xrwPXVc/6a8APvIRRKSXeuZAmvL0y6
+	 g7C63tjIgFQ7FpApbtggQi9K3rjyMsr5tF+LwmNswXsulyWZYs/MKdKdXQoZR1qqXvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972744;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e9qapYsp9JIVQ077YgyqDRzvztMaeuEpuL3TZCH1rq4=;
-	b=ve3S7b/T79/iH51HmB+C9ODD0FJUTjtV2+RgwGBoYn82No9/xYXz5wZbkUtW8bkaxu07
-	 M0Hpz1XC0ra6HvRjMWi8MyKkTFk5IhK8Zky2m4iWoS9bV3sAVE5ZpmQd64sPK78bdf/Iq
-	 Rxu7mbYZIflK/7wrFgQQLTfTqDg6Xc1fpeIRuD4OJaTrxbKabmlyJLkg9D1VbHssu0iG0
-	 /o0p2IpJb8/QDX4OC+EjffppET97pusgBla5MTbIsECIgF2dV5WsuVRIIgw8q6ZYCpcp/
-	 J1ef0TokR3j+vmYhQ8k2zsHQBa/4XF6H8yTgp4ti+1s8E9tD/sgMFTZx80I0OdwXPUw==
+	bh=viHCEx84Kk76c0umGmj4eFC340kJyEsd5v6cdjPlHcY=;
+	b=Z4crMKl4eCQPJPJy1EF8GJxBrCOoLc+FEsejZAnNHr1UYV8O09tRyp5Pxq8BRVSOtBnh
+	 uRODa80BJmUsegz9dhleP79q/8K3Rl/5Hmykoicy5pliERY5vp8OOtH5zPc34EIFWWkCu
+	 THhT9IyqLcc5nLuvvsdVfq9du6aNHTnwKB9dR5RI5YdeQDIkslGpEuBgmT2OCQa8B88bI
+	 Btk4im8m0vX/REAEJeTrVuchRUA/baUyUvMRpzNXn5rRiw6+ViOhwERuzLoNWwPRwQtrg
+	 3z1j7vskN+7FzCTn4c6T8637UufAJ5zlLyf0MizaakT/7Bp+IsJvRlIvKS1mIJBIczg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYDTDv22;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIcjEZgC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC0606A6BD;
-	Fri, 11 Dec 2026 07:05:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF21660A262E;
+	Fri, 11 Dec 2026 07:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYDTDv22
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIcjEZgC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972749;
-	b=wTB8kam29Yo/gzV8FL/6weH0cSIZ4nml5ELdADv4YQkOmGO6iBQhPg6mo/Kjl88SVkLe
-	 p9KYSLYX2uBf0+tgXrRq2Z/H+JXtG5dykAtsWr+Empy4oSI70T3kl5XFR2x64wcgPdym4
-	 ZeMY/9N1Ss0c0KDNnILqn4IH1owxuwnOCNnv92U0qikK2tSlu0b5JOGpgjZuyWVo1qQFe
-	 AjMHAirdO1nfWmKuSVrMVjgjY8tWVupCz7e9WeNtwfoezhVIaUzyVg4XtIfHYdBcdZCe3
-	 T8RgaUWuUwJlLuKL/TaT/dPMEsie39/hKc/D9EY/42XO1nEc8/qL7C2fAHBxQXOMLSQ==
+	t=1796972744;
+	b=3TbHeJTSXBo0U1xJ7UKiPo9Fr7kpWh6TnUORAtqYNvYzrnR2D42JKTjpRGWwF8rXoJFG
+	 LdtKE5i2WeurzdTQvJtgQJVon//gZK1d1mBu3INpBLRcGc+TMUvMp5TshH4hv++uq9oHw
+	 pVQTB+/6JyVL32JLsHZdmNOUMxYpE62ax9PSYThF67iyfHLdsn1bCpczo0/vW4Ssxud3i
+	 wJtf3nb70i3Lc4ijcLdAALebuee3qyq6vdrFnjKkppmSc6iem+XaXiQ1YkGbwoQAdt09N
+	 7Dnpq24Bb9JAbkbNegrCVCtE8hu11ZrCCs4k6SOqlESfSXmTeyTu3412yXrFxxXqP0g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972749;
+	c=relaxed/relaxed; t=1796972744;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e9qapYsp9JIVQ077YgyqDRzvztMaeuEpuL3TZCH1rq4=;
-	b=U43atznwmBGiT2y/j5cOBMSMw/ob1Q6OboaPfc8rk+5IgWk9lkaCePYTyQYwk/PuMxaH
-	 +aUuz6rd2s47of0YCNo6LwNtwY1jCJ1gR0weZ/CPdx2rvBpiZNGrLr3dNkZsgnVDkTwE5
-	 biVGUNKNfMpAicr1Cj2N2dFzbY2ObvxhrCtvxStQv+JSTz+1xkdBW+3bb5jRvR3zazbMW
-	 4WAySjyP1ZP54p2sjUFjL8yDu7m0FL0mWC4z2U5qKlEFV5S1h89eewphdNzf1Rvn6RKDF
-	 07mLn77TErEaezLNoVMvGV6fV4WP7FPA+J3gctpYEbBT0uuk6J1WzoHB/qtCPrkgbjQ==
+	bh=viHCEx84Kk76c0umGmj4eFC340kJyEsd5v6cdjPlHcY=;
+	b=YJ9zJznyeRUYkkY6l7ei/iTylFiYErS4b0P27VqFcJDOaqQHS6TLcjR0WbqazzpbZDmO
+	 Bp4ICXOkS5mSf8RnHTdD2rtIxGe1R+y5KAteDqFvNILoiQQ+duvPhrRoywq9RObxoH2Aa
+	 IWVKypNsUfHRrY2qAVqlNN0wQYaIEI6O3e97AcGwHY6h0o4Qn+6MmsHAoxZMmYNGn0z3L
+	 MUpkHGUd991/PDpzMylpQ4xRBRP8wYdxawFbB3s0Btp/+PmwViubTWpj02/4fjEeGC53T
+	 ZlBOEm/Upp7iF4sf7PFv+m9C1HkxKX2QvyPpCgRcNTN1IihQ1GZntQqXlDc+ST50K5g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 91C301F02ED9;
-	Fri, 11 Dec 2026 07:05:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A1FEA1F00A22;
+	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972749;
-	bh=e9qapYsp9JIVQ077YgyqDRzvztMaeuEpuL3TZCH1rq4=;
+	s=k20260515; t=1796972744;
+	bh=viHCEx84Kk76c0umGmj4eFC340kJyEsd5v6cdjPlHcY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SYDTDv226/HY384q3Ho1PFYnlOLmX7944jX/3rk8PitQV/JJ8/04qJ8+xNkvUXi/w
-	 r7Vqm5sZ4gjX7hGSpE+x5ZbKMSVcHYTYsqXeASOT2zAaugLXED/RDKJ47AqMh66UlF
-	 qez5f0+7GHq40idmIUJ/SOjw4nYyE1HXe8RbZmkXUZOG6M4u0Zsx97nB6MZw8kwkf6
-	 FIlebCGsbKt8y4VYvDtSJt5WXhnpxA9zO8fZnczKqI5Ku8/v8rdq/9Ft/7o0o0V2dD
-	 p7Z0jWuajbmdpctrNB8f3HvgQt/I5RkbYrkpHb2li4Kmq2ZkAYC2gV8k3mPU1i5ztD
-	 2W2gdB2hJawKQ==
+	b=RIcjEZgCnH+MAe89H28z9Ib28P3/IknSJWsUUO4sa+DKqCrw0a2M7+SzYWIcka4JN
+	 mfv8BHufHfB0raacMnMzr6TSuU0n5fnceLAIQCWkCD8ufPVn7w6jYTx7WkKWqzgPEN
+	 xle74+2MP6vELbARgOvkVFEZPseEhCSWgxkQSclWeucDvsmkoz7+CiPJLf8YBKramZ
+	 GftNZC+WDh7tRq5RLSXoJ7WtuXtp5kprvc+QszqRTOb1tIhJ5ztmX1xRDPOUgb4PYU
+	 ILyuKK6L8vFmSn9hkNM0R3PCkZ4yZlPqJkT4PqToInWrekNH8UMpZqBSo+LawEkzLa
+	 XoVHETFMMLGYQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AA2605262D;
-	Fri, 11 Dec 2026 07:05:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9950A5261A;
+	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:08 -0500
-Subject: [PATCH v7 22/65] mm/mempolicy: don't NUMA-hint folios outside
- common memory
+Date: Fri, 11 Dec 2026 02:05:03 -0500
+Subject: [PATCH v7 17/65] PM: hibernate: size the image from common memory
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-22-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-17-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1010;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=2366;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=AKYkSOI0VqDETJ3OI1y7rFOf92/dprmBgBCCwXYtnko=;
- b=5CDJ8YDUgh/DZN1KHPJQPvQXgq6JQ6K3efCfzTgDjAopvUFC343zv85m+S4V0zLQLjwN/90MT
- f1BeWj3IuqbBXahux7KDVvsvnNixa2HN7FxBB3oPcWysyfRDiFywMRG
+ bh=A3l/6pPMz9YPRB99YIwhmspv/HD0g4ri54lK4DwOHLU=;
+ b=ZZgDjWVO0svGWSp33JVXU82l2lzwIAzFivnln+HuBj1b75qh7tBZoRzIdqUhcBWjgrLDmJLda
+ FSm7Q8qLHm+BoHKLX0H56Zso7XZ+vaJ1ANDSjC8z8iJmnUo6tBcEj+4
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,34 +159,72 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-The NUMA balancing scanner installs PROT_NONE only on folios that
-balancing may migrate.
+hibernate_preallocate_memory(), enough_free_mem() and
+count_free_highmem_pages() count the free pages of every populated zone
+as room for the hibernation image, but the pages used to store the image
+can only come from common memory.
 
-folio_can_map_prot_numa() already skips ZONE_DEVICE folios. Skip folios
-outside the common memory pool (N_MEMORY_COMMON) as well. Do not inject
-hint faults on those folios or migrate them.
+Count free pages only in zones on N_MEMORY_COMMON nodes.
 
-Convert the zone_device check to a common memory check (which includes
-the zone device check explicitly).
+The image metadata estimate is a separate sum.  The bitmaps track the
+page frames, and every zone's frames are tracked (regardless of node),
+so that sum still needs to be calculated for all populated zones.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/mempolicy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/power/snapshot.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 0bd4a02f4393..a0bba9f835a6 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -869,7 +869,7 @@ bool folio_can_map_prot_numa(struct folio *folio, struct vm_area_struct *vma,
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index d5dba0e50b2e..912804bee361 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -1291,16 +1291,19 @@ static void mark_free_pages(struct zone *zone)
+ /**
+  * count_free_highmem_pages - Compute the total number of free highmem pages.
+  *
+- * The returned number is system-wide.
++ * Only common memory counts, since image pages come from common memory.
+  */
+ static unsigned int count_free_highmem_pages(void)
  {
- 	int nid;
+ 	struct zone *zone;
+ 	unsigned int cnt = 0;
  
--	if (!folio || folio_is_zone_device(folio) || folio_test_ksm(folio))
-+	if (!folio || !folio_is_common_memory(folio) || folio_test_ksm(folio))
- 		return false;
+-	for_each_populated_zone(zone)
++	for_each_populated_zone(zone) {
++		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
++			continue;
+ 		if (is_highmem(zone))
+ 			cnt += zone_page_state(zone, NR_FREE_PAGES);
++	}
  
- 	/* Also skip shared copy-on-write folios */
+ 	return cnt;
+ }
+@@ -1868,6 +1871,9 @@ int hibernate_preallocate_memory(void)
+ 	size = 0;
+ 	for_each_populated_zone(zone) {
+ 		size += snapshot_additional_pages(zone);
++		/* Image pages come from ordinary allocations. */
++		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
++			continue;
+ 		if (is_highmem(zone))
+ 			highmem += zone_page_state(zone, NR_FREE_PAGES);
+ 		else
+@@ -2011,9 +2017,12 @@ static int enough_free_mem(unsigned int nr_pages, unsigned int nr_highmem)
+ 	struct zone *zone;
+ 	unsigned int free = alloc_normal;
+ 
+-	for_each_populated_zone(zone)
++	for_each_populated_zone(zone) {
++		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
++			continue;
+ 		if (!is_highmem(zone))
+ 			free += zone_page_state(zone, NR_FREE_PAGES);
++	}
+ 
+ 	nr_pages += count_pages_for_highmem(nr_highmem);
+ 	pr_debug("Normal pages needed: %u + %u, available pages: %u\n",
 
 -- 
 2.56.1
