@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008624;
-	b=E8BEfApe4+eK4d2DCAL1S6yiA5dTOlCODRRLgkm6y0Dg6bgPR88iywt/RUh6sZjo0tE5
-	 K5WFGDYoY5P/AH/knGJeJmvkY9UQMhY8A+KAOlbpBm8E/NvT8w8LXVu5R9kDlNuFTKFPW
-	 BDBkidUpYu1i17kcoJf35AX3fjJNOV/4pj5zGh5cTc/F/DM7/W/W2Nj1rWQwJDFD7T5tK
-	 PYwrZAYXA82nqpDpxEHuU5cemXeQAj66USu8CwjEvzED3rA4QsZB0bggzVgpyqJBUu5in
-	 cWcgWNz7vkZymgSXPg59m1xMLcM/Jl015jQdYF2v5IbsDIYHaWKjBv2WVnu6JIDrEVQ==
+	b=MzsQMZkLbkNuJ/Boxn1nSi5NyBuoZsR8SNNlLAj7C4pJkR7O1MuROtiXdhk+OE9YkmSN
+	 6Rl+1V0qrU+N5CMuscKcaxwbIUmo7SItP3FpCnUUVD0WGlpmLxlxltdXreCGAWyPTPDBc
+	 r1rQN2tLGcE0ca1lwHLQB+3wmLYkZmJaadkuIstM4cwJUBfad/dMuIVSYymfNEOgHKJNy
+	 nWvguXyxCqZl4XxHVM8E5mQVagN6cyVFlJVGj0jYG8stw3q+dr9KxKaswmHMfyVWM+hvH
+	 e9dxs2f37zA8tu8LM9Wi/fknaoMrHkiV/0mFmn1RIkiuX+yEGLbkHGSz3VlIlZ1aHrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008624;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RYr9Eg6rERZgtOVj5+7IbFvArNT7+WYjujDivBH+vys=;
-	b=zMH0etwaWwe5+S9JjFo7JrpRiEWeMnHJhTHC632OXldKthRFiDh2azCR0uAaxJP+OV8R
-	 YWoDEiYr2rqDkSwpi2nGtwDTJHlkx/jaqVROUUa2qXIBfbNqwfkrABlHkzbogriU14gwe
-	 BMHadA0/lM2WgzmuJUqAIXx3hXVrq82HF4hRrU+Pm8Zm6Ffw15sBJZ2aoFh3H3v6S5vyx
-	 t8NAe5ko2igpdFXLp71yTjKm8T2wm/zoMXLu6/OV0ftSpKoqkSm3UMbXpY/jvDv/GWwMg
-	 GphkbFtTe0R72jq8F9ltZWhXZy3I2WxFQkyZDkULQr5VSVRtELt6R/uxk1MqpNEBlew==
+	bh=GkfGBj9BlRoDC6GhIaIwJyEy+RlB1rXfc8Qucd17FiE=;
+	b=XPwFLz6Khe0j7+aSGrzQcBGNa7bGwq9lbE0T2DzrdmXY3t5bHf4Q6ICoY5BxC78f0/PX
+	 TxSrKzcqOFxlL4rkqZ84SY7bGDnVoBtYNyJ72hyZkJIY8nauLmpcxX822Rk/pHOaFglKV
+	 aRjUurnqH1f7oDMc1PGK1Xp+T87xoyA6vrXWx4Hq+0/KVKbRrQseZWyx8uWY+Y6kgRk7n
+	 HSxXtZpdYtP3ZIG3kxy7OG0CpPmdbje0hKDXPg/f0YVYxy264kezDv5GRi0ErcyB8QSSR
+	 M89DaMu5HZJUOm+cD9NIv8o7ElgPyTjenJfHMHjUv5FRTT7lQ39hGwJ3CcRmi9VRn3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="OHbax/CU";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uG1RPBE3;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D826A606A32E;
-	Fri, 11 Dec 2026 17:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D826A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B489606A690;
+	Fri, 11 Dec 2026 17:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B489606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=OHbax/CU
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uG1RPBE3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797008616;
-	bh=RYr9Eg6rERZgtOVj5+7IbFvArNT7+WYjujDivBH+vys=;
+	bh=GkfGBj9BlRoDC6GhIaIwJyEy+RlB1rXfc8Qucd17FiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=OHbax/CU7aLXs8Tw3m/1kf+leLovDi09CRv90QfR/E+jeIUIEHSzdxxn8AvH65iVc
-	 nt809P5rzYR44XirVWY7qb3EWt0tqYX46CtYhpnjJAuNPpz31QH4E1yOjFGTSR7Sis
-	 K6KXY1htpQFJLPsL59+R812AhuxJxU5zmlcDRay0IxvTNh+pOiHdAub7091xiyBaS/
-	 VaBurMIyQQyZ6Vsw+OiMAXYEqPJY1uKb6a+amRVg+hEkYs7f/fKg8I8D5P4lQABkxz
-	 htsr6DI2CPL+HRq/fbRaSAdSzYkiPTe5fTwk+DONBYHlFvXk/OMi7kofLGQ/qMgPFy
-	 Nc00uOKIIh8TQ==
+	b=uG1RPBE3pM5COTbvc7LYGi31BWGOsbQFdzHXepEZNNsz/iRu5FuXZufVIyMrYJwXN
+	 ljFMwnzAoGc00JpesbMuhaxxbtWVSmBLa1EyBUqVoKFbtN13Df6JlXA3ofdus8Lg0r
+	 JfsR7z33i8G6O6f9oilDLKJ73nLe+fUY0A3gm/qV2JDdxh7DDFX/3Ud3Hnbwv6UJLa
+	 YkEPmmIafYtkdsNuLByvm5fCD92F9OyyzDEU6h7gJg9XdYGtHhvdjLVAOEcEZi6WBZ
+	 zodGTcP0JvKkxiHqgBh3Ltzs8sv26Lqtoi784R1qQlhAQWXztZDNoDErl+G71dHAlx
+	 48yy9nQs8S9Tw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB02gzJzfLN;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB04CQjzdRD;
 	Fri, 11 Dec 2026 12:03:36 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 03/58] sched/deadline: Replenish a throttled task boosted while asleep
-Date: Fri, 11 Dec 2026 12:02:38 -0500
-Message-ID: <7dc9934e315c844659d5e53c301795679248670b.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 04/58] sched/deadline: Do not truncate a bandwidth to 32 bits in __dl_add/sub()
+Date: Fri, 11 Dec 2026 12:02:39 -0500
+Message-ID: <a439a218f0737125f53a94e746a9c92a0675ca57.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,123 +101,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A deadline task can be throttled as it blocks, with an rt_mutex held.
-Its replenishment timer is then armed. A deadline waiter can boost the
-task while it sleeps.
+__dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
+of the active CPUs of the root domain. They cast the bandwidth to s32
+before the division. Commit daec57983670 ("sched/deadline: Reclaim
+bandwidth not used by dl tasks") added the cast for the bandwidth of
+one task. That is at most 1 << 20, the bandwidth of one CPU, so it
+fits.
 
-A boost overrides the throttle. So dl_task_timer() skips a boosted
-task: the boost path handles the throttle. rt_mutex_setprio() used to
-lift the throttle at the boost, even for a sleeping task.
-Commit 6713c3aa7f63 ("sched: Remove superfluous resetting of the
-p->dl_throttled flag") removed that. It left it to the enqueue with
-ENQUEUE_REPLENISH, which only a queued task gets.
+Commit 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case can_attach()
+fails") changed that. Since then, cpuset_can_attach() reserves the sum
+of the bandwidths of the deadline tasks it moves to another root
+domain. From the bandwidth of 2048 CPUs (2^31) up, the cast makes this
+sum negative, or too small by a multiple of 2^32. The extra_bw of each
+CPU then moves the wrong way, or by too little, until the next rebuild
+of the root domain. Tasks with SCHED_FLAG_RECLAIM use extra_bw.
+Reclaiming tasks then run beyond the free bandwidth, and other deadline
+tasks on these CPUs can miss deadlines. Or they get less runtime than
+is free.
 
-Commit feff2e65efd8 ("sched/deadline: Unthrottle PI boosted threads
-while enqueuing") later made enqueue_task_dl() lift the throttle of a
-boosted task. This covers a task that wakes up still boosted. But a
-boost can also start and end while the task sleeps.
+This needs a second root domain: a cpuset partition, a cgroup v1 cpuset
+with sched_load_balance off, or isolcpus=domain. It also needs one
+write, to cgroup.procs for example, which moves a total bandwidth of
+2048 CPUs or more. With admission control on, the destination must
+have room for the sum. That takes at least 4096 CPUs, half of them for
+the sources. With admission control off (sched_rt_runtime_us = -1),
+two CPUs are enough.
 
-T is a SCHED_DEADLINE task that holds the rt_mutex L. W is a
-SCHED_DEADLINE task with an earlier deadline:
+The Sashiko AI review found this by reading. No test covers it.
 
-  T                                  W                              T's timer
+Fix this by dividing on 64 bits, with div_u64().
 
-  uses up its runtime, sleeps
-    dl_throttled = 1
-    start_dl_timer()
-                                     pthread_mutex_timedlock(L)
-                                       rt_mutex_setprio(T, W)
-                                       T sleeps: no enqueue
-                                                                    dl_task_timer()
-                                                                      T is boosted: returns
-                                     times out
-                                       rt_mutex_setprio(T, NULL)
-  wakes up
-    enqueue_dl_entity()
-      dl_throttled: waits for the timer
-
-The timer has already fired. T would never run again, not even to die
-of SIGKILL. Every later waiter on L would hang too. The Sashiko AI
-review found this by reading.
-
-Fix this by returning early in dl_task_timer() only for a boosted task
-that is queued. A boosted task that sleeps then takes the existing path
-for a throttled task that is not queued: it is replenished.
-
-The handler can wait for the rq lock while the task wakes up boosted,
-runs, is throttled again and sleeps. The timer is then armed again. A
-refill now would give the task runtime before its next period. So
-dl_task_timer() also returns early when the timer is queued again: the
-new expiry handles the task.
-
-The timer refills the task from the parameters of its donor. After the
-deboost, the task keeps the runtime and the deadline of that refill.
-Its wakeup then checks them against its own parameters, as any wakeup
-does. A queued boosted task already keeps the values of its donor after
-the deboost.
-
-The refill reads the donor. It relies on two earlier commits:
-- commit 630bfd48a4a8 ("sched/deadline: Do not replenish a boost from
-  cleared parameters"). The refill does not loop on the parameters of
-  a donor that left the class.
-- "sched/deadline: Hold a reference on the deadline donor of a boosted
-  task", earlier in this series. The donor is not freed while the task
-  points to it. Until the chain walk reaches the task, the refill can
-  use an old donor, as for a queued boosted task.
-
-Fixes: 6713c3aa7f63 ("sched: Remove superfluous resetting of the p->dl_throttled flag")
+Fixes: 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case can_attach() fails")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ kernel/sched/deadline.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index e02f117b214f..67dd22e5061b 100644
+index 67dd22e5061b..14927ddb0e28 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -1346,6 +1346,14 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 	p = dl_task_of(dl_se);
- 	rq = task_rq_lock(p, &rf);
+@@ -191,7 +191,7 @@ void __dl_sub(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+ {
+ 	dl_b->total_bw -= tsk_bw;
+ 	if (cpus)
+-		__dl_update(dl_b, (s32)tsk_bw / cpus);
++		__dl_update(dl_b, div_u64(tsk_bw, cpus));
+ }
  
-+	/*
-+	 * The timer was armed again while this handler waited for the rq
-+	 * lock: the task ran and was throttled again. A refill now would come
-+	 * before its next period. Leave the task to the new expiry.
-+	 */
-+	if (hrtimer_is_queued(timer))
-+		goto unlock;
-+
- 	/*
- 	 * The task might have changed its scheduling policy to something
- 	 * different than SCHED_DEADLINE (through switched_from_dl()).
-@@ -1363,10 +1371,12 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 	}
+ static inline
+@@ -199,7 +199,7 @@ void __dl_add(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
+ {
+ 	dl_b->total_bw += tsk_bw;
+ 	if (cpus)
+-		__dl_update(dl_b, -((s32)tsk_bw / cpus));
++		__dl_update(dl_b, -(s64)div_u64(tsk_bw, cpus));
+ }
  
- 	/*
--	 * The task might have been boosted by someone else and might be in the
--	 * boosting/deboosting path, its not throttled.
-+	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
-+	 * boosted task is enqueued, so a queued task needs nothing here. A
-+	 * sleeping task can be boosted and deboosted before it wakes up.
-+	 * Nothing would lift its throttle then, so replenish it below.
- 	 */
--	if (is_dl_boosted(dl_se))
-+	if (is_dl_boosted(dl_se) && task_on_rq_queued(p))
- 		goto unlock;
- 
- 	/*
-@@ -2638,8 +2648,8 @@ static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags)
- 		if (dl_se->dl_throttled) {
- 			/*
- 			 * The replenish timer needs to be canceled. No
--			 * problem if it fires concurrently: boosted threads
--			 * are ignored in dl_task_timer().
-+			 * problem if it fires concurrently: dl_task_timer()
-+			 * ignores a boosted task that is queued.
- 			 */
- 			cancel_replenish_timer(dl_se);
- 			dl_se->dl_throttled = 0;
+ static inline bool
 -- 
 2.47.3
 
