@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008628;
-	b=RO2lILuPsncBRRmjxwuKhxYTO3sHP5NAzMhgIpTxF8bTT76VhL9DXwn1m8/EwUyTDjQX
-	 Si/atsn4b2mWMpXNeqsh+MAfkVYsssppDC6bUGE+qv9ZFdZN37KR9sDe9Ow0iVQxRTxA8
-	 5pc6mTrTi1QDuo20mrxwARhxguxT7Z5+F4URIDRnH95p2PQg/Jeh9zSnhTscYK6KTOdaz
-	 b2DvtnyfeJY0j52kW+xzZ1Yfk3FjZDoO9wKgrexBqtP+C35z5bbiPA+e+r7BMmuQnZESC
-	 hBcFFR7jOxfMuSttS3QPeXej6DOFXOk6QBaT323BQbqdd5aNQ3pkjsDBfEJ2SqOBS+A==
+	t=1797008633;
+	b=do8JoVaa0spNgOocxCGrU6NvhNZxxjI8wa7Vss2qG1g4mLYfSmclqXnKkOrwrpjCFfuC
+	 GK/Ou+StLjLI2STyEGYZ6/LqdtUr1I3SH1IGdTRN/I+nm495mfQdru5sLVT7F0sMC1KuO
+	 NEfRf8ga0JhSywkjc36mXwwDN7VgMQzSyVnsho/bJPD3/aDLDEeJWtMum0kgnGGYEIbfn
+	 CcJee4yM9wiS2yr2okVyjt7Q3hvS7E0xFhoXZIc63IRWoYFq0Nq+1J9hrM12uJunuJ+ge
+	 6KLFDgALZ09sZVzVN6pUDlqe1eVVAAiIQFx7dFbAtQhgdXW+LkBUYCnDJKXSbz5MQvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008633;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=90g/A20Vkq1aR32psEiF5VkXQ7aBwiVCa3ebYpaoXuE=;
-	b=fZ68FPsEdfJSoOahZpl+rxeArlautTo7ULXZDifTKE3HN/J/7YcOWjM/2u9v8qiV7EzT
-	 sY13QjBgZA1YZJjBYL3hDDJQbaOHiwEE+246Le5TPae++m5zHHTF5XhutvZFPWjCmtG3I
-	 JpssuO+I5rmhO5Tuk3VMRFKxLFGUOyC7DttWsPpyqq2GcmwNmRQ7lH+EJaLqgOYoOa2Y4
-	 Yf8GaMaXlR55wpJMeDxuLmmwMk3QJKZFbdJUMoXevcWrdnZW65/PnT5jOBcZTmyasP4jj
-	 19osXpAniT+lgzyPbI58ztFtHlptMmu+VN+16oJ3vmErRzjOHN1+C+fMM/JSNjWzcTg==
+	bh=tbHXbNQ0f/93XgMkqBZG8SbzNuqAk34+iaynTW63eJA=;
+	b=NOmLD2iYCBCwL8Fa1+jMttT69axQePciYUxB/Al8ubgex0NKwZQGKd90CPbxeVuaC0Px
+	 LLs3Bb9wyZvMEupuyLj6r13Fs0aBpgiSjJL6SSMj9nyjyF/x2aWZd0O79EOd+olIUBJEP
+	 e++nms9L1P0k1PBeysrxuUvcOt2OHm22he3GYolpgwRVWeNiC1NmiYXbaqXM5ImH+GpVl
+	 GqkWfnC7p7MxywZCNqGwer8dH4GrCOoM3gdUtkJ0QJWI6kHAGrRxtB6ljLC13IrD12JCB
+	 QufIRFhlvXex/7hnxvpHjfycqbVSzMDtfgTwZwdL0P38CruN7wCuoK62TOwQ8w5h41g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=OvkeFXwQ;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Z7nJkdse;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FF260A3829;
-	Fri, 11 Dec 2026 17:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3FF260A3829
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97FA606C4F4;
+	Fri, 11 Dec 2026 17:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97FA606C4F4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=OvkeFXwQ
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Z7nJkdse
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008621;
-	bh=90g/A20Vkq1aR32psEiF5VkXQ7aBwiVCa3ebYpaoXuE=;
+	s=smtpout1; t=1797008623;
+	bh=tbHXbNQ0f/93XgMkqBZG8SbzNuqAk34+iaynTW63eJA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=OvkeFXwQaSJ4RGPSszZTN8AOzwEWHxwmegosdSWHeVpbti9gZfzc/WsY1AKH5o6ja
-	 TTL5/RbwyNqqzN6hXtaMiUcXJz65L+Z11pL9H3KJRkgHvpBv7hhfv4poX2hCtNQ4ll
-	 1MwUqOooLn/A99pomWqrPaQfaDDer+0/ddGV5/BBvxNQynny1mLkxo4hwk4XUt3PVm
-	 jhWoOrrC6Jtvm02a7D4juUdYACY88AffkP7cCusdWQLuoANCcFEULE4ji/TFP+h3Sz
-	 fJrUMGbGVJzQOG8GcZsUc7hNQm8HpIyW4NDH5lkISalsWHhGjVhtGmFSv6VkoN1Uhs
-	 WjryI92EM1DWQ==
+	b=Z7nJkdsenIqoyUZsj+5I94LitM1u863Chx3mk+8OvweTZaM7jkkpcBC2iWiy9C17B
+	 drGqr6ZM/1esdkvyPjUUUnxHJs8/zr20h/S1YOrJIiAb+Q5vw+lasy0O2DQxj85mvC
+	 htNi+rUj851EDwZxuFtCG2MMeOTg1PsQCWtDqHB1DkoE7IS0zFOgUwBhSJ8MEZVAfE
+	 mNBSmIoewQUYiTejQXbsRxNvaYXUOQrPgXHE19To4KM5S4GSiLpasQ4fV7aMsUIdsO
+	 rdDKiR0fgghmlRh8SR55DbWt6kpNdPnpvvCrUFc4AFpDOjIPTFuzHFuSL1arGMHYt6
+	 swwqHKtiBjBoQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB55GC7zfJX;
-	Fri, 11 Dec 2026 12:03:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB75HDWzf0r;
+	Fri, 11 Dec 2026 12:03:43 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 29/58] selftests/sched: Test cpuset moves in deadline_bw_test
-Date: Fri, 11 Dec 2026 12:03:04 -0500
-Message-ID: <14545f6a89de5e760658e92838f428dbceef7bf1.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 39/58] selftests/sched: Test the root domain of a task in deadline_bw_test
+Date: Fri, 11 Dec 2026 12:03:14 -0500
+Message-ID: <83d38f03e3187414b938c8270f799ac72033abae.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,2038 +101,244 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add 26 cases to deadline_bw_test. 24 of them move deadline tasks
-between cpusets, for the cpuset attach fixes of this series. Some make
-one of these happen during a move:
-- a rebuild of the sched domains;
-- a policy change or an affinity change;
-- a wakeup or the death of a thread;
-- sysrq-n.
+Earlier patches of this series keep a deadline task in the root domain
+that counts its bandwidth. Add 43 cases to deadline_bw_test for them.
+They cover CPU hotplug and cpuset writes, with partition roots and with
+CPUs isolated by isolcpus=domain. The cases check:
 
-Others move a task that is asleep, throttled, yielded, frozen or
-reclaiming. Five move a task to or from CPUs isolated by
-isolcpus=domain, and need it at boot.
-
-The two other cases move no task:
-- server_write_vs_rebuild writes the runtime of a fair server in
-  debugfs, while partition changes rebuild the root domains. No write
-  may fail.
-- setaffinity_vs_rebuild gives a deadline task masks that leave out a
-  CPU of its root domain, while CPU hotplug rebuilds the root domains.
-  Every call must fail.
+- where a task runs after its CPU goes offline, while the task runs,
+  sleeps or wakes up;
+- that a CPU offline or a cpuset write fails if it would leave a
+  deadline task no CPU in its root domain. It returns EBUSY, or the
+  new partition root is invalid;
+- that an offline or a cpuset write which keeps the task in its root
+  domain still succeeds;
+- that a rebuild counts a task in the root domain it runs in;
+- the bandwidth check of a CPU offline that also takes its fair server
+  out of the root domain (hotplug_server_refused).
 
 The comment above each case, or above the helper it calls, gives its
-scenario. move_normalized needs DEADLINE_TEST_SYSRQ=1, because sysrq-n
-changes the whole system. A case skips without what it needs.
+scenario. 27 of the new cases need isolcpus=domain, and skip without
+it. partition_child_hk_refused needs nohz_full.
 
-The test ran in 2 guests of 8 CPUs, with no isolated CPU. It ran on
-tip sched/core, and at each patch from "sched/deadline: Keep departing
-bandwidth across a root domain rebuild" on.
+The test ran with the series applied up to each fix. Up to
+"sched/deadline: Move a task's bandwidth to the root domain it runs
+in", this version ran on tip sched/core. The later fixes ran with an
+earlier version of the series and of this test, on an older base. The
+guests had 8 CPUs, or 7 CPUs with isolcpus=domain,0,1. The run on tip
+also had a guest of 5 CPUs with isolcpus=domain,1,2.
 
-server_write_vs_rebuild fails on tip and passes from the first patch
-tested. Its fix, "sched/deadline: Clear the default root domain in a
-rebuild of the accounting", comes before that patch. The message of
-that fix gives the loop that showed it.
+These cases failed without the fix they are listed under, and passed
+from that fix on. The exceptions follow the list.
 
-Each other case below is listed under the first fix it needs. Each
-fails on tip, except move_back_cpu_offline. It skips there, because
-the cases before it fail and leave bandwidth counted. The kernel then
-refuses to take its CPU offline.
-- "sched/deadline: Record the root domain holding a task's bandwidth":
-  move_asleep, move_non_contending, move_affinity_changed, move_died,
-  move_woken, move_woken_full and random_mix.
+- "sched/deadline: Record the root domain holding a task's
+  bandwidth": hotplug_dead_accepted, hotplug_fallback,
+  hotplug_fallback_moved and partition_grows_child_valid.
 - "sched/deadline: Admit a sleeping task in the root domain it runs
-  in": move_asleep_setattr, move_asleep_fair_setattr and
-  move_affinity_became_deadline.
-- "cgroup/cpuset: Wait for an attach before rebuilding the sched
-  domains": move_vs_rebuild. It tests a race, so some runs pass
-  without the fix.
-- "sched: Make deadline policy changes wait for a cpuset attach":
-  move_became_deadline and move_became_deadline_no_room.
-- "cgroup/cpuset: Give back the bandwidth an attach did not move":
-  move_normalized.
-- "sched: Make sched_setaffinity() wait for a cpuset attach", or
-  without cpusets "sched: Keep a rebuild out of sched_setaffinity()
-  without cpusets": setaffinity_vs_rebuild. Run alone 3 times, it
-  failed on tip and before each fix, and passed with it.
-- "cgroup/cpuset: Reserve the bandwidth in the root domain a task moves
-  to": move_back_cpu_offline.
+  in": hotplug_asleep_setattr.
+- "cgroup/cpuset: Reserve the bandwidth in the root domain a task
+  moves to": hotplug_fallback_in_mask and
+  hotplug_isolated_partition_falls_back.
+- "sched/deadline: Count a task in the root domain it runs in at a
+  rebuild": hotplug_server_refused and rebuild_waking_keeps.
+- "sched/deadline: Move a task's bandwidth to the root domain it runs
+  in": no_admission_affinity_moves.
+- "sched/deadline: Keep a task in the root domain that counts its
+  bandwidth": hotplug_fallback_running, hotplug_keeps_root_domain,
+  hotplug_spinner_keeps, hotplug_waking_keeps and rebuild_record_taken.
+- "sched/deadline: Refuse an offline that moves a task to another root
+  domain": hotplug_first_sibling_refused,
+  hotplug_isolated_child_refused, hotplug_last_refused,
+  hotplug_nested_partition_refused, hotplug_nested_refused,
+  hotplug_partition_invalid_refused, hotplug_sibling_partition_refused,
+  hotplug_top_last_refused and hotplug_user_mask_refused.
+- "cgroup/cpuset: Refuse to take a deadline task out of its root
+  domain": mask_grows_refused and mask_out_refused.
+- "cgroup/cpuset: Refuse a partition change that moves a deadline
+  task": partition_child_hk_refused, partition_child_invalidate_refused,
+  partition_child_nocpu_refused, partition_gives_back_only_refused,
+  partition_gives_back_refused, partition_invalidate_refused,
+  partition_refused_no_warn, partition_root_swap_gives_back_refused,
+  partition_shrink_isolated_moves_refused,
+  partition_shrink_moves_refused, partition_swap_gives_back_refused,
+  partition_swap_refused, partition_takes_fallback_refused and
+  partition_takes_refused.
 
-move_affinity_changed also covers "sched: Make sched_setaffinity() wait
-for a cpuset attach". Without that patch and "cgroup/cpuset: Reserve
-the bandwidth in the root domain a task moves to", it failed in 1 run
-of 4.
+The exceptions:
 
-With isolated CPUs, more cases need the last fix of this list. The
-test of the end of the series ran with and without the first two fixes
-and the last fix of this list. The guests had 7 CPUs and
-isolcpus=domain,0,1, or 5 CPUs and isolcpus=domain,1,2. No run on tip
-had isolated CPUs. These cases need the last fix:
-- move_isolated, move_spanning and affinity_moved_asleep, which skip
-  without isolated CPUs.
-- With CPUs 0 and 1 isolated: move_throttled, frozen_moved_switched,
-  yield_moved and reclaim_moved. Also the cases of the first five fixes
-  above, except move_asleep_setattr and move_asleep_fair_setattr.
-- With CPUs 1 and 2 isolated: move_isolated_refused and
-  move_isolated_asleep. With CPUs 0 and 1 isolated, "sched/deadline:
-  Record the root domain holding a task's bandwidth" is enough for
-  them.
+- hotplug_server_refused and rebuild_record_taken failed only with
+  isolcpus=domain,0,1.
+- With isolcpus=domain,1,2, hotplug_isolated_partition_falls_back and
+  hotplug_isolated_keeps still failed at the last fix of the run on
+  tip. Both pass with the whole series. No guest with this setup ran
+  the later fixes one at a time. By reading, hotplug_isolated_keeps
+  checks the wakeup of "sched/deadline: Keep a task in the root domain
+  that counts its bandwidth".
+- partition_child_hk_refused ran with nohz_full=6,7, on the earlier
+  version of the series. There, one patch held both cgroup/cpuset
+  fixes. The case failed before that patch and passed with it. It is
+  listed under the second fix by reading: only that fix checks a write
+  to cpuset.cpus.exclusive.
 
-With the patches up to this one, every case passes in all these
-guests where it does not skip. At the end of this series, they also
-pass on a PREEMPT_RT kernel.
+Four cases check that a fix still accepts what it must:
+
+- hotplug_dead_accepted and hotplug_child_partition_kept: offlines
+  that "sched/deadline: Refuse an offline that moves a task to another
+  root domain" must accept.
+- partition_grows_child_valid and partition_swap_accepted: writes that
+  "cgroup/cpuset: Refuse a partition change that moves a deadline
+  task" must accept.
+
+hotplug_child_partition_kept and partition_swap_accepted never failed
+in these runs.
+
+With isolcpus=domain, partition_invalidate_refused also gives its
+partition root the isolated CPUs. Without them, the partition root
+would stay valid with every housekeeping CPU. Such a partition root
+hits a cpuset bug [1]: the kernel warns in build_sched_domains(), and
+can panic at the next CPU offline. Its fix, "cgroup/cpuset: Keep an
+active housekeeping CPU in the top sched domain", is not in tip
+sched/core.
+
+With the whole series on tip sched/core, each case passes or skips in
+12 guests. Five of them had isolcpus=domain on CPUs 0-1, 1-2 or 6-7.
+partition_child_hk_refused also passes in three guests with nohz_full.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Link: https://lore.kernel.org/r/20261108145744.1532128-1-mathieu.desnoyers@efficios.com [1]
 ---
- .../sched/deadline/deadline_bw_test.c         | 2748 ++++++++++++++++-
- 1 file changed, 2742 insertions(+), 6 deletions(-)
+ .../sched/deadline/deadline_bw_test.c         | 3863 ++++++++++++++++-
+ 1 file changed, 3853 insertions(+), 10 deletions(-)
 
 diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index 662907c6d155..be4a0b7193a9 100644
+index be4a0b7193a9..b4a19596053a 100644
 --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -5,9 +5,11 @@
-  *  - priority inheritance
-  *  - parameter changes
-  *  - cpuset moves
-+ *  - affinity changes
-  *  - deaths, yields and runtime overruns
-  *  - bandwidth reclaiming and fair server changes
-  *  - CPU hotplug
-+ *  - a random mix of most of these
+@@ -38,8 +38,9 @@
+  * accounting, which clears what an earlier case left.
   *
-  * Most cases measure the free bandwidth of a root domain before and after
-  * they run. probe() counts the tasks of 10ms every 100ms that the root
-@@ -24,8 +26,8 @@
+  * The cases of hp_cases[] run after them, without P. These are the
+- * hotplug cases. The test skips them if no CPU can go offline, or while
+- * a sched_ext scheduler is loaded.
++ * hotplug cases, and the cases with no_hp set, which take no CPU
++ * offline. The test skips the hotplug cases if no CPU can go offline, or
++ * while a sched_ext scheduler is loaded. It still runs the no_hp ones.
+  * death_zombie_hotplug takes CPUs offline too, but it is in p_cases[]: it
+  * needs the cpuset setup of those cases. It skips under sched_ext too.
   *
-  * The CPUs that isolcpus="domain" isolates are in the default root
-  * domain: the root domain of the isolated CPUs. The other CPUs are the
-- * housekeeping CPUs, in the housekeeping root domain. The test leaves the
-- * isolated CPUs out, and keeps its tasks off them.
-+ * housekeeping CPUs, in the housekeeping root domain. Only the cases that
-+ * need isolated CPUs use them.
-  *
-  * affinity_vs_setattr runs first. A case that fails can leave bandwidth
-  * counted. Its root domain may then admit no deadline task.
-@@ -46,7 +48,8 @@
+@@ -48,8 +49,8 @@
   *
   * The test needs root, deadline admission control and 3 housekeeping
   * CPUs. Some cases need 4. Most also need the cgroup v2 cpuset
-- * controller. Some need debugfs or CPU hotplug.
-+ * controller. Some need debugfs or CPU hotplug. Five need
-+ * isolcpus="domain" at boot.
+- * controller. Some need debugfs or CPU hotplug. Five need
+- * isolcpus="domain" at boot.
++ * controller. Some need debugfs or CPU hotplug. Thirty-two need
++ * isolcpus="domain" at boot. One needs nohz_full.
   */
  #define _GNU_SOURCE
  #include <errno.h>
-@@ -110,6 +113,7 @@ struct dl_attr {
- static char root[PATH_MAX], cg_p[PATH_MAX], cg_q[PATH_MAX];
- /* The online CPUs at the start, ascending, except the isolated ones */
- static int ncpus, *online;
-+static int nisol, *isol;	/* the online CPUs that isolcpus="domain" isolates */
- static char isolated[4096];	/* the CPU list of /sys/devices/system/cpu/isolated */
- 
- /* Return the @n-th highest online CPU, counting from 1. */
-@@ -2543,7 +2547,7 @@ static int child_up(const char *what, int fast)
- 	return 0;
- }
- 
--enum mv_mode { MV_ASLEEP, MV_THROTTLED, MV_NON_CONTENDING };
-+enum mv_mode { MV_ASLEEP, MV_THROTTLED, MV_YIELDED, MV_NON_CONTENDING };
- 
- /*
-  * Fork a process in the caller's cgroup. The process becomes a deadline
-@@ -2551,6 +2555,8 @@ enum mv_mode { MV_ASLEEP, MV_THROTTLED, MV_NON_CONTENDING };
-  * - MV_ASLEEP: run 1ms, set mv_state[0] to 1, then sleep.
-  * - MV_THROTTLED: set mv_state[0] to 1, then spin and count in
-  *   mv_state[1].
-+ * - MV_YIELDED: set mv_state[0] to 1. Then spin 0.5ms, count in
-+ *   mv_state[1] and yield, in a loop.
-  * - MV_NON_CONTENDING: sleep a period, run a quarter of its runtime, set
-  *   mv_state[0] to 1, then sleep. Its 0-lag time is still ahead.
-  * If it is refused SCHED_DEADLINE, the process sets mv_state[0] to -1 and
-@@ -2578,6 +2584,14 @@ static pid_t mover(enum mv_mode mode, uint64_t runtime)
- 			for (;;)
- 				pause();
- 		}
-+		if (mode == MV_YIELDED) {
-+			*mv_state = 1;
-+			for (;;) {
-+				spin_ns(NSEC_PER_MSEC / 2);
-+				mv_state[1]++;
-+				sched_yield();
-+			}
-+		}
- 		*mv_state = 1;
- 		for (;;)
- 			mv_state[1]++;
-@@ -2585,6 +2599,69 @@ static pid_t mover(enum mv_mode mode, uint64_t runtime)
- 	return pid;
- }
- 
-+static int wait_spinner(int moving);
-+
-+/*
-+ * Move a deadline task into P and back, from outside P. The task is a
-+ * mover() process of 30ms every 100ms, forked in the cgroup of the main
-+ * process. Wait until it is in the state of @mode:
-+ * - MV_ASLEEP: asleep for two periods, past its 0-lag time.
-+ * - MV_NON_CONTENDING: asleep for 1ms, before its 0-lag time.
-+ * - MV_THROTTLED, MV_YIELDED: its counter has stopped for 5ms.
-+ * Then write its pid to cgroup.procs of P, then of the root cgroup. Both
-+ * moves must succeed. A throttled or yielded task must run again within
-+ * three periods. Then kill the task. P and the root cgroup must each
-+ * admit as many probe tasks as before the case.
-+ */
-+static int moves(enum mv_mode mode, const char *name)
-+{
-+	int base_p, base_r, after_p, after_r, ret = KSFT_PASS;
-+	pid_t pid;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	mv_state[0] = 0;
-+	mv_state[1] = 0;
-+	pid = mover(mode, 30 * NSEC_PER_MSEC);
-+	if (pid < 0 || child_up(name, mode == MV_NON_CONTENDING)) {
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	if (mode == MV_NON_CONTENDING) {
-+		sleep_ns(NSEC_PER_MSEC);
-+	} else if (mode == MV_ASLEEP) {
-+		sleep_ns(2 * PERIOD);
-+	} else if (wait_spinner(0)) {
-+		/* Throttled, or yielded: its counter stops. */
-+		ksft_print_msg("%s: never stopped\n", name);
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	if (enter(cg_p, pid) || enter(root, pid)) {
-+		ksft_print_msg("%s: a move refused\n", name);
-+		ret = KSFT_FAIL;
-+	}
-+	if (mode == MV_THROTTLED || mode == MV_YIELDED) {
-+		int last = mv_state[1];
-+
-+		sleep_ns(3 * PERIOD);
-+		if (mv_state[1] == last) {
-+			ksft_print_msg("%s: moved, never ran again\n", name);
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	reap(pid);
-+	sleep_ns(3 * PERIOD);
-+	after_p = probe(cg_p);
-+	after_r = probe(root);
-+	if (ret == KSFT_PASS && (after_p != base_p || after_r != base_r)) {
-+		ksft_print_msg("%s: probe tasks admitted, P %d -> %d, the other CPUs %d -> %d\n",
-+			       name, base_p, after_p, base_r, after_r);
-+		ret = KSFT_FAIL;
-+	}
-+	return ret;
-+}
-+
- /*
-  * A deadline task of 60ms every 100ms sleeps in P. Move a second sleeping
-  * task of 60ms every 100ms into P from outside. The move must fail with
-@@ -2636,6 +2713,136 @@ static int move_refused(void)
- 	return ret;
- }
- 
-+/*
-+ * A task moved asleep into P is still on a CPU of the root domain it
-+ * left. It sleeps outside P as a deadline task of 10%. The main process
-+ * moves it into P, and changes it to 20%. P has room for that, so
-+ * sched_setattr() must accept it. The kernel must check the request
-+ * against P's root domain, which counts the task. The task then runs on
-+ * P's CPU.
-+ */
-+static int move_asleep_setattr(void)
-+{
-+	int base_p, base_r, ret = KSFT_PASS, err, sfd[2];
-+	pid_t pid;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	if (base_p < 0 || base_r < 0 || pipe(sfd))
-+		return KSFT_FAIL;
-+	mv_state[0] = 0;
-+	pid = fork_child("a task to move into P");
-+	if (!pid) {
-+		char c;
-+
-+		close(sfd[1]);
-+		mv_state[0] = 1;
-+		while (read(sfd[0], &c, 1) == 1)
-+			;
-+		_exit(0);
-+	}
-+	if (pid < 0 || child_up("a task to move into P", 0) ||
-+	    wait_for(1000, proc_state_of(pid) == 'S')) {
-+		reap(pid);
-+		ret = KSFT_FAIL;
-+		goto out;
-+	}
-+	err = set_deadline(pid, 10 * NSEC_PER_MSEC, PERIOD);
-+	if (err) {
-+		ksft_print_msg("a task of 10%% outside P refused: %s\n", strerror(-err));
-+		ret = KSFT_FAIL;
-+	} else if (enter(cg_p, pid)) {
-+		ksft_print_msg("the move into P of a task of 10%% refused\n");
-+		ret = KSFT_FAIL;
-+	} else {
-+		err = set_deadline(pid, 20 * NSEC_PER_MSEC, PERIOD);
-+		if (err) {
-+			ksft_print_msg("10%% to 20%% for a task moved asleep into P: %s\n",
-+				       strerror(-err));
-+			ret = KSFT_FAIL;
-+		} else if (write(sfd[1], "w", 1) != 1 ||
-+			   wait_for(1000, task_cpu_of(pid) == top_cpu(1))) {
-+			ksft_print_msg("a task moved into P did not wake on P's CPU\n");
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	set_other(pid);
-+	reap(pid);
-+out:
-+	close(sfd[0]);
-+	close(sfd[1]);
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS && (probe(cg_p) != base_p || probe(root) != base_r)) {
-+		ksft_print_msg("the free bandwidth changed after the case\n");
-+		ret = KSFT_FAIL;
-+	}
-+	return ret;
-+}
-+
-+/*
-+ * The same, for a fair task: it sleeps outside P, and the main process
-+ * moves it into P. Then it makes it a deadline task of 10%. P has room
-+ * for that, so sched_setattr() must accept it, and P must count the task.
-+ * The root domain the task left must not. The task then runs on P's CPU.
-+ */
-+static int move_asleep_fair_setattr(void)
-+{
-+	int base_p, base_r, ret = KSFT_PASS, err, sfd[2];
-+	pid_t pid;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	if (base_p < 0 || base_r < 0 || pipe(sfd))
-+		return KSFT_FAIL;
-+	mv_state[0] = 0;
-+	pid = fork_child("a fair task to move into P");
-+	if (!pid) {
-+		char c;
-+
-+		close(sfd[1]);
-+		mv_state[0] = 1;
-+		while (read(sfd[0], &c, 1) == 1)
-+			;
-+		_exit(0);
-+	}
-+	if (pid < 0 || child_up("a fair task to move into P", 0) ||
-+	    wait_for(1000, proc_state_of(pid) == 'S')) {
-+		reap(pid);
-+		ret = KSFT_FAIL;
-+		goto out;
-+	}
-+	if (enter(cg_p, pid)) {
-+		ksft_print_msg("the move into P of a fair task refused\n");
-+		ret = KSFT_FAIL;
-+		goto stop;
-+	}
-+	err = set_deadline(pid, 10 * NSEC_PER_MSEC, PERIOD);
-+	if (err) {
-+		ksft_print_msg("10%% for a fair task moved asleep into P: %s\n",
-+			       strerror(-err));
-+		ret = KSFT_FAIL;
-+	} else if (probe(cg_p) != base_p - 1 || probe(root) != base_r) {
-+		ksft_print_msg("P does not count the task, or the root domain it left does\n");
-+		ret = KSFT_FAIL;
-+	} else if (write(sfd[1], "w", 1) != 1 ||
-+		   wait_for(1000, task_cpu_of(pid) == top_cpu(1))) {
-+		ksft_print_msg("a task moved into P did not wake on P's CPU\n");
-+		ret = KSFT_FAIL;
-+	}
-+stop:
-+	set_other(pid);
-+	reap(pid);
-+out:
-+	close(sfd[0]);
-+	close(sfd[1]);
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS && (probe(cg_p) != base_p || probe(root) != base_r)) {
-+		ksft_print_msg("the free bandwidth changed after the case\n");
-+		ret = KSFT_FAIL;
-+	}
-+	return ret;
-+}
-+
- /*
-  * A runtime of 1024ns every 2s gives a bandwidth of 0. A cpuset move
-  * skips such a task: it has no bandwidth to move.
-@@ -2726,6 +2933,44 @@ static int move_zero_bw(void)
- 	return ret;
- }
- 
-+static int move_asleep(void)
-+{
-+	return moves(MV_ASLEEP, "move_asleep");
-+}
-+
-+static int move_throttled(void)
-+{
-+	return moves(MV_THROTTLED, "move_throttled");
-+}
-+
-+static int move_non_contending(void)
-+{
-+	return moves(MV_NON_CONTENDING, "move_non_contending");
-+}
-+
-+/*
-+ * Fork a process that reads sched_rt_runtime_us and writes the same value
-+ * back @n times, 5ms apart. Then it exits. Each write rebuilds the sched
-+ * domains. Return its pid, or -1.
-+ */
-+static pid_t rebuilder(int n)
-+{
-+	pid_t pid = fork_child("a sysctl writer");
-+
-+	if (!pid) {
-+		char buf[64];
-+
-+		if (read_file("/proc/sys/kernel/sched_rt_runtime_us", buf, sizeof(buf)))
-+			_exit(1);
-+		while (n-- > 0) {
-+			write_file("/proc/sys/kernel", "sched_rt_runtime_us", buf);
-+			sleep_ns(5 * NSEC_PER_MSEC);
-+		}
-+		_exit(0);
-+	}
-+	return pid;
-+}
-+
- static void *pauser(void *arg)
- {
- 	for (;;)
-@@ -2733,9 +2978,201 @@ static void *pauser(void *arg)
- 	return arg;
- }
- 
--/* What late_setter() does, and the result. */
-+/*
-+ * Run as the deadline thread of wide_mover(): a deadline task of 30% that
-+ * runs 1ms, sets mv_state[0] to 1 and sleeps.
-+ */
-+static void *dl_pauser(void *arg)
-+{
-+	if (set_deadline(0, 30 * NSEC_PER_MSEC, PERIOD)) {
-+		mv_state[0] = -1;
-+		return arg;
-+	}
-+	spin_ns(NSEC_PER_MSEC);
-+	*mv_state = 1;
-+	for (;;)
-+		pause();
-+	return arg;
-+}
-+
-+/*
-+ * Fork a process of @threads sleeping threads, then one deadline thread,
-+ * dl_pauser(). A cgroup move of the process moves its threads one by one,
-+ * between cpuset_can_attach() and cpuset_attach(). The deadline thread
-+ * moves last, so that a rebuild in that window can still find it in the
-+ * cgroup it leaves. Return the pid, or -1.
-+ */
-+static pid_t wide_mover(int threads)
-+{
-+	pid_t pid = fork_child("a wide deadline process");
-+
-+	if (!pid) {
-+		pthread_attr_t a;
-+		pthread_t t;
-+		int i;
-+
-+		if (pthread_attr_init(&a) || pthread_attr_setstacksize(&a, THREAD_STACK))
-+			goto no_threads;
-+		for (i = 0; i < threads; i++) {
-+			if (pthread_create(&t, &a, pauser, NULL))
-+				goto no_threads;
-+		}
-+		if (pthread_create(&t, NULL, dl_pauser, NULL))
-+			goto no_threads;
-+		for (;;)
-+			pause();
-+no_threads:
-+		mv_state[0] = -2;
-+		_exit(1);
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * Move a process in and out of P while rebuilder() rebuilds the sched
-+ * domains. A rebuild between cpuset_can_attach() and cpuset_attach()
-+ * would drop the bandwidth that cpuset_can_attach() reserved in the
-+ * destination. cpuset_attach() would then move the bandwidth of the
-+ * thread all the same. So a rebuild must wait for the end of a move in
-+ * progress.
-+ *
-+ * The process is wide_mover(): 2048 sleeping threads, then one sleeping
-+ * deadline thread of 30%. rebuilder() writes the sched_rt_runtime_us
-+ * sysctl 20 times, 5ms apart. Each write is a rebuild. Without the 5ms
-+ * gaps, the rebuilds would be over before the first move reaches that
-+ * window.
-+ *
-+ * A later rebuild corrects the accounting. So move until rebuilder()
-+ * exits: no rebuild follows the last move. The free bandwidth of P and
-+ * of the other CPUs must then be what it was with the process asleep in
-+ * the root cgroup. Run six rounds.
-+ */
-+static int move_vs_rebuild(void)
-+{
-+	int base_p, base_r, with_p, with_r, after_p, after_r, round, ret = KSFT_PASS;
-+	const char *name = "move_vs_rebuild";
-+	pid_t pid, writer;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	mv_state[0] = 0;
-+	pid = wide_mover(2048);
-+	if (pid < 0 || child_up(name, 0)) {
-+		reap(pid);
-+		return mv_state[0] == -2 ? KSFT_SKIP : KSFT_FAIL;
-+	}
-+	/* The reference for the rounds: the task asleep in the root cgroup. */
-+	sleep_ns(2 * PERIOD);
-+	with_p = probe(cg_p);
-+	with_r = probe(root);
-+	for (round = 0; round < 6 && ret == KSFT_PASS; round++) {
-+		int status, err = 0;
-+
-+		writer = rebuilder(20);
-+		if (writer < 0) {
-+			ret = KSFT_FAIL;
-+			break;
-+		}
-+		while (!err && waitpid(writer, &status, WNOHANG) == 0) {
-+			err = enter(cg_p, pid);
-+			if (!err)
-+				err = enter(root, pid);
-+		}
-+		if (err) {
-+			ksft_print_msg("%s: a move refused: %s\n", name, strerror(-err));
-+			reap(writer);
-+			ret = KSFT_FAIL;
-+			break;
-+		}
-+		sleep_ns(3 * PERIOD);
-+		after_p = probe(cg_p);
-+		after_r = probe(root);
-+		if (after_p != with_p || after_r != with_r) {
-+			ksft_print_msg("%s: round %d: P %d -> %d probe tasks, the rest %d -> %d\n",
-+				       name, round, with_p, after_p, with_r, after_r);
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	reap(pid);
-+	sleep_ns(3 * PERIOD);
-+	after_p = probe(cg_p);
-+	after_r = probe(root);
-+	if (ret == KSFT_PASS && (after_p != base_p || after_r != base_r)) {
-+		ksft_print_msg("%s: task gone: P %d -> %d probe tasks, the rest %d -> %d\n",
-+			       name, base_p, after_p, base_r, after_r);
-+		ret = KSFT_FAIL;
-+	}
-+	return ret;
-+}
-+
-+/* The runtime every 100ms of the deadline threads of late_mover() */
-+static uint64_t late_thread_runtime;
-+
-+/*
-+ * Run as a deadline thread of late_mover(): a deadline task of
-+ * late_thread_runtime that counts itself in mv_state[1] and sleeps.
-+ */
-+static void *dl_sleeper(void *arg)
-+{
-+	if (set_deadline(0, late_thread_runtime, PERIOD)) {
-+		mv_state[0] = -1;
-+		return arg;
-+	}
-+	mv_state[1]++;
-+	for (;;)
-+		pause();
-+	return arg;
-+}
-+
-+/*
-+ * Fork a process of two deadline threads, dl_sleeper(), then @threads
-+ * sleeping threads. Its main thread, the thread group leader, sleeps and
-+ * is not a deadline task. The sleeping threads make the move long.
-+ * Return the pid, or -1.
-+ */
-+static pid_t late_mover(int threads)
-+{
-+	pid_t pid = fork_child("a wide process");
-+
-+	if (!pid) {
-+		pthread_attr_t a;
-+		pthread_t t;
-+		int i;
-+
-+		if (pthread_attr_init(&a) || pthread_attr_setstacksize(&a, THREAD_STACK))
-+			goto no_threads;
-+		for (i = 0; i < 2; i++) {
-+			if (pthread_create(&t, &a, dl_sleeper, NULL))
-+				goto no_threads;
-+		}
-+		for (i = 0; i < threads; i++) {
-+			if (pthread_create(&t, &a, pauser, NULL))
-+				goto no_threads;
-+		}
-+		if (wait_for_step(5000, NSEC_PER_MSEC, mv_state[1] == 2 || mv_state[0]))
-+			goto no_threads;
-+		if (!mv_state[0])
-+			mv_state[0] = 1;
-+		for (;;)
-+			pause();
-+no_threads:
-+		mv_state[0] = -2;
-+		_exit(1);
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * What late_setter(), late_pinner(), late_killer() and late_sysrq() do,
-+ * and the result. Each acts @delay ns after @go is set. It stores its
-+ * result in @ret and the time it returned in @done. The first three act
-+ * on thread @pid. late_setter() also uses @runtime. late_killer() also
-+ * uses @tgid and @kill.
-+ */
- static struct {
- 	pid_t pid;
-+	pid_t tgid;
-+	int kill;
- 	uint64_t runtime;
- 	uint64_t delay;
- 	atomic_int go;
-@@ -2762,18 +3199,167 @@ static void *late_setter(void *arg)
- 	return arg;
- }
- 
-+/*
-+ * Make the main thread of a process a deadline task while the process
-+ * moves from the root cgroup into P.
-+ *
-+ * The process is late_mover(). Its main thread sleeps and is not a
-+ * deadline task. Two of its threads are sleeping deadline tasks of
-+ * @thread percent each. 2048 more sleeping threads make the move long.
-+ * A thread of the test, late_setter(), calls sched_setattr() on the main
-+ * thread to make it a deadline task of @leader percent.
-+ *
-+ * cpuset_can_attach() reserves room in P for the two deadline threads.
-+ * If the main thread became a deadline task after that, no room would be
-+ * reserved for it.
-+ *
-+ * sched_setattr() waits for the end of a move in progress. So it runs
-+ * before the move or after it:
-+ *  - Before: the move counts three deadline tasks. With room in P for
-+ *    the three, the move must succeed. P must then count the three, and
-+ *    the root domain the process left must count none. Without room,
-+ *    the move must be refused with EBUSY.
-+ *  - After: the main thread is allowed on P's CPU only. It is still
-+ *    asleep on a CPU of the root domain it left. sched_setattr() asks P
-+ *    for room. Without room, it fails with EBUSY.
-+ * Without room in P for the three, the case fails if the move and
-+ * sched_setattr() both succeed.
-+ *
-+ * Try 30 delays of sched_setattr(), spread over the time a move takes.
-+ */
-+static int became_deadline(int thread, int leader, const char *name)
-+{
-+	int base_p, base_r, ret = KSFT_PASS, i, raced = 0;
-+	int need = (2 * thread + leader) / 10, fits;
-+	uint64_t start, len;
-+	pid_t pid;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	fits = base_p >= need;
-+	if (base_p < 2 * thread / 10) {
-+		ksft_print_msg("%s: P admits %d probe tasks, %d needed\n", name, base_p,
-+			       2 * thread / 10);
-+		return KSFT_SKIP;
-+	}
-+	late_thread_runtime = thread * NSEC_PER_MSEC;
-+	late.runtime = leader * NSEC_PER_MSEC;
-+	mv_state[0] = 0;
-+	mv_state[1] = 0;
-+	pid = late_mover(2048);
-+	if (pid < 0 || child_up(name, 0)) {
-+		reap(pid);
-+		return mv_state[0] == -2 ? KSFT_SKIP : KSFT_FAIL;
-+	}
-+	/* Time one move, to spread the delays over it. */
-+	start = now_ns();
-+	if (enter(cg_p, pid) || enter(root, pid)) {
-+		ksft_print_msg("%s: a move refused\n", name);
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	len = (now_ns() - start) / 2;
-+	sleep_ns(2 * PERIOD);
-+
-+	late.pid = pid;
-+	for (i = 0; i < 30 && ret == KSFT_PASS; i++) {
-+		pthread_t t;
-+		int err;
-+
-+		late.go = 0;
-+		late.delay = len * i / 30;
-+		if (pthread_create(&t, NULL, late_setter, NULL)) {
-+			ret = KSFT_FAIL;
-+			break;
-+		}
-+		sleep_ns(NSEC_PER_MSEC);
-+		late.go = 1;
-+		err = enter(cg_p, pid);
-+		join(t);
-+		if (err && (fits || err != -EBUSY || late.ret)) {
-+			ksft_print_msg("%s: the move refused: %s\n", name, strerror(-err));
-+			ret = KSFT_FAIL;
-+		} else if (!err && !late.ret && !fits) {
-+			ksft_print_msg("%s: the move and the change both succeeded, with no room in P\n",
-+				       name);
-+			ret = KSFT_FAIL;
-+		} else if (!err && !late.ret) {
-+			raced++;
-+			if (admits_in(cg_p, base_p - need, "P, with the three tasks") ||
-+			    admits_in(root, base_r, "the root domain the tasks left"))
-+				ret = KSFT_FAIL;
-+		} else if (late.ret && (fits || late.ret != -EBUSY)) {
-+			ksft_print_msg("%s: sched_setattr: %s\n", name, strerror(-late.ret));
-+			ret = KSFT_FAIL;
-+		}
-+		if (ret == KSFT_FAIL)
-+			ksft_print_msg("%s: try %d, the change %llu us into a move of %llu us\n",
-+				       name, i, (unsigned long long)(late.delay / NSEC_PER_USEC),
-+				       (unsigned long long)(len / NSEC_PER_USEC));
-+		if ((!late.ret && set_other(pid)) || enter(root, pid)) {
-+			ksft_print_msg("%s: the process cannot go back\n", name);
-+			ret = KSFT_FAIL;
-+		}
-+		sleep_ns(2 * PERIOD);
-+	}
-+	if (ret == KSFT_PASS && fits && !raced)
-+		ksft_print_msg("%s: no change succeeded with a move\n", name);
-+	reap(pid);
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS && (probe(cg_p) != base_p || probe(root) != base_r)) {
-+		ksft_print_msg("%s: the free bandwidth changed\n", name);
-+		ret = KSFT_FAIL;
-+	}
-+	return ret;
-+}
-+
-+/* Run it with room in P: two threads of 20% and a main thread of 30%. */
-+static int move_became_deadline(void)
-+{
-+	return became_deadline(20, 30, "move_became_deadline");
-+}
-+
-+/* Run it without room in P: two threads of 30% and a main thread of 40%. */
-+static int move_became_deadline_no_room(void)
-+{
-+	return became_deadline(30, 40, "move_became_deadline_no_room");
-+}
-+
- static void no_op(int sig)
- {
- }
- 
-+/* The CPU that dl_sleeper_tid() first runs on, or -1 for any CPU */
-+static int sleeper_cpu = -1;
-+
- /*
-  * Run as the deadline thread of pinned_mover(): a deadline task of 30%.
-  * Store the tid in mv_state[3], set mv_state[0] to 1 and sleep. A signal
-  * wakes the thread up. It then sleeps again. If mv_state[4] is set, this
-  * thread exits instead, and the process stays.
-+ *
-+ * With sleeper_cpu set, first run 1ms pinned on that CPU, then restore
-+ * the previous affinity. Do this before sched_setattr(): the affinity of
-+ * a deadline task must include every CPU of its root domain.
-  */
- static void *dl_sleeper_tid(void *arg)
- {
-+	if (sleeper_cpu >= 0) {
-+		cpu_set_t all, one;
-+
-+		CPU_ZERO(&one);
-+		CPU_SET(sleeper_cpu, &one);
-+		if (sched_getaffinity(0, sizeof(all), &all) ||
-+		    sched_setaffinity(0, sizeof(one), &one)) {
-+			mv_state[0] = -2;
-+			return arg;
-+		}
-+		spin_ns(NSEC_PER_MSEC);
-+		if (sched_setaffinity(0, sizeof(all), &all)) {
-+			mv_state[0] = -2;
-+			return arg;
-+		}
-+	}
- 	if (set_deadline(0, 30 * NSEC_PER_MSEC, PERIOD)) {
- 		mv_state[0] = -1;
- 		return arg;
-@@ -2838,6 +3424,572 @@ static pid_t pinned_mover(int threads, int fifo)
- 	return pid;
- }
- 
-+/*
-+ * Restrict late.pid to the CPU of P and the CPU in @arg, late.delay ns
-+ * after late.go.
-+ */
-+static void *late_pinner(void *arg)
-+{
-+	uint64_t start;
-+	cpu_set_t set;
-+
-+	CPU_ZERO(&set);
-+	CPU_SET(top_cpu(1), &set);
-+	CPU_SET((long)arg, &set);
-+	while (!late.go)
-+		;
-+	start = now_ns();
-+	while (now_ns() - start < late.delay)
-+		;
-+	late.ret = sched_setaffinity(late.pid, sizeof(set), &set) ? -errno : 0;
-+	late.done = now_ns();
-+	return NULL;
-+}
-+
-+/*
-+ * Change the affinity of a sleeping deadline thread while its process
-+ * moves from P to the root cgroup.
-+ *
-+ * The process is pinned_mover(): 2048 sleeping threads, then a deadline
-+ * thread of 30%. That thread went to sleep on a CPU of the root cgroup,
-+ * and was moved into P asleep. So P counts it, and it is still on that
-+ * CPU. A thread of the test, late_pinner(), calls sched_setaffinity()
-+ * on it.
-+ *
-+ * cpuset_can_attach() reserves the bandwidth of the thread on one CPU of
-+ * the root cgroup. The move records that CPU. It is the CPU the thread
-+ * is on, if its new mask holds that CPU. If not, it is the first active
-+ * CPU of the new mask, a housekeeping one first.
-+ *
-+ * sched_setaffinity() restricts the thread to two CPUs: the CPU of P,
-+ * and a CPU of the root cgroup that the thread is not on. The affinity
-+ * of a deadline task must include every CPU of the root domain that
-+ * counts it, so the mask needs the CPU of P. The move then records the
-+ * CPU of the root cgroup in that mask.
-+ *
-+ * If sched_setaffinity() ran between cpuset_can_attach() and
-+ * cpuset_attach(), the new mask could leave out the CPU where the
-+ * bandwidth is reserved. The attach would then move no bandwidth, and
-+ * P would still count the thread. So sched_setaffinity() waits for the
-+ * end of a move in progress. It runs before the move or after it:
-+ *  - Before: the bandwidth is reserved on the CPU the move records. The
-+ *    root domain of that CPU must count the thread once the move is
-+ *    done, and P must no longer count it.
-+ *  - After: the thread is counted in the root domain of the root
-+ *    cgroup. The mask does not include every CPU of that root domain.
-+ *    sched_setaffinity() is refused with EBUSY.
-+ *
-+ * Try 20 delays of sched_setaffinity(), spread over the time a move
-+ * takes.
-+ */
-+static int move_affinity_changed(void)
-+{
-+	int with_p, with_r, ret = KSFT_PASS, i, raced = 0;
-+	const char *name = "move_affinity_changed";
-+	uint64_t start, len;
-+	cpu_set_t all;
-+	pid_t pid;
-+
-+	CPU_ZERO(&all);
-+	for (i = 0; i < ncpus; i++)
-+		CPU_SET(online[i], &all);
-+	mv_state[0] = 0;
-+	mv_state[3] = 0;
-+	mv_state[4] = 0;
-+	pid = pinned_mover(2048, 0);
-+	if (pid < 0 || child_up(name, 0)) {
-+		reap(pid);
-+		return mv_state[0] == -2 ? KSFT_SKIP : KSFT_FAIL;
-+	}
-+	/* The reference: the thread asleep in the root cgroup. */
-+	sleep_ns(2 * PERIOD);
-+	with_p = probe(cg_p);
-+	with_r = probe(root);
-+	/* Time one move, to spread the delays over it. */
-+	start = now_ns();
-+	if (enter(cg_p, pid) || enter(root, pid)) {
-+		ksft_print_msg("%s: a move refused\n", name);
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	len = (now_ns() - start) / 2;
-+
-+	late.pid = mv_state[3];
-+	for (i = 0; i < 20 && ret == KSFT_PASS; i++) {
-+		pthread_t t;
-+		long cpu;
-+		int err;
-+
-+		if (sched_setaffinity(late.pid, sizeof(all), &all) || enter(cg_p, pid)) {
-+			ksft_print_msg("%s: the process cannot go into P\n", name);
-+			ret = KSFT_FAIL;
-+			break;
-+		}
-+		/* Not the thread's CPU: the move would record that one. */
-+		cpu = task_cpu_of(late.pid) == online[1] ? online[0] : online[1];
-+		late.go = 0;
-+		late.delay = len * i / 20;
-+		if (pthread_create(&t, NULL, late_pinner, (void *)cpu)) {
-+			ret = KSFT_FAIL;
-+			break;
-+		}
-+		sleep_ns(NSEC_PER_MSEC);
-+		late.go = 1;
-+		err = enter(root, pid);
-+		join(t);
-+		if (err) {
-+			ksft_print_msg("%s: the move refused: %s\n", name, strerror(-err));
-+			ret = KSFT_FAIL;
-+		} else if (!late.ret) {
-+			raced++;
-+			sleep_ns(2 * PERIOD);
-+			if (admits_in(cg_p, with_p, "P, which the thread left") ||
-+			    admits_in(root, with_r, "the root domain of the thread")) {
-+				ksft_print_msg("%s: try %d, the change %llu us into a move of %llu us\n",
-+					       name, i, (unsigned long long)(late.delay / NSEC_PER_USEC),
-+					       (unsigned long long)(len / NSEC_PER_USEC));
-+				ret = KSFT_FAIL;
-+			}
-+		} else if (late.ret && late.ret != -EBUSY) {
-+			ksft_print_msg("%s: sched_setaffinity: %s\n", name, strerror(-late.ret));
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	if (ret == KSFT_PASS && !raced)
-+		ksft_print_msg("%s: no change succeeded\n", name);
-+	reap(pid);
-+	return ret;
-+}
-+
-+/*
-+ * Make a thread a deadline task after a change of its affinity, then
-+ * move its process. The process is pinned_mover(). Its deadline thread
-+ * sleeps on a CPU of the root cgroup. The steps:
-+ * 1. Move the process into P, and switch the thread to SCHED_OTHER. The
-+ *    thread still sleeps on that CPU.
-+ * 2. Restrict the thread to the CPU of P and the second housekeeping
-+ *    CPU, online[1].
-+ * 3. Make the thread a deadline task of 30%.
-+ * 4. Move the process back to the root cgroup.
-+ * Step 3 must succeed: sched_setattr() must test the mask against the
-+ * root domain of P, where the thread can run. A test against the root
-+ * domain of the CPU the thread sleeps on fails with EPERM. The thread
-+ * left that root domain when it moved into P. After step 4, the root
-+ * domain of the root cgroup must count the thread, and P must not.
-+ */
-+static int move_affinity_became_deadline(void)
-+{
-+	const char *name = "move_affinity_became_deadline";
-+	int with_p, with_r, ret = KSFT_PASS, i, err;
-+	cpu_set_t all, set;
-+	pid_t pid, tid;
-+
-+	CPU_ZERO(&all);
-+	for (i = 0; i < ncpus; i++)
-+		CPU_SET(online[i], &all);
-+	mv_state[0] = 0;
-+	mv_state[3] = 0;
-+	mv_state[4] = 0;
-+	pid = pinned_mover(2048, 0);
-+	if (pid < 0 || child_up(name, 0)) {
-+		reap(pid);
-+		return mv_state[0] == -2 ? KSFT_SKIP : KSFT_FAIL;
-+	}
-+	/* The reference: the deadline thread asleep in the root cgroup. */
-+	sleep_ns(2 * PERIOD);
-+	with_p = probe(cg_p);
-+	with_r = probe(root);
-+
-+	tid = mv_state[3];
-+	if (sched_setaffinity(tid, sizeof(all), &all) || enter(cg_p, pid) || set_other(tid)) {
-+		ksft_print_msg("%s: the thread cannot go into P as SCHED_OTHER\n", name);
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	CPU_ZERO(&set);
-+	CPU_SET(top_cpu(1), &set);
-+	CPU_SET(online[1], &set);
-+	if (sched_setaffinity(tid, sizeof(set), &set)) {
-+		ksft_print_msg("%s: sched_setaffinity: %s\n", name, strerror(errno));
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	err = set_deadline(tid, 30 * NSEC_PER_MSEC, PERIOD);
-+	if (err) {
-+		ksft_print_msg("%s: sched_setattr: %s\n", name, strerror(-err));
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	err = enter(root, pid);
-+	if (err) {
-+		ksft_print_msg("%s: the move refused: %s\n", name, strerror(-err));
-+		ret = KSFT_FAIL;
-+	} else {
-+		sleep_ns(2 * PERIOD);
-+		if (admits_in(cg_p, with_p, "P, which the thread left") ||
-+		    admits_in(root, with_r, "the root domain of the thread"))
-+			ret = KSFT_FAIL;
-+	}
-+	reap(pid);
-+	return ret;
-+}
-+
-+/*
-+ * Wake thread late.pid of process late.tgid up with a signal, late.delay
-+ * ns after late.go. With late.kill, the thread then exits.
-+ */
-+static void *late_killer(void *arg)
-+{
-+	uint64_t start;
-+
-+	while (!late.go)
-+		;
-+	start = now_ns();
-+	while (now_ns() - start < late.delay)
-+		;
-+	mv_state[4] = late.kill;
-+	late.ret = syscall(SYS_tgkill, late.tgid, late.pid, SIGUSR1) ? -errno : 0;
-+	late.done = now_ns();
-+	return arg;
-+}
-+
-+/*
-+ * Kill a sleeping deadline thread of 30% while its process moves into
-+ * P. A thread that is part of a move cannot exit before the move ends:
-+ * its exit waits for it. So a thread killed during the move dies right
-+ * after it, and must release its bandwidth where the move left it. Once
-+ * the process is gone, the free bandwidth of P and of the root domain
-+ * the process left must be what it was.
-+ *
-+ * Try 12 delays spread over the time a move takes, each with a new
-+ * process.
-+ */
-+static int move_died(void)
-+{
-+	int base_p, base_r, ret = KSFT_PASS, i;
-+	const char *name = "move_died";
-+	uint64_t len = 0;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	for (i = 0; i < 12 && ret == KSFT_PASS; i++) {
-+		pthread_t t;
-+		pid_t pid;
-+		int err;
-+
-+		mv_state[0] = 0;
-+		mv_state[3] = 0;
-+		mv_state[4] = 0;
-+		pid = pinned_mover(2048, 0);
-+		if (pid < 0 || child_up(name, 0)) {
-+			reap(pid);
-+			return mv_state[0] == -2 ? KSFT_SKIP : KSFT_FAIL;
-+		}
-+		if (!i) {
-+			/* Time one move, to spread the delays over it. */
-+			uint64_t start = now_ns();
-+
-+			if (enter(cg_p, pid) || enter(root, pid)) {
-+				ksft_print_msg("%s: a move refused\n", name);
-+				reap(pid);
-+				return KSFT_FAIL;
-+			}
-+			len = (now_ns() - start) / 2;
-+		}
-+		late.pid = mv_state[3];
-+		late.tgid = pid;
-+		late.kill = 1;
-+		late.go = 0;
-+		late.delay = len * i / 12;
-+		if (pthread_create(&t, NULL, late_killer, NULL)) {
-+			reap(pid);
-+			return KSFT_FAIL;
-+		}
-+		sleep_ns(NSEC_PER_MSEC);
-+		late.go = 1;
-+		err = enter(cg_p, pid);
-+		join(t);
-+		if (err) {
-+			ksft_print_msg("%s: the move refused: %s\n", name, strerror(-err));
-+			ret = KSFT_FAIL;
-+		}
-+		reap(pid);
-+		sleep_ns(3 * PERIOD);
-+		if (ret == KSFT_PASS &&
-+		    (admits_in(cg_p, base_p, "P, after the thread died") ||
-+		     admits_in(root, base_r, "the root domain the process left"))) {
-+			ksft_print_msg("%s: try %d, the death %llu us into a move of %llu us\n",
-+				       name, i, (unsigned long long)(late.delay / NSEC_PER_USEC),
-+				       (unsigned long long)(len / NSEC_PER_USEC));
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	return ret;
-+}
-+
-+static int late_sysrq_fd;
-+
-+/*
-+ * Write 'n' to /proc/sysrq-trigger, late.delay ns after late.go. sysrq-n
-+ * makes every real-time and deadline task SCHED_OTHER, except kernel
-+ * threads.
-+ */
-+static void *late_sysrq(void *arg)
-+{
-+	uint64_t start;
-+
-+	while (!late.go)
-+		;
-+	start = now_ns();
-+	while (now_ns() - start < late.delay)
-+		;
-+	late.ret = write(late_sysrq_fd, "n", 1) == 1 ? 0 : -errno;
-+	late.done = now_ns();
-+	return arg;
-+}
-+
-+/*
-+ * Make sysrq-n take a sleeping deadline thread of 30% out of the class
-+ * while its process moves into P. cpuset_can_attach() reserves room in P
-+ * for the thread. sysrq-n does not wait for the move. If it comes after
-+ * the reservation, the thread moves no bandwidth, and cpuset_attach()
-+ * must give the room back. Once the process is gone, the free bandwidth
-+ * of P and of the root domain the process left must be what it was.
-+ *
-+ * sysrq-n changes the whole system. So the case runs last of the cases
-+ * with P, and only with DEADLINE_TEST_SYSRQ set.
-+ *
-+ * Try 12 delays spread over the time a move takes, each with a new
-+ * process.
-+ */
-+static int move_normalized(void)
-+{
-+	int base_p, base_r, ret = KSFT_PASS, i;
-+	const char *name = "move_normalized";
-+	uint64_t len = 0;
-+
-+	if (!getenv("DEADLINE_TEST_SYSRQ")) {
-+		ksft_print_msg("sysrq-n changes the whole system: set DEADLINE_TEST_SYSRQ=1\n");
-+		return KSFT_SKIP;
-+	}
-+	late_sysrq_fd = open("/proc/sysrq-trigger", O_WRONLY);
-+	if (late_sysrq_fd < 0) {
-+		ksft_print_msg("/proc/sysrq-trigger: %s\n", strerror(errno));
-+		return KSFT_SKIP;
-+	}
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	for (i = 0; i < 12 && ret == KSFT_PASS; i++) {
-+		pthread_t t;
-+		pid_t pid;
-+		int err;
-+
-+		mv_state[0] = 0;
-+		mv_state[3] = 0;
-+		mv_state[4] = 0;
-+		pid = pinned_mover(2048, 0);
-+		if (pid < 0 || child_up(name, 0)) {
-+			reap(pid);
-+			close(late_sysrq_fd);
-+			return mv_state[0] == -2 ? KSFT_SKIP : KSFT_FAIL;
-+		}
-+		if (!i) {
-+			/* Time one move, to spread the delays over it. */
-+			uint64_t start = now_ns();
-+
-+			if (enter(cg_p, pid) || enter(root, pid)) {
-+				ksft_print_msg("%s: a move refused\n", name);
-+				reap(pid);
-+				close(late_sysrq_fd);
-+				return KSFT_FAIL;
-+			}
-+			len = (now_ns() - start) / 2;
-+		}
-+		late.go = 0;
-+		late.delay = len * i / 12;
-+		if (pthread_create(&t, NULL, late_sysrq, NULL)) {
-+			reap(pid);
-+			close(late_sysrq_fd);
-+			return KSFT_FAIL;
-+		}
-+		sleep_ns(NSEC_PER_MSEC);
-+		late.go = 1;
-+		err = enter(cg_p, pid);
-+		join(t);
-+		if (err) {
-+			ksft_print_msg("%s: the move refused: %s\n", name, strerror(-err));
-+			ret = KSFT_FAIL;
-+		} else if (late.ret) {
-+			ksft_print_msg("%s: sysrq-n: %s\n", name, strerror(-late.ret));
-+			ret = KSFT_SKIP;
-+		}
-+		reap(pid);
-+		sleep_ns(3 * PERIOD);
-+		if (ret == KSFT_PASS &&
-+		    (admits_in(cg_p, base_p, "P, after sysrq-n") ||
-+		     admits_in(root, base_r, "the root domain the process left"))) {
-+			ksft_print_msg("%s: try %d, sysrq-n %llu us into a move of %llu us\n",
-+				       name, i, (unsigned long long)(late.delay / NSEC_PER_USEC),
-+				       (unsigned long long)(len / NSEC_PER_USEC));
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	close(late_sysrq_fd);
-+	return ret;
-+}
-+
-+static int hold(int n);
-+static void release_held(void);
-+
-+/*
-+ * Wake a sleeping deadline thread of 30% up while its process moves from
-+ * P to the root cgroup.
-+ *
-+ * The process is pinned_mover(): 2048 sleeping threads, then the deadline
-+ * thread. That thread first ran on online[1], the second housekeeping
-+ * CPU. It went to sleep there, and was moved into P asleep. So P counts
-+ * it, and it is still on that CPU. A thread of the test, late_killer(),
-+ * wakes it up with a signal.
-+ *
-+ * cpuset_can_attach() reserves room for the thread on the CPU that the
-+ * move back records: online[1], the CPU the thread is on. The attach
-+ * keeps the reservation per CPU. When the attach ends, it gives back the
-+ * part that did not move to that CPU. If the thread wakes up after
-+ * cpuset_can_attach(), it runs on the CPU of P. cpuset_attach() must
-+ * still move the bandwidth to online[1]. Working the CPU out again would
-+ * give online[0], the first housekeeping CPU. No room was reserved
-+ * there.
-+ *
-+ * online[0] and online[1] are in the same root domain. After the move,
-+ * that root domain must count the thread one time, and P must not count
-+ * it.
-+ *
-+ * With @full, hold() first fills that root domain with deadline threads
-+ * of the test, until 40% is free. That is room for the thread of 30% one
-+ * time, not two.
-+ *
-+ * Try 12 delays spread over the time a move takes, each with a new
-+ * process.
-+ */
-+static int woken(int full, const char *name)
-+{
-+	int base_p, base_r, free_r, ret = KSFT_PASS, i;
-+	uint64_t len = 0;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	if (base_r < 5) {
-+		ksft_print_msg("%s: no room for the thread\n", name);
-+		return KSFT_SKIP;
-+	}
-+	free_r = base_r;
-+	if (full) {
-+		if (hold(base_r - 4)) {
-+			release_held();
-+			return KSFT_FAIL;
-+		}
-+		free_r = 4;
-+	}
-+	for (i = 0; i < 12 && ret == KSFT_PASS; i++) {
-+		pid_t pid, tid;
-+		pthread_t t;
-+		int err;
-+
-+		mv_state[0] = 0;
-+		mv_state[3] = 0;
-+		mv_state[4] = 0;
-+		/* Not the first CPU: the move falls back to that one. */
-+		sleeper_cpu = online[1];
-+		pid = pinned_mover(2048, 0);
-+		sleeper_cpu = -1;
-+		if (pid < 0 || child_up(name, 0)) {
-+			reap(pid);
-+			release_held();
-+			return mv_state[0] == -2 ? KSFT_SKIP : KSFT_FAIL;
-+		}
-+		tid = mv_state[3];
-+		sleep_ns(PERIOD);
-+		if (!i) {
-+			/*
-+			 * Time the move into P, to spread the delays over
-+			 * a move.
-+			 */
-+			uint64_t start = now_ns();
-+
-+			err = enter(cg_p, pid);
-+			if (!err) {
-+				len = now_ns() - start;
-+				err = enter(root, pid);
-+			}
-+			if (err) {
-+				ksft_print_msg("%s: a move refused\n", name);
-+				reap(pid);
-+				release_held();
-+				return KSFT_FAIL;
-+			}
-+		}
-+		if (enter(cg_p, pid)) {
-+			ksft_print_msg("%s: the process cannot go into P\n", name);
-+			reap(pid);
-+			release_held();
-+			return KSFT_FAIL;
-+		}
-+		if (task_cpu_of(tid) != online[1]) {
-+			ksft_print_msg("%s: the thread is on CPU %d, not on CPU %d\n", name,
-+				       task_cpu_of(tid), online[1]);
-+			reap(pid);
-+			release_held();
-+			return KSFT_SKIP;
-+		}
-+		late.pid = tid;
-+		late.tgid = pid;
-+		late.kill = 0;
-+		late.go = 0;
-+		late.delay = len * i / 12;
-+		if (pthread_create(&t, NULL, late_killer, NULL)) {
-+			reap(pid);
-+			release_held();
-+			return KSFT_FAIL;
-+		}
-+		sleep_ns(NSEC_PER_MSEC);
-+		late.go = 1;
-+		err = enter(root, pid);
-+		join(t);
-+		if (err) {
-+			ksft_print_msg("%s: the move refused: %s\n", name, strerror(-err));
-+			ret = KSFT_FAIL;
-+		}
-+		sleep_ns(2 * PERIOD);
-+		if (ret == KSFT_PASS &&
-+		    (admits_in(cg_p, base_p, "P, which the thread left") ||
-+		     admits_in(root, free_r - 3, "the root domain of the thread"))) {
-+			ksft_print_msg("%s: try %d, the wakeup %llu us into a move of %llu us\n",
-+				       name, i, (unsigned long long)(late.delay / NSEC_PER_USEC),
-+				       (unsigned long long)(len / NSEC_PER_USEC));
-+			ret = KSFT_FAIL;
-+		}
-+		reap(pid);
-+		sleep_ns(3 * PERIOD);
-+	}
-+	release_held();
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS &&
-+	    (admits_in(cg_p, base_p, "P, at the end") ||
-+	     admits_in(root, base_r, "the root domain of the rest, at the end")))
-+		ret = KSFT_FAIL;
-+	return ret;
-+}
-+
-+static int move_woken(void)
-+{
-+	return woken(0, "move_woken");
-+}
-+
-+static int move_woken_full(void)
-+{
-+	return woken(1, "move_woken_full");
-+}
-+
- /*
-  * Have the cpu controller refuse a move after cpuset_can_attach()
-  * reserved room. cpuset_cancel_attach() must then give the room back.
-@@ -2963,6 +4115,78 @@ static int move_cancelled(void)
- 	return ret;
- }
- 
-+/* Return whether every task of @cg is frozen. */
-+static int cg_frozen(const char *cg)
-+{
-+	char path[PATH_MAX + 32], buf[256];
-+
-+	snprintf(path, sizeof(path), "%s/cgroup.events", cg);
-+	return !read_file(path, buf, sizeof(buf)) && strstr(buf, "frozen 1");
-+}
-+
-+/*
-+ * Freeze P with a running deadline task of 30% in it. Move the frozen
-+ * task to the root cgroup, switch it to SCHED_OTHER, thaw P and kill the
-+ * task. Do it three times. The free bandwidth of P and of the root
-+ * domain of the other CPUs must then be what it was.
-+ *
-+ * A frozen task sleeps in its signal handling. The root cgroup is not
-+ * frozen, so the move thaws the task. It is woken on P's CPU, before
-+ * cpuset_attach() gives it the CPUs of the root cgroup.
-+ */
-+static int frozen_moved_switched(void)
-+{
-+	const char *what = "a deadline task to freeze";
-+	int base_p, base_r, ret = KSFT_PASS, i;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	for (i = 0; i < 3 && ret == KSFT_PASS; i++) {
-+		pid_t pid;
-+
-+		mv_state[0] = 0;
-+		pid = fork_child(what);
-+		if (!pid) {
-+			if (enter(cg_p, getpid()) ||
-+			    set_deadline(0, 30 * NSEC_PER_MSEC, PERIOD)) {
-+				mv_state[0] = -1;
-+				_exit(1);
-+			}
-+			mv_state[0] = 1;
-+			for (;;)
-+				spin_ns(NSEC_PER_MSEC);
-+		}
-+		if (pid < 0 || child_up(what, 0)) {
-+			reap(pid);
-+			return KSFT_FAIL;
-+		}
-+		if (write_file(cg_p, "cgroup.freeze", "1")) {
-+			ksft_print_msg("P cannot be frozen\n");
-+			reap(pid);
-+			return KSFT_SKIP;
-+		}
-+		if (wait_for(2000, cg_frozen(cg_p))) {
-+			ksft_print_msg("P does not freeze\n");
-+			ret = KSFT_FAIL;
-+		} else if (enter(root, pid)) {
-+			ksft_print_msg("the frozen task cannot leave P\n");
-+			ret = KSFT_FAIL;
-+		} else if (set_other(pid)) {
-+			ksft_print_msg("the task cannot leave SCHED_DEADLINE\n");
-+			ret = KSFT_FAIL;
-+		}
-+		if (write_file(cg_p, "cgroup.freeze", "0"))
-+			ksft_print_msg("P cannot be thawed\n");
-+		reap(pid);
-+	}
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS &&
-+	    (admits_in(cg_p, base_p, "P, after the frozen tasks") ||
-+	     admits_in(root, base_r, "the root domain of the rest")))
-+		ret = KSFT_FAIL;
-+	return ret;
-+}
-+
- /* Deaths, in P */
- 
- enum die_mode { DIE_RUNNING, DIE_SWITCHED_OUT, DIE_SHRUNK };
-@@ -3562,6 +4786,11 @@ static int yield_switched_out(void)
- 	return ret;
- }
- 
-+static int yield_moved(void)
-+{
-+	return moves(MV_YIELDED, "yield_moved");
-+}
-+
- /* Kill a deadline task while sched_yield() throttles it. */
- static int yield_killed(void)
- {
-@@ -3837,6 +5066,109 @@ static int reclaim_switched(void)
- 	return ret;
- }
- 
-+/*
-+ * Fork a reclaiming deadline task of 10%. It spins, and publishes in
-+ * mv_state[1] the CPU time it has used, in milliseconds. It idles while
-+ * mv_state[2] is set, and the moves happen then. A cpuset move waits for
-+ * an RCU grace period. Where RCU runs in kthreads (PREEMPT_RT), a task
-+ * that reclaims its whole CPU keeps that grace period from ending. Return
-+ * the pid, or -1.
-+ */
-+static pid_t reclaim_mover(void)
-+{
-+	pid_t pid = fork_child("a reclaiming task");
-+
-+	if (!pid) {
-+		if (set_deadline_flags(0, 10 * NSEC_PER_MSEC, PERIOD,
-+				       SCHED_FLAG_RECLAIM)) {
-+			mv_state[0] = -1;
-+			_exit(1);
-+		}
-+		mv_state[0] = 1;
-+		for (;;) {
-+			if (mv_state[2]) {
-+				sleep_ns(10 * NSEC_PER_MSEC);
-+				continue;
-+			}
-+			spin_ns(NSEC_PER_MSEC);
-+			mv_state[1] = (int)(thread_time_ns() / NSEC_PER_MSEC);
-+		}
-+	}
-+	return pid;
-+}
-+
-+/* Idle the reclaiming task, then move it to @cg. Return 0, or -errno. */
-+static int move_idle(const char *cg, pid_t pid)
-+{
-+	int err;
-+
-+	mv_state[2] = 1;
-+	sleep_ns(20 * NSEC_PER_MSEC);	/* it stops spinning */
-+	err = enter(cg, pid);
-+	mv_state[2] = 0;
-+	return err;
-+}
-+
-+/* Return the CPU share, in percent, of the reclaiming task over @ns. */
-+static int mover_share(uint64_t ns)
-+{
-+	uint64_t wall = now_ns();
-+	int cpu = mv_state[1];
-+
-+	sleep_ns(ns);
-+	cpu = mv_state[1] - cpu;
-+	wall = now_ns() - wall;
-+	return (int)(100 * (uint64_t)cpu * NSEC_PER_MSEC / wall);
-+}
-+
-+/*
-+ * Move a reclaiming task into P, back out, and into P again. It must
-+ * reclaim as much of P's CPU as it did the first time. Once it is gone,
-+ * the free bandwidth of both root domains must be what it was.
-+ */
-+static int reclaim_moved(void)
-+{
-+	int base_p, base_r, in_p, again = 0, ret = KSFT_PASS;
-+	pid_t pid;
-+
-+	base_p = probe(cg_p);
-+	base_r = probe(root);
-+	mv_state[0] = 0;
-+	mv_state[1] = 0;
-+	mv_state[2] = 1;		/* idle until it is in P */
-+	pid = reclaim_mover();
-+	if (pid < 0)
-+		return KSFT_FAIL;
-+	if (child_up("a reclaiming task", 0) || move_idle(cg_p, pid)) {
-+		mv_state[2] = 1;
-+		reap(pid);
-+		return KSFT_FAIL;
-+	}
-+	sleep_ns(2 * PERIOD);
-+	in_p = mover_share(SHARE_NS);
-+	if (move_idle(root, pid) || move_idle(cg_p, pid)) {
-+		ksft_print_msg("a move of a reclaiming task refused\n");
-+		ret = KSFT_FAIL;
-+	} else {
-+		sleep_ns(2 * PERIOD);
-+		again = mover_share(SHARE_NS);
-+		if (in_p < RECLAIM_MIN || again < in_p - SHARE_SLACK ||
-+		    again > in_p + SHARE_SLACK) {
-+			ksft_print_msg("reclaiming: %d%% of P's CPU, %d%% after a move\n",
-+				       in_p, again);
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	mv_state[2] = 1;
-+	reap(pid);
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS && (probe(cg_p) != base_p || probe(root) != base_r)) {
-+		ksft_print_msg("a reclaiming task moved: the free bandwidth changed\n");
-+		ret = KSFT_FAIL;
-+	}
-+	return ret;
-+}
-+
- /* Deadline servers */
- 
- #define SERVER_RUNTIME	(100 * NSEC_PER_MSEC)	/* the cases start at 10% */
-@@ -4165,6 +5497,79 @@ static int server_rebuilds(void)
+@@ -7021,6 +7022,69 @@ static int hotplug_server(void)
  	return KSFT_PASS;
  }
  
 +/*
-+ * A rebuild of the sched domains attaches each CPU of a root domain it
-+ * destroys to the default root domain. Then it attaches the CPU to its
-+ * new root domain. Each
-+ * attach adds the bandwidth of the CPU's fair server to the root domain.
-+ * The default root domain must lose it again: once no CPU is left there,
-+ * the rebuild clears it. Otherwise its total_bw grows at each rebuild. A
-+ * change of a fair server, while its CPU passes through the default root
-+ * domain, would then be refused.
-+ *
-+ * Make and unmake Q on one CPU many times. Each change rebuilds the root
-+ * domains. Meanwhile, a child changes the runtime of the fair server of
-+ * Q's CPU as fast as it can. It switches between 10% and 10.1%. No change
-+ * may be refused: each root domain the CPU goes through has room for it.
++ * A CPU that goes offline takes its capacity and the bandwidth of its
++ * fair server out of the root domain. Set the fair server of hp_cpu to
++ * the admission limit minus 10% of a CPU. The offline then costs the root
++ * domain 10% of a CPU: the room of one probe task. Hold every probe task
++ * that the root domain admits but one: the CPU can still go offline. Hold
++ * one more: the offline must fail with EBUSY.
 + */
-+static int server_write_vs_rebuild(void)
++static int hotplug_server_refused(void)
 +{
-+	int cpu = top_cpu(2), i, err, ret = KSFT_FAIL;
-+	struct { atomic_int stop; atomic_long writes, busy, other; } *w;
-+	pid_t pid;
++	uint64_t rt_runtime, rt_period, runtime;
++	int n, err, ret = KSFT_PASS;
++	char buf[32];
 +
-+	if (server_set(cpu, SERVER_RUNTIME, SERVER_PERIOD)) {
-+		ksft_print_msg("the fair server of CPU %d cannot be set\n", cpu);
++	if (read_file("/proc/sys/kernel/sched_rt_runtime_us", buf, sizeof(buf)) ||
++	    read_file("/proc/sys/kernel/sched_rt_period_us", buf, sizeof(buf))) {
++		ksft_print_msg("no sched_rt_runtime_us or sched_rt_period_us\n");
 +		return KSFT_SKIP;
 +	}
-+	if (make_partition(cg_q, cpu)) {
-+		remove_partition(cg_q);
-+		ksft_print_msg("no partition root Q beside P\n");
++	read_file("/proc/sys/kernel/sched_rt_runtime_us", buf, sizeof(buf));
++	rt_runtime = atoll(buf);
++	read_file("/proc/sys/kernel/sched_rt_period_us", buf, sizeof(buf));
++	rt_period = atoll(buf);
++	if (!rt_period || 5 * rt_runtime < rt_period) {
++		ksft_print_msg("the admission limit is below a fifth of a CPU\n");
 +		return KSFT_SKIP;
 +	}
-+	w = mmap(NULL, sizeof(*w), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	if (w == MAP_FAILED) {
-+		ksft_print_msg("mmap: %s\n", strerror(errno));
-+		remove_partition(cg_q);
++	runtime = SERVER_PERIOD * rt_runtime / rt_period - SERVER_PERIOD / 10;
++	if (server_set(hp_cpu, runtime, SERVER_PERIOD)) {
++		ksft_print_msg("the fair server of CPU %d cannot be set\n", hp_cpu);
++		return KSFT_SKIP;
++	}
++	n = probe(NULL);
++	if (n < 2) {
++		ksft_print_msg("no room for two probe tasks\n");
++		return KSFT_SKIP;
++	}
++	if (hold(n - 1)) {
++		release_held();
 +		return KSFT_FAIL;
 +	}
-+	pid = fork_child("the server writer");
-+	if (!pid) {
-+		for (i = 0; !w->stop; i++) {
-+			err = server_put(cpu, "runtime",
-+					 SERVER_RUNTIME + (i & 1) * SERVER_RUNTIME / 100);
-+			w->writes++;
-+			if (err == -EBUSY)
-+				w->busy++;
-+			else if (err)
-+				w->other++;
-+		}
-+		_exit(0);
-+	}
-+	if (pid < 0)
-+		goto out;
-+	for (i = 0; i < 300; i++) {
-+		err = write_file(cg_q, "cpuset.cpus.partition", i & 1 ? "root" : "member");
-+		if (err) {
-+			ksft_print_msg("round %d: Q made %s: %s\n", i,
-+				       i & 1 ? "a root" : "a member", strerror(-err));
-+			goto out;
++	err = cpu_online(hp_cpu, 0);
++	if (err) {
++		ksft_print_msg("CPU %d, room for one probe task left: offline refused (%s)\n",
++			       hp_cpu, strerror(-err));
++		ret = KSFT_FAIL;
++	} else if (cpu_online(hp_cpu, 1) || hold(1)) {
++		cpu_up(hp_cpu);
++		ret = KSFT_FAIL;
++	} else {
++		err = cpu_online(hp_cpu, 0);
++		if (err != -EBUSY) {
++			ksft_print_msg("CPU %d, no room left: offline %s, not EBUSY\n",
++				       hp_cpu, err ? strerror(-err) : "accepted");
++			if (!err)
++				cpu_up(hp_cpu);
++			ret = KSFT_FAIL;
 +		}
 +	}
-+	w->stop = 1;
-+	reap(pid);
-+	pid = 0;
-+	ksft_print_msg("%ld changes of the server, %ld refused with EBUSY, %ld failed otherwise\n",
-+		       (long)w->writes, (long)w->busy, (long)w->other);
-+	if (!w->busy && !w->other && w->writes)
-+		ret = KSFT_PASS;
-+out:
-+	reap(pid);
-+	munmap(w, sizeof(*w));
-+	remove_partition(cg_q);
++	release_held();
 +	return ret;
 +}
 +
- /* Wait for the futex @f, in shared memory, to be set. */
- static void wait_set(atomic_int *f)
+ /* Return whether @cpu is in @list, a CPU list as sysfs prints it. */
+ static int in_cpu_list(const char *list, int cpu)
  {
-@@ -4570,6 +5975,284 @@ static int params_waking(void)
- 	return ret;
+@@ -7061,12 +7125,510 @@ static int fallback_wake(int fd, pid_t pid)
  }
  
-+/* A random mix of the transitions above */
-+
-+#define MIX_WORKERS	6
-+#define MIX_NS		(3 * NSEC_PER_SEC)
-+#define MIX_SEED	20261103	/* fixed: a rerun starts with the same draws */
-+
-+/*
-+ * random_mix: six workers change their own state at random for 3s, and
-+ * the case changes them from outside too. Q is a partition root of two
-+ * CPUs, next to P. The case needs 4 housekeeping CPUs.
-+ *
-+ * Each worker does one of these, over and over:
-+ *  - become a deadline task, with random parameters and flags
-+ *  - switch to SCHED_OTHER
-+ *  - sleep
-+ *  - spin, at times past its runtime
-+ *  - call sched_yield()
-+ *  - wait up to 5ms for shm_lock and hold it 1ms. It is the mutex of the
-+ *    priority inheritance cases. A deadline waiter boosts its owner.
-+ *  - exit
-+ *
-+ * The case does one of these, over and over:
-+ *  - set the deadline parameters of a random worker
-+ *  - switch it to SCHED_OTHER
-+ *  - change its affinity
-+ *  - move it into P, into Q or into the root cgroup
-+ *  - kill it
-+ *  - change the fair server of P's CPU or of one CPU of Q
-+ * It starts anew every worker it finds dead.
-+ *
-+ * The case does not check what a single transition does: the other cases
-+ * do that. It checks the accounting afterwards. Once every worker is gone
-+ * and its 0-lag time is past:
-+ *  - P, Q and the housekeeping root domain must each admit what they
-+ *    admitted before;
-+ *  - this_bw of P's CPU and of the two CPUs of Q must be what it was.
-+ * An over- or underflow of running_bw or this_bw also shows as a warning
-+ * in the kernel log, which the test does not read.
-+ */
-+static atomic_int *mix_state;		/* 0: stop, 1 + i: worker i's rounds */
-+
-+static pid_t mix_worker(int idx, unsigned int seed)
-+{
-+	static const uint64_t runtime[] = { 5, 10, 20, 30 };
-+	static const uint64_t period[] = { 50, 100 };
-+	static const uint64_t flag[] = { 0, SCHED_FLAG_RECLAIM, SCHED_FLAG_DL_OVERRUN };
-+	pid_t pid = fork_child("a worker of the mix");
-+
-+	if (!pid) {
-+		struct sigaction sa = { .sa_handler = catch_xcpu };
-+		struct timespec ts;
-+		int err;
-+
-+		if (sigaction(SIGXCPU, &sa, NULL))
-+			_exit(1);
-+		seed += idx;
-+		/*
-+		 * Ignore the errors. Each call below is made in whatever
-+		 * state the worker is in, and the kernel may refuse it.
-+		 */
-+		while (!mix_state[0]) {
-+			unsigned int r = rand_r(&seed), v = r / 8;
-+
-+			switch (r % 8) {
-+			case 0:
-+				set_deadline_flags(0, runtime[v % 4] * NSEC_PER_MSEC,
-+						   period[(v / 4) % 2] * NSEC_PER_MSEC,
-+						   flag[(v / 8) % 3]);
-+				break;
-+			case 1:
-+				set_other(0);
-+				break;
-+			case 2:
-+				sleep_ns((v % 20 + 1) * NSEC_PER_MSEC);
-+				break;
-+			case 3:
-+				spin_ns((v % 15 + 1) * NSEC_PER_MSEC);
-+				break;
-+			case 4:
-+				sched_yield();
-+				break;
-+			case 5:
-+				clock_gettime(CLOCK_REALTIME, &ts);
-+				ts.tv_nsec += 5 * NSEC_PER_MSEC;
-+				if (ts.tv_nsec >= NSEC_PER_SEC) {
-+					ts.tv_nsec -= NSEC_PER_SEC;
-+					ts.tv_sec++;
-+				}
-+				err = pthread_mutex_timedlock(shm_lock, &ts);
-+				if (err == EOWNERDEAD)	/* its owner died */
-+					err = pthread_mutex_consistent(shm_lock);
-+				if (!err) {
-+					spin_ns(NSEC_PER_MSEC);
-+					if (pthread_mutex_unlock(shm_lock))
-+						_exit(1);
-+				}
-+				break;
-+			case 6:
-+				_exit(0);	/* the case starts another */
-+			default:
-+				sleep_ns(NSEC_PER_MSEC / 2);
-+				break;
-+			}
-+			mix_state[1 + idx]++;
-+		}
-+		_exit(0);
-+	}
-+	return pid;
-+}
-+
-+static cpu_set_t mix_mask[4];
-+
-+static int random_mix(void)
-+{
-+	static const uint64_t runtime[] = { 5, 10, 20, 30 };
-+	int cpu_a = top_cpu(3), cpu_b = top_cpu(2), cpu_p = top_cpu(1);
-+	int base_p, base_q, base_r, i, ret = KSFT_PASS, rounds = 0, sums;
-+	long ta = 0, ra, tb = 0, rb, tp = 0, rp, ta2, ra2, tb2, rb2, tp2, rp2;
-+	pid_t pid[MIX_WORKERS] = { -1, -1, -1, -1, -1, -1 };
-+	unsigned int seed = MIX_SEED;
-+	uint64_t end;
-+	char cpus[32];
-+
-+	if (ncpus < 4) {
-+		ksft_print_msg("needs 4 non-isolated CPUs\n");
-+		return KSFT_SKIP;
-+	}
-+	snprintf(cpus, sizeof(cpus), "%d,%d", cpu_a, cpu_b);
-+	if (make_partition_cpus(cg_q, cpus)) {
-+		remove_partition(cg_q);
-+		ksft_print_msg("no partition root of two CPUs\n");
-+		return KSFT_SKIP;
-+	}
-+	/*
-+	 * The affinities of the mix:
-+	 *  - every CPU of the test;
-+	 *  - the CPUs of Q and P;
-+	 *  - every CPU but those of Q;
-+	 *  - every CPU but the first.
-+	 */
-+	for (i = 0; i < 4; i++)
-+		CPU_ZERO(&mix_mask[i]);
-+	for (i = 0; i < ncpus; i++) {
-+		int c = online[i];
-+
-+		CPU_SET(c, &mix_mask[0]);
-+		if (c == cpu_a || c == cpu_b || c == cpu_p)
-+			CPU_SET(c, &mix_mask[1]);
-+		if (c != cpu_a && c != cpu_b)
-+			CPU_SET(c, &mix_mask[2]);
-+		if (i)
-+			CPU_SET(c, &mix_mask[3]);
-+	}
-+	if (shm_lock_init()) {
-+		remove_partition(cg_q);
-+		return KSFT_SKIP;	/* no shared mutex for the workers */
-+	}
-+	/* Without this_bw in sched_debug, check the admissions only. */
-+	sums = !rq_bw_of(cpu_a, &ta, &ra) && !rq_bw_of(cpu_b, &tb, &rb) &&
-+	       !rq_bw_of(cpu_p, &tp, &rp);
-+	base_p = probe(cg_p);
-+	base_q = probe(cg_q);
-+	base_r = probe(root);
-+	if (base_p <= 0 || base_q <= 0 || base_r <= 0) {
-+		remove_partition(cg_q);
-+		ksft_print_msg("no room to probe P, Q or the rest\n");
-+		return KSFT_SKIP;
-+	}
-+	mix_state = mv_state + 16;
-+	for (i = 0; i <= MIX_WORKERS; i++)
-+		mix_state[i] = 0;
-+	for (i = 0; i < MIX_WORKERS; i++) {
-+		pid[i] = mix_worker(i, seed);
-+		if (pid[i] < 0) {
-+			ret = KSFT_FAIL;
-+			goto out;
-+		}
-+	}
-+
-+	end = now_ns() + MIX_NS;
-+	while (now_ns() < end) {
-+		unsigned int r = rand_r(&seed);
-+		int w = r % MIX_WORKERS;
-+
-+		switch ((r / MIX_WORKERS) % 8) {
-+		case 0:
-+			set_deadline(pid[w], runtime[r % 4] * NSEC_PER_MSEC, PERIOD);
-+			break;
-+		case 7:
-+			/*
-+			 * Refused with EBUSY if the mask leaves out a CPU
-+			 * of the root domain that counts a deadline task.
-+			 */
-+			sched_setaffinity(pid[w], sizeof(mix_mask[0]), &mix_mask[r % 4]);
-+			break;
-+		case 1:
-+			set_other(pid[w]);
-+			break;
-+		case 2:
-+			enter(cg_p, pid[w]);
-+			break;
-+		case 3:
-+			enter(cg_q, pid[w]);
-+			break;
-+		case 4:
-+			enter(root, pid[w]);
-+			break;
-+		case 5:
-+			/* An exited worker is a zombie: the kill succeeds. */
-+			if (kill(pid[w], SIGKILL) && errno != ESRCH)
-+				ksft_print_msg("kill %d: %s\n", pid[w], strerror(errno));
-+			break;
-+		default:
-+			server_set(r % 2 ? cpu_p : cpu_a,
-+				   (r % 3 + 1) * SERVER_RUNTIME, SERVER_PERIOD);
-+			break;
-+		}
-+		sleep_ns((r % 2000 + 100) * NSEC_PER_USEC);
-+		/* Start anew each worker that exited or was killed. */
-+		for (i = 0; i < MIX_WORKERS; i++) {
-+			pid_t done = waitpid(pid[i], NULL, WNOHANG);
-+
-+			if (done < 0 && errno != EINTR) {
-+				ksft_print_msg("waitpid %d: %s\n", pid[i], strerror(errno));
-+				ret = KSFT_FAIL;
-+				goto out;
-+			}
-+			if (done == pid[i]) {
-+				pid[i] = mix_worker(i, seed + rounds);
-+				if (pid[i] < 0) {
-+					ret = KSFT_FAIL;
-+					goto out;
-+				}
-+				rounds++;
-+			}
-+		}
-+	}
-+out:
-+	mix_state[0] = 1;
-+	for (i = 0; i < MIX_WORKERS; i++)
-+		reap(pid[i]);
-+	/*
-+	 * Wait for the 0-lag times of the workers. Putting the fair servers
-+	 * back needs the room they held.
-+	 */
-+	sleep_ns(5 * PERIOD);
-+	server_restore();
-+	if (ret != KSFT_PASS) {
-+		remove_partition(cg_q);
-+		return ret;
-+	}
-+	for (i = 0, rounds = 0; i < MIX_WORKERS; i++)
-+		rounds += mix_state[1 + i];
-+	if (!rounds) {
-+		ksft_print_msg("the workers of the mix took no transition\n");
-+		ret = KSFT_FAIL;
-+	}
-+	if (ret == KSFT_PASS && sums) {
-+		if (rq_bw_of(cpu_a, &ta2, &ra2) || rq_bw_of(cpu_b, &tb2, &rb2) ||
-+		    rq_bw_of(cpu_p, &tp2, &rp2)) {
-+			ret = KSFT_FAIL;
-+		} else if (ta2 != ta || tb2 != tb || tp2 != tp) {
-+			ksft_print_msg("this_bw %ld %ld %ld, was %ld %ld %ld\n",
-+				       ta2, tb2, tp2, ta, tb, tp);
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	if (ret == KSFT_PASS &&
-+	    (admits_in(cg_p, base_p, "P after the mix") ||
-+	     admits_in(cg_q, base_q, "Q after the mix") ||
-+	     admits_in(root, base_r, "the root domain of the rest after the mix")))
-+		ret = KSFT_FAIL;
-+	if (ret != KSFT_PASS)
-+		ksft_print_msg("seed %u, %d transitions\n", MIX_SEED, rounds);
-+	remove_partition(cg_q);
-+	return ret;
-+}
-+
  /*
-  * CPU hotplug. The cases of hp_cases[] run from the main process, with
-  * no P. death_zombie_hotplug is in p_cases[]: it needs the cpuset setup
-@@ -5356,6 +7039,1032 @@ static int in_cpu_list(const char *list, int cpu)
- 	return 0;
- }
- 
-+/*
-+ * Wake @pid, a task that sleeps in read() on a pipe: write a byte to @fd.
-+ * The task counts its wakeups in mv_state[1]. Wait until it has run and
-+ * sleeps again. Return 0, or -1.
-+ */
-+static int fallback_wake(int fd, pid_t pid)
-+{
-+	int n = mv_state[1];
-+
-+	if (write(fd, "w", 1) != 1) {
-+		ksft_print_msg("write to the deadline task: %s\n", strerror(errno));
-+		return -1;
-+	}
-+	if (wait_for(1000, mv_state[1] != n) ||
-+	    wait_for(1000, proc_state_of(pid) == 'S')) {
-+		ksft_print_msg("the deadline task did not wake up and sleep again\n");
-+		return -1;
-+	}
-+	return 0;
-+}
+- * The cpuset of the case below: Q, in the root cgroup. cs_setup()
+- * names it and enables the cpuset controller of the root cgroup if it
+- * is off. cs_cleanup() removes it, and turns the controller off again
+- * if cs_setup() turned it on.
++ * The CPUs of fallback_case() and no_admission_affinity_moves(). I1 and I2
++ * are isolated by isolcpus="domain". H and K are housekeeping CPUs: CPUs
++ * that isolcpus does not isolate. K is another one than H.
++ *
++ * H has a higher number than I2. On a kernel that does not prefer the
++ * root domain of the task, select_fallback_rq() moves it to the first CPU
++ * of its mask. So a task allowed on I2 and H goes to I2, in the default
++ * root domain. A rebuild that prefers housekeeping CPUs would count it on
++ * H. The two choices differ only if H is above I2. Without such a pair,
++ * the cases skip.
++ *
++ * fb_i1_hp says whether I1 can go offline.
+  */
+-static char cs_q[PATH_MAX];
++static int fb_i1 = -1, fb_i2 = -1, fb_h = -1, fb_k = -1, fb_i1_hp;
 +
 +/*
-+ * The cpuset of the case below: Q, in the root cgroup. cs_setup()
-+ * names it and enables the cpuset controller of the root cgroup if it
-+ * is off. cs_cleanup() removes it, and turns the controller off again
-+ * if cs_setup() turned it on.
++ * Read total_bw of the root domain of the isolated CPUs into @def, and of
++ * the housekeeping root domain into @hk. Return 0, or -1.
 + */
-+static char cs_q[PATH_MAX];
-+static int cs_added;
-+
-+static int cs_setup(void)
++static int fallback_totals(long long *def, long long *hk)
 +{
-+	char path[PATH_MAX + 32], buf[256];
-+
-+	cs_added = 0;
-+	if (!root[0] ||
-+	    snprintf(cs_q, sizeof(cs_q), "%s/deadline_bw_q", root) >= (int)sizeof(cs_q)) {
-+		ksft_print_msg("no cgroup v2 mount, or its path is too long\n");
-+		return -1;
-+	}
-+	snprintf(path, sizeof(path), "%s/cgroup.subtree_control", root);
-+	if (read_file(path, buf, sizeof(buf))) {
-+		ksft_print_msg("no cgroup.subtree_control\n");
-+		return -1;
-+	}
-+	if (!strstr(buf, "cpuset")) {
-+		if (write_file(root, "cgroup.subtree_control", "+cpuset")) {
-+			ksft_print_msg("no cpuset controller\n");
-+			return -1;
-+		}
-+		cs_added = 1;
-+	}
-+	return 0;
-+}
-+
-+/* Make the cpuset @cg, and give it the CPUs of @cpus. Return 0, or -1. */
-+static int cs_make(const char *cg, const char *cpus)
-+{
-+	int err = 0;
-+
-+	if (mkdir(cg, 0755) && errno != EEXIST)
-+		err = -errno;
-+	if (!err)
-+		err = write_file(cg, "cpuset.cpus", cpus);
-+	if (err)
-+		ksft_print_msg("cpuset %s of CPUs %s: %s\n", cg, cpus, strerror(-err));
-+	return err ? -1 : 0;
-+}
-+
-+static void cs_cleanup(void)
-+{
-+	remove_partition(cs_q);
-+	if (cs_added && write_file(root, "cgroup.subtree_control", "-cpuset"))
-+		ksft_print_msg("the cpuset controller stays enabled\n");
-+}
-+
-+/*
-+ * Return whether the partition file of @cg holds @what. If not, and
-+ * @tell, print what it holds.
-+ */
-+static int partition_has(const char *cg, const char *what, int tell)
-+{
-+	char path[PATH_MAX + 32], buf[256];
-+
-+	snprintf(path, sizeof(path), "%s/cpuset.cpus.partition", cg);
-+	if (read_file(path, buf, sizeof(buf)))
-+		return 0;
-+	if (strstr(buf, what))
-+		return 1;
-+	if (tell)
-+		ksft_print_msg("%s/cpuset.cpus.partition: %s", cg, buf);
-+	return 0;
-+}
-+
-+/*
-+ * Read total_bw of the root domain of @d into @def, and of the root
-+ * domain of @h into @hk. Return 0, or -1.
-+ */
-+static int totals_of(int d, int h, long long *def, long long *hk)
-+{
-+	*def = total_bw_of(d);
-+	*hk = total_bw_of(h);
++	*def = total_bw_of(fb_i2);
++	*hk = total_bw_of(fb_h);
 +	if (*def == -1 || *hk == -1) {
 +		ksft_print_msg("no total_bw in /sys/kernel/debug/sched/debug\n");
 +		return -1;
@@ -2141,121 +347,845 @@ index 662907c6d155..be4a0b7193a9 100644
 +}
 +
 +/*
-+ * Return KSFT_PASS if total_bw of the root domains of @d and @h is
-+ * @def and @hk, else KSFT_FAIL. @what names the step in the message.
++ * Find I1, I2, H and K. Take a hotpluggable CPU as I1 if there is one.
++ * With @offline, I1 must be hotpluggable. Return 0, or -1 if the CPUs do
++ * not allow the case. fb_k is set only once all four are found.
 + */
-+static int totals_check(const char *what, int d, int h, long long def, long long hk)
++static int fallback_cpus(int offline)
 +{
-+	long long now_def, now_hk;
++	int i;
 +
-+	if (totals_of(d, h, &now_def, &now_hk))
-+		return KSFT_FAIL;
-+	if (now_def == def && now_hk == hk)
-+		return KSFT_PASS;
-+	ksft_print_msg("%s: total_bw %lld, %lld, not %lld, %lld\n",
-+		       what, now_def, now_hk, def, hk);
-+	return KSFT_FAIL;
++	if (fb_k >= 0)
++		return offline && !fb_i1_hp ? -1 : 0;
++	/* A failed scan can leave I1, I2 or H set. Scan from scratch. */
++	fb_i1 = -1;
++	fb_i2 = -1;
++	fb_h = -1;
++	for (i = 0; i < nisol; i++) {
++		if (fb_i1 < 0 && cpu_hotpluggable(isol[i]))
++			fb_i1 = isol[i];
++		else if (fb_i2 < 0)
++			fb_i2 = isol[i];
++	}
++	fb_i1_hp = fb_i1 >= 0;
++	if (fb_i1 < 0 && nisol >= 2) {
++		fb_i1 = isol[0];
++		fb_i2 = isol[1];
++	}
++	for (i = 0; fb_i2 >= 0 && i < ncpus && fb_h < 0; i++) {
++		if (online[i] > fb_i2)
++			fb_h = online[i];
++	}
++	for (i = 0; fb_h >= 0 && i < ncpus && fb_k < 0; i++) {
++		if (online[i] != fb_h)
++			fb_k = online[i];
++	}
++	if (fb_i1 >= 0 && fb_i2 >= 0 && fb_k >= 0)
++		return offline && !fb_i1_hp ? -1 : 0;
++	fb_k = -1;
++	return -1;
++}
++
++enum fb_mode { FB_RUN_I1, FB_ON_I1, FB_ON_K, FB_ON_H, FB_MASK_H, FB_LAST_H, FB_PART_H, FB_STAY_K };
++
++/*
++ * The CPUs: isolcpus="domain" isolates I1 and I2. H and K are
++ * housekeeping CPUs. Each cpuset is drawn under its parent, with its
++ * cpuset.cpus. B and C are not partitions:
++ *
++ *   root cgroup
++ *     +-- B: I1, I2, H      (and K in hotplug_keeps_root_domain)
++ *     |     +-- C: I1
++ *     +-- Q: H              (partition_takes_refused only)
++ *
++ * A deadline task of 10% is allowed on all CPUs. It sleeps on K or on
++ * H, and the housekeeping root domain counts it. The case moves it,
++ * asleep, into C or into B.
++ *
++ * In C, the task has I1 only. The move asks the root domain of the
++ * isolated CPUs for room, and that root domain counts the task. In B, the
++ * task still has H, a CPU of the housekeeping root domain. That root
++ * domain goes on counting it.
++ *
++ * The case then does one thing, and wakes the task. Each line of the
++ * table is one case:
++ *
++ *   case                       in  asleep on  then                  wakes on
++ *   hotplug_fallback           C   I1         I1 goes offline       I2
++ *   hotplug_fallback_running   C   I1, runs   I1 goes offline       I2
++ *   hotplug_fallback_moved     C   K          I1 goes offline       I2
++ *   hotplug_fallback_in_mask   C   H          I1 goes offline       I2
++ *   mask_out_refused           C   H          C is given H only:    I1
++ *                                             EBUSY
++ *   hotplug_last_refused       B   H          H offline: EBUSY      H
++ *   hotplug_keeps_root_domain  B   H          H goes offline        K
++ *   partition_takes_refused    B   H          Q takes H: invalid    H
++ *
++ * hotplug_fallback wakes the task once after the move, so that it sleeps
++ * on I1. In hotplug_fallback_running, the task has 1ms every 2ms
++ * instead, and spins on I1. select_fallback_rq() moves it off I1 before cpuset
++ * updates the masks for the offline. The case checks where it runs after
++ * the offline. partition_takes_refused makes Q a partition root, which
++ * must be invalid.
++ *
++ * With I1 offline, C has no CPU left. The task then gets the CPUs of B:
++ * I2 and H. It must wake up on I2, in the root domain that counts it. On
++ * H, it would run in a root domain that did not admit it. The three
++ * refusals have one reason: each change would leave the task no CPU in
++ * the root domain that counts it.
++ *
++ * In every case, the root domain of the CPU the task wakes on must count
++ * it, and the other one must not. The case checks the root domain of that
++ * CPU, not its number. The reference values of total_bw are taken with no
++ * task. If the case takes a CPU offline, they are taken with that CPU
++ * offline. Once the task is gone, total_bw must be back to them. The
++ * messages give total_bw of the root domain of the isolated CPUs first,
++ * then of the housekeeping one.
++ */
++static int fallback_case(enum fb_mode mode)
++{
++	int in_b = mode == FB_LAST_H || mode == FB_PART_H || mode == FB_STAY_K;
++	int off_cpu;
++	int on_h = mode == FB_ON_H || mode == FB_MASK_H || in_b;
++	int no_offline = mode == FB_MASK_H || mode == FB_LAST_H || mode == FB_PART_H;
++	int running = mode == FB_RUN_I1;
++	int on_i1 = mode == FB_ON_I1 || running;
++	char cg_b[PATH_MAX], cg_c[PATH_MAX], path[PATH_MAX + 32], buf[256], one[16];
++	long long def0, hk0, def_off = 0, hk_off = 0, def_ref, hk_ref, def, hk, bw;
++	int fd[2], ret = KSFT_SKIP, added = 0, made = 0, w, at, err;
++	pid_t pid = -1;
++
++	if (!root[0]) {
++		ksft_print_msg("cgroup v2 is not mounted\n");
++		return KSFT_SKIP;
++	}
++	/* hotplug_keeps_root_domain takes H offline, not I1. */
++	if (fallback_cpus(!no_offline && mode != FB_STAY_K)) {
++		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs%s\n",
++			       no_offline ? "" : ", CPU hotplug");
++		return KSFT_SKIP;
++	}
++	off_cpu = mode == FB_STAY_K ? fb_h : fb_i1;
++	if ((mode == FB_LAST_H || mode == FB_STAY_K) && !cpu_hotpluggable(fb_h)) {
++		ksft_print_msg("CPU %d cannot go offline\n", fb_h);
++		return KSFT_SKIP;
++	}
++	snprintf(path, sizeof(path), "%s/cgroup.subtree_control", root);
++	if (read_file(path, buf, sizeof(buf))) {
++		ksft_print_msg("no cgroup.subtree_control\n");
++		return KSFT_SKIP;
++	}
++	if (!strstr(buf, "cpuset")) {
++		if (write_file(root, "cgroup.subtree_control", "+cpuset")) {
++			ksft_print_msg("no cpuset controller\n");
++			return KSFT_SKIP;
++		}
++		added = 1;
++	}
++	if (snprintf(cg_q, sizeof(cg_q), "%s/deadline_bw_q", root) >= (int)sizeof(cg_q) ||
++	    snprintf(cg_b, sizeof(cg_b), "%s/deadline_bw_b", root) >= (int)sizeof(cg_b) ||
++	    snprintf(cg_c, sizeof(cg_c), "%s/c", cg_b) >= (int)sizeof(cg_c))
++		goto out;
++	if (mkdir(cg_b, 0755) && errno != EEXIST) {
++		ksft_print_msg("mkdir %s: %s\n", cg_b, strerror(errno));
++		goto out;
++	}
++	made = 1;
++	if (mode == FB_STAY_K)
++		snprintf(buf, sizeof(buf), "%d,%d,%d,%d", fb_i1, fb_i2, fb_h, fb_k);
++	else
++		snprintf(buf, sizeof(buf), "%d,%d,%d", fb_i1, fb_i2, fb_h);
++	snprintf(one, sizeof(one), "%d", fb_i1);
++	if (write_file(cg_b, "cpuset.cpus", buf) ||
++	    write_file(cg_b, "cgroup.subtree_control", "+cpuset") ||
++	    (mkdir(cg_c, 0755) && errno != EEXIST) ||
++	    write_file(cg_c, "cpuset.cpus", one)) {
++		ksft_print_msg("cpusets B and C cannot be made\n");
++		goto out;
++	}
++	if (fallback_totals(&def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (!no_offline) {
++		if (cpu_online(off_cpu, 0)) {
++			ksft_print_msg("offline of CPU %d refused\n", off_cpu);
++			goto out;
++		}
++		/* H may be offline: read the housekeeping total_bw on K. */
++		def_off = total_bw_of(fb_i2);
++		hk_off = total_bw_of(fb_k);
++		if (def_off == -1 || hk_off == -1)
++			ret = KSFT_SKIP;
++		cpu_up(off_cpu);
++		if (ret == KSFT_SKIP)
++			goto out;
++	}
++
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = fork_child("a deadline task");
++	if (!pid) {
++		cpu_set_t set;
++		int i, err;
++		char c;
++
++		/* Run on K or H, then allow every CPU again, and stay there. */
++		close(fd[1]);
++		CPU_ZERO(&set);
++		CPU_SET(on_h ? fb_h : fb_k, &set);
++		err = sched_setaffinity(0, sizeof(set), &set);
++		for (i = 0; i < CPU_SETSIZE; i++)
++			CPU_SET(i, &set);
++		if (err || sched_setaffinity(0, sizeof(set), &set) ||
++		    (running ? set_deadline(0, 1 * NSEC_PER_MSEC, 2 * NSEC_PER_MSEC) :
++			       set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD))) {
++			mv_state[0] = -1;
++			_exit(1);
++		}
++		mv_state[0] = 1;
++		/* hotplug_fallback_running: spin from the first wakeup on. */
++		if (running) {
++			if (read(fd[0], &c, 1) == 1)
++				mv_state[1]++;
++			for (;;)
++				;
++		}
++		while (read(fd[0], &c, 1) == 1)
++			mv_state[1]++;
++		_exit(0);
++	}
++	close(fd[0]);
++	if (pid < 0 || child_up("hotplug_fallback", 0))
++		goto out_fd;
++	if (wait_for(1000, proc_state_of(pid) == 'S') || fallback_totals(&def, &hk))
++		goto out_fd;
++	bw = def + hk - def0 - hk0;
++	if (bw <= 0) {
++		ksft_print_msg("the deadline task adds %lld to total_bw\n", bw);
++		goto out_fd;
++	}
++
++	/*
++	 * Move it asleep into C, or into B. For hotplug_fallback, wake it
++	 * once so that it runs on I1.
++	 */
++	if (enter(in_b ? cg_b : cg_c, pid) ||
++	    (on_i1 && !running && fallback_wake(fd[1], pid)))
++		goto out_fd;
++	if (running) {
++		int n = mv_state[1];
++
++		if (write(fd[1], "w", 1) != 1 || wait_for(1000, mv_state[1] != n) ||
++		    wait_for(1000, task_cpu_of(pid) == fb_i1)) {
++			ksft_print_msg("the deadline task does not run on CPU %d\n", fb_i1);
++			goto out_fd;
++		}
++	}
++	at = task_cpu_of(pid);
++	if (on_i1 ? at != fb_i1 : on_h ? at != fb_h : at == fb_i1) {
++		ksft_print_msg("the deadline task sleeps on CPU %d\n", at);
++		ret = on_h ? KSFT_SKIP : KSFT_FAIL;
++		goto out_fd;
++	}
++	/* With no CPU offline, the reference is total_bw with no task. */
++	def_ref = no_offline ? def0 : def_off;
++	hk_ref = no_offline ? hk0 : hk_off;
++	if (mode == FB_MASK_H) {
++		snprintf(one, sizeof(one), "%d", fb_h);
++		err = write_file(cg_c, "cpuset.cpus", one);
++		if (err != -EBUSY) {
++			ksft_print_msg("C given CPU %d only: %s, not EBUSY\n", fb_h,
++				       err ? strerror(-err) : "accepted");
++			goto out_fd;
++		}
++	} else if (mode == FB_LAST_H) {
++		err = cpu_online(fb_h, 0);
++		if (err != -EBUSY) {
++			ksft_print_msg("offline of CPU %d: %s, not EBUSY\n", fb_h,
++				       err ? strerror(-err) : "accepted");
++			cpu_up(fb_h);
++			goto out_fd;
++		}
++	} else if (mode == FB_PART_H) {
++		snprintf(one, sizeof(one), "%d", fb_h);
++		if ((mkdir(cg_q, 0755) && errno != EEXIST) ||
++		    write_file(cg_q, "cpuset.cpus", one) ||
++		    write_file(cg_q, "cpuset.cpus.partition", "root")) {
++			ksft_print_msg("cpuset Q cannot be made\n");
++			goto out_fd;
++		}
++		snprintf(path, sizeof(path), "%s/cpuset.cpus.partition", cg_q);
++		if (read_file(path, buf, sizeof(buf)) || !strstr(buf, "Deadline task")) {
++			ksft_print_msg("Q takes CPU %d from B: %s", fb_h, buf);
++			goto out_fd;
++		}
++	} else if (cpu_online(off_cpu, 0)) {
++		ksft_print_msg("offline of CPU %d with the task asleep refused\n", off_cpu);
++		goto out_fd;
++	}
++	if (running)
++		sleep_ns(PERIOD);
++	else if (fallback_wake(fd[1], pid))
++		goto out_up;
++	def = total_bw_of(fb_i2);
++	hk = total_bw_of(fb_k);
++	if (def == -1 || hk == -1)
++		goto out_up;
++	w = task_cpu_of(pid);
++	ret = KSFT_PASS;
++	if (in_cpu_list(isolated, w) ? def != def_ref + bw || hk != hk_ref :
++				     hk != hk_ref + bw || def != def_ref) {
++		ksft_print_msg("woken on CPU %d: total_bw %lld, %lld, not %lld, %lld\n",
++			       w, def, hk,
++			       in_cpu_list(isolated, w) ? def_ref + bw : def_ref,
++			       in_cpu_list(isolated, w) ? hk_ref : hk_ref + bw);
++		ret = KSFT_FAIL;
++	} else if (in_cpu_list(isolated, w) == in_b) {
++		ksft_print_msg("woken on CPU %d: out of the root domain that counted it\n",
++			       w);
++		ret = KSFT_FAIL;
++	}
++	reap(pid);
++	pid = -1;
++	sleep_ns(3 * PERIOD);
++	def = total_bw_of(fb_i2);
++	hk = total_bw_of(fb_k);
++	if (def != def_ref || hk != hk_ref) {
++		ksft_print_msg("task gone: total_bw %lld, %lld, not %lld, %lld\n",
++			       def, hk, def_ref, hk_ref);
++		ret = KSFT_FAIL;
++	}
++out_up:
++	reap(pid);
++	if (!no_offline)
++		cpu_up(off_cpu);
++	pid = -1;
++out_fd:
++	reap(pid);
++	close(fd[1]);
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS && (fallback_totals(&def, &hk) || def != def0 || hk != hk0)) {
++		ksft_print_msg("task gone, CPU %d online: total_bw %lld, %lld, not %lld, %lld\n",
++			       off_cpu, def, hk, def0, hk0);
++		ret = KSFT_FAIL;
++	}
++out:
++	if (made) {
++		if (rmdir(cg_q) && errno != ENOENT)
++			ksft_print_msg("rmdir %s: %s\n", cg_q, strerror(errno));
++		if (wait_for(1000, !rmdir(cg_c) || errno == ENOENT) ||
++		    wait_for(1000, !rmdir(cg_b) || errno == ENOENT))
++			ksft_print_msg("rmdir %s: %s\n", cg_b, strerror(errno));
++	}
++	if (added && write_file(root, "cgroup.subtree_control", "-cpuset"))
++		ksft_print_msg("the cpuset controller stays enabled\n");
++	return ret;
++}
++
++static int hotplug_fallback_running(void)
++{
++	return fallback_case(FB_RUN_I1);
++}
++
++static int hotplug_fallback(void)
++{
++	return fallback_case(FB_ON_I1);
++}
++
++static int hotplug_fallback_moved(void)
++{
++	return fallback_case(FB_ON_K);
++}
++
++static int hotplug_fallback_in_mask(void)
++{
++	return fallback_case(FB_ON_H);
++}
++
++static int mask_out_refused(void)
++{
++	return fallback_case(FB_MASK_H);
++}
++
++static int hotplug_last_refused(void)
++{
++	return fallback_case(FB_LAST_H);
++}
++
++static int hotplug_keeps_root_domain(void)
++{
++	return fallback_case(FB_STAY_K);
++}
++
++static int partition_takes_refused(void)
++{
++	return fallback_case(FB_PART_H);
 +}
 +
 +/*
-+ * Fork a task that runs on @cpu. Then it allows every CPU if @all. If
-+ * not, it allows the housekeeping CPUs that were online at the start,
-+ * even those offline now. It becomes a deadline task of @runtime every
-+ * @period. If @fd is -1, it spins and counts in mv_state[1]. Else it
-+ * sleeps in read() on @fd and counts in mv_state[1] each byte that wakes
-+ * it. On the byte 'x', it spins 90ms and exits. It sets mv_state[0] as
-+ * mover() does. Return its pid, or -1.
++ * Turn admission control off. A task pins itself to H, becomes a deadline
++ * task of 10% and spins. The housekeeping root domain counts it. The case
++ * then sets its affinity to I2 with sched_setaffinity(). Nothing reserves
++ * room for it: its bandwidth must follow it to the root domain of the
++ * isolated CPUs. Once the task is gone and admission control is on again,
++ * total_bw must be what it was.
 + */
-+static pid_t task_from(int cpu, int all, uint64_t runtime, uint64_t period, int fd)
++static int no_admission_affinity_moves(void)
 +{
-+	pid_t pid = fork_child("a deadline task");
++	long long def0, hk0, def, hk, bw;
++	int ret = KSFT_FAIL, at;
++	char saved[64];
++	cpu_set_t set;
++	pid_t pid;
 +
++	if (fallback_cpus(0)) {
++		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (fallback_totals(&def0, &hk0))
++		return KSFT_SKIP;
++	if (read_file("/proc/sys/kernel/sched_rt_runtime_us", saved, sizeof(saved)) ||
++	    write_file("/proc/sys/kernel", "sched_rt_runtime_us", "-1")) {
++		ksft_print_msg("admission control cannot be turned off\n");
++		return KSFT_SKIP;
++	}
++	mv_state[0] = 0;
++	pid = fork_child("a deadline task");
 +	if (!pid) {
-+		cpu_set_t set, one;
-+		int i, try;
-+		char c;
-+
-+		CPU_ZERO(&one);
-+		CPU_SET(cpu, &one);
 +		CPU_ZERO(&set);
-+		for (i = 0; i < (all ? CPU_SETSIZE : ncpus); i++)
-+			CPU_SET(all ? i : online[i], &set);
-+		/*
-+		 * Between the second sched_setaffinity() and set_deadline(),
-+		 * the task is a fair task that may run on any CPU. The load
-+		 * balancer can move it then. Once it is a deadline task, the
-+		 * fair load balancer leaves it alone. So check the CPU after
-+		 * set_deadline(). If the task moved, switch it back to
-+		 * SCHED_OTHER and start again, up to 10 times. After 10 tries,
-+		 * go on: the caller checks the CPU of the task.
-+		 */
-+		for (try = 0; ; try++) {
-+			if (sched_setaffinity(0, sizeof(one), &one))
++		CPU_SET(fb_h, &set);
++		if (sched_setaffinity(0, sizeof(set), &set) ||
++		    set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD)) {
++			mv_state[0] = -1;
++			_exit(1);
++		}
++		mv_state[0] = 1;
++		for (;;)
++			spin_ns(NSEC_PER_MSEC);
++	}
++	if (pid < 0 || child_up("no_admission_affinity_moves", 0))
++		goto out;
++	sleep_ns(PERIOD);
++	if (fallback_totals(&def, &hk))
++		goto out;
++	bw = hk - hk0;
++	if (bw <= 0 || def != def0) {
++		ksft_print_msg("the deadline task adds %lld to total_bw of its root domain\n", bw);
++		goto out;
++	}
++	CPU_ZERO(&set);
++	CPU_SET(fb_i2, &set);
++	if (sched_setaffinity(pid, sizeof(set), &set)) {
++		ksft_print_msg("sched_setaffinity to CPU %d: %s\n", fb_i2, strerror(errno));
++		goto out;
++	}
++	sleep_ns(2 * PERIOD);
++	at = task_cpu_of(pid);
++	if (at != fb_i2 || fallback_totals(&def, &hk))
++		goto out;
++	ret = KSFT_PASS;
++	if (def != def0 + bw || hk != hk0) {
++		ksft_print_msg("on CPU %d: total_bw %lld, %lld, not %lld, %lld\n",
++			       at, def, hk, def0 + bw, hk0);
++		ret = KSFT_FAIL;
++	}
++out:
++	reap(pid);
++	/*
++	 * The task can keep its bandwidth until its 0-lag time. Until then,
++	 * the write can fail with EBUSY. Retry for up to 1s.
++	 */
++	if (wait_for_step(1000, PERIOD,
++			  !write_file("/proc/sys/kernel", "sched_rt_runtime_us", saved))) {
++		ksft_print_msg("admission control cannot be turned on again\n");
++		return KSFT_FAIL;
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS && (fallback_totals(&def, &hk) || def != def0 || hk != hk0)) {
++		ksft_print_msg("task gone: total_bw %lld, %lld, not %lld, %lld\n",
++			       def, hk, def0, hk0);
++		ret = KSFT_FAIL;
++	}
++	return ret;
++}
++
++/*
++ * The cpusets of the cases below: B and Q in the root cgroup, C in B. A
++ * case makes those it needs. cs_setup() names them and enables the cpuset
++ * controller of the root cgroup if it is off. cs_cleanup() removes them,
++ * and turns the controller off again if cs_setup() turned it on.
++ */
++static char cs_b[PATH_MAX], cs_c[PATH_MAX], cs_q[PATH_MAX];
+ static int cs_added;
+ 
+ static int cs_setup(void)
+@@ -7075,6 +7637,8 @@ static int cs_setup(void)
+ 
+ 	cs_added = 0;
+ 	if (!root[0] ||
++	    snprintf(cs_b, sizeof(cs_b), "%s/deadline_bw_b", root) >= (int)sizeof(cs_b) ||
++	    snprintf(cs_c, sizeof(cs_c), "%s/c", cs_b) >= (int)sizeof(cs_c) ||
+ 	    snprintf(cs_q, sizeof(cs_q), "%s/deadline_bw_q", root) >= (int)sizeof(cs_q)) {
+ 		ksft_print_msg("no cgroup v2 mount, or its path is too long\n");
+ 		return -1;
+@@ -7110,6 +7674,8 @@ static int cs_make(const char *cg, const char *cpus)
+ 
+ static void cs_cleanup(void)
+ {
++	remove_partition(cs_c);
++	remove_partition(cs_b);
+ 	remove_partition(cs_q);
+ 	if (cs_added && write_file(root, "cgroup.subtree_control", "-cpuset"))
+ 		ksft_print_msg("the cpuset controller stays enabled\n");
+@@ -7324,6 +7890,2336 @@ static int move_back_cpu_offline(void)
+ 	return ret;
+ }
+ 
++enum sp_mode { SP_HK_10, SP_HK_WAKING, SP_ISO_WAKING };
++
++/*
++ * Return a CPU other than @not: an isolated one if @side, else a
++ * housekeeping one. Return -1 if there is none.
++ */
++static int other_cpu(int side, int not)
++{
++	int n = side ? nisol : ncpus, *cpus = side ? isol : online, i;
++
++	for (i = n - 1; i >= 0; i--) {
++		if (cpus[i] != not)
++			return cpus[i];
++	}
++	return -1;
++}
++
++/*
++ * A deadline task loses its CPU to an offline. It is in the root cgroup,
++ * and allowed on every CPU: its mask holds CPUs of the two root domains.
++ * It must stay in the root domain that counts it. The steps:
++ * 1. A task runs on the last housekeeping CPU that can go offline. Then
++ *    it allows every CPU and becomes a deadline task, of 10% for
++ *    SP_HK_10, of 90% for SP_HK_WAKING. The housekeeping root domain
++ *    counts it.
++ *    For SP_ISO_WAKING, the task runs on the last isolated CPU that can
++ *    go offline. Then it allows the isolated CPUs only, and becomes a
++ *    deadline task of 90%. The root domain of the isolated CPUs counts
++ *    it. Then it allows every CPU.
++ *    The task of SP_HK_10 spins. The others spin 50us and sleep 50us, in
++ *    a loop.
++ * 2. Wait a period. X is the CPU the task runs on.
++ * 3. Take X offline.
++ * 4. Wait two periods. The task must run on a CPU of its root domain.
++ *    That root domain must still count it.
++ * The task of SP_HK_10 is throttled most of the time. Its replenishment
++ * timer then finds its CPU offline, and picks a CPU for it. The other
++ * tasks wake up while the offline goes on, and the wakeup picks a CPU
++ * for them.
++ *
++ * A kernel that does not prefer the root domain of the task at a wakeup
++ * gives it the first CPU of its mask. The waking cases fail on such a
++ * kernel only if that CPU is of the other kind. SP_HK_WAKING needs an
++ * isolated CPU first, SP_ISO_WAKING a housekeeping CPU first.
++ *
++ * The kernel records with the task the CPU where it became a deadline
++ * task. The waking cases need X to be that CPU: a wakeup in the offline
++ * looks at the root domain of that CPU. SP_HK_10 takes any housekeeping
++ * CPU as X.
++ *
++ * Do it in rounds, each with a new task. Stop once 3 rounds check
++ * something, or after 10 rounds. A round checks nothing in these cases:
++ * - SP_HK_10: X is isolated, or cannot go offline.
++ * - a waking case: X is not the CPU recorded.
++ * - any case: the task leaves X before the offline.
++ * If no round checks something, the case skips.
++ *
++ * The references of total_bw are taken with no task: with X offline
++ * after the task is gone, and with every CPU online. The messages give
++ * total_bw of the root domain of the isolated CPUs first, then of the
++ * housekeeping one.
++ *
++ * hotplug_spinner_keeps, hotplug_waking_keeps and
++ * hotplug_isolated_keeps run SP_HK_10, SP_HK_WAKING and SP_ISO_WAKING.
++ */
++static int spin_offline(enum sp_mode mode)
++{
++	uint64_t runtime = (mode == SP_HK_10 ? 10 : 90) * NSEC_PER_MSEC;
++	int iso = mode == SP_ISO_WAKING, start = -1, rounds = 0, round;
++	long long def0, hk0, def, hk, ref_def, ref_hk, bw;
++	int x, d, h, cpu, i, down, ret = KSFT_SKIP;
++	pid_t pid;
++
++	for (i = 0; i < (iso ? nisol : ncpus); i++) {
++		if (cpu_hotpluggable(iso ? isol[i] : online[i]))
++			start = iso ? isol[i] : online[i];
++	}
++	if (!nisol || (iso && nisol < 2) || start < 0) {
++		ksft_print_msg("needs isolcpus=domain: %d isolated CPUs, one hotpluggable\n",
++			       iso ? 2 : 1);
++		return KSFT_SKIP;
++	}
++	if (totals_of(isol[0], online[0], &def0, &hk0))
++		return KSFT_SKIP;
++	ret = KSFT_PASS;
++	for (round = 0; round < 10 && rounds < 3 && ret == KSFT_PASS; round++) {
++		mv_state[0] = 0;
++		mv_state[1] = 0;
++		pid = fork_child("a spinning deadline task");
++		if (!pid) {
++			cpu_set_t set;
++
++			CPU_ZERO(&set);
++			CPU_SET(start, &set);
++			if (sched_setaffinity(0, sizeof(set), &set))
 +				_exit(1);
 +			spin_ns(NSEC_PER_MSEC);
++			for (i = 0; i < (iso ? nisol : CPU_SETSIZE); i++)
++				CPU_SET(iso ? isol[i] : i, &set);
 +			if (sched_setaffinity(0, sizeof(set), &set) ||
-+			    set_deadline(0, runtime, period)) {
++			    set_deadline(0, runtime, PERIOD)) {
 +				mv_state[0] = -1;
 +				_exit(1);
 +			}
-+			if (sched_getcpu() == cpu || try == 9 || set_other(0))
-+				break;
-+		}
-+		mv_state[0] = 1;
-+		while (fd < 0)
-+			mv_state[1]++;
-+		while (read(fd, &c, 1) == 1) {
-+			if (c == 'x') {
-+				spin_ns(90 * NSEC_PER_MSEC);
-+				_exit(0);
++			for (i = 0; i < CPU_SETSIZE; i++)
++				CPU_SET(i, &set);
++			if (sched_setaffinity(0, sizeof(set), &set)) {
++				mv_state[0] = -1;
++				_exit(1);
 +			}
-+			mv_state[1]++;
++			mv_state[0] = 1;
++			for (;;) {
++				mv_state[1]++;
++				if (mode == SP_HK_10)
++					continue;
++				spin_ns(50 * NSEC_PER_USEC);
++				sleep_ns(50 * NSEC_PER_USEC);
++			}
 +		}
-+		_exit(0);
++		ret = KSFT_FAIL;
++		down = 0;
++		if (pid < 0 || child_up("spin_offline", 0))
++			goto next;
++		sleep_ns(PERIOD);
++		x = task_cpu_of(pid);
++		if (mode == SP_HK_10 ? in_cpu_list(isolated, x) || !cpu_hotpluggable(x) :
++				       x != start) {
++			ret = KSFT_PASS;	/* check nothing */
++			goto next;
++		}
++		d = other_cpu(1, x);
++		h = other_cpu(0, x);
++		if (totals_of(d, h, &def, &hk))
++			goto next;
++		bw = iso ? def - def0 : hk - hk0;
++		if (bw <= 0 || (iso ? hk != hk0 : def != def0)) {
++			ksft_print_msg("on CPU %d, the deadline task adds %lld, %lld to total_bw\n",
++				       task_cpu_of(pid), def - def0, hk - hk0);
++			goto next;
++		}
++		if (task_cpu_of(pid) != x) {
++			ret = KSFT_PASS;	/* moved off X: check nothing */
++			goto next;
++		}
++		rounds++;
++		if (cpu_online(x, 0)) {
++			ksft_print_msg("offline of CPU %d with the task on it refused\n", x);
++			goto next;
++		}
++		down = 1;
++		sleep_ns(2 * PERIOD);
++		cpu = task_cpu_of(pid);
++		if (totals_of(d, h, &def, &hk))
++			goto next;
++		reap(pid);
++		pid = -1;
++		sleep_ns(3 * PERIOD);
++		if (totals_of(d, h, &ref_def, &ref_hk))
++			goto next;
++		if (in_cpu_list(isolated, cpu) != iso) {
++			ksft_print_msg("round %d: CPU %d offline, the task runs on CPU %d\n",
++				       round, x, cpu);
++			goto next;
++		}
++		if (iso ? def != ref_def + bw || hk != ref_hk :
++			  hk != ref_hk + bw || def != ref_def) {
++			ksft_print_msg("round %d: on CPU %d: total_bw %lld, %lld, not %lld, %lld\n",
++				       round, cpu, def, hk, iso ? ref_def + bw : ref_def,
++				       iso ? ref_hk : ref_hk + bw);
++			goto next;
++		}
++		ret = KSFT_PASS;
++next:
++		reap(pid);
++		if (down)
++			cpu_up(x);
++		sleep_ns(3 * PERIOD);
++		if (ret == KSFT_PASS)
++			ret = totals_check("task gone", isol[0], online[0], def0, hk0);
 +	}
-+	return pid;
++	if (ret == KSFT_PASS && !rounds) {
++		ksft_print_msg("the task never ran on a CPU that can go offline\n");
++		ret = KSFT_SKIP;
++	}
++	return ret;
++}
++
++static int hotplug_spinner_keeps(void)
++{
++	return spin_offline(SP_HK_10);
++}
++
++static int hotplug_waking_keeps(void)
++{
++	return spin_offline(SP_HK_WAKING);
++}
++
++static int hotplug_isolated_keeps(void)
++{
++	return spin_offline(SP_ISO_WAKING);
 +}
 +
 +/*
-+ * The default root domain spans every CPU that is offline. It also spans
-+ * the CPU of an isolated partition. The steps:
-+ * 1. Take hp_cpu offline. Make Q an isolated partition of Y, another
-+ *    housekeeping CPU.
-+ * 2. A task in the root cgroup makes itself a deadline task of 10%,
-+ *    and sleeps. The housekeeping root domain counts it. Its affinity
-+ *    holds the housekeeping CPUs, hp_cpu too.
-+ * 3. Move it asleep into Q. Wake it: it runs on Y. The default root
-+ *    domain counts it.
-+ * 4. Move it asleep back to the root cgroup. Its mask holds hp_cpu, but
-+ *    no active CPU of the default root domain.
-+ * 5. Wake it. It runs on a housekeeping CPU.
-+ * Check after step 4 and again after step 5: the housekeeping root
-+ * domain must count the task, and the default root domain must not.
++ * A rebuild of the sched domains must keep a deadline task in the root
++ * domain that counts it. The task wakes up often, so that a wakeup can
++ * land inside a rebuild. The steps:
++ * 1. A task runs on H, the highest housekeeping CPU. Then it allows every
++ *    CPU and becomes a deadline task of 90%. The housekeeping root domain
++ *    counts it. It spins 50us and sleeps 50us, in a loop.
++ * 2. Wait a period. The task must run on a housekeeping CPU.
++ * 3. Make Q a partition root of another housekeeping CPU, and remove it.
++ *    Each of the two steps rebuilds the sched domains.
++ * 4. The task must run on a housekeeping CPU. The housekeeping root
++ *    domain must still count it, and the other one must not.
++ * A kernel that gets this wrong gives the task the first CPU of the
++ * default root domain. Inside a rebuild, that root domain holds the
++ * isolated CPUs, and for a while housekeeping CPUs too. If the first
++ * CPU is isolated, the default root domain then counts the task, with
++ * no admission test. The case needs the lowest CPU to be isolated, as
++ * with isolcpus=domain,0,1. It skips otherwise.
 + *
-+ * The references of total_bw are taken after step 1. Once the task is
-+ * gone, total_bw must be back to them.
++ * Do it in 20 rounds, each with a new task. The first rebuild of a new
++ * task is the one most likely to go wrong. The case is not deterministic.
++ * The messages give total_bw of the root domain of the isolated CPUs
++ * first, then of the housekeeping one.
 + */
-+static int move_back_cpu_offline(void)
++static int rebuild_waking_keeps(void)
 +{
-+	int y = hp_cpu == top_cpu(1) ? top_cpu(2) : top_cpu(1), h = online[0];
-+	int fd[2] = { -1, -1 }, cpu, err, ret = KSFT_SKIP;
-+	long long def0, hk0, def, hk, bw;
-+	char buf[16];
-+	pid_t pid = -1;
++	int h = top_cpu(1), q = other_cpu(0, top_cpu(1)), d = nisol ? isol[0] : -1;
++	long long def0, hk0, def, hk;
++	int round, cpu, ret;
++	pid_t pid;
 +
++	if (d < 0 || d > online[0] || q < 0) {
++		ksft_print_msg("needs isolcpus=domain with the first CPU isolated, as with 0,1\n");
++		return KSFT_SKIP;
++	}
 +	if (cs_setup())
 +		return KSFT_SKIP;
-+	if (cpu_online(hp_cpu, 0)) {
-+		ksft_print_msg("CPU %d cannot go offline\n", hp_cpu);
++	ret = KSFT_SKIP;
++	if (totals_of(d, h, &def0, &hk0))
 +		goto out;
++	ret = KSFT_PASS;
++	for (round = 0; round < 20 && ret == KSFT_PASS; round++) {
++		mv_state[0] = 0;
++		pid = fork_child("a waking deadline task");
++		if (!pid) {
++			cpu_set_t set;
++			int i;
++
++			CPU_ZERO(&set);
++			CPU_SET(h, &set);
++			if (sched_setaffinity(0, sizeof(set), &set))
++				_exit(1);
++			spin_ns(NSEC_PER_MSEC);
++			for (i = 0; i < CPU_SETSIZE; i++)
++				CPU_SET(i, &set);
++			if (sched_setaffinity(0, sizeof(set), &set) ||
++			    set_deadline(0, 90 * NSEC_PER_MSEC, PERIOD)) {
++				mv_state[0] = -1;
++				_exit(1);
++			}
++			mv_state[0] = 1;
++			for (;;) {
++				spin_ns(50 * NSEC_PER_USEC);
++				sleep_ns(50 * NSEC_PER_USEC);
++			}
++		}
++		ret = KSFT_FAIL;
++		if (pid < 0 || child_up("rebuild_waking_keeps", 0))
++			goto next;
++		sleep_ns(PERIOD);
++		cpu = task_cpu_of(pid);
++		if (totals_of(d, h, &def, &hk))
++			goto next;
++		if (in_cpu_list(isolated, cpu) || def != def0 || hk <= hk0) {
++			ksft_print_msg("round %d: on CPU %d before the rebuild: total_bw %lld, %lld\n",
++				       round, cpu, def, hk);
++			goto next;
++		}
++		if (make_partition(cs_q, q)) {
++			ksft_print_msg("no partition root Q of CPU %d\n", q);
++			goto next;
++		}
++		remove_partition(cs_q);
++		cpu = task_cpu_of(pid);
++		if (totals_check("after the rebuild", d, h, def, hk) != KSFT_PASS)
++			ksft_print_msg("round %d: the task runs on CPU %d\n", round, cpu);
++		else if (in_cpu_list(isolated, cpu))
++			ksft_print_msg("round %d: after the rebuild, the task runs on CPU %d\n",
++				       round, cpu);
++		else
++			ret = KSFT_PASS;
++next:
++		remove_partition(cs_q);
++		reap(pid);
++		sleep_ns(3 * PERIOD);
++		if (ret == KSFT_PASS)
++			ret = totals_check("task gone", d, h, def0, hk0);
 +	}
-+	snprintf(buf, sizeof(buf), "%d", y);
-+	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "isolated") ||
-+	    !partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0)) {
-+		ksft_print_msg("no isolated partition Q of CPU %d\n", y);
++out:
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * A user affinity can keep a task out of the root domain that counts
++ * it. The CPUs are those of fallback_case(). B is a cpuset of I1, I2, H
++ * and K. C, in B, is a cpuset of H. Neither is a partition. The steps:
++ * 1. A task in the root cgroup allows only the isolated CPUs, I1 and
++ *    I2 among them. It becomes a deadline task of 10%. The root domain
++ *    of the isolated CPUs counts it.
++ * 2. It sets its affinity to these CPUs and H. The new mask holds
++ *    every CPU of the root domain that counts it, so
++ *    sched_setaffinity() accepts it. It sleeps.
++ * 3. Move it asleep into C. It has H only. The housekeeping root domain
++ *    counts it now. Wake it: it runs on H.
++ * 4. Take H offline. C has no CPU left, and the task would get the CPUs
++ *    of B: I1, I2 and K. Its affinity keeps I1 and I2 of them. That holds
++ *    no CPU of the root domain that counts it.
++ * The offline must fail with EBUSY. The task must still sleep on H, and
++ * total_bw must not change. Wake it: it must run on H.
++ */
++static int hotplug_user_mask_refused(void)
++{
++	int fd[2] = { -1, -1 }, err, cpu, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (fallback_cpus(0) || !cpu_hotpluggable(fb_h)) {
++		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs, hotplug\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d,%d,%d,%d", fb_i1, fb_i2, fb_h, fb_k);
++	if (cs_make(cs_b, buf) || write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
 +		goto out;
-+	}
-+	if (totals_of(y, h, &def0, &hk0))
++	snprintf(buf, sizeof(buf), "%d", fb_h);
++	if (cs_make(cs_c, buf) || fallback_totals(&def0, &hk0))
 +		goto out;
 +	ret = KSFT_FAIL;
 +	if (pipe(fd)) {
@@ -2264,47 +1194,2376 @@ index 662907c6d155..be4a0b7193a9 100644
 +	}
 +	mv_state[0] = 0;
 +	mv_state[1] = 0;
-+	pid = task_from(h, 0, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
-+	if (pid < 0 || child_up("move_back_cpu_offline", 0) ||
-+	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(y, h, &def, &hk))
++	pid = fork_child("a deadline task");
++	if (!pid) {
++		cpu_set_t set;
++		char c;
++		int i;
++
++		/* Admission needs every CPU of the isolated root domain. */
++		CPU_ZERO(&set);
++		for (i = 0; i < nisol; i++)
++			CPU_SET(isol[i], &set);
++		if (sched_setaffinity(0, sizeof(set), &set) ||
++		    set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD)) {
++			mv_state[0] = -1;
++			_exit(1);
++		}
++		CPU_SET(fb_h, &set);
++		if (sched_setaffinity(0, sizeof(set), &set)) {
++			mv_state[0] = -1;
++			_exit(1);
++		}
++		mv_state[0] = 1;
++		while (read(fd[0], &c, 1) == 1)
++			mv_state[1]++;
++		_exit(0);
++	}
++	if (pid < 0 || child_up("hotplug_user_mask_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || fallback_totals(&def, &hk))
 +		goto out;
-+	bw = hk - hk0;
-+	if (bw <= 0 || def != def0) {
-+		ksft_print_msg("the deadline task adds %lld, %lld to total_bw\n",
-+			       def - def0, bw);
++	bw = def - def0;
++	if (bw <= 0 || hk != hk0) {
++		ksft_print_msg("the deadline task adds %lld, %lld to total_bw\n", bw, hk - hk0);
 +		goto out;
 +	}
-+	err = enter(cs_q, pid);
++	err = enter(cs_c, pid);
 +	if (err) {
-+		ksft_print_msg("a move into Q refused: %s\n", strerror(-err));
++		ksft_print_msg("a move into C refused: %s\n", strerror(-err));
 +		goto out;
 +	}
 +	if (fallback_wake(fd[1], pid) ||
-+	    totals_check("in Q", y, h, def0 + bw, hk0))
++	    totals_check("in C", fb_i2, fb_h, def0, hk0 + bw))
 +		goto out;
 +	cpu = task_cpu_of(pid);
-+	if (cpu != y) {
-+		ksft_print_msg("woken in Q on CPU %d, not %d\n", cpu, y);
++	if (cpu != fb_h) {
++		ksft_print_msg("woken in C on CPU %d, not %d\n", cpu, fb_h);
 +		goto out;
 +	}
-+	err = enter(root, pid);
++	err = cpu_online(fb_h, 0);
++	if (err != -EBUSY) {
++		ksft_print_msg("offline of CPU %d: %s, not EBUSY\n", fb_h,
++			       err ? strerror(-err) : "accepted");
++		if (!err) {
++			if (!fallback_wake(fd[1], pid))
++				ksft_print_msg("woken on CPU %d\n", task_cpu_of(pid));
++			cpu_up(fb_h);
++		}
++		goto out;
++	}
++	cpu = task_cpu_of(pid);
++	if (cpu != fb_h || proc_state_of(pid) != 'S') {
++		ksft_print_msg("offline refused: the task is on CPU %d, state %c\n",
++			       cpu, proc_state_of(pid));
++		goto out;
++	}
++	if (totals_check("offline refused", fb_i2, fb_h, def0, hk0 + bw) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != fb_h) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, fb_h);
++		goto out;
++	}
++	ret = totals_check("woken", fb_i2, fb_h, def0, hk0 + bw);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", fb_i2, fb_h, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * cgroup v2 works out the CPUs of each cpuset from the top down, at an
++ * offline too. A cpuset left with no CPU takes all those of its parent.
++ * Its child then keeps those that its own cpuset.cpus holds. The CPUs are
++ * those of fallback_case(). B, in the root cgroup, has cpuset.cpus H. C,
++ * in B, has cpuset.cpus I1, I2 and H. Neither is a partition. C gets H.
++ * The steps:
++ * 1. A task in the root cgroup runs on H. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 2. Move it asleep into C. It keeps H.
++ * 3. Take H offline. B has no CPU left, and gets all the CPUs of the root
++ *    cgroup. C keeps I1 and I2 of them: no CPU of the root domain that
++ *    counts the task.
++ * The offline must fail with EBUSY. The task must still sleep on H, and
++ * total_bw must not change. Wake it: it must run on H.
++ *
++ * The root cgroup still has K. A check that skipped B, and gave C the
++ * CPUs of the root cgroup, would find K and accept the offline.
++ */
++static int hotplug_nested_refused(void)
++{
++	int fd[2] = { -1, -1 }, err, cpu, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (fallback_cpus(0) || !cpu_hotpluggable(fb_h)) {
++		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs, hotplug\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d", fb_h);
++	if (cs_make(cs_b, buf) ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d,%d,%d", fb_i1, fb_i2, fb_h);
++	if (cs_make(cs_c, buf) || fallback_totals(&def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(fb_h, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("hotplug_nested_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') ||
++	    fallback_totals(&def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_c, pid);
++	cpu = task_cpu_of(pid);
++	if (bw <= 0 || def != def0 || err || cpu != fb_h) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in C: %s, on CPU %d\n",
++			       def - def0, bw, strerror(-err), cpu);
++		goto out;
++	}
++	if (totals_check("in C", fb_i2, fb_h, def0, hk0 + bw))
++		goto out;
++	err = cpu_online(fb_h, 0);
++	if (err != -EBUSY) {
++		ksft_print_msg("offline of CPU %d: %s, not EBUSY\n", fb_h,
++			       err ? strerror(-err) : "accepted");
++		if (!err) {
++			if (!fallback_wake(fd[1], pid))
++				ksft_print_msg("woken on CPU %d\n",
++					       task_cpu_of(pid));
++			cpu_up(fb_h);
++		}
++		goto out;
++	}
++	cpu = task_cpu_of(pid);
++	if (cpu != fb_h || proc_state_of(pid) != 'S') {
++		ksft_print_msg("offline refused: the task is on CPU %d, state %c\n",
++			       cpu, proc_state_of(pid));
++		goto out;
++	}
++	if (totals_check("offline refused", fb_i2, fb_h, def0, hk0 + bw) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != fb_h) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, fb_h);
++		goto out;
++	}
++	ret = totals_check("woken", fb_i2, fb_h, def0, hk0 + bw);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", fb_i2, fb_h, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/* The CPUs of the partition cases and of cascade_case() */
++static int pc_x, pc_y, pc_z, pc_w;
++
++/*
++ * Set X, Y and Z to the three highest housekeeping CPUs, and W to the
++ * lowest one. W stays with the root cgroup. Return 0, or -1 if they are
++ * missing or X cannot go offline.
++ */
++static int partition_cpus(void)
++{
++	if (ncpus < 4 || !cpu_hotpluggable(top_cpu(3))) {
++		ksft_print_msg("needs 4 CPUs, CPU hotplug\n");
++		return -1;
++	}
++	pc_x = top_cpu(3);
++	pc_y = top_cpu(2);
++	pc_z = top_cpu(1);
++	pc_w = online[0];
++	return 0;
++}
++
++/*
++ * A partition root left with no CPU of its own takes the CPUs of a child
++ * partition, if it holds a task. The child partition becomes invalid. B
++ * is an isolated partition of X, Y and Z. C, in B, is an isolated
++ * partition of Y and Z. So B keeps X only. The steps:
++ * 1. Take X offline and back with no task, to read the total_bw of each
++ *    root domain without X.
++ * 2. A task in the root cgroup runs on W. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 3. Move it asleep into B. It has X only. The default root domain, which
++ *    spans the CPUs of isolated partitions, counts it.
++ * 4. Take X offline. B takes Y and Z, and C becomes invalid. The task gets
++ *    Y and Z: CPUs of the same root domain.
++ * The offline must be accepted. The default root domain must still count
++ * the task. Wake it: it must run on Y or Z.
++ */
++static int hotplug_child_partition_kept(void)
++{
++	int fd[2] = { -1, -1 }, err, cpu, ret = KSFT_SKIP, x_off = 0;
++	long long def0, hk0, def_off, hk_off, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (partition_cpus() || cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d,%d,%d", pc_x, pc_y, pc_z);
++	if (cs_make(cs_b, buf) ||
++	    write_file(cs_b, "cpuset.cpus.partition", "isolated") ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d,%d", pc_y, pc_z);
++	if (cs_make(cs_c, buf) ||
++	    write_file(cs_c, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_b, "isolated", 1) || partition_has(cs_b, "invalid", 0) ||
++	    !partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0))
++		goto out;
++	if (totals_of(pc_y, pc_w, &def0, &hk0))
++		goto out;
++	err = cpu_online(pc_x, 0);
 +	if (err) {
-+		ksft_print_msg("the move back refused: %s\n", strerror(-err));
++		ksft_print_msg("offline of CPU %d with no task: %s\n", pc_x, strerror(-err));
 +		goto out;
 +	}
-+	if (totals_check("moved back asleep", y, h, def0, hk0 + bw) ||
-+	    fallback_wake(fd[1], pid) ||
-+	    totals_check("woken", y, h, def0, hk0 + bw))
++	err = totals_of(pc_y, pc_w, &def_off, &hk_off);
++	cpu_up(pc_x);
++	if (err)
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(pc_w, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("hotplug_child_partition_kept", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(pc_y, pc_w, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_b, pid);
++	if (bw <= 0 || def != def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in B: %s\n",
++			       def - def0, bw, strerror(-err));
++		goto out;
++	}
++	if (totals_check("in B", pc_y, pc_w, def0 + bw, hk0) || fallback_wake(fd[1], pid))
 +		goto out;
 +	cpu = task_cpu_of(pid);
-+	if (cpu == y || in_cpu_list(isolated, cpu)) {
-+		ksft_print_msg("woken on CPU %d\n", cpu);
++	if (cpu != pc_x) {
++		ksft_print_msg("woken in B on CPU %d, not %d\n", cpu, pc_x);
++		goto out;
++	}
++	err = cpu_online(pc_x, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d: %s, not accepted\n", pc_x, strerror(-err));
++		goto out;
++	}
++	x_off = 1;
++	if (!partition_has(cs_c, "invalid", 1) ||
++	    totals_check("X offline", pc_y, pc_w, def_off + bw, hk_off) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != pc_y && cpu != pc_z) {
++		ksft_print_msg("woken on CPU %d, not %d or %d\n", cpu, pc_y, pc_z);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	if (x_off)
++		cpu_up(pc_x);
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", pc_y, pc_w, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * The same rule, with a child partition of another kind. B is a root
++ * partition of X and Y. C, in B, is an isolated partition of Y. So B keeps
++ * X only, in a root domain of its own. N, in B, is a cpuset that is not a
++ * partition. The steps:
++ * 1. A task that is not a deadline task sleeps in N.
++ * 2. A task in the root cgroup runs on W. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 3. Move it asleep into C. The default root domain counts it.
++ * 4. Take X offline. B would take Y, and C would become invalid. Y would
++ *    leave the default root domain for that of B, with the deadline task.
++ *    That root domain did not admit it.
++ * The offline must fail with EBUSY. C must stay valid, and total_bw must
++ * not change. Wake the task: it must run on Y. Once the task is gone, the
++ * offline must be accepted.
++ */
++static int hotplug_partition_invalid_refused(void)
++{
++	int fd[2] = { -1, -1 }, err, cpu, ret = KSFT_SKIP, x_off = 0;
++	long long def0, hk0, def, hk, bw;
++	char buf[64], cs_n[PATH_MAX];
++	pid_t pid = -1, other = -1;
++
++	if (partition_cpus() || cs_setup())
++		return KSFT_SKIP;
++	if (snprintf(cs_n, sizeof(cs_n), "%s/n", cs_b) >= (int)sizeof(cs_n))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d,%d", pc_x, pc_y);
++	if (cs_make(cs_b, buf) ||
++	    write_file(cs_b, "cpuset.cpus.partition", "root") ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", pc_y);
++	if (cs_make(cs_c, buf) ||
++	    write_file(cs_c, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_b, "root", 1) || partition_has(cs_b, "invalid", 0) ||
++	    !partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0))
++		goto out;
++	if (mkdir(cs_n, 0755) && errno != EEXIST) {
++		ksft_print_msg("mkdir %s: %s\n", cs_n, strerror(errno));
++		goto out;
++	}
++	other = fork_child("a task in N");
++	if (!other) {
++		for (;;)
++			pause();
++	}
++	if (other < 0 || enter(cs_n, other) || totals_of(pc_y, pc_w, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(pc_w, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("hotplug_partition_invalid_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(pc_y, pc_w, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_c, pid);
++	if (bw <= 0 || def != def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in C: %s\n",
++			       def - def0, bw, strerror(-err));
++		goto out;
++	}
++	if (totals_check("in C", pc_y, pc_w, def0 + bw, hk0))
++		goto out;
++	err = cpu_online(pc_x, 0);
++	if (err != -EBUSY) {
++		ksft_print_msg("offline of CPU %d: %s, not EBUSY\n", pc_x,
++			       err ? strerror(-err) : "accepted");
++		x_off = !err;
++		goto out;
++	}
++	if (partition_has(cs_c, "invalid", 0) ||
++	    totals_check("offline refused", pc_y, pc_w, def0 + bw, hk0) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != pc_y) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, pc_y);
 +		goto out;
 +	}
 +	reap(pid);
 +	pid = -1;
 +	sleep_ns(3 * PERIOD);
-+	ret = totals_check("task gone", y, h, def0, hk0);
++	err = cpu_online(pc_x, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d with the task gone: %s\n", pc_x,
++			       strerror(-err));
++		goto out;
++	}
++	x_off = 1;
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	reap(other);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	if (x_off)
++		cpu_up(pc_x);
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", pc_y, pc_w, def0, hk0);
++	if (cs_n[0] && wait_for(1000, !rmdir(cs_n) || errno == ENOENT))
++		ksft_print_msg("rmdir %s: %s\n", cs_n, strerror(errno));
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * A partition root that gets more CPUs makes a child partition valid. X
++ * is the highest housekeeping CPU, Y the next one:
++ * 1. B is a root partition of X. A deadline task of 10% sleeps in B.
++ * 2. C, in B, becomes a root partition of X. B would have no CPU left
++ *    for its task: C is invalid.
++ * 3. B gets X and Y.
++ * C must become valid. The cpuset check for deadline tasks runs before
++ * the rebuild of the sched domains. The root domain that counts the task
++ * then still spans X alone. The check must count Y as a CPU of that root
++ * domain. The task of B then gets Y.
++ *
++ * cpuset makes no check for room at this write. The task of 10% fits on
++ * Y. After the write, the root domain of Y must count it, and the root
++ * domain of X must not.
++ */
++static int partition_grows_child_valid(void)
++{
++	int go[2] = { -1, -1 }, ack[2] = { -1, -1 }, i, err, ret = KSFT_SKIP;
++	int a = top_cpu(1), b = top_cpu(2);
++	long long bw = bw_of(10 * NSEC_PER_MSEC, PERIOD), base_x, in_x, in_y, out_y;
++	char buf[64], path[PATH_MAX + 32];
++	pid_t pid = -1;
++	cpu_set_t all;
++	char c;
++
++	if (ncpus < 3) {
++		ksft_print_msg("needs 3 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d", a);
++	if (cs_make(cs_b, buf) ||
++	    write_file(cs_b, "cpuset.cpus.partition", "root") ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset") ||
++	    !partition_has(cs_b, "root", 1) || partition_has(cs_b, "invalid", 0))
++		goto out;
++	/* The root domain of X, with no deadline task */
++	base_x = total_bw_of(a);
++	if (base_x < 0) {
++		ksft_print_msg("no total_bw in /sys/kernel/debug/sched/debug\n");
++		goto out;
++	}
++	if (pipe(go) || pipe(ack)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		ret = KSFT_FAIL;
++		goto out;
++	}
++	pid = fork_child("a deadline task in B");
++	if (!pid) {
++		/* Run once in B, so that the task sleeps on a CPU of B. */
++		if (read(go[0], &c, 1) == 1 && write(ack[1], &c, 1) == 1)
++			for (;;)
++				pause();
++		_exit(1);
++	}
++	/*
++	 * Close our copy of ack[1]: read(ack[0]) then ends if the child
++	 * dies before it writes. Keep go[0] open: the write to go[1] would
++	 * raise SIGPIPE if the child is dead.
++	 */
++	close(ack[1]);
++	ack[1] = -1;
++	ret = KSFT_FAIL;
++	if (pid < 0)
++		goto out;
++	CPU_ZERO(&all);
++	for (i = 0; i < CPU_SETSIZE; i++)
++		CPU_SET(i, &all);
++	if (sched_setaffinity(pid, sizeof(all), &all)) {
++		ksft_print_msg("sched_setaffinity: %s\n", strerror(errno));
++		goto out;
++	}
++	c = 'x';
++	if (enter(cs_b, pid) || write(go[1], &c, 1) != 1 || read(ack[0], &c, 1) != 1) {
++		ksft_print_msg("the task never ran in B\n");
++		goto out;
++	}
++	err = set_deadline(pid, 10 * NSEC_PER_MSEC, PERIOD);
++	if (err) {
++		ksft_print_msg("a deadline task refused in B: %s\n", strerror(-err));
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", a);
++	if (cs_make(cs_c, buf))
++		goto out;
++	write_file(cs_c, "cpuset.cpus.partition", "root");
++	if (!partition_has(cs_c, "invalid", 1)) {
++		ksft_print_msg("C took the last CPU of B\n");
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", a, b);
++	err = write_file(cs_b, "cpuset.cpus", buf);
++	if (err) {
++		ksft_print_msg("B cannot get CPUs %s: %s\n", buf, strerror(-err));
++		goto out;
++	}
++	if (!partition_has(cs_c, "root", 1) || partition_has(cs_c, "invalid", 0))
++		goto out;
++	snprintf(path, sizeof(path), "%s/cpuset.cpus.effective", cs_b);
++	if (read_file(path, buf, sizeof(buf)))
++		goto out;
++	buf[strcspn(buf, "\n")] = 0;
++	snprintf(path, sizeof(path), "%d", b);
++	if (strcmp(buf, path)) {
++		ksft_print_msg("B has CPUs %s, not %d\n", buf, b);
++		goto out;
++	}
++	/*
++	 * Measure the root domain of Y with the task, then once the task
++	 * left SCHED_DEADLINE. It sleeps and never ran as a deadline task:
++	 * its bandwidth is released at once.
++	 */
++	in_x = total_bw_of(a);
++	in_y = total_bw_of(b);
++	err = set_other(pid);
++	if (err) {
++		ksft_print_msg("the task cannot leave SCHED_DEADLINE: %s\n", strerror(-err));
++		goto out;
++	}
++	sleep_ns(2 * PERIOD);
++	out_y = total_bw_of(b);
++	if (in_x != base_x) {
++		ksft_print_msg("total_bw of the root domain of X: %lld, %lld expected\n",
++			       in_x, base_x);
++		goto out;
++	}
++	if (in_y - out_y != bw) {
++		ksft_print_msg("the root domain of Y counts %lld of the task, %lld expected\n",
++			       in_y - out_y, bw);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	for (i = 0; i < 2; i++) {
++		if (go[i] >= 0)
++			close(go[i]);
++		if (ack[i] >= 0)
++			close(ack[i]);
++	}
++	sleep_ns(3 * PERIOD);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * Take offline the last CPU of the top cpuset. B is a root partition of
++ * every housekeeping CPU but X, the highest one. A deadline task of 10%
++ * sleeps in B. With X offline, the top cpuset would have no CPU left, so
++ * cpuset would make every partition invalid. B's CPUs would join a new
++ * root domain, with the deadline task. That root domain did not admit it.
++ * The offline must fail with EBUSY, and B must stay valid. Once the task
++ * is gone, the offline must be accepted. The case skips if the top
++ * cpuset keeps other CPUs, such as isolated ones.
++ */
++static int hotplug_top_last_refused(void)
++{
++	int i, n = 0, err, ret = KSFT_SKIP, x = top_cpu(1), x_off = 0;
++	char buf[256], cpus[1024], path[PATH_MAX + 32];
++	int go[2] = { -1, -1 }, ack[2] = { -1, -1 };
++	pid_t pid = -1;
++	cpu_set_t all;
++	char c;
++
++	if (ncpus < 3 || !cpu_hotpluggable(x)) {
++		ksft_print_msg("needs 3 housekeeping CPUs, CPU hotplug\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	for (i = 0; i < ncpus - 1 && n < (int)sizeof(cpus) - 16; i++)
++		n += snprintf(cpus + n, sizeof(cpus) - n, "%s%d", i ? "," : "", online[i]);
++	if (cs_make(cs_b, cpus) ||
++	    write_file(cs_b, "cpuset.cpus.partition", "root") ||
++	    !partition_has(cs_b, "root", 1) || partition_has(cs_b, "invalid", 0))
++		goto out;
++	snprintf(path, sizeof(path), "%s/cpuset.cpus.effective", root);
++	if (read_file(path, buf, sizeof(buf)))
++		goto out;
++	buf[strcspn(buf, "\n")] = 0;
++	snprintf(cpus, sizeof(cpus), "%d", x);
++	if (strcmp(buf, cpus)) {
++		ksft_print_msg("the top cpuset keeps CPUs %s, not only %d\n", buf, x);
++		goto out;
++	}
++	if (pipe(go) || pipe(ack)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		ret = KSFT_FAIL;
++		goto out;
++	}
++	pid = fork_child("a deadline task in B");
++	if (!pid) {
++		/* Run once in B, so that the task sleeps on a CPU of B. */
++		if (read(go[0], &c, 1) == 1 && write(ack[1], &c, 1) == 1)
++			for (;;)
++				pause();
++		_exit(1);
++	}
++	/*
++	 * Close our copy of ack[1]: read(ack[0]) then ends if the child
++	 * dies before it writes. Keep go[0] open: the write to go[1] would
++	 * raise SIGPIPE if the child is dead.
++	 */
++	close(ack[1]);
++	ack[1] = -1;
++	ret = KSFT_FAIL;
++	if (pid < 0)
++		goto out;
++	/* It inherits our affinity: let it have every CPU of B. */
++	CPU_ZERO(&all);
++	for (i = 0; i < CPU_SETSIZE; i++)
++		CPU_SET(i, &all);
++	if (sched_setaffinity(pid, sizeof(all), &all)) {
++		ksft_print_msg("sched_setaffinity: %s\n", strerror(errno));
++		goto out;
++	}
++	if (enter(cs_b, pid))
++		goto out;
++	c = 'x';
++	if (write(go[1], &c, 1) != 1 || read(ack[0], &c, 1) != 1) {
++		ksft_print_msg("the task never ran in B\n");
++		goto out;
++	}
++	err = set_deadline(pid, 10 * NSEC_PER_MSEC, PERIOD);
++	if (err) {
++		ksft_print_msg("a deadline task refused in B: %s\n", strerror(-err));
++		goto out;
++	}
++	err = cpu_online(x, 0);
++	if (err != -EBUSY) {
++		ksft_print_msg("offline of CPU %d: %s, not EBUSY\n", x,
++			       err ? strerror(-err) : "accepted");
++		x_off = !err;
++		goto out;
++	}
++	if (partition_has(cs_b, "invalid", 0)) {
++		ksft_print_msg("B became invalid\n");
++		goto out;
++	}
++	reap(pid);
++	pid = -1;
++	sleep_ns(3 * PERIOD);
++	err = cpu_online(x, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d with the task gone: %s\n", x,
++			       strerror(-err));
++		goto out;
++	}
++	x_off = 1;
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	for (i = 0; i < 2; i++) {
++		if (go[i] >= 0)
++			close(go[i]);
++		if (ack[i] >= 0)
++			close(ack[i]);
++	}
++	if (x_off)
++		cpu_up(x);
++	sleep_ns(3 * PERIOD);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * As in hotplug_child_partition_kept(), a partition root left with no CPU
++ * of its own takes the CPUs of a child partition, if it holds a task. Here
++ * the offline makes invalid a partition that does not hold the CPU. B is
++ * a root partition of X and Y, with no task. D, in B, is a root partition
++ * of X. C, in B, is an isolated partition of Y. C is made after D. So B
++ * keeps no CPU of its own. The steps:
++ * 1. A task that is not a deadline task sleeps in D.
++ * 2. A task in the root cgroup runs on W. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 3. Move it asleep into C. The default root domain counts it.
++ * 4. Take X offline. D would have no CPU left, and become invalid. Its
++ *    task would then count in B, which would take Y from C. C would
++ *    become invalid. Y would leave the default root domain for that of B,
++ *    with the deadline task. That root domain did not admit it.
++ * The offline must fail with EBUSY. C must stay valid, and total_bw must
++ * not change. Once the task is gone, the offline must be accepted, and C
++ * must become invalid.
++ */
++static int hotplug_sibling_partition_refused(void)
++{
++	int fd[2] = { -1, -1 }, err, ret = KSFT_SKIP, x_off = 0;
++	long long def0, hk0, def, hk, bw;
++	char buf[64], cs_d[PATH_MAX];
++	pid_t pid = -1, other = -1;
++
++	cs_d[0] = 0;
++	if (partition_cpus() || cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d,%d", pc_x, pc_y);
++	if (cs_make(cs_b, buf) ||
++	    write_file(cs_b, "cpuset.cpus.partition", "root") ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		goto out;
++	if (snprintf(cs_d, sizeof(cs_d), "%s/d", cs_b) >= (int)sizeof(cs_d)) {
++		cs_d[0] = 0;
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", pc_x);
++	if (cs_make(cs_d, buf) ||
++	    write_file(cs_d, "cpuset.cpus.partition", "root"))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", pc_y);
++	if (cs_make(cs_c, buf) ||
++	    write_file(cs_c, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_d, "root", 1) || partition_has(cs_d, "invalid", 0) ||
++	    !partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0))
++		goto out;
++	other = fork_child("a task in D");
++	if (!other) {
++		for (;;)
++			pause();
++	}
++	if (other < 0 || enter(cs_d, other) || totals_of(pc_y, pc_w, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(pc_w, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("hotplug_sibling_partition_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(pc_y, pc_w, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_c, pid);
++	if (bw <= 0 || def != def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in C: %s\n",
++			       def - def0, bw, strerror(-err));
++		goto out;
++	}
++	if (totals_check("in C", pc_y, pc_w, def0 + bw, hk0))
++		goto out;
++	err = cpu_online(pc_x, 0);
++	if (err != -EBUSY) {
++		ksft_print_msg("offline of CPU %d: %s, not EBUSY\n", pc_x,
++			       err ? strerror(-err) : "accepted");
++		x_off = !err;
++		goto out;
++	}
++	if (partition_has(cs_c, "invalid", 0) ||
++	    totals_check("offline refused", pc_y, pc_w, def0 + bw, hk0))
++		goto out;
++	reap(pid);
++	pid = -1;
++	sleep_ns(3 * PERIOD);
++	err = cpu_online(pc_x, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d with the task gone: %s\n", pc_x,
++			       strerror(-err));
++		goto out;
++	}
++	x_off = 1;
++	/* The offline did make C invalid: the refusal was not too strict. */
++	if (!partition_has(cs_c, "invalid", 1)) {
++		ksft_print_msg("C stays valid with CPU %d offline\n", pc_x);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	reap(other);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	if (x_off)
++		cpu_up(pc_x);
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", pc_y, pc_w, def0, hk0);
++	if (cs_d[0] && wait_for(1000, !rmdir(cs_d) || errno == ENOENT))
++		ksft_print_msg("rmdir %s: %s\n", cs_d, strerror(errno));
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * A CPU of an isolated partition is in the default root domain, like the
++ * CPUs that isolcpus="domain" isolates. X and K are housekeeping CPUs: X
++ * the highest, K the lowest. I is an isolated CPU. Q is an isolated
++ * partition of X. The steps:
++ * 1. A task in the root cgroup runs on K. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 2. Move it asleep into Q. The default root domain counts it.
++ * 3. Take X offline. Q has no CPU left and becomes invalid. The task
++ *    falls back to the CPUs of the root cgroup. The isolated CPUs are
++ *    still in the default root domain.
++ * The offline must be accepted. The default root domain must go on
++ * counting the task, and the housekeeping root domain must not. Woken,
++ * the task must run on an isolated CPU.
++ */
++static int hotplug_isolated_partition_falls_back(void)
++{
++	int fd[2] = { -1, -1 }, err, cpu, i, ret = KSFT_SKIP, x_off = 0;
++	int x = ncpus >= 2 ? top_cpu(1) : -1, k = online[0], ic = nisol ? isol[0] : -1;
++	long long def0, hk0, def, hk, bw, srv;
++	uint64_t runtime, period;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (ic < 0 || x < 0 || !cpu_hotpluggable(x) || !server_found) {
++		ksft_print_msg("needs isolcpus=\"domain\", 2 housekeeping CPUs, CPU hotplug, fair server files\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d", x);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0) ||
++	    totals_of(ic, k, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(k, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("hotplug_isolated_partition_falls_back", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(ic, k, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_q, pid);
++	if (bw <= 0 || def != def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in Q: %s\n",
++			       def - def0, bw, strerror(-err));
++		goto out;
++	}
++	if (totals_check("in Q", ic, k, def0 + bw, hk0))
++		goto out;
++	/* The fair server of X leaves the default root domain with X. */
++	if (server_get(x, "runtime", &runtime) || server_get(x, "period", &period) || !period) {
++		ksft_print_msg("no fair server parameters for CPU %d\n", x);
++		goto out;
++	}
++	srv = (long long)((runtime << 20) / period);	/* as to_ratio() */
++	err = cpu_online(x, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d: %s\n", x, strerror(-err));
++		goto out;
++	}
++	x_off = 1;
++	if (totals_check("X offline", ic, k, def0 + bw - srv, hk0) || fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	for (i = 0; i < nisol && isol[i] != cpu; i++)
++		;
++	if (i == nisol) {
++		ksft_print_msg("woken on CPU %d, not an isolated CPU\n", cpu);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	if (x_off)
++		cpu_up(x);
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", ic, k, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * A dead task runs no more, so it cannot leave its root domain. The CPUs
++ * are those of fallback_case(). B is a cpuset of I1, I2 and H, not a
++ * partition. The steps:
++ * 1. A task in the root cgroup runs on H. Then it allows every CPU and
++ *    becomes a deadline task of 100ms every 1s. It sleeps.
++ * 2. Move it asleep into B. It keeps H. The housekeeping root domain
++ *    counts it.
++ * 3. Wake it. It spins 90ms and exits. The case does not reap it. Its
++ *    0-lag time is about 800ms ahead.
++ * 4. Take H offline. Once H is offline, the dead task would have no CPU
++ *    in the root domain that counts it. That does not matter: it never
++ *    runs again.
++ * The offline must be accepted. The case then reaps the task and brings
++ * H back. Past the 0-lag time, total_bw must be what it was.
++ *
++ * The case depends on time: it skips if the task takes more than 500ms
++ * to show as a zombie.
++ */
++static int hotplug_dead_accepted(void)
++{
++	int fd[2] = { -1, -1 }, err, cpu, ret = KSFT_SKIP, ran = 0;
++	long long def0, hk0, def, hk;
++	uint64_t t;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (fallback_cpus(0) || !cpu_hotpluggable(fb_h)) {
++		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs, hotplug\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d,%d,%d", fb_i1, fb_i2, fb_h);
++	if (cs_make(cs_b, buf) || fallback_totals(&def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(fb_h, 1, 100 * NSEC_PER_MSEC, NSEC_PER_SEC, fd[0]);
++	ran = pid >= 0;
++	if (pid < 0 || child_up("hotplug_dead_accepted", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S'))
++		goto out;
++	err = enter(cs_b, pid);
++	if (err) {
++		ksft_print_msg("a move into B refused: %s\n", strerror(-err));
++		goto out;
++	}
++	if (fallback_totals(&def, &hk))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != fb_h || def != def0 || hk <= hk0) {
++		ksft_print_msg("in B on CPU %d: total_bw %lld, %lld\n", cpu, def, hk);
++		goto out;
++	}
++	if (write(fd[1], "x", 1) != 1) {
++		ksft_print_msg("write to the deadline task: %s\n", strerror(errno));
++		goto out;
++	}
++	t = now_ns();
++	if (wait_for(1000, proc_state_of(pid) == 'Z'))
++		goto out;
++	if (now_ns() - t > 500 * NSEC_PER_MSEC) {
++		ksft_print_msg("the task took over 500ms to exit\n");
++		ret = KSFT_SKIP;
++		goto out;
++	}
++	sleep_ns(10 * NSEC_PER_MSEC);		/* past do_task_dead() */
++	err = cpu_online(fb_h, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d under a dead task: %s\n", fb_h,
++			       strerror(-err));
++		goto out;
++	}
++	reap(pid);
++	pid = -1;
++	cpu_up(fb_h);
++	sleep_ns(NSEC_PER_SEC);			/* past the 0-lag time */
++	ran = 0;
++	ret = totals_check("task gone", fb_i2, fb_h, def0, hk0);
++out:
++	reap(pid);
++	cpu_up(fb_h);
++	/* Let the next case start after the 0-lag time of the task. */
++	if (ran)
++		sleep_ns(NSEC_PER_SEC);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * A cpuset that loses all its CPUs takes them from its parent, through
++ * its own cpuset.cpus. The CPUs are those of fallback_case(). The steps:
++ * 1. B, in the root cgroup, has cpuset.cpus H. C, in B, has cpuset.cpus
++ *    I2. I2 is not in B, so C gets H.
++ * 2. A task in the root cgroup runs on H. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 3. Move it asleep into C. It keeps H.
++ * 4. Q, in the root cgroup, has cpuset.cpus H. Make it a partition root.
++ *    B would then get the CPUs of the root cgroup, and C would get I2
++ *    of them. The task would have no CPU in the root domain that counts
++ *    it.
++ * Q must be an invalid partition root, because of the deadline task. Wake the
++ * task: it must run on H, and the housekeeping root domain must count it.
++ */
++static int partition_takes_fallback_refused(void)
++{
++	int fd[2] = { -1, -1 }, cpu, err, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (fallback_cpus(0)) {
++		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d", fb_h);
++	if (cs_make(cs_b, buf) || write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", fb_i2);
++	if (cs_make(cs_c, buf) || fallback_totals(&def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(fb_h, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("partition_takes_fallback_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || fallback_totals(&def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_c, pid);
++	cpu = task_cpu_of(pid);
++	if (bw <= 0 || def != def0 || err || cpu != fb_h) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in C: %s, on CPU %d\n",
++			       def - def0, bw, strerror(-err), cpu);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", fb_h);
++	if (cs_make(cs_q, buf))
++		goto out;
++	write_file(cs_q, "cpuset.cpus.partition", "root");
++	if (!partition_has(cs_q, "Deadline task", 1) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != fb_h) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, fb_h);
++		goto out;
++	}
++	ret = totals_check("woken", fb_i2, fb_h, def0, hk0 + bw);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", fb_i2, fb_h, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * A mask that grows can still take a task out of its root domain. That
++ * happens if the user affinity of the task holds only the new CPUs.
++ * The CPUs: I1 is isolated by isolcpus="domain", H is the first
++ * housekeeping CPU. The steps:
++ * 1. Q is a partition root of the other housekeeping CPUs. The
++ *    housekeeping root domain of the root cgroup then has H only.
++ * 2. B, in the root cgroup, is a cpuset of H and I1. A task enters B. It
++ *    sets its affinity to I1, and runs there. It is not a deadline task.
++ * 3. Give B the CPU H only. The task gets H: its affinity holds no CPU of
++ *    B. Wake it: it runs on H.
++ * 4. The task becomes a deadline task of 10%. Its mask holds the whole
++ *    housekeeping root domain of the root cgroup, H. That root domain
++ *    counts it. It sleeps.
++ * 5. Give B the CPUs H and I1 again. The task would then get I1 only, its
++ *    affinity, in another root domain.
++ * The write of step 5 must fail with EBUSY. Wake the task: it must run on
++ * H, and the housekeeping root domain must count it.
++ */
++static int mask_grows_refused(void)
++{
++	int h = online[0], i1 = nisol ? isol[0] : -1, fd[2] = { -1, -1 };
++	int i, n = 0, err, cpu, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[4096];
++	pid_t pid = -1;
++
++	if (i1 < 0) {
++		ksft_print_msg("needs CPUs isolated by isolcpus=domain\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	for (i = 1; i < ncpus && n < (int)sizeof(buf); i++)
++		n += snprintf(buf + n, sizeof(buf) - n, "%s%d", i > 1 ? "," : "", online[i]);
++	if (n >= (int)sizeof(buf) || make_partition_cpus(cs_q, buf)) {
++		ksft_print_msg("no partition root Q of CPUs %s\n", buf);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", h, i1);
++	if (cs_make(cs_b, buf) || totals_of(i1, h, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = fork_child("a task with an affinity");
++	if (!pid) {
++		cpu_set_t set;
++		char c;
++
++		CPU_ZERO(&set);
++		CPU_SET(i1, &set);
++		if (enter(cs_b, getpid()) || sched_setaffinity(0, sizeof(set), &set)) {
++			mv_state[1] = -1;
++			_exit(1);
++		}
++		spin_ns(NSEC_PER_MSEC);
++		mv_state[1] = 1;
++		/*
++		 * Wait until B has H only. Run there, and become a deadline
++		 * task.
++		 */
++		if (read(fd[0], &c, 1) != 1)
++			_exit(1);
++		spin_ns(NSEC_PER_MSEC);
++		if (set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD)) {
++			mv_state[0] = -1;
++			_exit(1);
++		}
++		mv_state[0] = 1;
++		while (read(fd[0], &c, 1) == 1)
++			mv_state[1]++;
++		_exit(0);
++	}
++	if (pid < 0 || wait_for(1000, mv_state[1]) || mv_state[1] != 1 ||
++	    wait_for(1000, proc_state_of(pid) == 'S')) {
++		ksft_print_msg("the task cannot take CPU %d\n", i1);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", h);
++	err = write_file(cs_b, "cpuset.cpus", buf);
++	if (err) {
++		ksft_print_msg("B given CPU %d only: %s\n", h, strerror(-err));
++		goto out;
++	}
++	mv_state[1] = 0;
++	if (write(fd[1], "d", 1) != 1 || child_up("mask_grows_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(i1, h, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	cpu = task_cpu_of(pid);
++	if (bw <= 0 || def != def0 || cpu != h) {
++		ksft_print_msg("a deadline task on CPU %d adds %lld, %lld to total_bw\n",
++			       cpu, def - def0, bw);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", h, i1);
++	err = write_file(cs_b, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("B given CPUs %s: %s, not EBUSY\n", buf,
++			       err ? strerror(-err) : "accepted");
++		if (!err && !fallback_wake(fd[1], pid))
++			ksft_print_msg("woken on CPU %d\n", task_cpu_of(pid));
++		goto out;
++	}
++	if (fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != h) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, h);
++		goto out;
++	}
++	ret = totals_check("woken", i1, h, def0, hk0 + bw);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", i1, h, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * One write to cpuset.cpus can make a partition root take CPUs and give
++ * others back. The CPUs: I1 is isolated by isolcpus="domain". H is a
++ * housekeeping CPU. The steps:
++ * 1. Q is an isolated partition root of I1.
++ * 2. B, in the root cgroup, has cpuset.cpus H and I1. Q holds I1, so B
++ *    gets H.
++ * 3. A task in the root cgroup runs on H. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 4. Move it asleep into B. It keeps H.
++ * 5. Write H to the cpuset.cpus of Q. Q would take H and give I1 back. B
++ *    would then get I1 only, in another root domain.
++ * The write of step 5 must fail with EBUSY, and Q must stay a valid
++ * isolated partition root. Wake the task: it must run on H, and the
++ * housekeeping root domain must count it.
++ */
++static int partition_swap_refused(void)
++{
++	int h = online[ncpus - 1], i1 = nisol ? isol[0] : -1, fd[2] = { -1, -1 };
++	int cpu, err, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (i1 < 0) {
++		ksft_print_msg("needs CPUs isolated by isolcpus=domain\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d", i1);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0)) {
++		ksft_print_msg("no isolated partition Q of CPU %d\n", i1);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", h, i1);
++	if (cs_make(cs_b, buf) || totals_of(i1, h, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(h, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("partition_swap_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(i1, h, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_b, pid);
++	cpu = task_cpu_of(pid);
++	if (bw <= 0 || def != def0 || err || cpu != h) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in B: %s, on CPU %d\n",
++			       def - def0, bw, strerror(-err), cpu);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", h);
++	err = write_file(cs_q, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("Q given CPU %d: %s, not EBUSY\n", h,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != h) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, h);
++		goto out;
++	}
++	ret = totals_check("woken", i1, h, def0, hk0 + bw);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", i1, h, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * One write to cpuset.cpus can make a partition root take CPUs and give
++ * others back. The CPUs given back join the root domain of the parent at
++ * the rebuild. A task of the parent partition left with only those CPUs
++ * stays in its root domain. The CPUs: H1 and H2 are two housekeeping
++ * CPUs. The steps:
++ * 1. Q, in the root cgroup, is a partition root of H1. It has a root
++ *    domain of its own.
++ * 2. B, in the root cgroup, has cpuset.cpus H1 and H2. Q holds H1, so B
++ *    gets H2.
++ * 3. A task in the root cgroup runs on H2. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The root domain of the
++ *    root cgroup counts it.
++ * 4. Move it asleep into B. It keeps H2.
++ * 5. Write H2 to the cpuset.cpus of Q. Q takes H2 and gives H1 back. B
++ *    then gets H1, which joins the root domain of the root cgroup.
++ * Q must stay a valid partition root. Wake the task: it must run on H1,
++ * and the root domain of the root cgroup must still count it.
++ */
++static int partition_swap_accepted(void)
++{
++	int h1 = online[ncpus - 1], h2 = online[ncpus - 2], fd[2] = { -1, -1 };
++	int cpu, err, ret = KSFT_SKIP;
++	long long q0, top0, q, top, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (ncpus < 3) {
++		ksft_print_msg("needs 3 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d", h1);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "root") ||
++	    !partition_has(cs_q, "root", 1) || partition_has(cs_q, "invalid", 0)) {
++		ksft_print_msg("no partition Q of CPU %d\n", h1);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", h1, h2);
++	if (cs_make(cs_b, buf) || totals_of(h1, h2, &q0, &top0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(h2, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("partition_swap_accepted", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(h1, h2, &q, &top))
++		goto out;
++	bw = top - top0;
++	/* Asleep, the task keeps its CPU until it wakes up. */
++	err = enter(cs_b, pid);
++	if (bw <= 0 || q != q0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in B: %s\n",
++			       q - q0, bw, strerror(-err));
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", h2);
++	if (write_file(cs_q, "cpuset.cpus", buf) || !partition_has(cs_q, "root", 1) ||
++	    partition_has(cs_q, "invalid", 0) || fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != h1) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, h1);
++		goto out;
++	}
++	/* Q now has H2, and the root cgroup H1. */
++	ret = totals_check("woken", h2, h1, q0, top0 + bw);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", h2, h1, q0, top0);
++	cs_cleanup();
++	return ret;
++}
++
++static pid_t pinned_sleeper(const int *cpus, int n, int fd);
++
++/*
++ * One write to cpuset.cpus can make an isolated partition root take
++ * CPUs and give housekeeping CPUs back to its parent. The rebuild then
++ * takes those out of the default root domain. The CPUs: H is a
++ * housekeeping CPU. The CPUs that isolcpus="domain" isolates are in the
++ * default root domain. The steps:
++ * 1. B, in the root cgroup, has cpuset.cpus H and the isolated CPUs.
++ * 2. A deadline task of 30% is pinned to the isolated CPUs, and sleeps.
++ *    The default root domain counts it. Move it asleep into B.
++ * 3. Q, in the root cgroup, becomes an isolated partition root of H. B
++ *    then gets the isolated CPUs only. The default root domain spans H
++ *    too.
++ * 4. Write the isolated CPUs to the cpuset.cpus of Q. Q would take them
++ *    and give H back. B would then get H only, and so would the task: Q
++ *    would hold every CPU it is pinned to. H leaves the default root
++ *    domain at the rebuild, so the task would change root domain.
++ * The write of step 4 must fail with EBUSY, and Q must stay a valid
++ * partition root. Wake the task: it must run on an isolated CPU.
++ */
++static int partition_gives_back_refused(void)
++{
++	int h = online[ncpus - 1], i1 = nisol ? isol[0] : -1, fd[2] = { -1, -1 };
++	int i, n = 0, cpu, err, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char iso[2048], buf[2100];
++	pid_t pid = -1;
++
++	if (i1 < 0) {
++		ksft_print_msg("needs CPUs isolated by isolcpus=domain\n");
++		return KSFT_SKIP;
++	}
++	for (i = 0; i < nisol && n < (int)sizeof(iso); i++)
++		n += snprintf(iso + n, sizeof(iso) - n, "%s%d", i ? "," : "", isol[i]);
++	if (n >= (int)sizeof(iso) || cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d,%s", h, iso);
++	if (cs_make(cs_b, buf) || totals_of(i1, h, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = pinned_sleeper(isol, nisol, fd[0]);
++	if (pid < 0 || child_up("partition_gives_back_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(i1, h, &def, &hk))
++		goto out;
++	bw = def - def0;
++	err = enter(cs_b, pid);
++	if (bw <= 0 || hk != hk0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in B: %s\n",
++			       bw, hk - hk0, strerror(-err));
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", h);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0)) {
++		ksft_print_msg("no isolated partition Q of CPU %d\n", h);
++		goto out;
++	}
++	err = write_file(cs_q, "cpuset.cpus", iso);
++	if (err != -EBUSY) {
++		ksft_print_msg("Q given CPUs %s: %s, not EBUSY\n", iso,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	for (i = 0; i < nisol && isol[i] != cpu; i++)
++		;
++	if (i == nisol) {
++		ksft_print_msg("woken on CPU %d, not an isolated CPU\n", cpu);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	/* Q holds H until it is gone: remove it before the totals check. */
++	cs_cleanup();
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", i1, h, def0, hk0);
++	return ret;
++}
++
++/*
++ * An isolated partition root can give housekeeping CPUs back to its
++ * parent, and take none. The rebuild then takes them out of the default
++ * root domain. An invalid partition would give all its CPUs back, so the
++ * write must fail. The CPUs: H and H2 are housekeeping CPUs. The CPUs
++ * that isolcpus="domain" isolates are in the default root domain. The
++ * steps:
++ * 1. A deadline task of 30% is pinned to the isolated CPUs, and sleeps.
++ *    The default root domain counts it.
++ * 2. Q, in the root cgroup, becomes an isolated partition root of H and
++ *    H2. The default root domain spans them too. (With @swap, of H only.)
++ * 3. B, in the root cgroup, has cpuset.cpus H. Q holds H, so B gets the
++ *    CPUs of the root cgroup, the isolated ones among them. Move the task
++ *    asleep into B. It keeps the isolated CPUs.
++ * 4. Write H2 to the cpuset.cpus of Q. Q would give H back (and, with
++ *    @swap, take H2). B would then get H only, and so would the task: its
++ *    affinity holds no CPU of B.
++ *    H leaves the default root domain at the rebuild, so the task would
++ *    change root domain.
++ * The write of step 4 must fail with EBUSY, and Q must stay a valid
++ * partition root. Wake the task: it must run on an isolated CPU, and the
++ * default root domain must count it. Return a KSFT_ code.
++ */
++static int gives_back_case(int swap)
++{
++	int h = ncpus >= 3 ? online[ncpus - 1] : -1, h2 = ncpus >= 3 ? online[ncpus - 2] : -1;
++	int i1 = nisol ? isol[0] : -1, fd[2] = { -1, -1 };
++	int i, cpu, err, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (i1 < 0 || h < 0) {
++		ksft_print_msg("needs 3 housekeeping CPUs and CPUs isolated by isolcpus=domain\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	if (totals_of(i1, h, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = pinned_sleeper(isol, nisol, fd[0]);
++	if (pid < 0 || child_up("partition_gives_back_only_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(i1, h, &def, &hk))
++		goto out;
++	bw = def - def0;
++	if (bw <= 0 || hk != hk0) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw\n", bw, hk - hk0);
++		goto out;
++	}
++	if (swap)
++		snprintf(buf, sizeof(buf), "%d", h);
++	else
++		snprintf(buf, sizeof(buf), "%d,%d", h, h2);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0)) {
++		ksft_print_msg("no isolated partition Q of CPUs %s\n", buf);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", h);
++	err = cs_make(cs_b, buf);
++	if (!err)
++		err = enter(cs_b, pid);
++	cpu = task_cpu_of(pid);
++	for (i = 0; i < nisol && isol[i] != cpu; i++)
++		;
++	if (err || i == nisol) {
++		ksft_print_msg("the task in B: %s, on CPU %d\n", strerror(-err), cpu);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", h2);
++	err = write_file(cs_q, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("Q given CPU %d only: %s, not EBUSY\n", h2,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	for (i = 0; i < nisol && isol[i] != cpu; i++)
++		;
++	if (i == nisol) {
++		ksft_print_msg("woken on CPU %d, not an isolated CPU\n", cpu);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	/* Q holds H until it is gone: remove it before the totals check. */
++	cs_cleanup();
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", i1, h, def0, hk0);
++	return ret;
++}
++
++/* Run gives_back_case(): Q only gives H back. */
++static int partition_gives_back_only_refused(void)
++{
++	return gives_back_case(0);
++}
++
++/* Run gives_back_case(): Q takes H2 and gives H back, in one write. */
++static int partition_swap_gives_back_refused(void)
++{
++	return gives_back_case(1);
++}
++
++/*
++ * One write to cpuset.cpus can make a partition root take CPUs and give
++ * others back. A cpuset whose cpuset.cpus lists only the CPUs given back
++ * then gets only those. With isolcpus="domain", those CPUs can be in a
++ * root domain other than the one that counts a task of that cpuset. The
++ * CPUs: H, H2, H3 and H4 are housekeeping CPUs. H4 stays in the root
++ * domain of the root cgroup. The CPUs that isolcpus="domain" isolates are
++ * in the default root domain. The steps:
++ * 1. A deadline task of 30% in the root cgroup is pinned to the
++ *    isolated CPUs. It sleeps. The default root domain counts it.
++ * 2. Q, in the root cgroup, becomes a partition root of H and H2. It has
++ *    a root domain of its own.
++ * 3. B, in the root cgroup, has cpuset.cpus H. Q holds H, so B gets the
++ *    CPUs of the root cgroup, the isolated ones among them. Move the task
++ *    asleep into B. It keeps the isolated CPUs.
++ * 4. Write H2 and H3 to the cpuset.cpus of Q. Q would take H3 and give H
++ *    back. B would then get H only, and so would the task: its affinity
++ *    holds no CPU of B. H joins the root domain of the root cgroup at the
++ *    rebuild, not the default root domain, so the task would change root
++ *    domain.
++ * The write of step 4 must fail with EBUSY, and Q must stay a valid
++ * partition root. Wake the task: it must run on an isolated CPU, and the
++ * default root domain and the root domain of H4 must keep their total_bw.
++ */
++static int partition_root_swap_gives_back_refused(void)
++{
++	int h = ncpus >= 4 ? online[ncpus - 1] : -1, h2 = ncpus >= 4 ? online[ncpus - 2] : -1;
++	int h3 = ncpus >= 4 ? online[ncpus - 3] : -1, h4 = ncpus >= 4 ? online[ncpus - 4] : -1;
++	int i1 = nisol ? isol[0] : -1, fd[2] = { -1, -1 };
++	int i, cpu, err, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (i1 < 0 || h < 0) {
++		ksft_print_msg("needs 4 housekeeping CPUs and CPUs isolated by isolcpus=domain\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	if (totals_of(i1, h4, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = pinned_sleeper(isol, nisol, fd[0]);
++	if (pid < 0 || child_up("partition_root_swap_gives_back_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(i1, h4, &def, &hk))
++		goto out;
++	bw = def - def0;
++	if (bw <= 0 || hk != hk0) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw\n", bw, hk - hk0);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", h, h2);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "root") ||
++	    !partition_has(cs_q, "root", 1) || partition_has(cs_q, "invalid", 0)) {
++		ksft_print_msg("no partition Q of CPUs %s\n", buf);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", h);
++	err = cs_make(cs_b, buf);
++	if (!err)
++		err = enter(cs_b, pid);
++	cpu = task_cpu_of(pid);
++	for (i = 0; i < nisol && isol[i] != cpu; i++)
++		;
++	if (err || i == nisol) {
++		ksft_print_msg("the task in B: %s, on CPU %d\n", strerror(-err), cpu);
++		goto out;
++	}
++	/* Q took the servers of H and H2 out of the root domain of H4. */
++	if (totals_of(i1, h4, &def, &hk))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d,%d", h2, h3);
++	err = write_file(cs_q, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("Q given CPUs %s: %s, not EBUSY\n", buf,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_q, "root", 1) || partition_has(cs_q, "invalid", 0) ||
++	    fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	for (i = 0; i < nisol && isol[i] != cpu; i++)
++		;
++	if (i == nisol) {
++		ksft_print_msg("woken on CPU %d, not an isolated CPU\n", cpu);
++		goto out;
++	}
++	ret = totals_check("woken", i1, h4, def, hk);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	/* Q holds H until it is gone: remove it before the totals check. */
++	cs_cleanup();
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", i1, h4, def0, hk0);
++	return ret;
++}
++
++/* Return the taint flags of the kernel, or -1. */
++static long taint_flags(void)
++{
++	char buf[64];
++
++	if (read_file("/proc/sys/kernel/tainted", buf, sizeof(buf)))
++		return -1;
++	return atol(buf);
++}
++
++#define TAINT_WARN	(1L << 9)
++
++/*
++ * An invalid partition root holds no CPU of its parent. A refusal must
++ * not give any back. The CPUs are those of fallback_case(). B is a cpuset
++ * of I1, I2 and H, not a partition. The steps:
++ * 1. A task in the root cgroup runs on H. Then it allows every CPU and
++ *    becomes a deadline task of 10%. It sleeps. The housekeeping root
++ *    domain counts it.
++ * 2. Move it asleep into B. It keeps H.
++ * 3. Q, in the root cgroup, has cpuset.cpus H and K. Its
++ *    cpuset.cpus.exclusive is H. Make it a partition root. It would take H,
++ *    the only housekeeping CPU of B. Q must be invalid, for the deadline
++ *    task.
++ * 4. Write H to the cpuset.cpus of Q. The same check refuses again.
++ * The kernel must not warn: the taint flag W must stay clear. Q must
++ * still be invalid for the deadline task. The case skips if the flag
++ * was set before.
++ */
++static int partition_refused_no_warn(void)
++{
++	int fd[2] = { -1, -1 }, cpu, err, ret = KSFT_SKIP;
++	long long def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (fallback_cpus(0)) {
++		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (taint_flags() < 0 || (taint_flags() & TAINT_WARN)) {
++		ksft_print_msg("the kernel has warned already\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	snprintf(buf, sizeof(buf), "%d,%d,%d", fb_i1, fb_i2, fb_h);
++	if (cs_make(cs_b, buf) || fallback_totals(&def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(fb_h, 1, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("partition_refused_no_warn", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || fallback_totals(&def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_b, pid);
++	cpu = task_cpu_of(pid);
++	if (bw <= 0 || def != def0 || err || cpu != fb_h) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in B: %s, on CPU %d\n",
++			       def - def0, bw, strerror(-err), cpu);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", fb_h, fb_k);
++	if (cs_make(cs_q, buf))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", fb_h);
++	if (write_file(cs_q, "cpuset.cpus.exclusive", buf)) {
++		ksft_print_msg("Q cannot have CPU %d exclusive\n", fb_h);
++		goto out;
++	}
++	write_file(cs_q, "cpuset.cpus.partition", "root");
++	if (!partition_has(cs_q, "Deadline task", 1))
++		goto out;
++	write_file(cs_q, "cpuset.cpus", buf);
++	if (taint_flags() & TAINT_WARN) {
++		ksft_print_msg("Q given CPU %d: the kernel warned\n", fb_h);
++		goto out;
++	}
++	if (!partition_has(cs_q, "Deadline task", 1) || fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu != fb_h) {
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, fb_h);
++		goto out;
++	}
++	ret = totals_check("woken", fb_i2, fb_h, def0, hk0 + bw);
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", fb_i2, fb_h, def0, hk0);
++	cs_cleanup();
++	return ret;
++}
++
++/*
++ * A rebuild must count a task where its cpuset lets it run. The kernel
++ * records, with the bandwidth of a task, a CPU of the root domain that
++ * counts it. A partition root can take that CPU later. CPUs A, B and D
++ * are the three highest housekeeping CPUs. CPU C is the lowest one. Q is
++ * a partition root of the other housekeeping CPUs, CPU C among them. The
++ * steps:
++ * 1. Take CPU D offline. The housekeeping root domain then has CPUs A
++ *    and B only.
++ * 2. A task in the root cgroup sets its affinity to CPUs A and B. It
++ *    becomes a deadline task of 10% and sleeps. Bring CPU D back online.
++ *    The task keeps its affinity.
++ * 3. Take CPUs A and B offline. No CPU of the task's mask is active. Its
++ *    cpuset gives it CPU D, so the rebuild counts it on CPU D. CPU D is
++ *    recorded.
++ * 4. Make Q a member. Then make it a partition root of CPU D and of its
++ *    other CPUs but CPU C. The root cgroup gets CPU C back, so the cpuset
++ *    of the task now gives it CPU C. Its mask is still CPUs A and B.
++ * Q must not count the task. The root domain of CPU C must count it. Wake
++ * the task: it must run on CPU C, and total_bw must not change.
++ *
++ * The references of total_bw are taken once the task is gone, with the
++ * CPUs as in step 4.
++ */
++static int rebuild_record_taken(void)
++{
++	int a = top_cpu(3), b = top_cpu(2), c = online[0], d = top_cpu(1);
++	int fd[2] = { -1, -1 }, i, n, err, cpu, ret = KSFT_SKIP;
++	long long q, h, q0, h0, bw;
++	char buf[4096];
++	pid_t pid = -1;
++
++	if (ncpus < 4 || !cpu_hotpluggable(a) || !cpu_hotpluggable(b) ||
++	    !cpu_hotpluggable(d)) {
++		ksft_print_msg("needs 4 CPUs, 3 of them hotpluggable\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	/* Q has every housekeeping CPU but A, B and D. */
++	for (i = n = 0; i < ncpus - 3 && n < (int)sizeof(buf); i++)
++		n += snprintf(buf + n, sizeof(buf) - n, "%s%d", n ? "," : "",
++			      online[i]);
++	if (n >= (int)sizeof(buf)) {
++		ksft_print_msg("too many CPUs for the list of Q\n");
++		goto out;
++	}
++	if (make_partition_cpus(cs_q, buf)) {
++		ksft_print_msg("Q cannot be a partition root of CPUs %s\n", buf);
++		goto out;
++	}
++	ret = KSFT_FAIL;
++	err = cpu_online(d, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d: %s\n", d, strerror(-err));
++		goto out;
++	}
++	bw = total_bw_of(a);
++	if (bw == -1) {
++		ksft_print_msg("no total_bw in /sys/kernel/debug/sched/debug\n");
++		ret = KSFT_SKIP;
++		goto out;
++	}
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = fork_child("a deadline task");
++	if (!pid) {
++		cpu_set_t set;
++		char ch;
++
++		CPU_ZERO(&set);
++		CPU_SET(a, &set);
++		CPU_SET(b, &set);
++		if (sched_setaffinity(0, sizeof(set), &set) ||
++		    set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD)) {
++			mv_state[0] = -1;
++			_exit(1);
++		}
++		mv_state[0] = 1;
++		while (read(fd[0], &ch, 1) == 1)
++			mv_state[1]++;
++		_exit(0);
++	}
++	if (pid < 0 || child_up("rebuild_record_taken", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S'))
++		goto out;
++	bw = total_bw_of(a) - bw;
++	if (bw <= 0) {
++		ksft_print_msg("the deadline task adds %lld to total_bw\n", bw);
++		goto out;
++	}
++	err = cpu_online(d, 1);
++	if (!err)
++		err = cpu_online(a, 0);
++	if (!err)
++		err = cpu_online(b, 0);
++	if (err) {
++		ksft_print_msg("hotplug of CPUs %d, %d, %d: %s\n", d, a, b,
++			       strerror(-err));
++		goto out;
++	}
++	/*
++	 * Q gets D and every CPU it had but C. Make Q a member first. One
++	 * write of cpuset.cpus to the partition root would make it invalid:
++	 * D is the last CPU of the root cgroup, which has tasks. cpuset
++	 * refuses that in validate_partition(), which does not count C, the
++	 * CPU that Q gives back in the same write.
++	 */
++	for (i = 1, n = 0; i < ncpus - 3 && n < (int)sizeof(buf); i++)
++		n += snprintf(buf + n, sizeof(buf) - n, "%d,", online[i]);
++	if (n < (int)sizeof(buf))
++		n += snprintf(buf + n, sizeof(buf) - n, "%d", d);
++	if (n >= (int)sizeof(buf)) {
++		ksft_print_msg("too many CPUs for the list of Q\n");
++		ret = KSFT_SKIP;
++		goto out;
++	}
++	err = write_file(cs_q, "cpuset.cpus.partition", "member");
++	if (err || make_partition_cpus(cs_q, buf)) {
++		ksft_print_msg("Q cannot be a partition root of CPUs %s\n", buf);
++		partition_has(cs_q, "root\n", 1);
++		goto out;
++	}
++	q = total_bw_of(d);
++	h = total_bw_of(c);
++	if (fallback_wake(fd[1], pid))
++		goto out;
++	/* Go on after a failure: the totals tell more. */
++	cpu = task_cpu_of(pid);
++	if (cpu != c)
++		ksft_print_msg("woken on CPU %d, not %d\n", cpu, c);
++	else if (!totals_check("woken", d, c, q, h))
++		ret = KSFT_PASS;
++	reap(pid);
++	pid = -1;
++	sleep_ns(3 * PERIOD);
++	if (totals_of(d, c, &q0, &h0)) {
++		ret = KSFT_FAIL;
++		goto out;
++	}
++	if (q != q0 || h != h0 + bw) {
++		ksft_print_msg("Q counts %lld of %lld, the root cgroup %lld\n",
++			       q - q0, bw, h - h0);
++		ret = KSFT_FAIL;
++	}
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	cpu_up(a);
++	cpu_up(b);
++	cpu_up(d);
++	cs_cleanup();
++	return ret;
++}
++
+ /* sched_setaffinity() against rebuilds of the root domains, with no P */
+ 
+ #define SR_RACERS	3
+@@ -8318,9 +11214,913 @@ static const struct p_case {
+ 
+ #define N_P_CASES	((int)ARRAY_SIZE(p_cases))
+ 
++/*
++ * A fair task asleep on a CPU that goes offline is still on that CPU. In
++ * the root cgroup, its mask still holds that CPU. sched_setattr() must admit
++ * the task in the root domain of an active CPU of its mask. The steps:
++ * 1. A task in the root cgroup runs on hp_cpu and sleeps. The case then
++ *    allows it every CPU.
++ * 2. Take hp_cpu offline.
++ * 3. Make the task a deadline task of 10ms every 100ms.
++ * The change must be accepted. The offline CPU is in the default root
++ * domain. Without isolcpus=domain, that root domain has no active CPU,
++ * and would refuse the task with EBUSY.
++ */
++static int hotplug_asleep_setattr(void)
++{
++	int fd[2], err, ret = KSFT_FAIL, off = 0;
++	cpu_set_t all;
++	pid_t pid;
++
++	if (hp_cpu < 0)
++		return KSFT_SKIP;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	pid = fork_child("a task asleep on a CPU going offline");
++	if (!pid) {
++		cpu_set_t one;
++		char c;
++
++		CPU_ZERO(&one);
++		CPU_SET(hp_cpu, &one);
++		if (sched_setaffinity(0, sizeof(one), &one))
++			_exit(1);
++		spin_ns(NSEC_PER_MSEC);
++		if (read(fd[0], &c, 1) != 1)
++			_exit(1);
++		_exit(0);
++	}
++	if (pid < 0)
++		goto out;
++	if (wait_for(1000, proc_state_of(pid) == 'S' && task_cpu_of(pid) == hp_cpu)) {
++		ksft_print_msg("the task is not asleep on CPU %d\n", hp_cpu);
++		goto out;
++	}
++	/*
++	 * Allow the task every CPU of this process only now. The task
++	 * sleeps, so the change does not move it. If the task changed its
++	 * own affinity before it slept, it could move to another CPU.
++	 */
++	if (sched_getaffinity(0, sizeof(all), &all) ||
++	    sched_setaffinity(pid, sizeof(all), &all)) {
++		ksft_print_msg("sched_setaffinity: %s\n", strerror(errno));
++		goto out;
++	}
++	err = cpu_online(hp_cpu, 0);
++	if (err) {
++		ksft_print_msg("offline of CPU %d: %s\n", hp_cpu, strerror(-err));
++		goto out;
++	}
++	off = 1;
++	err = set_deadline(pid, 10 * NSEC_PER_MSEC, PERIOD);
++	if (err) {
++		ksft_print_msg("sched_setattr() of the task asleep on offline CPU %d: %s\n",
++			       hp_cpu, strerror(-err));
++		goto out;
++	}
++	ret = KSFT_PASS;
++	if (set_other(pid))
++		ksft_print_msg("the task cannot leave SCHED_DEADLINE\n");
++out:
++	reap(pid);
++	close(fd[0]);
++	close(fd[1]);
++	if (off)
++		cpu_up(hp_cpu);
++	return ret;
++}
++
++/* The child cpusets that a cascade case made, the deepest last. */
++static char cc_sub[4][PATH_MAX];
++static int cc_n;
++
++/*
++ * Make the child cpuset @name of @parent, with cpuset.cpus @cpus, and make
++ * it a partition of type @prs. Return its path, or NULL.
++ */
++static const char *cc_make(const char *parent, const char *name, const char *cpus,
++			   const char *prs)
++{
++	char *cg = cc_sub[cc_n];
++
++	if (cc_n >= 4 ||
++	    snprintf(cg, PATH_MAX, "%s/%s", parent, name) >= PATH_MAX)
++		return NULL;
++	cc_n++;
++	if (cs_make(cg, cpus))
++		return NULL;
++	if (write_file(cg, "cpuset.cpus.partition", prs) ||
++	    !partition_has(cg, prs, 1) || partition_has(cg, "invalid", 0))
++		return NULL;
++	return cg;
++}
++
++/* Remove the child cpusets of a cascade case, the deepest first. */
++static void cc_cleanup(void)
++{
++	while (cc_n > 0)
++		remove_partition(cc_sub[--cc_n]);
++}
++
++/*
++ * Start a deadline task of 10% in the root cgroup on W, asleep, and move
++ * it into @cg. Return its pid, or -1.
++ */
++static pid_t cc_dl_task(const char *cg, int fd)
++{
++	pid_t pid;
++	int err;
++
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(pc_w, 1, 10 * NSEC_PER_MSEC, PERIOD, fd);
++	if (pid < 0 || child_up("a cascade case", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S'))
++		return pid < 0 ? -1 : (reap(pid), -1);
++	err = enter(cg, pid);
++	if (err) {
++		ksft_print_msg("a move into %s refused: %s\n", cg, strerror(-err));
++		reap(pid);
++		return -1;
++	}
++	return pid;
++}
++
++/*
++ * Start a task that is not a deadline task, asleep in @cg. Return its pid,
++ * or -1.
++ */
++static pid_t cc_fair_task(const char *cg)
++{
++	pid_t pid = fork_child("a task that is not a deadline task");
++
++	if (!pid) {
++		for (;;)
++			pause();
++	}
++	if (pid > 0 && enter(cg, pid)) {
++		reap(pid);
++		return -1;
++	}
++	return pid;
++}
++
++enum { CC_FIRST, CC_NESTED, CC_ISOLATED };
++
++/*
++ * Run a cascade case of @kind: the offline of X makes a partition
++ * invalid, and cpuset then takes the CPUs of another partition. Each
++ * cpuset is drawn under its parent, with its partition type, its CPUs
++ * and its tasks. "DL" is a deadline task, and "fair" a task that is not
++ * one. B has no task. G is made before its siblings.
++ *
++ *   CC_FIRST                      CC_NESTED
++ *   B: root, X Y Z                B: root, X Y Z
++ *     +-- G: root, X; fair          +-- G: root, X
++ *     +-- S1: isolated, Y; DL       |     +-- GC: root, X; fair
++ *     +-- S2: isolated, Z           +-- S: isolated, Y Z; DL
++ *
++ *   CC_ISOLATED
++ *   B: root, X Y
++ *     +-- G: isolated, X; DL, fair
++ *     +-- S2: isolated, Y
++ *
++ * The offline of X leaves the partition that holds X with tasks and no
++ * CPU: G, or GC with CC_NESTED. cpuset makes that partition invalid. Its
++ * tasks then count in its parent. What the hotplug walk then does
++ * depends on the order of the children:
++ * - CC_FIRST: B now holds the task of G and has no CPU. It takes Y from
++ *   S1, the first child after G. The deadline task of S1 would leave the
++ *   default root domain.
++ * - CC_NESTED: GC becomes invalid. G is visited before it, so G stays
++ *   valid, with tasks and no CPU. The next hotplug event makes G
++ *   invalid, then S: the deadline task of S would leave the default
++ *   root domain.
++ * - CC_ISOLATED: B takes Y from S2. The deadline task of G would leave
++ *   the default root domain.
++ * The offline must fail with EBUSY.
++ */
++static int cascade_case(int kind)
++{
++	const char *g, *s = NULL, *s2 = NULL, *gc = NULL;
++	int fd[2] = { -1, -1 }, err, ret = KSFT_SKIP, x_off = 0;
++	pid_t dl = -1, fair = -1;
++	char buf[64];
++
++	cc_n = 0;
++	if (partition_cpus() || cs_setup())
++		return KSFT_SKIP;
++	if (kind == CC_ISOLATED)
++		snprintf(buf, sizeof(buf), "%d,%d", pc_x, pc_y);
++	else
++		snprintf(buf, sizeof(buf), "%d,%d,%d", pc_x, pc_y, pc_z);
++	if (cs_make(cs_b, buf) ||
++	    write_file(cs_b, "cpuset.cpus.partition", "root") ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		goto out;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		ret = KSFT_FAIL;
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", pc_x);
++	g = cc_make(cs_b, "g", buf, kind == CC_ISOLATED ? "isolated" : "root");
++	if (!g)
++		goto out;
++	if (kind == CC_NESTED) {
++		if (write_file(g, "cgroup.subtree_control", "+cpuset"))
++			goto out;
++		gc = cc_make(g, "gc", buf, "root");
++		snprintf(buf, sizeof(buf), "%d,%d", pc_y, pc_z);
++		s = gc ? cc_make(cs_b, "s", buf, "isolated") : NULL;
++	} else {
++		snprintf(buf, sizeof(buf), "%d", pc_y);
++		s = cc_make(cs_b, kind == CC_FIRST ? "s1" : "s2", buf, "isolated");
++		if (s && kind == CC_FIRST) {
++			snprintf(buf, sizeof(buf), "%d", pc_z);
++			s2 = cc_make(cs_b, "s2", buf, "isolated");
++		}
++	}
++	if (!s || (kind == CC_FIRST && !s2))
++		goto out;
++	ret = KSFT_FAIL;
++	fair = cc_fair_task(kind == CC_NESTED ? gc : g);
++	dl = fair < 0 ? -1 : cc_dl_task(kind == CC_ISOLATED ? g : s, fd[0]);
++	if (dl < 0)
++		goto out;
++	err = cpu_online(pc_x, 0);
++	if (err != -EBUSY) {
++		ksft_print_msg("offline of CPU %d: %s, not EBUSY\n", pc_x,
++			       err ? strerror(-err) : "accepted");
++		x_off = !err;
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(dl);
++	reap(fair);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	if (x_off)
++		cpu_up(pc_x);
++	sleep_ns(3 * PERIOD);
++	cc_cleanup();
++	cs_cleanup();
++	return ret;
++}
++
++/* The CC_FIRST kind of cascade_case() */
++static int hotplug_first_sibling_refused(void)
++{
++	return cascade_case(CC_FIRST);
++}
++
++/* The CC_NESTED kind of cascade_case() */
++static int hotplug_nested_partition_refused(void)
++{
++	return cascade_case(CC_NESTED);
++}
++
++/* The CC_ISOLATED kind of cascade_case() */
++static int hotplug_isolated_child_refused(void)
++{
++	return cascade_case(CC_ISOLATED);
++}
++
++/* Return 1 if @cpu is a CPU that isolcpus="domain" isolates, else 0. */
++static int is_isol(int cpu)
++{
++	int i;
++
++	for (i = 0; i < nisol; i++) {
++		if (isol[i] == cpu)
++			return 1;
++	}
++	return 0;
++}
++
++/*
++ * Wake @pid, and check the CPU it runs on. With @want_isol, it must be an
++ * isolated CPU. Else, with @want not -1, it must be @want. Else it must
++ * be a housekeeping CPU. Return -1 if it did not wake, or runs on another
++ * CPU. Else return 0.
++ */
++static int woken_on(int fd, pid_t pid, int want_isol, int want)
++{
++	int cpu;
++
++	if (fallback_wake(fd, pid))
++		return -1;
++	cpu = task_cpu_of(pid);
++	if (cpu < 0 || (want_isol ? !is_isol(cpu) : want >= 0 ? cpu != want : is_isol(cpu))) {
++		ksft_print_msg("woken on CPU %d\n", cpu);
++		return -1;
++	}
++	return 0;
++}
++
++/*
++ * A partition root that only gives CPUs back to its parent can move a
++ * deadline task of a sibling cpuset to another root domain. X and Y are
++ * housekeeping CPUs. The steps:
++ * 1. Q, in the root cgroup, becomes a partition root of X and Y.
++ * 2. B, in the root cgroup, has cpuset.cpus X. Q holds X, so B gets the
++ *    CPUs of the root cgroup.
++ * 3. A deadline task in the root cgroup is pinned to the isolated CPUs,
++ *    and sleeps. The default root domain counts it. Move it asleep into
++ *    B. It keeps its CPUs.
++ * 4. Write Y to the cpuset.cpus of Q. Q would give X back. B would then
++ *    get X only, and so would the task: its affinity does not hold X.
++ *    The task would leave the default root domain.
++ * The write of step 4 must fail with EBUSY, and Q must stay a valid
++ * partition root. Wake the task: it must run on an isolated CPU.
++ */
++static int partition_shrink_moves_refused(void)
++{
++	int x = ncpus >= 3 ? top_cpu(1) : -1, y = ncpus >= 3 ? top_cpu(2) : -1;
++	int k = online[0], i1 = nisol ? isol[0] : -1, fd[2] = { -1, -1 };
++	int err, ret = KSFT_SKIP;
++	long long def00, hk00, def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (i1 < 0 || x < 0) {
++		ksft_print_msg("needs isolcpus=\"domain\" and 3 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	/* Before the cpusets: their CPUs come back when they are removed. */
++	if (totals_of(i1, k, &def00, &hk00)) {
++		cs_cleanup();
++		return KSFT_SKIP;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", x, y);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "root") ||
++	    !partition_has(cs_q, "root", 1) || partition_has(cs_q, "invalid", 0))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", x);
++	if (cs_make(cs_b, buf) || totals_of(i1, k, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = pinned_sleeper(isol, nisol, fd[0]);
++	if (pid < 0 || child_up("partition_shrink_moves_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(i1, k, &def, &hk))
++		goto out;
++	bw = def - def0;
++	err = enter(cs_b, pid);
++	if (bw <= 0 || hk != hk0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in B: %s\n",
++			       bw, hk - hk0, strerror(-err));
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%d", y);
++	err = write_file(cs_q, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("Q given CPU %d: %s, not EBUSY\n", y,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_q, "root", 1) || partition_has(cs_q, "invalid", 0) ||
++	    totals_check("refused", i1, k, def0 + bw, hk0) ||
++	    woken_on(fd[1], pid, 1, -1))
++		goto out;
++	ret = KSFT_PASS;
 +out:
 +	reap(pid);
 +	if (fd[0] >= 0) {
@@ -2312,824 +3571,588 @@ index 662907c6d155..be4a0b7193a9 100644
 +		close(fd[1]);
 +	}
 +	cs_cleanup();
-+	cpu_up(hp_cpu);
-+	return ret;
-+}
-+
-+/* sched_setaffinity() against rebuilds of the root domains, with no P */
-+
-+#define SR_RACERS	3
-+/* hp_cpu goes offline and online for this long */
-+#define SR_NS		(4 * NSEC_PER_SEC)
-+
-+/*
-+ * The state that sr_racer() shares with the case:
-+ * - pid: the deadline task.
-+ * - all: its affinity.
-+ * - must, nmust: the CPUs of its root domain that stay online.
-+ * - nbits: the masks use only CPUs below it.
-+ * - stop: set to end the threads.
-+ * - calls: the calls made.
-+ * - accepts: the masks accepted.
-+ * - dropped: the CPU missing from the first accepted mask.
-+ * - other: the calls that failed with an error other than EBUSY or
-+ *   EINVAL. err: the first such error.
-+ */
-+static struct {
-+	pid_t pid;
-+	cpu_set_t all;
-+	int *must, nmust, nbits;
-+	atomic_int stop;
-+	atomic_long calls, accepts, other;
-+	atomic_int dropped, err;
-+} sr;
-+
-+/*
-+ * Give sr.pid random masks, each without one CPU of sr.must, until
-+ * sr.stop is set. Put the affinity back after a mask is accepted.
-+ */
-+static void *sr_racer(void *arg)
-+{
-+	unsigned int seed = MIX_SEED + (uintptr_t)arg;
-+	int cpu, drop, i;
-+	cpu_set_t m;
-+
-+	while (!sr.stop) {
-+		CPU_ZERO(&m);
-+		for (cpu = 0; cpu < sr.nbits; cpu++) {
-+			if (rand_r(&seed) & 1)
-+				CPU_SET(cpu, &m);
-+		}
-+		drop = sr.must[rand_r(&seed) % sr.nmust];
-+		CPU_CLR(drop, &m);
-+		sr.calls++;
-+		if (!sched_setaffinity(sr.pid, sizeof(m), &m)) {
-+			if (!sr.accepts++)
-+				sr.dropped = drop;
-+			for (i = 0; i < 1000; i++) {
-+				if (!sched_setaffinity(sr.pid, sizeof(sr.all), &sr.all))
-+					break;
-+				sleep_ns(NSEC_PER_MSEC);
-+			}
-+		} else if (errno != EBUSY && errno != EINVAL) {
-+			if (!sr.other++)
-+				sr.err = errno;
-+		}
-+	}
-+	return arg;
-+}
-+
-+/*
-+ * A deadline task of 2ms every 100ms runs 20us every 5ms, with the
-+ * affinity of the housekeeping CPUs. Three threads give it random masks.
-+ * Each mask misses a CPU of its root domain that stays online. So each
-+ * call must fail with EBUSY, or with EINVAL if the mask has no usable
-+ * CPU. Meanwhile, hp_cpu goes offline and online for 4s. Each offline and
-+ * each online rebuilds the root domains, which changes their spans one
-+ * CPU at a time. Fail if a mask is accepted, or if a call fails with
-+ * another error. Once the task is gone, the free bandwidth must be what
-+ * it was.
-+ */
-+static int setaffinity_vs_rebuild(void)
-+{
-+	const char *name = "setaffinity_vs_rebuild";
-+	int base, i, nmust = 0, err = 0, ret = KSFT_PASS;
-+	pthread_t t[SR_RACERS];
-+	long steps = 0;
-+	uint64_t end;
-+	pid_t pid;
-+
-+	if (ncpus < 3) {
-+		ksft_print_msg("%s: needs 3 housekeeping CPUs\n", name);
-+		return KSFT_SKIP;
-+	}
-+	base = probe(NULL);
-+	if (base < 0)
-+		return KSFT_FAIL;
-+	if (!base) {
-+		ksft_print_msg("%s: no room for a deadline task\n", name);
-+		return KSFT_SKIP;
-+	}
-+	sr.must = calloc(ncpus, sizeof(*sr.must));
-+	if (!sr.must)
-+		return KSFT_FAIL;
-+	CPU_ZERO(&sr.all);
-+	sr.nbits = 0;
-+	for (i = 0; i < ncpus; i++) {
-+		CPU_SET(online[i], &sr.all);
-+		if (online[i] != hp_cpu)
-+			sr.must[nmust++] = online[i];
-+		if (online[i] >= sr.nbits)
-+			sr.nbits = online[i] + 1;
-+	}
-+	for (i = 0; i < nisol; i++) {
-+		if (isol[i] >= sr.nbits)
-+			sr.nbits = isol[i] + 1;
-+	}
-+	sr.nmust = nmust;
-+	pid = fork_child(name);
-+	if (!pid) {
-+		for (;;) {
-+			spin_ns(20 * NSEC_PER_USEC);
-+			sleep_ns(5 * NSEC_PER_MSEC);
-+		}
-+	}
-+	if (pid < 0) {
-+		free(sr.must);
-+		return KSFT_FAIL;
-+	}
-+	err = set_deadline(pid, 2 * NSEC_PER_MSEC, PERIOD);
-+	if (err) {
-+		ksft_print_msg("%s: sched_setattr: %s\n", name, strerror(-err));
-+		reap(pid);
-+		free(sr.must);
-+		return KSFT_FAIL;
-+	}
-+	sr.pid = pid;
-+	sr.stop = 0;
-+	sr.calls = 0;
-+	sr.accepts = 0;
-+	sr.other = 0;
-+	for (i = 0; i < SR_RACERS; i++) {
-+		if (pthread_create(&t[i], NULL, sr_racer, (void *)(uintptr_t)i)) {
-+			ksft_print_msg("%s: pthread_create failed\n", name);
-+			ret = KSFT_FAIL;
-+			break;
-+		}
-+	}
-+	end = now_ns() + SR_NS;
-+	while (ret == KSFT_PASS && now_ns() < end) {
-+		err = cpu_online(hp_cpu, 0);
-+		if (!err) {
-+			steps++;
-+			err = cpu_online(hp_cpu, 1);
-+		}
-+		if (err) {
-+			ksft_print_msg("%s: CPU %d offline or online failed: %s\n",
-+				       name, hp_cpu, strerror(-err));
-+			ret = KSFT_FAIL;
-+			break;
-+		}
-+		steps++;
-+	}
-+	sr.stop = 1;
-+	while (i > 0)
-+		join(t[--i]);
-+	cpu_up(hp_cpu);
-+	if (sr.accepts) {
-+		ksft_print_msg("%s: %ld of %ld masks accepted in %ld hotplug steps\n",
-+			       name, (long)sr.accepts, (long)sr.calls, steps);
-+		ksft_print_msg("%s: the first accepted mask misses CPU %d\n",
-+			       name, (int)sr.dropped);
-+		ret = KSFT_FAIL;
-+	}
-+	if (sr.other) {
-+		ksft_print_msg("%s: %ld calls failed with an error other than EBUSY or EINVAL, the first: %s\n",
-+			       name, (long)sr.other, strerror(sr.err));
-+		ret = KSFT_FAIL;
-+	}
-+	if (set_other(pid))
-+		ksft_print_msg("%s: the task stays a deadline task\n", name);
-+	reap(pid);
-+	free(sr.must);
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS && admits(base, "after the task is gone"))
-+		ret = KSFT_FAIL;
-+	return ret;
-+}
-+
-+/* Moves between two root domains, from the main process, with P */
-+
-+/*
-+ * Fork a deadline task of 30ms every 100ms, pinned to the @n CPUs of
-+ * @cpus. It runs 1ms, then sleeps. If @fd is not -1, each byte read from
-+ * @fd wakes it up, and it counts the wakeups in mv_state[1]. It sets
-+ * mv_state[0] as mover() does. Return its pid, or -1.
-+ */
-+static pid_t pinned_sleeper(const int *cpus, int n, int fd)
-+{
-+	pid_t pid = fork_child("a pinned deadline task");
-+
-+	if (!pid) {
-+		cpu_set_t set;
-+		char c;
-+		int i;
-+
-+		CPU_ZERO(&set);
-+		for (i = 0; i < n; i++)
-+			CPU_SET(cpus[i], &set);
-+		if (sched_setaffinity(0, sizeof(set), &set) ||
-+		    set_deadline(0, 30 * NSEC_PER_MSEC, PERIOD)) {
-+			mv_state[0] = -1;
-+			_exit(1);
-+		}
-+		spin_ns(NSEC_PER_MSEC);
-+		mv_state[0] = 1;
-+		while (fd >= 0 && read(fd, &c, 1) == 1)
-+			mv_state[1]++;
-+		for (;;)
-+			pause();
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * Read total_bw of three root domains into @bw: the root domain of the
-+ * isolated CPUs, the housekeeping root domain, and P. Return 0, or -1.
-+ */
-+static int split_totals(long long bw[3])
-+{
-+	bw[0] = total_bw_of(isol[0]);
-+	bw[1] = total_bw_of(online[0]);
-+	bw[2] = total_bw_of(top_cpu(1));
-+	if (bw[0] == -1 || bw[1] == -1 || bw[2] == -1) {
-+		ksft_print_msg("no total_bw in /sys/kernel/debug/sched/debug\n");
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+/*
-+ * Return KSFT_PASS if total_bw is now @want, else KSFT_FAIL. The message
-+ * gives total_bw of the root domain of the isolated CPUs, then of the
-+ * housekeeping root domain, then of P.
-+ */
-+static int split_check(const char *what, const long long want[3])
-+{
-+	long long bw[3];
-+
-+	if (split_totals(bw))
-+		return KSFT_FAIL;
-+	if (bw[0] == want[0] && bw[1] == want[1] && bw[2] == want[2])
-+		return KSFT_PASS;
-+	ksft_print_msg("%s: total_bw %lld, %lld, %lld, not %lld, %lld, %lld\n",
-+		       what, bw[0], bw[1], bw[2], want[0], want[1], want[2]);
-+	return KSFT_FAIL;
-+}
-+
-+/*
-+ * Read total_bw into @base, for the cases below. Return 0, or nonzero if
-+ * the case must skip. It needs CPUs isolated by isolcpus="domain".
-+ */
-+static int split_skip(long long base[3])
-+{
-+	if (!nisol) {
-+		ksft_print_msg("needs CPUs isolated by isolcpus=domain\n");
-+		return 1;
-+	}
-+	return split_totals(base);
-+}
-+
-+/*
-+ * The root cpuset holds the CPUs that isolcpus="domain" isolates, so it
-+ * spans two root domains. The affinity of a task can keep it in either.
-+ * A move into the root cpuset must reserve the bandwidth of the task in
-+ * the root domain that the task gets.
-+ *
-+ * Run twice, with a deadline sleeper of 30% pinned to the isolated CPUs,
-+ * then with another one pinned to the housekeeping CPUs except P's. Move
-+ * the sleeper into P and back to the root cgroup, then kill it. Once it
-+ * is gone, total_bw of the three root domains must be what it was.
-+ */
-+static int move_isolated(void)
-+{
-+	long long base[3];
-+	int round, err;
-+	pid_t pid;
-+
-+	if (split_skip(base))
-+		return KSFT_SKIP;
-+	for (round = 0; round < 2; round++) {
-+		const char *what = round ? "pinned to the other CPUs" :
-+				   "pinned to the isolated CPUs";
-+
-+		mv_state[0] = 0;
-+		pid = round ? pinned_sleeper(online, ncpus - 1, -1) :
-+			      pinned_sleeper(isol, nisol, -1);
-+		if (pid < 0 || child_up(what, 0)) {
-+			reap(pid);
-+			return KSFT_FAIL;
-+		}
-+		err = enter(cg_p, pid);
-+		if (!err)
-+			err = enter(root, pid);
-+		reap(pid);
-+		if (err) {
-+			ksft_print_msg("%s: a move refused: %s\n", what, strerror(-err));
-+			return KSFT_FAIL;
-+		}
-+		sleep_ns(3 * PERIOD);
-+		if (split_check(what, base))
-+			return KSFT_FAIL;
-+	}
-+	return KSFT_PASS;
-+}
-+
-+/*
-+ * Fork a process pinned to the isolated CPUs. Its threads become deadline
-+ * tasks of 10ms every 100ms, as in probe(), until one is refused. Then it
-+ * sets mv_state[1] to 1, or to -1 on an error. The threads sleep until the
-+ * process is killed.
-+ */
-+static pid_t fill_isolated(void)
-+{
-+	pid_t pid = fork_child("the tasks that fill the isolated CPUs");
-+
-+	if (!pid) {
-+		int i, max = 16 * nisol + 16;
-+		struct probe_slot *s = calloc(max, sizeof(*s));
-+		pthread_attr_t a;
-+		cpu_set_t set;
-+
-+		CPU_ZERO(&set);
-+		for (i = 0; i < nisol; i++)
-+			CPU_SET(isol[i], &set);
-+		if (!s || sched_setaffinity(0, sizeof(set), &set) ||
-+		    sem_init(&probe_done, 0, 0) || pipe(probe_hold) ||
-+		    pthread_attr_init(&a) || pthread_attr_setstacksize(&a, THREAD_STACK)) {
-+			mv_state[1] = -1;
-+			_exit(1);
-+		}
-+		for (i = 0; i < max; i++) {
-+			if (pthread_create(&s[i].t, &a, probe_thread, &s[i]) ||
-+			    sem_wait_for(&probe_done, 10000)) {
-+				mv_state[1] = -1;
-+				_exit(1);
-+			}
-+			if (s[i].err)
-+				break;
-+		}
-+		mv_state[1] = i < max && s[i].err == -EBUSY ? 1 : -1;
-+		for (;;)
-+			pause();
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * Move a deadline sleeper pinned to the isolated CPUs into P. Fill the
-+ * isolated CPUs with deadline tasks of 10%, until one is refused. Moving
-+ * the sleeper back must then be refused with EBUSY.
-+ */
-+static int move_isolated_refused(void)
-+{
-+	pid_t pid, fill = -1;
-+	long long base[3];
-+	int err, ret = KSFT_FAIL;
-+
-+	if (split_skip(base))
-+		return KSFT_SKIP;
-+	mv_state[0] = 0;
-+	pid = pinned_sleeper(isol, nisol, -1);
-+	if (pid < 0 || child_up("a sleeper pinned to the isolated CPUs", 0))
-+		goto out;
-+	err = enter(cg_p, pid);
-+	if (err) {
-+		ksft_print_msg("a move into P refused: %s\n", strerror(-err));
-+		goto out;
-+	}
-+	mv_state[1] = 0;
-+	fill = fill_isolated();
-+	if (fill < 0 || wait_for(10000, mv_state[1]) || mv_state[1] != 1) {
-+		ksft_print_msg("the isolated CPUs cannot be filled\n");
-+		goto out;
-+	}
-+	err = enter(root, pid);
-+	if (err == -EBUSY) {
-+		ret = KSFT_PASS;
-+	} else {
-+		ksft_print_msg("a move back to the full isolated CPUs: %s, not EBUSY\n",
-+			       err ? strerror(-err) : "accepted");
-+	}
-+out:
-+	reap(fill);
-+	reap(pid);
 +	sleep_ns(3 * PERIOD);
 +	if (ret == KSFT_PASS)
-+		ret = split_check("the isolated CPUs filled", base);
++		ret = totals_check("task gone", i1, k, def00, hk00);
 +	return ret;
 +}
 +
 +/*
-+ * A deadline sleeper is pinned to the isolated CPUs. The case allows it
-+ * all CPUs, then moves it into P and back, without waking it. So it stays
-+ * on an isolated CPU, which its mask holds again. The root domain of the
-+ * isolated CPUs must still count its bandwidth. Then wake it: it must run
-+ * on an isolated CPU, and that root domain must still count it.
++ * The mirror of partition_shrink_moves_refused(). I1 and I2 are isolated
++ * CPUs. The steps:
++ * 1. Q, in the root cgroup, becomes an isolated partition root of I1
++ *    and I2.
++ * 2. B, in the root cgroup, has cpuset.cpus I2. Q holds I2, so B gets
++ *    the CPUs of the root cgroup.
++ * 3. A deadline task in the root cgroup allows the housekeeping CPUs, and
++ *    sleeps. The housekeeping root domain counts it. Move it asleep into
++ *    B. It keeps its CPUs.
++ * 4. Write I1 to the cpuset.cpus of Q. Q would give I2 back. B would then
++ *    get I2 only, and so would the task: its affinity does not hold I2.
++ *    The task would move to the default root domain.
++ * The write of step 4 must fail with EBUSY, and Q must stay a valid
++ * partition root. Wake the task: it must run on a housekeeping CPU.
 + */
-+static int move_isolated_asleep(void)
++static int partition_shrink_isolated_moves_refused(void)
 +{
-+	long long base[3], want[3];
-+	int fd[2], err, cpu, i, ret = KSFT_FAIL;
-+	cpu_set_t set;
-+	pid_t pid;
++	int i1 = nisol >= 2 ? isol[0] : -1, i2 = nisol >= 2 ? isol[1] : -1;
++	int k = online[0], fd[2] = { -1, -1 }, err, ret = KSFT_SKIP;
++	long long def00, hk00, def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
 +
-+	if (split_skip(base))
++	if (i1 < 0) {
++		ksft_print_msg("needs 2 CPUs isolated by isolcpus=\"domain\"\n");
 +		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	/* Before the cpusets: their CPUs come back when they are removed. */
++	if (totals_of(i1, k, &def00, &hk00)) {
++		cs_cleanup();
++		return KSFT_SKIP;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", i1, i2);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", i2);
++	if (cs_make(cs_b, buf) || totals_of(i1, k, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
 +	if (pipe(fd)) {
 +		ksft_print_msg("pipe: %s\n", strerror(errno));
-+		return KSFT_FAIL;
++		goto out;
 +	}
 +	mv_state[0] = 0;
 +	mv_state[1] = 0;
-+	pid = pinned_sleeper(isol, nisol, fd[0]);
-+	if (pid < 0 || child_up("a sleeper pinned to the isolated CPUs", 0) ||
-+	    wait_for(1000, proc_state_of(pid) == 'S') || split_totals(want))
++	pid = task_from(k, 0, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("partition_shrink_isolated_moves_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(i1, k, &def, &hk))
 +		goto out;
-+	CPU_ZERO(&set);
-+	for (i = 0; i < CPU_SETSIZE; i++)
-+		CPU_SET(i, &set);
-+	err = sched_setaffinity(pid, sizeof(set), &set) ? -errno : 0;
-+	if (!err)
-+		err = enter(cg_p, pid);
-+	if (!err)
-+		err = enter(root, pid);
-+	if (err) {
-+		ksft_print_msg("the affinity of all CPUs, or a move: %s\n", strerror(-err));
++	bw = hk - hk0;
++	err = enter(cs_b, pid);
++	if (bw <= 0 || def != def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in B: %s\n",
++			       def - def0, bw, strerror(-err));
 +		goto out;
 +	}
-+	for (i = 0; i < 2; i++) {
-+		const char *what = i ? "woken" : "moved back asleep";
++	snprintf(buf, sizeof(buf), "%d", i1);
++	err = write_file(cs_q, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("Q given CPU %d: %s, not EBUSY\n", i1,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0) ||
++	    totals_check("refused", i1, k, def0, hk0 + bw) ||
++	    woken_on(fd[1], pid, 0, -1))
++		goto out;
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	cs_cleanup();
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", i1, k, def00, hk00);
++	return ret;
++}
 +
-+		cpu = task_cpu_of(pid);
-+		if (!in_cpu_list(isolated, cpu)) {
-+			ksft_print_msg("%s on CPU %d, not an isolated one\n", what, cpu);
-+			goto out;
++/*
++ * A write to cpuset.cpus can make a partition root invalid. It then
++ * gives all its CPUs back to its parent, and its tasks get the CPUs of
++ * the parent. X is the highest housekeeping CPU. The steps:
++ * 1. Q, in the root cgroup, becomes an isolated partition root of X.
++ * 2. A deadline task in the root cgroup allows the housekeeping CPUs, and
++ *    sleeps. The housekeeping root domain counts it. Move it asleep into
++ *    Q. The default root domain counts it.
++ * 3. Write every online CPU to the cpuset.cpus of Q. The root cgroup
++ *    would have no CPU left for its tasks, so Q would become invalid. The
++ *    task would get the CPUs of the root cgroup, and leave the default
++ *    root domain.
++ * The write of step 3 must fail with EBUSY, and Q must stay a valid
++ * partition root. Wake the task: it must run on X.
++ */
++static int partition_invalidate_refused(void)
++{
++	int x = ncpus >= 2 ? top_cpu(1) : -1, k = online[0], fd[2] = { -1, -1 };
++	int i, n = 0, err, ret = KSFT_SKIP;
++	long long def00, hk00, def0, hk0, def, hk, bw;
++	char buf[2048];
++	pid_t pid = -1;
++
++	if (x < 0) {
++		ksft_print_msg("needs 2 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	/* Before the cpusets: their CPUs come back when they are removed. */
++	if (totals_of(x, k, &def00, &hk00)) {
++		cs_cleanup();
++		return KSFT_SKIP;
++	}
++	snprintf(buf, sizeof(buf), "%d", x);
++	if (cs_make(cs_q, buf) || write_file(cs_q, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0) ||
++	    totals_of(x, k, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(k, 0, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("partition_invalidate_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(x, k, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_q, pid);
++	if (bw <= 0 || def != def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in Q: %s\n",
++			       def - def0, bw, strerror(-err));
++		goto out;
++	}
++	if (totals_check("in Q", x, k, def0 + bw, hk0))
++		goto out;
++	/*
++	 * Take the isolated CPUs too. With isolcpus="domain", the root
++	 * cgroup would otherwise keep them, and Q would stay valid.
++	 */
++	for (i = 0; i < ncpus && n < (int)sizeof(buf); i++)
++		n += snprintf(buf + n, sizeof(buf) - n, "%s%d", i ? "," : "", online[i]);
++	for (i = 0; i < nisol && n < (int)sizeof(buf); i++)
++		n += snprintf(buf + n, sizeof(buf) - n, ",%d", isol[i]);
++	if (n >= (int)sizeof(buf)) {
++		ksft_print_msg("too many CPUs for the list of Q\n");
++		ret = KSFT_SKIP;
++		goto out;
++	}
++	err = write_file(cs_q, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("Q given CPUs %s: %s, not EBUSY\n", buf,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_q, "isolated", 1) || partition_has(cs_q, "invalid", 0) ||
++	    totals_check("refused", x, k, def0 + bw, hk0) ||
++	    woken_on(fd[1], pid, 0, x))
++		goto out;
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	cs_cleanup();
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", x, k, def00, hk00);
++	return ret;
++}
++
++/*
++ * A write to the cpuset.cpus of a partition root can take away all the
++ * CPUs of a child partition. The child becomes invalid, and its tasks get
++ * the CPUs of the parent. X and Y are housekeeping CPUs. The steps:
++ * 1. B, in the root cgroup, becomes a partition root of X and Y. C, in
++ *    B, becomes an isolated partition root of X.
++ * 2. A deadline task in the root cgroup allows the housekeeping CPUs, and
++ *    sleeps. The housekeeping root domain counts it. Move it asleep into
++ *    C. The default root domain counts it.
++ * 3. Write Y to the cpuset.cpus of B. C would have no CPU left. It would
++ *    become invalid, and the task would get Y, in the root domain of B.
++ * The write of step 3 must fail with EBUSY, and C must stay a valid
++ * partition root. Wake the task: it must run on X.
++ */
++static int partition_child_invalidate_refused(void)
++{
++	int x = ncpus >= 3 ? top_cpu(1) : -1, y = ncpus >= 3 ? top_cpu(2) : -1;
++	int k = online[0], fd[2] = { -1, -1 }, err, ret = KSFT_SKIP;
++	long long def00, hk00, def0, hk0, def, hk, bw;
++	char buf[64];
++	pid_t pid = -1;
++
++	if (x < 0) {
++		ksft_print_msg("needs 3 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	/* Before the cpusets: their CPUs come back when they are removed. */
++	if (totals_of(x, k, &def00, &hk00)) {
++		cs_cleanup();
++		return KSFT_SKIP;
++	}
++	snprintf(buf, sizeof(buf), "%d,%d", x, y);
++	if (cs_make(cs_b, buf) || write_file(cs_b, "cpuset.cpus.partition", "root") ||
++	    !partition_has(cs_b, "root", 1) || partition_has(cs_b, "invalid", 0) ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", x);
++	if (cs_make(cs_c, buf) || write_file(cs_c, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0) ||
++	    totals_of(x, k, &def0, &hk0))
++		goto out;
++	ret = KSFT_FAIL;
++	if (pipe(fd)) {
++		ksft_print_msg("pipe: %s\n", strerror(errno));
++		goto out;
++	}
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	pid = task_from(k, 0, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (pid < 0 || child_up("partition_child_invalidate_refused", 0) ||
++	    wait_for(1000, proc_state_of(pid) == 'S') || totals_of(x, k, &def, &hk))
++		goto out;
++	bw = hk - hk0;
++	err = enter(cs_c, pid);
++	if (bw <= 0 || def != def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in C: %s\n",
++			       def - def0, bw, strerror(-err));
++		goto out;
++	}
++	if (totals_check("in C", x, k, def0 + bw, hk0))
++		goto out;
++	snprintf(buf, sizeof(buf), "%d", y);
++	err = write_file(cs_b, "cpuset.cpus", buf);
++	if (err != -EBUSY) {
++		ksft_print_msg("B given CPU %d: %s, not EBUSY\n", y,
++			       err ? strerror(-err) : "accepted");
++		goto out;
++	}
++	if (!partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0) ||
++	    totals_check("refused", x, k, def0 + bw, hk0) ||
++	    woken_on(fd[1], pid, 0, x))
++		goto out;
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	cs_cleanup();
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", x, k, def00, hk00);
++	return ret;
++}
++
++/* Fork a SCHED_OTHER task that sleeps until killed. Return its pid, or -1. */
++static pid_t plain_sleeper(void)
++{
++	pid_t pid = fork_child("a sleeping task");
++
++	if (!pid) {
++		for (;;)
++			pause();
++	}
++	return pid;
++}
++
++/*
++ * Make B a partition root of the CPUs @b_cpus. Its exclusive CPUs are
++ * @b_x. If @other is a task, make C a threaded cgroup in B, and move
++ * @other into B. cgroup v2 allows tasks in B only if its children are
++ * threaded. Then make C an isolated partition root of the exclusive CPUs
++ * @c_x. Start a deadline task on CPU @k, and move it asleep into C. With
++ * @other, the task goes through B: a thread enters a threaded cgroup only
++ * from the same threaded domain. Store the task in *@pid, the pipe that
++ * wakes it in @fd, and its bandwidth in *@bw. Store in *@def0 and *@hk0
++ * the total_bw of the root domains of @d and @k before the task. Return
++ * 0, or -1. The caller must still reap *@pid and close @fd.
++ */
++static int child_part_setup(const char *what, const char *b_cpus, const char *b_x,
++			    const char *c_x, pid_t other, int d, int k, int *fd,
++			    pid_t *pid, long long *def0, long long *hk0, long long *bw)
++{
++	long long def, hk;
++	char buf[32];
++	int err;
++
++	if (cs_make(cs_b, b_cpus) || write_file(cs_b, "cpuset.cpus.exclusive", b_x) ||
++	    write_file(cs_b, "cpuset.cpus.partition", "root") ||
++	    !partition_has(cs_b, "root", 1) || partition_has(cs_b, "invalid", 0) ||
++	    write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
++		return -1;
++	if (mkdir(cs_c, 0755) ||
++	    (other > 0 && (write_file(cs_c, "cgroup.type", "threaded") ||
++			   enter(cs_b, other))) ||
++	    cs_make(cs_c, c_x) || write_file(cs_c, "cpuset.cpus.exclusive", c_x) ||
++	    write_file(cs_c, "cpuset.cpus.partition", "isolated") ||
++	    !partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0) ||
++	    totals_of(d, k, def0, hk0) || pipe(fd))
++		return -1;
++	mv_state[0] = 0;
++	mv_state[1] = 0;
++	*pid = task_from(k, 0, 10 * NSEC_PER_MSEC, PERIOD, fd[0]);
++	if (*pid < 0 || child_up(what, 0) ||
++	    wait_for(1000, proc_state_of(*pid) == 'S') || totals_of(d, k, &def, &hk))
++		return -1;
++	*bw = hk - *hk0;
++	if (other > 0) {
++		snprintf(buf, sizeof(buf), "%d", *pid);
++		err = enter(cs_b, *pid);
++		if (!err)
++			err = write_file(cs_c, "cgroup.threads", buf);
++	} else {
++		err = enter(cs_c, *pid);
++	}
++	if (*bw <= 0 || def != *def0 || err) {
++		ksft_print_msg("a deadline task adds %lld, %lld to total_bw, in C: %s\n",
++			       def - *def0, *bw, strerror(-err));
++		return -1;
++	}
++	return totals_check("in C", d, k, *def0 + *bw, *hk0) == KSFT_PASS ? 0 : -1;
++}
++
++/*
++ * A write to the cpuset.cpus.exclusive of a partition root can make a
++ * child partition invalid while the child keeps CPUs. This happens when
++ * the parent has tasks and would have no CPU left for them. X, Y and Z are
++ * housekeeping CPUs. The steps:
++ * 1. B, in the root cgroup, has the CPUs X, Y and Z. Its exclusive CPUs
++ *    are X and Y. It becomes a partition root.
++ * 2. C, in B, is a threaded cgroup: cgroup v2 allows tasks in B only
++ *    then. Move a sleeping SCHED_OTHER task into B. Then C gets the
++ *    exclusive CPUs Y and Z. It becomes an isolated partition root of Y,
++ *    the only one of them that B holds.
++ * 3. A deadline task in the root cgroup sleeps. Move it asleep into B,
++ *    then into C. The default root domain counts it.
++ * 4. Write Y,Z to the cpuset.cpus.exclusive of B. B would give X back to the
++ *    root cgroup. C would take Y and Z, and leave none to the task of B.
++ *    C would become invalid, and the deadline task would get Y and Z, in
++ *    the root domain of B.
++ * The write of step 4 must fail with EBUSY, and C must stay a valid
++ * partition root. Wake the task: it must run on Y.
++ */
++static int partition_child_nocpu_refused(void)
++{
++	int x = ncpus >= 4 ? top_cpu(1) : -1, y = ncpus >= 4 ? top_cpu(2) : -1;
++	int z = ncpus >= 4 ? top_cpu(3) : -1, k = online[0], fd[2] = { -1, -1 };
++	long long def00, hk00, def0, hk0, bw;
++	int err, ret = KSFT_SKIP;
++	char b_cpus[64], b_x[64], c_x[64];
++	pid_t pid = -1, other = -1;
++
++	if (x < 0) {
++		ksft_print_msg("needs 4 housekeeping CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	if (totals_of(y, k, &def00, &hk00)) {
++		cs_cleanup();
++		return KSFT_SKIP;
++	}
++	snprintf(b_cpus, sizeof(b_cpus), "%d,%d,%d", x, y, z);
++	snprintf(b_x, sizeof(b_x), "%d,%d", x, y);
++	snprintf(c_x, sizeof(c_x), "%d,%d", y, z);
++	ret = KSFT_FAIL;
++	other = plain_sleeper();
++	if (other < 0 ||
++	    child_part_setup("partition_child_nocpu_refused", b_cpus, b_x, c_x,
++			     other, y, k, fd, &pid, &def0, &hk0, &bw))
++		goto out;
++	err = write_file(cs_b, "cpuset.cpus.exclusive", c_x);
++	if (err != -EBUSY) {
++		ksft_print_msg("B given exclusive CPUs %s: %s, not EBUSY\n", c_x,
++			       err ? strerror(-err) : "accepted");
++		partition_has(cs_c, "isolated", 1);
++		totals_check("after", y, k, def0 + bw, hk0);
++		goto out;
++	}
++	if (!partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0) ||
++	    totals_check("refused", y, k, def0 + bw, hk0) ||
++	    woken_on(fd[1], pid, 0, y))
++		goto out;
++	ret = KSFT_PASS;
++out:
++	reap(pid);
++	reap(other);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	cs_cleanup();
++	sleep_ns(3 * PERIOD);
++	if (ret == KSFT_PASS)
++		ret = totals_check("task gone", y, k, def00, hk00);
++	return ret;
++}
++
++/*
++ * With nohz_full, an isolated partition must leave a CPU active that is
++ * neither nohz_full nor isolated. A write to the cpuset.cpus.exclusive of
++ * its parent can make it invalid for that reason, while it keeps CPUs.
++ * H1 to Hn are the CPUs that are not nohz_full, n >= 3. The steps:
++ * 1. B, in the root cgroup, has the CPUs H1 to Hn. Its exclusive CPUs are
++ *    H2 to Hn. It becomes a partition root.
++ * 2. C, in B, has the exclusive CPUs H1 to Hn. It becomes an isolated
++ *    partition root of H2 to Hn, the ones that B holds. H1 stays in the
++ *    root cgroup, and is not isolated.
++ * 3. A deadline task in the root cgroup starts on H1 and sleeps. Move it
++ *    asleep into C. The default root domain counts it.
++ * 4. Write H1 to Hn to the cpuset.cpus.exclusive of B. C would take them
++ *    all. No CPU would be left that is neither nohz_full nor isolated, so
++ *    C would become invalid. The deadline task would get H1 to Hn, in the
++ *    root domain of B.
++ * The write of step 4 must fail with EBUSY, and C must stay a valid
++ * partition root. Wake the task: it must run on one of H2 to Hn.
++ */
++static int partition_child_hk_refused(void)
++{
++	char nohz[4096], b_x[4096], h_all[4096];
++	int nf = 0, n = 0, h1 = -1, h2 = -1, fd[2] = { -1, -1 }, i, cpu, err;
++	int lx = 0, lh = 0, ret = KSFT_SKIP;
++	long long def00, hk00, def0, hk0, bw;
++	pid_t pid = -1;
++
++	if (read_file("/sys/devices/system/cpu/nohz_full", nohz, sizeof(nohz)) ||
++	    nohz[0] == '\n' || !nohz[0] || strstr(nohz, "null")) {
++		ksft_print_msg("needs nohz_full\n");
++		return KSFT_SKIP;
++	}
++	for (i = 0; i < ncpus; i++) {
++		if (in_cpu_list(nohz, online[i])) {
++			nf++;
++			continue;
 +		}
-+		if (split_check(what, want))
-+			goto out;
-+		if (!i && fallback_wake(fd[1], pid))
-+			goto out;
++		if (h1 < 0)
++			h1 = online[i];
++		else if (h2 < 0)
++			h2 = online[i];
++		if (lh < (int)sizeof(h_all))
++			lh += snprintf(h_all + lh, sizeof(h_all) - lh, "%s%d",
++				       n ? "," : "", online[i]);
++		if (n++ && lx < (int)sizeof(b_x))
++			lx += snprintf(b_x + lx, sizeof(b_x) - lx, "%s%d",
++				       lx ? "," : "", online[i]);
++	}
++	if (lh >= (int)sizeof(h_all) || lx >= (int)sizeof(b_x)) {
++		ksft_print_msg("too many CPUs for the lists of B and C\n");
++		return KSFT_SKIP;
++	}
++	if (!nf || n < 3) {
++		ksft_print_msg("needs a nohz_full CPU and 3 other CPUs\n");
++		return KSFT_SKIP;
++	}
++	if (cs_setup())
++		return KSFT_SKIP;
++	if (totals_of(h2, h1, &def00, &hk00)) {
++		cs_cleanup();
++		return KSFT_SKIP;
++	}
++	ret = KSFT_FAIL;
++	if (child_part_setup("partition_child_hk_refused", h_all, b_x, h_all,
++			     -1, h2, h1, fd, &pid, &def0, &hk0, &bw))
++		goto out;
++	err = write_file(cs_b, "cpuset.cpus.exclusive", h_all);
++	if (err != -EBUSY) {
++		ksft_print_msg("B given exclusive CPUs %s: %s, not EBUSY\n", h_all,
++			       err ? strerror(-err) : "accepted");
++		partition_has(cs_c, "isolated", 1);
++		totals_check("after", h2, h1, def0 + bw, hk0);
++		goto out;
++	}
++	if (!partition_has(cs_c, "isolated", 1) || partition_has(cs_c, "invalid", 0) ||
++	    totals_check("refused", h2, h1, def0 + bw, hk0) || fallback_wake(fd[1], pid))
++		goto out;
++	cpu = task_cpu_of(pid);
++	if (cpu == h1 || !in_cpu_list(b_x, cpu)) {
++		ksft_print_msg("woken on CPU %d, not in %s\n", cpu, b_x);
++		goto out;
 +	}
 +	ret = KSFT_PASS;
 +out:
 +	reap(pid);
-+	close(fd[0]);
-+	close(fd[1]);
++	if (fd[0] >= 0) {
++		close(fd[0]);
++		close(fd[1]);
++	}
++	cs_cleanup();
 +	sleep_ns(3 * PERIOD);
 +	if (ret == KSFT_PASS)
-+		ret = split_check("task gone", base);
++		ret = totals_check("task gone", h2, h1, def00, hk00);
 +	return ret;
 +}
 +
-+/* The CPUs of move_spanning(): two root domains, an isolated CPU first */
-+static cpu_set_t span_set;
-+
-+/*
-+ * Fork a task that pins itself to the isolated CPUs, becomes a deadline
-+ * task of 30ms every 100ms, then takes the CPUs of span_set. If @fd is
-+ * -1, it spins and counts in mv_state[1]. Else it sleeps, each byte read
-+ * from @fd wakes it up, and it counts the wakeups there. It sets
-+ * mv_state[0] as mover() does. Return its pid, or -1.
-+ */
-+static pid_t spanning_task(int fd)
-+{
-+	pid_t pid = fork_child("a deadline task on two root domains");
-+
-+	if (!pid) {
-+		cpu_set_t set;
-+		char c;
-+		int i;
-+
-+		CPU_ZERO(&set);
-+		for (i = 0; i < nisol; i++)
-+			CPU_SET(isol[i], &set);
-+		if (sched_setaffinity(0, sizeof(set), &set) ||
-+		    set_deadline(0, 30 * NSEC_PER_MSEC, PERIOD) ||
-+		    sched_setaffinity(0, sizeof(span_set), &span_set)) {
-+			mv_state[0] = -1;
-+			_exit(1);
-+		}
-+		mv_state[0] = 1;
-+		while (fd < 0)
-+			mv_state[1]++;
-+		while (read(fd, &c, 1) == 1)
-+			mv_state[1]++;
-+		for (;;)
-+			pause();
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * A task becomes a deadline task on the isolated CPUs, where it is
-+ * counted. Then it takes a wider affinity: the isolated CPUs, and the
-+ * housekeeping CPUs above the first isolated one except P's. In the root
-+ * cpuset, its CPUs span two root domains. The lowest of these CPUs is
-+ * isolated.
-+ * The case moves it into P, where it runs, and back to the root cgroup.
-+ * The task must then run on a housekeeping CPU, and the housekeeping root
-+ * domain must count its bandwidth. The root domain of the isolated CPUs
-+ * must count it no more. Run twice: with a running task, then with a
-+ * sleeper woken in P and again after the move back.
-+ *
-+ * When a move takes a task off its CPU, the kernel reserves its
-+ * bandwidth on a CPU of the new mask, a housekeeping one first. Here the
-+ * lowest CPU of the mask is isolated. So a move that takes the first CPU
-+ * of the mask would reserve in the wrong root domain.
-+ */
-+static int move_spanning(void)
-+{
-+	int fd[2] = { -1, -1 }, round, cpu, err, i, n = 0, ret = KSFT_PASS;
-+	long long base[3], want[3];
-+	pid_t pid;
-+
-+	if (split_skip(base))
-+		return KSFT_SKIP;
-+	CPU_ZERO(&span_set);
-+	for (i = 0; i < nisol; i++)
-+		CPU_SET(isol[i], &span_set);
-+	for (i = 0; i < ncpus - 1; i++) {
-+		if (online[i] > isol[0]) {
-+			CPU_SET(online[i], &span_set);
-+			n++;
-+		}
-+	}
-+	if (!n) {
-+		ksft_print_msg("needs a CPU above the first isolated one, besides P\n");
-+		return KSFT_SKIP;
-+	}
-+	for (round = 0; round < 2 && ret == KSFT_PASS; round++) {
-+		const char *what = round ? "a sleeper" : "a running task";
-+
-+		ret = KSFT_FAIL;
-+		if (round && pipe(fd)) {
-+			ksft_print_msg("pipe: %s\n", strerror(errno));
-+			break;
-+		}
-+		mv_state[0] = 0;
-+		mv_state[1] = 0;
-+		pid = spanning_task(fd[0]);
-+		if (pid < 0 || child_up(what, 0) || split_totals(want))
-+			goto next;
-+		/*
-+		 * Moved back, its bandwidth goes to the housekeeping root
-+		 * domain, not to the root domain of the isolated CPUs.
-+		 */
-+		want[1] += want[0] - base[0];
-+		want[0] = base[0];
-+		err = enter(cg_p, pid);
-+		if (err) {
-+			ksft_print_msg("%s: a move into P refused: %s\n", what, strerror(-err));
-+			goto next;
-+		}
-+		if ((round && fallback_wake(fd[1], pid)) ||
-+		    wait_for(1000, task_cpu_of(pid) == top_cpu(1))) {
-+			ksft_print_msg("%s: not on P's CPU\n", what);
-+			goto next;
-+		}
-+		err = enter(root, pid);
-+		if (err) {
-+			ksft_print_msg("%s: the move back refused: %s\n", what, strerror(-err));
-+			goto next;
-+		}
-+		if (round ? fallback_wake(fd[1], pid) :
-+			    wait_for(1000, task_cpu_of(pid) != top_cpu(1)))
-+			goto next;
-+		sleep_ns(PERIOD);
-+		cpu = task_cpu_of(pid);
-+		if (in_cpu_list(isolated, cpu)) {
-+			ksft_print_msg("%s: moved back to isolated CPU %d\n", what, cpu);
-+			goto next;
-+		}
-+		ret = split_check(what, want);
-+next:
-+		reap(pid);
-+		if (round) {
-+			close(fd[0]);
-+			close(fd[1]);
-+		}
-+		sleep_ns(3 * PERIOD);
-+		if (ret == KSFT_PASS)
-+			ret = split_check("task gone", base);
-+	}
-+	return ret;
-+}
-+
-+/*
-+ * A deadline task moved asleep into another cpuset still sleeps on a CPU
-+ * of the root domain it left. The root domain it moved to counts its
-+ * bandwidth. sched_setaffinity() must check a new mask against the root
-+ * domain that counts the task, not the one it sleeps in.
-+ *
-+ * H is a cpuset. It holds the housekeeping CPUs except P's. The steps:
-+ * 1. Pin a fair task to the isolated CPUs.
-+ * 2. Move it into H. Its affinity has no CPU of H, so it gets all the
-+ *    CPUs of H.
-+ * 3. Make it a deadline task there, and let it sleep.
-+ * 4. Move it asleep into the root cgroup. Its affinity gives it the
-+ *    isolated CPUs again, and their root domain counts it.
-+ * 5. Set its affinity to the CPUs of H. That would take it out of the
-+ *    root domain that counts it, so it must fail with EBUSY.
-+ *
-+ * If the change is accepted, wake the task and report where it runs.
-+ */
-+static int affinity_moved_asleep(void)
-+{
-+	char cg_h[PATH_MAX], cpus[4096], what[64];
-+	int fd[2], i, n = 0, cpu, err, made = 0, ret = KSFT_SKIP;
-+	long long base[3], want[3], bw;
-+	cpu_set_t set;
-+	pid_t pid = -1;
-+
-+	if (split_skip(base))
-+		return KSFT_SKIP;
-+	if (pipe(fd)) {
-+		ksft_print_msg("pipe: %s\n", strerror(errno));
-+		return KSFT_FAIL;
-+	}
-+	/*
-+	 * H holds the housekeeping CPUs except P's. A task there can become
-+	 * a deadline task: its mask holds its whole root domain.
-+	 */
-+	CPU_ZERO(&set);
-+	for (i = 0; i < ncpus - 1 && n < (int)sizeof(cpus); i++) {
-+		n += snprintf(cpus + n, sizeof(cpus) - n, "%s%d", i ? "," : "", online[i]);
-+		CPU_SET(online[i], &set);
-+	}
-+	if (snprintf(cg_h, sizeof(cg_h), "%s/deadline_bw_h", root) >= (int)sizeof(cg_h))
-+		goto out;
-+	if (mkdir(cg_h, 0755) && errno != EEXIST) {
-+		ksft_print_msg("mkdir %s: %s\n", cg_h, strerror(errno));
-+		goto out;
-+	}
-+	made = 1;
-+	if (n >= (int)sizeof(cpus) || write_file(cg_h, "cpuset.cpus", cpus)) {
-+		ksft_print_msg("cpuset H cannot be made\n");
-+		goto out;
-+	}
-+	ret = KSFT_FAIL;
-+	mv_state[0] = 0;
-+	mv_state[1] = 0;
-+	pid = fork_child("a task moved asleep");
-+	if (!pid) {
-+		cpu_set_t iso;
-+		char c;
-+
-+		CPU_ZERO(&iso);
-+		for (i = 0; i < nisol; i++)
-+			CPU_SET(isol[i], &iso);
-+		if (sched_setaffinity(0, sizeof(iso), &iso)) {
-+			mv_state[1] = -1;
-+			_exit(1);
-+		}
-+		mv_state[1] = 1;
-+		/* Wait for the move into H. Become a deadline task there. */
-+		if (read(fd[0], &c, 1) != 1 || set_deadline(0, 30 * NSEC_PER_MSEC, PERIOD)) {
-+			mv_state[0] = -1;
-+			_exit(1);
-+		}
-+		spin_ns(NSEC_PER_MSEC);
-+		mv_state[0] = 1;
-+		while (read(fd[0], &c, 1) == 1)
-+			mv_state[1]++;
-+		for (;;)
-+			pause();
-+	}
-+	if (pid < 0)
-+		goto out;
-+	if (wait_for(1000, mv_state[1]) || mv_state[1] != 1) {
-+		ksft_print_msg("the task cannot take the isolated CPUs\n");
-+		goto out;
-+	}
-+	err = enter(cg_h, pid);
-+	if (err) {
-+		ksft_print_msg("a move into H refused: %s\n", strerror(-err));
-+		goto out;
-+	}
-+	if (write(fd[1], "d", 1) != 1) {
-+		ksft_print_msg("write to the task: %s\n", strerror(errno));
-+		goto out;
-+	}
-+	if (child_up("a task moved into H", 0) || wait_for(1000, proc_state_of(pid) == 'S'))
-+		goto out;
-+	bw = (30 * NSEC_PER_MSEC << 20) / PERIOD;	/* as to_ratio() */
-+	memcpy(want, base, sizeof(want));
-+	want[1] += bw;
-+	if (split_check("a deadline task in H", want))
-+		goto out;
-+
-+	/*
-+	 * Moved asleep, it stays on its CPU. The root domain of the
-+	 * isolated CPUs counts it.
-+	 */
-+	err = enter(root, pid);
-+	if (err) {
-+		ksft_print_msg("the move into the root cgroup refused: %s\n", strerror(-err));
-+		goto out;
-+	}
-+	cpu = task_cpu_of(pid);
-+	if (in_cpu_list(isolated, cpu)) {
-+		ksft_print_msg("moved asleep on CPU %d, an isolated one\n", cpu);
-+		goto out;
-+	}
-+	want[0] += bw;
-+	want[1] -= bw;
-+	if (split_check("moved asleep", want))
-+		goto out;
-+
-+	/* The CPUs of H leave out the root domain that counts the task. */
-+	err = sched_setaffinity(pid, sizeof(set), &set) ? -errno : 0;
-+	if (err == -EBUSY) {
-+		ret = KSFT_PASS;
-+		goto out;
-+	}
-+	ksft_print_msg("the affinity of the CPUs of H: %s, not EBUSY\n",
-+		       err ? strerror(-err) : "accepted");
-+	if (err || fallback_wake(fd[1], pid))
-+		goto out;
-+	/* Report its CPU, and whether the root domain of that CPU counts it. */
-+	cpu = task_cpu_of(pid);
-+	memcpy(want, base, sizeof(want));
-+	want[in_cpu_list(isolated, cpu) ? 0 : 1] += bw;
-+	snprintf(what, sizeof(what), "woken on CPU %d", cpu);
-+	if (split_check(what, want) == KSFT_PASS)
-+		ksft_print_msg("%s: its root domain counts it\n", what);
-+out:
-+	reap(pid);
-+	close(fd[0]);
-+	close(fd[1]);
-+	sleep_ns(3 * PERIOD);
-+	if (ret == KSFT_PASS)
-+		ret = split_check("task gone", base);
-+	if (made && wait_for(1000, !rmdir(cg_h) || errno == ENOENT))
-+		ksft_print_msg("rmdir %s: %s\n", cg_h, strerror(errno));
-+	return ret;
-+}
-+
- /* Setup */
- 
- static int find_cgroup2(void)
-@@ -5553,9 +8262,28 @@ static const struct p_case {
- 	{ "return_asleep_new_params", return_asleep_new_params, MEASURED_IN_P },
- 	{ "deboost_blocked_keeps_order", deboost_blocked_keeps_order, MEASURED_IN_P },
- 	{ "pi_chain_donor_leaves", pi_chain_donor_leaves, MEASURED_IN_P },
-+	{ "move_asleep", move_asleep, FROM_OUTSIDE },
-+	{ "move_throttled", move_throttled, FROM_OUTSIDE },
-+	{ "move_non_contending", move_non_contending, FROM_OUTSIDE },
- 	{ "move_refused", move_refused, FROM_OUTSIDE },
- 	{ "move_zero_bw", move_zero_bw, FROM_OUTSIDE },
-+	{ "move_asleep_setattr", move_asleep_setattr, FROM_OUTSIDE },
-+	{ "move_asleep_fair_setattr", move_asleep_fair_setattr, FROM_OUTSIDE },
-+	{ "move_vs_rebuild", move_vs_rebuild, FROM_OUTSIDE },
-+	{ "move_became_deadline", move_became_deadline, FROM_OUTSIDE },
-+	{ "move_became_deadline_no_room", move_became_deadline_no_room, FROM_OUTSIDE },
-+	{ "move_affinity_changed", move_affinity_changed, FROM_OUTSIDE },
-+	{ "move_affinity_became_deadline", move_affinity_became_deadline, FROM_OUTSIDE },
-+	{ "move_died", move_died, FROM_OUTSIDE },
-+	{ "move_woken", move_woken, FROM_OUTSIDE },
-+	{ "move_woken_full", move_woken_full, FROM_OUTSIDE },
- 	{ "move_cancelled", move_cancelled, FROM_OUTSIDE },
-+	{ "frozen_moved_switched", frozen_moved_switched, FROM_OUTSIDE },
-+	{ "move_isolated", move_isolated, FROM_OUTSIDE },
-+	{ "move_isolated_refused", move_isolated_refused, FROM_OUTSIDE },
-+	{ "move_isolated_asleep", move_isolated_asleep, FROM_OUTSIDE },
-+	{ "move_spanning", move_spanning, FROM_OUTSIDE },
-+	{ "affinity_moved_asleep", affinity_moved_asleep, FROM_OUTSIDE },
- 	{ "death_running", death_running, MEASURED_IN_P },
- 	{ "death_switched_out", death_switched_out, MEASURED_IN_P },
- 	{ "death_shrunk", death_shrunk, MEASURED_IN_P },
-@@ -5571,16 +8299,21 @@ static const struct p_case {
- 	{ "death_zombie_switched", death_zombie_switched, FROM_OUTSIDE },
- 	{ "death_zombie_hotplug", death_zombie_hotplug, FROM_OUTSIDE },
- 	{ "yield_switched_out", yield_switched_out, IN_P },
-+	{ "yield_moved", yield_moved, FROM_OUTSIDE },
- 	{ "yield_killed", yield_killed, MEASURED_IN_P },
- 	{ "overrun_caught", overrun_caught, IN_P },
- 	{ "overrun_group_death", overrun_group_death, MEASURED_IN_P },
- 	{ "reclaim_runs", reclaim_runs, MEASURED_IN_P },
- 	{ "reclaim_switched", reclaim_switched, MEASURED_IN_P },
-+	{ "reclaim_moved", reclaim_moved, FROM_OUTSIDE },
- 	{ "server_params", server_params, IN_P },
- 	{ "server_rebuilds", server_rebuilds, FROM_OUTSIDE },
-+	{ "server_write_vs_rebuild", server_write_vs_rebuild, FROM_OUTSIDE },
- 	{ "server_states", server_states, FROM_OUTSIDE },
- 	{ "server_reclaim", server_reclaim, MEASURED_IN_P },
- 	{ "params_waking", params_waking, FROM_OUTSIDE },
-+	{ "random_mix", random_mix, FROM_OUTSIDE },
-+	{ "move_normalized", move_normalized, FROM_OUTSIDE },
- };
- 
- #define N_P_CASES	((int)ARRAY_SIZE(p_cases))
-@@ -5595,6 +8328,8 @@ static const struct hp_case {
+ static const struct hp_case {
+ 	const char *name;
+ 	int (*fn)(void);
++	int no_hp;		/* takes no CPU offline */
+ } hp_cases[] = {
+ 	{ "hotplug_sleepers", hotplug_sleepers },
+ 	{ "hotplug_sleeper_switched", hotplug_sleeper_switched },
+@@ -8328,8 +12128,51 @@ static const struct hp_case {
  	{ "hotplug_refused", hotplug_refused },
  	{ "hotplug_departed", hotplug_departed },
  	{ "hotplug_server", hotplug_server },
-+	{ "move_back_cpu_offline", move_back_cpu_offline },
-+	{ "setaffinity_vs_rebuild", setaffinity_vs_rebuild },
++	{ "hotplug_server_refused", hotplug_server_refused },
++	{ "hotplug_fallback", hotplug_fallback },
++	{ "hotplug_fallback_running", hotplug_fallback_running },
++	{ "hotplug_fallback_moved", hotplug_fallback_moved },
++	{ "hotplug_fallback_in_mask", hotplug_fallback_in_mask },
++	{ "mask_out_refused", mask_out_refused, 1 },
++	{ "hotplug_last_refused", hotplug_last_refused },
++	{ "hotplug_keeps_root_domain", hotplug_keeps_root_domain },
++	{ "partition_takes_refused", partition_takes_refused, 1 },
++	{ "no_admission_affinity_moves", no_admission_affinity_moves, 1 },
+ 	{ "move_back_cpu_offline", move_back_cpu_offline },
+ 	{ "setaffinity_vs_rebuild", setaffinity_vs_rebuild },
++	{ "hotplug_spinner_keeps", hotplug_spinner_keeps },
++	{ "hotplug_waking_keeps", hotplug_waking_keeps },
++	{ "hotplug_isolated_keeps", hotplug_isolated_keeps },
++	{ "rebuild_waking_keeps", rebuild_waking_keeps, 1 },
++	{ "hotplug_user_mask_refused", hotplug_user_mask_refused },
++	{ "hotplug_nested_refused", hotplug_nested_refused },
++	{ "hotplug_dead_accepted", hotplug_dead_accepted },
++	{ "hotplug_child_partition_kept", hotplug_child_partition_kept },
++	{ "hotplug_partition_invalid_refused", hotplug_partition_invalid_refused },
++	{ "hotplug_sibling_partition_refused", hotplug_sibling_partition_refused },
++	{ "hotplug_top_last_refused", hotplug_top_last_refused },
++	{ "partition_grows_child_valid", partition_grows_child_valid, 1 },
++	{ "hotplug_asleep_setattr", hotplug_asleep_setattr },
++	{ "hotplug_first_sibling_refused", hotplug_first_sibling_refused },
++	{ "hotplug_nested_partition_refused", hotplug_nested_partition_refused },
++	{ "hotplug_isolated_child_refused", hotplug_isolated_child_refused },
++	{ "hotplug_isolated_partition_falls_back", hotplug_isolated_partition_falls_back },
++	{ "partition_takes_fallback_refused", partition_takes_fallback_refused, 1 },
++	{ "mask_grows_refused", mask_grows_refused, 1 },
++	{ "partition_swap_refused", partition_swap_refused, 1 },
++	{ "partition_gives_back_refused", partition_gives_back_refused, 1 },
++	{ "partition_gives_back_only_refused", partition_gives_back_only_refused, 1 },
++	{ "partition_swap_gives_back_refused", partition_swap_gives_back_refused, 1 },
++	{ "partition_root_swap_gives_back_refused", partition_root_swap_gives_back_refused, 1 },
++	{ "partition_swap_accepted", partition_swap_accepted, 1 },
++	{ "partition_shrink_moves_refused", partition_shrink_moves_refused, 1 },
++	{ "partition_shrink_isolated_moves_refused", partition_shrink_isolated_moves_refused, 1 },
++	{ "partition_invalidate_refused", partition_invalidate_refused, 1 },
++	{ "partition_child_invalidate_refused", partition_child_invalidate_refused, 1 },
++	{ "partition_child_nocpu_refused", partition_child_nocpu_refused, 1 },
++	{ "partition_child_hk_refused", partition_child_hk_refused, 1 },
++	{ "partition_refused_no_warn", partition_refused_no_warn, 1 },
++	{ "rebuild_record_taken", rebuild_record_taken },
  };
  
  #define N_HP_CASES	((int)ARRAY_SIZE(hp_cases))
-@@ -5698,7 +8433,8 @@ int main(void)
- 	if (read_file("/sys/devices/system/cpu/isolated", isolated, sizeof(isolated)))
- 		isolated[0] = 0;
- 	ncpus = read_online(&online, 0);
--	if (ncpus < 0)
-+	nisol = read_online(&isol, 1);
-+	if (ncpus < 0 || nisol < 0)
- 		ksft_exit_fail_msg("the online CPUs cannot be read\n");
- 	if (ncpus < 3)
- 		ksft_exit_skip("needs 3 CPUs not isolated by isolcpus=domain\n");
+@@ -8477,7 +12320,7 @@ int main(void)
+ 	else if (hp_cpu < 0)
+ 		ksft_print_msg("no CPU hotplug: hotplug cases skipped\n");
+ 	for (i = 0; i < N_HP_CASES; i++) {
+-		if (hp_cpu < 0) {
++		if (hp_cpu < 0 && !hp_cases[i].no_hp) {
+ 			ksft_test_result_skip("%s\n", hp_cases[i].name);
+ 			continue;
+ 		}
 -- 
 2.47.3
 
