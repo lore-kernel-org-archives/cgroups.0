@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972780;
-	b=naMxJMZY27RpaYtpP67dw+Jl6c7kV6MkUh9GaJJxgwcgavgw4bGLSDOvD2pY0ZcaWYKq
-	 tou0o6tfMAVjDSizofne0nGvy9MOWL8gUFWQ8MqVzUpU+5IpyPwnq9/OvIXPXZLzS4EBW
-	 EqKoQTHYE/Rbb7h3dyqRH4jczgnoiw6VUUxxAevndDh00UmVFGKGjddvdGi2pDRZaz1eM
-	 sMoKYgpF/Abz6a2/ibvvF7Yo6d7SHUS2DQvrYChVe1HEXWxcvmJU7w5J9btlnUdq54iyG
-	 BaFSIZmPruwWkz077Sw9Ux/UFdCa8DoWHtKFO67+KsFfWbhzwutmQ4X9GVtnr9g6i1g==
+	t=1796972795;
+	b=WubU53gYDMkz6rE17iNkR+4cUyBHIM2kRk+y44tfHCXbk3wuBuLJWMEk6VlGUgijZDhJ
+	 dDOvaoTSCjLEkQ7Gz7uqw7dxwNwZFP8qAiwsR6DV5buz0ZKCZmNFKaizFyWEJzwiZIGuP
+	 ELP6bIW7Y8Xd3f+7s5lEwGgyOnkOO3vXlHmgKH5aoFGgANkwqzIZuFrJcsWM0fK5mhoi3
+	 Bhr24rzd43qknVvaD4eZrAik0Sp9srkKE0mg9z0Ds/SqX7w/BRGjPBIGrt+xFI+mMvtv/
+	 CC1Lt6H7IZ69DvACGzyxaoDv5f9nwCEchH0i4hy3R2Hzlu00nfBxWpqBI9V265nvmOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972795;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
-	b=jQdp+ULYbmFRRCB0tHAa2TBKt/NIjHRwAKk+N1iqIt2HQ0OzLEZ404ZZFSX0pvjh1hhC
-	 Q0SgbvCZ9QlBV029/a2zSETfJqWRXjHsP2jfy3M8VCjdGUco3JhCJzENCZkOf1j/Ti4gx
-	 YNX3UGlj8DqnHgBuWe8SYaCx/BZ1zM/ZZJjgucdMFqUoh2ROxbNNZiYTfw7w1Frkl9B0q
-	 aIdkUoo4apF8RR2LWJQUR907JB5xfJrfaP03d60qu1gd2YC5HMXG/hRcf9gonV3ls2I5Q
-	 sI20cZnEH4p27ff6CSmHFQkkab4zTFS5WRQ57KFU5duy4sFfi/yIA8Rxv6/c+f7gvgA==
+	bh=ppe9QK5c1ArKWU5uSLaTe/u0NjEsM+jKs2He6v+33L8=;
+	b=tIJLKkfmgl69ycfv6Ii5LfgqvIWu1e/PeoDPr0OOcey+VNCvazFFBCJdzs3hH07guzch
+	 L7LO1AIqZUU8RvL0b7bvOX75e9pbtYCQDuq2m1Q97ai66Xq1V9ZWjy8R4a/1mB7jDSiaX
+	 D6sFhmmcpIJiSWko14UMG9w4KuHaDRzFzN3k4d2z41wm4y70TTV7/WB7GlgEW58G67ijo
+	 nFe7+zz5pEk7DuayeYuJA+GbwESYLroVqcE2MiorZ19W4mSw+XmG+Vru9Zo0ay/1yqSm5
+	 5VKt0osRkVj7rkPKWY5KiygRD04DJJHXRzW3dtB5EuhxNABr4NlNQheLj/DH/EDM4Xg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReQy5LbD;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E4560A263A;
-	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CC8608EC4C;
+	Fri, 11 Dec 2026 07:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReQy5LbD
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972780;
-	b=u2oUO4q5T0CirsgxapGRDC3ghHQtnyfCmA7HAF5rz41DtKqj4SECRtar4TOjDboVIj6i
-	 yxs2qlIKpbPevcKOssl1O0fVHyZK/oC7/HvHEHuvtZ0y7wPaZ60OGyiIj13uRsi2cxp07
-	 yipYlccRHTwZ9I9Gfe1bISir1TXiz8FMG5T4dQyU63LuwJPRED2olqsFD+oYOi0sk+5v6
-	 6E2HCTLuR+BsiC5Mgab8TraWlxFqarmaHUgJPTv8HELi+kvEVnBvv7kq6lK+AtrqZIvi0
-	 m3j59SeDXTuLQOehJvkY8tQLGO4/V8EDyuAfFPtjWb2zKntdtNnzuo9aU9OCKVmYZhQ==
+	t=1796972795;
+	b=3qniz91MM6e7m6GYYydWa205q9xvYHoJrDjccg2iroPhpOXrXyI0yjc+GWthZosyxvcd
+	 nWgJkPYV92oTy0Mu9YTeRuTt3scD7I1k9zqyisNWpfCftKQ1PYrJg67+XfNH96ay6xP4w
+	 Q7vpGMvEyLzZXnVHP/QxjcV4r/Gb++fCSoY30mKg3r5T/F5cqJ1VtX4kCDjN3L3zsM7z3
+	 SpIIXIbjqNbmRo4UKnmWOIkPJGcTZ9gouDnoTHb+JT8xZkGAdUFC2tQfzFMMtY8UTOXqw
+	 3ruu65XT46FPAkQBSTw0Xs16FkcRmz/+PKw/nY1wgD5Mot/xPgKdGSlQriHvjLOf1IA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972780;
+	c=relaxed/relaxed; t=1796972795;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
-	b=bitKG2hqjclH5vSfCaPsga6pStDK5WM0VFDBsS8GsI9fzpDZYoHP6PrFayflVx7tpmoR
-	 YKReSeesi3+dFLDHsVmrLZL8q3tlryxxLKwYWfbp3XN70RuiQwuBQYgTOqyloT8lVjmoB
-	 J9GCBReTKoCBo7iQIuzm0HkjJGmucJxJ0PaP2+OAD5Hw+y3HcGW/+YnFFHHRqJITXwXrf
-	 5IYT09a0IuiFLpqee0CmZnlDLi993WSAedQ9zNZxH+w+59IpbAaDdvjchhNOrrpPIxckq
-	 fuJnvTtOtqSPoJuTKw8NVQyO/TlsJOm2FB2QhOC3PO4D1V6Oo7AfPq17ZAKBDG+qbLw==
+	bh=ppe9QK5c1ArKWU5uSLaTe/u0NjEsM+jKs2He6v+33L8=;
+	b=DwA1sjpUpDY5Q5rfLMfRMlktePdSD8hNswLjY+IZXty92huNrW9Caf7bdLlOIPJyGIxn
+	 G087/a/a8Ie9Gk46Wo1YC4xxB7y3dertBw/JgomJ3N7yv0mRLyKHY1ZMG+CdBYQGV5jdd
+	 pZecVz4LdzJoILLFfjiKsxY8nMkHQjEnit0SrcpyDvMy4z/Q/IOfq6zbutYVrj+TNQAuN
+	 G2OtkOBuTvBcStJ4SaNMAVkpvUzRIl0FicJXbIcxuizTj3qwrnaK2wllAnfB5aGXfN8Oe
+	 uyE18fgggTpkRFbqyxe1KvV8TCwg38zfOVkLviDfhsMhwyGf9JI6bzMlX+ERx90QT9g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D2D8B1F00A3F;
-	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3EE391F00A1A;
+	Fri, 11 Dec 2026 07:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972780;
-	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
+	s=k20260515; t=1796972795;
+	bh=ppe9QK5c1ArKWU5uSLaTe/u0NjEsM+jKs2He6v+33L8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ItHItkM+m60AKyIOoJoIfo/wtWDK5E4SLM4QIjyGizJbPJH3Qh1jNtgkykdCdsfv8
-	 ++PEdjLAbtKGoMSDkmC0iLmTwz8oXGB8YtLZa7AFuJKdCCzMsYhxOFOYiR+e4D0CxJ
-	 /dtIubARKAzxb8XCiDmPiuREB168tQ+vPdij4FOKnnta1EM3UgXD3bmshlZJLh5CT9
-	 sJKsOcYHQBjvn67CqjXYaGKSxEEwVs4xGcxMBwi70boZQUkWWDR2RDylpEBFckr50k
-	 drLLsbTeDom2+PGcuDA+GIKf1s4SQey6MKamY4Mj6STQ4ooKeB6S/oxzBo8wRjMDAc
-	 Y9QRmv+/r0H/g==
+	b=ReQy5LbDt+4Vd/lstkgDXabg90qFu/CzNIn4igyfn/ej0VTrRjbdoLKS3FxrVb8Gz
+	 RFg6Iqd8Lrr1itSiRLMFibYycqWA10RUIrr6zs3Z27C3/vMOdx9PoQYEr7mi0Iaw8M
+	 OmUukerb7Fjp4cNsX2NQ+vnLlcPdaD8uf8kgm8WJS/FAbTGdpRypzUPtioffK5KsQm
+	 jBLEDdSfrsqrSBseCxl1Q9lV8C+BkPe/9GxmhtDfzoyb6XmBKPIlrbR3uV8JUs78Vr
+	 lvnfjiaXNP4r3uLg6ONykn5LM8S8NFw9WL3o3+eNYjFXuIp+xkXOjF9ukuA5WeuW7D
+	 2c+xlmRRo4KhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 48B43526B7;
-	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5A2F8526CB;
+	Fri, 11 Dec 2026 07:05:34 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:44 -0500
-Subject: [PATCH v7 58/65] mm/mempolicy: add MPOL_F_PRIVATE_NODES for
- private node bindings
+Date: Fri, 11 Dec 2026 02:05:49 -0500
+Subject: [PATCH v7 63/65] selftests/dax: test memory policy on private
+ nodes
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-58-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-63-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=12106;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=33701;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=5SLTW1B1sCAv6Ssankl2YSqIF1Cd6P62SiThg+iJJNE=;
- b=rQOe6P8u1bli2nHkz2Ld1EuvEo7CpamkoUsDiWsggGN+aHqvftzO4wLkXjZvDzoTMI74RaeRT
- KlgxWGQNQJDA3+T+DpmSrALeoSbTXk/8LELrqg7Re4VQ0+NO9sdDMTo
+ bh=/5FX3rVM21CyTGcUfpV8JKqIknwA74Ot/E8T2r30WnM=;
+ b=TLzJ9YE9oBk2bhBOJuoZHYu1H048E4nklFjJFexkJb52g+weJPNY8ElrF2kdZRTneegqowaPk
+ 6oAYPb7VuArAysxy+9rZvqikWK9NkeVV92k5yQ9926FN3ufNr/mpWxA
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,312 +160,1082 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Add support for MPOL_BIND on a single private memory node when
-mbind() is called with MPOL_F_PRIVATE_NODES.
+Test the userspace interfaces for private memory with
+kmem_private_policy_tool, which reports KTAP results:
+  - MPOL_F_PRIVATE_NODES: mbind() binds one private node and
+    get_mempolicy() reports the flag, while set_mempolicy(), other
+    modes and flags, other masks and HugeTLB mappings are rejected.
+  - unflagged, relative and static masks naming the private node use
+    only common memory.
+  - move_pages() and migrate_pages() move pages to and from the node.
+  - reclaim: MADV_PAGEOUT, and node and memcg reclaim splitting
+    partially mapped THPs.
+  - overcommit: in the default mode, a mapping larger than common
+    memory and swap fails at mmap(), while a MAP_NORESERVE mapping
+    binds to the node and faults three quarters of its free memory
+    there.
+  - exhausting private memory fails the fault with SIGBUS and leaves
+    another task on the node alone. The test forks the faulting tasks.
 
-This carries a number of limitations:
- - Singles nodes only because multi-node fallback is not possible
-   due to zonelist isolation
+Raise the dax selftest timeout to 300 seconds; the policy test faults in
+node-sized buffers.
 
- - No rebind on cpuset/hotplug can occur. MPOL_F_STATIC_NODES and
-   MPOL_F_RELATIVE_NODES cannot be selected with a private bind.
-
- - cpuset suspending access to the bound node effectively suspends
-   the MPOL_BIND and the allocations will fall back to common memory.
-
- - Bindings on private memory that exhausts the node results in
-   a SIGBUS instead of an OOM.
-
- - MPOL_F_NUMA_BALANCING cannot be used with MPOL_F_PRIVATE_NODES
-   as numa balancing isn't support for private memory (yet).
-
- - HugeTLB mappings are not supported (yet).
-
- - set_mempolicy() (task policies) are not supported because kernel
-   allocations cannot target private nodes.
-
- - home nodes also cannot be private nodes for similar reasons (this
-   will just always result in fallbacks to common anyway).
-
-MPOL_F_PRIVATE_NODES can be used to probe a private node for mempolicy
-support.
-
-proc/numa_maps now reports private bindings as "private".
-
-Document the flag in the admin guide.
+Run with DAX_KMEM_TEST_DEV=<daxX.Y|auto>.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- .../admin-guide/mm/numa_memory_policy.rst          |  22 +++++
- include/uapi/linux/mempolicy.h                     |   4 +-
- mm/mempolicy.c                                     | 100 +++++++++++++++++++--
- 3 files changed, 116 insertions(+), 10 deletions(-)
+ tools/testing/selftests/dax/.gitignore             |   2 +
+ tools/testing/selftests/dax/Makefile               |   4 +
+ tools/testing/selftests/dax/config                 |   4 +
+ tools/testing/selftests/dax/kmem_private_policy.sh |  69 ++
+ .../selftests/dax/kmem_private_policy_tool.c       | 877 +++++++++++++++++++++
+ tools/testing/selftests/dax/private_node_common.sh |  28 +
+ tools/testing/selftests/dax/settings               |   2 +-
+ 7 files changed, 985 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/admin-guide/mm/numa_memory_policy.rst b/Documentation/admin-guide/mm/numa_memory_policy.rst
-index 90ab26e805a9..f2dc59cd6acc 100644
---- a/Documentation/admin-guide/mm/numa_memory_policy.rst
-+++ b/Documentation/admin-guide/mm/numa_memory_policy.rst
-@@ -341,6 +341,28 @@ MPOL_F_RELATIVE_NODES
- 	MPOL_PREFERRED policies that were created with an empty nodemask
- 	(local allocation).
- 
-+MPOL_F_PRIVATE_NODES
-+	This flag binds a VMA to a single private memory node (see
-+	Documentation/mm/numa_private_nodes.rst).  Without it, private
-+	nodes in a policy's nodemask are ignored, as nodes outside the
-+	task's cpuset are.
+diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
+new file mode 100644
+index 000000000000..fce2950a4e05
+--- /dev/null
++++ b/tools/testing/selftests/dax/.gitignore
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++kmem_private_policy_tool
+diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
+index 55d2ba0de8d9..26473b640a4c 100644
+--- a/tools/testing/selftests/dax/Makefile
++++ b/tools/testing/selftests/dax/Makefile
+@@ -4,6 +4,10 @@ all:
+ TEST_PROGS := dax-kmem-hotplug.sh
+ TEST_PROGS += kmem_private.sh
+ TEST_PROGS += kmem_private_services.sh
++TEST_PROGS += kmem_private_policy.sh
+ TEST_FILES := private_node_common.sh
++TEST_GEN_FILES := kmem_private_policy_tool
 +
-+	Only mbind() with MPOL_BIND accepts the flag, and its nodemask
-+	must name exactly one private node that permits userspace
-+	placement.
-+	A private binding is never rebound when the task's allowed nodes
-+	change.  While its node is ineligible (outside the task's cpuset,
-+	or no longer private memory that permits userspace placement),
-+	the binding is suspended and allocations use common memory.  It
-+	resumes when the node becomes eligible again.  If the node returns
-+	as common memory, the binding acts as an ordinary binding to that
-+	node.
-+	get_mempolicy() reports the original nodemask.
++CFLAGS += -Wall $(KHDR_INCLUDES)
+ 
+ include ../lib.mk
+diff --git a/tools/testing/selftests/dax/config b/tools/testing/selftests/dax/config
+index 42853ed9e99f..416223248661 100644
+--- a/tools/testing/selftests/dax/config
++++ b/tools/testing/selftests/dax/config
+@@ -4,3 +4,7 @@ CONFIG_MEMORY_HOTPLUG=y
+ CONFIG_MEMORY_HOTREMOVE=y
+ CONFIG_NUMA=y
+ CONFIG_COMPACTION=y
++CONFIG_MIGRATION=y
++CONFIG_NUMA_MIGRATION=y
++CONFIG_MEMCG=y
++CONFIG_TRANSPARENT_HUGEPAGE=y
+diff --git a/tools/testing/selftests/dax/kmem_private_policy.sh b/tools/testing/selftests/dax/kmem_private_policy.sh
+new file mode 100755
+index 000000000000..43e603e4236d
+--- /dev/null
++++ b/tools/testing/selftests/dax/kmem_private_policy.sh
+@@ -0,0 +1,69 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check memory policy, migration, reclaim and exhaustion on private kmem
++# memory. The checks live in kmem_private_policy_tool, which reports the
++# KTAP plan and results.
++#
++# Needs root, DAX_KMEM_TEST_DEV=<daxX.Y|auto> (see private_node_common.sh)
++# and one common memory node. A memoryless node, swap and a cgroup-v2 memory
++# controller enable a few more checks.
 +
-+	MPOL_F_PRIVATE_NODES cannot be combined with
-+	MPOL_F_STATIC_NODES, MPOL_F_RELATIVE_NODES or
-+	MPOL_F_NUMA_BALANCING, and cannot be used on HugeTLB mappings.
++# shellcheck disable=SC1091
++DIR="$(dirname "$(readlink -f "$0")")"
++. "$DIR"/../kselftest/ktap_helpers.sh
++. "$DIR"/private_node_common.sh
 +
- Memory Policy Reference Counting
- ================================
- 
-diff --git a/include/uapi/linux/mempolicy.h b/include/uapi/linux/mempolicy.h
-index 7f6fc9599693..4dcdf8f68803 100644
---- a/include/uapi/linux/mempolicy.h
-+++ b/include/uapi/linux/mempolicy.h
-@@ -31,13 +31,15 @@ enum mempolicy_mode {
- #define MPOL_F_STATIC_NODES	(1 << 15)
- #define MPOL_F_RELATIVE_NODES	(1 << 14)
- #define MPOL_F_NUMA_BALANCING	(1 << 13) /* Optimize with NUMA balancing if possible */
-+#define MPOL_F_PRIVATE_NODES	(1 << 12) /* mbind() to a private memory node */
- 
- /*
-  * MPOL_MODE_FLAGS is the union of all possible optional mode flags passed to
-  * either set_mempolicy() or mbind().
-  */
- #define MPOL_MODE_FLAGS							\
--	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING)
-+	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING | \
-+	 MPOL_F_PRIVATE_NODES)
- 
- /* Whether the nodemask is specified by users */
- #define MPOL_USER_NODEMASK_FLAGS (MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES)
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 42afffa0e740..36a86404c319 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -451,9 +451,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
- 	if (!pol || pol->mode == MPOL_LOCAL)
- 		return 0;
- 
--	/* Check N_MEMORY_COMMON */
--	nodes_and(nsc->mask1,
--		  cpuset_current_mems_allowed, node_states[N_MEMORY_COMMON]);
-+	/* Private bindings name a private node; others use common memory. */
-+	if (pol->flags & MPOL_F_PRIVATE_NODES)
-+		nodes_and(nsc->mask1, node_states[N_MEMORY_MEMPOLICY],
-+			  node_states[N_MEMORY_PRIVATE]);
-+	else
-+		nsc->mask1 = node_states[N_MEMORY_COMMON];
-+	nodes_and(nsc->mask1, nsc->mask1, cpuset_current_mems_allowed);
- 	/*
- 	 * Memory hot-remove can leave the cpuset with no common node for a
- 	 * moment. A relative mask cannot be folded onto an empty set.
-@@ -494,6 +498,13 @@ static struct mempolicy *mpol_new(unsigned short mode, unsigned short flags,
- 	}
- 	VM_BUG_ON(!nodes);
- 
-+	/*
-+	 * The private zonelist covers a single node, so a private bind must name
-+	 * exactly one node; a memoryless bit would later widen the binding.
-+	 */
-+	if ((flags & MPOL_F_PRIVATE_NODES) && nodes_weight(*nodes) != 1)
-+		return ERR_PTR(-EINVAL);
++TOOL="$DIR/kmem_private_policy_tool"
++CG="$CGROOT/kmem-private-policy-$$"
 +
- 	/*
- 	 * MPOL_PREFERRED cannot be used with MPOL_F_STATIC_NODES or
- 	 * MPOL_F_RELATIVE_NODES if the nodemask is empty (local allocation).
-@@ -584,6 +595,9 @@ static void mpol_rebind_policy(struct mempolicy *pol, const nodemask_t *newmask)
- 
- 	if (!pol || pol->mode == MPOL_LOCAL)
- 		return;
-+	/* Allocation checks a private binding against the current cpuset. */
-+	if (pol->flags & MPOL_F_PRIVATE_NODES)
-+		return;
- 	mpol_rebindable_mems(&mems, newmask);
- 	if (!mpol_store_user_nodemask(pol) &&
- 	    nodes_equal(pol->w.cpuset_mems_allowed, mems))
-@@ -1591,6 +1605,21 @@ static long do_mbind(unsigned long start, unsigned long len,
- 	if (err)
- 		goto mpol_out;
- 
-+	/* Private nodes cannot hold HugeTLB pages; this is unsupported. */
-+	if (new && (new->flags & MPOL_F_PRIVATE_NODES)) {
-+		vma_iter_init(&vmi, mm, start);
-+		for_each_vma_range(vmi, vma, end) {
-+			if (vma_is_hugetlb(vma)) {
-+				err = -EINVAL;
-+				break;
-+			}
-+		}
-+		if (err) {
-+			mmap_write_unlock(mm);
-+			goto mpol_out;
-+		}
-+	}
-+
- 	/*
- 	 * Lock the VMAs before scanning for pages to migrate,
- 	 * to ensure we don't miss a concurrently inserted page.
-@@ -1775,6 +1804,11 @@ static inline int sanitize_mpol_flags(int *mode, unsigned short *flags)
- 		return -EINVAL;
- 	if ((*flags & MPOL_F_STATIC_NODES) && (*flags & MPOL_F_RELATIVE_NODES))
- 		return -EINVAL;
-+	/* A private binding is never rebound or balanced. */
-+	if ((*flags & MPOL_F_PRIVATE_NODES) &&
-+	    (*mode != MPOL_BIND ||
-+	     (*flags & (MPOL_USER_NODEMASK_FLAGS | MPOL_F_NUMA_BALANCING))))
-+		return -EINVAL;
- 	if (*flags & MPOL_F_NUMA_BALANCING) {
- 		if (*mode == MPOL_BIND || *mode == MPOL_PREFERRED_MANY)
- 			*flags |= (MPOL_F_MOF | MPOL_F_MORON);
-@@ -1855,6 +1889,11 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned long, start, unsigned long, le
- 			err = -EOPNOTSUPP;
- 			break;
- 		}
-+		if ((old->flags & MPOL_F_PRIVATE_NODES) &&
-+		    !node_isset(home_node, old->nodes)) {
-+			err = -EINVAL;
-+			break;
-+		}
- 		new = mpol_dup(old);
- 		if (IS_ERR(new)) {
- 			err = PTR_ERR(new);
-@@ -1892,6 +1931,10 @@ static long kernel_set_mempolicy(int mode, const unsigned long __user *nmask,
- 	if (err)
- 		return err;
- 
-+	/* A task policy also steers the task's kernel allocations. */
-+	if (mode_flags & MPOL_F_PRIVATE_NODES)
-+		return -EINVAL;
-+
- 	err = get_nodes(&nodes, nmask, maxnode);
- 	if (err)
- 		return err;
-@@ -2128,7 +2171,8 @@ bool apply_policy_zone(struct mempolicy *policy, enum zone_type zone)
- 	 * if policy->nodes has movable memory only,
- 	 * we apply policy when gfp_zone(gfp) = ZONE_MOVABLE only.
- 	 *
--	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON].
-+	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON], or with
-+	 * the private N_MEMORY_MEMPOLICY nodes for MPOL_F_PRIVATE_NODES.
- 	 * so if the following test fails, it implies
- 	 * policy->nodes has movable memory only.
- 	 */
-@@ -2486,6 +2530,35 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
- 	return page;
- }
- 
-+/*
-+ * Apply a private binding that policy_nodemask() resolved to @nodemask.
-+ *
-+ * While the bound node is private memory that permits memory policy, allocate
-+ * from its private zonelist. While it is common memory, the binding acts like
-+ * an ordinary one. Otherwise, or when policy_nodemask() ignored the binding,
-+ * the binding is suspended: drop its nodemask and its home node, and allocate
-+ * near @preferred_nid as if there were no policy.
-+ */
-+static nodemask_t *private_binding_nodemask(struct mempolicy *pol,
-+		nodemask_t *nodemask, int preferred_nid, int *nid,
-+		unsigned int *alloc_flags)
++# Kill what is left in the test cgroup, wait for it to empty and remove it.
++# The memory controller stays enabled at the root: other cgroups may use it.
++# shellcheck disable=SC2317 # invoked by the EXIT trap
++cleanup()
 +{
-+	int bound_nid = first_node(pol->nodes);
++	local i
 +
-+	if (nodemask) {
-+		if (node_state(bound_nid, N_MEMORY_MEMPOLICY) &&
-+		    node_state(bound_nid, N_MEMORY_PRIVATE)) {
-+			*nid = bound_nid;
-+			*alloc_flags = ALLOC_ZONELIST_PRIVATE;
-+			return nodemask;
-+		}
-+		if (node_state(bound_nid, N_MEMORY_COMMON))
-+			return nodemask;
-+	}
-+	*nid = preferred_nid;
-+	return NULL;
++	if [ -d "$CG" ]; then
++		echo 1 > "$CG/cgroup.kill" 2>/dev/null
++		for ((i = 0; i < 100; i++)); do
++			[ -z "$(cat "$CG/cgroup.procs" 2>/dev/null)" ] && break
++			sleep 0.1
++		done
++		rmdir "$CG" 2>/dev/null || ktap_print_msg "cannot remove $CG"
++	fi
++	pn_cleanup
++}
++trap cleanup EXIT
++
++pn_setup
++[ -x "$TOOL" ] || pn_skip "kmem_private_policy_tool not built"
++pn_find_common_nodes 1
++pn_require_mask_nodes "$PN" "${COMMON[0]}"
++
++# A memoryless node lets the tool check that a private binding names one node.
++MEMLESS=
++possible=$(cat "$NODE_BASE/possible")
++for ((nid = 0; nid < $(getconf LONG_BIT); nid++)); do
++	pn_nodelist_has "$possible" "$nid" || continue
++	pn_node_in "$nid" has_memory && continue
++	MEMLESS=$nid
++	break
++done
++
++# memcg reclaim needs the tool in a non-root memory cgroup, which the tool
++# is told about only once it runs there.
++RECLAIM=
++if [ "$(stat -fc %T "$CGROOT" 2>/dev/null)" = cgroup2fs ] &&
++   grep -qw memory "$CGROOT/cgroup.controllers" 2>/dev/null; then
++	if grep -qw memory "$CGROOT/cgroup.subtree_control" ||
++	   echo +memory > "$CGROOT/cgroup.subtree_control" 2>/dev/null; then
++		mkdir "$CG" 2>/dev/null && RECLAIM="$CG/memory.reclaim"
++	fi
++fi
++
++# An empty MEMLESS omits the optional argument.
++sh -c "if [ -n '$RECLAIM' ] && echo \$\$ > '$CG/cgroup.procs'; then
++		export KMEM_PRIVATE_MEMCG_RECLAIM='$RECLAIM'
++	fi
++	exec '$TOOL' '$PN' '${COMMON[0]}' $MEMLESS"
+diff --git a/tools/testing/selftests/dax/kmem_private_policy_tool.c b/tools/testing/selftests/dax/kmem_private_policy_tool.c
+new file mode 100644
+index 000000000000..460f80bc32e1
+--- /dev/null
++++ b/tools/testing/selftests/dax/kmem_private_policy_tool.c
+@@ -0,0 +1,877 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Memory policy, migration, reclaim and exhaustion on a private memory node,
++ * reported as KTAP results. kmem_private_policy.sh prints the KTAP header,
++ * provisions the node and runs:
++ *
++ *   kmem_private_policy_tool <private-nid> <common-nid> [memoryless-nid]
++ *
++ * With KMEM_PRIVATE_MEMCG_RECLAIM set to a memory.reclaim file, it also checks
++ * memcg reclaim, which must be the file of the cgroup the tool runs in.
++ */
++#define _GNU_SOURCE
++#include <errno.h>
++#include <linux/capability.h>
++#include <linux/mempolicy.h>
++#include <poll.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <sys/prctl.h>
++#include <sys/resource.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <time.h>
++#include <unistd.h>
++
++#include "../kselftest.h"
++
++#ifndef MLOCK_ONFAULT
++#define MLOCK_ONFAULT 1
++#endif
++
++#ifndef MPOL_F_PRIVATE_NODES
++#define MPOL_F_PRIVATE_NODES (1 << 12)
++#endif
++
++#define NR_PAGES 64
++#define PATTERN 0xab
++#define NR_THPS 8
++/* The kernel reads maxnode - 1 bits. */
++#define MAXNODE (8 * sizeof(unsigned long) + 1)
++/*
++ * get_mempolicy() needs room for nr_node_ids, and writes whole 64-bit words:
++ * size output masks for MAX_NUMNODES at its largest.
++ */
++#define OUT_NODES 1024
++#define OUT_MAXNODE (OUT_NODES + 1)
++#define OUT_LONGS (OUT_NODES / (8 * sizeof(unsigned long)))
++
++enum { FAIL, PASS, SKIP };
++
++static long page_size;
++static size_t huge_len;
++
++static void report(int result, const char *name)
++{
++	if (result == SKIP)
++		ksft_test_result_skip("%s\n", name);
++	else
++		ksft_test_result(result == PASS, "%s\n", name);
 +}
 +
- /**
-  * alloc_pages_mpol - Allocate pages according to NUMA mempolicy.
-  * @gfp: GFP flags.
-@@ -2499,10 +2572,15 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
- static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
- 		struct mempolicy *pol, pgoff_t ilx, int nid)
- {
-+	unsigned int alloc_flags = ALLOC_DEFAULT;
-+	int preferred_nid = nid;
- 	nodemask_t *nodemask;
- 	struct page *page;
++static void *anon_map(size_t len)
++{
++	void *ptr = mmap(NULL, len, PROT_READ | PROT_WRITE,
++			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++
++	return ptr == MAP_FAILED ? NULL : ptr;
++}
++
++/*
++ * How many of the @nr pages at @addr are on @nid, by a move_pages() query, or
++ * -1 if the query fails or a page has no node. With @nonresident_ok, a page
++ * that is not present (paged out) counts as off the node instead.
++ */
++static long count_on_node(void *addr, long nr, int nid, int nonresident_ok)
++{
++	void **pages = calloc(nr, sizeof(*pages));
++	int *status = calloc(nr, sizeof(*status));
++	long i, count = -1;
++
++	if (pages && status) {
++		for (i = 0; i < nr; i++)
++			pages[i] = addr + i * page_size;
++		if (!syscall(SYS_move_pages, 0, nr, pages, NULL, status, 0UL)) {
++			count = 0;
++			for (i = 0; i < nr; i++) {
++				if (status[i] >= 0) {
++					count += status[i] == nid;
++				} else if (!nonresident_ok ||
++					   status[i] != -ENOENT) {
++					count = -1;
++					break;
++				}
++			}
++		}
++	}
++	free(pages);
++	free(status);
++	return count;
++}
++
++static long pages_on_node(void *addr, long nr, int nid)
++{
++	return count_on_node(addr, nr, nid, 0);
++}
++
++/* The node of the page at @addr, or a negative error. */
++static int page_node(void *addr)
++{
++	int status;
++
++	if (syscall(SYS_move_pages, 0, 1UL, &addr, NULL, &status, 0UL))
++		return -errno;
++	return status;
++}
++
++static long mbind_mask(void *addr, size_t len, int mode, unsigned long mask)
++{
++	return syscall(SYS_mbind, addr, len, mode, &mask, MAXNODE, 0UL);
++}
++
++static long bind_private(void *addr, size_t len, int nid)
++{
++	return mbind_mask(addr, len, MPOL_BIND | MPOL_F_PRIVATE_NODES,
++			  1UL << nid);
++}
++
++static int rejected(long rc)
++{
++	return rc == -1 && errno == EINVAL;
++}
++
++static long read_long(const char *path)
++{
++	FILE *file = fopen(path, "r");
++	long val = -1;
++
++	if (file) {
++		if (fscanf(file, "%ld", &val) != 1)
++			val = -1;
++		fclose(file);
++	}
++	return val;
++}
++
++/* A field of /sys/devices/system/node/node<nid>/meminfo, in kB. */
++static long node_meminfo(int nid, const char *field)
++{
++	char path[64], line[256], key[64];
++	FILE *file;
++	long val = -1;
++
++	snprintf(path, sizeof(path), "/sys/devices/system/node/node%d/meminfo",
++		 nid);
++	snprintf(key, sizeof(key), " %s:", field);
++	file = fopen(path, "r");
++	if (!file)
++		return -1;
++	while (fgets(line, sizeof(line), file)) {
++		char *pos = strstr(line, key);
++
++		if (pos) {
++			val = atol(pos + strlen(key));
++			break;
++		}
++	}
++	fclose(file);
++	return val;
++}
++
++/* A field of /proc/meminfo, in kB. */
++static long meminfo_kb(const char *field)
++{
++	char line[256], key[64];
++	FILE *file = fopen("/proc/meminfo", "r");
++	long val = -1;
++
++	if (!file)
++		return -1;
++	snprintf(key, sizeof(key), "%s:", field);
++	while (fgets(line, sizeof(line), file)) {
++		if (!strncmp(line, key, strlen(key))) {
++			val = atol(line + strlen(key));
++			break;
++		}
++	}
++	fclose(file);
++	return val;
++}
++
++static int thp_disabled(void)
++{
++	char mode[128] = "";
++	FILE *file = fopen("/sys/kernel/mm/transparent_hugepage/enabled", "r");
++
++	if (!file)
++		return 1;
++	if (!fgets(mode, sizeof(mode), file))
++		mode[0] = '\0';
++	fclose(file);
++	return strstr(mode, "[never]") != NULL;
++}
++
++/*
++ * Reclaim through @path splits partially unmapped THPs on a private node,
++ * returning the unmapped subpages.
++ */
++static int thp_split_reclaimed(int nid, const char *path)
++{
++	size_t len = NR_THPS * huge_len;
++	char stat[256], *map, *buf;
++	long before, partial;
++	FILE *file;
++	int i;
++
++	if (!huge_len)
++		return SKIP;
++	snprintf(stat, sizeof(stat),
++		 "/sys/kernel/mm/transparent_hugepage/hugepages-%zukB/stats/nr_anon_partially_mapped",
++		 huge_len >> 10);
++	before = read_long(stat);
++	if (before < 0)
++		return SKIP;
++	map = anon_map(len + huge_len);
++	if (!map)
++		return FAIL;
++	buf = (char *)(((unsigned long)map + huge_len - 1) & ~(huge_len - 1));
++	if (madvise(buf, len, MADV_HUGEPAGE) || bind_private(buf, len, nid)) {
++		munmap(map, len + huge_len);
++		return SKIP;
++	}
++	memset(buf, PATTERN, len);
++	if (pages_on_node(buf, len / page_size, nid) !=
++	    (long)(len / page_size)) {
++		munmap(map, len + huge_len);
++		return FAIL;
++	}
++	for (i = 0; i < NR_THPS; i++)
++		madvise(buf + i * huge_len + huge_len / 2, huge_len / 2,
++			MADV_DONTNEED);
++
++	/* Without every PMD mapping in place, there is nothing to check. */
++	partial = read_long(stat) - before;
++	if (partial < NR_THPS) {
++		munmap(map, len + huge_len);
++		ksft_print_msg("%ld of %d PMD mappings established%s\n",
++			       partial, NR_THPS,
++			       thp_disabled() ? ", THP disabled" : "");
++		return SKIP;
++	}
++
++	/* Ask for the unmapped halves, which the splits free. */
++	file = fopen(path, "w");
++	if (!file) {
++		munmap(map, len + huge_len);
++		return FAIL;
++	}
++	if (fprintf(file, "%zu", len / 2) < 0) {
++		fclose(file);
++		munmap(map, len + huge_len);
++		return FAIL;
++	}
++	/* Reclaim may fall short with EAGAIN; the splits decide the result. */
++	if (fclose(file) && errno != EAGAIN) {
++		munmap(map, len + huge_len);
++		return FAIL;
++	}
++	partial = read_long(stat);
++	munmap(map, len + huge_len);
++	if (partial < 0)
++		return FAIL;
++	return partial - before <= NR_THPS / 4 ? PASS : FAIL;
++}
++
++static int swap_active(void)
++{
++	char line[256];
++	FILE *file = fopen("/proc/swaps", "r");
++	int lines = 0;
++
++	if (!file)
++		return 0;
++	while (fgets(line, sizeof(line), file))
++		lines++;
++	fclose(file);
++	return lines > 1;
++}
++
++/* Reclaim advice pages out private memory, given active swap. */
++static int pageout_acts(void *addr, size_t len, int nid)
++{
++	long resident;
++
++	if (!swap_active())
++		return SKIP;
++	if (bind_private(addr, len, nid))
++		return FAIL;
++	memset(addr, PATTERN, len);
++	if (pages_on_node(addr, NR_PAGES, nid) != NR_PAGES ||
++	    madvise(addr, len, MADV_PAGEOUT))
++		return FAIL;
++	/* Reclaim may skip a few pages, for example ones still in a batch. */
++	resident = count_on_node(addr, NR_PAGES, nid, 1);
++	return resident >= 0 && resident <= NR_PAGES / 4 ? PASS : FAIL;
++}
++
++/* The memory.reclaim file of the test cgroup, which the script names. */
++static const char *memcg_reclaim_path(void)
++{
++	const char *path = getenv("KMEM_PRIVATE_MEMCG_RECLAIM");
++
++	return path && *path && !access(path, W_OK) ? path : NULL;
++}
++
++/*
++ * A relative or static policy whose mask names the private node must still
++ * place memory on common nodes, and keep the user's mask.
++ */
++static int common_policy(void *addr, size_t len, int nid, int requested_mode,
++			 unsigned long mask, int task_policy)
++{
++	unsigned long reported[OUT_LONGS] = { 0 };
++	int mode = 0, ret = FAIL;
++	size_t i;
++	long rc;
++
++	if (task_policy) {
++		if (syscall(SYS_mbind, addr, len, MPOL_DEFAULT, NULL, 0UL, 0UL))
++			return FAIL;
++		rc = syscall(SYS_set_mempolicy, requested_mode, &mask, MAXNODE);
++	} else {
++		rc = mbind_mask(addr, len, requested_mode, mask);
++	}
++	if (rc)
++		return FAIL;
++
++	/* Fault the pages in and check them under the requested policy. */
++	rc = syscall(SYS_get_mempolicy, &mode, reported, OUT_MAXNODE,
++		     task_policy ? NULL : addr, task_policy ? 0 : MPOL_F_ADDR);
++	for (i = 1; i < OUT_LONGS; i++)
++		rc |= reported[i];
++	if (!rc && mode == requested_mode && reported[0] == mask &&
++	    !madvise(addr, len, MADV_DONTNEED)) {
++		memset(addr, PATTERN, len);
++		if (pages_on_node(addr, NR_PAGES, nid) == 0)
++			ret = PASS;
++	}
++	if (task_policy)
++		syscall(SYS_set_mempolicy, MPOL_DEFAULT, NULL, 0UL);
++	return ret;
++}
++
++/* The flag binds exactly one private node and excludes the other modes. */
++static int private_flag_validated(void *addr, size_t len,
++				  unsigned long private_mask,
++				  unsigned long common_mask)
++{
++	const struct {
++		int mode;
++		unsigned long mask;
++	} cases[] = {
++		{ MPOL_BIND | MPOL_F_PRIVATE_NODES | MPOL_F_STATIC_NODES,
++		  private_mask },
++		{ MPOL_BIND | MPOL_F_PRIVATE_NODES | MPOL_F_RELATIVE_NODES,
++		  private_mask },
++		{ MPOL_BIND | MPOL_F_PRIVATE_NODES | MPOL_F_NUMA_BALANCING,
++		  private_mask },
++		{ MPOL_PREFERRED | MPOL_F_PRIVATE_NODES, private_mask },
++		{ MPOL_BIND | MPOL_F_PRIVATE_NODES, common_mask },
++		{ MPOL_BIND | MPOL_F_PRIVATE_NODES, private_mask | common_mask },
++	};
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		errno = 0;
++		if (!rejected(mbind_mask(addr, len, cases[i].mode,
++					 cases[i].mask)))
++			return FAIL;
++	}
++	return PASS;
++}
++
++/* Run @fn in a child, so its effects on this process do not leak. */
++static int in_child(int (*fn)(int), int nid)
++{
++	int status;
++	pid_t pid = fork();
++
++	if (pid < 0)
++		return FAIL;
++	if (!pid)
++		_exit(fn(nid));
++	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
++		return FAIL;
++	return WEXITSTATUS(status);
++}
++
++static int common_nid;
++
++/* migrate_pages(2) moves a task's pages onto the private node. */
++static int migrate_to_private(int nid)
++{
++	unsigned long old_nodes = 1UL << common_nid, new_nodes = 1UL << nid;
++	char *addr = anon_map(NR_PAGES * page_size);
++
++	/* Place the pages on the common node first. */
++	if (!addr || mbind_mask(addr, NR_PAGES * page_size, MPOL_BIND,
++				old_nodes))
++		return FAIL;
++	memset(addr, PATTERN, NR_PAGES * page_size);
++	if (pages_on_node(addr, NR_PAGES, common_nid) != NR_PAGES ||
++	    syscall(SYS_mbind, addr, NR_PAGES * page_size, MPOL_DEFAULT, NULL,
++		    0UL, 0UL))
++		return FAIL;
++	if (syscall(SYS_migrate_pages, 0, MAXNODE, &old_nodes, &new_nodes) < 0)
++		return FAIL;
++	return pages_on_node(addr, NR_PAGES, nid) >= NR_PAGES * 3 / 4 ?
++	       PASS : FAIL;
++}
++
++/* migrate_pages(2) moves a task's private pages to common memory. */
++static int migrate_from_private(int nid)
++{
++	unsigned long old_nodes = 1UL << nid, new_nodes = 1UL << common_nid;
++	char *addr = anon_map(NR_PAGES * page_size);
++
++	if (!addr || bind_private(addr, NR_PAGES * page_size, nid))
++		return FAIL;
++	memset(addr, PATTERN, NR_PAGES * page_size);
++	if (pages_on_node(addr, NR_PAGES, nid) != NR_PAGES)
++		return FAIL;
++	if (syscall(SYS_migrate_pages, 0, MAXNODE, &old_nodes, &new_nodes) < 0)
++		return FAIL;
++	return pages_on_node(addr, NR_PAGES, common_nid) >= NR_PAGES * 3 / 4 ?
++	       PASS : FAIL;
++}
++
++/*
++ * MemTotal leaves out private memory, so in the default overcommit mode a
++ * mapping larger than common memory and swap fails at mmap(), before mbind()
++ * can bind it. MAP_NORESERVE skips that check. Fault three quarters of the
++ * private node's free memory, which exceeds common memory and swap on a node
++ * that large. Runs in a child, which an exhausted node would kill.
++ */
++static int noreserve_binding(int nid)
++{
++	long limit_kb = meminfo_kb("MemTotal") + meminfo_kb("SwapTotal");
++	long free_kb = node_meminfo(nid, "MemFree");
++	size_t len, touch, off;
++	char *addr;
++
++	if (read_long("/proc/sys/vm/overcommit_memory") != 0)
++		return SKIP;
++	if (limit_kb <= 0 || free_kb <= 0)
++		return FAIL;
++	len = (size_t)(limit_kb + free_kb) << 10;
++	touch = ((size_t)free_kb * 3 / 4) << 10;
++	if (touch < 2 * NR_PAGES * page_size)
++		return SKIP;
++
++	addr = mmap(NULL, len, PROT_READ | PROT_WRITE,
++		    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (addr != MAP_FAILED || errno != ENOMEM) {
++		ksft_print_msg("mmap() of %zu kB without MAP_NORESERVE: %s\n",
++			       len >> 10, addr == MAP_FAILED ?
++			       strerror(errno) : "succeeded");
++		return FAIL;
++	}
++	addr = mmap(NULL, len, PROT_READ | PROT_WRITE,
++		    MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
++	if (addr == MAP_FAILED || bind_private(addr, len, nid) ||
++	    madvise(addr, touch, MADV_NOHUGEPAGE))
++		return FAIL;
++	for (off = 0; off < touch; off += page_size)
++		addr[off] = 1;
++	ksft_print_msg("faulted %zu kB, common memory and swap %ld kB\n",
++		       touch >> 10, limit_kb);
++	return pages_on_node(addr, NR_PAGES, nid) == NR_PAGES &&
++	       pages_on_node(addr + touch - NR_PAGES * page_size, NR_PAGES,
++			     nid) == NR_PAGES ? PASS : FAIL;
++}
++
++static double now(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec + ts.tv_nsec / 1e9;
++}
++
++/*
++ * Fork a child that faults @kb of locked memory bound to the private node,
++ * so that reclaim cannot make room, then writes to @ready and sleeps.
++ */
++static pid_t start_faulter(int nid, long kb, int ready)
++{
++	size_t len = (size_t)kb << 10, off;
++	char *addr;
++	pid_t pid;
++
++	pid = fork();
++	if (pid)
++		return pid;
++	/* Die with the tool, and without dumping the node-sized mapping. */
++	if (prctl(PR_SET_PDEATHSIG, SIGKILL) || prctl(PR_SET_DUMPABLE, 0) ||
++	    getppid() == 1)
++		_exit(2);
++	addr = mmap(NULL, len, PROT_READ | PROT_WRITE,
++		    MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
++	if (addr == MAP_FAILED || bind_private(addr, len, nid) ||
++	    madvise(addr, len, MADV_NOHUGEPAGE) ||
++	    syscall(SYS_mlock2, addr, len, MLOCK_ONFAULT))
++		_exit(2);
++	for (off = 0; off < len; off += page_size)
++		addr[off] = 1;
++	if (write(ready, "", 1) != 1)
++		_exit(2);
++	pause();
++	_exit(0);
++}
++
++static int alive(pid_t pid);
++
++/*
++ * Wait up to @secs for faulter @pid to write to @ready. A faulter that exits
++ * first failed to set up its mapping.
++ */
++static int faulter_ready(int ready, pid_t pid, int secs)
++{
++	struct pollfd pfd = { .fd = ready, .events = POLLIN };
++	char byte;
++	int i;
++
++	for (i = 0; i < secs * 10; i++) {
++		if (poll(&pfd, 1, 100) == 1)
++			return read(ready, &byte, 1) == 1;
++		if (!alive(pid)) {
++			ksft_print_msg("faulter %d could not set up its mapping\n",
++				       pid);
++			return 0;
++		}
++	}
++	return 0;
++}
++
++/* Wait up to @secs for @pid to exit and return its status, or -1. */
++static int wait_exit(pid_t pid, double secs)
++{
++	double end = now() + secs;
++	int status;
++
++	do {
++		if (waitpid(pid, &status, WNOHANG) == pid)
++			return status;
++		usleep(100000);
++	} while (now() < end);
++	return -1;
++}
++
++/* Whether child @pid is still running. It stays unreaped either way. */
++static int alive(pid_t pid)
++{
++	siginfo_t info = { 0 };
++
++	if (waitid(P_PID, pid, &info, WEXITED | WNOHANG | WNOWAIT))
++		return 0;
++	return info.si_pid == 0;
++}
++
++static void stop(pid_t pid)
++{
++	kill(pid, SIGKILL);
++	waitpid(pid, NULL, 0);
++}
++
++/* Whether CAP_IPC_LOCK is in this task's effective set. */
++static int has_ipc_lock(void)
++{
++	unsigned long long caps = 0;
++	char line[256];
++	FILE *file = fopen("/proc/self/status", "r");
++
++	if (!file)
++		return 0;
++	while (fgets(line, sizeof(line), file)) {
++		if (sscanf(line, "CapEff: %llx", &caps) == 1)
++			break;
++	}
++	fclose(file);
++	return !!(caps & (1ULL << CAP_IPC_LOCK));
++}
++
++/* Whether this task may mlock @len bytes. */
++static int can_lock(size_t len)
++{
++	struct rlimit lim;
++
++	if (has_ipc_lock())
++		return 1;
++	if (getrlimit(RLIMIT_MEMLOCK, &lim)) {
++		ksft_print_msg("cannot read RLIMIT_MEMLOCK\n");
++		return 0;
++	}
++	if (lim.rlim_cur != RLIM_INFINITY && lim.rlim_cur < len) {
++		ksft_print_msg("RLIMIT_MEMLOCK is below the node size\n");
++		return 0;
++	}
++	return 1;
++}
++
++/*
++ * Exhausting private memory fails the fault with SIGBUS, as an exhausted
++ * HugeTLB pool does, and leaves other tasks on the node alone.
++ */
++static void private_exhaustion(int nid)
++{
++	const char *name = "exhausting private memory fails the fault with SIGBUS";
++	long free_kb = node_meminfo(nid, "MemFree");
++	long total_kb = node_meminfo(nid, "MemTotal");
++	int pipefd[2], status = -1, result = FAIL;
++	pid_t holder, faulter;
++
++	if (free_kb <= 0 || total_kb <= 0) {
++		report(FAIL, name);
++		return;
++	}
++	/*
++	 * Strict overcommit refuses the oversized mapping before it faults,
++	 * and the faulters lock up to twice the node's memory.
++	 */
++	if (read_long("/proc/sys/vm/overcommit_memory") == 2 ||
++	    !can_lock((size_t)total_kb << 11)) {
++		report(SKIP, name);
++		return;
++	}
++	if (pipe(pipefd)) {
++		report(FAIL, name);
++		return;
++	}
++
++	/* Another task holding memory on the node must be left alone. */
++	holder = start_faulter(nid, free_kb * 6 / 10, pipefd[1]);
++	if (holder > 0 && faulter_ready(pipefd[0], holder, 60)) {
++		faulter = start_faulter(nid, total_kb * 2, pipefd[1]);
++		if (faulter > 0) {
++			status = wait_exit(faulter, 60);
++			if (status == -1)
++				stop(faulter);
++		}
++		if (status != -1 && WIFSIGNALED(status) &&
++		    WTERMSIG(status) == SIGBUS && alive(holder))
++			result = PASS;
++	}
++	report(result, name);
++
++	if (holder > 0)
++		stop(holder);
++	close(pipefd[0]);
++	close(pipefd[1]);
++}
++
++/* A node argument, which must fit the single-word node masks. */
++static int parse_nid(const char *arg)
++{
++	char *end;
++	long val;
++
++	errno = 0;
++	val = strtol(arg, &end, 10);
++	if (errno || end == arg || *end || val < 0 ||
++	    val >= (long)(8 * sizeof(unsigned long)))
++		ksft_exit_fail_msg("invalid node %s\n", arg);
++	return val;
++}
++
++/* The default HugeTLB page size, from /proc/meminfo. */
++static size_t hugetlb_size(void)
++{
++	char line[256];
++	FILE *file = fopen("/proc/meminfo", "r");
++	unsigned long kb = 0;
++
++	if (!file)
++		return 0;
++	while (fgets(line, sizeof(line), file)) {
++		if (sscanf(line, "Hugepagesize: %lu kB", &kb) == 1)
++			break;
++	}
++	fclose(file);
++	return (size_t)kb << 10;
++}
++
++int main(int argc, char **argv)
++{
++	unsigned long private_mask, common_mask, mixed_mask;
++	unsigned long allowed[OUT_LONGS] = { 0 };
++	void *ordinary, *bound, *probe, *mixed, *paged, *huge;
++	int nid, common, memless = -1, mode, status, result;
++	const char *memcg_reclaim;
++	size_t hugetlb_len;
++	char path[4096];
++	void *pages[1];
++	int nodes[1];
++	long len, rc;
++
++	/* The script prints the KTAP header; children print messages too. */
++	setvbuf(stdout, NULL, _IOLBF, 0);
++	if (argc != 3 && argc != 4)
++		ksft_exit_fail_msg("usage: %s <private-nid> <common-nid> [memoryless-nid]\n",
++				   argv[0]);
++	/* The node-sized mappings need a 64-bit address space and size_t. */
++	if (sizeof(long) < 8)
++		ksft_exit_skip("needs a 64-bit build\n");
++	nid = parse_nid(argv[1]);
++	common = parse_nid(argv[2]);
++	if (argc == 4)
++		memless = parse_nid(argv[3]);
++	common_nid = common;
++
++	/* Every placement check queries move_pages(). */
++	if (syscall(SYS_move_pages, 0, 0UL, NULL, NULL, NULL, 0) &&
++	    errno == ENOSYS)
++		ksft_exit_skip("move_pages() unavailable (CONFIG_NUMA_MIGRATION)\n");
++
++	page_size = sysconf(_SC_PAGESIZE);
++	rc = read_long("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size");
++	huge_len = rc > 0 ? rc : 0;
++	hugetlb_len = hugetlb_size();
++	len = NR_PAGES * page_size;
++	private_mask = 1UL << nid;
++	common_mask = 1UL << common;
++	mixed_mask = private_mask | common_mask;
++
++	ordinary = anon_map(len);
++	bound = anon_map(len);
++	probe = anon_map(len);
++	mixed = anon_map(len);
++	paged = anon_map(len);
++	if (!ordinary || !bound || !probe || !mixed || !paged)
++		ksft_exit_fail_msg("mmap failed\n");
++	/* move_pages() moves whole folios: keep the moved pages order 0. */
++	if (madvise(ordinary, len, MADV_NOHUGEPAGE) && errno != EINVAL)
++		ksft_exit_fail_msg("MADV_NOHUGEPAGE failed\n");
++	if (madvise(bound, len, MADV_NOHUGEPAGE) && errno != EINVAL)
++		ksft_exit_fail_msg("MADV_NOHUGEPAGE failed\n");
++
++	ksft_set_plan(22);
++
++	memset(ordinary, PATTERN, len);
++	report(pages_on_node(ordinary, NR_PAGES, nid) == 0 ? PASS : FAIL,
++	       "ordinary allocation stays off private memory");
++
++	rc = syscall(SYS_get_mempolicy, &mode, allowed, OUT_MAXNODE, NULL,
++		     MPOL_F_MEMS_ALLOWED);
++	report(!rc && (allowed[0] & private_mask) ? PASS : FAIL,
++	       "mems_allowed reports the private node");
++
++	errno = 0;
++	rc = syscall(SYS_set_mempolicy, MPOL_BIND | MPOL_F_PRIVATE_NODES,
++		     &private_mask, MAXNODE);
++	report(rejected(rc) ? PASS : FAIL,
++	       "set_mempolicy() rejects MPOL_F_PRIVATE_NODES");
++	syscall(SYS_set_mempolicy, MPOL_DEFAULT, NULL, 0UL);
++
++	rc = bind_private(bound, len, nid);
++	memset(bound, PATTERN, len);
++	report(!rc && pages_on_node(bound, NR_PAGES, nid) == NR_PAGES &&
++	       pages_on_node(bound, NR_PAGES, common) == 0 ? PASS : FAIL,
++	       "a private binding places memory on the private node");
++
++	mode = 0;
++	rc = syscall(SYS_get_mempolicy, &mode, NULL, 0UL, bound, MPOL_F_ADDR);
++	report(!rc && mode == (MPOL_BIND | MPOL_F_PRIVATE_NODES) ? PASS : FAIL,
++	       "get_mempolicy() reports MPOL_F_PRIVATE_NODES");
++
++	/* A mixed mask is an ordinary binding narrowed to common memory. */
++	rc = mbind_mask(mixed, len, MPOL_BIND, mixed_mask);
++	memset(mixed, PATTERN, len);
++	report(!rc && pages_on_node(mixed, NR_PAGES, common) == NR_PAGES ?
++	       PASS : FAIL,
++	       "an unflagged mixed mask uses only common memory");
++
++	/* Without the flag, a private-only mask has no usable node. */
++	errno = 0;
++	report(rejected(mbind_mask(probe, len, MPOL_BIND, private_mask)) ?
++	       PASS : FAIL, "an unflagged private-only mask is rejected");
++
++	report(private_flag_validated(probe, len, private_mask, common_mask),
++	       "MPOL_F_PRIVATE_NODES rejects other modes, flags and masks");
++
++	/* Adding a memoryless node to a private binding must fail. */
++	if (memless < 0) {
++		result = SKIP;
++	} else {
++		errno = 0;
++		result = rejected(mbind_mask(probe, len,
++					     MPOL_BIND | MPOL_F_PRIVATE_NODES,
++					     private_mask | (1UL << memless))) ?
++			 PASS : FAIL;
++	}
++	report(result, "a private binding names exactly one node");
++
++	/* Private nodes cannot hold HugeTLB pages. */
++	huge = hugetlb_len ? mmap(NULL, hugetlb_len, PROT_READ | PROT_WRITE,
++				  MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB |
++				  MAP_NORESERVE, -1, 0) : MAP_FAILED;
++	if (huge == MAP_FAILED) {
++		result = SKIP;
++	} else {
++		errno = 0;
++		result = rejected(bind_private(huge, hugetlb_len, nid)) ?
++			 PASS : FAIL;
++		munmap(huge, hugetlb_len);
++	}
++	report(result, "a private binding on HugeTLB memory is rejected");
++
++	/* Relative bits are positions in the common-node set, not node IDs. */
++	report(common_policy(probe, len, nid, MPOL_BIND | MPOL_F_RELATIVE_NODES,
++			     private_mask, 1),
++	       "a relative task policy stays on common memory");
++	report(common_policy(probe, len, nid, MPOL_BIND | MPOL_F_RELATIVE_NODES,
++			     private_mask, 0),
++	       "a relative binding stays on common memory");
++	/* Filtering the effective policy must not alter its user mask. */
++	report(common_policy(probe, len, nid, MPOL_BIND | MPOL_F_STATIC_NODES,
++			     mixed_mask, 1),
++	       "a static task policy keeps its mask and uses common memory");
++
++	pages[0] = ordinary;
++	nodes[0] = nid;
++	rc = syscall(SYS_move_pages, 0, 1UL, pages, nodes, &status,
++		     MPOL_MF_MOVE);
++	report(!rc && status == nid && page_node(ordinary) == nid ?
++	       PASS : FAIL, "move_pages() moves a page to the private node");
++
++	pages[0] = bound;
++	nodes[0] = common;
++	rc = syscall(SYS_move_pages, 0, 1UL, pages, nodes, &status,
++		     MPOL_MF_MOVE);
++	report(!rc && status == common && page_node(bound) == common ?
++	       PASS : FAIL,
++	       "move_pages() moves a private page to common memory");
++
++	report(in_child(migrate_to_private, nid),
++	       "migrate_pages() moves pages to the private node");
++	report(in_child(migrate_from_private, nid),
++	       "migrate_pages() moves private pages to common memory");
++
++	report(pageout_acts(paged, len, nid),
++	       "MADV_PAGEOUT pages out private memory");
++
++	snprintf(path, sizeof(path), "/sys/devices/system/node/node%d/reclaim",
++		 nid);
++	report(thp_split_reclaimed(nid, path),
++	       "node reclaim splits partially mapped private THPs");
++
++	/* memcg reclaim may page out the mappings above, so it runs late. */
++	memcg_reclaim = memcg_reclaim_path();
++	report(memcg_reclaim ? thp_split_reclaimed(nid, memcg_reclaim) : SKIP,
++	       "memcg reclaim splits partially mapped private THPs");
++
++	munmap(paged, len);
++	munmap(probe, len);
++	munmap(mixed, len);
++	munmap(bound, len);
++	munmap(ordinary, len);
++
++	report(in_child(noreserve_binding, nid),
++	       "MAP_NORESERVE maps beyond common memory for a private binding");
++
++	private_exhaustion(nid);
++
++	ksft_finished();
++}
+diff --git a/tools/testing/selftests/dax/private_node_common.sh b/tools/testing/selftests/dax/private_node_common.sh
+index b30ad9684872..19d29a6c1595 100644
+--- a/tools/testing/selftests/dax/private_node_common.sh
++++ b/tools/testing/selftests/dax/private_node_common.sh
+@@ -21,6 +21,7 @@
+ DAX_BASE=/sys/bus/dax/devices
+ NODE_BASE=/sys/devices/system/node
+ MEM_BASE=/sys/devices/system/memory
++CGROOT=/sys/fs/cgroup
  
- 	nodemask = policy_nodemask(gfp, pol, ilx, &nid);
-+	if (pol->flags & MPOL_F_PRIVATE_NODES)
-+		nodemask = private_binding_nodemask(pol, nodemask, preferred_nid,
-+						    &nid, &alloc_flags);
- 
- 	if (pol->mode == MPOL_PREFERRED_MANY)
- 		return alloc_pages_preferred_many(gfp, order, nid, nodemask);
-@@ -2524,24 +2602,26 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
- 		    pol->mode != MPOL_WEIGHTED_INTERLEAVE &&
- 		    (!nodemask || node_isset(nid, *nodemask))) {
- 			/*
--			 * First, try to allocate THP only on local node, but
-+			 * First, try to allocate THP only on the selected node, but
- 			 * don't reclaim unnecessarily, just compact.
- 			 */
- 			page = __alloc_frozen_pages_noprof(
- 				gfp | __GFP_THISNODE | __GFP_NORETRY, order,
--				nid, NULL, ALLOC_DEFAULT);
-+				nid, (alloc_flags & ALLOC_ZONELIST_PRIVATE) ?
-+					 nodemask : NULL, alloc_flags);
- 			if (page || !(gfp & __GFP_DIRECT_RECLAIM))
- 				return page;
- 			/*
- 			 * If hugepage allocations are configured to always
- 			 * synchronous compact or the vma has been madvised
- 			 * to prefer hugepage backing, retry allowing remote
--			 * memory with both reclaim and compact as well.
-+			 * memory with both reclaim and compact as well. A
-+			 * private binding stays on its local zonelist.
- 			 */
- 		}
- 	}
- 
--	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, ALLOC_DEFAULT);
-+	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, alloc_flags);
- 
- 	if (unlikely(pol->mode == MPOL_INTERLEAVE ||
- 		     pol->mode == MPOL_WEIGHTED_INTERLEAVE) && page) {
-@@ -3658,12 +3738,14 @@ void mpol_to_str(char *buffer, int maxlen, struct mempolicy *pol)
- 		p += snprintf(p, buffer + maxlen - p, "=");
- 
- 		/*
--		 * Static and relative are mutually exclusive.
-+		 * Static, relative and private are mutually exclusive.
- 		 */
- 		if (flags & MPOL_F_STATIC_NODES)
- 			p += snprintf(p, buffer + maxlen - p, "static");
- 		else if (flags & MPOL_F_RELATIVE_NODES)
- 			p += snprintf(p, buffer + maxlen - p, "relative");
-+		else if (flags & MPOL_F_PRIVATE_NODES)
-+			p += snprintf(p, buffer + maxlen - p, "private");
- 
- 		if (flags & MPOL_F_NUMA_BALANCING) {
- 			if (!is_power_of_2(flags & MPOL_MODE_FLAGS))
+ # Whether nodelist $1 (e.g. "0-2,4") contains node $2.
+ pn_nodelist_has()
+@@ -290,3 +291,30 @@ pn_setup()
+ 	done
+ 	pn_skip_or_fail "no private kmem device"
+ }
++
++# Set COMMON to the first $1 nodes with common memory.
++pn_find_common_nodes()
++{
++	local node nid
++
++	COMMON=()
++	for node in "$NODE_BASE"/node[0-9]*; do
++		nid=${node##*node}
++		pn_node_in "$nid" has_common_memory || continue
++		COMMON+=("$nid")
++		[ "${#COMMON[@]}" = "$1" ] && return 0
++	done
++	pn_skip "requires $1 common memory node(s)"
++}
++
++# The helper tools pass node masks as a single unsigned long.
++pn_require_mask_nodes()
++{
++	local nid bits
++
++	bits=$(getconf LONG_BIT)
++	for nid in "$@"; do
++		[ "$nid" -lt "$bits" ] ||
++			pn_skip "node $nid does not fit the helper node mask"
++	done
++}
+diff --git a/tools/testing/selftests/dax/settings b/tools/testing/selftests/dax/settings
+index ba4d85f74cd6..694d70710ff0 100644
+--- a/tools/testing/selftests/dax/settings
++++ b/tools/testing/selftests/dax/settings
+@@ -1 +1 @@
+-timeout=90
++timeout=300
 
 -- 
 2.56.1
