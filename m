@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008640;
-	b=ZS1Lhp+T8ZsbaKG8ieLkIp6KJLoyzhOMeprhykn8OLmT1DSg+uIcgt+KqK3YVerOPNho
-	 aoVFWLbeaQXl93F+xJCj/GvwPNLlD+yvk1IbXXU+ztnh426wioqoOw54FRiuaFhwUNt/J
-	 diPj1snVLLcn4RunadXB2fCcWMRscmP1kB4dTt7SX06rSW/Rl+eKuLJeza9kNKeUtS+yS
-	 H4ubaVcjHwwD9R3x/trLVNMVF4GDV3uXgHFQ1ZCQj4PUXM8ArTEDRA6a5HWsXijaohASB
-	 gedQBK9/T18zmJ0a6CWk4ryLlYo4ZWegd9Of7C8484L7xSMxnzrLGPcBYlYyMIb7dug==
+	b=zxSUtwf0UbdLY2ZChRwTvactOOnCdqIp+I90x2vJavZBWxUvPExdP1amHueiGv3AckSM
+	 QhLbikC8Qm7r5qoyznEOjeOPIXRkzlyKPb9FFCOJ/y6oErEsZx241yz5CAi1HZCBIzDuV
+	 omEzo2ZEtZ/uFqSZ7j3S9k2yVhcfiGu34MB5OlS3viph41Goe/WiKxBjehyy2XtYWcdUQ
+	 p/r5m8gkmrp7hD6j8kL+7wK5aTuJqZQPLv6ChFzbWAMBwzoTW67/z7gFbIw78feaRHKHi
+	 m4UtCfadr1mtL4QEWism5uTuI8LZZ8/d4rtiKoRpmsx66MJAGCGWmFKgQzYx8u8PRMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008640;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=z6Ik6hqcokJDcdJaSziERNQgnoaVkeYk+zfBiYTM7GY=;
-	b=jy7kwMD3kxbnbxpEi5NzCmG0pE1k0Jlt4zhDLaESETt2/NGrj3Tx+k8aXdzkBNp7Rq1b
-	 jC6GcJ3IgWFsyVacxs40XHDc722rNIqurBKAl1Fey1Rt5z4PzGtnLa/61z/d1jij2+vmS
-	 zDFPYMWdP18iEDIreu9odrWcsVYOj1rcrLbRzDm7QpmmyYi7N+O1GdXwItPSZE5LbFq+R
-	 5sXPztSxAub9XZJMKyO0pfEWa5S9bx4/Tm/V49aNpPNaDNNCI0FZ1cISSGEt5eq6DO8nE
-	 k6tqLvJnoB8gINKUCVdkn7NTLawPNmQt0l3bxsUq3MvlnY1AxaikryloSCZDUncEBWQ==
+	bh=YEI/qfqAPlCXTCPlNb+O53JtJvcYsWQ2PPo6u/BHrxE=;
+	b=B5XYZldt0LMeoZ29gcPuwaCOxhTljXIqIG8yo40kVuquIliVOOY7qQspBuHG6sXEqQND
+	 27iVo4rHkeLttkP91rWvRpGluhrb0CyhH2b315zLsYyVHZvJ+QfsN5rBbdpzq4Xv8XvMe
+	 EE9quHEbyFJsJhpSpWOMujPqzwFljt/wfA3HNQk6Vf17ByMyTRfSoNnLcKP0rt3NQmtDh
+	 bMBMc+Hd045fDL9eBdAhhWYtbEAiwsjfUZ6z4ETlINmXg00TRip2vdGCzA7A7IOm/pdpA
+	 FcHko8LGtuFfq4465hFYRhjMUlvuEAhVKeu2uKDmSr+1fTudUZzg+pO904AoIDsogJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=B4dqhXx+;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=lVV8H5QM;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7086071F1C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27DA6071F2F;
 	Fri, 11 Dec 2026 17:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7086071F1C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27DA6071F2F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=B4dqhXx+
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=lVV8H5QM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008626;
-	bh=z6Ik6hqcokJDcdJaSziERNQgnoaVkeYk+zfBiYTM7GY=;
+	s=smtpout1; t=1797008627;
+	bh=YEI/qfqAPlCXTCPlNb+O53JtJvcYsWQ2PPo6u/BHrxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=B4dqhXx+lsTerwmlLRRBegNXVPQ6BBUbaTA94eedl1mMQAQ/vX0FG8yidw79sznH6
-	 SiB0ZAflfKJc79G/EHvHVL0S9fVV7StTgg41BP2Fq+1Pezg5yVKl/QOjcylKvvkiU4
-	 V8cM6QfmCAfWPTUqVYGtdJNwEb1kNTtb2X5WsdmcMZeDUhJo04cIZs74sbEKq5MsIC
-	 hshWlBA+xxmlYytvbuW0HfucqNeba7G1ngBaxQcRst7EtYj+WNepNKNgTXBavHrFWT
-	 4BVb+1J0eAQ3YWl5VjfO8cAEviptkD/t3pEYgGxA6/z6VBVH6vsKHgI6cQZDEtCRhp
-	 XRPUQf6FaNGqA==
+	b=lVV8H5QMKNt3mOLv6MvU542QCygkaNJ6nGav9S76ZAVwCDU9d7mVmuRDnqAivFhuC
+	 d/dLnTefCykR+0Cu3ffldi2GLxQzidZAHXAhsZGzDhnZ+y78LHGijF3QDFq1GH44Zk
+	 Ha9KBPax1+1+h0f1Pj74rq1AVv3KqdCSzcR5Kv5W/AEgQY4X0d63BMa4ncwVy9SHzm
+	 Ip8WwYdBganfOEe3QuhcbqG4W7123BKtaILgqroUyijWrkWPzJr0MxYR7QRT3ArSZu
+	 W3La7wVRskWr4Sa8RURTnN1o+DEkwnDfdv7FfJuQZRXmPukvJuYPdBUkqXc0JY8Ikd
+	 tQfCeuJgaAt9w==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGBB5WgbzdRN;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGBB6tSgzdvG;
 	Fri, 11 Dec 2026 12:03:46 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 53/58] sched/deadline: Keep a reaped deadline task in a rebuild
-Date: Fri, 11 Dec 2026 12:03:28 -0500
-Message-ID: <84f62eb7704b6177be655a0af0599bc056f3028b.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 54/58] sched/deadline: Count a task that departs as its CPU goes offline
+Date: Fri, 11 Dec 2026 12:03:29 -0500
+Message-ID: <1cad0b0a371d5ccbcd668a1d8134ab5e20137e4f.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,428 +101,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the root domains' accounting counts the tasks on
-dl_departed_list, then walks the task list. "sched/deadline: Keep
-departing bandwidth across a root domain rebuild", earlier in this
-series, added that list. A dying deadline task joins the list at its
-last schedule, if its 0-lag time is ahead. Until then, the walk must
-find the task.
+A task that leaves the class, or dies, before its 0-lag time waits on
+dl_departed_list. After a rebuild of the sched domains,
+dl_clear_root_domains() puts its bandwidth back in the root domain of
+its recorded CPU. The rebuild moves an inactive CPU to def_root_domain.
+The clear could then not find the root domain from it, so it drops a
+bandwidth recorded on an inactive CPU. So, before the sched domains
+change, dl_bw_rebuild_begin() records another active CPU of the same
+root domain for each task on the list. The bandwidth is then dropped
+only when its root domain has no active CPU left.
 
-But release_task() can take the task off the task list before that.
-For example, a thread other than the group leader reaps itself in
-exit_notify(). A rebuild in that window drops its bandwidth. Until the
-last schedule, or the 0-lag time if later, sched_setattr() would then
-admit tasks beyond the capacity of the root domain.
+But a task can leave the class after dl_bw_rebuild_begin(), before the
+clear. A deadline thread that exits while CPU hotplug takes its
+recorded CPU offline is enough. Its record stays on the inactive CPU.
+The clear would drop its bandwidth, although its root domain still has
+active CPUs. Until the 0-lag time of the task, sched_setattr() would
+then admit deadline tasks into that root domain beyond its capacity.
 
-Fix this by putting such a task on dl_departed_list in release_task().
-Most reaped tasks hold no bandwidth, so the new dl_task_unhash() first
-tests dl_bw without the rq lock. To make that test safe, an admission
-now holds tasklist_lock for reading. exit_notify() marks the task
-exited under that lock, held for writing. So the admission's existing
-test of exit_state sees every exited task.
-The cost moves to admission, which is rare.
+Fix this by counting such a task as if it were still in the class. The
+clear then counts it on the CPU that the walk of the task list would
+pick. A task that departed earlier may run anywhere, under another
+policy. The clear keeps such a task on its recorded CPU. This task ran
+in the class on a CPU of its mask until it departed. dl_task_depart()
+marks it through dl_bw_skip_gen. dl_task_undepart() clears the mark of a
+task that a boost takes off the list before the clear. The walk then
+counts it.
 
-A boost back into the class now keeps an exited task on the list too,
-as it may be off the task list already. So dl_clear_root_domains() now
-counts a listed task that runs in the class. It reads the task without
-its locks. Its comment says what counts a task that this read misses.
-
-By reading, one case is left. sched_setaffinity() waits for a rebuild
-only for a task with the SCHED_DEADLINE policy, which a boost does not
-give. So it can change the mask of a boosted exited task during that
-read. Its bandwidth can then stay in the wrong root domain until its
-bandwidth is released, the task moves, or the next rebuild. Waiting
-for a task in the class would not close it: a boost starts without
-cpuset_mutex.
-
-A Spin model of an earlier version of this series found the bug. It
-was not reproduced. A model of the fix found no error, but Spin does
-not check memory ordering.
+Earlier patches of this series keep departed bandwidth across a
+rebuild, but leave this window open. Before them, every rebuild dropped
+it. The bug was found by reading, and was not reproduced.
 
 Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- include/linux/sched.h          |   4 +-
- include/linux/sched/deadline.h |   1 +
- kernel/exit.c                  |   2 +
- kernel/sched/deadline.c        | 182 +++++++++++++++++++++++++--------
- kernel/sched/syscalls.c        |  10 ++
- 5 files changed, 158 insertions(+), 41 deletions(-)
+ include/linux/sched.h   |  6 ++--
+ kernel/sched/deadline.c | 66 ++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 58 insertions(+), 14 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index c681b7636109..c0c276de879c 100644
+index c0c276de879c..bf9d287884f7 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -768,7 +768,9 @@ struct sched_dl_entity {
+@@ -768,9 +768,9 @@ struct sched_dl_entity {
  	 * @dl_bw_skip_gen is the value of dl_bw_gen when a rebuild of the
  	 * accounting left the task out. Before the walk of the task list
  	 * ends, a move of the task can then count the bandwidth. So can a
--	 * boost of a departed task back into the class.
-+	 * boost of a departed task back into the class. dl_task_undepart()
-+	 * can also set it one ahead, to ask the next dl_clear_root_domains()
-+	 * to count the task.
+-	 * boost of a departed task back into the class. dl_task_undepart()
+-	 * can also set it one ahead, to ask the next dl_clear_root_domains()
+-	 * to count the task.
++	 * boost of a departed task back into the class. dl_task_depart()
++	 * and dl_task_undepart() can also set it one ahead, to ask the next
++	 * dl_clear_root_domains() to count the task.
  	 *
  	 * @dl_bw_resv_cpu is a CPU of the root domain where a cpuset attach
  	 * in progress reserved room for the bandwidth, or -1.
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index 29fcc60b6ad8..3ee84ad047ac 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -33,6 +33,7 @@ struct root_domain;
- extern void dl_bw_rebuild_begin(void);
- extern void dl_rebuild_rd_accounting(void);
- extern bool dl_task_holds_bw(struct task_struct *p);
-+extern void dl_task_unhash(struct task_struct *p);
- /*
-  * Keep a rebuild of the root domains' accounting and an admission of
-  * bandwidth from running at the same time. With cpusets, cpuset_mutex
-diff --git a/kernel/exit.c b/kernel/exit.c
-index d5e7bc2af804..1656b4d1b661 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -13,6 +13,7 @@
- #include <linux/sched/task.h>
- #include <linux/sched/task_stack.h>
- #include <linux/sched/cputime.h>
-+#include <linux/sched/deadline.h>
- #include <linux/interrupt.h>
- #include <linux/module.h>
- #include <linux/capability.h>
-@@ -264,6 +265,7 @@ void release_task(struct task_struct *p)
- 
- 	write_lock_irq(&tasklist_lock);
- 	ptrace_release_task(p);
-+	dl_task_unhash(p);
- 	__exit_signal(&post, p);
- 
- 	/*
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 75bdc36ed6d3..b3b8d9323022 100644
+index b3b8d9323022..f0c169ff7e09 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -243,23 +243,26 @@ static unsigned int dl_task_count_cpu(struct task_struct *p);
-  *  - One less: the clear wiped the bandwidth. The clear puts back a
-  *    departed task, and the walk counts a task in the class.
-  *  - Older: an earlier rebuild dropped the bandwidth. A departed task
-- *    stays out. A task in the class is counted again. So is a departed
-- *    task that a boost brings back into the class.
-+ *    that is out of the class stays out, unless dl_task_undepart()
-+ *    marked it one rebuild ahead in dl_bw_skip_gen. A task in the class
-+ *    is counted again. So is a departed task that a boost brings back
-+ *    into the class.
-  *
-  * Outside a rebuild, a release removes the bandwidth only if the value is
-  * equal.
+@@ -253,12 +253,16 @@ static unsigned int dl_task_count_cpu(struct task_struct *p);
   *
   * The CPU recorded can go offline. Before the rebuild,
   * dl_bw_rebuild_begin() then records another active CPU of the same root
-- * domain. A rebuild still drops the bandwidth in three cases. No root
-+ * domain. A rebuild still drops the bandwidth in two cases. No root
-  * domain then counts it until the 0-lag time.
+- * domain. A rebuild still drops the bandwidth in two cases. No root
+- * domain then counts it until the 0-lag time.
++ * domain. A rebuild still drops the bandwidth when that root domain has
++ * no active CPU left. No root domain then counts it until the 0-lag
++ * time.
   *
-  *  - The root domain has no active CPU left.
-  *  - The task leaves the class while the sched domains are rebuilt,
-  *    after dl_bw_rebuild_begin(), and its recorded CPU goes offline.
-- *  - release_task() takes the task off the task list, and its last
-- *    schedule comes after the walk. The walk does not find the task, and
-- *    it was not on the departed list when the list was put back.
-+ *
-+ * release_task() can take a task off the task list before its last
-+ * schedule. The walk would then miss it. So dl_task_unhash() puts a
-+ * reaped deadline task on the list, while it is still in the class.
+- *  - The root domain has no active CPU left.
+- *  - The task leaves the class while the sched domains are rebuilt,
+- *    after dl_bw_rebuild_begin(), and its recorded CPU goes offline.
++ * A task can also leave the class after dl_bw_rebuild_begin(), while its
++ * recorded CPU goes offline. dl_task_depart() then marks it, and
++ * dl_clear_root_domains() counts it on the CPU the walk would pick, even
++ * if its old root domain has no active CPU left. Unlike a task that
++ * departed before the rebuild, it ran in the class on a CPU of its mask
++ * until it left.
   *
-  * A task can also depart after dl_clear_root_domains(), and before the
-  * walk reaches it. Priority inheritance can deboost it, or it can die.
-@@ -442,10 +445,12 @@ static void dl_task_count_bw(struct task_struct *p, int cpu)
- 
- /*
-  * Put @p on dl_departed_list. The root domain of the CPU recorded with @p
-- * keeps the bandwidth of @p. @p leaves SCHED_DEADLINE, or dies, before its
-- * 0-lag time. Do nothing if @p is on the list already, or if no CPU is
-- * recorded: no root domain counts the bandwidth then. The caller holds
-- * the rq lock of @p.
-+ * keeps the bandwidth of @p. @p leaves SCHED_DEADLINE or dies before its
-+ * 0-lag time, or release_task() reaps it. Do nothing if no CPU is
-+ * recorded: no root domain counts the bandwidth then. If @p is on the
-+ * list already, leave it there. If the last dl_clear_root_domains() left
-+ * it out, count it now, unless the sched domains are being rebuilt. The
-+ * caller holds the rq lock of @p.
+  * release_task() can take a task off the task list before its last
+  * schedule. The walk would then miss it. So dl_task_unhash() puts a
+@@ -448,9 +452,10 @@ static void dl_task_count_bw(struct task_struct *p, int cpu)
+  * keeps the bandwidth of @p. @p leaves SCHED_DEADLINE or dies before its
+  * 0-lag time, or release_task() reaps it. Do nothing if no CPU is
+  * recorded: no root domain counts the bandwidth then. If @p is on the
+- * list already, leave it there. If the last dl_clear_root_domains() left
+- * it out, count it now, unless the sched domains are being rebuilt. The
+- * caller holds the rq lock of @p.
++ * list already, leave it there. While the sched domains are rebuilt,
++ * mark @p if its recorded CPU is inactive. Outside that rebuild, count
++ * @p if the last dl_clear_root_domains() left it out. The caller holds
++ * the rq lock of @p.
   */
  static void dl_task_depart(struct task_struct *p)
  {
-@@ -454,8 +459,25 @@ static void dl_task_depart(struct task_struct *p)
- 
- 	lockdep_assert_irqs_disabled();
+@@ -461,6 +466,25 @@ static void dl_task_depart(struct task_struct *p)
  	guard(raw_spinlock)(&dl_departed_lock);
--	if (!list_empty(&dl_se->dl_departed_node) || dl_se->dl_bw_cpu < 0)
-+	if (dl_se->dl_bw_cpu < 0)
+ 	if (dl_se->dl_bw_cpu < 0)
  		return;
-+	if (!list_empty(&dl_se->dl_departed_node)) {
-+		/*
-+		 * dl_clear_root_domains() reads a task on the list without its
-+		 * locks. It can find @p just dead, or out of the class. It can
-+		 * then leave @p out: if an earlier rebuild dropped the
-+		 * bandwidth of @p, or if its recorded CPU is inactive. @p keeps
-+		 * its bandwidth until its 0-lag time, so count it now.
-+		 */
-+		if (dl_se->dl_bw_gen != dl_bw_gen &&
-+		    READ_ONCE(dl_se->dl_bw_skip_gen) == dl_bw_gen &&
-+		    !dl_bw_rebuilding()) {
-+			cpu = dl_task_count_cpu(p);
-+			if (cpu < nr_cpu_ids)
-+				dl_task_count_bw(p, cpu);
-+		}
-+		return;
-+	}
- 	/*
- 	 * Count @p now if it departs after dl_clear_root_domains(), before
- 	 * the walk of the task list reaches it, as the walk would have. See
-@@ -474,10 +496,40 @@ static void dl_task_depart(struct task_struct *p)
- }
- 
- /*
-- * Take @p off dl_departed_list, if it is on it. @p comes back to the
-- * deadline class. It keeps the CPU recorded with its bandwidth, and
-- * releases that bandwidth when it leaves the class again. The caller holds
-- * the rq lock of @p.
-+ * Put @p on dl_departed_list if it is a deadline task with a bandwidth.
-+ * release_task() calls this before it takes @p off the task list, so
-+ * that a rebuild still counts @p until its last schedule. That schedule,
-+ * or the inactive timer after it, takes @p off the list. The caller holds
-+ * tasklist_lock for writing: no walk of the task list runs meanwhile.
-+ */
-+void dl_task_unhash(struct task_struct *p)
-+{
-+	struct rq_flags rf;
-+	struct rq *rq;
-+
-+	lockdep_assert_held_write(&tasklist_lock);
 +	/*
-+	 * release_task() calls this for every task. So skip the locks for
-+	 * a task without a bandwidth. No admission can set dl_bw from here
-+	 * on: __sched_setscheduler() admits under tasklist_lock for reading,
-+	 * and refuses a task whose exit_state is set. exit_notify() set it
-+	 * under tasklist_lock for writing, before this.
++	 * While the sched domains are rebuilt, the CPU recorded can be going
++	 * offline. dl_bw_rebuild_begin() recorded an active CPU only for the
++	 * tasks on the list at that time. So dl_clear_root_domains() would
++	 * drop the bandwidth of @p. But every caller has @p in the class, or
++	 * just leaving it, so @p ran on a CPU of its mask. If the bandwidth
++	 * of @p is counted now, mark @p, so that the clear counts it on the
++	 * CPU the walk would pick.
++	 *
++	 * Until the clear, only a release can change the record or dl_bw_gen
++	 * of @p. Every count and every move waits for the end of the rebuild.
++	 * A release takes @p off the list and leaves the mark. Outside an
++	 * admission, dl_bw is cleared right after the release, so that stale
++	 * mark is harmless. An admission waits for the end of the walk, so
++	 * its release cannot run before the clear.
 +	 */
-+	if (!READ_ONCE(p->dl.dl_bw))
-+		return;
-+
-+	/* The release of the bandwidth can still clear dl_bw: test again. */
-+	rq = task_rq_lock(p, &rf);
-+	if (dl_task(p) && dl_task_holds_bw(p))
-+		dl_task_depart(p);
-+	task_rq_unlock(rq, p, &rf);
-+}
-+
-+/*
-+ * Take @p off dl_departed_list, if it is on it and has not exited. @p
-+ * comes back to the deadline class. It keeps the CPU recorded with its
-+ * bandwidth, and releases that bandwidth when it leaves the class again.
-+ * The caller holds the rq lock of @p.
-  *
-  * A rebuild may have dropped the bandwidth while @p was departed. No root
-  * domain counts it then, while @p runs in the class again. Count it on
-@@ -494,7 +546,23 @@ static void dl_task_undepart(struct task_struct *p)
- 	if (list_empty(&dl_se->dl_departed_node))
- 		return;
- 	guard(raw_spinlock)(&dl_departed_lock);
--	list_del_init(&dl_se->dl_departed_node);
-+	/*
-+	 * Keep a task that has exited on the list. It may be off the task list
-+	 * already (dl_task_unhash()), and a rebuild must still count it.
-+	 */
-+	if (!p->exit_state) {
-+		list_del_init(&dl_se->dl_departed_node);
-+	} else if (dl_se->dl_bw_gen != dl_bw_gen && dl_bw_rebuilding()) {
-+		/*
-+		 * A boost brought back an exited task whose bandwidth an
-+		 * earlier rebuild dropped. A deboost can take @p out of the
-+		 * class, or @p can die, before dl_clear_root_domains() ends
-+		 * this rebuild of the sched domains. The clear then skips that
-+		 * bandwidth, and the walk skips @p too. So mark @p one rebuild
-+		 * ahead: the clear increments dl_bw_gen, then counts @p.
-+		 */
++	if (dl_bw_rebuilding() && dl_se->dl_bw_gen == dl_bw_gen &&
++	    !cpu_active(dl_se->dl_bw_cpu))
 +		WRITE_ONCE(dl_se->dl_bw_skip_gen, dl_bw_gen + 1);
-+	}
- 	if (dl_se->dl_bw_gen != dl_bw_gen && !dl_bw_move_blocked(p)) {
- 		unsigned int cpu = dl_task_count_cpu(p);
- 
-@@ -4613,9 +4681,9 @@ static void dl_add_task_root_domain(struct task_struct *p)
- 		 * dl_bw_gen stays old, so its release removes nothing. A later
- 		 * rebuild counts it again. So does the move of the task to an
- 		 * active CPU. Mark the task, so that the move does not wait
--		 * for the end of the walk. A departed task is not left out:
--		 * the code below counts it on the CPU recorded, if that CPU
--		 * is active.
-+		 * for the end of the walk. Leave a task on the departed list
-+		 * to the code below: dl_clear_root_domains() already counted
-+		 * it or marked it.
- 		 */
- 		WRITE_ONCE(p->dl.dl_bw_skip_gen, dl_bw_gen);
- 		goto unlock;
-@@ -4636,22 +4704,17 @@ static void dl_add_task_root_domain(struct task_struct *p)
- 	if (p->dl.dl_bw_gen == dl_bw_gen)
- 		goto unlock;
- 	if (!list_empty(&p->dl.dl_departed_node)) {
--		int recorded = p->dl.dl_bw_cpu;
--
+ 	if (!list_empty(&dl_se->dl_departed_node)) {
  		/*
--		 * A dead task that is not reaped yet can still be on the
--		 * departed list. If an earlier rebuild dropped its bandwidth
--		 * (its dl_bw_gen is older), dl_clear_root_domains() did not
--		 * put it back, and its release removes nothing. Skip it here
--		 * too. Else the clear wiped the bandwidth: the task died after
--		 * the clear, or its CPU is not active. Count it in the root
--		 * domain of the CPU recorded, if that CPU is active.
-+		 * dl_clear_root_domains() counted the tasks on the list that
-+		 * run in the class. But it reads a task without its locks, and
-+		 * can leave out one that runs in the class. This walk holds the
-+		 * pi_lock of @p. If @p runs in the class, count it here, even
-+		 * if an earlier rebuild dropped its bandwidth. Skip a dead
-+		 * task: its last schedule counts it in dl_task_depart() if its
-+		 * 0-lag time is ahead, or releases its bandwidth.
- 		 */
--		if (p->dl.dl_bw_gen != dl_bw_gen - 1)
-+		if (cpu >= nr_cpu_ids || READ_ONCE(p->__state) == TASK_DEAD)
- 			goto unlock;
--		if (recorded < 0 || !cpu_active(recorded))
--			goto unlock;
--		cpu = recorded;
- 	} else if (READ_ONCE(p->__state) == TASK_DEAD && p->dl.dl_bw_cpu < 0) {
+ 		 * dl_clear_root_domains() reads a task on the list without its
+@@ -552,6 +576,13 @@ static void dl_task_undepart(struct task_struct *p)
+ 	 */
+ 	if (!p->exit_state) {
+ 		list_del_init(&dl_se->dl_departed_node);
++		/*
++		 * Off the list, @p needs no count from the clear. Clear the
++		 * mark: after the clear, it would make dl_task_depart() count
++		 * nothing if @p departs again before the walk reaches it.
++		 */
++		if (dl_se->dl_bw_skip_gen == dl_bw_gen + 1)
++			WRITE_ONCE(dl_se->dl_bw_skip_gen, dl_bw_gen);
+ 	} else if (dl_se->dl_bw_gen != dl_bw_gen && dl_bw_rebuilding()) {
  		/*
- 		 * Skip a dead task that is not on the departed list and has
-@@ -4809,9 +4872,10 @@ void dl_rebuild_rd_accounting(void)
-  * Clear every root domain before a rebuild of their accounting, and count
-  * the rebuild in dl_bw_gen. Put back the bandwidth of their servers. Put
-  * back the bandwidth of the tasks on dl_departed_list, which the walk of
-- * the task list can miss. Put each in the root domain of the CPU recorded
-- * for it, or drop it if that CPU is not active.
-- * dl_add_task_root_domain() then adds the deadline tasks.
-+ * the task list can miss. Count a task that still runs in the class on
-+ * the CPU the walk would pick. Put a task out of the class in the root
-+ * domain of the CPU recorded for it. If that CPU is not active, drop its
-+ * bandwidth. dl_add_task_root_domain() then adds the deadline tasks.
+ 		 * A boost brought back an exited task whose bandwidth an
+@@ -4875,7 +4906,8 @@ void dl_rebuild_rd_accounting(void)
+  * the task list can miss. Count a task that still runs in the class on
+  * the CPU the walk would pick. Put a task out of the class in the root
+  * domain of the CPU recorded for it. If that CPU is not active, drop its
+- * bandwidth. dl_add_task_root_domain() then adds the deadline tasks.
++ * bandwidth, or count it on the CPU the walk would pick if dl_bw_skip_gen
++ * marks the task. dl_add_task_root_domain() then adds the deadline tasks.
   */
  static void dl_clear_root_domains(void)
  {
-@@ -4846,23 +4910,60 @@ static void dl_clear_root_domains(void)
- 	if (def_root_domain.visit_cookie != cookie)
- 		dl_clear_root_domain(&def_root_domain);
- 	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
-+		struct task_struct *p = dl_task_of(dl_se);
-+
- 		cpu = dl_se->dl_bw_cpu;
-+		if (cpu < 0)
-+			goto left_out;
-+		/*
-+		 * A task on the list can still run in the class: a reaped
-+		 * task before its last schedule, or an exited task that a
-+		 * boost brought back. Count it on the CPU the walk would
-+		 * pick. The CPU recorded can be stale, and an earlier
-+		 * rebuild can have dropped the bandwidth.
-+		 *
-+		 * dl_departed_lock nests inside the locks of the task, so
-+		 * read the task without them (data_race()). The rebuild
-+		 * keeps cpuset changes and hotplug out. sched_setaffinity()
-+		 * takes cpuset_mutex only for a task with the
-+		 * SCHED_DEADLINE policy, which a boost does not set. So the
-+		 * mask of a boosted exited task can change meanwhile. The
-+		 * CPU can then be wrong until the bandwidth is released,
-+		 * the task moves, or the next rebuild.
-+		 *
-+		 * The read can also miss a boost or a death in progress,
-+		 * and leave the task out. It is then counted later:
-+		 *  - by the walk, if it runs in the class and is still on the
-+		 *    task list;
-+		 *  - by dl_task_undepart(), if a boost brings it back;
-+		 *  - by dl_task_depart(), if it leaves the class or dies.
-+		 */
-+		if (data_race(dl_task(p)) && READ_ONCE(p->__state) != TASK_DEAD) {
-+			cpu = data_race(dl_task_count_cpu(p));
-+			if (cpu >= nr_cpu_ids)
-+				goto left_out;
-+			goto count;
-+		}
- 		/*
- 		 * Skip bandwidth that an earlier rebuild dropped. It is not
- 		 * counted now, and its release removes nothing
--		 * (dl_task_release_bw()).
-+		 * (dl_task_release_bw()). Count it anyway if
-+		 * dl_task_undepart() asked for it through dl_bw_skip_gen: a
-+		 * boost brought an exited task back into the class.
- 		 */
--		if (dl_se->dl_bw_gen != dl_bw_gen - 1)
-+		if (dl_se->dl_bw_gen != dl_bw_gen - 1 &&
-+		    dl_se->dl_bw_skip_gen != dl_bw_gen)
- 			goto left_out;
- 		/*
--		 * Drop the bandwidth of a task whose CPU is inactive.
-+		 * Drop the bandwidth of a departed task whose CPU is inactive.
- 		 * dl_bw_rebuild_begin() recorded another CPU if the root
+@@ -4960,9 +4992,21 @@ static void dl_clear_root_domains(void)
  		 * domain that counted the task had an active one left. The
  		 * release then removes nothing. A boost of the task back into
  		 * the class counts it again (dl_task_undepart()).
++		 *
++		 * Count a task marked through dl_bw_skip_gen instead, on the
++		 * CPU the walk would pick. dl_task_depart() or
++		 * dl_task_undepart() marked it while the sched domains were
++		 * rebuilt. It was in the class then, so it ran on a CPU of its
++		 * mask. The mask is read without the locks of the task, as
++		 * above.
  		 */
--		if (cpu < 0 || !cpu_active(cpu))
-+		if (!cpu_active(cpu))
- 			goto left_out;
-+count:
+-		if (!cpu_active(cpu))
+-			goto left_out;
++		if (!cpu_active(cpu)) {
++			if (dl_se->dl_bw_skip_gen != dl_bw_gen)
++				goto left_out;
++			cpu = data_race(dl_task_count_cpu(p));
++			if (cpu >= nr_cpu_ids)
++				goto left_out;
++		}
+ count:
  		dl_b = dl_bw_of(cpu);
  		raw_spin_lock(&dl_b->lock);
- 		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-@@ -4980,7 +5081,8 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
- 	 * change takes it off the list in sched_dl_overflow().)
- 	 * cancel_inactive_timer() above stopped the release: the task
- 	 * releases its bandwidth when it leaves the class again.
--	 * So take it off the list, and keep its recorded CPU. The release
-+	 * So take it off the list, unless it has exited
-+	 * (dl_task_undepart()), and keep its recorded CPU. The release
- 	 * removes the bandwidth from the root domain of that CPU. If the task
- 	 * moved to another root domain meanwhile, its next wakeup or migration
- 	 * there moves the bandwidth and the record, as for any deadline task. A
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index dfea66885aed..fcdeb2fc832a 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -627,6 +627,13 @@ int __sched_setscheduler(struct task_struct *p,
- 			return retval;
- 		dl_locked = true;
- 		dl_accounting_lock();
-+		/*
-+		 * exit_notify() and release_task() take tasklist_lock for
-+		 * writing. Hold it for reading, so that this admission runs
-+		 * before or after them. The test of exit_state below then
-+		 * refuses a task that has exited. See dl_task_unhash().
-+		 */
-+		read_lock(&tasklist_lock);
- 	}
- 
- 	/*
-@@ -731,6 +738,7 @@ int __sched_setscheduler(struct task_struct *p,
- 		policy = oldpolicy = -1;
- 		task_rq_unlock(rq, p, &rf);
- 		if (dl_locked) {
-+			read_unlock(&tasklist_lock);
- 			dl_accounting_unlock();
- 			cpuset_unlock();
- 			dl_locked = false;
-@@ -845,6 +853,7 @@ int __sched_setscheduler(struct task_struct *p,
- 
- 	if (pi) {
- 		if (dl_locked) {
-+			read_unlock(&tasklist_lock);
- 			dl_accounting_unlock();
- 			cpuset_unlock();
- 		}
-@@ -860,6 +869,7 @@ int __sched_setscheduler(struct task_struct *p,
- unlock:
- 	task_rq_unlock(rq, p, &rf);
- 	if (dl_locked) {
-+		read_unlock(&tasklist_lock);
- 		dl_accounting_unlock();
- 		cpuset_unlock();
- 	}
 -- 
 2.47.3
 
