@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008632;
-	b=GaNwneEzLunRx6UFZw+L8p9Lv1m/1CwkmYbHRI+Dmtf5b7I6uEzBWg2lsFx3fCKaJvbo
-	 AwKZ1GMX0HUNKtC8HoOIaPpTpFyQn/III6ZgbrQEFkYmsIWWyP6AfoNuEZK7FJZhoE2JY
-	 n4y9ecVkvKC8436sQu+/XiRTHkmSIA3Z8biYJ88/lm2uO0H2juuhZD4wO5b4FItgZBgX8
-	 268MRuTLliYWYUvK9g2QSPgBCQYcafi2Cl1XvaljehNOJIUsI4wQyFZ5ivd9ih5zwZc3h
-	 mOiI4Tu4MflTYAbagBN/c+NWXxq9i90BS8q2digu/0Z9ejRyizwwCev0zaZNH0lYUZQ==
+	t=1797008638;
+	b=B1hqOHXa4vtWiqHH2abhUGlYS8wb+0q9IDUb3bi8w+DDBruSg3Bum40hyaMO0tZGi4Q5
+	 nNX0WcRWWkraAo/ctTxiS2xEHkSVOXlm77ro8Dz6o4ML6SiO5YcWXZt9PwR5rAFSsnc8Q
+	 IU+z+gCZ3o7ozh4w4WQG2vPzQFUnCTitnHwceIjngXSmoSGS+Jn/kXMvtUv2vZx6OO+bl
+	 0/UPjifFi+qUMYAqC096z76bRcRbYUG2LqMb52Y7dGtbPIrqLSg6NikA76wA7jSdvWxhZ
+	 LzP4nO4bjSn4uKytNkCimw2fXNfD975hIbjP6JwtGAXwgkTSBolOTGVdLIeTxFDeT+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008638;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZfdszYvQxoL0Ram3Ce+OEvfk6ej2i2E28bFh/bdFAZo=;
-	b=P9My7MWci2Ni47Eko2TDQ8PRq9fnP1nAWS2T+uZXmr/akwhPqO4vg7XHRlSWX4TXT6oO
-	 lapUy8NsoHhkQmUlA6VTqVjqE1WitGR1iaKSTZ7uwyTsSvvvElDY2j4+Ef6OqGTlY6JDP
-	 dGTBNRKTBUkwxduLJFZNIzYJQcpm+H87B5hDeYXT9zbcDoMU72nOCUjh5PIMOLJdDe1VT
-	 1q1If5UDHHlEm5aiK6TzPXUr3WwiFHfalN1+9SWIUyoEn4Y9GThenSGFvKXdCbRL+AU4c
-	 8dtuqIHL2dEWh4SFbn743PYNjXlesW87JcmaNL2GDcZwZnR5/4hW7Iqiu0bSeDptNRA==
+	bh=O4mq2NTq/af+SrPrhMB7/PBVqdGyPhhT2mWUNrr3tms=;
+	b=PKqaULOWOqSChWXqlSpHyJWQr+1d43LQ19/TTWalt1SDXhJXinoi1lhSLDI2wIw8HCBW
+	 S5Z1xVXp1O+MPI0EVH3zi9G5Cwlz9xJL+KwluRCZUDcL9wW0ALGV+40jsz5IsUC4OedHT
+	 A3OI+yCqbm/jSimSuyJRFfC62DbknI86BfbbscaJd64PI1E2z8ppvKu/B1XtP8lDMmjfc
+	 Ndi7x/8qQcnxQNwliuXEBQE8bizck1iLNLz9TJWdNdSLZq7ZAEqURAYdqzxATJseqmMjA
+	 93pNUTeOyziIi+DrhJDchX4WdN6ZKbn6lRAPgbZ0nyup6ZT8Nsru48PWbjgIgqthoeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nEKf+Hk1;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ba0CjL9j;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E42760A261B;
-	Fri, 11 Dec 2026 17:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E42760A261B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D02E60A3839;
+	Fri, 11 Dec 2026 17:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D02E60A3839
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nEKf+Hk1
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ba0CjL9j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008624;
-	bh=ZfdszYvQxoL0Ram3Ce+OEvfk6ej2i2E28bFh/bdFAZo=;
+	s=smtpout1; t=1797008626;
+	bh=O4mq2NTq/af+SrPrhMB7/PBVqdGyPhhT2mWUNrr3tms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nEKf+Hk1izBsBfe28C7Cpb5IZvn4ia7PoU8NR7KJkJrEF/rQPR2Pf8ORE0+7St3Et
-	 8ybl56aS6gBFbFqBrRG6MZdWHa/5ovGo8eN7+IY6g3RNrbyUF3xwVlrO8qUeKuus47
-	 PxnpDz1D/pNtIpqGkCFkS6rjLW847JQmiw2x6A3Ok7nzWdDUM4QZmp4a4897mZKBor
-	 4aP22Q/SxrsHXe/rx/gZDRlAl6UeAv4UJWS8IBykLry+h+zVRHnr17Emas/a7xUp/8
-	 HFqFMgpXfaL2kQKiTaDnTE6aNygqVKrRZpRW/u2ChCpkpKx0lZY3U89tE2UdbaSM1B
-	 b/WSpopNgddog==
+	b=ba0CjL9jYz0CeL5RrDebqY4mQgoY6rn3jP/Uo2V16KpVz1MCsvLe7IZR7Nqh1/OFU
+	 hBBLzFWNK1qxyDsP+YHVJ6ix5SDlMfI/PCwBn2+rK1OhKpqk65eGZv9vtjgfNRgWRR
+	 ekq5B6g5OTSq6Nb2pD83nlNgDtQvbyYlU8FzP+XBpvKyKoFAJj3867lch63ZSir2BF
+	 9PzbXUQEaFcFdOn1XBs+bh4sbkamDezObTHsgMVXVgHwR5MnTukBAhQY3T9j4paZ2p
+	 Juxs7aCeOrEelY4QZrPLORl74gGcpBkG9T7XJRCNO3sBMA9FLilNcxvQFHZ655S+A/
+	 NR71WiQV4fkdw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB76qhHzf0s;
-	Fri, 11 Dec 2026 12:03:43 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB96yDQzf0v;
+	Fri, 11 Dec 2026 12:03:45 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 40/58] sched/deadline: Count only active CPUs when spreading extra_bw
-Date: Fri, 11 Dec 2026 12:03:15 -0500
-Message-ID: <c48ab20811f198c6ceccfa819c4b1c78f3e829a6.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 50/58] cgroup/cpuset: Add cpuset_cpus_allowed_rcu()
+Date: Fri, 11 Dec 2026 12:03:25 -0500
+Message-ID: <9fa9ee441612acb6392ce078592ab3b4fac093cf.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,76 +101,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__dl_add() and __dl_sub() change the total_bw of a root domain. They
-also spread the change over the extra_bw of its active CPUs, which
-GRUB uses for SCHED_FLAG_RECLAIM tasks. So their cpus argument must
-count the active CPUs. Most callers pass dl_bw_cpus(), which does.
+Later in this series, "sched/deadline: Count a task that departs
+while a rebuild walks the tasks" makes dl_task_depart() pick a CPU as
+a rebuild does. When no CPU of the task's mask is active, it reads the
+CPUs of the task's cpuset. But dl_task_depart() holds the rq lock. So
+it can take neither cpuset_mutex nor callback_lock, which sleeps on
+PREEMPT_RT. Add cpuset_cpus_allowed_rcu() for such a caller. Nothing
+calls it yet: no functional change.
 
-Two callers pass cpumask_weight(rd->span) instead. That also counts
-the CPUs of the span which are not active. Each active CPU then gets
-a smaller share of the change than it should. The error grows with
-the number of these CPUs. A later change made with dl_bw_cpus() does
-not undo it exactly.
+The new function reads the cpusets under RCU alone. RCU keeps them
+from being freed. A change of the cpusets in progress can make the
+mask stale, and the caller must accept that. The comment of
+guarantee_active_cpus() now allows such a call.
 
-A CPU which is not online is in the span of def_root_domain. This
-holds from boot, and after the rebuild which follows an offline.
-Until that rebuild, a CPU that goes offline stays in the span of its
-root domain. This affects:
-- dl_task_offline_migration(), which moves a throttled task away from
-  a CPU that went offline. The error lasts until the next rebuild
-  resets extra_bw.
-- dl_add_task_root_domain(), which counts each task at a rebuild.
-  With isolcpus=domain or an isolated cpuset partition, the isolated
-  CPUs and their deadline tasks are in def_root_domain. Each rebuild
-  then makes the error again, as long as one possible CPU is not
-  online. Without isolated CPUs, def_root_domain has no active CPU,
-  and nothing is spread.
+During a rebuild, cpuset_mutex is held and no attach runs. So the mask
+matches the one the rebuild reads. By reading, two cases are left:
+- As on tip, a fork leaves the child in the top cpuset until
+  cgroup_post_fork(), which takes no cpuset_mutex. Another task can
+  make the child a deadline task in that window. If its mask then has
+  no active CPU, a rebuild reads the CPUs of the top cpuset, not those
+  of the child's cpuset. It can count the child in the wrong root
+  domain until its next move. This was not tried.
+- Outside a rebuild, the function can return a CPU of the old cpuset
+  of a task. Its bandwidth then stays in the wrong root domain until
+  the next move. Two later patches reach it there, through
+  dl_task_count_cpu(): "sched/deadline: Count again a departed task
+  that a boost brings back" and "sched/deadline: Keep a reaped
+  deadline task in a rebuild".
 
-SCHED_FLAG_RECLAIM tasks would then reclaim more than their share
-after an add, and less after a removal. A rebuild only adds. This was
-found by reading.
-
-Fix this by passing dl_bw_cpus() of the CPU whose root domain changes.
-
-Fixes: 59d06cea1198 ("sched/deadline: Fix bandwidth accounting at all levels after offline migration")
-Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/linux/cpuset.h |  7 +++++++
+ kernel/cgroup/cpuset.c | 20 +++++++++++++++++++-
+ 2 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 7659666848aa..c0c018aff67a 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1126,7 +1126,7 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 			dl_b = &rcu_dereference_root_domain(src_rq->rd)->dl_bw;
- 			raw_spin_lock(&dl_b->lock);
- 			__dl_sub(dl_b, p->dl.dl_bw,
--				 cpumask_weight(rcu_dereference_root_domain(src_rq->rd)->span));
-+				 dl_bw_cpus(cpu_of(src_rq)));
- 			raw_spin_unlock(&dl_b->lock);
- 		}
- 		/*
-@@ -1138,7 +1138,7 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 		dl_b = &rcu_dereference_root_domain(later_rq->rd)->dl_bw;
- 		raw_spin_lock(&dl_b->lock);
- 		__dl_add(dl_b, p->dl.dl_bw,
--			 cpumask_weight(rcu_dereference_root_domain(later_rq->rd)->span));
-+			 dl_bw_cpus(cpu_of(later_rq)));
- 		raw_spin_unlock(&dl_b->lock);
- 		dl_record_bw_cpu(&p->dl, later_rq->cpu);
- 		WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
-@@ -4479,7 +4479,7 @@ static void dl_add_task_root_domain(struct task_struct *p)
- 	dl_b = &rcu_dereference_root_domain(rq->rd)->dl_bw;
+diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
+index 23bd676f74da..f61c8837dc86 100644
+--- a/include/linux/cpuset.h
++++ b/include/linux/cpuset.h
+@@ -79,6 +79,7 @@ extern void cpuset_unlock(void);
+ extern void lockdep_assert_cpuset_lock_held(void);
+ extern void cpuset_cpus_allowed_locked(struct task_struct *p, struct cpumask *mask);
+ extern void cpuset_cpus_allowed(struct task_struct *p, struct cpumask *mask);
++extern void cpuset_cpus_allowed_rcu(struct task_struct *p, struct cpumask *mask);
+ extern bool cpuset_cpus_allowed_fallback(struct task_struct *p);
+ extern bool cpuset_cpus_allowed_without(struct task_struct *p, int cpu,
+ 					struct cpumask *mask);
+@@ -213,6 +214,12 @@ static inline void cpuset_cpus_allowed(struct task_struct *p,
+ 	cpuset_cpus_allowed_locked(p, mask);
+ }
  
- 	raw_spin_lock(&dl_b->lock);
--	__dl_add(dl_b, p->dl.dl_bw, cpumask_weight(rcu_dereference_root_domain(rq->rd)->span));
-+	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
- 	raw_spin_unlock(&dl_b->lock);
- 	dl_record_bw_cpu(&p->dl, cpu);
- 	WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
++static inline void cpuset_cpus_allowed_rcu(struct task_struct *p,
++					   struct cpumask *mask)
++{
++	cpuset_cpus_allowed_locked(p, mask);
++}
++
+ static inline bool cpuset_cpus_allowed_fallback(struct task_struct *p)
+ {
+ 	return false;
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 7cc857717995..315466725867 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -511,7 +511,8 @@ static inline bool partition_is_populated(struct cpuset *cs,
+  * One way or another, we guarantee to return some non-empty subset
+  * of cpu_active_mask.
+  *
+- * Call with callback_lock or cpuset_mutex held.
++ * Call with callback_lock or cpuset_mutex held. Or call it under RCU
++ * alone, and accept a stale mask, as cpuset_cpus_allowed_rcu() does.
+  */
+ static void guarantee_active_cpus(struct cpuset *cs, struct task_struct *tsk,
+ 				  struct cpumask *pmask)
+@@ -4861,6 +4862,23 @@ void cpuset_cpus_allowed(struct task_struct *tsk, struct cpumask *pmask)
+ 	spin_unlock_irqrestore(&callback_lock, flags);
+ }
+ 
++/**
++ * cpuset_cpus_allowed_rcu - return cpus_allowed mask from a task's cpuset.
++ * @tsk: pointer to task_struct from which to obtain cpuset->cpus_allowed.
++ * @pmask: pointer to struct cpumask variable to receive cpus_allowed set.
++ *
++ * Similar to cpuset_cpus_allowed(), but read the cpusets under RCU
++ * alone, so that a caller can hold a raw spinlock. RCU keeps the cpusets
++ * from being freed. Without cpuset_mutex or callback_lock, a change of
++ * the cpusets in progress can make the mask stale. The caller must
++ * accept a stale mask.
++ */
++void cpuset_cpus_allowed_rcu(struct task_struct *tsk, struct cpumask *pmask)
++{
++	guard(rcu)();
++	__cpuset_cpus_allowed_locked(tsk, pmask);
++}
++
+ /*
+  * Return true if @cs or one of its descendants holds a task. Skip the
+  * valid partition roots under @cs, with all their descendants. This is
 -- 
 2.47.3
 
