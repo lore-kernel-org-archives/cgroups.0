@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972770;
-	b=jt6oNlqd3Ohl3c4ERDxJsSfSPwdCdlXsbOmgoeLnMBB6C3TP4fFaIHgCDYCK4CCmBSJS
-	 ywqZOQ6LDCNctkNXzLlm7nHLJb+EtwKf37agFeXxSuldrS8vUxy2WIHt34Gi6LkHZ77K+
-	 0PhqhTUSAvYOSBzRKpTZi5TeO2a+Dbp3tLFIZ30aO7is4VSRlex66SAqW5KgLVsFWV6m/
-	 aMgMwNZ9unr76hKfUhcTMBNfG3nSv9YI0CIUBRLd7dDPInRXtQvC2noVBNvnSN8ySQtbW
-	 pRBxU8WnzcP1K273cgQ/QovjAcUZDsFtPNY/eGJLqlvsp2Ns1EGR0LJLQ8J7EVlEraQ==
+	b=1Fogj3ASkPBi0CJUgZqahV+UCHONVDYgNgWloTNlaijbenmJe+nayVXi7cQtxyXFJFmO
+	 eNhbRo+dSILZJB7xTcqwamSxQYkEnTA+tDHbe7UtyDFwZ32WV9Py1QYe3slVy95OT9NwO
+	 +km6yAj/VHjPKLFNzXwMux91pz9CJMijtIoR8ZecEYkU3beor7TtP5pVOtzMIfbSM8T4U
+	 vWrvaaWif/WissuihKwyPuXTjpSSg8yr39rUVvZpIaACSyrTtmNZN5t3RkOfQtQwkw6no
+	 KdocKVd9vp8jwkwW1z5ClLAdSWSRKxWpq0TyT+M5CBYNHfvw0RQEY0eJs1sNfh87Bnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972770;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7aK6Ze0jmcWyct5wzC3X8/TIHjDjnQ0TgpxasEd9YF4=;
-	b=lS6jHWQWyCRLgRbvN8UXInv+KYjSbnsnnBQ8uelS/iOSJz61SQdj4KR8DwoWVmgXM+sh
-	 xXURnpPK3FT+QVcJEcAVzM1ZkZ7+2jIfj/DZaKccJfKxvRGFzDkE0KabJibh2i5tFA+Pv
-	 EkTHgn0Pi2vb2Jh4wWdhMxHJ3MU/3mN3AHJSx96ZBlNub+ZTGx5mjJv9ID7BMbMGXzejB
-	 qmzwg8q0mfGzFARSMLOdinlFsMBfCYadcRI7mA1RbGYiQuhKTy3dZkXuiM42Joqt8K+Ef
-	 e9p16Abik1B1h2P+yfQVYmP0DPjz/vMgS1jJgnLzIL61bJtJiNc557iM84NSVOdqEbg==
+	bh=Nb+eU0Z/B2Xwj0kKokYkkdfbCiakDTCerL/CuEftg98=;
+	b=qcFMOO0JA0ojXQqOVhlMa2egMBkWi4PL0yU5F3Hpmb1BWwEWaQtnkRV1nUWYkthmjfJE
+	 uNfac59x/hZvUmCtqw2bSbTKZ18Uv4XtmjJvrjAPHvZ2hNZoZSYkzf17q5a/Z5sr9KOm1
+	 GYH32mGw2pwq1Rx3I8nXyqmfMLWM/qMuHMC8SkS6Jx67w892YoX6jm4HSufYpuEEzJ1Rt
+	 ip5MIkuIwJTry3Cj6reZkEcSKu1ajl0l7PBpgdo9Dn5k8rqTSpCgG1xv4oSLCjQywdwab
+	 4lLVRItW595E8ugYQ2kxr9VU65WDpVR9IR2BVigFY4oSf3wudLLXxB8UyZZ0ecm1Y8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuXO6NCc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UohLngMg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25148606BB65;
-	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775FE6073417;
+	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuXO6NCc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UohLngMg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972769;
-	b=k1BC6gQRIWRPcr2juCxgeTn769Po+5+Z4sw1rr61ZRzMpdnhRfROvAdrZSSfZnQGDSCt
-	 WdakrUB4AVKNhwikKkWs1t9epWvb2nVCtM9nQXI/qNOY/sSUwV8jrc46+sxedyFWtOb21
-	 /2oktQSoBJIdaVW7upnALf1ZBtaYsAWMivYWrezSyTJE+iAKiK18azA8sqn7FMaWsFSFi
-	 w2f/SmW3cqeJo+9TozJC6eAsbA4tn6yyHqRrer2FmtJBs2xJqjC6AW/ez7ZYnXtBmEKzy
-	 n1fjCVuakAxOR062NQ8Rlx/maZwFsMZgz8lDJlnKu7F7owwpofY5q9TsKRMogO5c6Dg==
+	t=1796972770;
+	b=pOi4QbDlT+a89GWNijvWvczaajBrQzvuuLW67915M2xITDGE3LdYO1SaTFvH2p8ehIw9
+	 3owBzMsi6o/2DLsGZMaIxXXOykNWU+7TnUhK8r9OWno9JJNpYaWhQwFAU+gItolBeJJ1r
+	 6MFXhDSCliT00sRUItkQaikwAOymmjDAhqilFCYvRPkdYFkzi3Zr0h/cAnunJadAAf8Q+
+	 mCufEvTL7tmKSAyPv3EH+1ULHSj5rvcVlRwSxlNz4OpV2JdKKZ2Vr7yXE1mfaIE7uT1Vm
+	 +fcgsjMGPkVby1Kf9X00ZzqtVLfYAAGlmmm88GL8i08sChZkfehKDIGKjZpvfhTi2tw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972769;
+	c=relaxed/relaxed; t=1796972770;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7aK6Ze0jmcWyct5wzC3X8/TIHjDjnQ0TgpxasEd9YF4=;
-	b=YtwrOmfN3NNqgSmBMU4I1aK2DPSDbOgItA7We5cfvW7HaG/t2VcjLnYP29AhPg/sOb0M
-	 nEs+zPRfySpVg+MGlbO8df8gfTRyEdmuDPrFZ9P7Qu/JQuAT3ZBwAR45OSnBpNQvnYXuE
-	 oxh8zRChgC5u5gKQ2cyeWQbT5VHuvwH7mhCmwXod5IqepO1LQ5MhB1ZZxFGj8OxL+DKVG
-	 g2CXnUTj0m+Kmou0A/ZrZSRwZ+FDIUkgnRBO69URA3QbbhDFYls1LFW+HA7I8XtISb21D
-	 rFrE/ibTvV2jkBfUKE7F1/y7yFbYOqjsDuEUB0FEHFphVbFfejonGZ9PFbL/V9yNGPg==
+	bh=Nb+eU0Z/B2Xwj0kKokYkkdfbCiakDTCerL/CuEftg98=;
+	b=TYkhFNfhDH0S4kBa3tv05Xqp+yb7bRk6+rYv5lsCt+Pfi/8vbmTruaM+83ZpHUvooJ7m
+	 wh4rjdUV0ZPz7ZXyj68+RPNT4NuPxRzRYWwAXN9Yh1R1KiFIG82+62xxU1VZ1blTOF5MI
+	 y12hdKVaiLX/fyVkFPs8s/hLwDGqtwHOgl0iIqyuUfV7BL8iBRKYG/3FviojhiUiF2P0+
+	 YKy9jmcf7Pn3XnD2duDXxqWATL//MPGtLBPtg1czNkiqUaMYY5IFdtFLA7uoAmQNVLzHD
+	 yw3B2p9YBPg9iCQZZ1XcFLUHOMLOK+PD+bZpRKCdw5wbjCothxnqKpal2CvqH0Vzdgw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2C2001F02EF3;
-	Fri, 11 Dec 2026 07:05:50 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DAE2D1F00A13;
+	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972769;
-	bh=7aK6Ze0jmcWyct5wzC3X8/TIHjDjnQ0TgpxasEd9YF4=;
+	s=k20260515; t=1796972770;
+	bh=Nb+eU0Z/B2Xwj0kKokYkkdfbCiakDTCerL/CuEftg98=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NuXO6NCcL36OHe2DtGC/i/xonQPJsJXx1WJqaioTqME28oNSOJW6TGhZ4eTi8MWBk
-	 KMMTOikP4V9k/Ch/cCe1yb5/kHnPSIidTFMBQtl5btsaCLfQCF6OgOgNIMFeeo0bBu
-	 uRJILfznjv5NLmdObbxgY+DLPB+UQptvmYN1c2FIkhmdSbnrcc4Rpi0QVgDU9T54cy
-	 1ISu0CU5FNFv5Ab4lGtcTzjuoQ5Mnssl43jxNX+JU4dxvClB2Hmgp/1o5bkzfHwglX
-	 DCZ/OG/WjUiJYiDvzITrmm3/x2w8pMn2l7EJJjtOvWjj68PO+wDGsPbYhGZycuN0U1
-	 VJDQg7mlpmpyw==
+	b=UohLngMgRshxrxBvt1Q7yCjIK09YdEtKDxVLJayZzbMVmkZq3m75O+DRWWmnLGnVd
+	 +tyk2vE8n8rUJOErDZpS1nrcoQvwU1AiOMXw/qxtycs+nipvmHxTK/jeNJA3LdI1DI
+	 pXo6U94txgY6lYsINmtxosc+mPXvm67FjRGwjeEs9P0aZYK8Ae36YBLkDixYjPRm/1
+	 uN6mKg7A3jhOJpjZ6bF71hD9xafTiH2qqgXyQvjee0tGxplxRE6r7KVJeX8+YmzpJc
+	 lUWtZMLXgIyXWx+HU1p1NUQGpZuxOvBe93VgaL9hzkoiqgyKr5PYX9En+PFSxx/H5x
+	 Y3s+72DeyvNNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 07A4D52657;
-	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BD75952688;
+	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:19 -0500
-Subject: [PATCH v7 33/65] cgroup/cpuset: keep spread page cache off private
- nodes
+Date: Fri, 11 Dec 2026 02:05:32 -0500
+Subject: [PATCH v7 46/65] mm: add N_MEMORY_COMPACTION node state
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-33-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-46-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1904;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=5165;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=tdeehcUVPRzmvqyn1dOThtK5NdHHsMWJEQ7Kg1wEPBo=;
- b=bT2FQC5qXliZ1xaBLquaSp4JVfvpU7ciedkuYQeBNFnnFov9wQ2BmFe7cJsI3WaOI0w5kWvaA
- +8CNDzT4PabB3sTIfqPz7YPHwA1aYB+rpf1qe2Ofz2nBpWSUBjILTA+
+ bh=zx0PwdGKHscTHFyTdj1PgaTvSnSxpCjJmjVuNDBjbUY=;
+ b=WGUAcPygZ13Goc4yzQgVOlhVpVP92Ia/zkbi2H4GnzSCZBjNoiE6g4SewwHfNkJEOxAiRTjLF
+ ecPpV+nIzldC8UoQZHs4LpnnTa5kMRP2ufjh5lExxnRa7SXNp2P2ufx
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,59 +159,135 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-With memory_spread_page set, cpuset_mem_spread_node() rotates the
-preferred node for page cache over the task's mems_allowed.
+Add N_MEMORY_COMPACTION for the nodes compaction may operate on, and
+NODE_MEMORY_FEAT_COMPACTION for memory providers to select it.
 
-mems_allowed can include private nodes. A private preferred node will
-fall back to the nearest common node, which takes an extra share.
+Common memory carries every feature, so a mask with
+NODE_MEMORY_FEAT_COMMON must now include compaction.
 
-Rotate over the intersection of mems_allowed and N_MEMORY_COMMON, and
-seed the rotor at random from it. Taking the intersection once per call
-avoids a race condition where a cpuset membership changes concurrently.
-
-If no allowed node is common, return the local memory node and leave
-the rotor alone. This is usually a temporary condition resulting from
-hotunplug or cpuset membership updates.
+The state is internal and has no sysfs file. Internal states follow
+N_GENERIC_INITIATOR, so check sysfs coverage only for the states up to
+it.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/cgroup/cpuset.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ Documentation/mm/physical_memory.rst |  7 +++++++
+ drivers/base/node.c                  |  5 +++--
+ include/linux/nodemask.h             | 20 ++++++++++++++++----
+ mm/page_alloc.c                      |  4 ++++
+ 4 files changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index fd4ed5395359..8be1a555d16b 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -4620,7 +4620,17 @@ void cpuset_nodes_allowed(struct cgroup *cgroup, nodemask_t *mask)
-  */
- static int cpuset_spread_node(int *rotor)
+diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
+index ddba7c890418..5d0a69f6c23c 100644
+--- a/Documentation/mm/physical_memory.rst
++++ b/Documentation/mm/physical_memory.rst
+@@ -182,6 +182,12 @@ nodes with particular properties as defined by ``enum node_states``:
+ ``N_GENERIC_INITIATOR``
+   The node has one or more Generic Initiators
+ 
++The following states are internal and not exported through sysfs:
++
++``N_MEMORY_COMPACTION``
++  The kernel compacts the node on its own initiative (kcompactd, proactive
++  and explicit compaction).
++
+ For each node that has a property described above, the bit corresponding to the
+ node ID in the ``node_states[<property>]`` bitmask is set.
+ 
+@@ -194,6 +200,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
+   node_states[N_MEMORY]
+   node_states[N_MEMORY_COMMON]
+   node_states[N_CPU]
++  node_states[N_MEMORY_COMPACTION]
+ 
+ For various operations possible with nodemasks please refer to
+ ``include/linux/nodemask.h``.
+diff --git a/drivers/base/node.c b/drivers/base/node.c
+index 56a1741a6a45..19f93cda90be 100644
+--- a/drivers/base/node.c
++++ b/drivers/base/node.c
+@@ -1000,8 +1000,9 @@ void __init node_dev_init(void)
  {
--	return *rotor = next_node_in(*rotor, current->mems_allowed);
-+	nodemask_t common;
-+
-+	/* Spread page cache only over memory that ordinary allocations use. */
-+	if (!nodes_and(common, current->mems_allowed,
-+		       node_states[N_MEMORY_COMMON]))
-+		return numa_mem_id();
-+
-+	if (*rotor == NUMA_NO_NODE)
-+		return *rotor = node_random(&common);
-+
-+	return *rotor = next_node_in(*rotor, common);
+ 	int ret, i;
+ 
+- 	BUILD_BUG_ON(ARRAY_SIZE(node_state_attr) != NR_NODE_STATES);
+- 	BUILD_BUG_ON(ARRAY_SIZE(node_state_attrs)-1 != NR_NODE_STATES);
++	/* Node states after N_GENERIC_INITIATOR have no sysfs file. */
++	BUILD_BUG_ON(ARRAY_SIZE(node_state_attr) != N_GENERIC_INITIATOR + 1);
++	BUILD_BUG_ON(ARRAY_SIZE(node_state_attrs)-1 != N_GENERIC_INITIATOR + 1);
+ 
+ 	ret = subsys_system_register(&node_subsys, cpu_root_attr_groups);
+ 	if (ret)
+diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+index 02908ef23a62..2757acffff2b 100644
+--- a/include/linux/nodemask.h
++++ b/include/linux/nodemask.h
+@@ -411,6 +411,8 @@ enum node_states {
+ 	N_MEMORY_PRIVATE,	/* memory outside the common pool */
+ 	N_CPU,		/* The node has one or more cpus */
+ 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
++	/* Internal states, not exported through sysfs */
++	N_MEMORY_COMPACTION,	/* mm compaction may operate on the node */
+ 	NR_NODE_STATES
+ };
+ 
+@@ -542,16 +544,26 @@ static __always_inline int node_random(const nodemask_t *maskp)
+ #define for_each_online_node(node) for_each_node_state(node, N_ONLINE)
+ #define for_each_node_with_cpus(node)	for_each_node_state(node, N_CPU)
+ 
+-/* Private nodes omit NODE_MEMORY_FEAT_COMMON. */
++/*
++ * Private nodes omit NODE_MEMORY_FEAT_COMMON. Their providers opt into
++ * individual MM services with the remaining bits.
++ */
+ #define NODE_MEMORY_FEAT_COMMON		BIT(0) /* add to fallback zonelist */
+-#define NODE_MEMORY_FEAT_ALL		NODE_MEMORY_FEAT_COMMON
++#define NODE_MEMORY_FEAT_COMPACTION	BIT(1) /* mm compaction */
++#define NODE_MEMORY_FEAT_ALL		(NODE_MEMORY_FEAT_COMMON | \
++					 NODE_MEMORY_FEAT_COMPACTION)
+ 
+-/* Private memory needs NUMA: node 0 holds all memory without it. */
++/*
++ * Common memory carries every feature. Private memory needs NUMA: node 0
++ * holds all memory without it.
++ */
+ static inline bool node_memory_features_valid(unsigned long features)
+ {
+ 	if (features & ~NODE_MEMORY_FEAT_ALL)
+ 		return false;
+-	return IS_ENABLED(CONFIG_NUMA) || (features & NODE_MEMORY_FEAT_COMMON);
++	if (features & NODE_MEMORY_FEAT_COMMON)
++		return features == NODE_MEMORY_FEAT_ALL;
++	return IS_ENABLED(CONFIG_NUMA);
  }
  
- /**
-@@ -4628,10 +4638,6 @@ static int cpuset_spread_node(int *rotor)
-  */
- int cpuset_mem_spread_node(void)
- {
--	if (current->cpuset_mem_spread_rotor == NUMA_NO_NODE)
--		current->cpuset_mem_spread_rotor =
--			node_random(&current->mems_allowed);
--
- 	return cpuset_spread_node(&current->cpuset_mem_spread_rotor);
+ /*
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 41d89028826d..42059a257fef 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -204,6 +204,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
+ #endif
+ 	[N_MEMORY] = { { [0] = 1UL } },
+ 	[N_MEMORY_COMMON] = { { [0] = 1UL } },
++	[N_MEMORY_COMPACTION] = { { [0] = 1UL } },
+ 	[N_CPU] = { { [0] = 1UL } },
+ #endif	/* NUMA */
+ };
+@@ -218,10 +219,13 @@ void __meminit node_set_memory_state(int nid, unsigned long features)
+ 		node_set_state(nid, N_MEMORY_COMMON);
+ 	else
+ 		node_set_state(nid, N_MEMORY_PRIVATE);
++	if (features & NODE_MEMORY_FEAT_COMPACTION)
++		node_set_state(nid, N_MEMORY_COMPACTION);
  }
  
+ void __meminit node_clear_memory_state(int nid)
+ {
++	node_clear_state(nid, N_MEMORY_COMPACTION);
+ 	node_clear_state(nid, N_MEMORY_PRIVATE);
+ 	node_clear_state(nid, N_MEMORY_COMMON);
+ 	node_clear_state(nid, N_MEMORY);
 
 -- 
 2.56.1
