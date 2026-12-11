@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972766;
-	b=JsXFh4e9HbjQBqOy6o90TVoheynk+QHQf+J0vb0mXe2fthbUQV7LW1dBn0eqcHJ/9dfj
-	 2tg2eh+moPkOnw36SjgRj0xLeZFKLRjIQQmSghSV0y7Wwr2bS4aHX0GKmhYwkvbWdzysR
-	 T0c8qNW9wSXtp0GY2l5CPKyT+k0zG0iwwVhLrDleixZ3zAot4H4uv6eyssWaZsolNmc98
-	 u45OhOx3DcaGdjQ35Z55IiQ55qLtms5uov/6jmxxjGClGxZXjoYB+5CnIF+27KLymOfGg
-	 U/qkJVzEBskdulQXa3ndqm5OCnpwhq9W6oPtS1/lV2lhaNPb8gwVW5EfHi0WSkDCJ7Q==
+	t=1796972757;
+	b=Aum3DWkjGilQHs0W3A4eThkEEnDZEtjv6nRvNm07w+8UdICIesg6+PUVH9n4ia+P892I
+	 K6lWIORX9nA3yNJc0M0lfeKu5335jI7G9WlNiKRPsI+ufOerC5qt0S+EBMRAmV3+4/I+m
+	 VYC7bswBz5+u16HonhPSbYyTtItrBELErNpGN6V91mNFD3WjGqdmtpq+PraUATgOjpaK+
+	 O199iQ5JmSopv3ywV+gEEJTNes6uXxaWGg39jGQhU3Dtmmivhfy/GQvX2/+BIWKkRHP1D
+	 bLh+76WwtfrXvTZDDtOvniYTufI3eXhsVylmQE/9sxpn8IRNiya8zGXwtpLf+KXLeqA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972757;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2YBIDE1rHVSbtgmg32ERNgLtEQj+9vqayYE1m62mJ4Y=;
-	b=NWSJ5rOoJTMUOzT92D6a9fimC7R8aZCvXbSIOxyHEaEXJSbif1yTVlThrZkXjblQmtXD
-	 jXNRUxDnAgrnNGgcXrB02orDKFuTzfFtlRLtRyv50WC7ge8BHusHspe/V9werIvx7VNRe
-	 B+IPOpwz45o6/O5dEStyIOkCLNiqWOg0kStxZZmfWs8nPLFhQBvNAOaNvO7zJyNgUAl61
-	 XQOO+0ekthcWIemvna9juqMHtSnEBeikiCt7OK4IGyY+RKdgevQB5JRcuZCoUqIPsmNkP
-	 WFIoFFM2kGv2cB2RM8jjd4XdZQw1L87rlxixBHUmt8XYameb0pL+KCOBvrrPFpMPiZA==
+	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
+	b=DvYI8mQXzT+pbom8aDZpwa0iTIbSbJsSxVxL5Wuxo0Vasn5vcs+eUJSw+qQLLhENT1+T
+	 6D5slyjc1Te9zGUxv8SIRVcfvmvRgSv9VHbayZYuJNqizD0kf4GrG2//nJ/jYXzv6y0eb
+	 ITUwN/gZPfiqBrpAA818tZMEca/2QMLhhjWT9nF/KeORhgwO6eShI52Tn2FGYmEOUGsgS
+	 qJuItDSsfONg1N3avmMCOmlAeV6IIzYLi6A2MNDImXNAmKBNOS4zt2ShPQG3i32DoJ/Gc
+	 ImK33hesC/18enxoIY2HbDQ4/J4Kc2LJ96AhxU7PYe8XD0O4biKMkrWjpVbb1O/DI/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqOtIBN2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbitY3Xr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CD860712A0;
-	Fri, 11 Dec 2026 07:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21181606C30E;
+	Fri, 11 Dec 2026 07:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqOtIBN2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbitY3Xr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972766;
-	b=F0ZTExVjHGZzbsO5/f68kIjnRMK+sD3qLsK0iCGjYwlxysBIgiSLRNyBUjCvntrwc6Pb
-	 ZzBnPSAtx2zBKWn5xUxLRWZlaYQQzAfrW7HRsspEqIOQelaZpTEwRGbsjEyoSfyfXb4c/
-	 GT0jMZMD5h6Q+BCKuIWg/NJuWQf+4Jd6jmQ07hO+rjMhQt+0Mtx6M1ma+5/K3VGbSM3ev
-	 JmJkZMiDTatg0OvR8b7RCpfWk9DMChskncFT4F8Vh75WUs6jbzd38JgRL+R4JuN5ocBaW
-	 PmcULyu/EB07k+zo1PZs0Xh4TtlSlvv6QHqYluAZLRApG7roLf1vF9/YeLi96vXz+tA==
+	t=1796972756;
+	b=k+3TWDBJ1QssdefTet4i/kr8Jl7mI6K4gLd0m+qpLWh/HxJPVU8DDHqW5MD1Ns38v9de
+	 GkgPfsDFpkcL+GjYNOO6QLIgkAzp63eJSCkyjNPHq7GAo1DDCqRxbzVJz4+xQiE3Fv+/F
+	 m0JI+aEtn6Boq0ASrO72SY28cDQSbtX/13gYXYhTaD20vKrSdVVwBbq2ezDB0A7sTNO1y
+	 g4xiZvzrb0daTauTPm/qIaj6eRN1Xu7kgXMLvidNqVHINJ8xmr3RaljNToDwv3vEwV6WJ
+	 zpTg1g+TQOHw497I+V+GE5aOm0OI8wMSHRZwdj44lwllfIzIeX1Dfa+/vgc1LB+llhw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972766;
+	c=relaxed/relaxed; t=1796972756;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2YBIDE1rHVSbtgmg32ERNgLtEQj+9vqayYE1m62mJ4Y=;
-	b=Eq4Z5/Y0OSKL9+Oo3tB+lilKdIisl1T3IObkMmoyCpzIWoNR9Iv2954LcZT7BKvpTaqJ
-	 C9m3CbQFMKMhsQkGv7tHIeULKEq7Plaorh5LGa6KSnPh6QDHMo4jhp7KyRLfqAQhCBU8M
-	 G1VySYpODKYTqsTB/DOb+/6zWHqlil/ns/8nUGMhoxFwADbqWScawcy2RQSS9U9PmXTwQ
-	 0C545qbebQ8NovWDXuwH7yBIInHNBag8VS5hEmzpOzY/ucrfWrWCsoLxSDoMa+5m4rWkY
-	 se8vBWNYOgYRKlJJsAKC6YZCfFot/VaMCrkCiJYmNUV+61OhDhR0yy9vSXADrjGIDlQ==
+	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
+	b=NlnjMi0u360UnZAaMJdLu4jQGK7W89jWmtAT9dr/Tg0O4cyXoM+tCutEzqD1p7ML9/LS
+	 C1/YQcKxgXeOX2EIgzdl4tj7QGBq/b+SBBCQxOZhAOECnZLpw0CVrcPhN6uNRf8xAxLqz
+	 iZKAHR5vg30C5GYzFMrI3gQ5Grom0zw2yybxH+Hg3UA2Nr3K0X7IIcCHy/NY852W2XFKq
+	 r/PoJwKxwrFRJZZeZb2mtV0NVRphb+0iidETuYil4pOr1PfOiA6x8vDwHTS5FhPUw/ulj
+	 CaobPaUj0vLyTuqtFvvo0I5VNn5T52lgfnEkndbyyySOY20uciT13yL9paCgcyLQxVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 17D061F00A25;
-	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0FFBC1F00A22;
+	Fri, 11 Dec 2026 07:05:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972766;
-	bh=2YBIDE1rHVSbtgmg32ERNgLtEQj+9vqayYE1m62mJ4Y=;
+	s=k20260515; t=1796972756;
+	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lqOtIBN2dnXWbS9fx+dnBG33z6UXWYZpBlGZysxUpzpxk9mwFe3ZThv4gw9FaVtQ/
-	 Js+sob3et1sRv0ZALrv2ZeWXlCxjFn8yYn43OuDX0XYB33cnmmkthTlpbiN9PLSV0v
-	 amMOI04V08oxghScK3bPHpLK4QZsdWF27Lmut//jFd1QWWHdtKjCnhn8Jj+RN/PCOK
-	 m4LXuZdiEYCVHH5zKgtaqdCI9D8YUw/4GgzLZmOLpcX23g6q7LGHyHdkkWRBLvGxO+
-	 llGk0GaiSamVlmFt/ZEcgaZ64ELzy/Eh+LyKgR/cdUrRJazcMX+GHlgEeueO2Xxv5M
-	 hHcLDaDQoPjGQ==
+	b=NbitY3Xrlklyg0xh0HyKtPG232eOJaRhXX6xOhhqNhsKl/TFA/Z2Q8Sb4uE0bODDL
+	 ZSfEwQHKv+xjWuU0rGlRbUVBsWm0A13RQ6c8ddSUoB9M4kCpynd3h2rbkuBgw+4z6n
+	 dB6DqpELWpk89tI1Ni8aIgtbmGfZ4CLXxA/nkQqNN53XfpK8HKhgZmXMt3uVgro2tJ
+	 uKTc/Ipu6ZL3jOjLSL5PK4kHuz8iuIPICCJmUPuv7EyJo3FiAeugoejotbWLLV31X5
+	 Q8jQ6KD/8ONg9uPVNqql4VaBC5esVPi7feOn7nnltdFDKc8xtzZClmKhou2TUd6r/r
+	 x1J0ZvCfI2p8g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A98552684;
-	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id ED30452644;
+	Fri, 11 Dec 2026 07:05:26 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:31 -0500
-Subject: [PATCH v7 45/65] mm/page_alloc: fall back when a bind policy's
- nodes become private
+Date: Fri, 11 Dec 2026 02:05:14 -0500
+Subject: [PATCH v7 28/65] mm: add the private-memory node state
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-45-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-28-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2717;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=5626;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=mEITiHLB+F83aE6zb2Ns2lz8BAAOkekiS7FLB5xAH8E=;
- b=KacfUxTS/3+Gb45taM6UEeD+Y5TDH9gdd3Y56qec8pgss2Qho73LD8ltEX7NtQDueq4L23Fjm
- dl+R7N7UJRNAYJRWqydGklGHMgotHl0CBntQrcXN8Y+OHaSTWq/Y3De
+ bh=Reb3pjkl2+m7Bp9CmlEOpq9CKqopnFhSV/j9HEvetaI=;
+ b=jCY3eBfWgBeidNn0IgNJ/Mno8vQ1SDcCZdgXRGTs78HOLN6/JpjGfOPJAERaNyCG+yE7YpcyN
+ VWL3q+QczvwAo3aCTQSnDhjANkdE+BOHvUm7IsHl1HULFClIh0drM19
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,75 +159,142 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Memory hotplug can make a node private after a bind policy naming it
-was created. A static bind policy, a shared memory policy, or any bind
-policy without cpusets is not rebound when the node's memory is
-removed, so it still names the node when the node returns as private
-memory.
+N_MEMORY_COMMON describes memory that ordinary allocations and MM
+services may use. Some memory is online but is not part of that pool.
 
-The common zonelists hold no private node, so a policy naming only such
-nodes leaves the allocation no zone to use. The nodemask still
-intersects the cpuset, so the ordinary cpuset retry check keeps it.
+Add N_MEMORY_PRIVATE for nodes with such memory.
 
-Result: The fault is retried infinitely without a usable zone.
+N_MEMORY_COMMON and N_MEMORY_PRIVATE partition N_MEMORY, so a caller can
+drop private nodes from a mask without also dropping memoryless nodes.
 
-Let alloc_constraints_unreachable() treat a nodemask that names a private
-node like a private request: once no node in the zonelist is in the
-nodemask and allowed by the cpuset, drop the nodemask and allocate from
-common memory.
+Expose the state via `has_private_memory`.
 
-(side note: this is a sashiko bug fix, if we decide that this
- kind of common<->private transition should WARN instead, then
- some of these corner conditions can be removed).
+Without CONFIG_NUMA, node 0 holds all memory and none of it is private.
+Make the !NUMA state queries and iterators treat N_MEMORY_PRIVATE as
+empty, without changing how they handle other states.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ Documentation/ABI/stable/sysfs-devices-node | 10 ++++++++++
+ Documentation/mm/physical_memory.rst        |  3 +++
+ drivers/base/node.c                         |  2 ++
+ include/linux/nodemask.h                    | 12 ++++++++----
+ mm/page_alloc.c                             |  1 +
+ 5 files changed, 24 insertions(+), 4 deletions(-)
 
+diff --git a/Documentation/ABI/stable/sysfs-devices-node b/Documentation/ABI/stable/sysfs-devices-node
+index 0a2cf3088233..70ab780c6ddf 100644
+--- a/Documentation/ABI/stable/sysfs-devices-node
++++ b/Documentation/ABI/stable/sysfs-devices-node
+@@ -46,6 +46,16 @@ Description:
+ 		requesting the node explicitly, and that kernel memory
+ 		management services manage.
+ 
++What:		/sys/devices/system/node/has_private_memory
++Date:		November 2026
++Contact:	Linux Memory Management list <linux-mm@kvack.org>
++Description:
++		Nodelist of the memory nodes absent from has_common_memory.
++		Together the two lists partition has_memory.
++
++		Ordinary allocations do not use memory on a node listed here.
++		See Documentation/mm/numa_private_nodes.rst.
++
+ What:		/sys/devices/system/node/nodeX
+ Date:		October 2002
+ Contact:	Linux Memory Management list <linux-mm@kvack.org>
+diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
+index 86a7d6080535..ddba7c890418 100644
+--- a/Documentation/mm/physical_memory.rst
++++ b/Documentation/mm/physical_memory.rst
+@@ -174,6 +174,9 @@ nodes with particular properties as defined by ``enum node_states``:
+ ``N_MEMORY_COMMON``
+   Ordinary allocations and memory management services may use the node's
+   memory.
++``N_MEMORY_PRIVATE``
++  The node has memory but is not on the fallback zonelists. Together with
++  ``N_MEMORY_COMMON`` it partitions ``N_MEMORY``.
+ ``N_CPU``
+   The node has one or more CPUs
+ ``N_GENERIC_INITIATOR``
+diff --git a/drivers/base/node.c b/drivers/base/node.c
+index cc6696d1390f..56a1741a6a45 100644
+--- a/drivers/base/node.c
++++ b/drivers/base/node.c
+@@ -966,6 +966,7 @@ static struct node_attr node_state_attr[] = {
+ #endif
+ 	[N_MEMORY] = _NODE_ATTR(has_memory, N_MEMORY),
+ 	[N_MEMORY_COMMON] = _NODE_ATTR(has_common_memory, N_MEMORY_COMMON),
++	[N_MEMORY_PRIVATE] = _NODE_ATTR(has_private_memory, N_MEMORY_PRIVATE),
+ 	[N_CPU] = _NODE_ATTR(has_cpu, N_CPU),
+ 	[N_GENERIC_INITIATOR] = _NODE_ATTR(has_generic_initiator,
+ 					   N_GENERIC_INITIATOR),
+@@ -980,6 +981,7 @@ static struct attribute *node_state_attrs[] = {
+ #endif
+ 	&node_state_attr[N_MEMORY].attr.attr,
+ 	&node_state_attr[N_MEMORY_COMMON].attr.attr,
++	&node_state_attr[N_MEMORY_PRIVATE].attr.attr,
+ 	&node_state_attr[N_CPU].attr.attr,
+ 	&node_state_attr[N_GENERIC_INITIATOR].attr.attr,
+ 	NULL
+diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+index c3b984105bd1..5a9722d57701 100644
+--- a/include/linux/nodemask.h
++++ b/include/linux/nodemask.h
+@@ -403,9 +403,12 @@ enum node_states {
+ 	 * to manage per-node meta-data and topology decisions.
+ 	 * N_MEMORY_COMMON indicates whether the node can satisfy arbitrary
+ 	 * allocations and whether a service should manage that node's folios.
++	 * N_MEMORY_PRIVATE holds the other memory nodes: together the two
++	 * partition N_MEMORY.
+ 	 */
+ 	N_MEMORY,		/* the node has memory */
+ 	N_MEMORY_COMMON,	/* common pool (fallback zonelist) */
++	N_MEMORY_PRIVATE,	/* memory outside the common pool */
+ 	N_CPU,		/* The node has one or more cpus */
+ 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
+ 	NR_NODE_STATES
+@@ -478,9 +481,10 @@ static __always_inline void node_set_offline(int nid)
+ 
+ #else
+ 
++/* Node 0 holds all memory, and none of it is private. */
+ static __always_inline int node_state(int node, enum node_states state)
+ {
+-	return node == 0;
++	return node == 0 && state != N_MEMORY_PRIVATE;
+ }
+ 
+ static __always_inline void node_set_state(int node, enum node_states state)
+@@ -493,13 +497,13 @@ static __always_inline void node_clear_state(int node, enum node_states state)
+ 
+ static __always_inline int num_node_state(enum node_states state)
+ {
+-	return 1;
++	return state != N_MEMORY_PRIVATE;
+ }
+ 
+ #define for_each_node_state(node, __state) \
+-	for ( (node) = 0; (node) == 0; (node) = 1)
++	for ((node) = 0; (node) == 0 && (__state) != N_MEMORY_PRIVATE; (node) = 1)
+ 
+-#define first_node_state(state)	0
++#define first_node_state(state)	((state) == N_MEMORY_PRIVATE ? MAX_NUMNODES : 0)
+ static __always_inline unsigned int next_node_state(int nid, enum node_states state)
+ {
+ 	return MAX_NUMNODES;
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 7d8ece0132ed..41d89028826d 100644
+index 1ec7d8000792..50336eb58edf 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4746,17 +4746,20 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
+@@ -217,6 +217,7 @@ void __meminit node_set_memory_state(int nid)
  
- /*
-  * Whether the slowpath must drop its placement constraints to make progress.
-- * A private request is unreachable once no node in its zonelist is in its
-- * nodemask and allowed by the cpuset.
-+ * For a private zonelist or a nodemask that includes a private node, check
-+ * for a zone that the nodemask and cpuset both allow.
-  */
- static bool alloc_constraints_unreachable(gfp_t gfp,
- 					  const struct alloc_context *ac)
+ void __meminit node_clear_memory_state(int nid)
  {
--	bool private_zlist;
-+	bool private_zlist, private_node;
- 	struct zoneref *z;
- 	struct zone *zone;
- 
- 	private_zlist = ac->alloc_flags & ALLOC_ZONELIST_PRIVATE;
-+	private_node = ac->nodemask &&
-+		       nodes_intersects(*ac->nodemask,
-+					node_states[N_MEMORY_PRIVATE]);
- 
- 	/*
- 	 * It's possible that cpuset's mems_allowed and the nodemask from
-@@ -4769,12 +4772,12 @@ static bool alloc_constraints_unreachable(gfp_t gfp,
- 	 * when it does not intersect with the cpuset restrictions) or the
- 	 * caller can deal with a violated nodemask.
- 	 */
--	if (!private_zlist)
-+	if (!private_zlist && !private_node)
- 		return cpusets_enabled() && ac->nodemask &&
- 		       !cpuset_nodemask_valid_mems_allowed(ac->nodemask);
- 
- 	/* A strict local private request keeps its allocation domain. */
--	if (gfp & __GFP_THISNODE)
-+	if (private_zlist && (gfp & __GFP_THISNODE))
- 		return false;
- 
- 	/*
++	node_clear_state(nid, N_MEMORY_PRIVATE);
+ 	node_clear_state(nid, N_MEMORY_COMMON);
+ 	node_clear_state(nid, N_MEMORY);
+ }
 
 -- 
 2.56.1
