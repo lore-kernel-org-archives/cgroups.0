@@ -1,95 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008642;
-	b=mSaxKd9PaFNpVzD9xoTLa4bg4ErC/tA0G5z0h6OZ2zM2TKnxlW6igLmG3R3Gpp3yzfWS
-	 SNfipm3Wsv3vg1SVzoHSvM/3BdxZAQ4xcajVz4RHdUjJYofJ5ReHrOfuC3G8VdVVEtfly
-	 qk3KWAZ0ExfyAjlOzQ8idb/eyAGamGVFGa06p4ML+/tWMfkOJMY7d3wntpg2aAx367JKS
-	 O/jy25Qe1F4Z2yZE9S6iHulo/3FgI63NFLbMLbUwyNT2Rwm/lL79eRxPxDsxhR1JSHz42
-	 Sba/gkMz+m56waHizwNFvFBZcNwySnJxFk7tiyrcSKH/5ozmoUYUCtY10ORB2UTKjsw==
+	t=1797011503;
+	b=0qDB4eoGwR2Cm6lEila8ttUeEXkWnHatPV1UdrlZW2/63LuxDd0p3dJjIwWBCODrMvIG
+	 RlOldHrvJVELpn1w9FFj1U62TimAfNCD45SFYlaDY/KAkyufxF2y+N4+vORPqIy3KitfN
+	 7EW5ORTL5DMekqlC4xBW0SdaS8yu4DmYOjuI4O8ygYrnqdlGoUOPe+Yr3MGEbu0DBjfgz
+	 +OZJ7qdWvwivGQJsQ8cfSXCHaEtyEPS8pRVhwiTssCLH1NAaH0zl1kxuQNP/T7X8/2EBb
+	 N/48jroWLcoLXJ+Rr0f/2Ab2Cof51uiJjwCA8w36zqhAbvrHhAY8ZCKBRw/hQ4O8EEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008642;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011503;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
-	b=40sho/azsVgyMD42nCdTsSd1sqXp6F+PlJyuGJYRnsUeBr3umrspTImeveF53AL8oqui
-	 KjcQohqNAiYNCjNzVd8DTMKC0P8qGaZVsrLyHYbEcCdnMVOQ1vr8a692EyCPKxsCSdM20
-	 zxmu2Gnlt+HDhrrfTTwzLsaY5MwErT1msMxnSI7iEINsJJ7XNke6xF5ivLJUxEM/Xr/zI
-	 TCIq/tfrYUYCQg3D/Nat4i62pFmugUYr3q1DH0bfVRJsyAlNEZMwiY3ntAMvQBCjwXO0S
-	 fVqV8Yyfr5g6R2nWXVBK2e2nHHaEpi6cNdbJxIBu7jn5wP2pUOXklVJGvF66B4G+T5w==
+	bh=EYMKXYD00U6o4twFJsec20juFjrBRg74ZXcT4AygBD8=;
+	b=DXOYUBJAb01zdb52sPBpya58jF1knitNXv6mhiiL0L92jJ+iafIX+AbBwSoz/vQdSQXO
+	 9/cOBf5yUWpLh8sFpb34BOBmxIn0XW9g+S2MiuVH99RssLlFBXvfhn+BzrtzhvqnO3PhM
+	 zBrfvtSvJmIr8k+IO6AXOgZj1UNow8iWdA/GO1EpXItp/xD1qn9UVA5O2xAaJ1Q5zNpXJ
+	 K1rP5+X62bI/+slG4P8wOACwoOI8xmnWA/Lfhu2VuwPpc+63bsZ/dVdzB2/YeUjJO7UAY
+	 wxdRdcSiex2g3ugxeiTewyOvoiklT3Qu0V2Ar1rnYkMqWlkP4S1gf3OCTHGcm+kY/ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=v1uZhRd+;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=V0VNS3zj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=72MQxWWP;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9F360A5BE5;
-	Fri, 11 Dec 2026 17:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA9F360A5BE5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BC2606A682;
+	Fri, 11 Dec 2026 17:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BC2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=v1uZhRd+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008627;
-	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=v1uZhRd+mTdWPGLgBUmcdy6b5XMFrMaOuo1uOMaONOFYSU4qLTAqjewGsg8cqXpJN
-	 WcNZ8d1Do5PvZdCjlUUyrPadvLTRYWBqpkYy4JHXiYRpDorqvGSomTrnsk3o3mJgPe
-	 iFuqKZSpXcy/SIfprVikvkCIYxx4qmFYONGesHtBTvl1HzkUb2CBFLIaH2KIc/OtlC
-	 hmGk3Wzsd3X1YPoXkdDJWfN5MzPA8ARToBW3csL2y0rEdsee9g5m8TNR3eiLRUW9Go
-	 5n/b8dsgt5kF2khLnZjT73XbhaeVUk4BoesmIy+QhjEOAe/2egdnMhGEnVL4X+5dXy
-	 zdKjpIoDnq9pg==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGBC5CHmzf62;
-	Fri, 11 Dec 2026 12:03:47 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=V0VNS3zj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=72MQxWWP
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797011501;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EYMKXYD00U6o4twFJsec20juFjrBRg74ZXcT4AygBD8=;
+	b=V0VNS3zj6y3o4cdRJTyHLlReLj0l6YbRH+2ZzGeglPKAR9YO+FXhj1Lu1A1tD/9EYEgFML
+	C0zo1SqK692aUKzleOg5+go76fIGh9XJJQWeXSoN89I2tgvAYdalx4tUsvTvNV3Y8Skgkb
+	YfpbMUNfMK5OYn5WES4/+WBSR0Woc+gJxY2Hhq8VJdBefhAIBsrVMU50kCJ9ROdLl+E6z8
+	2jdDnzgvxgPX7q7cbUzhnd9O2IkYemLyFP6HYOFaqUP+bQYGpUhsRFHs2XyT136UNJ5n6t
+	XLOTC2gQQgKH3HpUDx+D08fwY95UuTFdFdZOlyOSSqjsVvApI68E0auNMiiMDA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797011501;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EYMKXYD00U6o4twFJsec20juFjrBRg74ZXcT4AygBD8=;
+	b=72MQxWWPK16DS57xc/63gWBeJOji7ts5kGxyNNdKyJ4RxFWwI48Q6dgI8cz7pI0cUj5jg6
+	Y+J2ZTdiCpdQhODQ==
+To: linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v15 58/58] sched/debug: Keep a dl server write out of a root domain rebuild
-Date: Fri, 11 Dec 2026 12:03:33 -0500
-Message-ID: <7ccb8f3d02316c8d63d88ab790e3ed31351b50a9.1797008330.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: [PATCH v6 3/7] sched: Add sysfs files for the per-CPU fair_server knobs
+Date: Fri, 11 Dec 2026 18:51:32 +0100
+Message-ID: <20261211-sched_dl-v6-3-0ccc98cd8c98@linutronix.de>
+In-Reply-To: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -99,208 +108,393 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-A write to the runtime or period file of a dl server in debugfs is an
-admission. dl_server_apply_params() tests the new bandwidth against the
-total_bw of the root domain. The enable and the disable of sched_ext
-admit server bandwidth too, when they attach the ext or fair server.
+The fair_server exposes the runtime and period knobs per-CPU in the
+debugfs folder. The debugfs interface is not a stable ABI.
+Make the /sys/kernel/debug/sched/fair_server/cpu*/{period|runtime} knobs
+available as
+/sys/kernel/sched/cpuX/{fair_server_period|fair_server_runtime}_ns.
 
-CPU hotplug and a change of a cpuset partition rebuild the root
-domains. A rebuild clears their total_bw, then walks the task list to
-count the deadline tasks again. In between, total_bw lacks the tasks.
-So the admission of a task takes cpuset_mutex, or dl_accounting_mutex
-without cpusets, as the rebuild does. The server admissions take
-neither lock. Inside a rebuild, they can go wrong in two ways:
-- An admission can pass where it should fail. The root domain then
-  holds more bandwidth than its limit, and its deadline tasks can miss
-  their deadlines.
-- A CPU passes through def_root_domain during a rebuild. An admission
-  there is tested against the wrong root domain, and can fail. When the
-  disable of sched_ext fails to attach the fair server, an RT task can
-  starve the fair tasks of that CPU.
+It adds a struct kobject to the rq and exposes only those two. The
+per-runqueue folder is named `cpu' rather than `rq' since it might be
+more intuitive to the user than `rq' or `runqueue'.
 
-A test kept CPUs 6-7 in a partition root. In a loop, it made and
-unmade a partition root of CPU 7 below it. Meanwhile, it enabled and
-disabled scx_simple 300 times. Deadline tasks filled the root domain of
-CPUs 0-5, and the enable attaches a server on each CPU. So no enable
-should pass. The kernel was tip sched/core with "sched/deadline: Clear
-the default root domain in a rebuild of the accounting". In 2 guests of 8
-CPUs, 292 and 295 enables passed. One disable warned "failed to
-re-attach fair_server on CPU 6". With this patch, no enable passed.
-With room left in the root domain, all 300 enables and disables passed,
-with no warning. Lockdep reported nothing.
+The set logic is pulled from the debugfs folder but it is still shared.
+That debugfs logic could be removed (after providing the same for
+ext-server) or symlinked for a while.
 
-Fix this by taking cpuset_lock(), then dl_accounting_lock(), around the
-server admissions. They do not wait for a cpuset attach, unlike
-__sched_setscheduler(): an attach moves tasks, not servers.
-
-The lock order holds:
-- The debugfs write holds no lock when it takes them.
-- sched_ext takes them under scx_enable_mutex. Its enable already takes
-  cgroup_mutex there, and cpuset_mutex nests inside cgroup_mutex.
-- No holder of cpuset_mutex waits for the disable work.
-
-Older trees need cpuset_lock() only. Before "sched/deadline: Rebuild
-the root domains' accounting from the task list", only cpusets rebuilt
-the accounting. Trees without commit e7b63427fdb4 ("sched_ext:
-Auto-register/unregister dl_server reservations") need only the
-debugfs part.
-
-Fixes: d741f297bcea ("sched/fair: Fair server interface")
-Fixes: e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server reservations")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- kernel/sched/debug.c   | 24 ++++++++++++++++++------
- kernel/sched/ext/ext.c | 40 +++++++++++++++++++++++++++++++++++-----
- 2 files changed, 53 insertions(+), 11 deletions(-)
+ kernel/sched/deadline.c | 172 ++++++++++++++++++++++++++++++++++++++++++++=
++++-
+ kernel/sched/debug.c    |  65 ++----------------
+ kernel/sched/sched.h    |  10 ++-
+ 3 files changed, 181 insertions(+), 66 deletions(-)
 
-diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
-index ae221bf214e3..de627e1d087c 100644
---- a/kernel/sched/debug.c
-+++ b/kernel/sched/debug.c
-@@ -377,6 +377,13 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
- 	if (err)
- 		return err;
- 
-+	/*
-+	 * A change of the server's bandwidth is an admission. Keep it out of
-+	 * a rebuild of the root domains' accounting, like the admission of a
-+	 * task (see dl_accounting_lock()).
-+	 */
-+	cpuset_lock();
-+	dl_accounting_lock();
- 	scoped_guard (rq_lock_irqsave, rq) {
- 		old_runtime = runtime = dl_se->dl_runtime;
- 		period = dl_se->dl_period;
-@@ -397,7 +404,8 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
- 		if (runtime > period ||
- 		    period > dl_server_period_max ||
- 		    period < dl_server_period_min) {
--			return  -EINVAL;
-+			retval = -EINVAL;
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 176377b7dd422..dbf0c24fd2ff0 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -1979,6 +1979,9 @@ void dl_server_init(struct sched_dl_entity *dl_se, st=
+ruct rq *rq,
+ 	dl_se->server_pick_task =3D pick_task;
+ }
+=20
++static int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runti=
+me,
++				  u64 period, bool init);
++
+ void sched_init_dl_servers(void)
+ {
+ 	int cpu;
+@@ -2043,7 +2046,8 @@ void __dl_server_attach_root(struct sched_dl_entity *=
+dl_se, struct rq *rq)
+ 	__dl_add(dl_b, new_bw, dl_bw_cpus(cpu));
+ }
+=20
+-int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runtime, u64=
+ period, bool init)
++static int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runti=
+me,
++				  u64 period, bool init)
+ {
+ 	u64 old_bw =3D (init || !dl_se->dl_bw_attached) ? 0 :
+ 		     to_ratio(dl_se->dl_period, dl_se->dl_runtime);
+@@ -4269,6 +4273,68 @@ void print_dl_stats(struct seq_file *m, int cpu)
+ 	print_dl_rq(m, cpu, &cpu_rq(cpu)->dl);
+ }
+=20
++static unsigned long dl_server_period_max =3D (1UL << 22) * NSEC_PER_USEC;=
+ /* ~4 seconds */
++static unsigned long dl_server_period_min =3D (100) * NSEC_PER_USEC;     /=
+* 100 us */
++
++int __sched_server_write_common(enum dl_param param, u64 value, struct rq =
+*rq,
++				struct sched_dl_entity *dl_se, const char *sname)
++{
++	u64 old_runtime, runtime, period;
++	int retval =3D 0;
++
++	scoped_guard (rq_lock_irqsave, rq) {
++		old_runtime =3D runtime =3D dl_se->dl_runtime;
++		period =3D dl_se->dl_period;
++
++		switch (param) {
++		case DL_RUNTIME:
++			if (runtime =3D=3D value)
++				break;
++			runtime =3D value;
 +			break;
- 		}
- 
- 		/*
-@@ -409,17 +417,21 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
- 		 * counts it. cpu_active() is set before that. On the way
- 		 * down, cpu_active() is cleared first.
- 		 */
--		if (!rq->online || !cpu_active(cpu_of(rq)))
--			return -EBUSY;
-+		if (!rq->online || !cpu_active(cpu_of(rq))) {
-+			retval = -EBUSY;
++		case DL_PERIOD:
++			if (value =3D=3D period)
++				break;
++			period =3D value;
 +			break;
 +		}
- 
- 		update_rq_clock(rq);
- 		dl_server_stop(dl_se);
- 		retval = dl_server_apply_params(dl_se, runtime, period, 0);
- 		dl_server_start(dl_se);
++
++		if (runtime > period ||
++		    period > dl_server_period_max ||
++		    period < dl_server_period_min) {
++			return  -EINVAL;
++		}
++
++		/*
++		 * Refuse the write while the runqueue is offline. This
++		 * includes the windows where the CPU goes offline or comes
++		 * online. The root domain then does not count the server's
++		 * bandwidth, and may have no active CPU. rq->online is set
++		 * under this lock when the CPU joins a root domain that
++		 * counts it. cpu_active() is set before that. On the way
++		 * down, cpu_active() is cleared first.
++		 */
++		if (!rq->online || !cpu_active(cpu_of(rq)))
++			return -EBUSY;
++
++		update_rq_clock(rq);
++		dl_server_stop(dl_se);
++		retval =3D dl_server_apply_params(dl_se, runtime, period, 0);
++		dl_server_start(dl_se);
++
++		if (retval < 0)
++			return retval;
++	}
++	if (!!old_runtime ^ !!runtime) {
++		pr_info("%s server %sabled on CPU %d%s.\n",
++			sname,
++			runtime ? "en" : "dis",
++			cpu_of(rq),
++			runtime ? "" : ", system may malfunction due to starvation");
++	}
++	return 0;
++}
++
+ #define SCHED_ATTR(_name)					\
+ 	static struct kobj_attribute sched_attr_## _name =3D	\
+ 	__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
+@@ -4384,17 +4450,117 @@ static const struct attribute_group sched_global_a=
+ttrs_group =3D {
+ 	.attrs =3D sched_global_attrs,
+ };
+=20
++/* RQ */
++#define RQ_ATTR(_name)						\
++	static struct kobj_attribute rq_## _name =3D	\
++	__ATTR(_name, 0644, rq_##_name##_show, rq_##_name##_store)
++
++#define kobj_to_rq(__kobj) container_of(__kobj, struct rq, rq_kobj)
++
++static ssize_t rq_fair_server_runtime_ns_show(struct kobject *kobj, struct=
+ kobj_attribute *attr,
++					      char *buf)
++{
++	struct rq *rq =3D kobj_to_rq(kobj);
++	u64 val;
++
++	/* Avoid warnings for sysfs output 32bit archs */
++	val =3D data_race(rq->fair_server.dl_runtime);
++	return sysfs_emit(buf, "%llu\n", val);
++}
++
++static ssize_t rq_fair_server_runtime_ns_store(struct kobject *kobj, struc=
+t kobj_attribute *attr,
++					       const char *buf, size_t count)
++{
++	struct rq *rq =3D kobj_to_rq(kobj);
++	u64 val;
++	int ret;
++
++	ret =3D kstrtoull(buf, 10, &val);
++	if (ret)
++		return ret;
++
++	ret =3D  __sched_server_write_common(DL_RUNTIME, val, rq, &rq->fair_serve=
+r, "Fair");
++	if (ret)
++		return ret;
++	return count;
++}
++RQ_ATTR(fair_server_runtime_ns);
++
++static ssize_t rq_fair_server_period_ns_show(struct kobject *kobj, struct =
+kobj_attribute *attr,
++					     char *buf)
++{
++	struct rq *rq =3D kobj_to_rq(kobj);
++	u64 val;
++
++	/* Avoid warnings for sysfs output 32bit archs */
++	val =3D data_race(rq->fair_server.dl_period);
++	return sysfs_emit(buf, "%llu\n", val);
++}
++
++static ssize_t rq_fair_server_period_ns_store(struct kobject *kobj, struct=
+ kobj_attribute *attr,
++					      const char *buf, size_t count)
++{
++	struct rq *rq =3D kobj_to_rq(kobj);
++	u64 val;
++	int ret;
++
++	ret =3D kstrtoull(buf, 10, &val);
++	if (ret)
++		return ret;
++
++	ret =3D  __sched_server_write_common(DL_PERIOD, val, rq, &rq->fair_server=
+, "Fair");
++	if (ret)
++		return ret;
++	return count;
++}
++RQ_ATTR(fair_server_period_ns);
++
++static struct attribute *rq_attrs[] =3D {
++	&rq_fair_server_runtime_ns.attr,
++	&rq_fair_server_period_ns.attr,
++	NULL
++};
++ATTRIBUTE_GROUPS(rq);
++
++static const struct kobj_type rq_ktype =3D {
++	.sysfs_ops      =3D &kobj_sysfs_ops,
++	.default_groups =3D rq_groups,
++};
++
++static int sched_create_rq_sysfs(struct kobject *sched_kobj)
++{
++	unsigned int cpu;
++	int ret;
++
++	for_each_possible_cpu(cpu) {
++		struct rq *rq =3D cpu_rq(cpu);
++
++		ret =3D kobject_init_and_add(&rq->rq_kobj, &rq_ktype, sched_kobj,
++					   "cpu%d", cpu);
++		if (ret) {
++			pr_err("Failed to sched sysfs group for cpu%d\n", cpu);
++			return ret;
++		}
++	}
++	return 0;
++}
++
+ static int __init sched_dl_init(void)
+ {
+ 	struct kobject *sched_kobj;
+ 	int ret;
+=20
++	if (!IS_ENABLED(CONFIG_SYSFS))
++		return 0;
+ 	sched_kobj =3D kobject_create_and_add("sched", kernel_kobj);
+ 	if (!sched_kobj)
+ 		return -ENOMEM;
+ 	ret =3D sysfs_create_group(sched_kobj, &sched_global_attrs_group);
+-	if (ret)
++	if (ret) {
+ 		kobject_put(sched_kobj);
+-	return ret;
++		pr_err("Failed to sched sysfs group\n");
++		return ret;
++	}
++	return sched_create_rq_sysfs(sched_kobj);
+ }
+ late_initcall(sched_dl_init);
+diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
+index ae221bf214e3f..29ddf0a726c4c 100644
+--- a/kernel/sched/debug.c
++++ b/kernel/sched/debug.c
+@@ -353,23 +353,13 @@ static const struct file_operations sched_debug_fops =
+=3D {
+ 	.release	=3D seq_release,
+ };
+=20
+-enum dl_param {
+-	DL_RUNTIME =3D 0,
+-	DL_PERIOD,
+-};
+-
+-static unsigned long dl_server_period_max =3D (1UL << 22) * NSEC_PER_USEC;=
+ /* ~4 seconds */
+-static unsigned long dl_server_period_min =3D (100) * NSEC_PER_USEC;     /=
+* 100 us */
+-
+ static ssize_t sched_server_write_common(struct file *filp, const char __u=
+ser *ubuf,
+ 					 size_t cnt, loff_t *ppos, enum dl_param param,
+ 					 void *server)
+ {
+ 	long cpu =3D (long) ((struct seq_file *) filp->private_data)->private;
+ 	struct sched_dl_entity *dl_se =3D (struct sched_dl_entity *)server;
+-	u64 old_runtime, runtime, period;
+ 	struct rq *rq =3D cpu_rq(cpu);
+-	int retval =3D 0;
+ 	size_t err;
+ 	u64 value;
+=20
+@@ -377,57 +367,10 @@ static ssize_t sched_server_write_common(struct file =
+*filp, const char __user *u
+ 	if (err)
+ 		return err;
+=20
+-	scoped_guard (rq_lock_irqsave, rq) {
+-		old_runtime =3D runtime =3D dl_se->dl_runtime;
+-		period =3D dl_se->dl_period;
+-
+-		switch (param) {
+-		case DL_RUNTIME:
+-			if (runtime =3D=3D value)
+-				break;
+-			runtime =3D value;
+-			break;
+-		case DL_PERIOD:
+-			if (value =3D=3D period)
+-				break;
+-			period =3D value;
+-			break;
+-		}
+-
+-		if (runtime > period ||
+-		    period > dl_server_period_max ||
+-		    period < dl_server_period_min) {
+-			return  -EINVAL;
+-		}
+-
+-		/*
+-		 * Refuse the write while the runqueue is offline. This
+-		 * includes the windows where the CPU goes offline or comes
+-		 * online. The root domain then does not count the server's
+-		 * bandwidth, and may have no active CPU. rq->online is set
+-		 * under this lock when the CPU joins a root domain that
+-		 * counts it. cpu_active() is set before that. On the way
+-		 * down, cpu_active() is cleared first.
+-		 */
+-		if (!rq->online || !cpu_active(cpu_of(rq)))
+-			return -EBUSY;
+-
+-		update_rq_clock(rq);
+-		dl_server_stop(dl_se);
+-		retval =3D dl_server_apply_params(dl_se, runtime, period, 0);
+-		dl_server_start(dl_se);
 -
 -		if (retval < 0)
 -			return retval;
- 	}
-+	dl_accounting_unlock();
-+	cpuset_unlock();
+-	}
+-
+-	if (!!old_runtime ^ !!runtime) {
+-		pr_info("%s server %sabled on CPU %d%s.\n",
+-			server =3D=3D &rq->fair_server ? "Fair" : "Ext",
+-			runtime ? "en" : "dis",
+-			cpu_of(rq),
+-			runtime ? "" : ", system may malfunction due to starvation");
+-	}
++	err =3D __sched_server_write_common(param, value, rq, dl_se,
++					  server =3D=3D &rq->fair_server ? "Fair" : "Ext");
++	if (err)
++		return err;
+=20
+ 	*ppos +=3D cnt;
+ 	return cnt;
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index d89420bb90223..64ddb986247ff 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -436,8 +436,6 @@ extern void sched_init_dl_servers(void);
+ extern void fair_server_init(struct rq *rq);
+ extern void ext_server_init(struct rq *rq);
+ extern void __dl_server_attach_root(struct sched_dl_entity *dl_se, struct =
+rq *rq);
+-extern int dl_server_apply_params(struct sched_dl_entity *dl_se,
+-		    u64 runtime, u64 period, bool init);
+ extern int dl_server_attach_bw(struct sched_dl_entity *dl_se);
+ extern void dl_server_detach_bw(struct sched_dl_entity *dl_se);
+ extern int dl_server_swap_bw(struct sched_dl_entity *detach_se,
+@@ -1466,6 +1464,7 @@ struct rq {
+ #endif
+=20
+ 	atomic_t		nr_iowait;
++	struct kobject		rq_kobj;
+ } __no_randomize_layout;
+=20
+ #ifdef CONFIG_FAIR_GROUP_SCHED
+@@ -3618,6 +3617,13 @@ extern void print_cfs_rq(struct seq_file *m, int cpu=
+, struct cfs_rq *cfs_rq);
+ extern void print_rt_rq(struct seq_file *m, int cpu, struct rt_rq *rt_rq);
+ extern void print_dl_rq(struct seq_file *m, int cpu, struct dl_rq *dl_rq);
+=20
++enum dl_param {
++	DL_RUNTIME =3D 0,
++	DL_PERIOD,
++};
++extern int __sched_server_write_common(enum dl_param param, u64 value, str=
+uct rq *rq,
++				       struct sched_dl_entity *dl_se, const char *sname);
 +
-+	if (retval < 0)
-+		return retval;
- 
- 	if (!!old_runtime ^ !!runtime) {
- 		pr_info("%s server %sabled on CPU %d%s.\n",
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 81018f6fa45c..1fb780ef6b3e 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -7631,8 +7631,13 @@ static void scx_root_disable(struct scx_sched *sch)
- 	 * Tasks fall back to fair from here on. Attach fair_server now, or an
- 	 * RT task can starve them while we wait for RCU grace periods below.
- 	 * If its bandwidth doesn't fit, the swap at the end attaches it.
-+	 *
-+	 * The attach is an admission: keep it out of a rebuild of the root
-+	 * domains' accounting, as the enable path does.
- 	 */
- 	if (was_switched_all) {
-+		cpuset_lock();
-+		dl_accounting_lock();
- 		for_each_possible_cpu(cpu) {
- 			struct rq *rq = cpu_rq(cpu);
- 
-@@ -7640,6 +7645,8 @@ static void scx_root_disable(struct scx_sched *sch)
- 			update_rq_clock(rq);
- 			dl_server_attach_bw(&rq->fair_server);
- 		}
-+		dl_accounting_unlock();
-+		cpuset_unlock();
- 	}
- 
- 	static_branch_disable(&__scx_switched_all);
-@@ -7702,7 +7709,16 @@ static void scx_root_disable(struct scx_sched *sch)
- 	 * The swap can still fail with -EBUSY if someone bumped ext_server's
- 	 * runtime via debugfs between enable and disable; in that narrow case
- 	 * both servers end up detached and we just WARN.
-+	 *
-+	 * The swap is an admission too. Take cpuset_lock(), then
-+	 * dl_accounting_lock(), as the enable path does. Inside a rebuild,
-+	 * the CPU can sit in a root domain it is only passing through, and
-+	 * the swap would be tested there. This disable holds
-+	 * scx_enable_mutex. Only the enable and disable works take it, and
-+	 * no holder of cpuset_mutex waits for them.
- 	 */
-+	cpuset_lock();
-+	dl_accounting_lock();
- 	for_each_possible_cpu(cpu) {
- 		struct rq *rq = cpu_rq(cpu);
- 
-@@ -7717,6 +7733,8 @@ static void scx_root_disable(struct scx_sched *sch)
- 			}
- 		}
- 	}
-+	dl_accounting_unlock();
-+	cpuset_unlock();
- 
- 	scx_ops_cid_sched_updated_disable(sch);
- 
-@@ -8910,7 +8928,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	 * On failure, err_disable funnels into scx_root_disable() which
- 	 * detaches ext_server, so partially-attached state is cleaned up
- 	 * automatically.
-+	 *
-+	 * The attach is an admission. Keep it out of a rebuild of the root
-+	 * domains' accounting, as a debugfs write to a server does: take
-+	 * cpuset_lock(), then dl_accounting_lock(). A rebuild clears total_bw
-+	 * before it counts the tasks again, and an attach in between would
-+	 * be tested without them.
- 	 */
-+	cpuset_lock();
-+	dl_accounting_lock();
- 	for_each_possible_cpu(cpu) {
- 		struct rq *rq = cpu_rq(cpu);
- 
-@@ -8918,11 +8944,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 			update_rq_clock(rq);
- 			ret = dl_server_attach_bw(&rq->ext_server);
- 		}
--		if (ret) {
--			pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
--				cpu, ret);
--			goto err_disable;
--		}
-+		if (ret)
-+			break;
-+	}
-+	dl_accounting_unlock();
-+	cpuset_unlock();
-+	if (ret) {
-+		pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
-+			cpu, ret);
-+		goto err_disable;
- 	}
- 
- 	/*
--- 
-2.47.3
+ extern void resched_latency_warn(int cpu, u64 latency);
+=20
+ #ifdef CONFIG_NUMA_BALANCING
+
+--=20
+2.55.0
 
