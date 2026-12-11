@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956321;
-	b=WWMxh1PiPMeCKA17nTuRs+fDyWR8UC/jzu507syXZw25pRvNHWTf6HBAnbIYBG8Z0Ebg
-	 DJalaWQXcOiO8IjD7I0VVOVl7j0oJKizd8HfWNNpMDU46z/R5ej6PtaybyKg7czlNagf2
-	 LuvrbbsDJcUsJdKzVR9UhZZ6c1R1GkUW3Aw7qM3PrOZtO2iAlt2X73wEJCxYA7pYqpmrT
-	 /f9BdqoAlwmK6NI07ofmL4L2Xv8MRNK5cK0IBh3CIAhCkJWf+rPAJoNdowqg8vwbcnfwB
-	 cTsnurZMJ0crg6HgsJjNVsXZ9Nz+qz42Oh29BHfcd8vU7RW/8M1d/8JDe/Bn55fFVZg==
+	t=1796957132;
+	b=T6LcpsbeFZSPXFU5+VEzFzK3y0p8Cbbzakh8i5qwh+3Oqv2CL28QU+NZq8itC2JDfNMU
+	 AKBaY4SPElgjSd+vWCGn5ycDquB2Hp4d6koQ+pP3Nwt0Yzid3w3GbF/lxfV/qLyVly/Lq
+	 /sPkxYFbIQkSh+eTWkBxskW97vTMTWYjIJCeoCWIMrsL33aFnuvVwhFYk6Lvcgu9Q/bwW
+	 vpOKJDStNvrSR9wThdtVF8TbeyUy6UNH05oqP64ilR1/bMN+j3k7M65D8blLzghabWmQ1
+	 aB6vgxzgsnqrybXh+jLj0qVre3ScU5wWI8nYxpn8nVBl8R2LFAqZYIIMirkHFbRVcHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957132;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=y3fOvnRcLg6VfWNGmxdtQ0KwAKLo6AssKb36YfzPhjc=;
-	b=XUnikcVV/VRA8Q0lcIdiLULWjHrdNi8X8OS07oHEClZWg/wFskDHObomWUL6tYb/JY0J
-	 7yX6/sC1EF8ZfGcA+bjaEAKu8W666UcB9EVbE3NB6a01Htun7mwi+G78/brhQns8DakuJ
-	 S5ut6PYVrGcAmIo/4mawPNbJuFoPt6MYZimPpeqSHP0KxqcW+8Jgn0B/4ScD1ejNQ1Rrq
-	 a7JA8DPH+TdkwOpnFSP70UvASqriwxR6/HWKIiJa439NYC1SP2popzyUSWyTGlrDFEu7u
-	 2f1CcQ6xIYySbZJdcFOlK49VQpVq79sIdH+5F7OfoFJSmTzVO7KAeXyRHTVF9vdkzOw==
+	bh=0u4uijjyqsCfTG7Le150Z+BcBkjXHCqU8SZti2H/d+Y=;
+	b=mhYPos9MI1c3cdB8J7MWkV8BAPECDd9cGt1GKl+jF7TKHdk82mCfdsl+qrS4cL5w36pi
+	 HojO/B8vdf6F0R0WV25oZ9KocRxj63ZOik3koqPbsVYzqpzsaU9c9Eh+oO+aARSazZBE1
+	 hs9xFteLDpz21M6ph+JaRPEavaSMStfJA49AHyQ7CuR65a7LiTJxOPwngPxV4nyrGBN/j
+	 cD5B2Musc7GhQFtGqbs3YVRKrf+lmcmN9FdhjMPca17ayTLAA7vbh53TV5Ca+v4d9MwZ9
+	 KZGqCYDuR7Qy+UCYzpbV/pOCZPi+T9W87T/tZ9CCn8z0p2RsP/VZdgmX/QTtrTIBIlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW;
-	arc=none smtp.remote-ip=91.218.175.112
-Received: from mta0.migadu.com (out-112.mta0.migadu.com [91.218.175.112])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K466ztv7;
+	arc=none smtp.remote-ip=95.215.58.172
+Received: from mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5488E606A31A
-	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 02:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5488E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5400606A31A
+	for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 02:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5400606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K466ztv7
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=r+45GIBMm3o4fGwjfGu/Pt7SYU6zSTUQfvoKPoPn2z4=;
+DKIM-Signature: a=rsa-sha256; bh=0u4uijjyqsCfTG7Le150Z+BcBkjXHCqU8SZti2H/d+Y=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796956318; v=1; x=1797561118;
- b=l7ezF3OWcNzkH3giiGWl/PH01RUTJ83+6g21CvfOjVcofO0/7oHZxy842k6eY96MeGlVmrED
- mwP3YjzTxlrabpjqdbT+BVaUA9wdMDeFf5enbOi70xX/LESCfm9hn4iZW7mwqwYOUpEqwdfN9Xg
- 8Ndmz7EbgpD8i/C4pphpkUYQ=
+ t=1796957129; v=1; x=1797561929;
+ b=K466ztv7mE8lpYpP2isCqKFDn9NtoMU7ZRdzC4uy3hl8IkDpHG6w7Z+okcdmzUNxLlrQICZO
+ YIa0sBB/FmSajFUYtSLSfb02SbFG2WCWWUMyuGNMh+ifHuDgVzmmywixqprKAV9y2emQtmkgJES
+ goiA7Rc7cz1ngWwpJqlaTJAQ=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 21140e69e76ce613;
-	Fri, 11 Dec 2026 02:31:58 +0000
-X-Mizu-Trace-ID: 21140e69e76ce613
+Received: by smtp.migadu.com with ESMTPS id fedc50542f9b7d62;
+	Fri, 11 Dec 2026 02:45:23 +0000
+X-Mizu-Trace-ID: fedc50542f9b7d62
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,76 +58,47 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
- not dying"
+Subject: Re: [PATCH v2 1/2] mm/shrinker: keep the per-memcg shrinker units in
+ an xarray
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-Date: Fri, 11 Dec 2026 10:31:39 +0800
+In-Reply-To: <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-1-cf9b836859c5@virtuozzo.com>
+Date: Fri, 11 Dec 2026 10:45:08 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
- Hui Zhu <hui.zhu@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Dave Chinner <david@fromorbit.com>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
  Shakeel Butt <shakeel.butt@linux.dev>,
- cgroups@vger.kernel.org,
+ Harry Yoo <harry@kernel.org>,
  linux-mm@kvack.org,
- Hui Zhu <zhuhui@kylinos.cn>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
- <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
+ linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <299DF8E1-3DA7-460B-A6BF-0A227919B88A@linux.dev>
+References: <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-0-cf9b836859c5@virtuozzo.com>
+ <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-1-cf9b836859c5@virtuozzo.com>
+To: Konstantin Khorenko <khorenko@virtuozzo.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 11, 2026, at 03:39, Andrew Morton <akpm@linux-foundation.org> wrote:
-> 
-> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
-> 
->> From: Hui Zhu <zhuhui@kylinos.cn>
->> 
->> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
->> 
->> [LLM-generated eye-glazing wall-of-words]
->> 
-> 
-> argh.
-> 
-> Please have that empathy thing.  Understand that your recipients are
-> humans who are buried in this llm-generated-etc.
-> 
-> The first thing we humans ask is "why should I care".  So tell us! 
-> Right there in the first paragraph in three lines or less!
-> 
-> Fortunately we recipients have LLMs too.  With some prodding, mine
-> produced this changelog:
-> 
-> : A memcg stat update which races with removal of that memcg can be lost
-> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
-> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
-> : 
-> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-> : 
-> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
-> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
-> : check and the stat update.  The grace period which the css kill path
-> : waits for ends, reparent_state_local() moves the memcg's local stats to
-> : the parent and the update lands in the dead memcg.
-> : 
-> : Disabling preemption across the check and the update also fixes this,
-> : but it measured 0.5% slower than the revert.
-> 
-> What do we think of that replacement?
+> On Nov 3, 2026, at 07:13, Konstantin Khorenko <khorenko@virtuozzo.com> =
+wrote:
+>=20
+> Every memory cgroup keeps, per NUMA node, an array of pointers to its
+> shrinker_info_units, sized for shrinker_nr_max ids. shrinker_nr_max is
+> the highest memcg-aware shrinker id ever handed out; every superblock
+> takes one, and it never comes down.
+>=20
+> Keep the units in an xarray per memcg and node instead. Every memcg
+> then holds just the units it has, not an array sized for the host,
+> and growing shrinker_nr_max touches nothing that already exists.
+>=20
+> The units are still allocated for every memcg up front.
+>=20
+> Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
 
-Great. Ever since AI came along, people's commit messages seem to carry way
-more information, making them really hard to read.
-
-> 
-> All the words you sent are potentially useful to reviewers so please put
-> such material below the "---".  It is still accessible to interested
-> people who follow the patch's Link:
-> 
-> 
+Hello, do you have time to respin a new version?
 
