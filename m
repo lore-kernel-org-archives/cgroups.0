@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972764;
-	b=m6Gom96QVf9ueXNPzbjc+j+pqf3qtaEao1r9l0zsHHjNllJCSeENwzVCN59N9PN7jfWo
-	 eJXgQ7Vll6EypPOz5wIBqEivIW5kEDRufm4ZKYKFHrXM59YO69+llQxDwXLZilL0f0g76
-	 s7h9dopC6QwozTuu/Qc/GD+kxjJ24NhNyn8rqvG+JAb5onNNAVXnXe9p/1UOffR/4MeiQ
-	 JDzg03EicLWeQCVB0wmouxUvNni/L2kJzjJN+rBV/IINNOtizIDV2KF/UlauZwhiIZZv9
-	 glzp1Lj6foD9xKTc1wiOwjGttqPdZ7Jgu1IAJn/G6QdCOGOyMCjqq1qELUPZiKTIasA==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796972770;
+	b=YeuBvThU9cuMdXWCA7LySM5fIrFESh32pzaIMLDRNs6uKYyhk0lBnV/xK4zzjyoORa4p
+	 XD1hgTGBMsuyOezPFu/N95oqwK9/p0RtbsXJAu3qv2IrlptTbpS4s0ffYj1ksLInJbVRZ
+	 K3wWO/V7YmgrYcpDhrblFz4zTvQl2zrAblCqxNurgstC91MPF1AbCWO9ZsBZtebY40qxK
+	 d2kUYbN1qEtE90M7ixZB11acolhvQA7ovseUZVQcQChrNc2yvQvVB+QE3vWtJeqMf+KJi
+	 qHsSpsuJY9reO9FgPtTE0J0s9DGTMPfHOhd1v9QVxjg/hSPuSrejlUNp/C9kOZpH3ig==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972770;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
-	b=r8EASAGyjfDCo5VCXtNZZ2dIOhDQJDCJGbvy3lmFrV5Hk59HIbR74cvL5qfr04NByXMJ
-	 3FugnVaJGfBg/sLUFTKfuqyrmr9LpFCF1Ff/OfORwyI5whOaBQo+y4L7KltWccQhfvADL
-	 m2oYXP6zIlPP8tXXJl3PtKF5vb0TK6KPhUT0+IghUsLLHoihYiqj1r/GTH9fHHupBWxeU
-	 72CzU64BurpOQHWKNG3+EWxm01AYLK0XpPPQTlobwvYSmjys8UBu+tjR8az1M+6C7GIQ3
-	 LvzpXZcQMdbZJISU7EFljdpEzGSFE566kO7Uvw65XpoJXVC4QKNZzC6P3Gnv/1IkvyA==
+	bh=T7ubgBEVggdReNDkQmL8kyW+ykhbqzfRElxNb0RTVLo=;
+	b=cXtHQ6Af7MjfszbwFLw3rikkbzayJVhuysjn0fmXgYHuUj5iEyzNtyBU1owE7Vsx3xoi
+	 fcq27OufxbiUfiyuBl7aI3PvN6G83GOr2u4R/lnKQd8NIetj5VKMWo5pArQSl2yLVq62j
+	 txWlHCnc0XairBQWTE/6xYoF/SaCmXxPmSbmHH+egB9f4sjSLctFouuJR2As0imkQ+OQ3
+	 oqSCyMasFO2mFa/QZRT9eSW/hQBNcM5c63TpnUQBvzV6Arsi0yyMMgqSStFOWzkbnqCV8
+	 +Lqs+MLFtJ7YLXOVnKc0tosfYoTnU3k2iT2CXu1kr9mZ/zYDRYulLsV2R/L9VQBYu1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AO1NnShW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McZeMtP1;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668CB60A2622;
-	Fri, 11 Dec 2026 07:06:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25166606BB66;
+	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AO1NnShW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McZeMtP1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972764;
-	b=gBTkCELjgSEk2I+idfL4Q/+/NQhqm5cYrC1EX3k4t5f5EuAup+7g9azhXw9nZCERGH20
-	 ecMpSniT3v31PIUeOa4T7ZYFHKIAaAymXeKi345pHH74Ykn87b33SNwxTpg6wNf6Ia8/G
-	 losi1bppLM499Ofpxjfxc90D+Zy1AAMN7o1rh6suYOZmjMNpMIQdPidAGpNtfnuJgbWLp
-	 EToVIO7QbmDDuGJZDQlqVvR4UsVSloxejBIvpJUtm/ZJaKDQZaHUrtjnh+2CHZuN0zBDs
-	 dJ6IdheSLUk0xJixHkSrcZK/hL5LvK6elvXFTvJF/moVk/lSzGF8j/tF3214v12Fkag==
+	t=1796972769;
+	b=2Xm3hJSulpzf780uBOh/JXESRefrAWosPj4opkogS+gmDHRtRwJevSeGQqCboZ0ytmAc
+	 u8ZUfkCwHvKxzJA647O/mvPoLzCpQcaSl2tQLiQdVe/2y5z6FwuOnQkAtqw/FRJHllvte
+	 D9QISVoZRZo9v+iN+m2KUYM6UbDQVTfO/dDX5nvloHulvpq9zB7Rs1OPI7D2qOJObdgVC
+	 AFxgc8ism81SXsSuDqdOkNLTkKLB32gvUmCrbWnzF7Ii8N2qUBJDJxzuTGEKgW6SdYWTj
+	 nKVGeC3+MbkAc5OPgdMvbgOHS6w6GzSou+EOmbjTqBwMpyiEw8Get7Aiv5XVQL15Ixg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972764;
+	c=relaxed/relaxed; t=1796972769;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
-	b=xX/rAgHQeF9Gqcd0jJJn31VBa86Fts2OLXckLnEACtNf3eBUprW83dImNWDQwHWk9VoC
-	 c+u2cfhvBBrlR2nfH6jF8f+hlcGmq/wx6d8ZGqm/lZeRv2VHRfBSZQJrYQsT/KfAsEGtQ
-	 lDuXverNygbcqyWgAjBM6pul5HRW/cU/PogB/kgP16r972hTOPPTf2lr4xQLeKYB4cJtv
-	 NPBHipWqZHakEFIFH2N1stqYNRVNFGH6Wxaly7aYm5T/MUztWlLaQRaHicl3H1FJNoFoI
-	 7aMuF/91SMWXiUaTHf5Lt5Q1i+Y1qWjTHAfJIZVLWMaejf9RDDXVPI+0eIG2P41IcJw==
+	bh=T7ubgBEVggdReNDkQmL8kyW+ykhbqzfRElxNb0RTVLo=;
+	b=aOBBLwjHuXp5vyEp2FuBbU+96psr/RNafOtYFAVGmPXjVtu7SiUPgtZ/pdimfyFI/udm
+	 CG7Sq1qWPUiIa9oZOVxt8VG427ihOatW3lhE6gtUQG2jl+AeZznUyapsA6IhqrwDRolAh
+	 eyu0+q/TA7/+TP1SyoSZ04Fm01wKqz1x1Ftm2wmMJQDIwmgRoV48654riMC9+L1uM17bD
+	 HmJkfvQrmFBuMsel41Azl+Z2rinhOVHOeaZe/JLLqYWwgiCAA0zJiQ4ASbR574HtKyLSF
+	 3/fgqNe5R9lX9JYNyJE4z10hPjZPrSb9+QUbmqUnPN+kOBWpF4SQIsUsDmN1fIcVb1A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 972451F02EC3;
-	Fri, 11 Dec 2026 07:05:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 142AF1F00A22;
+	Fri, 11 Dec 2026 07:05:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972764;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
+	s=k20260515; t=1796972769;
+	bh=T7ubgBEVggdReNDkQmL8kyW+ykhbqzfRElxNb0RTVLo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AO1NnShWpeuxTbPNWxOwaMHkvSmrtLgMYxyBJoa9eMoWaCHlaLC+0Ye95OwVAjNHF
-	 cwWuw5JmdjARHivZOpGUJQjyxeTGagWedjGgh5MaU+U9DYX+jxHiJhprwguszeJvI3
-	 iICtojtDHHdFo7mxYyRy2f7usaz3NjuB+lRW7s5RFYPZhc/8rqwrHT/shjf8XnBfUW
-	 PF94TEjNSeJeOTY/Dv4Hr+DfLjgypRmhXkKrZq+LS38RYoEL6wY1l0ZO2CgwQfaZQ2
-	 OmgcRrWY/Y4XX0ckkHT6e/sIwZEj455JjXewDUFWCcKfR94f0ehJnqx/ouzrpa4N5d
-	 GaZSACxtb/aTw==
+	b=McZeMtP1EObSOwXu+cKQUqu0AQN4REFnE8sbHrsxq0Z5c7IaLprdvUDiJZHJzycak
+	 K9ST93F9aobUCb0fRwQX/mXFCtVnjsaIz9G7vTe+WhOg5aMKZBVj99gCRdg637IZ8v
+	 Y1hQM1YxOXkrEXNw1HkS2ussqqaP89ctUokzKGvaYTqjNtrF9f3amkoueNrvOpWoDP
+	 HxSkU3HtA/LvnQObk2WUpqw8v1z2UWltZUnxyrseAAa1iivTgTmwJpgaG8GhKT8+91
+	 C6IsfN01FYbIp2BAbtSnLmioNM2Ys9kkfFoc/TifHjzYfV/Q2akgQbbZwAn+zQ/cFG
+	 LLWyEC9MKdL2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA79152653;
-	Fri, 11 Dec 2026 07:05:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 471CC5266E;
+	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:18 -0500
-Subject: [PATCH v7 32/65] cgroup/cpuset: inherit common memory when a
- nodemask is private only
+Date: Fri, 11 Dec 2026 02:05:25 -0500
+Subject: [PATCH v7 39/65] mm/page_alloc: refuse contiguous allocation from
+ private memory
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-32-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=9873;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1528;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=VsKvePxGpTdE/8GZPovweWsp1DJpP+bvWkYB0KqdpKw=;
- b=wfZXnuxIb+L/7Q2oIu/lzOCaPpvg3I9H7XYJtk0zvE+iIoQmDIJMOfQuCCsiBnYGP03sArZ6E
- EjfZA7Z8UYUBVoA8mNuwiUnXhKtnedzJKuFSkN/Z3KjkXQmHXzyiPoj
+ bh=BXMoa5frRXE+1laBJAmKhA+OCZ46ObGBADfm5IePftQ=;
+ b=MqVHDhNRS9FsAzpkxCb+ziWEjwWfFErzOIQ2hc6u+a4mJwd47HLUAFDFSGJV/CTCu6lWrnAw/
+ zTJ++ixbcnwA2X0d1j8e8mlEazpJTVgZmuPKiFcdbI1ONPoph2uzxXI
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,254 +160,44 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-cpuset.mems governs every N_MEMORY node, but ordinary allocations
-can use only N_MEMORY_COMMON memory.
+Exact-PFN contiguous allocation bypasses the zonelists and can invoke
+compaction and reclaim.
 
-An effective mask without N_MEMORY_COMMON nodes creates an unsatisfiable
-condition for ordinary system allocations, such as page tables. This
-can cause an unsatisfiable OOM or an infinite fault retry loop.
+Reject a range on a private node with -EPERM before isolating any pages,
+and document the error.
 
-Treat a cpuset.mems mask without a common memory node as a condition
-to inherit the parent's common memory nodes.
-
-The inheritance behavior differs subtly between v1 and v2:
-
-operation                             v1              v2
- write {}, no tasks                 remain empty    inherit all
- write {}, populated                -ENOSPC         inherit all
- write {private}                    -ENOSPC         inherit common
- write {outside parent}             -EACCES         inherit common
- write {common, private}             normal intersection in both modes
- task attach w/ {private}           -ENOSPC         use effective mask
- {common, private}, unplug common   clear & move    keep & add common
-
-In the v2 {private} case, the cpuset inherits only the parent's common
-nodes and gains no access to unrelated private nodes. A request naming
-no node the parent allows does the same. Systems without private nodes
-are entirely unchanged by this commit.
-
-An actual empty request still inherits the parent's full effective mask.
-
-Example: (C=common, P=private)
-  parent.cpuset.mems = {C0, C1, P2, P3}
-  child.cpuset.mems  = {C0, P2}
-
-  /* User sets private-only mask */
-  echo {P2} > child.cpuset.mems
-  child.cpuset.mems  = P2
-  child.cpuset.effective_mems = {C0, C1, P2}
-
-      or
-
-  /* Hot-unplug removes C0 */
-  hotunplug {C0}
-  child.cpuset.mems  = {C0, P2}
-  child.cpuset.effective_mems = {C1, P2}
-
-      or
-
-  /* User clears the nodemask entirely */
-  echo {} > child.cpuset.mems
-  child.cpuset.effective_mems => {C0, C1, P2, P3}
-
-Private nodes are thus non-inheritable unless the nodemask is empty.
-
-Rejecting a private-only nodemask in v2 would be confusing (-EINVAL
-on a valid node) and inconsistent with hotplug, which can still leave
-a cpuset with only private memory. Resolve every case the same way:
-effective_mems inherits only the common nodes.
-
-Reject a private-only mask in v1 even if no task is attached: there is
-no inherited common fallback for future tasks. If hot-unplug leaves a
-v1 cpuset with only private memory, move its tasks to an ancestor.
-
-Automatic memory migration remaps only common nodes. Private nodes are
-never destinations, and migration does not touch pages on them. Strip
-private nodes from both masks before comparing them: a private node
-left in the source mask would shift the positional remap in
-do_migrate_pages() and move pages off a common node the cpuset still
-allows, and a change of private nodes alone would queue a migration
-with nothing to move.
-
-In guarantee_online_mems(), select an ancestor with effective common
-memory. This keeps the task's mems_allowed usable between offlining
-the last common node and updating the cpuset masks.
-
-Take only the ancestor's common nodes, and keep the cpuset's own
-private nodes. The ancestor's private nodes were never granted to
-the cpuset, so they're not inherited.
+If a user of private ranges shows up, alloc_contig_range() can grow an
+ACR flag or an exported api for private allocations.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/cgroup/cpuset.c | 90 +++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 70 insertions(+), 20 deletions(-)
+ mm/page_alloc.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 089f22e4a71a..fd4ed5395359 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -534,22 +534,30 @@ static void guarantee_active_cpus(struct task_struct *tsk,
- 
- /*
-  * Return in *pmask the portion of a cpusets's mems_allowed that
-- * are online, with memory.  If none are online with memory, walk
-- * up the cpuset hierarchy until we find one that does have some
-- * online mems.  The top cpuset always has some mems online. With v2,
-+ * are online, with memory.  If none of them is common memory, walk
-+ * up the cpuset hierarchy until we find one that does have some.
-+ * The top cpuset always has some common memory online. With v2,
-  * effective_mems should always contain online memory nodes except
-  * during the transition period where a memory node hotunplug operation
-  * is in progress.
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index b7ab5bb7591d..c6dea4756ac6 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -7379,7 +7379,8 @@ static void __free_contig_frozen_range(unsigned long pfn, unsigned long nr_pages
+  * free_frozen_pages() also could be used to free compound frozen pages
+  * directly.
   *
-- * One way or another, we guarantee to return some non-empty subset
-- * of node_states[N_MEMORY].
-+ * One way or another, we guarantee to return some subset of
-+ * node_states[N_MEMORY] that includes common memory. Only the common nodes
-+ * of an ancestor are taken: its private nodes were not granted to @cs.
-  *
-  * Call with callback_lock or cpuset_mutex held.
+- * Return: zero on success or negative error code.
++ * Return: zero on success or negative error code
++ *         -EPERM if the range is on a private memory node.
   */
- static void guarantee_online_mems(struct cpuset *cs, nodemask_t *pmask)
- {
--	while (!nodes_and(*pmask, cs->effective_mems, node_states[N_MEMORY]))
--		cs = parent_cs(cs);
-+	struct cpuset *anc = cs;
-+	nodemask_t private;
-+
-+	while (!nodes_and(*pmask, anc->effective_mems,
-+			  node_states[N_MEMORY_COMMON]))
-+		anc = parent_cs(anc);
-+
-+	nodes_and(private, cs->effective_mems, node_states[N_MEMORY_PRIVATE]);
-+	nodes_or(*pmask, *pmask, private);
- }
- 
- /**
-@@ -1688,22 +1696,40 @@ static void compute_effective_cpumask(struct cpumask *new_cpus,
- 		cpumask_copy(new_cpus, parent->effective_cpus);
- }
- 
-+/* @mems names private memory nodes but no common memory node. */
-+static bool mems_private_only(const nodemask_t *mems)
-+{
-+	return nodes_intersects(*mems, node_states[N_MEMORY_PRIVATE]) &&
-+	       !nodes_intersects(*mems, node_states[N_MEMORY_COMMON]);
-+}
-+
- /**
-  * compute_effective_nodemask - Compute the effective nodemask of the cpuset
-  * @new_mems: the temp variable for the new effective_mems mask
-  * @cs: the cpuset the need to recompute the new effective_mems mask
-  * @parent: the parent cpuset
-  *
-- * For v2, the parent's effective_mems is inherited if nodemask is empty.
-+ * A nodemask whose memory is all private cannot serve an ordinary allocation.
-+ * In v2, a non-empty request retains the requested nodes granted by the parent
-+ * and inherits the parent's nodes other than private ones.
-+ * In v1, cpuset_hotplug_update_tasks() empties such a mask, so the tasks move
-+ * to an ancestor.
-  */
- static void compute_effective_nodemask(nodemask_t *new_mems,
- 				       struct cpuset *cs, struct cpuset *parent)
- {
--	bool has_mems;
-+	nodemask_t inherited;
- 
--	has_mems = nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
--	if (!has_mems && is_in_v2_mode())
-+	nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
-+	if (!is_in_v2_mode())
-+		return;
-+	if (nodes_empty(cs->mems_allowed)) {
- 		nodes_copy(*new_mems, parent->effective_mems);
-+	} else if (nodes_empty(*new_mems) || mems_private_only(new_mems)) {
-+		nodes_andnot(inherited, parent->effective_mems,
-+			     node_states[N_MEMORY_PRIVATE]);
-+		nodes_or(*new_mems, *new_mems, inherited);
-+	}
- }
- 
- /*
-@@ -2688,15 +2714,27 @@ static void cpuset_migrate_mm(struct mm_struct *mm, const nodemask_t *from,
- 	}
- 
- 	mwork = kzalloc_obj(*mwork);
--	if (mwork) {
--		mwork->mm = mm;
--		mwork->from = *from;
--		mwork->to = *to;
--		INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
--		queue_work(cpuset_migrate_mm_wq, &mwork->work);
--	} else {
-+	if (!mwork) {
- 		mmput(mm);
-+		return;
- 	}
-+
-+	/*
-+	 * Private nodes are never migration destinations, and migration
-+	 * leaves pages on them alone. Remap only common nodes, so a private
-+	 * node in one mask cannot shift the positional remap of the others.
-+	 */
-+	nodes_andnot(mwork->from, *from, node_states[N_MEMORY_PRIVATE]);
-+	nodes_andnot(mwork->to, *to, node_states[N_MEMORY_PRIVATE]);
-+	if (nodes_equal(mwork->from, mwork->to)) {
-+		kfree(mwork);
-+		mmput(mm);
-+		return;
-+	}
-+
-+	mwork->mm = mm;
-+	INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
-+	queue_work(cpuset_migrate_mm_wq, &mwork->work);
- }
- 
- static void flush_migrate_mm_task_workfn(struct callback_head *head)
-@@ -2904,6 +2942,14 @@ static int update_nodemask(struct cpuset *cs, struct cpuset *trialcs,
- 			  top_cpuset.mems_allowed))
+ int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
+ 		acr_flags_t alloc_flags, gfp_t gfp_mask)
+@@ -7410,6 +7411,9 @@ int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
+ 	if (WARN_ON_ONCE((gfp_mask & __GFP_COMP) && order > MAX_FOLIO_ORDER))
  		return -EINVAL;
  
-+	/*
-+	 * In v1, if a mask has no common memory nodes, it's treated as empty
-+	 * because there is no effective-mems inherited fallback. As a result,
-+	 * we treat this state the same as-if there was no memory at all.
-+	 */
-+	if (!is_in_v2_mode() && mems_private_only(&trialcs->mems_allowed))
-+		return -ENOSPC;
++	if (node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE))
++		return -EPERM;
 +
- 	/* No change? nothing to do */
- 	if (nodes_equal(cs->mems_allowed, trialcs->mems_allowed))
- 		return 0;
-@@ -3094,7 +3140,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 
- /*
-  * Check to see if a cpuset can accept a new task
-- * For v1, cpus_allowed and mems_allowed can't be empty.
-+ * For v1, cpus_allowed can't be empty and mems_allowed must have common memory.
-  * For v2, effective_cpus can't be empty.
-  * Note that in v1, effective_cpus = cpus_allowed.
-  *
-@@ -3107,7 +3153,8 @@ static int cpuset_can_attach_check(struct cpuset *cs, struct cpuset *oldcs,
- 	bool cpus_updated, mems_updated;
- 
- 	if (cpumask_empty(cs->effective_cpus) ||
--	   (!is_in_v2_mode() && nodes_empty(cs->mems_allowed)))
-+	   (!is_in_v2_mode() && (nodes_empty(cs->mems_allowed) ||
-+				 mems_private_only(&cs->mems_allowed))))
- 		return -ENOSPC;
- 
- 	if (!oldcs)
-@@ -3992,6 +4039,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
- 	parent = parent_cs(cs);
- 	compute_effective_cpumask(&new_cpus, cs, parent);
- 	compute_effective_nodemask(&new_mems, cs, parent);
-+	/* A legacy cpuset left with only private memory moves its tasks. */
-+	if (!is_in_v2_mode() && mems_private_only(&new_mems))
-+		nodes_clear(new_mems);
- 
- 	if (!tmp || !cs->partition_root_state)
- 		goto update_tasks;
+ 	gfp_mask = current_gfp_context(gfp_mask);
+ 	if (__alloc_contig_verify_gfp_mask(gfp_mask, (gfp_t *)&cc.gfp_mask))
+ 		return -EINVAL;
 
 -- 
 2.56.1
