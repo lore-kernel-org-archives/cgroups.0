@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972787;
-	b=tAnr3ifiQ4hDCJtC5n37nxUXoO9wmDlckYdOFfzObI3rVo34jFx+itt+S6oI5YqpX1yD
-	 1z++RLO19wWfDI0WZDVWb95hwIZ8XB2zkAQ/JeTtN2McYWlPpGXdzavCvx8bhLXSZHkIy
-	 EmEGniKgvliV6zeMiy8GLkvhJYXdx4MbODRXnyorzFDI1OXDekF+uPiUxfG2D22I+Escz
-	 uXC85XXGDZilXtchmIjZz7sewY0WjyVww72KpHs/iWAViGhU3BZ+Xtb/IQMfZGz1U6BBt
-	 duMDWefojZ0wNAtfhXRaC7TIX6ZprfguBJ2ckRK8Dm6fkCgnFttk5968zKSDL8R8iFg==
+	b=DfTcvQKErkVuz3reY1Z2MHylgbGUKKxMtWUi5u+fjaDzD9P9xYpTZR8Pve2y5sxoCwKC
+	 SrzXw76ClIJdQpJmiesUVB6LjGFb8V4xpX0+BbgOM4SJPJF0BSYVBa8EccodsIvfXiamt
+	 6SOlzWc3jYPiLZnFGsrBbjJoNBWGXWZWIcp8kv5rJmRG2Q33uCpLxYbB9yMvKKLcXX3bP
+	 JzEDfYgJAXqVbGTT8JJ5YMaSSDEBOzCQz/AR+TqYAQpOAAuB/xVlhTX4+JUKxlP4WoR0u
+	 X7gd8bjkan1sopKTDL5CR4m2RssM2bqOXQ6JqRcIqLCuCPThBNjX4gy4VFH7SBNDZVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972787;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
-	b=NEgmBA80dCrWhi1ZZgCTFUo7WWDvcJlGhoHE9vDlYX6TOJX4/fgs7emDBbGlIRJtZtQG
-	 2dxN+zGGVeoYViROWbxm5OUjjza3nGnZQJTRhpWpFVr5oLgCUJI3Gxioi86qK0+nmg4vx
-	 b6LaC3674bmAOa0KRlj3t2ctIxv/Q0DD96iEjGyY7MHMmO30jvwlZXPNiOb+CjYqwKvad
-	 gz3fLivjsmeKATpeeJ06Tbgw2+TkT+ikbmqKEH72itQORAp2MV3UJzOuhYnmL5PjG4upP
-	 j0uomICfXKKrip3vPpNACc/XsiHc32pK6cIsDjYeggYC4HDzXBDrKa3+bh4053iVyQQ==
+	bh=miya73/bNBlzlm8FkmJXdFB1fH7fe7Hy8IKPuwYFcBI=;
+	b=YpjVOpnOzLdDth0i6N8MeK44b6D7O38ub9GJLTYXZNlWvaylmC0mG5cGZSQ6PZa4fHv8
+	 ntnlPR1baPaq1827LXmyjjjUpgY8MHuSORmFp6ePw2+B5hylhZa7rJU3G5TwEzSPjWCFs
+	 RdMaZWi4HJgu0pWjwOffWiLblKexzt8AfnD+0t028RbZK1L93Lgik4DzYqi//wHCMCfAR
+	 85atRpu7Sp7JjlRIQjpWy1pHVyXk836ncNJ0i7O/0Y6GJ5E2lvOTe52F5QfYeO0AFPvQ/
+	 APeGNvYmLB9t+SbjEEaYVMc/MYKqwvXqcmUTkD4f3Su5Em4bixBr2GcD09ltMzmvoUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PoeSCK8f;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4376079B92;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6345606A6B3;
 	Fri, 11 Dec 2026 07:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PoeSCK8f
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796972787;
-	b=IzugE0V+PEJmczSTyHfAGKpbaZuYQ0D6+5ldj4ePT5SW81QjYSkGgfecxXV1TZzDXZ1g
-	 JP4CY7f5besIwR7/oWGiF2dW527qpsoXX9JxPFleQQgVwLtFvVKHSh+3uw1RyfQLgqofc
-	 qObV14D1SgrTK4Dix0U4TR+2PY7a9MMOY/p7T0QnVnA8AGhAENYT3P2ZFVnxqvgr18r5C
-	 J9r6nDn0tYoPI/MUcYnSXhfeWuTSPfK+m9mbZcDs9d35wzrp9gNkshahw4sVBdRPjEN/c
-	 hEyl/r8TOU4UqK6UwKuMpXBqshczdLKA9982x7mf3KcrF74j1Q06eBZdFdovgU7y3Gg==
+	b=xGxztKnOZ8PZqt16yKyQvIxxcjUrGphl0g6rv0U1MStcEX5gwCt9ltYp1vsOAj6D/4gQ
+	 bV/gHRiC4YT13k+pDs/jFmLKBFjfQ3TL4YIeipF+f9WGo3HzN9Own0yBxs+Lf4CANeOrg
+	 qK2CbyBGx27HTjKR0SrBHmXNHyMLW0bW9t113/YK2TzAJQRAqmLrp17P15FaAvqXWVb4g
+	 tZ3losotdBr6b/l1Ds8RM/Mp5EpSws4a3nsXQ46fQa/uDhwAvDIM84GmPAYgTZeSyJM+B
+	 juxfQB4R43hFPBr7nAcCPAHjRm8Wtxe0BSKs4SRB8b+Gaq37EIRs0s7RTTDHiDPghpw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796972787;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
-	b=HW7+6P/7N3WUZ/bCvzv+4giOUrS/3pJo7Xv7/ak5JPKOpowfIQVFp34QInImXFYv9KDR
-	 vS9Mo+O4G7wXYwD4J8vVqVTK5GLj+5jiG/pIWuKS7qVT77L4uSz3t/cMCMWtxsshEkng1
-	 znGnMY2yZJGaei/zJBNOEOMgQEvqMaX5/QhcslRo4SQSHSajxKSUURrBD1DHs5c/+yK3t
-	 tvjB7XydkF+yLdS1CK+Pc91aylNERk8DIFIBQUKka0723MIEOHGJVw/AAX0L4ZmZt2F2u
-	 mVor888p0qsTSRzR/mkqqHRbSgMccW3hLsVcnEMSc4ljIOgfgxOQYlzc8fgXRbO0IuA==
+	bh=miya73/bNBlzlm8FkmJXdFB1fH7fe7Hy8IKPuwYFcBI=;
+	b=eQQ3z6O/B7uDq3d9QSxtqUoi7OoeRYZqbd4Z/wLW4hSKpo80UbHKmpupv0ha84b2euDN
+	 /mHyfQX1ZikDWsqlvIm5yrlRFHZHy99rFRUsQXwndz8rzY2qpzpdG6Y3JOLCZkHP7++1z
+	 p7aRVo5kynH5LPpVldFaW0t18hJgIUp+aGqcj3hOi8Cjc0+D6UOki2u+UvB3VWjAZ8cLg
+	 gxoC1tdVw5cf4h5EYVj+V/dNYpiTlj0NuqIv5FyZxRkQhuz7RngtU/YisNdn7eQrJtuvi
+	 fBHAhBE7ZeWHVLqseqFlPuo1rYuLlgMbBMBiOFpRxZednxiXXWumLzTw2aFT8IR6wbg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2159C1F00ACB;
-	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 69D0F1F00AC6;
+	Fri, 11 Dec 2026 07:06:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796972787;
-	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
+	bh=miya73/bNBlzlm8FkmJXdFB1fH7fe7Hy8IKPuwYFcBI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gs8zmo93ztoRfbadKq7iQUqgh4W+TkfAZcF26XjvFpJq5i9sYLVxjta133Kt+knGW
-	 NUyPHYVL4IOKzDqIdxS4TCCT/sVC1vmLSGWrrzaSeWJa5kHl3SexssrKKMusgUBKRm
-	 ekgdofpWO8EZpAaLWMRAShhSxycK4dgWBH2JEdqDRgh7jOCSoqdD3SuadODDeF8ltX
-	 mLG7wXoZTtWrkQ6KUyQAf8f/Gem1NjLdPNTwktITu5wH4LWcHlBSN7rF/u33FBO0l5
-	 Ln7rItT5YX7V0WPGyzanjd+UsCLLXyFoC9FW3pl+IxfR+YzRIpqfWXDpBK6e/XDDbg
-	 gB5GRR0xlkdEQ==
+	b=PoeSCK8fymp9B9oLwhBIL4GUG5JT9QDz/sf872C1X+EPi+IkkXmBxt4+E7CNMosxJ
+	 o2i/1gEweHI5ztrJs2x184YwxvJYbnxokK0+fCyUsUS+i9VB7RAdxaqq1WwHErgvdJ
+	 eLaP2/rKvDwBQLDCLh63f939r+dM00ZtLYzNsLI63wQEvPgqRr1DxLumSTPZa/dm21
+	 QyFoFElKAOFsc3sA2hJO7EOmV+zkQca9UqEHE/Kba9yPD4mlMrvt4Kf/rJoQjFMycH
+	 YstEFyCjCjPEYMNguHidAis2xjABq3zBO5m229AlfjDcKfofPy9sy8BRkyu8+0TDxc
+	 CVceoatrV4pqA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 14EEC526B3;
+	by lkml.kernel.org (Postfix) with ESMTP id E56F6526C3;
 	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:43 -0500
-Subject: [PATCH v7 57/65] mm: restrict explicit migration to
- N_MEMORY_MEMPOLICY
+Date: Fri, 11 Dec 2026 02:05:47 -0500
+Subject: [PATCH v7 61/65] dax/kmem: add a private memory mode
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-61-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2835;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=5737;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=0+Y7fjQkHqv6/in+0kGUgUMDdPIygutNNHDvF2u/zhc=;
- b=SoSYuX65zYjSLs8h82r8foq4P1OV428Pt/OMEo/MFwqGDDRov2ZvNkaQ9OH/lVSMqlPdvYrG4
- st84mL0EjQCBSX/XQMZ5D6SFu689YibEpoFGuvGvqB45ZSSe14b64xw
+ bh=CicyvNRt/qz+FtBpIJZklNUuqcOFu9YvSFmL5RBedAs=;
+ b=d64n9E465ML3euy1nE4BGrqG7DwP5r0bm+KnGSJmuyPQd1F+8ldiPpY75nVklg3p/9sUr02Ov
+ yd5kLvo7yPLB3iwSrUA7IIrm4j10ToWw6PhS72n01HCcxsT5NsrwcQp
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,83 +159,170 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-mbind(MPOL_MF_MOVE), migrate_pages() and move_pages() act only on folios
-on common memory.
+Add a `private` boolean sysfs attribute, defaulting to false (but see
+below) and changeable only while memory is unplugged.
 
-N_MEMORY_MEMPOLICY nodes are the nodes memory policy and explicit
-migration may target - so let them act on those private node folios.
+When true, dax/kmem onlines the node as private memory with
+NODE_MEMORY_FEAT_MEMPOLICY, NODE_MEMORY_FEAT_RECLAIM and
+NODE_MEMORY_FEAT_COMPACTION.  This can be changed to configurable
+in the future if a use case arises, but for now the only user is
+mempolicy memory so there's no need to complicate this.
 
-Add folio_allows_mempolicy(), which requires the folio's node to permit
-memory policy, and use it instead.
-
-Memory on other private nodes is still left alone:
- - move_pages() refuses to migrate it.
- - mbind(MPOL_MF_MOVE) and migrate_pages() skip its folios.
-
-Cpuset migration still never acts on private nodes. It is not explicit
-migration but a side effect of a cgroup write, and it passes only
-common source and destination nodes, so it never queues private folios.
+The attribute is hidden without CONFIG_NUMA or CONFIG_MEMORY_HOTREMOVE,
+since selecting private mode requires unplugging the memory first, and
+the default behavior of dax/kmem probe creates the memory blocks (an
+unfortunately backward compatibility wart).
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/internal.h  | 7 +++++++
- mm/mempolicy.c | 4 ++--
- mm/migrate.c   | 2 +-
- 3 files changed, 10 insertions(+), 3 deletions(-)
+ Documentation/ABI/testing/sysfs-bus-dax | 21 ++++++++++++
+ drivers/dax/kmem.c                      | 61 +++++++++++++++++++++++++++++++--
+ 2 files changed, 80 insertions(+), 2 deletions(-)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 4904aa1e4f98..1d346dac7853 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -110,6 +110,13 @@ static inline bool folio_allows_reclaim(struct folio *folio)
- 	       node_state(folio_nid(folio), N_MEMORY_RECLAIM);
+diff --git a/Documentation/ABI/testing/sysfs-bus-dax b/Documentation/ABI/testing/sysfs-bus-dax
+index 60703fffa99e..2be90fac442a 100644
+--- a/Documentation/ABI/testing/sysfs-bus-dax
++++ b/Documentation/ABI/testing/sysfs-bus-dax
+@@ -175,3 +175,24 @@ Description:
+ 		A device can only be onlined from the "unplugged" state, so a
+ 		device must be returned to "unplugged" before it can be onlined
+ 		into a different state.
++
++What:		/sys/bus/dax/devices/daxX.Y/private
++Date:		October, 2026
++Contact:	nvdimm@lists.linux.dev
++Description:
++		(RW) Select private memory when a device is bound to kmem.
++		Accepts boolean values. It defaults to 0, or to 1 when the
++		device's node already holds private memory, since all System
++		RAM on a node must be of one kind. The value can only change
++		while state is "unplugged", before memory blocks exist.
++		The attribute is hidden without CONFIG_NUMA or
++		CONFIG_MEMORY_HOTREMOVE.
++
++		With private=1, the next online enables userspace NUMA
++		placement, together with the reclaim and compaction it
++		requires. The memory is excluded from ordinary allocations
++		and from other memory management services.
++
++		Userspace can bind anonymous and shmem-backed mappings to it
++		with a single-node mbind() policy using
++		(MPOL_BIND | MPOL_F_PRIVATE_NODES).
+diff --git a/drivers/dax/kmem.c b/drivers/dax/kmem.c
+index 5ec653bc88f0..237d5bbc2aed 100644
+--- a/drivers/dax/kmem.c
++++ b/drivers/dax/kmem.c
+@@ -46,6 +46,7 @@ struct dax_kmem_data {
+ 	const char *res_name;
+ 	int mgid;
+ 	int state;
++	bool private;
+ 	struct mutex lock; /* protects hotplug state transitions */
+ 	struct resource *res[];
+ };
+@@ -89,9 +90,15 @@ static int dax_kmem_do_hotplug(struct dev_dax *dev_dax,
+ 			       int online_type)
+ {
+ 	struct device *dev = &dev_dax->dev;
++	unsigned long features;
+ 	int i, rc, added = 0;
+ 	mhp_t mhp_flags;
+ 
++	features = data->private ? NODE_MEMORY_FEAT_MEMPOLICY |
++				   NODE_MEMORY_FEAT_RECLAIM |
++				   NODE_MEMORY_FEAT_COMPACTION :
++				   NODE_MEMORY_FEAT_ALL;
++
+ 	if (dax_kmem_state_is_online(data->state))
+ 		return -EINVAL;
+ 
+@@ -126,7 +133,7 @@ static int dax_kmem_do_hotplug(struct dev_dax *dev_dax,
+ 		 */
+ 		rc = __add_memory_driver_managed(data->mgid, range.start,
+ 				range_len(&range), kmem_name, mhp_flags,
+-				online_type, NODE_MEMORY_FEAT_ALL);
++				online_type, features);
+ 
+ 		if (rc) {
+ 			dev_warn(dev, "mapping%d: %#llx-%#llx memory add failed\n",
+@@ -380,6 +387,33 @@ static ssize_t state_store(struct device *dev, struct device_attribute *attr,
+ 	return len;
  }
  
-+/* May userspace NUMA operations act on this folio's memory? */
-+static inline bool folio_allows_mempolicy(struct folio *folio)
++static ssize_t private_show(struct device *dev,
++			    struct device_attribute *attr, char *buf)
 +{
-+	return !folio_is_zone_device(folio) &&
-+	       node_state(folio_nid(folio), N_MEMORY_MEMPOLICY);
++	struct dax_kmem_data *data = dev_get_drvdata(dev);
++
++	guard(mutex)(&data->lock);
++	return sysfs_emit(buf, "%d\n", data->private);
 +}
 +
- /* mm/vmscan.c */
- unsigned long zone_reclaimable_pages(struct zone *zone);
- unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 1e3a39e2cced..42afffa0e740 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -709,7 +709,7 @@ static void queue_folios_pmd(pmd_t *pmd, unsigned long addr,
- 		return;
- 	}
- 	folio = vm_normal_folio_pmd(walk->vma, addr, pmdval);
--	if (!folio || !folio_is_common_memory(folio))
-+	if (!folio || !folio_allows_mempolicy(folio))
- 		return;
- 	if (!queue_folio_required(folio, qp))
- 		return;
-@@ -767,7 +767,7 @@ static int queue_folios_pte_range(pmd_t *pmd, unsigned long addr,
- 			continue;
- 		}
- 		folio = vm_normal_folio(vma, addr, ptent);
--		if (!folio || !folio_is_common_memory(folio))
-+		if (!folio || !folio_allows_mempolicy(folio))
- 			continue;
- 		if (folio_test_large(folio) && max_nr != 1)
- 			nr = folio_pte_batch(folio, pte, ptent, max_nr);
-diff --git a/mm/migrate.c b/mm/migrate.c
-index f7177cf024de..64c8245dbb3d 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2347,7 +2347,7 @@ static int __add_folio_for_migration(struct folio *folio,
- 	if (is_zero_folio(folio) || is_huge_zero_folio(folio))
- 		return -EFAULT;
++static ssize_t private_store(struct device *dev, struct device_attribute *attr,
++			     const char *buf, size_t len)
++{
++	struct dax_kmem_data *data = dev_get_drvdata(dev);
++	bool private;
++	int rc;
++
++	rc = kstrtobool(buf, &private);
++	if (rc)
++		return rc;
++
++	guard(mutex)(&data->lock);
++	if (data->private != private && data->state != DAX_KMEM_UNPLUGGED)
++		return -EBUSY;
++	data->private = private;
++	return len;
++}
++
+ static int dev_dax_kmem_probe(struct dev_dax *dev_dax)
+ {
+ 	struct device *dev = &dev_dax->dev;
+@@ -457,6 +491,12 @@ static int dev_dax_kmem_probe(struct dev_dax *dev_dax)
+ 	if (rc < 0)
+ 		goto err_resources;
  
--	if (!folio_is_common_memory(folio))
-+	if (!folio_allows_mempolicy(folio))
- 		return -ENOENT;
++	/*
++	 * All System RAM on a node is of one kind, so a device whose node
++	 * already holds private memory starts out private.
++	 */
++	data->private = node_memory_is_private(numa_node);
++
+ 	rc = dax_kmem_do_hotplug(dev_dax, data, online_type);
+ 	if (rc < 0)
+ 		goto err_hotplug;
+@@ -560,12 +600,29 @@ static void dev_dax_kmem_remove(struct dev_dax *dev_dax)
+ #endif /* CONFIG_MEMORY_HOTREMOVE */
  
- 	if (folio_nid(folio) == node)
+ static DEVICE_ATTR_RW(state);
++static DEVICE_ATTR_RW(private);
+ 
+ static struct attribute *dev_dax_kmem_attrs[] = {
+ 	&dev_attr_state.attr,
++	&dev_attr_private.attr,
+ 	NULL,
+ };
+-ATTRIBUTE_GROUPS(dev_dax_kmem);
++
++static umode_t dev_dax_kmem_visible(struct kobject *kobj,
++				    struct attribute *attr, int n)
++{
++	/* Selecting private memory needs an unplug, which needs hot-remove. */
++	if (attr == &dev_attr_private.attr &&
++	    (!IS_ENABLED(CONFIG_NUMA) || !IS_ENABLED(CONFIG_MEMORY_HOTREMOVE)))
++		return 0;
++	return attr->mode;
++}
++
++static const struct attribute_group dev_dax_kmem_group = {
++	.attrs = dev_dax_kmem_attrs,
++	.is_visible = dev_dax_kmem_visible,
++};
++__ATTRIBUTE_GROUPS(dev_dax_kmem);
+ 
+ static struct dax_device_driver device_dax_kmem_driver = {
+ 	.probe = dev_dax_kmem_probe,
 
 -- 
 2.56.1
