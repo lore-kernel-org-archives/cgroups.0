@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797008626;
-	b=IlzSf08UInE51QsakAAkjrGsZ5Y2wDFMhqYrO0R0JJT+elqAFpwk2aiD3kELQbV92dh2
-	 yWMZ+zvqYg9HrRaydrew5fuL7aCMltf4rgf7BooVmN4GuKtBHznfrqZ3w1ygt1Wnv90f0
-	 B6C0nvw+RAnnZxVdO0Tr++oshkgSB2THTawptHwqCng/OdXtvA6Ke5l494zbcP/4SQjoy
-	 uLoaemOzvnrvcIFhjKvFrGC+nBP3F4UtbsvldLHaZyxBX/Qjtef+I+K7R3l9cpnjXZGea
-	 TQ+P1QA9km4PNbJhGQ+QWQ1k4z7NBW5EwA2u+nrd9e/rjPCFKH5VIGG5694DqSiAn9w==
+	b=wSE/6oyqa3L53EOoo5ko55u+hPPxBf5K8Bvw8dK3SesybNAT7GtArjt4PDqD+0CU8tIf
+	 bQXS79W///qIC+O56ytPs+CWoa4V1Q/lVtxa3nFRBPxV9L0/zMkkzaSwOu22d36Xjr8gJ
+	 ffcS5tjHNWt1rcrTpmrEuy+Bo8hR6SagTeIpDnHxASCxdsQEo7Ck8uz+KvUQlsbEAJ2zE
+	 5bVZFlOcCQ9taNmPd3xmrnE31D7Xrv1WH5NvmdnyFZ1T4uJNyYJe3MOmXj9dde+ZRk6ai
+	 KDthW5FprimJ+9LlH6YJueem65cNidCGk46KrgaKyHNuWEOrhUzJS11qikn93bmCc7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797008626;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FR7i2jIjZfbAEYmdQ63n5Smoomkqu5fxxMB5oww8IRY=;
-	b=iQFEZtB4IDXWERjaOoebmTxTMqZXEyeAL7DUezwvH835PcX1aVzi1l7VFFBI1HuVw7Hh
-	 aI2t0WNF1nnrkRD7oMiwq0ky+krToHNzlEVyr+Z6E6BYQzdJsYLQhv+TRKuyO0viVzgMs
-	 yFYc+ycJDigGDozkFhz/GZMUDult7Hz+om4mKD0s/jjBJyxHFd5YxtHElfYVm7riOCGDj
-	 fMOacgcwoOlvRWh83cQA7hHNHMe6wXRVKJHL10Bz+GqmT4dNVB7X1IiUIo1VDq+rJwupR
-	 Yun/u19u8sR6992smMyfKz0AgzXqGLMcsYWyPPZMUFdnlviQl3+SGui8gSKX5xSVxzQ==
+	bh=ZtXDSU4ubYEkLdCsMcxARh6gSF3WsRvruFiC/8MEJds=;
+	b=Syh3GnFn1gniUQpEAX4N6qbqBbHPTCcuaVfxaJpFyxNQxZmKtXm+aNQGOnZV8P20L553
+	 DRGoU+oEONhYefiP/x+3SQSeTgpCVjQVxN9iZYWmRGUnNPVDxWWeh4MZ5gHvpbfzH3vbj
+	 TSr8BaqD++w1w3JFiqFn39cPovz5px6cqx9JW7HGwefLpjJKG3iH7HXFBwgLjua4Mzv23
+	 Lj5uZWitAMdEsdeSkBFkZKIkU1roE1FqfUs8/kql4QyagXWbRPob+y712Pip8ewwaotML
+	 AiQQI7L6kJJ64iyTdrDJiDnEXsTO0xZ2gYSnyMD/cZR8URfBFzvs/yu0bzZv8R4+IDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VLr32aXu;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DL0lMCMG;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70EC606A6A0;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73A660A262D;
 	Fri, 11 Dec 2026 17:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C70EC606A6A0
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D73A660A262D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VLr32aXu
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DL0lMCMG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797008619;
-	bh=FR7i2jIjZfbAEYmdQ63n5Smoomkqu5fxxMB5oww8IRY=;
+	bh=ZtXDSU4ubYEkLdCsMcxARh6gSF3WsRvruFiC/8MEJds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VLr32aXu0Cx4Mws4qzFH20D6R/4BbcM9xeuGhTiArTcqxkk85rJbijKf4i303cb45
-	 /HW8w9ALtuCMdBFvhg8pQLlmnl2T+iTdhyPbYBJ/jkyxPsqX61N6C42A9MsJyhg0fB
-	 7PefxPwXDE7v4E9wpwz6HVstBkHe1EvtwfXoOA+L9IxtSE0gmGGOYKopXQPZMdap+7
-	 lcc+ZXcFOVYEecjh36LkT6uLQs8i1vS2j/tE/QpfVhSpaBsoULtK4ODZTCp4WuKNeN
-	 UUARJlf1qcuRewgEtAX5+AOg97G3YfVTW9AaTatcKssa7R3jmy0kPo3mt6gs/38hY2
-	 /5gx2Lcq1/EBg==
+	b=DL0lMCMGVg2kOlFpnjkwIYrvhLU+GqnSafGFR3R0tdHTvc6keaerX+gfWuAK/Be69
+	 HYddfKpSsVpoIX0JtnX/znc/p4uEVY8YEfffySVWOqS3/e+HvxatANirAVukR7e0CM
+	 lK2fA/XhO2sZcHjkQ0owbWjbzmpvcegplC6by8mjrAaDAlbxoGrDYQqntnxnirs+j/
+	 KMsCVsIg50Z6HOde1Lp89yLCoZ1EDMUr/T+hT4AlTUhkpzkRMlkzhAL0mzf/Fcq787
+	 r9RznSJCsk/dP3UDbHR8d3bA2UzYGjWoMqcDzxKtzExZvkWYpdBiBm0Bmt+SCJgOGS
+	 570D5XrEmJjAA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB32wtrzdRM;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB35mk2zddM;
 	Fri, 11 Dec 2026 12:03:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 17/58] sched/deadline: Leave a released dead task out of a rebuild
-Date: Fri, 11 Dec 2026 12:02:52 -0500
-Message-ID: <029c2c2399058f879ea8cd162f540e069d8c7915.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 19/58] selftests/sched: Skip the hotplug cases of deadline_bw_test under sched_ext
+Date: Fri, 11 Dec 2026 12:02:54 -0500
+Message-ID: <891f80dba1913f668895b4a2523f45f8c30b0d36.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,94 +101,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the root domains' accounting clears total_bw. Then it
-adds the dl_bw of each deadline task it finds. The walk of the task
-list, added earlier in this series, finds a dead task until it is
-reaped. By reading, the walk of each cpuset in mainline finds one too
-during its last schedule, if its process has other live threads. This
-holds since commit d245698d727a ("cgroup: Defer task cgroup unlink
-until after the task is done switching out").
+The hotplug cases of deadline_bw_test take a CPU offline, or try to.
+A CPU offline ends a sched_ext scheduler that has no
+ops.cpu_offline(). hotplug_server skips under sched_ext, so that the
+test does not end the user's scheduler. But it only checks for a
+scheduler that runs all fair tasks. Its CPU offline would still end a
+scheduler that runs only some of them. This was found by reading.
 
-At its last schedule, a dead task past its 0-lag time releases its
-bandwidth. Then it sets dl_bw to 0, under the same rq lock.
-dl_add_task_root_domain() took that lock, so it never saw the task in
-between. Commit 318e18ed22e8 ("sched/deadline: Walk up cpuset
-hierarchy to decide root domain when hot-unplug") reads the root
-domain from the cpuset of the task. It no longer takes the rq lock.
+The patch "selftests/sched: Test the root domain rebuild in
+deadline_bw_test" adds more hotplug cases later in this series. A
+scheduler which is loaded again after the offline still skews their
+counts. scx_simple is one: the kernel ends it at the offline, and the
+scx_simple loader loads it again. While a sched_ext scheduler is being
+enabled or disabled, each CPU counts the bandwidth of both its fair
+server and its ext server. So fewer deadline tasks fit. That patch was
+run with scx_simple loaded, but without this one. Two of its cases
+then measured the free bandwidth in such a window, and failed.
 
-T exits on CPU 0, and CPU 1 rebuilds the accounting. bw is the dl_bw
-of T, and dl_bw_cpu the CPU recorded with it:
+Fix this by skipping all the hotplug cases while any sched_ext
+scheduler is loaded. The test cannot tell which callbacks the
+scheduler has. hotplug_server then no longer needs its own check.
 
-  CPU 0 (T)                                  CPU 1 (rebuild)
+With the series, every case passed or skipped with scx_simple loaded,
+and scx_simple was still enabled at the end. scx_simple runs all fair
+tasks, so this run does not test a scheduler that runs only some.
 
-  do_task_dead(): TASK_DEAD, under pi_lock
-  __schedule(): T's rq lock taken
-    task_non_contending(T)
-      dl_task_release_bw(T)
-        total_bw -= bw
-        dl_bw_cpu = -1
-                                             dl_rebuild_rd_accounting()
-                                               dl_clear_root_domains()
-                                                 total_bw reset
-                                               dl_add_task_root_domain(T)
-                                                 T's pi_lock taken
-                                                 dl_bw != 0
-                                                 total_bw += bw
-      dl_release_params(T): dl_bw = 0
-
-The walk skips a task that released its bandwidth after the clear. T
-released it before, so the walk counts bw again, and nothing releases
-it. Until the next rebuild, sched_setattr() would fail with EBUSY for
-a deadline task that fits in the root domain. Taking one of its CPUs
-offline could fail too. This needs a deadline task to exit while a
-CPU hotplug or a cpuset partition change rebuilds the accounting.
-
-Fix this by leaving out a dead task with no CPU recorded. The release
-clears dl_bw_cpu under dl_departed_lock, which the walk holds. So the
-walk needs no extra lock per task.
-
-These earlier patches of this series go to stable with this one:
-- "sched/deadline: Keep departing bandwidth across a root domain
-  rebuild"
-- "sched/deadline: Rebuild the root domains' accounting from the task
-  list"
-- "sched/deadline: Record the root domain holding a task's bandwidth"
-
-The Sashiko AI review of this series found this window, by reading.
-
-Fixes: 318e18ed22e8 ("sched/deadline: Walk up cpuset hierarchy to decide root domain when hot-unplug")
+Fixes: 1b3e8ffb2f84 ("selftests/sched: Add a test of SCHED_DEADLINE bandwidth accounting")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../sched/deadline/deadline_bw_test.c         | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index dc45753f811e..d285a12db42c 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -3930,6 +3930,20 @@ static void dl_add_task_root_domain(struct task_struct *p)
- 		if (recorded < 0 || !cpu_active(recorded))
- 			goto unlock;
- 		cpu = recorded;
-+	} else if (READ_ONCE(p->__state) == TASK_DEAD && p->dl.dl_bw_cpu < 0) {
-+		/*
-+		 * Skip a dead task that is not on the departed list and has
-+		 * no CPU recorded. Either its last schedule released its
-+		 * bandwidth and is about to set dl_bw to 0, so counting it
-+		 * would leak. Or a move to a mask with no active CPU left
-+		 * its bandwidth in no root domain, and it stays out. The
-+		 * release clears dl_bw_cpu under dl_departed_lock, which
-+		 * this walk holds, so this test needs no rq lock. A dead
-+		 * task with a CPU recorded is counted: its last schedule
-+		 * releases the bandwidth, or puts the task on the departed
-+		 * list.
-+		 */
-+		goto unlock;
+diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+index 6ff9da964403..3463364e9b46 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+@@ -32,7 +32,8 @@
+  * accounting, which clears what an earlier case left.
+  *
+  * The cases of hp_cases[] run after them, without P. They take CPUs
+- * offline. The test skips them if no CPU can go offline.
++ * offline. The test skips them if no CPU can go offline, or while a
++ * sched_ext scheduler is loaded.
+  *
+  * The server cases change the fair server of a CPU through debugfs, and
+  * the test then puts it back.
+@@ -3842,6 +3843,15 @@ static int reclaim_switched(void)
+ static const char *server_dir = "/sys/kernel/debug/sched/fair_server";
+ static uint64_t *server_found;	/* each server's runtime and period */
+ 
++/* Return 1 if a sched_ext scheduler is loaded, or 0. */
++static int ext_loaded(void)
++{
++	char buf[16];
++
++	return !read_file("/sys/kernel/sched_ext/state", buf, sizeof(buf)) &&
++	       strncmp(buf, "disabled", 8);
++}
++
+ /* Return 1 if a sched_ext scheduler runs all fair tasks, or 0. */
+ static int ext_switched_all(void)
+ {
+@@ -4655,10 +4665,6 @@ static int hotplug_server(void)
+ {
+ 	int base, off10, off30;
+ 
+-	if (ext_switched_all()) {
+-		ksft_print_msg("a hotplug can end the sched_ext scheduler\n");
+-		return KSFT_SKIP;
+-	}
+ 	if (server_set(hp_cpu, SERVER_RUNTIME, SERVER_PERIOD)) {
+ 		ksft_print_msg("the fair server of CPU %d cannot be set\n", hp_cpu);
+ 		return KSFT_SKIP;
+@@ -4905,7 +4911,7 @@ int main(void)
+ {
+ 	char buf[64];
+ 	cpu_set_t set;
+-	int i;
++	int i, ext;
+ 
+ 	ksft_print_header();
+ 	if (geteuid())
+@@ -4942,11 +4948,18 @@ int main(void)
+ 	server_init();
+ 	run_p_cases();
+ 
+-	for (i = 1; i < ncpus && hp_cpu < 0; i++) {
++	/*
++	 * A CPU offline can end a sched_ext scheduler, whether it runs all
++	 * fair tasks or not. Leave the user's scheduler running.
++	 */
++	ext = ext_loaded();
++	for (i = 1; i < ncpus && hp_cpu < 0 && !ext; i++) {
+ 		if (cpu_hotpluggable(top_cpu(i)))
+ 			hp_cpu = top_cpu(i);
  	}
- 	rq = cpu_rq(cpu);
- 	dl_b = &rcu_dereference_root_domain(rq->rd)->dl_bw;
+-	if (hp_cpu < 0)
++	if (ext)
++		ksft_print_msg("a hotplug can end sched_ext: hotplug cases skipped\n");
++	else if (hp_cpu < 0)
+ 		ksft_print_msg("no CPU hotplug: hotplug cases skipped\n");
+ 	for (i = 0; i < N_HP_CASES; i++) {
+ 		if (hp_cpu < 0) {
 -- 
 2.47.3
 
