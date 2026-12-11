@@ -1,103 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987318;
-	b=Nf/xXT5733jlvpEuJaj9AtD237S9KT98tgKpQIqhXAoUXGewGA8fWyVqjOJiVF2uE8bK
-	 qkrwSYRFnj1pQAeD7BJqDOccm1UWFFpq2zA/w1vGsQZjbDL3nBWuYIsjyuUyfZ9VSZezl
-	 YcmNOZeul+CWdPRYFBajMtZnAKE9dUHeVUlDdTDJBCMJswdvAccJuzP9iwcINIWZmD+Px
-	 E3W15+z6qZJJt7xYSxWw2vlLqTBz9dRqqlKQ9dZ06RQiK3viEMdncEpZG+R24cU08Ud5W
-	 XPsv53x44PyNGkTWPNPF3ZLStjl7NJUuuggi9qx5akE4dEsczWLIDQAUiHb7a4B+bVg==
+	t=1796989084;
+	b=dcoUw2dEJyfVdhSPm/gncZxTcwT0JV5kyAOLVup2xGhZwiEQtfc7afCsk2hLrlE2QFsV
+	 cvuabavfJGe6PDyB6IF0HF1yjtwGAe//eQBUbPGJIzgD+p7T1EukydhIsQ9Ri0rgCrDwG
+	 sU+lHoHd9Lsj5Yt+We3z9W0L+aswziXU9EPDwtJevBflXNqOLo1tG+4+J+f5BLT6fZY0K
+	 wpeaTl2Hq3KFt6D7WnOeaum3RNyZMdElcPAZvLucPzqbUIMRYjg/dycWgbK8BbWcZsi0N
+	 m/3e5xYvDhw5SddrjlmXgBiS4gbuh2OKnKlS1+9C0GhoUKy5kx2KamzNrW15hnwSFpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987318;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=V7nAOadO7vbBsMJcc+JUTSPWUSlpno1/mjsCdBgtG3U=;
-	b=eSQARNStJSpbR5T+TAr73VcSspGi5J/3O+xVin196CLgDmvXZ/aHa8EXxCoMRtrWUgKH
-	 0MjxoJBZtG0Mz/xA1lrCFepx8Ewp8eLM27zEkqUUNKPjr3xpSvB4hXGyHXZhrtzlGgq8F
-	 ozQcNiXO529JoON8Ni0bv5Q7WHtGgdPbJFhxgS31gk7ufn35jIfq0a5ck8fQGf04p33oU
-	 c9ujVRiueuTPVyiJdYLOojuYgb3XtMotzAvv/pRk9w9SZmIJSUYr6ilAglM3RRSIC1vC1
-	 k4DFkgf2IrntoMQd5k4IuVydXYxpekoyxLVumpIzqIzEju3habfapwpqJoKddTbgUOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989084;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xsr2Y28Q6Dfj5Mz7NOc0DTofbuJdoiaFas9sL/F474s=;
+	b=Vurr4l1xww8+9rAwRz86uKrJI6dJ6ne7k7hdwt8CNyGLGRiz+HyaG7FmQ5QyftQ+Tsbm
+	 z3pdo9V2QDsiW1TqyPcNMDisZVFPyVcpjckQMtL4RNLdn10apcHVcdGwLaLVTu+zHceMY
+	 USCfOIQFh0MSPL8vEKiLx3JbajIdxDVLUOaT9yUaMXkRYztPY57aGJ1q2ECgBfuTTO5J7
+	 QNA7W1Jp8nFh1nU/zzcuP9XaI0dzAR5bnGJbNpBXXWMsnkqCbjm1KRR3pUp/15ZaYZX5b
+	 RtND9XqH4gh+07IZmLuIkkLCbu/i40JYO5osnRn6KbvvZZw8ETgwvdl4A5CL/FC/CgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n+0isCsG;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiG1CgiS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B91606A325;
-	Fri, 11 Dec 2026 11:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B91606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBDC606A31A;
+	Fri, 11 Dec 2026 11:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n+0isCsG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796987318; x=1828523318;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=V7nAOadO7vbBsMJcc+JUTSPWUSlpno1/mjsCdBgtG3U=;
-  b=n+0isCsGgeobchOMsEtUalG+QvkGizRIxdxTQbYC1B0r9TgUj/seowRk
-   yxqRVGvt4UH2Z9/4H5tNUj4jBvj4301QKKrYrLw2csVOqPfLXaXVK+UEV
-   LxJ6PXEd+6lafTwOQ/6J6bPvXbzmkyNGSt010PMF53ox2I1QWhCMnrkzf
-   E+f4stTmFoyydJcafPY4PbOKIKiRyxnt7HI8QlN+hkj1UdKnq/cKPbY8q
-   YOE+vLFH/QdmeNNFcfYUGk2GYNGQuRFM7xtkFAea8UaUqdSGN/LheciAR
-   BgwwRW+yLCSHMvGLM+XGEMavuVH3meqNrcmFEegQr9gk3BVEimjvAfWPZ
-   Q==;
-X-CSE-ConnectionGUID: mZvwkaxaRA203DvEaaiUYQ==
-X-CSE-MsgGUID: 5vEG9lquRiOn+Ewe2U/o8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6021848"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6021848"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:08:35 -0800
-X-CSE-ConnectionGUID: RSTcCJOZQaS3NjscvwUAQw==
-X-CSE-MsgGUID: YMa1azKEQ5C+oAuHxETmJw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15723828"
-Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa004.fm.intel.com with ESMTP; 11 Dec 2026 03:08:28 -0800
-From: Kris Pan <kris.pan@intel.com>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: kris.pan@intel.com,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Michal Koutny <mkoutny@suse.com>,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Radu Rendec <radu@rendec.net>,
-	Joerg Roedel <joro@8bytes.org>,
-	Steve Wahl <steve.wahl@hpe.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev,
-	linux-hyperv@vger.kernel.org,
-	Florian Bezdeka <florian.bezdeka@siemens.com>,
-	John Ogness <john.ogness@linutronix.de>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Subject: Re: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
-Date: Fri, 11 Dec 2026 19:05:40 +0800
-Message-ID: <20261211110540.3338896-1-kris.pan@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <87mrqei5u8.ffs@fw13>
-References: <20261208064413.1613273-1-kris.pan@intel.com> <20261208064413.1613273-5-kris.pan@intel.com> <87mrqei5u8.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiG1CgiS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F3E1F0093B;
+	Fri, 11 Dec 2026 11:38:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796989084;
+	bh=xsr2Y28Q6Dfj5Mz7NOc0DTofbuJdoiaFas9sL/F474s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fiG1CgiSAfxPiK4t4gGTA4OL0eNbB8cAG8NJzE3+TuSD2M67gfwN2Yqf3Zvjputa3
+	 1IiwiwYpHexWGBSDAz2++n4e8QLRa66Q2WI8v9imwCMsVz5vGfN2EtBG8oe3xo/4rn
+	 m0rLuidVDSumCa82kXAZ1ZW2wCXhShwKJ4tbUV3qDsSo0eLAOoofhzZZ9GJvZjq+HI
+	 4raL5d/hww8LwdmhWdyg6fFsHTJg3AU7KcPOYAPP9kD/8s/Zan9Zz7WwGzDpDSVzoi
+	 sN36ZtQDCBFvOa7qX37tdM57uOrsibsptoPMhB07YqOU4/g/z/PmzWUBQY1OsnC/DO
+	 3xuNNb9t09Lrg==
+Date: Fri, 11 Dec 2026 11:38:02 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, 
+	cgroups@vger.kernel.org, Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
+Subject: Re: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
+ reparenting for all zones
+Message-ID: <axvdj66BllYDr3B7@minisforum>
+References: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
+ <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -107,44 +66,43 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
 
-On Wed, 9 Dec 2026 20:58:39 +0100, Thomas Gleixner wrote:
-> That said this whole series wants to be put aside and this all needs to
-> be redone from scratch.
+Thanks for all the reviews Qi, Barry, Baolin, Baoquan, Chris, Kairui.
+Really appreciated. You are amazing.
 
-[...]
+On Wed, Dec 09, 2026 at 05:59:32AM +0800, Barry Song wrote:
+> It seems to me that this patch addresses two distinct issues.
 
-> With that the selection mechanism for non-managed interrupts becomes:
->
->      av_mask = vector_available_mask & hk_mask
->
->      if not empty(av_mask)
->
->         result = requested_mask & av_mask
->         if not empty(result)
->            return result
->
->         // Let the vector domain sort it out
->         return av_mask
->
->     else
->
->         return requested_mask
->
-> No loops, no node handling, no widening or whatever. It's a simple and
-> straight forward cpumask check.
->
-> No?
+Haha, yeah. I only noticed one of them initially and then sashiko
+pointed out the other one :)
 
-Yes.  Exposing the available-vector cpumask from the matrix allocator
-and pairing it with an opt-in activate_with_affinity() callback gets rid
-of the entire fallback/widening maze and the per-chip flags cleanly.
+> Calling lru_gen_reparent_memcg() in memcontrol.c addresses yet
+> another issue with the monster that is MGLRU runtime switching,
 
-Thank you for taking the time to lay out the full sequence.  I will put
-this RFC aside, send the standalone fixes from step 1 first, and work
-through the rest of the refactoring and integration in the order you
-outlined.
+Indeed MGLRU runtime switching is a rough edge and has caused a couple
+of problems :'( ideally we should really drop it or at least change it
+to boot-time knob.
 
-Thanks,
-Kris
+> Ideally, these could be split into two separate patches, though
+> I don't feel strongly about it since both fixes address similar
+> accounting issues.
+
+They are two different issues but as both of them are caused by the same
+commit fixing them in one patch made some sense to me :)
+
+> Also, reading through this code has completely drained me.
+> These corner cases are real brain-burners.
+> There goes my energy budget for the day. :-)
+
+Hope you have some good rest and recover energy!
+
+> Reviewed-by: Barry Song <baohua@kernel.org>
+
+Thank you all again, have a nice day! :-)
+
+-- 
+Cheers,
+Harry / Hyeonggon
