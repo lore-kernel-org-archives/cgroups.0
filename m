@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008628;
-	b=To4MqXCd8npPmw2kAEh5cJDIv8jyg9yVCqkAoWimywLT91wfGWHOdNf9I5iGchWecso9
-	 5OczAusi4U1F0d1mUnzSKVrvRimy8SPRq4SIZNNAl42I0WIJ1KbcpHNcqY91tbgsa3g0T
-	 HyylVsjbpFtO1/hbg3+6BwqCwA1Ff1DsxjexU7lDxxckOLkeLe45NB+MsszuxxgL7c2by
-	 HmR84PICxNVTmZuJxOp/JBScwMAqZUOEyqlR+k6zqgOT61MR+s+YLYNdc6bshpS+EtLxu
-	 nJ5Hfr9sDuDF/bCKUt4O2aofwWxHz0q3Wtfasz7t0lezR5d8mnIEcDJ8DlbdbXPCG3w==
+	t=1797008634;
+	b=CgagD6cLWl1aKvRoqEtXs7/ArHOL2RhjswRpgBKoWsHkGuxa6Ic5BbazrKJM7wTnfm1F
+	 V/T6rco3kD3BO8ma5isL7SkemAthwgFxszxy11t0vEleTQqckVGUoqFwgaMMx8wGRzSlF
+	 NNT86K+nTdrIQX9sAmVVhL8wvBBB0xnFSUGREdq31aTE/NUIXDjRR05Z6AvIZqslmOFZA
+	 pPr1PIkxDeZ/fxg/dqr7HtWJxEJF7cI6wVAxCttuyrxAQ/4pj/X8lUyBW4l8lLTjgf6RZ
+	 5kBfQcBMcKkp4U13ONXiuzUZuL7xGtW0v/MNtdQWoWQNWsMfxTQ2Pcigb1Bl9WAnKRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008634;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/G5bXyO/D6Rfi/b3qtfnc1E5+DLCf+3SFlGYYFvixPk=;
-	b=Mkf+xZr0av1nXQd+WNklzIV7YNOSdQxCYUX48CtiVDrjwof0ynrnA6kjWAXYKrAj2fAx
-	 HqkRfxYE4cGKecdrJ1JDvYkkTXcUrL0R7yw+DJYm/SC9NBUx8FbE7R/djNJuQdnAP1aVb
-	 1gMvF2TTk8Qfm+nlzyR510GYVYVx85OAwph7520oePuqojJu1kdViQj6PDRUHWOoELY30
-	 ivjvnIWtefAITSZRgAIumS1q1SEht0Sut2xVhHiNsekPdjbmi1UH27W43/SoIdr1lWtgi
-	 pjWoXAvjj8uHy5MXD6U+EbOlEfz1+fqzA3+5Nx5+jh5nXBsTn/ymHxglUK81KmNEIzQ==
+	bh=L5VQOi3e+I3R51QXSMG/b0jCqDRoR4C7ZSswHgCxqEY=;
+	b=iz0nIbmlZ/eth/zcV3mO8Big3jDooguvTKTxhQh+8h6sa7xdFo0VFUYSSA3U/OazPdxG
+	 PsgnbpMwf+air4i/UZ72TbykR2lsbmwNWR1dPW+Iyr5DkrMDI9zTUGf5rzRNPtfS/WGJG
+	 6rXlOdv/zToOJzEDXG4S3I2AwmXTuqghVxAp/bj+5yYvz4F3yokAjiNHgBXQ7VD35/es6
+	 WxH2Ag4oZIq8rQP0a93dD+mDbaeEeenYJcRHqT58X85sXED2rN3TWZnpS/cM+0cOuPxYV
+	 5jVSnAoIzHeFjntpDyBRgVv0nsBQAF5L6e64cR9j0IY21URpT9o68LtSwgzkqsphrlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FH7K1Qje;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RLF0o7SD;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7628460A5BDA;
-	Fri, 11 Dec 2026 17:03:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7628460A5BDA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28D6606D488;
+	Fri, 11 Dec 2026 17:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D28D6606D488
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FH7K1Qje
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RLF0o7SD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008622;
-	bh=/G5bXyO/D6Rfi/b3qtfnc1E5+DLCf+3SFlGYYFvixPk=;
+	s=smtpout1; t=1797008624;
+	bh=L5VQOi3e+I3R51QXSMG/b0jCqDRoR4C7ZSswHgCxqEY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FH7K1QjeY6CfjaAWiqqTIGp4b/EZQtdbkA1Q7scuC2jOGdP/D4BavpQVdZCq87pqr
-	 P7EtMIg1HaGyHYcEzZMyZJH6ViP4eX9lryzsj5qY8Ar0m3YuUhKk/K23Id5oAraw4v
-	 pBz+o6nekRCNsHMXbEGPYOSKTuINluwGoyPopwB6FcvVoVuSs77bfO14G2CyB1cKPv
-	 2RpyUY06+CqgszBfBTsokrY7TYnq0PD+qW/u0eXxP7YQYlDzKEscqurxy46ypYhxA8
-	 W7lSRljERgk/8V+s25ks9VaZ49E05ajQZk/6jeVceDKv8zqTPkbxyYLto25nxv5tur
-	 hv+Dc3aQSQs5Q==
+	b=RLF0o7SDUyDNn1JPgCbATEkJk9OtmxIM9Lyia1u212tS/4PYbP8AuU3Sx3APSTc9O
+	 DsAjeyNzcBEjl838yCy0M3SR+rEj+2kqlIY1A2MFgmE68ghAdEfZRPnJYosnuH72ZA
+	 YatQ3AmhZgR5S5GaHqtmC6pmZ6wCuBqw1OC7Gakbl8CTlrBPx1p48ED2UYwkoUadR0
+	 cw7VlXrC8HJceT7HxZceYvrGo+2Mqykkfd4KKusb43WFi04+CP1ubqW7OvaEW9CS9h
+	 oeAzmnm2GGrDIEtJJswXWkMXlrQjSLKSlwgjosKIs6EQpHHR2O3SBzqUYyz3eE9YSW
+	 eJ7zVpXZErqlA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB56kLKzfJY;
-	Fri, 11 Dec 2026 12:03:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB814fzzf60;
+	Fri, 11 Dec 2026 12:03:44 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 30/58] sched/deadline: Use HK_TYPE_DOMAIN_BOOT for the isolated CPUs of a rebuild
-Date: Fri, 11 Dec 2026 12:03:05 -0500
-Message-ID: <c7b3b13197a6600a6f4de738dab7aa4d72e848c5.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 41/58] sched/deadline: Cancel the replenishment timer with the parameters
+Date: Fri, 11 Dec 2026 12:03:16 -0500
+Message-ID: <1671a9f359f3bae964299d8a110c57662b561005.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,64 +101,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the sched domains counts the bandwidth of each deadline
-task again. dl_get_task_effective_cpus() gives the CPUs whose root
-domain counts it. A task whose mask holds no HK_TYPE_DOMAIN CPU is
-counted on the first active CPU outside HK_TYPE_DOMAIN. Any other task
-gets the CPUs of its cpuset. Commit 318e18ed22e8 ("sched/deadline: Walk
-up cpuset hierarchy to decide root domain when hot-unplug") added this
-rule. It relies on one fact: every CPU outside HK_TYPE_DOMAIN is in the
-default root domain.
+A task that leaves SCHED_DEADLINE has its parameters cleared at its
+0-lag time. Its replenishment timer can still be armed then. If the
+task comes back and throttles before that timer fires, start_dl_timer()
+does not restart it, since it is queued. The replenishment would then
+come at the period of the reservation the task left. Too early, it would
+give the task runtime it has not earned. Too late, it would delay the
+task by up to a period.
 
-Commit 03ff73510169 ("cpuset: Update HK_TYPE_DOMAIN cpumask from
-cpuset") made HK_TYPE_DOMAIN also leave out the CPUs of isolated cpuset
-partitions. These CPUs are in the default root domain too. At that
-time, cpuset updated HK_TYPE_DOMAIN before the rebuild, so the fact
-still held. Commit ca174c705db5 ("cgroup/cpuset: Call
-rebuild_sched_domains() directly in hotplug") switched
-generate_sched_domains() to HK_TYPE_DOMAIN_BOOT, and moved the rebuild
-before that update. It missed dl_get_task_effective_cpus().
+Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole") armed
+the replenishment timer when a task leaves the class. The timer then
+reset the task if it was still out. Commit 209a0cbda7a0
+("sched/deadline: Improve the tracking of active utilization") moved
+that reset to the inactive timer, at the 0-lag time. Nothing cancels
+the replenishment timer there.
 
-During the rebuild, a CPU that just left an isolated partition still
-looks isolated. But it is already in a new root domain. A deadline task
-allowed only on such CPUs can then be counted on a CPU that is still
-isolated, in the default root domain. The root domain that runs the
-task would admit deadline tasks beyond its capacity, and they would miss
-their deadlines. The default root domain would refuse with EBUSY a
-task that fits. One isolated partition is enough, with no boot option.
+The timer of a throttled task fires at its next period, which can come
+after the 0-lag time. A task that yielded is throttled with runtime
+left. Its 0-lag time comes before its next period. Before this series,
+the 0-lag time of a constrained-deadline task that overran by little
+also came before its next period. "sched/deadline: Count the 0-lag time
+from the next period", earlier in this series, moves it after the next
+period.
 
-Fix this by using HK_TYPE_DOMAIN_BOOT here too. It leaves out only the
-CPUs isolated at boot, which are always in the default root domain.
+Fix this by cancelling the timer where the parameters are cleared.
+This includes task_non_contending(). It clears them at once for a task
+that leaves the class after its 0-lag time.
 
-Found by reading.
+The Sashiko AI review of this series found this. It has no reproducer.
 
-Fixes: ca174c705db5 ("cgroup/cpuset: Call rebuild_sched_domains() directly in hotplug")
+Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ kernel/sched/deadline.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 0072ebac357f..f03009eb08fa 100644
+index c0c018aff67a..c213c31c3698 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3935,8 +3935,13 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
- {
- 	const struct cpumask *hk_msk;
+@@ -815,6 +815,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
+ 				if (dl_task && READ_ONCE(p->__state) == TASK_DEAD)
+ 					sub_rq_bw(dl_se, &rq->dl);
+ 				dl_task_release_bw(p);
++				cancel_replenish_timer(dl_se);
+ 				dl_release_params(dl_se);
+ 			}
+ 		}
+@@ -2677,6 +2678,7 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
+ 		}
  
--	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN);
--	if (housekeeping_enabled(HK_TYPE_DOMAIN)) {
-+	/*
-+	 * Not HK_TYPE_DOMAIN: cpuset updates it after the rebuild. During
-+	 * the rebuild, it can still leave out a CPU that just left an
-+	 * isolated partition. That CPU is already in a new root domain.
-+	 */
-+	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT);
-+	if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT)) {
- 		if (!cpumask_intersects(p->cpus_ptr, hk_msk)) {
- 			/*
- 			 * CPUs isolated by isolcpu="domain" always belong to
+ 		dl_task_release_bw(p);
++		cancel_replenish_timer(dl_se);
+ 		dl_release_params(dl_se);
+ 
+ 		goto unlock;
 -- 
 2.47.3
 
