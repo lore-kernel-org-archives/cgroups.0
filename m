@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008625;
-	b=X9bFqD88yKfXV8nDM7J+cj6soDBB3Fvl8QWze/zpkHfAqLNSCO7KQxSDRpoAhoXYI+Nz
-	 2WNG3H1/tSt+GjlmsJ340McUjeQXzPrST4V0OaAwM6FbZZ0/5iBjDUhWPS90DCA7K00n6
-	 aQ2NSdXqkOVh3HlZCbpLPPMJGx1ecPPauI9BIF7bTffM22lvz3tiqaIyl804Jdm17J/wN
-	 OHdkSzzGA6W7boXs1F4jLy4/Hy14FXfEKiH8uHz4eluXkIwrPSFNGB5bgcR2n/DTFrBnt
-	 VvSNp51lpowIZXUPfGLC8A8NoyTIpz878WASGyvOCGP4oLuNvp2RmXQ9Ubaw0h9wgig==
+	t=1797008635;
+	b=cOLvfy3vQDyq1xtxUv4lTi+5X8lQKuSLgLxbKAqM1I93LT3l147d5IBugRnFD7ro+Y2D
+	 pbc/VYbUThwMKtpKK6LxQC1p3X2b5QfL0Gc39O89tbpONTIbAY2RFtMCoQZLc9WNfQ/US
+	 2H0eRYOCTJ85u0GdYBVlryHXSQ1UoE/wGDuRDDDbn47RXXTiCQtDALEIwpzq0PDWOv9sS
+	 7vrW6WnasjUIrv/Ki+eS0bE4Z4DRTbDJu0hD7LlfAyFWEk1MT+mq4In+wTogVStHstMiC
+	 qMFScLdDsoh6pLsUIkkiwHaV9XP5dQUSuaR+UcGpSaOMRtstl/mNi5vnkqzDdqNftnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008635;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3gfrB3kelQvmHpt3Aez/aV6pI23RpFmOKqnw9unUoE4=;
-	b=mapE+KSeMfIlKbT2txPmwtuK1U4QZKBGGu22dgZ32GfoqYa3QkqWNw6hU06hoytY+Xjv
-	 t65n5/A6jlBXSpMa8P88qTs+L3hx35qKgLqtgBRSYZWd6M3osFqDMnOXtd283XVcYahGI
-	 EwMdwjJRaNzZiNrEmBOngsPhYQz5JRnWUBaatgjEiEA3N7r1oX34WeVDRSggS9nIf3waN
-	 Xq0beCf9WmEewP0QSUcRNcdIp6tKefBREmF2u6bYuEEx/TMb9Prq1K2TUKCLbczt2a5NU
-	 90mPfawRVW2lR2plKEx4vyKgTtS73LF+RKZlrcBgHmlkiHTNp1H8VQ5GiCLSDWecUwg==
+	bh=ibRREaOvsFEU/bsaVWr3tceKhLgv63TLEViA5xi+5H8=;
+	b=KWRY71Ce8fRYtAIafVdCIm02A8UbBZ3v8VY2317KB/TEsyg+bE85oNh3aGaJNAf2z86x
+	 ZleQcemDdWYCFg9DCyQQoQV62WYKm8NJScyPjY0n5KYwGuF8efx5Sx1tloqkvL47PV9Yu
+	 dEVPBGVRyYVoqdERvUDCxKQMOD2XCtUjC8zoccREtYg+2BsT2jZpchsnaIxe2ZTp0SNgH
+	 +jEnTRmFX44qaDyHhq3d1Qj/YRNA8xhFYAIIwwITSbLHG+M0jXRiq0ib1kDpsx5c31Yo6
+	 N08PeEMsl9XqrfDQ0rsOG+JeLCJh53STBt5HqnDZsKASJWiIBNDfwUAPC1Olk9SBNAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bTMCYPsM;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="uSdR/zHa";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83B2606A6AB;
-	Fri, 11 Dec 2026 17:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B83B2606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67942606E826;
+	Fri, 11 Dec 2026 17:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67942606E826
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bTMCYPsM
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uSdR/zHa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008618;
-	bh=3gfrB3kelQvmHpt3Aez/aV6pI23RpFmOKqnw9unUoE4=;
+	s=smtpout1; t=1797008625;
+	bh=ibRREaOvsFEU/bsaVWr3tceKhLgv63TLEViA5xi+5H8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bTMCYPsMa2Sp69Os8+2PZMXB1HuChztfujn/JhQ9JvfsvTMyktJOq40r342koIjbL
-	 Hl5xjigY9ixcTwf6SIhbtp6J03Fszaxg8ACgSjH2k/sVB9+FdzOU1YZrrHTET7J67k
-	 q7KUvXXtVvppSyGQ3iSu5yVCI7FJ2MWafwAvcawkwnjAqVJWiImn4rY1Fm0TQ5WD1m
-	 sY1AHJXwqdrkXQV5ROuA0SPHF+2OE0Dv3YgsEgWcfbnMDiOrSQ9Z8Lu9Mfnr4IKAzN
-	 7Ym7MSbXRPNp8zfbMpWndYkW2CSINX95fIXanCOBNFbYJP5HuGTIZ2yo6NHFNXLQog
-	 aDBfHUzhBBuRA==
+	b=uSdR/zHa+QbNCAjXL/u8QKqDlaCQlu9tTCHII1vnvO8hrIHVsJqjqEaXbK4kCK8eJ
+	 r8McAdWo5ooMRWg0oh0xq1aBGju4wnz7HZKedDLuZ1t+r3tZ4J2ATQLQQOZuSPaftj
+	 yVW6gSPV14tTw8rKoisvsGSaLEg5pW2e4BkKxPftJUHw6vYGKUYJO0wVYeUTKOOFky
+	 F+d8ILb3IjctfStYrkcpEA1pyjxpsrTa/an3sheVJEiBb+xkVnPc0a27DQd5iYphqR
+	 Cmgvddrhpu2XiZ601UnaWcxAsUQE4axfvuFdGs+xbSQ/OGL9p2QkhwFWsVkj45Xu/m
+	 UH25dWrzJ0acg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB215yKzdRH;
-	Fri, 11 Dec 2026 12:03:38 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB915VHzfLS;
+	Fri, 11 Dec 2026 12:03:45 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 11/58] sched: Keep the exec_start of a running task in normalize_rt_tasks()
-Date: Fri, 11 Dec 2026 12:02:46 -0500
-Message-ID: <f77a2e0195df6b0bce79e5baac9a6d5f0fc9c9a2.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 46/58] sched/deadline: Add a flag to check the runtime at the next enqueue
+Date: Fri, 11 Dec 2026 12:03:21 -0500
+Message-ID: <7dcc9ad7c0a744cc88158fbf07306c165d7bb198.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,58 +101,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sysrq-n calls normalize_rt_tasks(). It sets exec_start to 0 for every
-user task. Then it switches real-time and deadline tasks to
-SCHED_NORMAL.
+The later patch "sched/deadline: Keep the debt of a task across a
+change of parameters" applies new parameters to the period in progress
+at sched_setattr(). It leaves three kinds of task as they are:
+- A task with no period in progress: it is new to the class, or it
+  left the class and its old parameters were cleared.
+- A boosted task, which runs on the reservation of its donor.
+- A task that comes back to the class with the same parameters, before
+  its 0-lag time. It still has its old runtime and deadline.
 
-Commit dd41f596cda0 ("sched: cfs core code") added this reset. It set
-the start times of every task to 0, together with the runqueue clock
-and the CFS fair clock. The commit does not say why. It looks like a
-restart of the CFS accounting from a clean state. At that time, an
-exec_start of 0 matched the runqueue clock.
+The runtime left and the deadline of these tasks were set before the
+change. They need the check that a wakeup does in update_dl_entity().
+A wakeup does that check, and so does an enqueue that brings the task
+into the class. A requeue inside the class does not, such as the one
+of sched_setattr() or of a deboost.
 
-Commit 3e51f33fcc7f ("sched: add optional support for
-CONFIG_HAVE_UNSTABLE_SCHED_CLOCK") made the runqueue clock follow
-sched_clock_cpu(), and removed its reset. It kept the reset of
-exec_start.
+So add the flag dl_new_params. The next enqueue of a task that is not
+boosted checks its runtime left and clears the flag. For a queued
+task, this is the requeue of sched_setattr() itself. A throttled task
+skips the check: its replenishment applies the new parameters. A
+boosted task keeps the flag until its first enqueue after the deboost.
 
-A task which is not running gets a new exec_start when it is next
-picked. A running task does not. Its next runtime update charges it the
-time since boot.
+The flag comes in its own patch, so that the later patch is smaller to
+review. Nothing sets the flag yet: no functional change.
 
-In testing at about 60s of uptime, sysrq-n had these effects:
-- The CPU time of a running SCHED_FIFO task jumped by about 60s.
-- A running SCHED_OTHER task at nice 0 got the same charge. It then
-  did not run for about 60s, while a busy task on its CPU ran. With a
-  cpu.max of 50ms every 100ms, its cgroup was throttled for about twice
-  the uptime.
-- A running SCHED_DEADLINE task of 100us every 1ms got a 0-lag time ten
-  times the uptime ahead. Ten is its period over its runtime. The root
-  domain kept the task's bandwidth until then. Found by reading: a new
-  deadline task which needs this bandwidth would get EBUSY.
-
-Fix this by leaving exec_start alone. A running task is then charged
-only the time it ran.
-
-Fixes: 3e51f33fcc7f ("sched: add optional support for CONFIG_HAVE_UNSTABLE_SCHED_CLOCK")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/core.c | 1 -
- 1 file changed, 1 deletion(-)
+ include/linux/sched.h   |  6 ++++++
+ kernel/sched/deadline.c | 22 +++++++++++++++++-----
+ 2 files changed, 23 insertions(+), 5 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index bd8fdc6d6b07..fb3232adcb24 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -9381,7 +9381,6 @@ void normalize_rt_tasks(void)
- 		if (p->flags & PF_KTHREAD)
- 			continue;
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 8d42b125a5ba..1ca809cb40d6 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -711,6 +711,11 @@ struct sched_dl_entity {
+ 	 * @dl_bw_oncpu tells if the this_bw of a runqueue counts the task's
+ 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
+ 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
++	 *
++	 * @dl_new_params tells that the runtime left still needs the check
++	 * that a wakeup does, after sched_setattr(). The next enqueue does
++	 * that check, or the replenishment of a throttled task. It stays
++	 * set while the task is boosted.
+ 	 */
+ 	unsigned int			dl_throttled      : 1;
+ 	unsigned int			dl_yielded        : 1;
+@@ -724,6 +729,7 @@ struct sched_dl_entity {
+ 	unsigned int			dl_defer_idle     : 1;
+ 	unsigned int			dl_bw_attached    : 1;
+ 	unsigned int			dl_bw_oncpu       : 1;
++	unsigned int			dl_new_params     : 1;
  
--		p->se.exec_start = 0;
- 		schedstat_set(p->stats.wait_start,  0);
- 		schedstat_set(p->stats.sleep_start, 0);
- 		schedstat_set(p->stats.block_start, 0);
+ 	/*
+ 	 * Bandwidth enforcement timer. Each -deadline task has its
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index f26494ca7ffc..83e2a8e8c2f3 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2899,7 +2899,18 @@ static void __dequeue_dl_entity(struct sched_dl_entity *dl_se)
+ static void
+ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ {
++	bool new_params = dl_se->dl_new_params;
++
+ 	WARN_ON_ONCE(on_dl_rq(dl_se));
++	/*
++	 * Clear the flag: the code below checks the runtime left, as a
++	 * wakeup does. A throttled task gets the new parameters at its
++	 * replenishment instead. A boosted task runs on its donor's
++	 * reservation: keep the flag for its first enqueue after the
++	 * deboost.
++	 */
++	if (!is_dl_boosted(dl_se))
++		dl_se->dl_new_params = 0;
+ 
+ 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
+ 
+@@ -2948,12 +2959,12 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		update_dl_entity(dl_se);
+ 	} else if (flags & ENQUEUE_REPLENISH) {
+ 		replenish_dl_entity(dl_se);
+-	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
++	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
++		   !is_dl_boosted(dl_se)) {
+ 		/*
+-		 * The task enters the class runnable. It may come back before
+-		 * its deadline, with the runtime left from older parameters.
+-		 * Check that runtime against the new parameters, as a wakeup
+-		 * does.
++		 * The task enters the class while it is runnable, or it has
++		 * dl_new_params set. Its runtime left may come from older
++		 * parameters. Check it as a wakeup does.
+ 		 */
+ 		update_dl_entity(dl_se);
+ 	} else if ((flags & ENQUEUE_MOVE) &&
+@@ -5296,6 +5307,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_defer_running		= 0;
+ 	dl_se->dl_defer_armed		= 0;
+ 	dl_se->dl_bw_oncpu		= 0;
++	dl_se->dl_new_params		= 0;
+ }
+ 
+ /*
 -- 
 2.47.3
 
