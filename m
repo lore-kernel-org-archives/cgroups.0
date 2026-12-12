@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049875;
-	b=I9Mn6jWSeAq1FYpBHUyTNODaMKAgwhwLLMAUxR1wKqKFb34yEnzaNDklnExNHgIY3sJS
-	 vjh+nnvLZTeVuJNPrm9m8edgO0ghrjxlOMegXQsOgNTl9rVyldxFsFx9QjScAnjNj7617
-	 oQ9d5s7BEe1vDHzaTgQHfBNFw8R+Ix+FJfaNav2IM3vZ16SalEI8djmW5yz32Q2qbQBJh
-	 U5AWSi1B0TH8qxqzPMWjG4cqFd5ZdAtXgC10tbn6ljQbF6EUKuBaXQ8hnF76q1hfNQFDc
-	 e/SHDPb0H0Q3WpkdVkqc4paYK0kLI3drLmwOB/MizQ8ul60kEaPsKMqKAVFyTmW0xRQ==
+	t=1797050678;
+	b=MuWBogLrtglNWt15htkF40CEeXTATbxgAkuXBR4gS0zhLhxpSBeJLDd5a86IHPUNewAT
+	 fmONsfEmBHQJqT0l5NvkVjXWF/qxTdl2gl6Ai1a4mW6ABFM7nMLFEAV7nz5OHkh0hLsyL
+	 IimEechlJj/jgXsD9RXG1BypPlS9TA3e3UlW0d6FVgpGgq0VpIend2MyjHM75Gfg5eRMw
+	 D0+Jv4BwpDeJ51i8MbaUPGGa4is1AEw5beXWd6tDP3/oBW4v77Vjszc8m8UGsig3uLTwC
+	 Oe5BRS9EmR0HCNKq265k+g+xH37KyQxFEcE2QxeGry8thv2KH+976eVj0W+70Ncx7aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049875;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/QC8/yQwYqNEyI1vpOWnPFdcfS5mtKSb8bGyCAW4CZg=;
-	b=CO/x1ToSRG+f+iezztiUBZO2kpDmjx0fO2mpa+PqpaG3gdqhgwQ8/gNNz7TD5r6Ui2gA
-	 f4IbHRBO6mlSrLF9zXCLwGIagZ8w1w8dY2J1+LK7HEzSwA1ZpwFqy5hvT/hlTle1uIsX8
-	 oU+jjeuobphOOZpf0Iu9kgrPSbE5UPFN0DTaAkTQb5uPBJLbe9nVYTR4Xs7PZNKA1hNBA
-	 NCgcmUKVEmFEBzD0M0CUTd1NbrSrcOT/AMCJeESIj3aEjltem6uAxAl153sc/aBESsRdX
-	 Uoqbsbwucfgpw+B9MriQlKLTxri9SaD6jie/sT7y8rgJiPTVCQxxq4OgQy6wfBeTkdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050678;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XSEPULP6xD0OOqvIAVM3EIsFfXjgYLVzLSrQ/YfSkO0=;
+	b=Iy4nr/1u7cOCI2s1D0pjoLKuNojBSBWduAdFHj94yAJpwwicip7COtsJGww5dHor7Oxm
+	 HIaLIQ7Pm4x1zw3Du5y4KaU9UZId0g9/MsUzqa8Y4FYaXzpC9VetRKuYRZ30r54OlCV0/
+	 /KNuyU1vLxLMImeTbUm5k4/+823A/qGOqRNwYcdAIYDovkiGwWF4X7oDoJsa17dshHBdo
+	 IL1eRsgLLVMA/5CrmfsnEkwdCucnB8EW893Y7UprqzcAUFgQkGGw8CFxAFcz2aeVVh96j
+	 ISuu/9Br32uCWltMcTNOazynfCCkhlEstLHUrgI0LbDYS5gftriOr9AcUzqCHPAcntw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JS60ndaX;
-	arc=none smtp.remote-ip=95.215.58.96
-Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIKDPfEh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EC3606A31A
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 04:31:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBC2606A31A
+	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 04:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JS60ndaX
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wDphdW3UI0GJDmC3+/p4q0CX8QPzWDJKQXtfLHwGahA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797049872; v=1; x=1797654672;
- b=JS60ndaXK5/6VwpTGgNhvnLCzEPo+1IHTXahHny4BCZ7iuowmEZk0RKuYNQ+mVOKT63QXt/0
- nPjzSvsVD5KgjETHdIsx1+lhUqDsSlOZNeZ/iGqlt0hGWqGjR+dfMIqk7Quq9VU57wYUpoNuJv3
- NR1lEZuGPKXrB5VzV4Jtzr7Q=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0e991ddb56b9f798;
-	Sat, 12 Dec 2026 04:31:11 +0000
-X-Mizu-Trace-ID: 0e991ddb56b9f798
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <129a7afb-d768-4208-829e-3bcbead886d5@linux.dev>
-Date: Sat, 12 Dec 2026 12:31:07 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIKDPfEh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA0E81F0156A
+	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 04:44:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797050677;
+	bh=XSEPULP6xD0OOqvIAVM3EIsFfXjgYLVzLSrQ/YfSkO0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=nIKDPfEhwSRyw/1Bo/fhL4awynuT49zARIXhx+sz/Orsti1zvNwLO7JZO3X4gHzGq
+	 nBkPuVst+qN04gS0XPZI86Ws4Wpx+gqlfirlmoI2Q5Kujx5nEGyw4HQ8/lBNY/hSx4
+	 8VNChNPVwx0wYd1CpAv50+9vWzKey6y+iMmuj70NSWx0RdEPa4qBop/pEOtl7DIQ/H
+	 QL3Ma1FCHBmGK3BYvClyIKXo+KPxQ6D3xH2oU7D1KiBYqC4Fp8YVkYk17z51IFO/q5
+	 mhdAHpo5+LBEkLzZ3n+NPDGoCDuqJrx/zXjjYlUl8zGUvvC7u/aHsxaN+aZ/27Pwbp
+	 t1vp9YrSu4vzQ==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55b2b09e44so260266066b.0
+        for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 20:44:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG06fvuXajtZjILOd7JFYygrn4IZbegkyPy84YkC2CClt+g+ixditg6V8S768TPOzY7ZhXHWULv@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NlKt4dZ7Y9K5fFR8yx+X0NeT6dHCTTwykpRRsmPkW1o9PMApk
+	KrCSGPlcfRZZZ6eft34KOrm9h5YOAibzWsEP9UL5ScIPhVGoy6o+IXEWDt6bio12aTGaHLV8g3I
+	4DVQaRZStM2ZCSMtblQ/b2z1pksyxt00=
+X-Received: by 2002:a17:906:7310:b0:c52:750d:881c with SMTP id
+ a640c23a62f3a-c55f3bf1f61mr557466b.42.1797050676558; Fri, 11 Dec 2026
+ 20:44:36 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -58,152 +59,60 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 05/13] cpuset: use partition_disable() for remote
- partition disablement
-To: sashiko-reviews@lists.linux.dev
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>
-References: <20261212035435.3880502-1-ridong.chen@linux.dev>
- <20261212035435.3880502-6-ridong.chen@linux.dev>
- <sashiko-outbox-264989@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <sashiko-outbox-264989@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261210083855.482119-1-hui.zhu@linux.dev> <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+ <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev> <20261210192531.eab18d91d2400ef411dde389@linux-foundation.org>
+ <CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=aefO9_sLqA@mail.gmail.com> <axykLT7fJrLzXBG4@thinkstation>
+In-Reply-To: <axykLT7fJrLzXBG4@thinkstation>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 11 Dec 2026 20:44:24 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOgdV3QqVncehihF7Y7eXU8rD+5O-oBrhaBrD7noyr+nw@mail.gmail.com>
+X-Gm-Features: Aa3M54q7C_o6S78AbOlYLfC60vs1zUum3p4qrmTt-ATUIjB0oyL-GYVEELTsbug
+Message-ID: <CAO9r8zOgdV3QqVncehihF7Y7eXU8rD+5O-oBrhaBrD7noyr+nw@mail.gmail.com>
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+To: Harry Yoo <harry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>, 
+	Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This was reported on v8 as well, see my reply there [1].
+On Fri, Dec 11, 2026 at 5:43=E2=80=AFPM Harry Yoo <harry@kernel.org> wrote:
+>
+> On Fri, Dec 11, 2026 at 05:15:17PM -0800, Yosry Ahmed wrote:
+> > > @@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
+> > >  static inline struct mem_cgroup *
+> > >  get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked=
+)
+> > >  {
+> > > -       /*
+> > > -        * Fast path: the caller holds a reference to @memcg, so read=
+ing
+> > > -        * its CSS_DYING flag without the RCU lock is safe.  The RCU =
+lock
+> > > -        * is only needed to walk up to a non-dying ancestor, which
+> > > -        * happens only while a memcg is actually being offlined.
+> > > -        */
+> > > -       if (!memcg_is_dying(memcg)) {
+> > > -               *rcu_locked =3D false;
+> > > -               return memcg;
+> > > -       }
+> > > -
+> > >         rcu_read_lock();
+> > >         *rcu_locked =3D true;
+> > >
+> >
+> > Do we still need to keep rcu_locked around?
+>
+> No, we don't need that anymore.
+>
+> 7ee68fff2ba67 ("mm: memcg: redirect stats updates of dying memcgs for
+> all hierarchies") made it unnecessary.
 
-On 12/12/2026 12:13 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] cpuset: transient prs_err clobber in partition_disable() visible
->    locklessly
-> - [Low] cpuset: duplicate and early notify_partition_change() in
->    partition_disable()
-> --
-> 
-> commit 2a0bf803723fddab68cd92a3a5fd03c85975e1dc
-> Author: Ridong Chen <chenridong@xiaomi.com>
-> 
-> cpuset: use partition_disable() for remote partition disablement
-> 
-> This commit removes remote_partition_disable() and converts its callers
-> to use partition_disable() directly.
-> 
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 5fc666dcd5539..2bed7500aebd0 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
-> 
-> [ ... ]
-> 
->> @@ -2073,7 +2030,7 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
->>   	return;
->>   
->>   invalidate:
->> -	remote_partition_disable(cs, tmp);
->> +	partition_disable(cs, -prs, cs->prs_err, tmp);
->>   }
-> 
-> [Severity: Low]
-> Does calling partition_disable() here emit an early and duplicate
-> partition notification?
-> 
-> partition_disable() calls notify_partition_change(), whereas
-> remote_partition_disable() did not.  When update_cpumasks_hier()
-> invalidates a remote partition via remote_cpus_update() (or when
-> update_prstate() disables one), notify_partition_change() now runs
-> inside partition_disable() and then a second time in the caller.
-> 
-> The immediate second cgroup_file_notify() call is not dropped: because it
-> falls within the rate-limit window, it arms cfile->notify_timer via
-> timer_reduce() and delivers a spurious second kernfs_notify() wakeup
-> about 10ms later.
-> 
-> Notifying inside partition_disable() also wakes userspace pollers before
-> callers finish updating cs->effective_cpus, cs->prs_err, or load-balance
-> state (and before update_cpumask() or update_exclusive_cpumask() copies
-> trialcs masks into cs after partition_cpus_change()), allowing concurrent
-> readers to see stale masks or error codes.
-> 
-> Note that commit "cpuset: use partition_enable() for remote partition
-> enablement" mentioned removing the redundant notification in
-> update_prstate() later, but both trailing notify_partition_change() calls
-> remain at the end of the series.
-> 
-> [ ... ]
-> 
+It was still needed until this revert, right?
 
-Yes, the remote partition is notified once more in partition_disable(),
-the same as a local partition, whose old partcmd_disable and
-partcmd_invalidate paths also notify inside
-update_parent_effective_cpumask() before the caller notifies again.
-cgroup_file_notify() is rate limited, so the second call is delayed by
-the timer but not lost, and the last notification is always sent after
-the final state is written.
+> Sounds like a good follow up?
 
-The duplicate notification in update_prstate() will be removed in the
-follow-up series that simplifies update_prstate().
-
-
->> @@ -3238,7 +3196,8 @@ static int update_prstate(struct cpuset *cs, int new_prs)
->>   
->>   	if (disable_partition) {
->>   		if (is_remote_partition(cs))
->> -			remote_partition_disable(cs, &tmpmask);
->> +			partition_disable(cs, err ? -new_prs : new_prs, err,
->> +					  &tmpmask);
->>   		else
->>   			update_parent_effective_cpumask(cs, partcmd_disable,
->>   							NULL, &tmpmask);
-> 
-> [Severity: Low]
-> Can concurrent readers of cpuset.cpus.partition observe a transiently
-> clobbered cs->prs_err during partition_disable()?
-> 
-> CPU0                                  CPU1
-> update_prstate()
->    partition_disable(cs, -new_prs, err, ...)
->      spin_lock_irq(&callback_lock)
->      cs->remote_partition = false
->      partition_state_update(cs, -new_prs, err)
->      spin_unlock_irq(&callback_lock)
->      update_sibling_cpumasks(&top_cpuset, cs, ...)
->        update_cpumasks_hier()
->          WRITE_ONCE(cs->prs_err, PERR_NOTPART)
->                                        cpuset_partition_show()
->                                          READ_ONCE(cs->prs_err)
->                                            <-- reads wrong error
->          ... (sleeping task updates)
->      WRITE_ONCE(cs->prs_err, err)
-> 
-> Passing a negative new_prs publishes the invalid partition state and
-> clears cs->remote_partition before update_sibling_cpumasks() walks down
-> from top_cpuset.  When update_cpumasks_hier() reaches cs, it overwrites
-> cs->prs_err with PERR_NOTPART or PERR_INVPARENT until partition_disable()
-> restores err after the sleeping task updates complete.
-> 
-> Because cpuset_partition_show() reads cs->partition_root_state and
-> cs->prs_err without cpuset_mutex or callback_lock, userspace can see the
-> invalid partition paired with the wrong error string instead of the real
-> error (such as PERR_HKEEPING).  Previously, remote_partition_disable()
-> saw cs->prs_err == 0 here and set PRS_MEMBER, so update_cpumasks_hier()
-> skipped that overwrite.
-> 
-
-This is the same issue as the one reported on patch 2. It is an existing
-issue, the baseline remote_partition_disable() does the same walk from
-top_cpuset, and the final value is correct. It will go away in the
-follow-up series, where update_sibling_cpumasks() will no longer be used
-to update sibling partitions.
-
-[1] 
-https://lore.kernel.org/cgroups/20261208112928.753766-1-ridong.chen@linux.dev/T/#m4594491364b12f15c6459d1d8f3fa8a54901a9ef
-
--- 
-Best regards
-Ridong
-
+I would honestly just fold it here.
