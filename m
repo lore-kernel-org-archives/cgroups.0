@@ -1,67 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075448;
-	b=BGQzUqwQ4ZBZokpRuT4EU5Z4zpeiyb0i7Fv7eIjYGHkMqs/m+mrBZeaXXJ/30NX/CG4L
-	 tOpvNx/8uVugyaUxnbtR120uYRHSUbKeDtGaNt/w8d0PfJfxapzS3XuouzLrC5mWymCV2
-	 e/+cgxLsV8qcRBwwwVjN0cQkPMimFAivacNkE9XDwua1emXVoNLVmBKDaUp+LfA8Gofic
-	 ly6WTRQLPrchxdXlOBfdigQ4py3WcmSOdkQjSHFlZV+USr5pbDx6Dq3yZ1rmXHu1VVn69
-	 rHTvxbTs4/ofQFEL8GZIrDX/UCiC+eiiIBsq6tLMA0Xm2rLz9M9pJaQrhsU7Giz+X8A==
+	t=1797080483;
+	b=WO3d3C/DVhN0XDKgyDM1QnM1B+dVypyVxYf5JDW5Dinxq9lrgemkYKLZwUUYHxk3HwUE
+	 9+N3mafZPpGZIqyoV3eG+GqkikacbxmZimL+eiic/5zv5b1MbsLI9MoISyv1EEpyX1c10
+	 HlqaXjv+wW+G/ZSLo7b+MdoC6OE/M4t5ywQIqMB0AZLvSChLxD9pK+GYmY7lgbVrPrG84
+	 mPR6ZF7xTXbWLhqFgsVg3jfJAsv80Fg6wtYrflFNshz3TsV853ENjPgxukkFmtMh+iN45
+	 qcGg0uVkEQsLpJFFVQ3nLrSPAiTk+yCMlBHOKPpekdNy0IzGxP2PFIPCh9hR9iDKPRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075448;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DVPXB5cwB9somkR9VQoThrozAB7sJf/xVGX9lfU6F1U=;
-	b=2Zk47EiZ9JuS30qX38tvf1yJ+/jpgNvU4+p7TF/S4ukbRG2daAzyIKDKufEchKfNTYti
-	 4glTKBUe1VMlbn4ChKhueHu18kc5cF91u8TKnU4V7z+MTM7CSm3aaXtb6SSXVTYl41Pd1
-	 teKCj7N5DDA2h+Nwvo9C4emifW97hOhrTWgXcnBdcnxMQUAa5LS+INJ7B4q45YzwZ/0gI
-	 8r5B7iHCS2oXfQgcPVRjYBznrrf6iTv+VH7Y3FNi5Ebs4jmQd1VRGmuVRGtushhhyPtaa
-	 ZVdq2JdnjB+bBbjLUxurj4qQ+VLVmJRWjDKoIoQstH78s4my+7DOXHbFVmBitMdnJVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080483;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4h02hGvv3nxPQXulVmgRWXIR1hafxJeMpaDYKnZW528=;
+	b=lq/+7L1AGOqRH2rqBUCgkeMihfMU23+ksl9uapERLtT8EW9RLu2FeuK6IvYVz7oFvXnm
+	 9o/sZD8wqYAPK2zS5TMYfqG+vAY5ztogp7qfCWf/Uk+gPxjgrxXwMNouzAeGxI/F38loc
+	 X1T7CK8BZbDdSw6Ys6tP87Ml/5AD4pl80ZOEiBQVEjmn1FA/sRbPYIZxdLztPKAS/B+cu
+	 Xdt/hTQCmVYy2AfkvEfqm58fRD7itRu/JHsHM8X2vYiqbLUc/f0EkBDZOfuI4J8Yri+bM
+	 z0lKJDMPd8h9g68H48B2o55ye3LjyK0uMvPH/Za8lJ+zo9rV0aJAbGdpFqtmFA0dH+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz0vsFE3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pyAII15y;
+	arc=none smtp.remote-ip=91.218.175.253
+Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06C4606A339;
-	Sat, 12 Dec 2026 11:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F81E606A31A
+	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 13:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F81E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz0vsFE3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DFA1F01566;
-	Sat, 12 Dec 2026 11:37:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797075448;
-	bh=DVPXB5cwB9somkR9VQoThrozAB7sJf/xVGX9lfU6F1U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cz0vsFE3wNZtl7rA+0cw1OP5CbUm3XfDtvTYyeD+ENXUPJFkZkgwZYWjweoHmWS9P
-	 FkR6Va+cQWiRl/TkKxYEM3yyI+OBK2QFUbnX9d0xPW7hqRBa6UXlGzBhp1xh/I1U8D
-	 QGUF4QJQbXergMs5v9Oiu0fny44774gzxg7Pyn3GQC5owbbX5HatX8+A1xjdNLEI70
-	 +0X3o7Zzam1pDWsSCFjIzVWAKVZrJ5DB54cMxj+AHLz9HCvevJPiRKIYmqxD0QXKma
-	 K0iOVDp8qGxVgJy4sObF9Tfw4DW/T4BQ7oKLiG5UxSmDVk/dURF8sOSkCiupIJdiF6
-	 tdRyi6c4WLd0w==
-From: Tejun Heo <tj@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pyAII15y
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=96O0zpayffDkNddjZCjNlVJFqpE1xg3BjsDFe7bVwWI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797080480; v=1; x=1797685280;
+ b=pyAII15yJ//Q1X6ZQYkgurZXDNf6o3nS+hYyhhRh9ZNdEedKPnOxvu1cBq/iI085LSwol05S
+ f1P1Dnv51BVBTPZu7CoiNEm1JBs+l6xzZvzgiE9LTFKptmr2R19QQt8zBmdHQiY9YnfW9HRvFxJ
+ Rp9MDWyCP2yXMyEm0QSoCxhw=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9f41784cdaa66026;
+	Sat, 12 Dec 2026 13:01:20 +0000
+X-Mizu-Trace-ID: 9f41784cdaa66026
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Waiman Long <longman@redhat.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Zefan Li <lizefan@huawei.com>,
+	cgroups@vger.kernel.org (open list:CONTROL GROUP (CGROUP)),
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Oleg Nesterov <oleg@redhat.com>,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	Tejun Heo <tj@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Chuyi Zhou <zhouchuyi@bytedance.com>
-Subject: [PATCH v2 12/13] bpf: Add the css_proc iterator and drop CSS_TASK_ITER_PROCS from css_task
-Date: Sat, 12 Dec 2026 01:37:27 -1000
-Message-ID: <20261212113727.2771912-1-tj@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212013028.2105011-13-tj@kernel.org>
-References: <20261212013028.2105011-13-tj@kernel.org>
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH cgroup/for-7.4-fixes] cgroup/cpuset: Handle the mm of a thread group whose leader has exited
+Date: Sat, 12 Dec 2026 21:00:49 +0800
+Message-Id: <20261212130049.185644-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -73,435 +75,171 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A walk of a css's tasks with CSS_TASK_ITER_PROCS returns the thread group
-leaders in it, and that is how cgroup.procs and the memcg OOM killer listed
-processes. It is wrong for a process which is migrated while its leader is
-exiting. The leader is left behind, so the process is found in the old
-cgroup and not where its threads run.
+From: Ridong Chen <chenridong@xiaomi.com>
 
-cgroup now tracks which css_set a process belongs to through its
-signal_struct, and the kernel users walk processes with css_proc_iter.
-CSS_TASK_ITER_PROCS is going away, and the following patch removes it. The
-css_task BPF iterator takes the flag, has the same problem, and is its last
-user. Keeping it would also mean keeping css_set->dying_tasks, which holds
-exited tasks only so that a walk can find a dead leader with live threads.
+The VMA mempolicies of a process are rebound and its pages are migrated
+only for the thread group leader, in cpuset_attach_task() when the
+process is moved to another cpuset and in cpuset_update_tasks_nodemask()
+when cpuset.mems is changed. Once the leader calls pthread_exit(), it
+becomes a zombie with no mm while the other threads keep running. The
+leader is not in the taskset of an attach as it is PF_EXITING, and
+get_task_mm() returns NULL for it in cpuset_update_tasks_nodemask(). The
+other threads are skipped as they are not the leader. So nothing handles
+the mm, and the pages stay on the nodes that are no longer allowed.
 
-Add the css_proc open-coded iterator on top of css_proc_iter. It yields the
-signal_struct of each process, as the leader may be gone, and
-bpf_task_from_signal() returns the leader of one if it is still there. The
-iterator takes css_set_lock like css_task does and is allowed in the same
-program types.
+This can be reproduced on a 2-node system with cgroup v2:
 
-The css_task iterator no longer takes any flags. bpf_for_each() ignores a
-failing constructor, so a loop which passes CSS_TASK_ITER_PROCS would
-silently run zero times if the flag were only rejected at run time. Have the
-verifier reject it so that such a program fails to load with a message which
-points to css_proc. The selftests are the only users in the tree and are
-converted.
+  - A process maps a 64MB anonymous region R1 with the default policy
+    and a 16MB region R2 bound to node 0 with mbind(MPOL_BIND), and
+    touches both in a cpuset with cpuset.mems set to 0. Its main thread
+    then calls pthread_exit(), and a worker thread keeps running.
+  - (A) Move the process to another cpuset with cpuset.mems set to 1,
+    or (B) change cpuset.mems of its cpuset to 1.
+  - Check /proc/<tgid>/task/<worker tid>/numa_maps.
 
-v2: Mark the flags precise so that state pruning can't skip the check.
+In both cases, all the pages of R1 and R2 stay on node 0 and the policy
+of R2 is still bind:0, while the worker's Mems_allowed is 1. With the
+leader alive, all the pages are migrated to node 1 and the policy of R2
+becomes bind:1.
 
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Chuyi Zhou <zhouchuyi@bytedance.com>
+Add task_is_mm_owner() to choose the thread that handles the mm, which
+is the leader if it is alive, or the first live thread with an mm in the
+thread group otherwise. The thread list is only walked when the leader
+has exited, so nothing changes when the leader is alive. Use it in
+cpuset_attach_task(), cpuset_update_tasks_nodemask() and for
+attach_ctx.old_cs in cpuset_can_attach(). mm->owner is not used as it
+only exists with CONFIG_MEMCG, and it may be a task of another process
+sharing the mm with CLONE_VM.
+
+The result is stable in the attach path, as PF_EXITING is set with the
+threadgroup rwsem held. cpuset_update_tasks_nodemask() may race with a
+thread exiting and handle the mm twice, which is fine as
+mpol_rebind_mm() is idempotent and the pages have already been migrated
+the first time.
+
+Fixes: 3df9ca0a2b8b ("cpuset: migrate memory only for threadgroup leaders")
+Fixes: eda17a3a7084 ("cgroup/cpuset: Rebind/migrate mm only for threadgroup leader in cpuset_update_tasks_nodemask()")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 ---
- kernel/bpf/helpers.c                          | 22 +++++++
- kernel/bpf/task_iter.c                        | 58 ++++++++++++++++---
- kernel/bpf/verifier.c                         | 48 ++++++++++++---
- .../testing/selftests/bpf/bpf_experimental.h  |  7 +++
- .../selftests/bpf/progs/iters_css_task.c      | 41 ++++++++-----
- .../selftests/bpf/progs/iters_task_failure.c  | 22 ++++++-
- 6 files changed, 168 insertions(+), 30 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst |  9 +++--
+ kernel/cgroup/cpuset.c                  | 50 ++++++++++++++++++-------
+ 2 files changed, 42 insertions(+), 17 deletions(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 58e357302850..adcb2ce17ab4 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -3065,6 +3065,24 @@ __bpf_kfunc struct task_struct *bpf_task_from_vpid(s32 vpid)
- 	return p;
- }
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 2c445829e24d..970694cb4706 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2623,11 +2623,12 @@ Cpuset Interface Files
+ 	be done frequently.
  
-+/**
-+ * bpf_task_from_signal - Find the leader task of the process which a
-+ * signal_struct represents. If a task is returned, it must either be stored in
-+ * a map, or released with bpf_task_release().
-+ * @sig: The signal_struct of the process.
+ 	For a multithreaded process, the threadgroup leader is
+-	considered the owner of the group's memory. Memory policy
++	considered the owner of the group's memory, or the first live
++	thread if the threadgroup leader has exited. Memory policy
+ 	rebinding and migration will only happen with respect to the
+-	threadgroup leader. To avoid unexpected results, non-leading
+-	threads shouldn't be put into another cgroup whose "cpuset.mems"
+-	doesn't fully overlap that of the threadgroup leader.
++	owner. To avoid unexpected results, the other threads shouldn't
++	be put into another cgroup whose "cpuset.mems" doesn't fully
++	overlap that of the owner.
+ 
+   cpuset.mems.effective
+ 	A read-only multiple values file which exists on all
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index aa82080dd1fa..1da36320a9c7 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -2749,6 +2749,30 @@ static void cpuset_change_task_nodemask(struct task_struct *tsk,
+ 
+ static void *cpuset_being_rebound;
+ 
++/*
++ * The memory of a thread group is handled by its group leader, or by the
++ * first live thread if the group leader has exited. Without this, nothing
++ * handles the mm once the group leader becomes a zombie.
 + */
-+__bpf_kfunc struct task_struct *bpf_task_from_signal(struct signal_struct *sig)
++static bool task_is_mm_owner(struct task_struct *task)
 +{
-+	struct task_struct *p;
++	struct task_struct *leader = task->group_leader;
++	struct task_struct *t;
++
++	if (task->flags & PF_EXITING)
++		return false;
++	/* Fast path: the group leader is alive and owns the mm */
++	if (!(leader->flags & PF_EXITING) && leader->mm)
++		return task == leader;
 +
 +	guard(rcu)();
-+	p = pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-+	if (p)
-+		p = bpf_task_acquire(p);
-+
-+	return p;
++	for_each_thread(task, t) {
++		if (!(t->flags & PF_EXITING) && t->mm)
++			return t == task;
++	}
++	return false;
 +}
 +
  /**
-  * bpf_dynptr_slice() - Obtain a read-only pointer to the dynptr data.
-  * @p: The dynptr whose data slice to retrieve
-@@ -5120,6 +5138,7 @@ BTF_ID_FLAGS(func, bpf_task_get_cgroup1, KF_ACQUIRE | KF_RCU | KF_RET_NULL)
- #endif
- BTF_ID_FLAGS(func, bpf_task_from_pid, KF_ACQUIRE | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_task_from_vpid, KF_ACQUIRE | KF_RET_NULL)
-+BTF_ID_FLAGS(func, bpf_task_from_signal, KF_ACQUIRE | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_throw)
- #ifdef CONFIG_BPF_EVENTS
- BTF_ID_FLAGS(func, bpf_send_signal_task)
-@@ -5167,6 +5186,9 @@ BTF_ID_FLAGS(func, bpf_iter_task_vma_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, bpf_iter_css_task_new, KF_ITER_NEW)
- BTF_ID_FLAGS(func, bpf_iter_css_task_next, KF_ITER_NEXT | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_iter_css_task_destroy, KF_ITER_DESTROY)
-+BTF_ID_FLAGS(func, bpf_iter_css_proc_new, KF_ITER_NEW)
-+BTF_ID_FLAGS(func, bpf_iter_css_proc_next, KF_ITER_NEXT | KF_RET_NULL)
-+BTF_ID_FLAGS(func, bpf_iter_css_proc_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, bpf_iter_css_new, KF_ITER_NEW | KF_RCU_PROTECTED)
- BTF_ID_FLAGS(func, bpf_iter_css_next, KF_ITER_NEXT | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_iter_css_destroy, KF_ITER_DESTROY)
-diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-index 2ee7b3b3c10b..e58fc1a424ad 100644
---- a/kernel/bpf/task_iter.c
-+++ b/kernel/bpf/task_iter.c
-@@ -1067,14 +1067,8 @@ __bpf_kfunc int bpf_iter_css_task_new(struct bpf_iter_css_task *it,
- 	BUILD_BUG_ON(__alignof__(struct bpf_iter_css_task_kern) !=
- 					__alignof__(struct bpf_iter_css_task));
- 	kit->css_it = NULL;
--	switch (flags) {
--	case CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED:
--	case CSS_TASK_ITER_PROCS:
--	case 0:
--		break;
--	default:
-+	if (flags)
- 		return -EINVAL;
--	}
+  * cpuset_update_tasks_nodemask - Update the nodemasks of tasks in the cpuset.
+  * @cs: the cpuset in which each task's mems_allowed mask needs to be changed
+@@ -2791,8 +2815,8 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
  
- 	kit->css_it = bpf_mem_alloc(&bpf_global_ma, sizeof(struct css_task_iter));
- 	if (!kit->css_it)
-@@ -1104,6 +1098,56 @@ __bpf_kfunc void bpf_iter_css_task_destroy(struct bpf_iter_css_task *it)
+ 		cpuset_change_task_nodemask(task, &newmems);
  
- __bpf_kfunc_end_defs();
+-		/* Rebind and migrate mm only for thread group leader */
+-		if (!thread_group_leader(task))
++		/* Rebind and migrate mm only once for a thread group */
++		if (!task_is_mm_owner(task))
+ 			continue;
  
-+struct bpf_iter_css_proc {
-+	__u64 __opaque[1];
-+} __attribute__((aligned(8)));
-+
-+struct bpf_iter_css_proc_kern {
-+	struct css_proc_iter *css_it;
-+} __attribute__((aligned(8)));
-+
-+__bpf_kfunc_start_defs();
-+
-+__bpf_kfunc int bpf_iter_css_proc_new(struct bpf_iter_css_proc *it,
-+		struct cgroup_subsys_state *css, unsigned int flags)
-+{
-+	struct bpf_iter_css_proc_kern *kit = (void *)it;
-+
-+	BUILD_BUG_ON(sizeof(struct bpf_iter_css_proc_kern) != sizeof(struct bpf_iter_css_proc));
-+	BUILD_BUG_ON(__alignof__(struct bpf_iter_css_proc_kern) !=
-+					__alignof__(struct bpf_iter_css_proc));
-+	kit->css_it = NULL;
-+	if (flags & ~CSS_PROC_ITER_WITH_DEAD)
-+		return -EINVAL;
-+
-+	kit->css_it = bpf_mem_alloc(&bpf_global_ma, sizeof(struct css_proc_iter));
-+	if (!kit->css_it)
-+		return -ENOMEM;
-+	css_proc_iter_start(css, flags, kit->css_it);
-+	return 0;
-+}
-+
-+__bpf_kfunc struct signal_struct *bpf_iter_css_proc_next(struct bpf_iter_css_proc *it)
-+{
-+	struct bpf_iter_css_proc_kern *kit = (void *)it;
-+
-+	if (!kit->css_it)
-+		return NULL;
-+	return css_proc_iter_next(kit->css_it);
-+}
-+
-+__bpf_kfunc void bpf_iter_css_proc_destroy(struct bpf_iter_css_proc *it)
-+{
-+	struct bpf_iter_css_proc_kern *kit = (void *)it;
-+
-+	if (!kit->css_it)
-+		return;
-+	css_proc_iter_end(kit->css_it);
-+	bpf_mem_free(&bpf_global_ma, kit->css_it);
-+}
-+
-+__bpf_kfunc_end_defs();
-+
- #endif /* CONFIG_CGROUPS */
+ 		mm = get_task_mm(task);
+@@ -3217,13 +3241,13 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 	 * 2) Disabling v2 cpuset controller will move all the tasks in child
+ 	 *    cpusets to the parent cpuset.
+ 	 *
+-	 * In the former case, it is the mm setting of the group leader that
+-	 * really matters. So attach_ctx.old_cs should track the oldcs of the
+-	 * group leader. It falls back to the oldcs of the first task if there
+-	 * is no group leader in the taskset. In the latter case, effective_mems
+-	 * of child cpusets must always be a subset of the parent. So no real
+-	 * page migration will be necessary no matter which child cpuset is
+-	 * selected as attach_ctx.old_cs.
++	 * In the former case, it is the mm setting of the mm owner, see
++	 * task_is_mm_owner(), that really matters. So attach_ctx.old_cs should
++	 * track the oldcs of the mm owner. It falls back to the oldcs of the
++	 * first task if there is no mm owner in the taskset. In the latter
++	 * case, effective_mems of child cpusets must always be a subset of the
++	 * parent. So no real page migration will be necessary no matter which
++	 * child cpuset is selected as attach_ctx.old_cs.
+ 	 *
+ 	 * For a v2 threaded subtree where cpuset isn't enabled in some of the
+ 	 * cgroups, it is possible that oldcs == cs for some of the tasks.
+@@ -3255,8 +3279,8 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 		if (ret)
+ 			goto out_unlock;
  
- struct bpf_iter_task {
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 26a5ee0708a3..57228a486214 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -9096,6 +9096,7 @@ static bool is_kfunc_arg_scalar_with_name(const struct btf *btf,
- static bool is_bpf_cast_to_kern_ctx_kfunc(const struct bpf_call_arg_meta *meta);
- static bool is_bpf_dynptr_clone_kfunc(const struct bpf_call_arg_meta *meta);
- static bool is_bpf_iter_css_task_new_kfunc(const struct bpf_call_arg_meta *meta);
-+static bool is_bpf_iter_css_proc_new_kfunc(const struct bpf_call_arg_meta *meta);
- static bool is_kfunc_dynptr_write(struct bpf_call_arg_meta *meta);
- static bool is_bpf_obj_drop_kfunc(u32 func_id);
- static bool is_bpf_percpu_obj_drop_kfunc(u32 func_id);
-@@ -9121,7 +9122,8 @@ static int process_kf_arg_ptr_to_rbtree_node(struct bpf_verifier_env *env,
- 					     struct bpf_reg_state *reg,
- 					     argno_t argno,
- 					     struct bpf_call_arg_meta *meta);
--static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env);
-+static int check_css_task_iter_allowlist(struct bpf_verifier_env *env,
-+					 struct bpf_call_arg_meta *meta);
+-		/* Update attach_ctx.old_cs to the latest group leader */
+-		if (task == task->group_leader)
++		/* Update attach_ctx.old_cs to the latest mm owner */
++		if (task_is_mm_owner(task))
+ 			attach_ctx.old_cs = task_cs(task);
  
- struct bpf_reg_types {
- 	const enum bpf_reg_type types[10];
-@@ -10179,10 +10181,11 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
- 		break;
- 	}
- 	case ARG_PTR_TO_ITER:
--		if (is_bpf_iter_css_task_new_kfunc(meta) &&
--		    !check_css_task_iter_allowlist(env)) {
--			verbose(env, "css_task_iter is only allowed in bpf_lsm, bpf_iter and sleepable progs\n");
--			return -EINVAL;
-+		if (is_bpf_iter_css_task_new_kfunc(meta) ||
-+		    is_bpf_iter_css_proc_new_kfunc(meta)) {
-+			err = check_css_task_iter_allowlist(env, meta);
-+			if (err)
-+				return err;
- 		}
- 		err = process_iter_arg(env, reg, arg, argno, insn_idx, meta);
- 		if (err < 0)
-@@ -13667,6 +13670,7 @@ enum special_kfunc_type {
- 	KF_bpf_preempt_disable,
- 	KF_bpf_preempt_enable,
- 	KF_bpf_iter_css_task_new,
-+	KF_bpf_iter_css_proc_new,
- 	KF_bpf_session_cookie,
- 	KF_bpf_get_kmem_cache,
- 	KF_bpf_local_irq_save,
-@@ -13747,8 +13751,10 @@ BTF_ID(func, bpf_preempt_disable)
- BTF_ID(func, bpf_preempt_enable)
- #ifdef CONFIG_CGROUPS
- BTF_ID(func, bpf_iter_css_task_new)
-+BTF_ID(func, bpf_iter_css_proc_new)
- #else
- BTF_ID_UNUSED
-+BTF_ID_UNUSED
- #endif
- #ifdef CONFIG_BPF_EVENTS
- BTF_ID(func, bpf_session_cookie)
-@@ -13807,6 +13813,11 @@ static bool is_bpf_iter_css_task_new_kfunc(const struct bpf_call_arg_meta *meta)
- 	return is_kfunc_call(meta, special_kfunc_list[KF_bpf_iter_css_task_new]);
- }
+ 		if (setsched_check) {
+@@ -3347,11 +3371,11 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
+ 	cpuset_change_task_nodemask(task, &attach_ctx.nodemask_to);
+ 	cpuset1_update_task_spread_flags(cs, task);
  
-+static bool is_bpf_iter_css_proc_new_kfunc(const struct bpf_call_arg_meta *meta)
-+{
-+	return is_kfunc_call(meta, special_kfunc_list[KF_bpf_iter_css_proc_new]);
-+}
-+
- static bool is_bpf_obj_new_kfunc(u32 func_id)
- {
- 	return func_id == special_kfunc_list[KF_bpf_obj_new] ||
-@@ -14884,19 +14895,38 @@ static int process_kf_arg_ptr_to_rbtree_node(struct bpf_verifier_env *env,
-  * Any sleepable progs are also safe since bpf_check_attach_target() enforce
-  * them can only be attached to some specific hook points.
-  */
--static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
-+static int check_css_task_iter_allowlist(struct bpf_verifier_env *env,
-+					 struct bpf_call_arg_meta *meta)
- {
- 	enum bpf_prog_type prog_type = resolve_prog_type(env->prog);
-+	bool is_task = is_bpf_iter_css_task_new_kfunc(meta);
-+	int err;
-+
-+	/* bpf_for_each() ignores a failing constructor, deny the flags here */
-+	if (is_task) {
-+		if (!tnum_equals_const(cur_regs(env)[BPF_REG_3].var_off, 0)) {
-+			verbose(env, "css_task_iter no longer supports CSS_TASK_ITER_PROCS and CSS_TASK_ITER_THREADED, use css_proc_iter\n");
-+			return -EINVAL;
-+		}
-+		/* the check relied on the value, keep pruning from losing it */
-+		err = mark_chain_precision(env, BPF_REG_3);
-+		if (err)
-+			return err;
-+	}
+-	if ((task != task->group_leader) || !attach_ctx.mems_updated)
++	if (!attach_ctx.mems_updated || !task_is_mm_owner(task))
+ 		return;
  
- 	switch (prog_type) {
- 	case BPF_PROG_TYPE_LSM:
--		return true;
-+		return 0;
- 	case BPF_PROG_TYPE_TRACING:
- 		if (env->prog->expected_attach_type == BPF_TRACE_ITER)
--			return true;
-+			return 0;
- 		fallthrough;
- 	default:
--		return in_sleepable(env);
-+		if (in_sleepable(env))
-+			return 0;
-+		verbose(env, "%s is only allowed in bpf_lsm, bpf_iter and sleepable progs\n",
-+			is_task ? "css_task_iter" : "css_proc_iter");
-+		return -EINVAL;
- 	}
- }
- 
-diff --git a/tools/testing/selftests/bpf/bpf_experimental.h b/tools/testing/selftests/bpf/bpf_experimental.h
-index 2893bf06ff25..3f3536053ca9 100644
---- a/tools/testing/selftests/bpf/bpf_experimental.h
-+++ b/tools/testing/selftests/bpf/bpf_experimental.h
-@@ -336,6 +336,13 @@ extern int bpf_iter_css_task_new(struct bpf_iter_css_task *it,
- extern struct task_struct *bpf_iter_css_task_next(struct bpf_iter_css_task *it) __weak __ksym;
- extern void bpf_iter_css_task_destroy(struct bpf_iter_css_task *it) __weak __ksym;
- 
-+struct bpf_iter_css_proc;
-+extern int bpf_iter_css_proc_new(struct bpf_iter_css_proc *it,
-+		struct cgroup_subsys_state *css, unsigned int flags) __weak __ksym;
-+extern struct signal_struct *
-+bpf_iter_css_proc_next(struct bpf_iter_css_proc *it) __weak __ksym;
-+extern void bpf_iter_css_proc_destroy(struct bpf_iter_css_proc *it) __weak __ksym;
-+
- struct bpf_iter_task;
- extern int bpf_iter_task_new(struct bpf_iter_task *it,
- 		struct task_struct *task, unsigned int flags) __weak __ksym;
-diff --git a/tools/testing/selftests/bpf/progs/iters_css_task.c b/tools/testing/selftests/bpf/progs/iters_css_task.c
-index 9ac758649cb8..625304658842 100644
---- a/tools/testing/selftests/bpf/progs/iters_css_task.c
-+++ b/tools/testing/selftests/bpf/progs/iters_css_task.c
-@@ -13,18 +13,38 @@ char _license[] SEC("license") = "GPL";
- struct cgroup *bpf_cgroup_acquire(struct cgroup *p) __ksym;
- struct cgroup *bpf_cgroup_from_id(u64 cgid) __ksym;
- void bpf_cgroup_release(struct cgroup *p) __ksym;
-+struct task_struct *bpf_task_from_signal(struct signal_struct *sig) __ksym;
-+void bpf_task_release(struct task_struct *p) __ksym;
- 
- pid_t target_pid;
- int css_task_cnt;
- u64 cg_id;
- 
-+/* count the processes in @css whose leader is target_pid */
-+static int count_target_procs(struct cgroup_subsys_state *css)
-+{
-+	struct signal_struct *sig;
-+	struct task_struct *task;
-+	int cnt = 0;
-+
-+	bpf_for_each(css_proc, sig, css, 0) {
-+		task = bpf_task_from_signal(sig);
-+		if (!task)
-+			continue;
-+		if (task->pid == target_pid)
-+			cnt++;
-+		bpf_task_release(task);
-+	}
-+
-+	return cnt;
-+}
-+
- SEC("lsm/file_mprotect")
- int BPF_PROG(iter_css_task_for_each, struct vm_area_struct *vma,
- 	    unsigned long reqprot, unsigned long prot, int ret)
- {
- 	struct task_struct *cur_task = bpf_get_current_task_btf();
- 	struct cgroup_subsys_state *css;
--	struct task_struct *task;
- 	struct cgroup *cgrp;
- 
- 	if (cur_task->pid != target_pid)
-@@ -36,11 +56,7 @@ int BPF_PROG(iter_css_task_for_each, struct vm_area_struct *vma,
- 		return -EPERM;
- 
- 	css = &cgrp->self;
--	css_task_cnt = 0;
--
--	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS)
--		if (task->pid == target_pid)
--			css_task_cnt++;
-+	css_task_cnt = count_target_procs(css);
- 
- 	bpf_cgroup_release(cgrp);
- 
-@@ -58,7 +74,6 @@ int cgroup_id_printer(struct bpf_iter__cgroup *ctx)
- 	struct seq_file *seq = ctx->meta->seq;
- 	struct cgroup *cgrp = ctx->cgroup;
- 	struct cgroup_subsys_state *css;
--	struct task_struct *task;
- 
- 	/* epilogue */
- 	if (cgrp == NULL) {
-@@ -73,11 +88,7 @@ int cgroup_id_printer(struct bpf_iter__cgroup *ctx)
- 	BPF_SEQ_PRINTF(seq, "%8llu\n", cgroup_id(cgrp));
- 
- 	css = &cgrp->self;
--	css_task_cnt = 0;
--	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS) {
--		if (task->pid == target_pid)
--			css_task_cnt++;
--	}
-+	css_task_cnt = count_target_procs(css);
- 
- 	return 0;
- }
-@@ -88,13 +99,17 @@ int BPF_PROG(iter_css_task_for_each_sleep)
- 	u64 cgrp_id = bpf_get_current_cgroup_id();
- 	struct cgroup *cgrp = bpf_cgroup_from_id(cgrp_id);
- 	struct cgroup_subsys_state *css;
-+	struct signal_struct *sig;
- 	struct task_struct *task;
- 
- 	if (cgrp == NULL)
- 		return 0;
- 	css = &cgrp->self;
- 
--	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS) {
-+	bpf_for_each(css_task, task, css, 0) {
-+
-+	}
-+	bpf_for_each(css_proc, sig, css, 0) {
- 
- 	}
- 	bpf_cgroup_release(cgrp);
-diff --git a/tools/testing/selftests/bpf/progs/iters_task_failure.c b/tools/testing/selftests/bpf/progs/iters_task_failure.c
-index 566a1d3dffea..bdbea5e91cd3 100644
---- a/tools/testing/selftests/bpf/progs/iters_task_failure.c
-+++ b/tools/testing/selftests/bpf/progs/iters_task_failure.c
-@@ -143,7 +143,27 @@ int BPF_PROG(iter_css_task_for_each)
- 		return 0;
- 	css = &cgrp->self;
- 
--	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS) {
-+	bpf_for_each(css_task, task, css, 0) {
-+
-+	}
-+	bpf_cgroup_release(cgrp);
-+	return 0;
-+}
-+
-+SEC("?fentry/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("css_proc_iter is only allowed in bpf_lsm, bpf_iter and sleepable progs")
-+int BPF_PROG(iter_css_proc_for_each)
-+{
-+	u64 cg_id = bpf_get_current_cgroup_id();
-+	struct cgroup *cgrp = bpf_cgroup_from_id(cg_id);
-+	struct cgroup_subsys_state *css;
-+	struct signal_struct *sig;
-+
-+	if (cgrp == NULL)
-+		return 0;
-+	css = &cgrp->self;
-+
-+	bpf_for_each(css_proc, sig, css, 0) {
- 
- 	}
- 	bpf_cgroup_release(cgrp);
+ 	/*
+-	 * Change mm for threadgroup leader. This is expensive and may
++	 * Change mm once for a thread group. This is expensive and may
+ 	 * sleep and should be moved outside migration path proper.
+ 	 */
+ 	mm = get_task_mm(task);
+
+base-commit: 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe
 -- 
-2.56.1
+2.34.1
 
