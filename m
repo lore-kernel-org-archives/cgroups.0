@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071042;
-	b=abtKyJko4JB8m7HpKq18ujwYaei08t0qitg4rNPUoHR1rizNgCbhqC3o2kUnzkgMFg7V
-	 bx4iYd8P6qa6yzM775WM4twvk8LKzUAvjMyAFacwkDi70Fvv51JkazEAXx7XFIg0oa+Z4
-	 gKujtbEbBDv8RyO8rzM5nWlgnfnpEsdJFPBDNc+cuZ3zxZKpRlutvlNm+/2JFxYcvYnPg
-	 DII7RuPZ5K8rbsp+0MnvK8nNN1aotbCGWj3J8LBzZ7bxR2PXLNjTn3R4f/tXvnf4Y2JAu
-	 HtEx8QwIOqBDAAi2o4+ANv19xrTcu4tgzyhN0ODT78GSdOrJ+5TFif2/1aLrKQIT/ww==
+	t=1797071049;
+	b=hOCBEEAsfiMvW1OFX6gzL0c6SMDcAmvvcOuMD/6n/qP+Ml1/K7GiMWBKm1aUxh/irNuD
+	 8Efa2BFCRgmeDSFm+mN/+yw6r1bvU8OBCMRvDOsH6QUwuzQDvE2xJfXRrHymLxoYGHHBM
+	 Nu6UWSR0v8ZwvVQ3VTuxV0CmkdWN+JEg8sFLw3/RyeaA1tWU74n2h8L7blOKaFI7kCwH2
+	 rfZ9K9fiRhKqlp/iTu9ctSSITrx9Ib3Dz7ajXePJeJXyjFG8yRBFa3WCpug2Umj3JSjWn
+	 dMgyRd2HITvBh5gWv4hd9n2p0bNeGZ7l1XaSLxrCClRmSZkxxANJNdBvp1oUEFG20gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071049;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=w6jsPCSP1SV+Gjd5nnFjIfWxJnGnXUBriyWzN0vx+x4=;
-	b=TuFMNW8zGX5VoaZLd637pWjKO/hF8WHxGAKPH25BIbu324sxsuywxcvSZgCpcEnS+0aP
-	 zuv4IkYf3qPpn6ZwG/BLmwI8/jJY1Qs0SRVP59dt+96F1wqUKK4eW7SKkRU229RApnmSb
-	 RGosN0HA55tBEUVAbkorj3iJzpm2J4EmRP+uRvFoSdELTl7nOxTNznanVPZFqEn7hi/7J
-	 Ps8JW7KtkfLS6HIDMBM5N/+qALk1tAUpQmYayfuGZkB656pzs35SfpnVPLajDycQCjH2f
-	 Z1VF1q3qeLqRCVJvbZLSGcLfNJbMHs3tKPhm476ZB0ZrumNfJOh4YU7X3mFp612hzGg==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UGX6ykLC8akzu+kx58QD9bUnaHEbhsRl3H/3lSd9zNI=;
+	b=cEzpTmZIgkzhMXFwiI1AvsmDtApemN5DlzAQAjr/ffnaDZhXGsqzj718oVk+8MP+y1gY
+	 XRGupBZCom8eMMqUFcAPAUMhoAyFf42g8tKpldNeVirZLtsvDsfWj0AwKdYvTSakHlkWp
+	 kLaDbLwI9RQMAL04/7psQfvcxJOYhSnIp0BCKYUv+PYCx+HZC9MYYlyj/QGgFXNZ1Q2ca
+	 WlQGvadJA8VRh4FCPtftL6tFy4mv/p+HbCtuN7JbG0BUUfsKu25bOeicSCVG6rO8kUEFv
+	 WmNmTOcAMgjjIu1y3pCGs/gb9oBqjNAFCIQxt6GZMqKubE/DufxH/f8YYKhByOiqeHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XCvDlw75;
-	arc=none smtp.remote-ip=91.218.175.19
-Received: from mta0.migadu.com (out-19.mta0.migadu.com [91.218.175.19])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GMDaZB0J;
+	arc=none smtp.remote-ip=95.215.58.16
+Received: from mta1.migadu.com (out-16.mta1.migadu.com [95.215.58.16])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB440606A31A
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 10:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB440606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C970606A327
+	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 10:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C970606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XCvDlw75
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GMDaZB0J
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=A9C4bA9VykqOGVpSsbBQu4qXhDYydZdDRbo6XHIOxOQ=;
+DKIM-Signature: a=rsa-sha256; bh=jjpIU2AL4Kaqw9RM/EZW5yLad807Qu7znm6hBb6e3iA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797071040; v=1; x=1797675840;
- b=XCvDlw75eSa69jZ1B3ZsX0ZmBj1/fQZeFU4b0Qi5cmzPLSF0yuecYtxYqKR6xUiGmiGaJ6Rd
- cc93IHp2Bn+ExvJCC6s1ZlZZyOSh0QOP7UlTzEpH91IIo1f/A4+izXlKXHazMcUSmC5iD3S0jkO
- LrwB8P4rVUmcun+7jgpQcgMw=
+ t=1797071047; v=1; x=1797675847;
+ b=GMDaZB0Jz/QNRZMIFd/VVsb/grpUGDhjiNMUBFti0O8yWEc3cnf/z0aYNLCGtS1aNz2MxHim
+ 5A3RXOjpVlT0KRfrYnZp6ayI8YE1WunMuktjelOhttdBwy3Zjmm9xPYcSZTUzk6zjy6TXC3Ivqc
+ LQzjEi1MWFvoHNZEFjwwRzpU=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6f27f49d0b2c83b3;
-	Sat, 12 Dec 2026 10:23:59 +0000
-X-Mizu-Trace-ID: 6f27f49d0b2c83b3
+Received: by smtp.migadu.com with ESMTPS id 20673b9a2d639060;
+	Sat, 12 Dec 2026 10:24:07 +0000
+X-Mizu-Trace-ID: 20673b9a2d639060
 X-Migadu-Flow: FLOW_OUT
 From: Ridong Chen <ridong.chen@linux.dev>
 To: Waiman Long <longman@redhat.com>,
@@ -56,10 +57,12 @@ Cc: Ridong Chen <ridong.chen@linux.dev>,
 	linux-kernel@vger.kernel.org,
 	Guopeng Zhang <zhangguopeng@kylinos.cn>,
 	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH v10 00/14] cpuset: rework local partition logic
-Date: Sat, 12 Dec 2026 18:23:27 +0800
-Message-Id: <20261212102341.44275-1-ridong.chen@linux.dev>
+Subject: [PATCH v10 01/14] cpuset: introduce partition_enable()
+Date: Sat, 12 Dec 2026 18:23:28 +0800
+Message-Id: <20261212102341.44275-2-ridong.chen@linux.dev>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212102341.44275-1-ridong.chen@linux.dev>
+References: <20261212102341.44275-1-ridong.chen@linux.dev>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -73,183 +76,104 @@ Content-Transfer-Encoding: 8bit
 
 From: Ridong Chen <chenridong@xiaomi.com>
 
-This is v10 of the cpuset local partition rework [1], which I started
-while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
-preparatory changes at the start of the series have been posted
-separately, last as [2], and merged into cgroup. This version is based
-on cgroup/for-7.5 and only has the part that consolidates the partition
-state changes into common helpers, the remaining parts will follow.
+Add partition_enable() to consolidate updates to key cpuset structures
+during partition enablement, including:
+1. remote_partition
+2. effective_xcpus
+3. partition_root_state
+4. prs_err
 
-The partition state of a cpuset is currently changed in many places, and
-local and remote partitions are handled by different code.
-update_parent_effective_cpumask() alone handles five partcmd_* commands
-for local partitions, while the remote partition helpers open code the
-same updates of partition_root_state, prs_err, effective_xcpus,
-subpartitions_cpus and isolated_cpus.
+Key operations performed:
+1. Invokes partition_xcpus_add() to assign exclusive CPUs
+2. Maintains remote partition flag
+3. Syncs the effective_xcpus mask
+4. Updates partition_root_state and prs_err
+5. Triggers scheduler domain rebuilds
+6. Sends partition change notifications
 
-The idea is to have one set of common helpers to enable, disable and
-update a partition. Local and remote partitions only do their own
-validation and then call these helpers, and all partition related
-state is set or changed only inside them. After this series:
+This helper also handles the transition between root and isolated
+states of a valid partition. In that case the cpumasks are unchanged
+and only the isolation state of the CPUs in @new_excpus is updated. The
+caller passes the CPUs used by the partition itself, as the CPUs of its
+valid child partitions keep their own state.
 
-     update_prstate()        update_cpumask()
-     update_cpumasks_hier()  cpuset_hotplug_update_tasks()
-                          |
-          +---------------+---------------+
-          |                               |
-          v                               v
-  +-------------------+         +--------------------+
-  |  local partition  |         |  remote partition  |
-  |                   |         |                    |
-  | validate_local_   |         | remote_partition_  |
-  |     partition()   |         |     enable()       |
-  | local_partition_  |         | remote_cpus_       |
-  |     enable()      |         |     update()       |
-  |     update()      |         |                    |
-  +-------------------+         +--------------------+
-          |                               |
-          +---------------+---------------+
-                          |
-                          v
-  +------------------------------------------------+
-  |  partition_enable()                            |
-  |  partition_disable()                           |
-  |  partition_update()                            |
-  +------------------------------------------------+
-                          |
-                          |  partition state, only changed here
-                          v
-  +------------------------------------------------+
-  |  cpuset:  partition_root_state, prs_err,       |
-  |           remote_partition, effective_xcpus,   |
-  |           exclusive_cpus                       |
-  |  global:  subpartitions_cpus, isolated_cpus    |
-  +------------------------------------------------+
+A partition_state_update() helper is added to set partition_root_state
+and prs_err, and to reset the partition data when the new state is not
+a valid partition.
 
-  partition_enable()  - make a cpuset a valid partition root, or switch
-                        a valid partition between root and isolated
-  partition_disable() - make a partition a member or invalid, give its
-                        CPUs back to the parent and propagate the change
-  partition_update()  - update the exclusive CPUs of a valid partition
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+---
+ kernel/cgroup/cpuset.c | 56 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
 
-A partition is disabled with partition_disable() directly, for both
-local and remote partitions, as giving the CPUs back to the parent needs
-no partition specific handling.
-
-With this, every caller follows the same pattern (validate, then
-enable/disable/update), and it is much easier to see where and why a
-partition state changes.
-
-Patches 1-3 introduce the common helpers and patches 4-6 use them for
-remote partitions. Patches 7-13 add validate_local_partition(),
-local_partition_enable() and local_partition_update() and convert the
-local partition paths, including the hotplug path, to them. Patch 11
-tracks the clearing of subpartitions_cpus in hotplug with a flag, so
-that no partition is revived in the walk after it. Patch 14 removes
-update_parent_effective_cpumask(), the partition_cmd enum and the
-PERR_NOTEXCL error code.
-
-The series is meant to be functionally equivalent, except that a local
-partition is handled with the same rules on all paths:
-
- - A valid local partition updated by its parent or by hotplug is
-   validated with the same checks as on the other paths.
- - A local partition invalidated by hotplug clears its effective_xcpus
-   like any other invalid partition, and the effective_xcpus of its
-   children follow it.
- - An invalid local partition is revived with the same rule as a new
-   one. It no longer needs its cpuset.cpus not to overlap with any
-   sibling, and takes the CPUs not used exclusively by its siblings.
- - The failure reason of an invalid partition is kept more accurately.
-   For example, PERR_CPUSEMPTY of a partition with empty cpuset.cpus
-   and cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS
-   when its parent changes.
-
-The remaining parts of the rework, e.g. validate_remote_partition(),
-removing the partition field updates left outside the helpers and
-simplifying update_prstate(), will be posted as a follow-up series.
-
-test_cpuset_prs.sh passes with this series applied, with no boot option,
-with isolcpus=10-11 and with nohz_full=8-11.
-
-Changes in v10:
-  - Add patch 11 to track the clearing of subpartitions_cpus in
-    hotplug. With v9, an invalid partition revived in the hotplug walk
-    put its CPUs back to subpartitions_cpus, so the partitions visited
-    later were not invalidated (Sashiko). The flag is also used in the
-    WARN() of partition_disable() (Waiman).
-  - Disable all the partitions in the hotplug walk while the flag is
-    set, and revive an invalid partition on hotplug with the same checks
-    as a new one, so the active CPU check added in v9 is dropped.
-  - Skip the unused compute_effective_cpumask() calls in
-    cpuset_hotplug_update_tasks(), and only take callback_lock there
-    when effective_xcpus needs to be changed (Sashiko).
-  - Link to v9: https://lore.kernel.org/all/20261212035435.3880502-1-ridong.chen@linux.dev/
-
-Changes in v9:
-  - Rebase onto the latest cgroup/for-7.5.
-  - Rename "changed" to "parent_changed" in partition_disable() and
-    partition_update(), and clarify @tmp of partition_update() (Waiman).
-  - Fold v8 patch 14 into patches 11-13, so that only one
-    local_partition_update() helper is needed, and remove PERR_NOTEXCL
-    (Waiman).
-  - Only revive an invalid partition on hotplug if its new effective
-    exclusive CPUs have an active CPU (Guopeng).
-  - Update the comments in patch 13 (Guopeng).
-  - Link to v8: https://lore.kernel.org/all/20261208112928.753766-1-ridong.chen@linux.dev/
-
-Changes in v8:
-  - Address the review comments from Sashiko and Waiman.
-  - Add patch 14 to drop the exclusivity check left only on the
-    partition revival path.
-  - Link to v7: https://lore.kernel.org/all/20261207030509.3673785-1-ridong.chen@linux.dev/
-
-Changes in v7:
-  - Rebase onto the latest cgroup/for-7.5.
-  - Split v6 patch 11 into adding and using local_partition_update().
-  - Address the review comments from Sashiko, Waiman and Guopeng.
-  - Link to v6: https://lore.kernel.org/all/20261129024431.2485721-1-ridong.chen@linux.dev/
-
-Changes in v6:
-  - Rebase onto cgroup/for-7.5.
-  - Address the review comments from Sashiko and Guopeng.
-  - Link to v5: https://lore.kernel.org/all/20261114083124.1340140-1-ridong.chen@linux.dev/
-
-Changes in v5:
-  - Drop the RFC tag and rebase onto cgroup/for-7.4-fixes, which has
-    patches 1-3 of v4 merged [2]. Only post patches 4-14 of v4.
-  - Call partition_disable() directly, instead of local_ and
-    remote_partition_disable().
-  - Add validate_local_partition() in a separate patch.
-  - Keep PERR_CPUSEMPTY for empty cpumasks (Sashiko).
-  - Add __maybe_unused to unused helpers (Guopeng).
-  - Link to v4: https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
-
-[1] https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
-[2] https://lore.kernel.org/all/20261112031931.2815548-1-ridong.chen@linux.dev/
-
-Ridong Chen (14):
-  cpuset: introduce partition_enable()
-  cpuset: introduce partition_disable()
-  cpuset: introduce partition_update()
-  cpuset: use partition_enable() for remote partition enablement
-  cpuset: use partition_disable() for remote partition disablement
-  cpuset: use partition_update() for remote partition update
-  cpuset: introduce validate_local_partition()
-  cpuset: introduce local_partition_enable()
-  cpuset: use partition_disable() for local partition disablement
-  cpuset: use partition_disable() to invalidate local partition
-  cpuset: track subpartitions_cpus clearing in hotplug
-  cpuset: introduce local_partition_update()
-  cpuset: use local_partition_update() to update local partition
-  cpuset: remove update_parent_effective_cpumask
-
- kernel/cgroup/cpuset-internal.h |   1 -
- kernel/cgroup/cpuset.c          | 838 ++++++++++++++------------------
- 2 files changed, 366 insertions(+), 473 deletions(-)
-
-
-base-commit: 13fbbf5706029fbf10c00ca9b85774e88ba8e22c
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 2a34edc4ae13..55d797d8977b 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1727,6 +1727,62 @@ static void compute_effective_nodemask(nodemask_t *new_mems,
+ 		nodes_copy(*new_mems, parent->effective_mems);
+ }
+ 
++static void partition_state_update(struct cpuset *cs, int new_prs,
++				   enum prs_errcode prs_err)
++{
++	lockdep_assert_held(&callback_lock);
++
++	WRITE_ONCE(cs->prs_err, prs_err);
++	cs->partition_root_state = new_prs;
++	if (!is_partition_valid(cs))
++		reset_partition_data(cs);
++}
++
++/**
++ * partition_enable - Transitions a cpuset to a partition root
++ * @cs: The cpuset to enable partition for
++ * @parent: Parent cpuset of @cs, NULL for remote parent
++ * @new_prs: New partition state to set
++ * @new_excpus: New effective exclusive CPUs mask for the partition, or the
++ *              CPUs whose isolation state changes when switching between
++ *              root and isolated
++ *
++ * Transitions a cpuset to a partition root, only for v2.
++ * It also supports the transition between root and isolated partition.
++ */
++static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *parent,
++					    int new_prs, struct cpumask *new_excpus)
++{
++	int old_prs = cs->partition_root_state;
++
++	lockdep_assert_cpuset_lock_held();
++	WARN_ON_ONCE(new_prs <= 0);
++	WARN_ON_ONCE(!cpuset_v2());
++
++	if (old_prs == new_prs)
++		return;
++
++	spin_lock_irq(&callback_lock);
++	if (old_prs > 0) {
++		/*
++		 * Switch between root and isolated, cpumasks are unchanged.
++		 * @new_excpus holds the CPUs whose isolation state changes.
++		 */
++		isolated_cpus_update(new_prs, new_excpus);
++	} else {
++		/* enable partition should only add exclusive cpus */
++		partition_xcpus_add(new_prs, parent, new_excpus);
++		/* enable remote partition */
++		if (!parent)
++			cs->remote_partition = true;
++		cpumask_copy(cs->effective_xcpus, new_excpus);
++	}
++	partition_state_update(cs, new_prs, PERR_NONE);
++	spin_unlock_irq(&callback_lock);
++	cpuset_force_rebuild();
++	notify_partition_change(cs, old_prs);
++}
++
+ /*
+  * remote_partition_enable - Enable current cpuset as a remote partition root
+  * @cs: the cpuset to update
 -- 
 2.34.1
 
