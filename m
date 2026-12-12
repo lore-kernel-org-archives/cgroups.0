@@ -1,78 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061436;
-	b=GB6N+AYQInMs/eRLHKY6iQCsAy6nfrqw3F8osHjGX7TSSAl4D73Rk/d/t7xzd5Q+JRwa
-	 j/sAejuA5EwhhW/o9Z+y2mYzl2tBzxomYkdlihOg37q8RKdpNaNC3MNQUdGFYPUEUXxJi
-	 kJM+OkKDwEwym2VP9zj0c4Unq65maGS3eGbHWPY0kZP7C949iHDx8OOFCC3VA+wY0Fvt8
-	 53vXbcsFyHDA1faMPo6hNtNZT4qifyrs+wf9zisN4plWEDJWTl9sVJ8/03+buL0rYrG8I
-	 GFWm289lOF29u0g/eWcCvvYRNzPkXZ0OLMYgjUItRms/QrC8XxE7KYnHnL+OF82Bf5A==
+	t=1797064683;
+	b=ZyZwVPD6NkHpOwb6QULxAO41xTBUsynei+pwNHh0gaMQFlxXNTiTwuxSBPhpHftJeCx9
+	 /3hTULH57zRCMIxwSgIe1JFJpKz4o46nKxGUAqXJ0FxsvHMeQWMcxspsXN2kSfpC2+Vea
+	 OSzt8cClTBUc7i2r2ho102+vcAghz547VCu33/Pmn4toY6IAVAo+RqZPCKB5jUYI+1yXu
+	 aP7zOhmpvv0i44Fq7K5W+Rf6WA1vdGNmouhdsQAljm9YNht1EIn+8K+pXX+8BUHsVXbAc
+	 IHXQhHTjw5fRDMNNXa/sfo52CBLQ4E6BhVLZHaoO1bf2uCMI0Z5sRnnRzES3pEuRGGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061436;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Assisted-by:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=+X94KkuKkFQy5ebYnoV35DNwYfOb1UtFWwQ6utvOS7o=;
-	b=a3l0XWxy/iv9H3yAjVCbouRz2GyGNbCnq+5oIwxG4rVUj1rMDXog0A2v9FYH9iVsMzci
-	 diLd5LuCY+zxNa2/1bx41shZr4Iuxy30Seyu56Hr1MJ+/r+R3CK1XqhpgkPjFtUAUdWHA
-	 b2HoKcfmxN6FS89d1dyHJokAmlfSlK4D+owdOV0SCrLH9fwpahCOS0UcmjRMt5Pe48zqp
-	 Nrt5STaOxZYQalq9+B/nqpj3hL9M0bg/n466mCbHE1cx0HFayNaC3PKxGpnr9oyVbAbA9
-	 vPOj0rWduSqPYnw68nzIHsSqpqvI8l/reLsj/5ev0CvhEBZ41ZknIcb4HsAJjqYqzNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064683;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
+	b=ClXd6nIMG7AMKhKjTWh/NzRVLpq0eMyrSUgLxprbiU/r3fY+USPUrA/e+hTTlgmmZv91
+	 AqtIScDDl7iGJ7TjBDFg3FivdMKAqrH0uD2umXgy1uv39dDw8Wqr3pw4s4R61X56IWm+a
+	 VkjxkZOZTMB87E0lVv5UAd7yo0rR7mIe4A8/UPiFw3zHr+eVi9Izb5C7jbHplghuRiZDE
+	 /8YtIsDfEGIuWq3S25eR9nHth91ttHWZQEvlejlGz2YqjhzYs6esWVo2Yas1zRzSkTnX5
+	 ARQCJt86WwrI+UIZjhqVNldORltX066+JV9Gd3cQRAgIN2MdWMQVhJ1y6+9YFJqE/ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GGi7ukI1;
-	arc=none smtp.remote-ip=198.54.127.165
-Received: from out-2z4y-a165.jellyfish.systems (out-2z4y-a165.jellyfish.systems [198.54.127.165])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0LxYjNdU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2134606A339
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 07:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2134606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF7C606A325;
+	Sat, 12 Dec 2026 08:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GGi7ukI1
-Received: from fedora (unknown [151.145.76.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmdjG6cn7z8sWS;
-	Sat, 12 Dec 2026 07:43:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797061415;
-	bh=+X94KkuKkFQy5ebYnoV35DNwYfOb1UtFWwQ6utvOS7o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GGi7ukI1HOf5xz+atDf5Z9p5CDdqIK2gRx8khL2KG8AKzJfYHc8lr/AkcmqPb/0Xq
-	 0UBX0yfAdAUfmBqHMahPSD+0sWsrz9P+Z2tedCU+BqDDyjC+gULdvC7jZjTMi//7CO
-	 t6oYmkXzC3QdMFXE+Q9k7Ge6ARDtw7DNyj0YJvf+QXiMsn18RMehySRJAV0+kcySZ0
-	 LYDzEi98Jpkx5nwcbQOfxWBDdQX6XBWgZYRQ5sNI0YtnlKFEbkivVaUOAWx3Q7lv6K
-	 bp78pvlRIvdFWGxOeUMySsCIbX5wAhkw+Ylmfch948pn62fxH3fQxT7Cg68G2xtEj3
-	 IUsQWQDfIFtDA==
-From: Tianyi Chen <hi@tychen.cc>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Ben Segall <bsegall@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Chuck Lever <cel@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH 2/2] filelock: Hint at a throttled flock acquirer on LOCK_NB conflicts
-Date: Sat, 12 Dec 2026 16:43:08 +0900
-Message-ID: <20261212074308.558818-3-hi@tychen.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212074308.558818-1-hi@tychen.cc>
-References: <20261212074308.558818-1-hi@tychen.cc>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0LxYjNdU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8DDB1F01562;
+	Sat, 12 Dec 2026 08:38:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797064683;
+	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=0LxYjNdUaYCJcvugb685E4N20dJW4GBf/N17bRhuTXxX/1SpE9qyzDdS76hyVZ4f1
+	 x8JyMbVrCz2m1DteaFIVfBht7sECnPc50w5M92qpGivDGQozgGfM0CBNI761+5R41d
+	 Ewbj//KaMbp4OPKrG4DJP+uqeCbCr6V7bVMq+dAc=
+Date: Sat, 12 Dec 2026 00:38:02 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Shakeel
+ Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
+ <brauner@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig
+ <hch@lst.de>, Greg Thelen <gthelen@google.com>, Greg KH <greg@kroah.com>,
+ Ming Lei <tom.leiming@gmail.com>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND] mm/vmscan: Fix legacy memcg reclaim deadlock
+ against filesystem freeze
+Message-Id: <20261212003802.76a21fceda286f65d209d3aa@linux-foundation.org>
+In-Reply-To: <awlMzHMo6_Vj7gmq@tiehlicka>
+References: <17d0d1395c0237d201a1abb2473d51f5@kernel.org>
+	<f188775aea9580f9ab2b477788503434@kernel.org>
+	<20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
+	<awlMzHMo6_Vj7gmq@tiehlicka>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -81,166 +68,206 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Assisted-by: LLM
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: hi@tychen.cc
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A failed LOCK_NB request never queues behind the conflicting lock.
-Use the conflict itself to request an advance for the group of the
-thread that acquired an exclusive flock.
+On Fri, 27 Nov 2026 10:26:36 +0100 Michal Hocko <mhocko@suse.com> wrote:
 
-Record a pid reference and the original fd for generic flock(2)
-acquisitions while the feature is in use. Check that the fd still
-refers to the locked file. This rules out a parent that closed its
-copy after fork, but not a shared description whose eventual unlock
-will come from another thread.
+> On Thu 26-11-26 18:02:28, Andrew Morton wrote:
+> > On Thu, 26 Nov 2026 02:17:38 -1000 Tejun Heo <tj@kernel.org> wrote:
+> > 
+> > > Hello, Andrew.
+> > > 
+> > > Your follow-up, "mm/vmscan: scope freeze writeback skip to the reclaim
+> > > target", applies on top of this patch and tests fine here.
+> > 
+> > Cool, thanks.  I'd forgotten about that ;) It was a hastily slop-coded
+> > "maybe you'd like to include something like this in your patch" thing.
+> > 
+> > Can people please take a look and suggest whether it should be a
+> > standalone patch, or just fold it into this patch, "mm/vmscan: Fix
+> > legacy memcg reclaim deadlock against filesystem freeze"?
+> 
+> standalone patch. And quite honestly I am not convinced we need this.
+> Let's see what other memcg maintainers think but I would keep the global
+> thing as this is a global situation.
 
-Make the decision under flc_lock and allow one successful hint per
-acquisition. Return unused runtime on disposal of the lock, not when
-the acquirer sleeps: it may block on I/O before unlocking.
+Other memcg maintainers are shy.
 
-This prototype and the tests were developed with coding assistants.
+Chris, I'll drop this.  Please pursue if motivated.
 
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
----
-After fork, the parent closed its fd and the child kept the lock.
-The parent's group got no advances in three runs. In a separate test
-a writer held the lock for 15 seconds without releasing it. Its group
-got one advance per run despite over 26,000 retries each time.
 
-The hook takes the task and runqueue locks in turn under flc_lock.
-That keeps the decision ordered against unlock, but adds work under
-the inode lock. A 30 s lockdep run with concurrent quota changes
-reported no warnings.
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
+Date: Tue, 17 Nov 2026 14:04:43 -0800
 
- fs/locks.c               | 69 ++++++++++++++++++++++++++++++++++++++--
- include/linux/filelock.h |  7 ++++
- 2 files changed, 74 insertions(+), 2 deletions(-)
+The freeze workaround sets memcg_wb_wait_skip globally when a memcg's
+writeback wait times out.  While any superblock freeze is pending, this
+makes reclaimers in unrelated memcgs bypass their writeback waits and can
+drive an otherwise recoverable cgroup to OOM.
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fce..9010d06d9 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -63,6 +63,7 @@
- #include <linux/hashtable.h>
- #include <linux/percpu.h>
- #include <linux/sysctl.h>
-+#include <linux/sched/task.h>
+Store the flag in the reclaim target memcg instead.  Use
+sc->target_mem_cgroup, not the folio's memcg: reclaim against a parent
+limit scans descendants.  This also keeps the skip across successive
+try_to_free_mem_cgroup_pages() calls in try_charge_memcg(), each of which
+creates a new scan_control.  Reclaim against a different target must first
+time out on its own writeback.
+
+Reclaimers sharing the target can still OOM early during a freeze.
+
+Reclaimers of the same target can run concurrently, without a lock
+protecting this flag.  Keep READ_ONCE() and WRITE_ONCE() for its lockless
+loads and stores.  The flag does not publish any other data.  As with the
+global flag, a clear racing with a new timeout may cost another 15-second
+wait; the timeout path can set the flag again.
+
+[akpm@linux-foundation.org: update memcg_struct_check(), per Chris]
+Link: https://lore.kernel.org/20261126180228.9b672a945d480e3d3f301985@linux-foundation.org
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Al Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner (Amutable) <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Greg Kroah-Hartman <greg@kroah.com>
+Cc: Greg Thelen <gthelen@google.com>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Ming Lei <tom.leiming@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+
+ include/linux/memcontrol.h |    2 +
+ mm/memcontrol.c            |    2 +
+ mm/vmscan.c                |   52 ++++++++++++++++++++---------------
+ 3 files changed, 35 insertions(+), 21 deletions(-)
+
+--- a/include/linux/memcontrol.h~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/include/linux/memcontrol.h
+@@ -255,6 +255,8 @@ struct mem_cgroup {
+ 	struct list_head memory_peaks;
+ 	struct list_head swap_peaks;
+ 	spinlock_t	 peaks_lock;
++	/* Legacy writeback wait timed out during a filesystem freeze. */
++	bool wb_wait_skip;
  
- #define CREATE_TRACE_POINTS
- #include <trace/events/filelock.h>
-@@ -1123,6 +1124,67 @@ static bool posix_locks_deadlock(struct file_lock *caller_fl,
+ 	/* memory.events and memory.events.local */
+ 	struct cgroup_file events_file;
+--- a/mm/vmscan.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/mm/vmscan.c
+@@ -1057,39 +1057,49 @@ static bool may_enter_fs(struct folio *f
+  *
+  * Reclaim can't tell which filesystem a writeback depends on. As a crude
+  * workaround, memcg_wait_writeback() times out and, if any filesystem is being
+- * frozen at that point, sets memcg_wb_wait_skip. While it is set, legacy memcg
+- * reclaim neither waits for nor throttles on writeback, so that the task a
+- * freeze may be waiting for isn't held up in reclaim and can drop its freeze
+- * protection. This can cause premature memcg OOM kills.
++ * frozen at that point, sets a skip flag on the reclaim target memcg. While
++ * it is set, reclaim against that target neither waits for nor throttles on
++ * writeback, so that the task a freeze may be waiting for isn't held up in
++ * reclaim and can drop its freeze protection. This can cause premature memcg
++ * OOM kills in that reclaim target.
+  */
+-static bool memcg_wb_wait_skip;
+-
+-/*
+- * Test memcg_wb_wait_skip. It takes effect only while a filesystem is being
+- * frozen and is cleared here once none is. A freeze that starts before it is
+- * cleared inherits the skip.
+- */
+-static bool memcg_skip_wb_wait(void)
++#ifdef CONFIG_MEMCG
++/* Retain the skip across separate reclaim attempts against the same limit. */
++static bool memcg_skip_wb_wait(struct scan_control *sc)
+ {
+-	if (!READ_ONCE(memcg_wb_wait_skip))
++	struct mem_cgroup *memcg = sc->target_mem_cgroup;
++
++	if (!memcg || !READ_ONCE(memcg->wb_wait_skip))
+ 		return false;
+ 	if (atomic_read(&sb_nr_freezing))
+ 		return true;
+-	WRITE_ONCE(memcg_wb_wait_skip, false);
++	WRITE_ONCE(memcg->wb_wait_skip, false);
  	return false;
  }
  
-+#ifdef CONFIG_CFS_BANDWIDTH
-+static void flock_copy_hint(struct file_lock *dst, struct file_lock *src)
-+{
-+	dst->fl_u.flock = src->fl_u.flock;
-+	get_pid(dst->fl_u.flock.pid);
-+}
-+
-+static void flock_drop_hint(struct file_lock *fl)
-+{
-+	if (fl->fl_u.flock.cookie)
-+		sched_end_lock_advance(fl->fl_u.flock.cookie);
-+	put_pid(fl->fl_u.flock.pid);
-+}
-+
-+static const struct file_lock_operations flock_hint_ops = {
-+	.fl_copy_lock = flock_copy_hint,
-+	.fl_release_private = flock_drop_hint,
-+};
-+
-+static void flock_set_hint(struct file_lock *fl, unsigned int fd)
-+{
-+	if (!static_branch_unlikely(&sched_lock_advance) ||
-+	    fl->c.flc_type != F_WRLCK)
-+		return;
-+
-+	fl->fl_ops = &flock_hint_ops;
-+	fl->fl_u.flock.pid = get_pid(task_pid(current));
-+	fl->fl_u.flock.fd = fd;
-+}
-+
-+/*
-+ * Serialize the decision with lock removal. The acquiring thread is
-+ * only a hint: the file description may have been shared or passed on.
-+ * Skip it if the original descriptor no longer refers to this file.
-+ */
-+static void flock_try_advance(struct file_lock *fl, unsigned int flags)
-+{
-+	struct task_struct *p;
-+	struct file *file;
-+
-+	if (!static_branch_unlikely(&sched_lock_advance) ||
-+	    (flags & (FL_ACCESS | FL_SLEEP)) || fl->fl_ops != &flock_hint_ops ||
-+	    fl->fl_u.flock.cookie)
-+		return;
-+
-+	guard(rcu)();
-+	p = pid_task(fl->fl_u.flock.pid, PIDTYPE_PID);
-+	if (!p)
-+		return;
-+
-+	task_lock(p);
-+	file = p->files ? files_lookup_fd_raw(p->files, fl->fl_u.flock.fd) : NULL;
-+	task_unlock(p);
-+	if (file == fl->c.flc_file)
-+		fl->fl_u.flock.cookie = sched_try_lock_advance(p);
-+}
+-/* wait for writeback of @folio, see memcg_wb_wait_skip for the timeout */
+-static void memcg_wait_writeback(struct folio *folio)
++/* Wait for writeback, unless a freeze stalls this reclaim target. */
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
+ {
+ 	while (!folio_wait_bit_timeout(folio, PG_writeback, 15 * HZ)) {
+ 		if (atomic_read(&sb_nr_freezing)) {
+-			WRITE_ONCE(memcg_wb_wait_skip, true);
+-			pr_warn("memcg1 writeback wait timed out during fs freeze, skipping waits, may OOM early\n");
++			WRITE_ONCE(sc->target_mem_cgroup->wb_wait_skip, true);
++			pr_warn("memcg writeback wait timed out during fs freeze; "
++				"skipping waits for reclaim target, may OOM early\n");
+ 			return;
+ 		}
+ 	}
+ }
 +#else
-+static inline void flock_set_hint(struct file_lock *fl, unsigned int fd) { }
-+static inline void flock_try_advance(struct file_lock *fl, unsigned int flags) { }
-+#endif
++static bool memcg_skip_wb_wait(struct scan_control *sc)
++{
++	return false;
++}
 +
- /* Try to create a FLOCK lock on filp. We always insert new FLOCK locks
-  * after any leases, but before any posix locks.
-  *
-@@ -1177,6 +1239,7 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
- 	list_for_each_entry(fl, &ctx->flc_flock, c.flc_list) {
- 		if (!flock_locks_conflict(&request->c, &fl->c))
- 			continue;
-+		flock_try_advance(fl, request->c.flc_flags);
- 		error = -EAGAIN;
- 		if (!(request->c.flc_flags & FL_SLEEP))
- 			goto out;
-@@ -2316,12 +2379,14 @@ SYSCALL_DEFINE2(flock, unsigned int, fd, unsigned int, cmd)
- 	if (can_sleep)
- 		fl.c.flc_flags |= FL_SLEEP;
- 
--	if (fd_file(f)->f_op->flock)
-+	if (fd_file(f)->f_op->flock) {
- 		error = fd_file(f)->f_op->flock(fd_file(f),
- 					    (can_sleep) ? F_SETLKW : F_SETLK,
- 					    &fl);
--	else
-+	} else {
-+		flock_set_hint(&fl, fd);
- 		error = locks_lock_file_wait(fd_file(f), &fl);
-+	}
- 
- 	locks_release_private(&fl);
- 	return error;
-diff --git a/include/linux/filelock.h b/include/linux/filelock.h
-index e909db319..472b4b5ab 100644
---- a/include/linux/filelock.h
-+++ b/include/linux/filelock.h
-@@ -131,6 +131,13 @@ struct file_lock {
- 	const struct file_lock_operations *fl_ops;	/* Callbacks for filesystems */
- 	const struct lock_manager_operations *fl_lmops;	/* Callbacks for lockmanagers */
- 	union {
-+#ifdef CONFIG_CFS_BANDWIDTH
-+		struct {
-+			struct pid *pid;
-+			unsigned int fd;
-+			u64 cookie;
-+		} flock;
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
++{
++	folio_wait_writeback(folio);
++}
 +#endif
- 		struct nfs_lock_info	nfs_fl;
- 		struct nfs4_lock_info	nfs4_fl;
- 		struct {
--- 
-2.56.1
+ 
+ /*
+  * shrink_folio_list() returns the number of reclaimed pages
+@@ -1237,7 +1247,7 @@ retry:
+ 
+ 			/* Case 2 above */
+ 			} else if (writeback_throttling_sane(sc) ||
+-			    memcg_skip_wb_wait() ||
++			    memcg_skip_wb_wait(sc) ||
+ 			    !folio_test_reclaim(folio) ||
+ 			    !may_enter_fs(folio, sc->gfp_mask) ||
+ 			    (mapping &&
+@@ -1263,7 +1273,7 @@ retry:
+ 			/* Case 3 above */
+ 			} else {
+ 				folio_unlock(folio);
+-				memcg_wait_writeback(folio);
++				memcg_wait_writeback(folio, sc);
+ 				/* then go back and try same folio again */
+ 				list_add_tail(&folio->lru, folio_list);
+ 				continue;
+@@ -2025,7 +2035,7 @@ static void handle_reclaim_writeback(uns
+ 		 * enough for cgroupv1 writeback throttling to work
+ 		 * on a large system.
+ 		 */
+-		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait())
++		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait(sc))
+ 			reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
+ 	}
+ 
+--- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/mm/memcontrol.c
+@@ -5923,6 +5923,8 @@ static void __init memcg_struct_check(vo
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      peaks_lock);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
++				      wb_wait_skip);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_file);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_local_file);
+_
 
