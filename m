@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039043;
-	b=ArCrdgQwHmgMR9c2RJ6U+DI+V49f5lYwPzUNHVzYeCMV+FUklmi0OUUIoMUqB+wws7/z
-	 zPZE/pmgmlqHkpDKjDwJS3QQS6BZu2XahEmgqRMrOg6wUGNeV5FFfK+pKy8RRRl3S9zXH
-	 /8r5Sr1NKzx4xzqSl7iJl3cwsb2d7mM0NYxuKkEpGZsmH/tsTx29N4Her1bxWgbo6mAZh
-	 k3vMulVzEOoqjoROzuJ0viXF/tQQWXeU7BEoRw7Ay/i679yWU32qR8/JaI07cwLGY0iG1
-	 93ofltejPIXJjgvYW2gQIibGWU7Om8NsVI+o5aRdcXSqOca7tk7Qb0P/H0B3zKLNPmw==
+	t=1797039039;
+	b=Q9te+pLkwIUoeKGRlQK2zeZSaovQPOqYOpAjZNEi7arbOmPAWKojOdTvmnuqAxDW5cN+
+	 egRghLt6WYPIjXXyTMD9o9QvllvklzxlfswwfgRohMEq5UJbxXWYsZHKKnP6R1Uc5rnL1
+	 dDZEsTishA7ivk2Qb0EcY+/aNVumSgV9gmLNma7XSkaCIb2rwcLPtf7eZjFfVIV9e6guB
+	 350VVTbEgYyOr1NFDGkaEIHj+tzMTIVCSz9zULC1Kp1h4MCoO99qc2IlBa5nvIHtZxYa4
+	 KxgjvKpXzO5y/fv5dtHu5cRBnxyUDi/zN0fncohswT1gsia/ap+GrLue9ds46tIhdqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039039;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=17OIJd1jHMIKf8mMMs6QpwdbuT8heyS3BjfCXbPSFso=;
-	b=5KBK2/mzdCCOAS5SaUOuYiISV515JOFZSXvkTLnfA+FJ8PW2ueP4czNAGpicPbuI28UY
-	 DnVWCygxea1SvmGUIp8MGjZdgj4VAgKbLBQ7ujBLV3TCb76TWn8vrNrcVCKSrIYKdZVPo
-	 Z0RXqLdcK8925nfU08ovCJdNfio43zscDECXcA4b1AWz1ag/PVNoMablfBGvGhWXnd7HL
-	 9A2I1Jdp5G27fj74zpOlHeRtoOzbe1V6GOqg4nVz2jy+glq38JQUcp2y/renpWdUOnVsn
-	 SO32TnBh9FXUjNwHFZHNnSFXFMaNRvWoRx92wz8hswttSMpTYvljuydC/TybZy36VqA==
+	bh=e2u/othkU1iyC1pN7OtnMjC6loT+334SedVsFWhc/I8=;
+	b=tp1JQhHoWKkmCe2H+DKYZ+jcykh8cNX08z/rGmZBZGYfZ9ZVUOvRSW1MQKELPSQj8PxZ
+	 kLT1WuU8pC+CtLABD2Osj21/E+x/BfcWwqFMhshhiAAqpFiq8Pv9+eOvOglGbPXo6prhi
+	 E3C0qAARke0HRwPEJc07w81AR/6xWK26ux2PY7h3Kz57FUE2YYKugudNFAe+bGwU581Eo
+	 8CPQ3e/Rbj1ReENdnEHBFRDzIMPKUJEOU8/eszHhjupGlXvUV2x7uKILUoku8LYt1al9d
+	 +dH5jWdDZEX293+4KhKHV+fvMsQwlJHNsoi1stWLH7O8aQYWj0c+/+FPvaN+9ctkLYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ7UmTwf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FJ/Qrc3Y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E654A60A382F;
-	Sat, 12 Dec 2026 01:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D995B60A3814;
+	Sat, 12 Dec 2026 01:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ7UmTwf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C5A91F01569;
-	Sat, 12 Dec 2026 01:30:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJ/Qrc3Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883C61F01805;
+	Sat, 12 Dec 2026 01:30:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039042;
-	bh=17OIJd1jHMIKf8mMMs6QpwdbuT8heyS3BjfCXbPSFso=;
+	s=k20260515; t=1797039039;
+	bh=e2u/othkU1iyC1pN7OtnMjC6loT+334SedVsFWhc/I8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UQ7UmTwfsfyLxQgecI6Hq2BhyZw2IZlvrEjnOji2Ktk0PgUkz701CAyINDq6PR1ys
-	 iMXkRDSUDlbynauKTm616dNMwbUAQNCAoErTQ8RcqcePGKI0qDF9l3dv0r8RYFWxB1
-	 sFAqGdQ6uof/I+YRFX2RWaDluPyMxYsulpqulvdWsCQ2Ku8wCtacnWfup00dmVZEbf
-	 hB+yAGHHFrQ5+TFgLHRoz01w9nt4bx8fI6jl9EUkereAEeOwC1+MkjouxA7ufShc6W
-	 KT02Ju/orYx2z5rvPm+R3Mdt2DaoMiln8LPo7IvsA5WuqHymmuJG/Dhdm2GVCSiSJA
-	 +euVef1rudQIQ==
+	b=FJ/Qrc3YM2Vpw3txYVoTrjT2cqvtjcBpsXrnfj4OyWcdELMf+qCrhNbG9Ic6QfkEe
+	 6rZCN8DppPtQW4hScg0qPHknljGtCk747oBK3YE+P7kjg6eAsAz4xjRoebduP5zBFX
+	 ay0an361kht/WIy2a6m4eIE2lON1q+xWSbl60rUIoCNTDRzG3FIq5Mi+T9dX1m+3cw
+	 9qtjVZIwSIvfGrlhhOYAm7+DjunUAgks8jkkFjyTJcnFAHQqvaSmFWD7BP0c7ALTaz
+	 DE8jx5T6+f3rKhN3zCXrIMRhTQN/8Y9J/tGihGcQHiouYbyQedZd/C5BquennBDit9
+	 ukzKtpmoWL33w==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -50,9 +50,9 @@ Cc: cgroups@vger.kernel.org,
 	Oleg Nesterov <oleg@redhat.com>,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 13/13] cgroup: Remove CSS_TASK_ITER_PROCS and css_set->dying_tasks
-Date: Fri, 11 Dec 2026 15:30:28 -1000
-Message-ID: <20261212013028.2105011-14-tj@kernel.org>
+Subject: [PATCH 10/13] cgroup: Show the cgroups of the process in /proc/PID/cgroup
+Date: Fri, 11 Dec 2026 15:30:25 -1000
+Message-ID: <20261212013028.2105011-11-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
 References: <20261212013028.2105011-1-tj@kernel.org>
@@ -67,223 +67,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Processes are walked with css_proc_iter and CSS_TASK_ITER_PROCS has no users
-left. Remove it. css_set->dying_tasks only existed to keep a dead leader
-with live threads visible to such walks, so remove it too. A dead leader now
-leaves the css_set lists like any other task. The remaining walks see the
-same tasks as before, as a walk without the flag always skipped
-->dying_tasks.
+/proc/PID/cgroup shows the cgroups of the thread group leader. On the
+default hierarchy, that is not always the cgroup which the process is in and
+cgroup.procs lists it in.
 
-A task is taken off the lists by cgroup_task_dead() while it is still
-referenced, so a task that css_task_iter_next() finds always has a
-reference. The tryget and the retry loop which 057dac23d329 ("cgroup: Avoid
-iteration of dying tasks with zero refcount") added go back to a plain get.
+- When a process is migrated after its leader started exiting, the leader,
+  exiting or already a zombie, stays in the old cgroup. cgroup.procs now
+  lists the process in the cgroup it was migrated to while /proc/PID/cgroup
+  keeps showing the one it left.
 
-->cur_tasks_head of css_task_iter only told ->dying_tasks apart and goes
-away too, and with it css_task_iter_advance_css_set(), which is down to
-setting it.
+- In a threaded subtree, the process is in the thread root while the leader
+  can be in any cgroup of the subtree.
+
+Show the cgroups which the process belongs to. /proc/PID/task/TID/cgroup
+keeps showing the cgroups of the task, the leader's included. Nothing
+changes for a process with a live leader outside of threaded subtrees.
+Document it.
+
+The same applies on cgroup1 hierarchies, where it only matters for a process
+whose threads were moved to different cgroups one by one.
 
 Signed-off-by: Tejun Heo <tj@kernel.org>
 ---
- include/linux/cgroup-defs.h |  1 -
- include/linux/cgroup.h      |  2 -
- kernel/cgroup/cgroup.c      | 88 ++++++-------------------------------
- 3 files changed, 13 insertions(+), 78 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst |  4 +++
+ fs/proc/base.c                          |  2 +-
+ include/linux/cgroup.h                  |  2 ++
+ kernel/cgroup/cgroup.c                  | 34 ++++++++++++++++++++-----
+ 4 files changed, 35 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index db5bb39a6fed..1eeab85784e2 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -318,7 +318,6 @@ struct css_set {
- 	 */
- 	struct list_head tasks;
- 	struct list_head mg_tasks;
--	struct list_head dying_tasks;
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 0c4f50e19aed..58d5593329c7 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -401,6 +401,10 @@ and the writer needs write access to "cgroup.procs" of the threaded
+ domain cgroup. Threads can be moved inside a delegated part of a
+ threaded subtree through "cgroup.threads".
  
- 	/*
- 	 * The signal_structs of the processes which belong to this css_set,
++Likewise, "/proc/$PID/cgroup" shows the threaded domain cgroup for a
++process in a threaded subtree. "/proc/$PID/task/$TID/cgroup" shows the
++cgroup which each of its threads is in.
++
+ Only threaded controllers can be enabled in a threaded subtree.  When
+ a threaded controller is enabled inside a threaded subtree, it only
+ accounts for and controls resource consumptions associated with the
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index c9aebee0a338..4eb5c703a667 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -3705,7 +3705,7 @@ static const struct pid_entry tid_base_stuff[] = {
+ 	ONE("cpuset",    S_IRUGO, proc_cpuset_show),
+ #endif
+ #ifdef CONFIG_CGROUPS
+-	ONE("cgroup",  S_IRUGO, proc_cgroup_show),
++	ONE("cgroup",  S_IRUGO, proc_task_cgroup_show),
+ #endif
+ #ifdef CONFIG_PROC_CPU_RESCTRL
+ 	ONE("cpu_resctrl_groups", S_IRUGO, proc_resctrl_show),
 diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index e6c15e904bd9..5c71ce58da33 100644
+index 9ee92daf6c9f..e6c15e904bd9 100644
 --- a/include/linux/cgroup.h
 +++ b/include/linux/cgroup.h
-@@ -52,7 +52,6 @@ struct kernel_clone_args;
- #define CGROUP_HAS_SUBSYS_CONFIG	(CGROUP_SUBSYS_COUNT > 0)
+@@ -200,6 +200,8 @@ void cgroup_file_show(struct cgroup_file *cfile, bool show);
+ int cgroupstats_build(struct cgroupstats *stats, struct dentry *dentry);
+ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		     struct pid *pid, struct task_struct *tsk);
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk);
  
- enum css_task_iter_flags {
--	CSS_TASK_ITER_PROCS    = (1U << 0),  /* walk only threadgroup leaders */
- 	CSS_TASK_ITER_THREADED = (1U << 1),  /* walk all threaded css_sets in the domain */
- 	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
- };
-@@ -91,7 +90,6 @@ struct css_task_iter {
- 	struct css_set_iter		csi;
- 	unsigned int			flags;
- 
--	struct list_head		*cur_tasks_head;
- 	struct task_struct		*cur_task;
- };
- 
+ void cgroup_fork(struct task_struct *p);
+ extern int cgroup_can_fork(struct task_struct *p,
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index c288d68ae941..dbad6a0d3a8e 100644
+index b17fd0dd13dd..c288d68ae941 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -718,7 +718,6 @@ struct css_set init_css_set = {
- 	.dom_cset		= &init_css_set,
- 	.tasks			= LIST_HEAD_INIT(init_css_set.tasks),
- 	.mg_tasks		= LIST_HEAD_INIT(init_css_set.mg_tasks),
--	.dying_tasks		= LIST_HEAD_INIT(init_css_set.dying_tasks),
- 	.procs			= LIST_HEAD_INIT(init_css_set.procs),
- 	.cset_iters		= LIST_HEAD_INIT(init_css_set.cset_iters),
- 	.threaded_csets		= LIST_HEAD_INIT(init_css_set.threaded_csets),
-@@ -1460,7 +1459,6 @@ static struct css_set *find_css_set(struct css_set *old_cset,
- 	cset->dom_cset = cset;
- 	INIT_LIST_HEAD(&cset->tasks);
- 	INIT_LIST_HEAD(&cset->mg_tasks);
--	INIT_LIST_HEAD(&cset->dying_tasks);
- 	INIT_LIST_HEAD(&cset->procs);
- 	INIT_LIST_HEAD(&cset->cset_iters);
- 	INIT_LIST_HEAD(&cset->threaded_csets);
-@@ -5470,28 +5468,6 @@ static void css_set_iter_end(struct css_set_iter *csi)
- 		put_css_set(csi->cur_dcset);
- }
+@@ -7188,16 +7188,16 @@ struct cgroup *cgroup_get_from_id(u64 id)
+ EXPORT_SYMBOL_GPL(cgroup_get_from_id);
  
--/**
-- * css_task_iter_advance_css_set - advance a task iterator to the next css_set
-- * @it: the iterator to advance
-- *
-- * Advance @it to the next css_set to walk.
-- */
--static void css_task_iter_advance_css_set(struct css_task_iter *it)
--{
--	struct css_set *cset;
--
--	lockdep_assert_held(&css_set_lock);
--
--	/*
--	 * This starts @it on ->tasks whether it has tasks or not.
--	 * css_task_iter_advance() moves on from an empty list like it does from
--	 * one it is done with.
--	 */
--	cset = css_set_iter_next(&it->csi);
--	if (cset)
--		it->cur_tasks_head = &cset->tasks;
--}
--
- /**
-  * css_task_iter_advance - Advance a task iterator by one task
-  * @it: the iterator to advance
-@@ -5514,19 +5490,13 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
- 		return NULL;
- 
- 	/*
--	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
--	 * move onto the next cset.
-+	 * Walk ->tasks and then ->mg_tasks of the css_set, then move on to the
-+	 * next css_set.
- 	 */
--	if (it->csi.pos == &it->csi.cur_cset->tasks) {
--		it->cur_tasks_head = &it->csi.cur_cset->mg_tasks;
--		it->csi.pos = it->cur_tasks_head->next;
--	}
-+	if (it->csi.pos == &it->csi.cur_cset->tasks)
-+		it->csi.pos = it->csi.cur_cset->mg_tasks.next;
- 	if (it->csi.pos == &it->csi.cur_cset->mg_tasks) {
--		it->cur_tasks_head = &it->csi.cur_cset->dying_tasks;
--		it->csi.pos = it->cur_tasks_head->next;
--	}
--	if (it->csi.pos == &it->csi.cur_cset->dying_tasks) {
--		css_task_iter_advance_css_set(it);
-+		css_set_iter_next(&it->csi);
- 		goto repeat;
- 	}
- 
-@@ -5534,29 +5504,14 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
- 	it->csi.pos = it->csi.pos->next;
- 
- 	/*
--	 * Hide tasks that are exiting but not yet removed by default. Keep
--	 * zombie leaders with live threads visible. Usages that need to walk
--	 * every existing task can opt out via CSS_TASK_ITER_WITH_DEAD.
-+	 * Hide tasks that are exiting but not yet removed by default. Usages
-+	 * that need to walk every existing task can opt out via
-+	 * CSS_TASK_ITER_WITH_DEAD.
- 	 */
- 	if (!(it->flags & CSS_TASK_ITER_WITH_DEAD) &&
- 	    (task->flags & PF_EXITING) && !atomic_read(&task->signal->live))
- 		goto repeat;
- 
--	if (it->flags & CSS_TASK_ITER_PROCS) {
--		/* if PROCS, skip over tasks which aren't group leaders */
--		if (!thread_group_leader(task))
--			goto repeat;
--
--		/* and dying leaders w/o live member threads */
--		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks &&
--		    !atomic_read(&task->signal->live))
--			goto repeat;
--	} else {
--		/* skip all dying ones */
--		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks)
--			goto repeat;
--	}
--
- 	return task;
- }
- 
-@@ -5583,7 +5538,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
- 	it->flags = flags;
- 	css_set_iter_start(&it->csi, css, flags & CSS_TASK_ITER_THREADED,
- 			   offsetof(struct css_set, tasks));
--	css_task_iter_advance_css_set(it);
-+	css_set_iter_next(&it->csi);
- 
- 	spin_unlock_irqrestore(&css_set_lock, irqflags);
- }
-@@ -5608,14 +5563,9 @@ struct task_struct *css_task_iter_next(struct css_task_iter *it)
- 
- 	spin_lock_irqsave(&css_set_lock, irqflags);
- 
--	while ((task = css_task_iter_advance(it))) {
--		/* a task on dying_tasks with zero refcount is only valid for
--		 * RCU readers, not even interesting for
--		 * CSS_TASK_ITER_WITH_DEAD, find another one */
--		it->cur_task = tryget_task_struct(task);
--		if (it->cur_task)
--			break;
--	}
-+	task = css_task_iter_advance(it);
-+	if (task)
-+		it->cur_task = get_task_struct(task);
- 
- 	spin_unlock_irqrestore(&css_set_lock, irqflags);
- 
-@@ -7710,9 +7660,6 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
- 	css_set_move_task(tsk, cset, NULL, false);
- 	css_set_add_nr_tasks(cset, -1);
- 	tsk->signal->cset_nr_tasks--;
--	/* matches the signal->live check in css_task_iter_advance() */
--	if (thread_group_leader(tsk) && atomic_read(&tsk->signal->live))
--		list_add_tail(&tsk->cg_list, &cset->dying_tasks);
- 
- 	if (dl_task(tsk))
- 		dec_dl_tasks_cs(tsk);
-@@ -7795,16 +7742,7 @@ void cgroup_task_release(struct task_struct *task)
- 
- void cgroup_task_free(struct task_struct *task)
+ /*
+- * proc_cgroup_show()
+- *  - Print task's cgroup paths into seq_file, one line for each hierarchy
+- *  - Used for /proc/<pid>/cgroup.
++ * Print the cgroup paths of @tsk into @m, one line for each hierarchy. If
++ * @proc, show the cgroups which the process of @tsk belongs to instead of
++ * @tsk's own.
+  */
+-int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+-		     struct pid *pid, struct task_struct *tsk)
++static int __proc_cgroup_show(struct seq_file *m, struct task_struct *tsk, bool proc)
  {
--	struct css_set *cset = task_css_set(task);
--
--	if (!list_empty(&task->cg_list)) {
--		spin_lock_irq(&css_set_lock);
--		css_set_skip_iters(task_css_set(task), &task->cg_list);
--		list_del_init(&task->cg_list);
--		spin_unlock_irq(&css_set_lock);
--	}
--
--	put_css_set(cset);
-+	put_css_set(task_css_set(task));
+ 	char *buf;
+ 	int retval;
+ 	struct cgroup_root *root;
++	struct css_set *cset;
+ 
+ 	retval = -ENOMEM;
+ 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+@@ -7207,6 +7207,8 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	rcu_read_lock();
+ 	spin_lock_irq(&css_set_lock);
+ 
++	cset = proc ? signal_css_set(tsk->signal) : task_css_set(tsk);
++
+ 	for_each_root(root) {
+ 		struct cgroup_subsys *ss;
+ 		struct cgroup *cgrp;
+@@ -7215,7 +7217,7 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		if (root == &cgrp_dfl_root && !READ_ONCE(cgrp_dfl_visible))
+ 			continue;
+ 
+-		cgrp = task_cgroup_from_root(tsk, root);
++		cgrp = cset_cgroup_from_root(cset, root);
+ 		/* The root has already been unmounted. */
+ 		if (!cgrp)
+ 			continue;
+@@ -7267,6 +7269,26 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	return retval;
  }
  
- static int __init cgroup_disable(char *str)
++/*
++ * /proc/PID/cgroup shows the cgroups which the process belongs to, see
++ * signal_css_set(). On the default hierarchy, that is the cgroup whose
++ * "cgroup.procs" lists it. It differs from the leader's own cgroup in a
++ * threaded subtree, where the process is in the thread root, and when the
++ * leader, exiting or already a zombie, was left behind by a migration.
++ */
++int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++		     struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, true);
++}
++
++/* /proc/PID/task/TID/cgroup shows the cgroups of the task */
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, false);
++}
++
+ /**
+  * cgroup_fork - initialize cgroup related fields during copy_process()
+  * @child: pointer to task_struct of forking parent process.
 -- 
 2.56.1
 
