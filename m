@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073039;
-	b=vH2AVZCWnQMmJ1zFrRxzVwuB7L6HFWU66aY7UzFKqsHQV2XX7n4XCV4JdHUqV/R1vqiG
-	 IJd3x48az/PPPSfhs750b2/4GBl1J/HA4PYq70k4ekzfgoHaWYOMpiBkmG07Dx2EsxsM+
-	 QGAqmrW7otryE7xDMmqF+KiCtLgdabl3n6ZOmXb7fQAIh7uDuxsL+tEZqLM+lGMfW6efG
-	 sIt/wWjP/8EBmZuqypMfSjSoXcFQbi3OrAFJu7fXpO++ONk+E8vKr86nAxtL4ehMy9/XK
-	 yjZg4J4b+V757cYt0FsL7OzAISBsbWKOG2mrLU//1XRbsOtZKSKtG9hbtb98qXHWoJg==
+	t=1797075447;
+	b=Kf1ihsFuPeZGfegfb76kpOR7JCYN3Nq4kkk7dS1uFeZQPy2OPPfIYx6OpEQqrpny9lj2
+	 UB4lEJqN3EGwUb51lRzFIJlOu0NCssOs+ABc9QadqnJpUvWf6qdg6cjjKWoDdx/32COER
+	 QNE8nOZCIh+mUcY4yiJxFkqy98UGxyDg10Hhf3RXldZVj2J2114h5A7wwM8pnIQGyNKcO
+	 bGhvcE3wW63WxAppxMUe9n+1plb1NZ6LC9vzP26R3P7FywX3OV9ry++1mg9eUN9b5aDOE
+	 I9KWuGyyo2d9MbXrOYZtv4HoxZ5FSfYJcsC0SRPm8Tip+SAy6dY1LsXKJNRkunxnNJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073039;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:Date:Message-ID:
-	 X-Envelope-From;
-	bh=Z5xwyVrPt6HpI4lWbIXAlwlQJb4vV0boazS5abQ1uMY=;
-	b=dDnqMPN+RJnjXeCHasB0PiR+cCt5W0M9jy9WemMiP+L+t35mhCH38qseruEch6P9q+yE
-	 XWWBT1meETZrPGTI5F1NIoiKDM7GMaf79uUkK+dcyzUr0TFMhHHtZkzHP9d6ndu9IzaaX
-	 J3GNtlwNUYt7WSvo5BzL4bfOEGmWo6UQOPvu5hw8MI3601cKH6u1rT2fzmmyW17M+jpgt
-	 Z+XtmhVvhL842sAyb1aR9X7EqNy9GwXq35xyiDM0ArmxKHknkolI6li/Ry9x6ZBFALRpP
-	 PeZbum6JLUoCSZ9nsSFSaUG913TYWHm0b/8diyNPWEkKhkJu15qZsi4TkMkHym+mQXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075447;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bOwHQUX2Em+ruafxEoywNvWC0ITwz8Rdvfe4mxxcoVg=;
+	b=S/tQev9+1b0eZ/aTzUA31PnhGb3AdJUNPPYoSWC3MSvS8sKVGJbWT6c+eq9Q9ddvqKeA
+	 x5dr85uOz1WQuPk7HxLD0ZOn+EqADteLYa469CYqYPwZYtms0yPplStIQQLtLapX8SxYB
+	 68qGfIMuGd+b2lfitXLGiEzJeW6eo7XDSczyBskKjEkerAJmW2Xruw7MdLILY6/sdqNMB
+	 /PNFFzOiOX7NfnTN3SrPWV/uLIxNL12VVbybVE3XrvuKcI5KO5UCrczV3JWT2z2RgNgck
+	 VDuPBU5vHUYz1niSLHu4WED7aNarprmX4VKFJTOSgDCmqZwLpDQWAlQ5h2sbQJOLy+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=oBd1O5aZ;
-	arc=none smtp.remote-ip=198.177.127.196
-Received: from out-utut-a196.jellyfish.systems (out-utut-a196.jellyfish.systems [198.177.127.196])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4jrpAeK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B22606A31A
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 10:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B22606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0338606A31A;
+	Sat, 12 Dec 2026 11:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=oBd1O5aZ
-Received: from [10.18.116.108] (unknown [151.145.76.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmk0M0Wtbz2x98;
-	Sat, 12 Dec 2026 10:56:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797073012;
-	bh=Z5xwyVrPt6HpI4lWbIXAlwlQJb4vV0boazS5abQ1uMY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=oBd1O5aZyH4TSNyjE0ai/ljdTRIs/2+TI2xvd5NQSbe5kP436oGclWnR1Bj73gFhG
-	 7sYnL/vbbbKYx+tcWrH9awzTdXLSfNFmP9tFRmpw5Xb6YoqQY+Y1QoZ3aZN4mkcqsG
-	 ji7K5VebEqsxXzF4JwedYqH6KC8qfJsDzlgVIobamdgzjWxqXobFd08OKKanqXiBBv
-	 rl0U+iGLCkOc+UyuO+Ylakd0duGUJIuZ0JLEFO+x1/S6gK3AxrCVWDsV7/LvTEv5Ak
-	 M0InmIpg68CVXQw+x2xm8pt8ytkeW7fZJsOZg5BBemqlAL2WrtvEp9pGTXptSrOr5+
-	 E/Z1DD6aH/gZg==
-From: Tianyi Chen <hi@tychen.cc>
-To: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
- Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, cgroups@vger.kernel.org
-Subject: blk-throttle: should wbps queue an empty preflush behind writes?
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4jrpAeK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 306961F00936;
+	Sat, 12 Dec 2026 11:37:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797075447;
+	bh=bOwHQUX2Em+ruafxEoywNvWC0ITwz8Rdvfe4mxxcoVg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=F4jrpAeK0gsTTmiozSXZZLGPv2/kegpqZkjjPUf9O9zF/0RezTBSBP+4OF9VVlniL
+	 DVCsa2wXqF6T3U3TOORV4aOV8rDVNCZy+CZU2nqParvUoDdmAXx7socnliIvdklokw
+	 nj7hxk+qOTarybwuW4VagcBAm5bspa27NBry+9YXEgdj9KrT8Y9Gqhk1aD+iOS9ot8
+	 0nAI+C3LcvO8n7UmcSjlIIEs9Sz4qHomAWiMzk1nlAZW3jMiYaqlzuRH6JANJGUbP0
+	 Y0qGCdFtkhkMgpRNNMyRbw29eu+8kEa4EbNg3TG/B9hPtswiQm97sb8fNgZjIZ37f/
+	 XHdsqthYxGEaw==
+From: Tejun Heo <tj@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Oleg Nesterov <oleg@redhat.com>,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH v2 10/13] cgroup: Show the cgroups of the process in /proc/PID/cgroup
+Date: Sat, 12 Dec 2026 01:37:26 -1000
+Message-ID: <20261212113726.2771882-1-tj@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212013028.2105011-11-tj@kernel.org>
+References: <20261212013028.2105011-11-tj@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -65,37 +65,156 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 19:56:48 +0900
-Message-ID: <179707300885.691120.12354566797053201528@tychen.cc>
-X-Envelope-From: hi@tychen.cc
+Content-Transfer-Encoding: 8bit
 
-I saw Litestream spend seconds in blkdev_issue_flush() while
-replicating several databases in one process. I tried to isolate
-the queueing part without involving SQLite or the ext4 journal.
+/proc/PID/cgroup shows the cgroups of the thread group leader. On the
+default hierarchy, that is not always the cgroup which the process is in and
+cgroup.procs lists it in.
 
-On v7.4-rc6 I set only wbps=8388608 in the parent cgroup's io.max.
-One thread overwrites 4 MiB in an existing ext4 file with O_DIRECT.
-The other calls fsync() on a read-only fd for the underlying virtio
-block device, either before the write or about 50 ms into it.
+- When a process is migrated after its leader started exiting, the leader,
+  exiting or already a zombie, stays in the old cgroup. cgroup.procs now
+  lists the process in the cgroup it was migrated to while /proc/PID/cgroup
+  keeps showing the one it left.
 
-                             median fsync    data bios submitted first
-  one process, before write       0.8 ms            0
-  one process, during write     446.0 ms            4
-  two processes, same leaf      445.8 ms            4
-  two processes, sibling leaves  73.8 ms            1
+- In a threaded subtree, the process is in the thread root while the leader
+  can be in any cgroup of the subtree.
 
-Each row covers 24 calls across four KVM boots. In all three
-during-write cases, four 1 MiB bios were outstanding when the
-empty preflush reached blk-throttle. In the same-process case,
-the median time to resubmission was 443 ms, then 2.9 ms to
-bio_endio. Median write time was 495-496 ms across the four rows.
+Show the cgroups which the process belongs to. /proc/PID/task/TID/cgroup
+keeps showing the cgroups of the task, the leader's included. Nothing
+changes for a process with a live leader outside of threaded subtrees.
+Document it.
 
-Moving the writer to a sibling cgroup helps, but the io controller
-doesn't let me put two threads of one process in separate io domains.
+The same applies on cgroup1 hierarchies, where it only matters for a process
+whose threads were moved to different cgroups one by one.
 
-With only wbps set, does an empty preflush need to wait behind
-every queued write from the same leaf, or is that just a consequence
-of sharing a FIFO at the parent?
+/proc/TID/cgroup of a thread which isn't the leader keeps showing the
+cgroups of that thread.
 
-Thanks,
-Tianyi
+v2: Show the cgroups of the thread for /proc/TID/cgroup of a non-leader.
+
+Signed-off-by: Tejun Heo <tj@kernel.org>
+---
+ Documentation/admin-guide/cgroup-v2.rst |  4 +++
+ fs/proc/base.c                          |  2 +-
+ include/linux/cgroup.h                  |  2 ++
+ kernel/cgroup/cgroup.c                  | 37 +++++++++++++++++++++----
+ 4 files changed, 38 insertions(+), 7 deletions(-)
+
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 0c4f50e19aed..58d5593329c7 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -401,6 +401,10 @@ and the writer needs write access to "cgroup.procs" of the threaded
+ domain cgroup. Threads can be moved inside a delegated part of a
+ threaded subtree through "cgroup.threads".
+ 
++Likewise, "/proc/$PID/cgroup" shows the threaded domain cgroup for a
++process in a threaded subtree. "/proc/$PID/task/$TID/cgroup" shows the
++cgroup which each of its threads is in.
++
+ Only threaded controllers can be enabled in a threaded subtree.  When
+ a threaded controller is enabled inside a threaded subtree, it only
+ accounts for and controls resource consumptions associated with the
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index c9aebee0a338..4eb5c703a667 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -3705,7 +3705,7 @@ static const struct pid_entry tid_base_stuff[] = {
+ 	ONE("cpuset",    S_IRUGO, proc_cpuset_show),
+ #endif
+ #ifdef CONFIG_CGROUPS
+-	ONE("cgroup",  S_IRUGO, proc_cgroup_show),
++	ONE("cgroup",  S_IRUGO, proc_task_cgroup_show),
+ #endif
+ #ifdef CONFIG_PROC_CPU_RESCTRL
+ 	ONE("cpu_resctrl_groups", S_IRUGO, proc_resctrl_show),
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 9ee92daf6c9f..e6c15e904bd9 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -200,6 +200,8 @@ void cgroup_file_show(struct cgroup_file *cfile, bool show);
+ int cgroupstats_build(struct cgroupstats *stats, struct dentry *dentry);
+ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		     struct pid *pid, struct task_struct *tsk);
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk);
+ 
+ void cgroup_fork(struct task_struct *p);
+ extern int cgroup_can_fork(struct task_struct *p,
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index b17fd0dd13dd..2ff432cf4e4a 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -7188,16 +7188,16 @@ struct cgroup *cgroup_get_from_id(u64 id)
+ EXPORT_SYMBOL_GPL(cgroup_get_from_id);
+ 
+ /*
+- * proc_cgroup_show()
+- *  - Print task's cgroup paths into seq_file, one line for each hierarchy
+- *  - Used for /proc/<pid>/cgroup.
++ * Print the cgroup paths of @tsk into @m, one line for each hierarchy. If
++ * @proc, show the cgroups which the process of @tsk belongs to instead of
++ * @tsk's own.
+  */
+-int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+-		     struct pid *pid, struct task_struct *tsk)
++static int __proc_cgroup_show(struct seq_file *m, struct task_struct *tsk, bool proc)
+ {
+ 	char *buf;
+ 	int retval;
+ 	struct cgroup_root *root;
++	struct css_set *cset;
+ 
+ 	retval = -ENOMEM;
+ 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+@@ -7207,6 +7207,8 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	rcu_read_lock();
+ 	spin_lock_irq(&css_set_lock);
+ 
++	cset = proc ? signal_css_set(tsk->signal) : task_css_set(tsk);
++
+ 	for_each_root(root) {
+ 		struct cgroup_subsys *ss;
+ 		struct cgroup *cgrp;
+@@ -7215,7 +7217,7 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		if (root == &cgrp_dfl_root && !READ_ONCE(cgrp_dfl_visible))
+ 			continue;
+ 
+-		cgrp = task_cgroup_from_root(tsk, root);
++		cgrp = cset_cgroup_from_root(cset, root);
+ 		/* The root has already been unmounted. */
+ 		if (!cgrp)
+ 			continue;
+@@ -7267,6 +7269,29 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	return retval;
+ }
+ 
++/*
++ * /proc/PID/cgroup shows the cgroups which the process belongs to, see
++ * signal_css_set(). On the default hierarchy, that is the cgroup whose
++ * "cgroup.procs" lists it. It differs from the leader's own cgroup in a
++ * threaded subtree, where the process is in the thread root, and when the
++ * leader, exiting or already a zombie, was left behind by a migration.
++ *
++ * The file can also be opened with the ID of a thread which isn't the leader,
++ * and then shows the cgroups of that thread.
++ */
++int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++		     struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, thread_group_leader(tsk));
++}
++
++/* /proc/PID/task/TID/cgroup shows the cgroups of the task */
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, false);
++}
++
+ /**
+  * cgroup_fork - initialize cgroup related fields during copy_process()
+  * @child: pointer to task_struct of forking parent process.
+-- 
+2.56.1
+
