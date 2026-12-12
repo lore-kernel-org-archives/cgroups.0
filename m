@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050678;
-	b=MuWBogLrtglNWt15htkF40CEeXTATbxgAkuXBR4gS0zhLhxpSBeJLDd5a86IHPUNewAT
-	 fmONsfEmBHQJqT0l5NvkVjXWF/qxTdl2gl6Ai1a4mW6ABFM7nMLFEAV7nz5OHkh0hLsyL
-	 IimEechlJj/jgXsD9RXG1BypPlS9TA3e3UlW0d6FVgpGgq0VpIend2MyjHM75Gfg5eRMw
-	 D0+Jv4BwpDeJ51i8MbaUPGGa4is1AEw5beXWd6tDP3/oBW4v77Vjszc8m8UGsig3uLTwC
-	 Oe5BRS9EmR0HCNKq265k+g+xH37KyQxFEcE2QxeGry8thv2KH+976eVj0W+70Ncx7aQ==
+	t=1797061410;
+	b=IpO7Uq2366C2s53ee16l11qXJEhlOO2asbfePaoUDN7Y85YWMFla7vNvXEd+jrKWQaYi
+	 PY/v1AQJVQYQJBBWW8oOFewN5VJc3uH78vDiVnIqp8ZEivTaCZd2EptKAi98IOS4R9ALA
+	 C9hkQSdDPt47KNRGR2XAeTTIVVD+oTknTLxNx5a/t/Dh9kOt0gES+06B5i1s9x+VTf60M
+	 vQM6nOiNShp3CaxbuSvLNaB+IVK5/jY6CY1oqcrgZRcMKoaTDKoC0SuC2LUI1yWPxEh0D
+	 Yi+eWF1n9qLAGFq+j0EeLManvhquGt0ue0Yn1sk5zdTqBhU5pkopo1TfLR60S5AvVuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050678;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XSEPULP6xD0OOqvIAVM3EIsFfXjgYLVzLSrQ/YfSkO0=;
-	b=Iy4nr/1u7cOCI2s1D0pjoLKuNojBSBWduAdFHj94yAJpwwicip7COtsJGww5dHor7Oxm
-	 HIaLIQ7Pm4x1zw3Du5y4KaU9UZId0g9/MsUzqa8Y4FYaXzpC9VetRKuYRZ30r54OlCV0/
-	 /KNuyU1vLxLMImeTbUm5k4/+823A/qGOqRNwYcdAIYDovkiGwWF4X7oDoJsa17dshHBdo
-	 IL1eRsgLLVMA/5CrmfsnEkwdCucnB8EW893Y7UprqzcAUFgQkGGw8CFxAFcz2aeVVh96j
-	 ISuu/9Br32uCWltMcTNOazynfCCkhlEstLHUrgI0LbDYS5gftriOr9AcUzqCHPAcntw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061410;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=QKmzTAQYDDAJwPUCl1Otbh0LfCg6AdiyuOSI1ONRsEg=;
+	b=KoO0IDu/5LWnhjmOEhA2T1e2gWdxY6pkszfeiU56hHZfCtXNdyfwC5TwoSzRDcRAhgYM
+	 iOOF15EY/xthRQ41KaHHaZxZQERltJEx5JuH5KhlDvwGnM27UDNMYvUU2SbSr72ADOnk2
+	 9jVdNkLb05wTgecPtObnD3TrW8M+R6nUUYh12kK5o+hO4YDf3f1JD0TJrPyRIeF8CwwSh
+	 4WNxvRegoVBl48c/MQniaVS5Ea/KW4gLKsMxlXz4hbVgp9yugJA6sY66wM8CFGlKU10JC
+	 s4j+9Fe3HpUMa6HBixVPFncqtFIFJq+6lMoMYz4EkK1wJNRzEopWk8x1fEuFeAt8O3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIKDPfEh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=mB+W4d4c;
+	arc=none smtp.remote-ip=198.54.127.139
+Received: from out-2z4y-a139.jellyfish.systems (out-2z4y-a139.jellyfish.systems [198.54.127.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBC2606A31A
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 04:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AFB606A31A
+	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 07:43:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9AFB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIKDPfEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA0E81F0156A
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 04:44:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797050677;
-	bh=XSEPULP6xD0OOqvIAVM3EIsFfXjgYLVzLSrQ/YfSkO0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nIKDPfEhwSRyw/1Bo/fhL4awynuT49zARIXhx+sz/Orsti1zvNwLO7JZO3X4gHzGq
-	 nBkPuVst+qN04gS0XPZI86Ws4Wpx+gqlfirlmoI2Q5Kujx5nEGyw4HQ8/lBNY/hSx4
-	 8VNChNPVwx0wYd1CpAv50+9vWzKey6y+iMmuj70NSWx0RdEPa4qBop/pEOtl7DIQ/H
-	 QL3Ma1FCHBmGK3BYvClyIKXo+KPxQ6D3xH2oU7D1KiBYqC4Fp8YVkYk17z51IFO/q5
-	 mhdAHpo5+LBEkLzZ3n+NPDGoCDuqJrx/zXjjYlUl8zGUvvC7u/aHsxaN+aZ/27Pwbp
-	 t1vp9YrSu4vzQ==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55b2b09e44so260266066b.0
-        for <cgroups@vger.kernel.org>; Fri, 11 Dec 2026 20:44:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG06fvuXajtZjILOd7JFYygrn4IZbegkyPy84YkC2CClt+g+ixditg6V8S768TPOzY7ZhXHWULv@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NlKt4dZ7Y9K5fFR8yx+X0NeT6dHCTTwykpRRsmPkW1o9PMApk
-	KrCSGPlcfRZZZ6eft34KOrm9h5YOAibzWsEP9UL5ScIPhVGoy6o+IXEWDt6bio12aTGaHLV8g3I
-	4DVQaRZStM2ZCSMtblQ/b2z1pksyxt00=
-X-Received: by 2002:a17:906:7310:b0:c52:750d:881c with SMTP id
- a640c23a62f3a-c55f3bf1f61mr557466b.42.1797050676558; Fri, 11 Dec 2026
- 20:44:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=mB+W4d4c
+Received: from fedora (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmdj508qgz8sWP;
+	Sat, 12 Dec 2026 07:43:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797061404;
+	bh=QKmzTAQYDDAJwPUCl1Otbh0LfCg6AdiyuOSI1ONRsEg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=mB+W4d4cL6fq/4Ssl9eGgwEuVfyblsKYXxhU2sD3SmFA0OpWEA+Cl3hyPz69zRiqA
+	 INVSVDdozl2kapabcvzJMhf+NDCAT/9x+5HutpXcguMZD0IVsv01b9/UpTTWt0HJHX
+	 lGUtYrV72xZfCGJdnC5pa7cfdJF+2gk+C86VjY+J4U55SeSGY7MOXLLlLKri00lC3M
+	 r16ABzhX6rUO+GXFx6eso/sI2p32EyTreR/PRxfdfOivqOZECTpq0Z8FP6TcrwjbNo
+	 2xNROAqY9PP+ZSah53bfj+6/DpDVS4zdYIAikts71umWFWqrS4ReJqD8jucqPCsM+q
+	 tM+MB6HaUTi3w==
+From: Tianyi Chen <hi@tychen.cc>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Ben Segall <bsegall@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Chuck Lever <cel@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH 0/2] sched/fair, filelock: Advance group runtime on flock contention
+Date: Sat, 12 Dec 2026 16:43:06 +0900
+Message-ID: <20261212074308.558818-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,60 +80,57 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210083855.482119-1-hui.zhu@linux.dev> <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
- <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev> <20261210192531.eab18d91d2400ef411dde389@linux-foundation.org>
- <CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=aefO9_sLqA@mail.gmail.com> <axykLT7fJrLzXBG4@thinkstation>
-In-Reply-To: <axykLT7fJrLzXBG4@thinkstation>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Fri, 11 Dec 2026 20:44:24 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOgdV3QqVncehihF7Y7eXU8rD+5O-oBrhaBrD7noyr+nw@mail.gmail.com>
-X-Gm-Features: Aa3M54q7C_o6S78AbOlYLfC60vs1zUum3p4qrmTt-ATUIjB0oyL-GYVEELTsbug
-Message-ID: <CAO9r8zOgdV3QqVncehihF7Y7eXU8rD+5O-oBrhaBrD7noyr+nw@mail.gmail.com>
-Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
- not dying"
-To: Harry Yoo <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>, 
-	Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Assisted-by: LLM
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-On Fri, Dec 11, 2026 at 5:43=E2=80=AFPM Harry Yoo <harry@kernel.org> wrote:
->
-> On Fri, Dec 11, 2026 at 05:15:17PM -0800, Yosry Ahmed wrote:
-> > > @@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
-> > >  static inline struct mem_cgroup *
-> > >  get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked=
-)
-> > >  {
-> > > -       /*
-> > > -        * Fast path: the caller holds a reference to @memcg, so read=
-ing
-> > > -        * its CSS_DYING flag without the RCU lock is safe.  The RCU =
-lock
-> > > -        * is only needed to walk up to a non-dying ancestor, which
-> > > -        * happens only while a memcg is actually being offlined.
-> > > -        */
-> > > -       if (!memcg_is_dying(memcg)) {
-> > > -               *rcu_locked =3D false;
-> > > -               return memcg;
-> > > -       }
-> > > -
-> > >         rcu_read_lock();
-> > >         *rcu_locked =3D true;
-> > >
-> >
-> > Do we still need to keep rcu_locked around?
->
-> No, we don't need that anymore.
->
-> 7ee68fff2ba67 ("mm: memcg: redirect stats updates of dying memcgs for
-> all hierarchies") made it unnecessary.
+I capped a GDBM writer at 5% of one CPU and left the reader uncapped.
+The reader could still spend most of a 100 ms period retrying LOCK_NB.
+The writer had run out of quota while holding an exclusive flock.
+Deferring throttling until return to userspace doesn't help here:
+the writer needs to run in userspace before it can drop the lock.
 
-It was still needed until this revert, right?
+This RFC lets the writer's group draw on its next refill once per
+contended flock. The reader contributes no runtime. Every capped
+level must opt in, and none can advance more than half its quota.
 
-> Sounds like a good follow up?
+With libgdbm 1.23 on v7.4-rc6 and cpu.max set to 5000 100000, I got
+these results (three boots per kernel, stock tested separately):
 
-I would honestly just fold it here.
+                                  read p99 (ms)    >50 ms / 3000
+  stock, cpu.max.burst=5000        81.48-85.66          484
+  patched, advance off             68.97-84.90          488
+  patched, 2500 us advance          2.95-4.11             1
+
+With advances enabled, the writer used 4.99-5.01% of one CPU.
+
+The tradeoff shows up when the writer shares its quota with a busy
+sibling. Reader p99 fell from 193-389 to 83-96 ms. Of 2,250 reads,
+91 took over 100 ms with advances off and none did with them on,
+but the number taking 50-100 ms rose from 195 to 366. The sibling
+got less CPU time in two of the three runs and more in the third.
+
+Would it make sense to let an opted-in group use part of its next
+refill early on a flock conflict, given that tradeoff?
+
+Thanks,
+Tianyi
+
+Tianyi Chen (2):
+  sched/fair: Let a throttled group draw on its next refill
+  filelock: Hint at a throttled flock acquirer on LOCK_NB conflicts
+
+ Documentation/admin-guide/cgroup-v2.rst |  34 ++++-
+ fs/locks.c                              |  69 ++++++++-
+ include/linux/filelock.h                |   7 +
+ include/linux/sched.h                   |   6 +
+ kernel/sched/core.c                     |  82 ++++++++++-
+ kernel/sched/fair.c                     | 179 +++++++++++++++++++++++-
+ kernel/sched/sched.h                    |   5 +
+ 7 files changed, 371 insertions(+), 11 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.56.1
+
