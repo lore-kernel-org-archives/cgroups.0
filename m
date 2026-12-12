@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080483;
-	b=WO3d3C/DVhN0XDKgyDM1QnM1B+dVypyVxYf5JDW5Dinxq9lrgemkYKLZwUUYHxk3HwUE
-	 9+N3mafZPpGZIqyoV3eG+GqkikacbxmZimL+eiic/5zv5b1MbsLI9MoISyv1EEpyX1c10
-	 HlqaXjv+wW+G/ZSLo7b+MdoC6OE/M4t5ywQIqMB0AZLvSChLxD9pK+GYmY7lgbVrPrG84
-	 mPR6ZF7xTXbWLhqFgsVg3jfJAsv80Fg6wtYrflFNshz3TsV853ENjPgxukkFmtMh+iN45
-	 qcGg0uVkEQsLpJFFVQ3nLrSPAiTk+yCMlBHOKPpekdNy0IzGxP2PFIPCh9hR9iDKPRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080483;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4h02hGvv3nxPQXulVmgRWXIR1hafxJeMpaDYKnZW528=;
-	b=lq/+7L1AGOqRH2rqBUCgkeMihfMU23+ksl9uapERLtT8EW9RLu2FeuK6IvYVz7oFvXnm
-	 9o/sZD8wqYAPK2zS5TMYfqG+vAY5ztogp7qfCWf/Uk+gPxjgrxXwMNouzAeGxI/F38loc
-	 X1T7CK8BZbDdSw6Ys6tP87Ml/5AD4pl80ZOEiBQVEjmn1FA/sRbPYIZxdLztPKAS/B+cu
-	 Xdt/hTQCmVYy2AfkvEfqm58fRD7itRu/JHsHM8X2vYiqbLUc/f0EkBDZOfuI4J8Yri+bM
-	 z0lKJDMPd8h9g68H48B2o55ye3LjyK0uMvPH/Za8lJ+zo9rV0aJAbGdpFqtmFA0dH+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pyAII15y;
-	arc=none smtp.remote-ip=91.218.175.253
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797088090;
+	b=iClp71PaIaGfP3RBfrwMwmCVpFGvuQnM1rCad5+CNvNGp+wuaURuzxbdfJcqRnDyZM/i
+	 Q8B8O9KHdFh5zncKx0BXVUDW3IFyySwdGQFBjl74/WLVwNWFAm1HrmI9YjvmLPxRb6oSm
+	 5fKk/xb8pPAaqFjv/igZU40IfjPVkkG/j1qcqZuzLgaepGRkgN52AGZ3tAy2hS1CVX8Kr
+	 Ldwy6sUwo3mHqKbwKKrPkQIGGmDwglDUS9ccA4n8I3cD3YjM4LCxCJN6L3toLxYHOEQWv
+	 PFWDTCWST6Ao2YuFwLoQATcXTHlexjrjXAuXLY/h9wGA1cnwbqooqGMOGR4JEPYVgKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088090;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
+	b=NiZePgjLE32p0Yffw2ueiVmo1k9w2f2DFIJU7ffRUF/pYRfWSR2LQ4FTSaYj/B4dZ/1t
+	 TOeY9JQUs00dxkxXlTJ0BUEyeHfjS4xj58x8zpPnpaoMbuS6zrpxnS6QaxkcWaxAsWFue
+	 JGzTPQ5pUmJ7M1yvzqDcDgGRWpeuQlniBsLq17c6vI0+8th3ukKSkv/LBR0Z4OxE53G8Z
+	 DOYD04OKJFgJIb0gQF7DSvEU1CcUwsXB2PDwyXP/vcPc2NeGkCnly6ws2aHI1gaY066F8
+	 Ha+fBKA2Q2KJpEvZ2jqnJJxyjNkpmfo8QCsjwMFbK/XHuT/m1L0uRw6vjmpHmNSXAVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Qb3AHt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C0B606A327;
+	Sat, 12 Dec 2026 15:08:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Qb3AHt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797088089;
+	b=HtL6+8HrwpZBdg6eMvHmqQWBJU62AJRkATOd/f/lbCSCkQClajZhm9Pgu3TdjlltTC0T
+	 2NNmod195gRHu4lhbJitad93lfiP+elxWlWoxfX3FzOzcgtcutpNfY3ylt0GXoAfDvIay
+	 W1BODXquraDEqbVq91q3hIRnOXDJM+pZ0ZfgsEj6hnbalijMKNs0AfR8UPKxBw7iaUQLj
+	 2C2xn6zKIZlEOcG4I+5xEurxS1nUb67JRc3uNUBqkVszPwadQIq+x4k2dk3dRYwxEMAxw
+	 NLyg/k0EKr0RjCta2Zdn5MzY4tTVNqz7Rd5vaFMOL3Nnn+Z49bW8s+u4+beGcc6kDOg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797088089;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
+	b=S1qzyBebY1awwoCy1OZEoiXR4MIWGMGeRBjMgIPM1z+YRq7cKArSpYxRvVPfmqZwbFDs
+	 nODD92epVGjQvE5QXy6eRHIEdYfXyVmyslILpcKWBwwA4cHfEdyNs4n4Mki8jntR8gTEP
+	 COI0bqfMh8QDSN0p5vs3AsEXNVQVAw6VVRIVQoFqJxkTEM5Suzss4VxgeoGNPqKut2w5u
+	 qDZobkjLyCdxtuApiYGeV9AWRqkdNH/dIqJMqfQAJ+BJZlBhz3JwHfVmuUF/zPPb4tBN3
+	 Ty5At7taveyTm7hf23iHfCSczTZvyQLH5P079PcfX6+jeNvcKYiq3juFCJTGi/3D09Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F81E606A31A
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 13:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F81E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pyAII15y
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=96O0zpayffDkNddjZCjNlVJFqpE1xg3BjsDFe7bVwWI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797080480; v=1; x=1797685280;
- b=pyAII15yJ//Q1X6ZQYkgurZXDNf6o3nS+hYyhhRh9ZNdEedKPnOxvu1cBq/iI085LSwol05S
- f1P1Dnv51BVBTPZu7CoiNEm1JBs+l6xzZvzgiE9LTFKptmr2R19QQt8zBmdHQiY9YnfW9HRvFxJ
- Rp9MDWyCP2yXMyEm0QSoCxhw=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9f41784cdaa66026;
-	Sat, 12 Dec 2026 13:01:20 +0000
-X-Mizu-Trace-ID: 9f41784cdaa66026
-X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Waiman Long <longman@redhat.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Zefan Li <lizefan@huawei.com>,
-	cgroups@vger.kernel.org (open list:CONTROL GROUP (CGROUP)),
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH cgroup/for-7.4-fixes] cgroup/cpuset: Handle the mm of a thread group whose leader has exited
-Date: Sat, 12 Dec 2026 21:00:49 +0800
-Message-Id: <20261212130049.185644-1-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id CC0911F01562;
+	Sat, 12 Dec 2026 15:08:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797088089;
+	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=c8Qb3AHtlWvK5ScotAE7DVnh5ijiLgoV2wehIRGyzgMPtr5Z/224P5oc/0Mtr8JMI
+	 WDWTKYmgP7wLQzxznTY5YjhSmNoM919HZ6VT+8BiDfOYYy+uvLgvdpBWo/l/agY/gd
+	 9XNrX4eaHkdLGRfT+dv03Ih2fvOMvu4SIXudhK/4oO1E9sA1eB1fdyV28s0r+EypCA
+	 q3pAi0dCj5JDB5m1PxdpKCZYbnUssAQxzEdQPzykByhW8N3eYHIYXWevhKE/z+BHKo
+	 whx32zyMg9bD61Mq/XnQRY/5/m+cZV7alcpvJiGM2XKTCD6oxUB2MKYXw6DbV/0yrg
+	 IxO/6MHr9pl6A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2BAF752F31;
+	Sat, 12 Dec 2026 15:08:08 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 23:08:06 +0800
+Subject: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for root
+ wb
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -73,173 +83,167 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywrCMBBG4Vcps3agE2/gq4iLJv2jo5CUSbRC6
+ bsbdfktzlmowBSFTt1ChpcWzalBNh2F25CuYB2byfXuIE4cz6YVfggPnjSxH5Ut58qzZ9lBcIz
+ Yx21PrZ8MUd+/9/nyd3n6O0L9DmldP5jl+XV9AAAA
+X-Change-ID: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
+To: Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ Tejun Heo <tj@kernel.org>
+Cc: Baokun Li <libaokun@linux.alibaba.com>, 
+ Liz Fong-Jones <lizf@honeycomb.io>, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797088087; l=5362;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=65BjsXJhvbMPg8YUGA7vZLBktOydTETNz66t48b+aIM=;
+ b=YVCrVmTtIeaOk0yKq8n1pmnYBdsNfv0YmJM88d7UOh07j0UXl2DDQnRCtkhBmoVTyKeWGtLv/
+ 7x+K4/MoaxKD5HQnGozb+fO31Nyb492kmJrSN1IlRytUxNRGWBepfVI
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Ridong Chen <chenridong@xiaomi.com>
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-The VMA mempolicies of a process are rebound and its pages are migrated
-only for the thread group leader, in cpuset_attach_task() when the
-process is moved to another cpuset and in cpuset_update_tasks_nodemask()
-when cpuset.mems is changed. Once the leader calls pthread_exit(), it
-becomes a zombie with no mm while the other threads keep running. The
-leader is not in the taskset of an attach as it is PF_EXITING, and
-get_task_mm() returns NULL for it in cpuset_update_tasks_nodemask(). The
-other threads are skipped as they are not the leader. So nothing handles
-the mm, and the pages stay on the nodes that are no longer allowed.
+Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
+switches at umount") replaced flush_workqueue(isw_wq) in
+cgroup_writeback_umount() with a per-sb counter drained via
+cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
+cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
+inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
 
-This can be reproduced on a 2-node system with cgroup v2:
+For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
+new_wb via wb_get(new_wb), which pins new_wb->bdi until
+cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
+wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
+(while wb_put() still dereferences wb->bdi).  Once
+cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
+unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
+kfree(bdi) before process_inode_switch_wbs() and
+inode_switch_wbs_work_fn() finish accessing &bdi->wb:
 
-  - A process maps a 64MB anonymous region R1 with the default policy
-    and a 16MB region R2 bound to node 0 with mbind(MPOL_BIND), and
-    touches both in a cpuset with cpuset.mems set to 0. Its main thread
-    then calls pthread_exit(), and a worker thread keeps running.
-  - (A) Move the process to another cpuset with cpuset.mems set to 1,
-    or (B) change cpuset.mems of its cpuset to 1.
-  - Check /proc/<tgid>/task/<worker tid>/numa_maps.
+  BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
+  Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
+  Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
+  Call trace:
+   __asan_load8
+   inode_switch_wbs_work_fn
+   process_one_work
+  Freed by task 93:
+   kfree
+   release_bdi
+   bdi_put
+   generic_shutdown_super
+   kill_anon_super
+   btrfs_kill_super
 
-In both cases, all the pages of R1 and R2 stay on node 0 and the policy
-of R2 is still bind:0, while the worker's Mems_allowed is 1. With the
-leader alive, all the pages are migrated to node 1 and the policy of R2
-becomes bind:1.
+In inode_switch_wbs_work_fn(), when new_wb is &bdi->wb and list is
+non-empty (at which point every queued isw still holds
+cgroup_writeback_pin(sb) and pinned inodes referencing a non-root
+old_wb, keeping bdi alive), pin bdi directly with bdi_get() instead of
+wb_get(), and drop it with bdi_put() after processing all items.
 
-Add task_is_mm_owner() to choose the thread that handles the mm, which
-is the leader if it is alive, or the first live thread with an mm in the
-thread group otherwise. The thread list is only walked when the leader
-has exited, so nothing changes when the leader is alive. Use it in
-cpuset_attach_task(), cpuset_update_tasks_nodemask() and for
-attach_ctx.old_cs in cpuset_can_attach(). mm->owner is not used as it
-only exists with CONFIG_MEMCG, and it may be a task of another process
-sharing the mm with CLONE_VM.
-
-The result is stable in the attach path, as PF_EXITING is set with the
-threadgroup rwsem held. cpuset_update_tasks_nodemask() may race with a
-thread exiting and handle the mm twice, which is fine as
-mpol_rebind_mm() is idempotent and the pages have already been migrated
-the first time.
-
-Fixes: 3df9ca0a2b8b ("cpuset: migrate memory only for threadgroup leaders")
-Fixes: eda17a3a7084 ("cgroup/cpuset: Rebind/migrate mm only for threadgroup leader in cpuset_update_tasks_nodemask()")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+Fixes: 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb switches at umount")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
- Documentation/admin-guide/cgroup-v2.rst |  9 +++--
- kernel/cgroup/cpuset.c                  | 50 ++++++++++++++++++-------
- 2 files changed, 42 insertions(+), 17 deletions(-)
+This issue was investigated and the patch drafted with the assistance of
+an AI coding assistant, and the change has been reviewed and verified by
+the submitter.
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2c445829e24d..970694cb4706 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2623,11 +2623,12 @@ Cpuset Interface Files
- 	be done frequently.
+Notes for vfs-7.5.writeback merge:
+- This patch is based on vfs.fixes (0ca54c94c5b1) so it applies cleanly
+  to v7.4 and stable backports (v7.2+).  When merging with commit
+  55b4a5cc4655 ("writeback: switch a replaced cgwb's inodes to its
+  successor") in vfs-7.5.writeback, cgwb_kick_replaced(new_wb) belongs
+  in the non-root `else` branch alongside wb_put(new_wb), as &bdi->wb
+  leaves wb->refcnt and wb->replaced_work uninitialized.
+
+Testing:
+- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_CGROUP_WRITEBACK=y, and
+  CONFIG_BTRFS_FS=y (plus W=1 builds of fs/fs-writeback.o with
+  CONFIG_CGROUP_WRITEBACK=y and =n) and booted under QEMU (4 vCPUs).
+- Unpatched (vfs/vfs.git vfs.fixes 0ca54c94c5b1): writing and syncing
+  files on a btrfs loop mount inside non-root cgroups and then
+  offlining those cgroups caused cleanup_offline_cgwb() to queue
+  attached inodes back to the root wb while racing umount(); widening
+  the post-unpin window before wb_put(new_wb) in
+  process_inode_switch_wbs() with a temporary debug delay reproduced
+  the KASAN slab-use-after-free in inode_switch_wbs_work_fn() after
+  release_bdi() freed bdi.
+- Patched: 20/20 iterations with the same temporary delay and 20/20
+  iterations on the clean patched kernel passed with zero KASAN or
+  lockdep warnings (tainted=0), along with a remount data-integrity
+  check.
+- Scope note: runtime testing was performed on arm64 QEMU only; x86_64
+  runtime testing and xfstests were not run.
+---
+ fs/fs-writeback.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index 15260cf2a29b..af2e2bf3e0d3 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -593,7 +593,9 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+ 	struct bdi_writeback *new_wb = container_of(work, struct bdi_writeback,
+ 						    switch_work);
+ 	struct inode_switch_wbs_context *isw, *next_isw;
++	struct backing_dev_info *bdi;
+ 	struct llist_node *list;
++	bool is_root;
  
- 	For a multithreaded process, the threadgroup leader is
--	considered the owner of the group's memory. Memory policy
-+	considered the owner of the group's memory, or the first live
-+	thread if the threadgroup leader has exited. Memory policy
- 	rebinding and migration will only happen with respect to the
--	threadgroup leader. To avoid unexpected results, non-leading
--	threads shouldn't be put into another cgroup whose "cpuset.mems"
--	doesn't fully overlap that of the threadgroup leader.
-+	owner. To avoid unexpected results, the other threads shouldn't
-+	be put into another cgroup whose "cpuset.mems" doesn't fully
-+	overlap that of the owner.
- 
-   cpuset.mems.effective
- 	A read-only multiple values file which exists on all
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index aa82080dd1fa..1da36320a9c7 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -2749,6 +2749,30 @@ static void cpuset_change_task_nodemask(struct task_struct *tsk,
- 
- static void *cpuset_being_rebound;
- 
-+/*
-+ * The memory of a thread group is handled by its group leader, or by the
-+ * first live thread if the group leader has exited. Without this, nothing
-+ * handles the mm once the group leader becomes a zombie.
-+ */
-+static bool task_is_mm_owner(struct task_struct *task)
-+{
-+	struct task_struct *leader = task->group_leader;
-+	struct task_struct *t;
-+
-+	if (task->flags & PF_EXITING)
-+		return false;
-+	/* Fast path: the group leader is alive and owns the mm */
-+	if (!(leader->flags & PF_EXITING) && leader->mm)
-+		return task == leader;
-+
-+	guard(rcu)();
-+	for_each_thread(task, t) {
-+		if (!(t->flags & PF_EXITING) && t->mm)
-+			return t == task;
-+	}
-+	return false;
-+}
-+
- /**
-  * cpuset_update_tasks_nodemask - Update the nodemasks of tasks in the cpuset.
-  * @cs: the cpuset in which each task's mems_allowed mask needs to be changed
-@@ -2791,8 +2815,8 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
- 
- 		cpuset_change_task_nodemask(task, &newmems);
- 
--		/* Rebind and migrate mm only for thread group leader */
--		if (!thread_group_leader(task))
-+		/* Rebind and migrate mm only once for a thread group */
-+		if (!task_is_mm_owner(task))
- 			continue;
- 
- 		mm = get_task_mm(task);
-@@ -3217,13 +3241,13 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 	 * 2) Disabling v2 cpuset controller will move all the tasks in child
- 	 *    cpusets to the parent cpuset.
- 	 *
--	 * In the former case, it is the mm setting of the group leader that
--	 * really matters. So attach_ctx.old_cs should track the oldcs of the
--	 * group leader. It falls back to the oldcs of the first task if there
--	 * is no group leader in the taskset. In the latter case, effective_mems
--	 * of child cpusets must always be a subset of the parent. So no real
--	 * page migration will be necessary no matter which child cpuset is
--	 * selected as attach_ctx.old_cs.
-+	 * In the former case, it is the mm setting of the mm owner, see
-+	 * task_is_mm_owner(), that really matters. So attach_ctx.old_cs should
-+	 * track the oldcs of the mm owner. It falls back to the oldcs of the
-+	 * first task if there is no mm owner in the taskset. In the latter
-+	 * case, effective_mems of child cpusets must always be a subset of the
-+	 * parent. So no real page migration will be necessary no matter which
-+	 * child cpuset is selected as attach_ctx.old_cs.
- 	 *
- 	 * For a v2 threaded subtree where cpuset isn't enabled in some of the
- 	 * cgroups, it is possible that oldcs == cs for some of the tasks.
-@@ -3255,8 +3279,8 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 		if (ret)
- 			goto out_unlock;
- 
--		/* Update attach_ctx.old_cs to the latest group leader */
--		if (task == task->group_leader)
-+		/* Update attach_ctx.old_cs to the latest mm owner */
-+		if (task_is_mm_owner(task))
- 			attach_ctx.old_cs = task_cs(task);
- 
- 		if (setsched_check) {
-@@ -3347,11 +3371,11 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- 	cpuset_change_task_nodemask(task, &attach_ctx.nodemask_to);
- 	cpuset1_update_task_spread_flags(cs, task);
- 
--	if ((task != task->group_leader) || !attach_ctx.mems_updated)
-+	if (!attach_ctx.mems_updated || !task_is_mm_owner(task))
+ 	list = llist_del_all(&new_wb->switch_wbs_ctxs);
+ 	/*
+@@ -603,11 +605,18 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+ 	if (WARN_ON_ONCE(!list))
  		return;
  
++	bdi = new_wb->bdi;
++	is_root = (new_wb == &bdi->wb);
++
  	/*
--	 * Change mm for threadgroup leader. This is expensive and may
-+	 * Change mm once for a thread group. This is expensive and may
- 	 * sleep and should be moved outside migration path proper.
+ 	 * Grab our reference to wb so that it cannot get freed under us
+-	 * after we process all the isw items.
++	 * after we process all the isw items.  For the root wb, wb_get()
++	 * is a no-op, so pin its parent bdi directly instead.
  	 */
- 	mm = get_task_mm(task);
+-	wb_get(new_wb);
++	if (is_root)
++		bdi_get(bdi);
++	else
++		wb_get(new_wb);
+ 	/*
+ 	 * In addition to synchronizing among switchers, I_WB_SWITCH
+ 	 * tells the RCU protected stat update paths to grab the i_page
+@@ -619,7 +628,11 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+ 
+ 	llist_for_each_entry_safe(isw, next_isw, list, list)
+ 		process_inode_switch_wbs(new_wb, isw);
+-	wb_put(new_wb);
++
++	if (is_root)
++		bdi_put(bdi);
++	else
++		wb_put(new_wb);
+ }
+ 
+ static bool inode_prepare_wbs_switch(struct inode *inode,
 
-base-commit: 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe
--- 
-2.34.1
+---
+base-commit: 0ca54c94c5b1c4280fe344ac848faec1e425f095
+change-id: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
+
 
