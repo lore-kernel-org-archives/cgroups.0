@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797088090;
-	b=iClp71PaIaGfP3RBfrwMwmCVpFGvuQnM1rCad5+CNvNGp+wuaURuzxbdfJcqRnDyZM/i
-	 Q8B8O9KHdFh5zncKx0BXVUDW3IFyySwdGQFBjl74/WLVwNWFAm1HrmI9YjvmLPxRb6oSm
-	 5fKk/xb8pPAaqFjv/igZU40IfjPVkkG/j1qcqZuzLgaepGRkgN52AGZ3tAy2hS1CVX8Kr
-	 Ldwy6sUwo3mHqKbwKKrPkQIGGmDwglDUS9ccA4n8I3cD3YjM4LCxCJN6L3toLxYHOEQWv
-	 PFWDTCWST6Ao2YuFwLoQATcXTHlexjrjXAuXLY/h9wGA1cnwbqooqGMOGR4JEPYVgKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797088090;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
-	b=NiZePgjLE32p0Yffw2ueiVmo1k9w2f2DFIJU7ffRUF/pYRfWSR2LQ4FTSaYj/B4dZ/1t
-	 TOeY9JQUs00dxkxXlTJ0BUEyeHfjS4xj58x8zpPnpaoMbuS6zrpxnS6QaxkcWaxAsWFue
-	 JGzTPQ5pUmJ7M1yvzqDcDgGRWpeuQlniBsLq17c6vI0+8th3ukKSkv/LBR0Z4OxE53G8Z
-	 DOYD04OKJFgJIb0gQF7DSvEU1CcUwsXB2PDwyXP/vcPc2NeGkCnly6ws2aHI1gaY066F8
-	 Ha+fBKA2Q2KJpEvZ2jqnJJxyjNkpmfo8QCsjwMFbK/XHuT/m1L0uRw6vjmpHmNSXAVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Qb3AHt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797090934;
+	b=c0vVL4cWGn4Nc6YopXt4cKBGvzFoQs2M1n9EbfVXDxHP/Djppz0uLZ6s80ZVh5zfZuQ5
+	 tBkXKnTXbwPcomFCds91o+yzF/VasxNDYBB4cfOLUoo5V7To/Y1hqIo1EsCvSIIVF4Gdb
+	 UqPWvrN1NhCTOvcMp3v6USyleaI/wwqxTiPVekwFi5IYQdMwNcObbsFvwJYGOX97bRAPV
+	 TsPO6+wMN39wpMqg5AdLUTQLQKcA0agmNEJ/Aa080cQI5C9HKi4hBMW3boM4VBWvouWNI
+	 IqKaEgToHY0KzDFQuDbBZbI3dW5gK8BItoJYerDvgGLbqRKSqGMEH7xZ+bADkZk0N5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797090934;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
+	b=0EpAPGPu8Za120Ebb9z+J0CNGDHEKrGyMV4J5BAB4CICqHV5t3xA0YH6JILUoKM0QFpj
+	 leq1J4tiPtE/V+xz3R226nZq8Mogn+g/4r8fcOthQikLxBeyaQnrOXa2aPql+zR0IPilX
+	 8oLZbmqO9YEkL0g/TFXmvttE978fFrARV/cn3ZA/k8gJvWZVa7rEBlDP6YIBzChUowEyW
+	 IiXLcTKR7wQ+9pz6nBo3lUVcY5HVwTXN7e2EkRiqCJdSeNgMZ7VTrId9jt5ksG9OpgIqY
+	 GJdSIFj/dmxcVzemResBKpMlE2gORHysgw9VgAdfNtHwg7fvHtjwI0J5TwxlV1FrN4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leW4FJxA;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C0B606A327;
-	Sat, 12 Dec 2026 15:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF809606A33A;
+	Sat, 12 Dec 2026 15:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Qb3AHt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797088089;
-	b=HtL6+8HrwpZBdg6eMvHmqQWBJU62AJRkATOd/f/lbCSCkQClajZhm9Pgu3TdjlltTC0T
-	 2NNmod195gRHu4lhbJitad93lfiP+elxWlWoxfX3FzOzcgtcutpNfY3ylt0GXoAfDvIay
-	 W1BODXquraDEqbVq91q3hIRnOXDJM+pZ0ZfgsEj6hnbalijMKNs0AfR8UPKxBw7iaUQLj
-	 2C2xn6zKIZlEOcG4I+5xEurxS1nUb67JRc3uNUBqkVszPwadQIq+x4k2dk3dRYwxEMAxw
-	 NLyg/k0EKr0RjCta2Zdn5MzY4tTVNqz7Rd5vaFMOL3Nnn+Z49bW8s+u4+beGcc6kDOg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797088089;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
-	b=S1qzyBebY1awwoCy1OZEoiXR4MIWGMGeRBjMgIPM1z+YRq7cKArSpYxRvVPfmqZwbFDs
-	 nODD92epVGjQvE5QXy6eRHIEdYfXyVmyslILpcKWBwwA4cHfEdyNs4n4Mki8jntR8gTEP
-	 COI0bqfMh8QDSN0p5vs3AsEXNVQVAw6VVRIVQoFqJxkTEM5Suzss4VxgeoGNPqKut2w5u
-	 qDZobkjLyCdxtuApiYGeV9AWRqkdNH/dIqJMqfQAJ+BJZlBhz3JwHfVmuUF/zPPb4tBN3
-	 Ty5At7taveyTm7hf23iHfCSczTZvyQLH5P079PcfX6+jeNvcKYiq3juFCJTGi/3D09Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CC0911F01562;
-	Sat, 12 Dec 2026 15:08:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leW4FJxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88951F00936;
+	Sat, 12 Dec 2026 15:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797088089;
-	bh=Xfqwa2S9h0PYpsEJ+q3pXBZvLsa0z8CVpGtXvAGytTE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=c8Qb3AHtlWvK5ScotAE7DVnh5ijiLgoV2wehIRGyzgMPtr5Z/224P5oc/0Mtr8JMI
-	 WDWTKYmgP7wLQzxznTY5YjhSmNoM919HZ6VT+8BiDfOYYy+uvLgvdpBWo/l/agY/gd
-	 9XNrX4eaHkdLGRfT+dv03Ih2fvOMvu4SIXudhK/4oO1E9sA1eB1fdyV28s0r+EypCA
-	 q3pAi0dCj5JDB5m1PxdpKCZYbnUssAQxzEdQPzykByhW8N3eYHIYXWevhKE/z+BHKo
-	 whx32zyMg9bD61Mq/XnQRY/5/m+cZV7alcpvJiGM2XKTCD6oxUB2MKYXw6DbV/0yrg
-	 IxO/6MHr9pl6A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2BAF752F31;
-	Sat, 12 Dec 2026 15:08:08 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 23:08:06 +0800
-Subject: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for root
- wb
+	s=k20260515; t=1797090934;
+	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=leW4FJxAlqfbJqzD9xuABBYbuDQEcHOFdvfnfai4e4N6soaOONyGuFkEhQi+KJubH
+	 QZzNa5idXEspjtu1/xnE8/XJyACL8GcAQqKUmSpNKCnX9psNR7cItgfHFog8SL+Rqq
+	 ltfvVBJrMaxzrrcpiBqG1ptExLMztVEp5BBOH59YE+MrgC8iFZkLlgoEKZwwlC1xuO
+	 zvmhbEH+BjDF55wKEzWW0k8YEAZtapo5/46zVSQeXCViWgzKngtvbM14J5cAptEheN
+	 RDFH8ol/Eft4IL6K9zzrL8deB6Wjw5lLAFjgZE1S9TETVFaZPsQzNFpniZljLs4I3T
+	 SLXlwSfymf2bQ==
+Message-ID: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+Date: Sat, 12 Dec 2026 16:55:20 +0100
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -83,167 +51,104 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywrCMBBG4Vcps3agE2/gq4iLJv2jo5CUSbRC6
- bsbdfktzlmowBSFTt1ChpcWzalBNh2F25CuYB2byfXuIE4cz6YVfggPnjSxH5Ut58qzZ9lBcIz
- Yx21PrZ8MUd+/9/nyd3n6O0L9DmldP5jl+XV9AAAA
-X-Change-ID: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
-To: Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
- Tejun Heo <tj@kernel.org>
-Cc: Baokun Li <libaokun@linux.alibaba.com>, 
- Liz Fong-Jones <lizf@honeycomb.io>, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797088087; l=5362;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=65BjsXJhvbMPg8YUGA7vZLBktOydTETNz66t48b+aIM=;
- b=YVCrVmTtIeaOk0yKq8n1pmnYBdsNfv0YmJM88d7UOh07j0UXl2DDQnRCtkhBmoVTyKeWGtLv/
- 7x+K4/MoaxKD5HQnGozb+fO31Nyb492kmJrSN1IlRytUxNRGWBepfVI
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org,
+ akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org,
+ kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de,
+ hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev,
+ shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
+ minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+>> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+>>>
+>>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+>>> will now use one.
+>>>
+>>>                                pte dirty   folio dirty   folio dirty
+>>>                                                           + patch 5
+>>>     64K                              922           683           490
+>>>     1M                              2902          6493          4089
+>>>     16M                            38996        102127         62346
+>>>     64K, 3 other threads           10303          1377          1003
+>>>     1M,  3 other threads           12191         11341          7440
+>>>     16M, 3 other threads           65322        139170         87777
+>>>
+>>>
+>>>
+>>> The pte is cheaper for a large buffer in a single threaded task, but it
+>>> costs a TLB flush on the next MADV_FREE. 
+>>
+>> You'd assume that if you unfree that you actually want to use it and write to it? :)
+> 
+> I guess if you want to use it instead of make better numbers for ASCII
+> tables.. ;)
 
-Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
-switches at umount") replaced flush_workqueue(isw_wq) in
-cgroup_writeback_umount() with a per-sb counter drained via
-cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
-cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
-inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
+;)
 
-For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
-new_wb via wb_get(new_wb), which pins new_wb->bdi until
-cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
-wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
-(while wb_put() still dereferences wb->bdi).  Once
-cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
-unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
-kfree(bdi) before process_inode_switch_wbs() and
-inode_switch_wbs_work_fn() finish accessing &bdi->wb:
+-- 
+Cheers,
 
-  BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
-  Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
-  Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
-  Call trace:
-   __asan_load8
-   inode_switch_wbs_work_fn
-   process_one_work
-  Freed by task 93:
-   kfree
-   release_bdi
-   bdi_put
-   generic_shutdown_super
-   kill_anon_super
-   btrfs_kill_super
-
-In inode_switch_wbs_work_fn(), when new_wb is &bdi->wb and list is
-non-empty (at which point every queued isw still holds
-cgroup_writeback_pin(sb) and pinned inodes referencing a non-root
-old_wb, keeping bdi alive), pin bdi directly with bdi_get() instead of
-wb_get(), and drop it with bdi_put() after processing all items.
-
-Fixes: 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb switches at umount")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
-
-Notes for vfs-7.5.writeback merge:
-- This patch is based on vfs.fixes (0ca54c94c5b1) so it applies cleanly
-  to v7.4 and stable backports (v7.2+).  When merging with commit
-  55b4a5cc4655 ("writeback: switch a replaced cgwb's inodes to its
-  successor") in vfs-7.5.writeback, cgwb_kick_replaced(new_wb) belongs
-  in the non-root `else` branch alongside wb_put(new_wb), as &bdi->wb
-  leaves wb->refcnt and wb->replaced_work uninitialized.
-
-Testing:
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_CGROUP_WRITEBACK=y, and
-  CONFIG_BTRFS_FS=y (plus W=1 builds of fs/fs-writeback.o with
-  CONFIG_CGROUP_WRITEBACK=y and =n) and booted under QEMU (4 vCPUs).
-- Unpatched (vfs/vfs.git vfs.fixes 0ca54c94c5b1): writing and syncing
-  files on a btrfs loop mount inside non-root cgroups and then
-  offlining those cgroups caused cleanup_offline_cgwb() to queue
-  attached inodes back to the root wb while racing umount(); widening
-  the post-unpin window before wb_put(new_wb) in
-  process_inode_switch_wbs() with a temporary debug delay reproduced
-  the KASAN slab-use-after-free in inode_switch_wbs_work_fn() after
-  release_bdi() freed bdi.
-- Patched: 20/20 iterations with the same temporary delay and 20/20
-  iterations on the clean patched kernel passed with zero KASAN or
-  lockdep warnings (tainted=0), along with a remount data-integrity
-  check.
-- Scope note: runtime testing was performed on arm64 QEMU only; x86_64
-  runtime testing and xfstests were not run.
----
- fs/fs-writeback.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
-
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 15260cf2a29b..af2e2bf3e0d3 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -593,7 +593,9 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
- 	struct bdi_writeback *new_wb = container_of(work, struct bdi_writeback,
- 						    switch_work);
- 	struct inode_switch_wbs_context *isw, *next_isw;
-+	struct backing_dev_info *bdi;
- 	struct llist_node *list;
-+	bool is_root;
- 
- 	list = llist_del_all(&new_wb->switch_wbs_ctxs);
- 	/*
-@@ -603,11 +605,18 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
- 	if (WARN_ON_ONCE(!list))
- 		return;
- 
-+	bdi = new_wb->bdi;
-+	is_root = (new_wb == &bdi->wb);
-+
- 	/*
- 	 * Grab our reference to wb so that it cannot get freed under us
--	 * after we process all the isw items.
-+	 * after we process all the isw items.  For the root wb, wb_get()
-+	 * is a no-op, so pin its parent bdi directly instead.
- 	 */
--	wb_get(new_wb);
-+	if (is_root)
-+		bdi_get(bdi);
-+	else
-+		wb_get(new_wb);
- 	/*
- 	 * In addition to synchronizing among switchers, I_WB_SWITCH
- 	 * tells the RCU protected stat update paths to grab the i_page
-@@ -619,7 +628,11 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
- 
- 	llist_for_each_entry_safe(isw, next_isw, list, list)
- 		process_inode_switch_wbs(new_wb, isw);
--	wb_put(new_wb);
-+
-+	if (is_root)
-+		bdi_put(bdi);
-+	else
-+		wb_put(new_wb);
- }
- 
- static bool inode_prepare_wbs_switch(struct inode *inode,
-
----
-base-commit: 0ca54c94c5b1c4280fe344ac848faec1e425f095
-change-id: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
-
+David
