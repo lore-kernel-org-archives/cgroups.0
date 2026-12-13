@@ -1,72 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797121307;
-	b=jXyBmwPeRq9a7nophVlECmIywqE8xnF7Sh4P0R52lool9eqWdi0wIXXWyVRBfGoUsljD
-	 ZsW+syiZ7GIHdqEDq5pfDp578zyQ6bRnav0ukDqXZ1cubpOPjEds7VgsWA488PxBAgD57
-	 YgH4PlBOBsu2jQDTQPlvIoMBRCd8wRBCOq58h7fcHcgG84IYxUjRI+xIn3MG+GgFQujPy
-	 lleBSUGpvP72uPZCDLqA/Yc7wEGI0DA/9BpSenj76oswEOGuPCaIzgZv8Jj3Os1pjt9Bk
-	 ZLlSOhnYMqrvJf4zOkdBnQZLaFhAnpuW7GZYBVva5fvF/CU4txKoBhT5QdupPOFfohA==
+	t=1797143358;
+	b=Hwxt17KPlXqQ+Sg9BdUG5FiArnVGVufflHAS/l46YzQPdsWx1NEVmHtQ6Bo6MdQBpJvT
+	 cUqV1KrCDq7MMgOHMHmCC3Ok6nLundIMurnJ2c99LojIZjulo5qsZaT0sA6ZcyQSQFea0
+	 feqjEyk5LO7uqBTv7eCpL/dWobNurAUVPUUrAyYpzGhPo4Bv0b7FUVKln9sGJcF5EgkuH
+	 A7XFkyHvyrF7k/S+o2ROqqp1Ef8j1NuqrUBNJZBVX+bxlrpsWpA328Pwt7dSkifK++BAc
+	 Gn5drPDvM8l9gXWGuVykjGuozO6WzhY6s0PPIQ4OaEEXXj5F0wpsQ1H2el3xqk7dqFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121307;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
-	b=gMeiXxeQ2dPo5bwqjPQ834TfsBWkveBuNP2NhLbkweNJyY5LdTq0rssBLIMvZ4hmncAJ
-	 CKxZ0qotQXtDKnR6lSDYoVJSiljZAiT0CJ4cGwb2AMnOkVFZmLrdnfTdmavoykxdaXD4/
-	 7ggAFseDIc6v/SgdNllx7HlcM6SK0X8qxCVs02RP0PGeIzxErGuRbay2wNLg0p8bzH6wF
-	 ResZxBGZLxjCUBSBEJvkfd8DcqJh6zxfFIswz0e8YDUi0EC2v/qUpO8JUF/G0N3jKdwdN
-	 2irmuONCLQ1CSh+g1Z+TOuwEH+LqmyV7+lY7Pe8JacNg+yNbwl/jbEcOkk4Za97sRLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143358;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Pei9YJJK7UvTlQ8h+7yY5iG2BThg0xMOU7srLvwec5M=;
+	b=RziQkSkH9tZ/OvmsTGtY21iFZ+P5/2/yoe2qCS/xZkCECg966/g/Ku/8thxwEsna/A8H
+	 KY6cmigcr4BDO5odL6eGT+QR25OTmu+//k+Gs/MXzbcBvYaGHPZJw3QhymUTcUcrzqipB
+	 Hd5hW8R4MMrGAC5C2TU8oM/Nm2W1PmbXGpf35P6YuXjsRjMVzg+W+EPAHRlMZCkmXc9jv
+	 LV9yMbepZ3clRH++zwjC7vakfvjZB+1Vq35gSTZDVS6Msigz4X8WUsTRvoRVyPF0VHVnY
+	 GWiDe+7noLWkqzjsrLJzaq7+BfwXFnSzUFmGAyNzVUQMOyep0H5ncyf71QBv7YnF1xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8aGqP4h;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C224606A330;
-	Sun, 13 Dec 2026 00:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0E8606A327
+	for <cgroups@vger.kernel.org>; Sun, 13 Dec 2026 06:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0E8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146171F01562;
-	Sun, 13 Dec 2026 00:21:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121306;
-	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
-	h=From:To:Cc:Subject:Date;
-	b=VlalPJ2jTnvFtV0nKibWQZQ8m/gl8bOemlcZAqZyEiNHzjCsQr/hptt9Sx8LRrVOf
-	 guzKkdU2YSOJZFl/9CMPFs8V0d+Ryvxy8VEoVQPD/PgqIP17ceCGyhPXZFhIxfm9EG
-	 AUfdVdV0G90/Bvh0ONNKagYJdWj8kbdQVNamutYaVYl3HWEzlQxsczLpxhgWKNPePq
-	 ZsTeWMAiRSXrXgrkjGYxGB+3HVNLJePTdvjOUTw8kAulXpBNlTX01RHaDfM0pWAHlO
-	 p03wmhjRfz/oTgcQQVe6Le3mOfATopklYmhpOUpGthYs/ue5ndjWbnxSsx75Kf80fg
-	 F/70rSWD0S0mQ==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: akpm@linux-foundation.org,
-	kasong@tencent.com,
-	david@kernel.org,
-	hannes@cmpxchg.org,
-	roman.gushchin@linux.dev
-Cc: mason@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	muchun.song@linux.dev,
-	harry@kernel.org,
-	linux-mm@kvack.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8aGqP4h
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b50fdbb269so517888a91.1
+        for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 22:29:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797143357; x=1797748157; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Pei9YJJK7UvTlQ8h+7yY5iG2BThg0xMOU7srLvwec5M=;
+        b=L8aGqP4hFAFLA+jKiRKRrGo5JVZ08P4lWxI0vYlmOAbZWWsHWqaFMMNYuFaKUFMWPS
+         q3RwYNt6rSZxQE7UPDz2zeXT1lHfPADwTd0T+3FaHIZJaXzRfN3GV6f50q70Txqf9ggl
+         Z3S5SA1sUoS55ePT23eHmgkq2O0O6SWnrZB0kFcSpzPkNso9Nx8v91pSxaJA4LNNojQG
+         q1lS2nUk5MZalD2OeTGRMp6ecw13NGRD4rmNrLA2rsg/pJqc28Ze9iwN20eA1dAN8SF+
+         B/xD5i9einJ+XukTXtUuP/q5IEAEp4X7JftKHq3JE2pI7VA6IG46GiWjrL23aHrKsFVM
+         qEvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797143357; x=1797748157;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pei9YJJK7UvTlQ8h+7yY5iG2BThg0xMOU7srLvwec5M=;
+        b=v6ivdxYlxJ/Upqmrz5YVF0QbU+z8MqkRFHxmsKgCTZ6Xn2Qwwxip2foH0YOPEhP6q3
+         ZYqCBq+EjHH6ayKEOLE5pnneilu8H5/sMeVOfbI1YAV1Q38Q4Y9EHua6nOxgpxJHesmF
+         tY0X1fEsXUx59+eC2j27aPyaFQfd6+pydOzA7XKI9avVudNrA+FkXp+wYpZ3lqxG5U3x
+         pLywIV0sRnir5LEF0WptiDSSO4vwwEEkM7nHH20zyfeWBmfXYJB6yFYW3bbaqfaqfF0w
+         TIMUOpWsfYdkPumYzzSdiEc2FZIvDL9+ZTzDbUzDYSTHfsABU5lDnI5rCBkAT/FbFqiV
+         ajfg==
+X-Forwarded-Encrypted: i=1; AL+hErGb3GUzxyGW1fQcBrfAjJq5WvJym4OXp2TXhQNK2hTdahAk04RU2rbqN7QKQ6MOjEEGlMdeFSba@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkLo6g60r4X9eNW5GP2+RZdZVhHp7tSM5MnAKsi0/OIAbu2eVP
+	qmIiouzFw0eZQ+V+N03bmn2N5WKtksiFhAglc8Roa1qzbf8Dw9/Vd1RX
+X-Gm-Gg: AZFdTZel0zDampfuiRe4kkuhwMuGvnZZNospXpyJ1CfqM+2PfJ6shk9RUfCN+gfdfDy
+	48sf+TzYf1sGd0+9mfGEZe/dfF0eLRcrxrokJHZQI74icUNjShdpbf7IQafEsI+JXSRHUTNZPzE
+	CV8HW+HcUPlNHM/Wu6Jou5ePrubSoxRKTk1Tr9tRRGnISX4yZqzTi8Q5bD/tENqfp82zhfz8zzP
+	A4vtz7F9jY7Xo5p36a3hX2LkFvfDHLbN0ckFRyhdxk0QbEGHa4JB8SdCxzRwgRUd0zkRxPI9+DR
+	Q1DVZoyRemyXj6wLojFXuD9dlff5jxk4I8Lnzy27r9rYlpX4WCareB9niTbeCPtQ2ER09mWtVoB
+	HozuMHDfhFV4dfybKl3+aHElHUZ1gS5h07OgD6bSxkVfkVQojjqAt3L/+ARMU/ohG7XCj/KaODc
+	DVHrApj50WuOsXVpTuVg+GD8ynQJPK+Td+3/MYwjeUHYAu8hYdeX3Qq88dMa1/wjIF/5CSYWphA
+	cWlF+PtVFq+eydJ8hExCz6ePNhXcY6BTUgTTqRX27ZexUFbj+9iZPSgoosLFyYQxmSxQF6R5RMU
+	oysh4Un8WrUa2buQfT9KwclEeIPrOIsyyfYEDshVmfk=
+X-Received: by 2002:a17:90b:1e41:b0:3b8:5f5b:4cf6 with SMTP id 98e67ed59e1d1-3b8e0638508mr2276486a91.19.1797143357429;
+        Sat, 12 Dec 2026 22:29:17 -0800 (PST)
+Received: from mac ([117.185.177.57])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm10741531a91.12.2026.12.12.22.29.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 22:29:16 -0800 (PST)
+From: mahuixin <enjoyyourlife615@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
 	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Barry Song <baohua@kernel.org>
-Subject: [PATCH] mm/mglru: reparent without aging the parent memcg
-Date: Sun, 13 Dec 2026 08:21:33 +0800
-Message-Id: <20261213002133.71858-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/cgroup: Rebuild cgroup_util.o when its header changes
+Date: Sun, 13 Dec 2026 14:28:59 +0800
+Message-ID: <20261213062859.11815-1-enjoyyourlife615@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -78,231 +100,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+The shared cgroup_util.o rule tracks clone3_selftests.h but omits
+cgroup_util.h, which cgroup_util.c includes directly. Editing that
+header leaves the cgroup and sched_ext selftests using an old object
+after an incremental build.
 
-With MGLRU, steady reclaim from a parent memcg can livelock the
-offlining of a child and stall other cgroup operations behind
-cgroup_mutex.
+Add cgroup_util.h to the rule's regular prerequisites. After a header
+edit, verify that the cgroup build recompiles cgroup_util.o and relinks
+test_cpu, and that sched_ext recompiles the shared object. Verify that
+a subsequent build with no edits does no work and that the KVM
+shared-object target continues to rebuild when the header changes.
 
-Reparenting splices each list of the child onto the same gen of the
-parent, so the parent needs MAX_NR_GENS generations.
-memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
-it takes the lru_locks, and starts over if the parent has fewer
-generations once they are held. Nothing bounds that, and the aging
-itself lets evict_folios() drop empty old generations again:
+OpenAI Codex identified the missing dependency, drafted the fix and
+changelog, and ran the build comparisons in an arm64 Linux container.
 
-    memcg_reparent_objcgs()             evict_folios()
-    =======================             ==============
-    retry:
-    max_lru_gen_memcg(parent)
-      nr_gens == MAX_NR_GENS
-                                        lruvec_lock_irq(parent)
-                                        try_to_inc_min_seq()
-                                          nr_gens < MAX_NR_GENS
-                                        lruvec_unlock_irq(parent)
-    reparent_locks()
-    recheck_lru_gen_max_memcg(parent)
-      fails
-    reparent_unlocks()
-    goto retry
-
-With commit 9436a736a148 ("mm: mglru: splice all generations when
-reparenting a memcg"), all generations are spliced regardless of
-min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
-for all generations [1].
-
-There is therefore no need to force the parent to have MAX_NR_GENS
-generations before reparenting.
-
-Although some reparented folios may initially reside outside the
-parent's [min_seq, max_seq] range, they are still accounted for as
-evictable pages and will become eligible for reclaim as subsequent
-aging advances max_seq.
-
-Remove the forced aging and the associated retry loop.
-
-With the help of ChatGPT, Barry developed a stress test [2] that
-creates a three-level memcg hierarchy (a -> b -> c). Each memcg
-is populated with both anonymous and file-backed folios and is
-subject to a memory limit.
-
-~/reparent # ./reparent 10000
-MGLRU memcg reparent stress test
-Root: /sys/fs/cgroup/mglru-reparent-76
-Loops: 10000
-Anon per worker: 8 MB
-File per worker: 8 MB
-Memory limit per memcg: 10 MB
-
-Iteration 1:
-  a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
-  b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
-  c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
-  Reparenting c -> b ...
-  Reparenting b -> a ...
-  c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
-  pgscan_anon:  7059
-  pgscan_file:  8431
-  pgsteal_anon: 6052
-  pgsteal_file: 4475
-  Max latency: 13.608 / 4.758 / 4.564 ms
-...
-
-The test repeatedly exercises multi-level memcg reparenting under
-concurrent reclaim. No issues have been observed after running
-many iterations.
-
-[1] https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/
-[2] https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c
-
-Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Fixes: 2c754a84ff16 ("cgroup: selftests: Move cgroup_util into its own library")
+Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
 ---
-The patch was originally proposed by Chris and passed on to Kairui
-and Barry by David. Barry then reworked the patch based on recent
-MGLRU changes in mm-new:
-- Drop the requirement for the parent to have MAX_NR_GENS generations
-  instead of moving min_seq backwards as in Chris's original patch.
-- Update the commit message accordingly.
-- Develop a stress test with the help of ChatGPT to exercise
-  repeated multi-level memcg reparenting under concurrent reclaim.
-  The test creates a three-level memcg hierarchy (a -> b -> c),
-  with both anonymous and file-backed folios in each memcg and
-  memory limits imposed at all three levels.
+ tools/testing/selftests/cgroup/lib/libcgroup.mk | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- include/linux/mmzone.h | 11 --------
- mm/memcontrol.c        |  9 ------
- mm/vmscan.c            | 62 ------------------------------------------
- 3 files changed, 82 deletions(-)
+diff --git a/tools/testing/selftests/cgroup/lib/libcgroup.mk b/tools/testing/selftests/cgroup/lib/libcgroup.mk
+index bcf6fe251..34a9619a6 100644
+--- a/tools/testing/selftests/cgroup/lib/libcgroup.mk
++++ b/tools/testing/selftests/cgroup/lib/libcgroup.mk
+@@ -8,7 +8,8 @@ LIBCGROUP_O_DIRS := $(shell dirname $(LIBCGROUP_O) | uniq)
+ 
+ CFLAGS += -I$(CGROUP_DIR)/lib/include
+ 
+-EXTRA_HDRS := $(selfdir)/clone3/clone3_selftests.h
++EXTRA_HDRS := $(selfdir)/clone3/clone3_selftests.h \
++	      $(CGROUP_DIR)/lib/include/cgroup_util.h
+ 
+ $(LIBCGROUP_O_DIRS):
+ 	mkdir -p $@
 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 3ce98bb398da..e78a95096e1d 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -733,8 +733,6 @@ void lru_gen_init_memcg(struct mem_cgroup *memcg);
- void lru_gen_exit_memcg(struct mem_cgroup *memcg);
- void lru_gen_online_memcg(struct mem_cgroup *memcg);
- void lru_gen_release_memcg(struct mem_cgroup *memcg);
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
- 
- #else /* !CONFIG_LRU_GEN */
-@@ -769,15 +767,6 @@ static inline void lru_gen_release_memcg(struct mem_cgroup *memcg)
- {
- }
- 
--static inline void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--}
--
--static inline bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	return true;
--}
--
- static inline
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
- {
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 3db9a0084198..1b740f7c7b89 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
- 	int nid;
- 
- 	for_each_node(nid) {
--retry:
--		if (lru_gen_enabled())
--			max_lru_gen_memcg(parent, nid);
--
- 		reparent_locks(memcg, parent, nid);
- 
- 		if (lru_gen_enabled()) {
--			if (!recheck_lru_gen_max_memcg(parent, nid)) {
--				reparent_unlocks(memcg, parent, nid);
--				cond_resched();
--				goto retry;
--			}
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 73ec56bdc4eb..41777583a353 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4862,68 +4862,6 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg)
- 	}
- }
- 
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		if (get_nr_gens(lruvec, type) != MAX_NR_GENS)
--			return false;
--	}
--
--	return true;
--}
--
--static void try_to_inc_max_seq_nowalk(struct mem_cgroup *memcg,
--				      struct lruvec *lruvec)
--{
--	struct lru_gen_mm_list *mm_list = get_mm_list(memcg);
--	struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
--	int swappiness = mem_cgroup_swappiness(memcg);
--	DEFINE_MAX_SEQ(lruvec);
--	bool success = false;
--
--	/*
--	 * We are not iterating the mm_list here, updating mm_state->seq is just
--	 * to make mm walkers work properly.
--	 */
--	if (mm_state) {
--		spin_lock(&mm_list->lock);
--		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
--		if (max_seq > mm_state->seq) {
--			mm_state->head = NULL;
--			mm_state->tail = NULL;
--			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
--			success = true;
--		}
--		spin_unlock(&mm_list->lock);
--	} else {
--		success = true;
--	}
--
--	if (success)
--		inc_max_seq(lruvec, max_seq, swappiness);
--}
--
--/*
-- * We need to ensure that the folios of child memcg can be reparented to the
-- * same gen of the parent memcg, so the gens of the parent memcg needed be
-- * incremented to the MAX_NR_GENS before reparenting.
-- */
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
--			try_to_inc_max_seq_nowalk(memcg, lruvec);
--			cond_resched();
--		}
--	}
--}
--
- /*
-  * Compared to traditional LRU, MGLRU faces the following challenges:
-  *
+base-commit: bdf68bbd018fd8d9ca507a412ab0a20508eace9a
 -- 
-2.39.3 (Apple Git-146)
+2.50.1 (Apple Git-155)
 
