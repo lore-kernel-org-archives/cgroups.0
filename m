@@ -1,50 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.105.120.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111738;
-	b=xrzsgECz6Usy3iApJ1AcNNSkdXaAlZX9ybXHe/7rqliGm8KhiVLjuc2kR0Eh2XlqnAQv
-	 3qvEMW4h/WxS6hBYO3n56pUkHtSF3BDpPlx+QEteM16h5DbcGztAYdr3yPbJcpaQSsU84
-	 AVOc1eyhPWA4wNftUlTjHrEFb76L020AffYNoktEf/3W6ObkGKRVOCMN927MZfXhHWVmD
-	 RfrPUNhrlud9Xn0TKmWmhGVzOGcFXQ+ITwn3QyxyZxlRN+gVUIDaH9sl8EbV63gZWooPj
-	 EtHEuLpZKTMfi3WOvgQpziabXL/zd5YgeQ94mWnghA2nBzNwWaFaabsyYOPl8M1RxaA==
+	t=1797121307;
+	b=jXyBmwPeRq9a7nophVlECmIywqE8xnF7Sh4P0R52lool9eqWdi0wIXXWyVRBfGoUsljD
+	 ZsW+syiZ7GIHdqEDq5pfDp578zyQ6bRnav0ukDqXZ1cubpOPjEds7VgsWA488PxBAgD57
+	 YgH4PlBOBsu2jQDTQPlvIoMBRCd8wRBCOq58h7fcHcgG84IYxUjRI+xIn3MG+GgFQujPy
+	 lleBSUGpvP72uPZCDLqA/Yc7wEGI0DA/9BpSenj76oswEOGuPCaIzgZv8Jj3Os1pjt9Bk
+	 ZLlSOhnYMqrvJf4zOkdBnQZLaFhAnpuW7GZYBVva5fvF/CU4txKoBhT5QdupPOFfohA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111738;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ylInQMgRxLqJzOblEcObO0Q7dv1ZBqWsiov36/+3wFY=;
-	b=LmJRcDMYloejbr10+2kCRjwW1qj19iQvnK+e2+hLnQYPqmMkUxL1inWadqEKeBj2vVW4
-	 filxXN7V8YHXRi4OT7xMfLDMMiUOMZoeQQkc9D8SoLexQ99q5Znj9p35hI1QjjrrtwxYO
-	 4Jj8++0+fzMWrRd9s5l4lB0GMbq5AOR4jyUCiHRrlikBD2qqShrJcEAArAPe2oPwLOB9y
-	 NhfxqAM3G6K+TAdmGSL1gBmIl8UgrtDbmO65dZspe4dAhSgQkEiQatAcnoRtqCHiD3VEs
-	 F9pFfqayLah4sx9wFJvjUr/FkIlIRU7YQjfwqVttY05DNYjrPcsop4edjfFQbPUjyOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121307;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
+	b=gMeiXxeQ2dPo5bwqjPQ834TfsBWkveBuNP2NhLbkweNJyY5LdTq0rssBLIMvZ4hmncAJ
+	 CKxZ0qotQXtDKnR6lSDYoVJSiljZAiT0CJ4cGwb2AMnOkVFZmLrdnfTdmavoykxdaXD4/
+	 7ggAFseDIc6v/SgdNllx7HlcM6SK0X8qxCVs02RP0PGeIzxErGuRbay2wNLg0p8bzH6wF
+	 ResZxBGZLxjCUBSBEJvkfd8DcqJh6zxfFIswz0e8YDUi0EC2v/qUpO8JUF/G0N3jKdwdN
+	 2irmuONCLQ1CSh+g1Z+TOuwEH+LqmyV7+lY7Pe8JacNg+yNbwl/jbEcOkk4Za97sRLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lankhorst.se;
-	spf=pass smtp.mailfrom=lankhorst.se;
-	dkim=pass header.d=lankhorst.se header.i=@lankhorst.se header.a=rsa-sha256 header.s=default header.b=eaEAriYT;
-	arc=none smtp.remote-ip=141.105.120.124
-Received: from lankhorst.se (unknown [141.105.120.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74FF606A31A
-	for <cgroups@vger.kernel.org>; Sat, 12 Dec 2026 21:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74FF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lankhorst.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lankhorst.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C224606A330;
+	Sun, 13 Dec 2026 00:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lankhorst.se header.i=@lankhorst.se header.a=rsa-sha256 header.s=default header.b=eaEAriYT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lankhorst.se;
-	s=default; t=1797111727;
-	bh=TUAXgof1csBG1uuV2LfeoTTUgRns+4RYcdUVP9ItirI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=eaEAriYTDtnGIbFsZFMkNxxViNauYb4uVU4fY7wE13PfpjItPDRGQ6JZA5MjR2pyu
-	 fwcZx6VYjH5CYariiAnj7oUWorgT8X6FS0GSpD5TMvz3FbB3eJyiZvYNFVfNJHbDG7
-	 ikou05/fFXgnk6X+36jFhqwwuyC/O/ElxZjzTfDvatcNZsadJlb9Bt99IB4MW4pnsg
-	 ZJs0U2RY7E0HyjgqExD7YO+j4bsLBShNl21OJsC6uE5pmF5SSu29yqA1+pfH+SrG7y
-	 zzoSNOlSiwyIMXnQdzFDbFk8Lnt0G1AXmyz6/HSV+NCjUqiCB1KrXreGySJHJz9xF9
-	 6uTWjOvi7Wv8g==
-Message-ID: <1c4fa20d-183d-47d8-bb0d-3448ad800356@lankhorst.se>
-Date: Sat, 12 Dec 2026 22:43:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146171F01562;
+	Sun, 13 Dec 2026 00:21:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797121306;
+	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
+	h=From:To:Cc:Subject:Date;
+	b=VlalPJ2jTnvFtV0nKibWQZQ8m/gl8bOemlcZAqZyEiNHzjCsQr/hptt9Sx8LRrVOf
+	 guzKkdU2YSOJZFl/9CMPFs8V0d+Ryvxy8VEoVQPD/PgqIP17ceCGyhPXZFhIxfm9EG
+	 AUfdVdV0G90/Bvh0ONNKagYJdWj8kbdQVNamutYaVYl3HWEzlQxsczLpxhgWKNPePq
+	 ZsTeWMAiRSXrXgrkjGYxGB+3HVNLJePTdvjOUTw8kAulXpBNlTX01RHaDfM0pWAHlO
+	 p03wmhjRfz/oTgcQQVe6Le3mOfATopklYmhpOUpGthYs/ue5ndjWbnxSsx75Kf80fg
+	 F/70rSWD0S0mQ==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: akpm@linux-foundation.org,
+	kasong@tencent.com,
+	david@kernel.org,
+	hannes@cmpxchg.org,
+	roman.gushchin@linux.dev
+Cc: mason@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	axelrasmussen@google.com,
+	yuanchu@google.com,
+	weixugc@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	muchun.song@linux.dev,
+	harry@kernel.org,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Barry Song <baohua@kernel.org>
+Subject: [PATCH] mm/mglru: reparent without aging the parent memcg
+Date: Sun, 13 Dec 2026 08:21:33 +0800
+Message-Id: <20261213002133.71858-1-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,80 +76,233 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] cgroup/dmem: which cgroup should a buffer moved back by
- another task be charged to?
-To: Brian Witte <brianwitte@mailfence.com>
-Cc: Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org,
- cgroups@vger.kernel.org
-References: <20261209034500.665907-1-brianwitte@mailfence.com>
- <e7e61306-f83a-40d2-9e5b-fbb66d8c6748@lankhorst.se>
- <20261209212725.81184-1-brianwitte@mailfence.com>
- <3a3d3125-cbab-4010-9dd9-766138c0e14e@lankhorst.se>
- <20261210220434.10197-1-brianwitte@mailfence.com>
-Content-Language: en-US
-From: Maarten Lankhorst <dev@lankhorst.se>
-In-Reply-To: <20261210220434.10197-1-brianwitte@mailfence.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey,
+From: Chris Mason <mason@kernel.org>
 
-On 12/10/26 23:04, Brian Witte wrote:
-> Hi Maarten,
-> 
-> On 12/10/26 11:38, Maarten Lankhorst wrote:
->> Scanout in VRAM is usually a hard requirement on discrete.
-> 
-> Understood, no GTT fallback then.
-> 
->> I'm not sure whether a separate switch is required [...] it could be
->> having a default behavior or an explicit max is enough.
-> 
-> Agreed on the split; an explicit max is enough: implicit pins counted,
-> not limited, until someone sets one. With creator charging the pin
-> counts against the pool that holds the charge (bo->resource->css), so
-> a client buffer pinned by the compositor counts against the client,
-> as in your 2025 xe patch [1].
-> 
-> The scanout failure I reported isn't about pin counting. amdgpu's
-> first scanout moves the buffer within VRAM to make it contiguous,
-> and the new copy is charged before the old one is freed. Client at
-> its limit, compositor in another cgroup, R9700, series at
-> 97101f08fa87, n = 10 each:
-> 
->   client's dmem.max               pin
->   current                         -ENOMEM
->   current + buffer size           OK
->   current, scanned out before     OK, no move
->   current, buffer evicted first   -ENOMEM
-> 
-> Proposal: a display pin may take the second copy past dmem.max until
-> the copy completes (~3 ms here), and an evicted buffer may come back
-> past the creator's max by its size, shown in dmem.current. Everything
-> else stays at the limit until max_pin exists.
-> 
-> If that matches what you had in mind, I'll post the series with this
-> as a ttm_operation_ctx flag. Or should it wait for charge_pin()?
-> If you respin the 2025 pin series, I can run it on amdgpu with the
-> same scanout test.
-> 
-> [1] https://lore.kernel.org/all/20250819114932.597600-8-dev@lankhorst.se/
-> 
-> Brian
+With MGLRU, steady reclaim from a parent memcg can livelock the
+offlining of a child and stall other cgroup operations behind
+cgroup_mutex.
 
-That series implemented the explicit pinning only and doesn´t attempt to account implicit,
-I think it can be adapted for implicit pinning as well by adding that as a separate
-case with dmemcg_charge_pin that goes over limit, and adding a separate max_pin that can be
-set to limit implicit as well.
+Reparenting splices each list of the child onto the same gen of the
+parent, so the parent needs MAX_NR_GENS generations.
+memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
+it takes the lru_locks, and starts over if the parent has fewer
+generations once they are held. Nothing bounds that, and the aging
+itself lets evict_folios() drop empty old generations again:
 
-In that case limit for explicit pinning will be = min(cgroup_min, max_pin) ?, limit for implicit pin = cgroup_max / -1ULL by default.
+    memcg_reparent_objcgs()             evict_folios()
+    =======================             ==============
+    retry:
+    max_lru_gen_memcg(parent)
+      nr_gens == MAX_NR_GENS
+                                        lruvec_lock_irq(parent)
+                                        try_to_inc_min_seq()
+                                          nr_gens < MAX_NR_GENS
+                                        lruvec_unlock_irq(parent)
+    reparent_locks()
+    recheck_lru_gen_max_memcg(parent)
+      fails
+    reparent_unlocks()
+    goto retry
 
-I'm unfortunate less available until the end of the year, but  will hopefully create a patch beginning of januari.
+With commit 9436a736a148 ("mm: mglru: splice all generations when
+reparenting a memcg"), all generations are spliced regardless of
+min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
+for all generations [1].
 
-Kind regards,
-~Maarten Lankhorst
+There is therefore no need to force the parent to have MAX_NR_GENS
+generations before reparenting.
+
+Although some reparented folios may initially reside outside the
+parent's [min_seq, max_seq] range, they are still accounted for as
+evictable pages and will become eligible for reclaim as subsequent
+aging advances max_seq.
+
+Remove the forced aging and the associated retry loop.
+
+With the help of ChatGPT, Barry developed a stress test [2] that
+creates a three-level memcg hierarchy (a -> b -> c). Each memcg
+is populated with both anonymous and file-backed folios and is
+subject to a memory limit.
+
+~/reparent # ./reparent 10000
+MGLRU memcg reparent stress test
+Root: /sys/fs/cgroup/mglru-reparent-76
+Loops: 10000
+Anon per worker: 8 MB
+File per worker: 8 MB
+Memory limit per memcg: 10 MB
+
+Iteration 1:
+  a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
+  b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
+  c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
+  Reparenting c -> b ...
+  Reparenting b -> a ...
+  c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
+  pgscan_anon:  7059
+  pgscan_file:  8431
+  pgsteal_anon: 6052
+  pgsteal_file: 4475
+  Max latency: 13.608 / 4.758 / 4.564 ms
+...
+
+The test repeatedly exercises multi-level memcg reparenting under
+concurrent reclaim. No issues have been observed after running
+many iterations.
+
+[1] https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/
+[2] https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c
+
+Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+---
+The patch was originally proposed by Chris and passed on to Kairui
+and Barry by David. Barry then reworked the patch based on recent
+MGLRU changes in mm-new:
+- Drop the requirement for the parent to have MAX_NR_GENS generations
+  instead of moving min_seq backwards as in Chris's original patch.
+- Update the commit message accordingly.
+- Develop a stress test with the help of ChatGPT to exercise
+  repeated multi-level memcg reparenting under concurrent reclaim.
+  The test creates a three-level memcg hierarchy (a -> b -> c),
+  with both anonymous and file-backed folios in each memcg and
+  memory limits imposed at all three levels.
+
+ include/linux/mmzone.h | 11 --------
+ mm/memcontrol.c        |  9 ------
+ mm/vmscan.c            | 62 ------------------------------------------
+ 3 files changed, 82 deletions(-)
+
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 3ce98bb398da..e78a95096e1d 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -733,8 +733,6 @@ void lru_gen_init_memcg(struct mem_cgroup *memcg);
+ void lru_gen_exit_memcg(struct mem_cgroup *memcg);
+ void lru_gen_online_memcg(struct mem_cgroup *memcg);
+ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+-void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+-bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+ 
+ #else /* !CONFIG_LRU_GEN */
+@@ -769,15 +767,6 @@ static inline void lru_gen_release_memcg(struct mem_cgroup *memcg)
+ {
+ }
+ 
+-static inline void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-}
+-
+-static inline bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	return true;
+-}
+-
+ static inline
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+ {
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 3db9a0084198..1b740f7c7b89 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+ 	int nid;
+ 
+ 	for_each_node(nid) {
+-retry:
+-		if (lru_gen_enabled())
+-			max_lru_gen_memcg(parent, nid);
+-
+ 		reparent_locks(memcg, parent, nid);
+ 
+ 		if (lru_gen_enabled()) {
+-			if (!recheck_lru_gen_max_memcg(parent, nid)) {
+-				reparent_unlocks(memcg, parent, nid);
+-				cond_resched();
+-				goto retry;
+-			}
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 73ec56bdc4eb..41777583a353 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4862,68 +4862,6 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg)
+ 	}
+ }
+ 
+-bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-	int type;
+-
+-	for (type = 0; type < ANON_AND_FILE; type++) {
+-		if (get_nr_gens(lruvec, type) != MAX_NR_GENS)
+-			return false;
+-	}
+-
+-	return true;
+-}
+-
+-static void try_to_inc_max_seq_nowalk(struct mem_cgroup *memcg,
+-				      struct lruvec *lruvec)
+-{
+-	struct lru_gen_mm_list *mm_list = get_mm_list(memcg);
+-	struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
+-	int swappiness = mem_cgroup_swappiness(memcg);
+-	DEFINE_MAX_SEQ(lruvec);
+-	bool success = false;
+-
+-	/*
+-	 * We are not iterating the mm_list here, updating mm_state->seq is just
+-	 * to make mm walkers work properly.
+-	 */
+-	if (mm_state) {
+-		spin_lock(&mm_list->lock);
+-		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
+-		if (max_seq > mm_state->seq) {
+-			mm_state->head = NULL;
+-			mm_state->tail = NULL;
+-			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
+-			success = true;
+-		}
+-		spin_unlock(&mm_list->lock);
+-	} else {
+-		success = true;
+-	}
+-
+-	if (success)
+-		inc_max_seq(lruvec, max_seq, swappiness);
+-}
+-
+-/*
+- * We need to ensure that the folios of child memcg can be reparented to the
+- * same gen of the parent memcg, so the gens of the parent memcg needed be
+- * incremented to the MAX_NR_GENS before reparenting.
+- */
+-void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-	int type;
+-
+-	for (type = 0; type < ANON_AND_FILE; type++) {
+-		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
+-			try_to_inc_max_seq_nowalk(memcg, lruvec);
+-			cond_resched();
+-		}
+-	}
+-}
+-
+ /*
+  * Compared to traditional LRU, MGLRU faces the following challenges:
+  *
+-- 
+2.39.3 (Apple Git-146)
+
