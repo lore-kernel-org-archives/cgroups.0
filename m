@@ -1,106 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797149510;
-	b=PCjHUgRu+LOBW+J3smuHgwalBvkVmkYqwuJKcbCK0aOjaNHXCRm4Jdv0bd1IC/ebI7kt
-	 Ry8Kwe1po8JdW2LQev6OlMYH06Egw2G4xwcFTknJ2SraGLiOwwJ5NNk1QaxJTh0UYII3q
-	 Epa/TWeGIgXTWZBrroU2kvckndhxz9rgF93E54SokJQIaJodM9UQhO3EJCf9r938zsURu
-	 mFdxbmgITtugJiQBQE7AW4ZRltau9f270SS2zZzKxkymHBDzWRIrG1sKGVlXILWTwJl8Z
-	 xRUmai2qcqtBGMCW5Tt46GjK9yX3lg+/dp3c4XJ1fJuPhjL9ZsSucWW3rgRsjFXUx2Q==
+	t=1797171362;
+	b=1MdFutdLBk15HQFuoamq0XsStBiAPd/RuOn97XroJDSrHeQsEQXETDPuLIRjH/B9p8t4
+	 +bTaLgZEY9QTu5Ab/TDoMgIgtCilBp/UVcjbxyeUg0ayyVaviCKyAjnWJm9TosRqkTvOJ
+	 WE687Ozxtr9bjt5xd96lv9Lyu5FzxnzNf25ZJ1/fTL4ZjythykmTeXQ/th7vTgzVTDclY
+	 eA0jX7P/kgfgIjeJf9lN98f1xY2Dq6WjalSpVcGADWp+lXnsX6rXV4ZB1K/QMlgsN6vqG
+	 lGhFB5cVcOi68H2KT+Mnp/IyTgyNLeqDSm5hG7FZp4Y7oAohhuULflsIgpbOXl9WHHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797149510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171362;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
-	b=IFqqovhx7XNpH36UF7l8OlwqX1d7Sic0Ybk2SxVFC0HJ4Zd0uIjun05ljRqRHCynwvVj
-	 JcTMgiHusrCG497qQCu6kF+nm8Jxv5fUM+p+cic20D6Kk97x9VA9iUfjnRN9Kca7m2w/q
-	 4oFdSDQkBi1r1BK+PYdXcNpy9aSG7ZmjFogFIDRLLx28gvGgXsmauGBU4mnpP/i1hA3gK
-	 LIallDQfqGez0Ps+05pqcBxH+eCmASJf4E45vlsFOfp/JMDyYfuMdaEzz9hvKT35CpxH5
-	 0ooWlf/KEpPSdmFifIC2ecilX9P4oEB/xJV1r1aRJdlS836OBYx6BAXGA4lA6+K9UWw==
+	bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
+	b=IcAgTcWELhjyrTugXOEOJvuQhT901pf8VbJAi6z6K/TialSiBB4q8dovJZGmiCO5uLzX
+	 +HVyMcT5JwDUKz0YM2EwuK4W3gh5T0s2Mhg8SwZ+Qcnm2LNebYBd7jZUgwokik2lABwhC
+	 HVOkRVsF3QEaaXzhvp+JxuJDLWcRUC+IcxmefRTsbpIHCSGXNsFWC1MiuXvRk4kGIG41l
+	 I5c59aHBPEZNN1q4MKdEbHCTdv5h5dDLxp7J2pijzpbijLsjB6KXI6yXcjfx8Bw+Yfc5/
+	 afEvzSeYwql+iP077Hh9le2Y7x/lW8AsFHzbTKFbfPlOjlffPklX6sqn1dZ4vmQR1EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQi8qV5L;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIrZ6372;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15408606A31D
-	for <cgroups@vger.kernel.org>; Sun, 13 Dec 2026 08:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15408606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABCF606A32C
+	for <cgroups@vger.kernel.org>; Sun, 13 Dec 2026 14:16:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ABCF606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQi8qV5L
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so783208eec.1
-        for <cgroups@vger.kernel.org>; Sun, 13 Dec 2026 00:11:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIrZ6372
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso1072493a12.3
+        for <cgroups@vger.kernel.org>; Sun, 13 Dec 2026 06:16:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797149508; x=1797754308; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
-        b=cQi8qV5LWMpqU6d9/9UVbjlKcZwRuwH8IF8mi2cKAiq4W5lo4wkZAkse3e5cKBa0FA
-         SNtb+MiBEqi90gLasPtbuMcT0MZDFEvqhW4tPn1agyDKzsdYfMcZw7kEXYyrsJgr/gke
-         nIVi2fhm3zV4roVZ7xb5VppC24zQswTZq1ODIIWUcS1QssVd0AqhRRSxkkyqDtQtNdr7
-         /eHCjYJM39B9Q+zreGWqlvx367Jqx0qoMDPCkyRnx+nSsPUew7JtfdM7rMnNcr2lGkyo
-         cJvMA3gka0FrG/KErZ2Eg86GA/Vks+EhaY8AzXiYNr7Aa7+cT/Q7yZImfgxtNXR9k3rt
-         Tx7g==
+        d=gmail.com; s=20260707; t=1797171362; x=1797776162; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
+        b=FIrZ63728aGWtr+UlrUZzlfq5xD3tEAtKUKlFM+RqIfcB9wPm3KB2pjE3qLGcUN/NQ
+         vmy7QwpR1tx+EirMwXr0XCQzygzLB7x5d500+T14jHvfmh8PdmaideLakRgHgW2AzYm5
+         MImD9RzhxZPzPBJv8qKhRKu2aToD3PVfY8BwmgSOwk5h1zqksY2ERIez5tkHk/SCFpYa
+         4+x2IEUeCNq4F/VoZAhJAd0Q2ANK4B854wbfqbT9Kq+/UHVSncHwIZ/YN3nEaKgdDX9D
+         tDWeDt+vOA6vJq86i/TJjZD5HQXJEfysZIcsFeuGfi7zShGSJchCq4kY8Vca6aLFqwId
+         ssfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797149508; x=1797754308;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
-        b=ph+Ypasn/Oq9PmVd0p7VCUpBKukXILqAxwbAewR0KYibyBFN/dG3KqoU/eQzlAwFaH
-         bsUgojSTkvQctj0n4YDNbcm1TFwyks4vmRI52p43dbxCjD6/KUrDad1YkOttQ9smxG2E
-         TBQKudIJf0S2MsEIhG+E6SipMMH4rJjJMyL8QOJqLJbpwgvt8CqiPQlxaoJ7fxf0qxlL
-         vL/sy0UaV0IdWrp/WXzhCFGElxaN18DxN6A5BX6fWm2w5TMN1mW8TfESTp9ne5UHRYgU
-         SdpchiEgEAg9K1Y2bRSMKLmCcAItZcOQF0pV7vLbrVbvSfVH1qzN8VmhXtYRMZyNIr4E
-         1XQg==
-X-Forwarded-Encrypted: i=1; AL+hErE/t9wwJTEHWfuLZ1DluMDBecxPbHmVdYIpEj5LxSu5cfrtCxPSc4ZXm4jT1xbE136XRBkJkeux@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqphsVrZuEHS8C3WLca2N6X6UMtZwAyGnQASOJlSOfPJITf/Ll
-	hEfAvdVxhKGdql2TB6q3QNUWWVURCYNb3/YLuHPDE99DHa+Z99Q/SzRP
-X-Gm-Gg: AZFdTZfzOk//Ib18DYG9zTSDMelEsggy24EfYnDUGeDYHGCT0lW5Uoc3cNHtkl0J3Hp
-	w696gtfHNfQMCSdOY89lxHMlkLRFcsnpIJxtFWy+pxWR9lIYtpV7N3hxK7VV6ynfz/TYUjzWRfp
-	DPIScXaFVc6cYj1SUvsZuq7zYt73IWikRH11eqBNkuJ48SohyGwPE1/AkuAUaKd9NHzTOqJJafb
-	D8RRERBQrw772rhfBlWKzXCPm2nm9tkFwU+9gHpdawbS5aJLalQDeWEg72TqwSqaaHWFlFiiQrT
-	uPaWcPNEDBlyjSM2dNYcAOgDobX+pG1LLpw5y/r6FMdOCpAp/W5WUslr/48EhSDMF46feD+d7bh
-	xYmu3XDcy1uTlLqRBXHhp52MwW9V/AWjwWZVY3OTTbm4xBWjIxm3Wglj6EUhgKcoUh4nwc3hOgJ
-	a1hVI5RZ2Q6RCooX1ljeGtycgolyaXKT9OxuFOyIr6kM52F/OLxr5lY4cmCATgBsMW2uRUC2myI
-	/rV+hD/kF18C8awACVZ+QhtVDoXT0xXU9vreYxdpQ518ZE6bXiFEOjEWHiJ/EVPwY/vjfMKI1Dr
-	TCLFQRm0lbMTDJcxLWgOt1FRqoFZRDf2aH85meWc
-X-Received: by 2002:a05:7300:5b89:b0:387:490c:a366 with SMTP id 5a478bee46e88-389fc9b2ffbmr3497716eec.41.1797149507836;
-        Sun, 13 Dec 2026 00:11:47 -0800 (PST)
-Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm15404393eec.22.2026.12.13.00.11.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 00:11:47 -0800 (PST)
-From: Yingjie Wang <flashhhhha@gmail.com>
-To: Eric Dumazet <edumazet@kernel.org>,
+        d=1e100.net; s=20260707; t=1797171362; x=1797776162;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
+        b=QdjGJIsKwmQbwQcReaGaVBe8Dhrao7BmBGuVpOQUZUOVRc6754yk3IatVzmVxX4cHG
+         Ve92DEUNKZVJytMY5hOvcqG/M5dmCRTDrpiJD3sSjKRli9O7DwBwlhw7Vqt5HOsIq9Ol
+         6ioPPEYY8lKqZ2heBVQTXgyHmXhMHxIuX8AYW5hm3VCbJ5MLo1ZgPegnZSXb5Czal9QV
+         B0myKFbOG/LZ5UUWTRO8JbhOXQqz97aL0on4ypFKYsgOW40poovsEw6UYEOc1rgSPLyG
+         vviXD6OM5/HOKIVz63fFNrXYz0an7yKY6E7DAQFPm3wP/K8vCKSkvjJcTvg+vNVOWmAR
+         fbtg==
+X-Forwarded-Encrypted: i=1; AL+hErHeUFdxSIx1W+hYy74VTQS72RvQxZTJLypIbYKdQms7YbPujxXPIYBmFzr37ShVyi1V00eHOxwi@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Sqmt5Qd/punnXF0aZPHBLzyD9Nhel0XWPsw/u5iFZts8KA6uG
+	bPv4DfjFfMofYw0Jz9GUH3v0WjOjWMCGOy5K5GTrWX9KPR6zuN0HFtxU
+X-Gm-Gg: AZFdTZdJGO8H7JaGeqKMnbhRLIXHrGw/4sAff62WniBELNZHuNedxXUhCcF0rkqAs8L
+	KVBnsOIk8BYfJ+tTr64JEzLHlepLXZQiPZT8SCuM4xDcrmMlErqx42zuFJseTQRY6AVcOh36QdM
+	AdxTrEuJ5NX8atqpqukezzl4DLXrfU86tGePh/VojXLLUcbP+kZBdXSL0Qzbm/E77K/33jdkXAZ
+	CwQK55ipYSkO6gsxmO5fBt6cn0cq2agHJ58KzaCeaH7DXZ+qaIXKYG9WVYTrBxgvhBKrB6ombs8
+	5QEUEdKnrzxqCnBgleRVIGBXqWZT0Q4Z34M/+hqdbDB+CU6tYU07FxcTGhAfMwmywR17/XWdPVd
+	jGPqcQUxXwGhZ2VUCHNTaDQ8AUn1ZcYkrGARok9qsgGsEzK3MB8cLVic4eXqrCKwzj2ZzUiSnCS
+	HI5kZfERjpgKqkxkDBSH2Qrba2xp1P020Yis3qKnHCoTVnzW2LTcF67RNgMDI0TtQbP/uwf1CbI
+	21bCazvWbzQ1NROX3f4eEWxRY/bnAJ8qvhScOMG1Vq0jjJA8RyHfgwLHWZqH7jPYaq6/PaigyCn
+	OASXMrORndvXIwFrW2fT66oROai4chZ5QBOobg/NtOAaTlIQ
+X-Received: by 2002:a05:6a20:c894:b0:3eb:818f:619a with SMTP id adf61e73a8af0-42341610f84mr2729481637.33.1797171361608;
+        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm1064696a12.28.2026.12.13.06.15.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: "Eric W . Biederman" <ebiederm@xmission.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Kees Cook <kees@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Florian Westphal <fw@strlen.de>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next] inet: frags: charge reassembly queues to the netns memory cgroup
-Date: Sun, 13 Dec 2026 16:11:38 +0800
-Message-ID: <20261213081138.2237272-1-flashhhhha@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH] ucount: tell a failed allocation from a reached limit
+Date: Sun, 13 Dec 2026 22:15:40 +0800
+Message-ID: <20261213141540.86693-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -110,342 +120,342 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fragments are orphaned when they are queued for reassembly, and the
-memory of the queues is not charged to any memory cgroup. It is only
-bounded by the per netns ipfrag_high_thresh sysctl, or its IPv6 and
-conntrack counterparts, which have no upper limit and are writable by
-the owner of the user namespace of the netns.
+inc_ucount() returns NULL both when the ucounts cannot be allocated and
+when a limit is reached. Its callers take NULL for the limit. So when
+memory is short, unshare(), clone() and open_tree(OPEN_TREE_CLONE) can
+fail with ENOSPC, and inotify_init() and fanotify_init() with EMFILE,
+although no limit is reached. The man pages give ENOMEM for a lack of
+memory.
 
-An unprivileged user can thus own a network namespace whose queues hold
-much more memory than its memory cgroup allows: in a test with
-memory.max=64M, incomplete IPv4 datagrams held 123 MiB of unreclaimable
-memory, while memory.current stayed below 1 MiB.
+Return ERR_PTR(-ENOMEM) or ERR_PTR(-ENOSPC) instead, and pass the error
+on. inotify_init() and fanotify_init() still turn a reached limit into
+EMFILE. They also store the ucounts in the group only once it is valid,
+because freeing the group drops whatever is stored there.
 
-Charge the memory accounted in fqdir->mem to the memory cgroup that
-struct net is charged to, i.e. the one of the task which created the
-netns. It is looked up from struct net rather than from the current
-task, because fqdir_init() also runs for all the existing netns when
-nf_defrag_ipv6 or 6lowpan registers its pernet operations. A reference
-on its obj_cgroup is kept in the fqdir, as BPF maps do for their
-elements.
+Found with the help of our verification tool and the AI coding assistant
+Claude. Claude was also used to write the patch, the tests and this text.
 
-Fragments can be queued in atomic context, so the charges use
-GFP_NOWAIT. A new queue is charged before it is allocated, and is not
-created when the charge fails. A fragment is charged right before it is
-linked, after the duplicate and overlap checks; when that charge fails,
-inet_frag_queue_insert() returns IPFRAG_NOMEM, which its callers handle
-like the other insertion errors. The memory added by
-inet_frag_reasm_prepare() is force charged, as the reassembly releases
-it right away. The limit is not strict: GFP_NOWAIT charges can be
-served from the per-cpu stock, including bytes force charged elsewhere
-in the cgroup.
-
-When a daemon creates the netns on behalf of a container, the queues
-are charged to the daemon's cgroup, as struct net already is. Nothing
-changes for init_net, for a netns created in the root cgroup, or when
-kmem accounting is disabled.
-
-Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
+Fixes: f6b2db1a3e8d ("userns: Make the count of user namespaces per user")
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 ---
-Not a regression and no crash, hence net-next and no Fixes tag.
+Tested on v7.4-rc6 in QEMU, by failing each allocation of a call in turn:
+open_tree(OPEN_TREE_CLONE), unshare() of the eight namespace types,
+inotify_init1() and fanotify_init(). For unshare(CLONE_NEWNET) these were
+the first 399 allocations. Without the patch, one allocation of every call
+gives ENOSPC, or EMFILE for inotify_init1(). With it, that allocation
+gives ENOMEM. A limit of 0 still gives ENOSPC or EMFILE.
 
-This is the first user of obj_cgroup_charge() and mem_cgroup_from_virt()
-outside of mm/, and the objcg is obtained through set_active_memcg().
-I can add a helper to memcontrol.c instead if that is preferred.
+fanotify_init() was tested for this only with the patch.
 
-Tested on net-next d5cf954cebe4 in a QEMU x86_64 guest with cgroup v2:
-- The IPv4 test above: the queues now stop when memory.current reaches
-  memory.max, and the charge goes away with the netns.
-- Duplicate fragments at memory.max: 20 duplicates sent to a queued IPv4
-  datagram keep the queue alive with no ReasmFails increase.
-- Lazy module load: loading nf_defrag_ipv6 from a non-root cgroup leaves
-  init_net queues uncharged and charges queues in a pre-existing netns
-  to that netns's cgroup, not to the loader's.
-- 8000 and 60000 byte datagrams over a 1500 MTU loopback, IPv4 and IPv6:
-  no loss in a cgroup or in the root cgroup. Same for 8000 byte ones
-  (4 x 20000 datagrams) in a cgroup kept at memory.max by page cache.
-- Removing the cgroup while the netns holds charged fragments moves the
-  charge to the parent. Conntrack IPv6 defrag queues are charged too.
-- Round trip rate of fragmented datagrams (8000 and 60000 B, IPv4 and
-  IPv6, median of 10 runs on a non-debug kernel): -5.5% to -3.2%
-  relative to the root cgroup (unpatched: -1.6% to +3.1%); root cgroup
-  rate is unchanged within noise.
-- No report with lockdep, KASAN, DEBUG_VM and DEBUG_ATOMIC_SLEEP.
-- Build tested with W=1 on x86_64 (CONFIG_MEMCG=n and allmodconfig) and
-  i386.
+With a limit of 1, inotify_init1(), fanotify_init(), inotify_add_watch(),
+fanotify_mark() and a binfmt_misc registration with the F flag behave the
+same with and without the patch: the first call passes, the second hits
+the limit, and once the first is undone the next one passes again.
 
-The limit is not strict: memory force charged elsewhere in the cgroup
-by GFP_ATOMIC allocations made in process context can end up used by
-the fragment charges through the per-cpu stock. In one IPv6 test
-(5000 x 40 fragments), the queues reached 100 MiB with memory.max=64M
-this way, growing with the number of fragments sent. Refusing the
-charges while the cgroup is at memory.max prevented it, but also
-dropped 5-10% of the datagrams in the page cache case above, so this
-patch does not do it.
+The calls fail either way, only with a misleading error, so I did not add
+a stable tag. I can send the tests.
 
- include/net/inet_frag.h  |   5 ++
- net/ipv4/inet_fragment.c | 121 +++++++++++++++++++++++++++++++++++++--
- 2 files changed, 122 insertions(+), 4 deletions(-)
+ fs/binfmt_misc.c                   |  4 ++--
+ fs/namespace.c                     |  4 ++--
+ fs/notify/fanotify/fanotify_user.c | 18 +++++++++++-------
+ fs/notify/inotify/inotify_user.c   | 19 +++++++++++--------
+ ipc/namespace.c                    |  4 ++--
+ kernel/cgroup/namespace.c          |  4 ++--
+ kernel/pid_namespace.c             |  4 +++-
+ kernel/time/namespace.c            |  5 +++--
+ kernel/ucount.c                    | 10 +++++++++-
+ kernel/user_namespace.c            |  4 +++-
+ kernel/utsname.c                   |  5 +++--
+ net/core/net_namespace.c           |  4 ++--
+ 12 files changed, 53 insertions(+), 32 deletions(-)
 
-diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
-index ea5a5484c65e..1c24b04a4bcb 100644
---- a/include/net/inet_frag.h
-+++ b/include/net/inet_frag.h
-@@ -19,6 +19,10 @@ struct fqdir {
- 	struct inet_frags	*f;
- 	struct net		*net;
- 	bool			dead;
-+#ifdef CONFIG_MEMCG
-+	/* memory cgroup charged for the queues, NULL if none */
-+	struct obj_cgroup	*objcg;
-+#endif
+diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
+index d945b4f..aa8afd2 100644
+--- a/fs/binfmt_misc.c
++++ b/fs/binfmt_misc.c
+@@ -334,8 +334,8 @@ static int entry_attach_interpreter(struct binfmt_misc_entry *e,
+ 	/* The binding keeps a file open, so charge it to whoever binds it. */
+ 	ucounts = inc_ucount(current_user_ns(), current_euid(),
+ 			     UCOUNT_BINFMT_MISC_INTERPRETERS);
+-	if (!ucounts)
+-		return -ENOSPC;
++	if (IS_ERR(ucounts))
++		return PTR_ERR(ucounts);
  
- 	struct rhashtable       rhashtable ____cacheline_aligned_in_smp;
+ 	/* One allocation, both strings in it, like the entry's own buffer. */
+ 	interp = kmalloc_flex(*interp, name, nlen + plen + 2,
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 229b9be..6c99ec0 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4412,8 +4412,8 @@ static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns,
+ 		ns_flags |= NS_COMMON_KERNEL;
  
-@@ -176,6 +180,7 @@ extern const u8 ip_frag_ecn_table[16];
- #define IPFRAG_OVERLAP	2
- #define IPFRAG_MIXED_SECPATH	3
- #define IPFRAG_TOOBIG	4
-+#define IPFRAG_NOMEM	5
+ 	ucounts = inc_mnt_namespaces(user_ns);
+-	if (!ucounts)
+-		return ERR_PTR(-ENOSPC);
++	if (IS_ERR(ucounts))
++		return ERR_CAST(ucounts);
  
- /* Max sum of the truesize of fragments in a queue. This keeps the sums
-  * done in inet_frag_reasm_prepare() and inet_frag_reasm_finish() well
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index f809ba8b5f7d..cd1a25abcd4f 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -9,7 +9,9 @@
- 
- #include <linux/list.h>
- #include <linux/spinlock.h>
-+#include <linux/memcontrol.h>
- #include <linux/module.h>
-+#include <linux/sched/mm.h>
- #include <linux/timer.h>
- #include <linux/mm.h>
- #include <linux/random.h>
-@@ -102,6 +104,84 @@ const u8 ip_frag_ecn_table[16] = {
- };
- EXPORT_SYMBOL(ip_frag_ecn_table);
- 
-+#ifdef CONFIG_MEMCG
-+/* Queued fragments are orphaned, and might have been sent by someone else.
-+ * Charge the memory of the queues of a netns to the memory cgroup which
-+ * struct net is charged to, i.e. the one of the task which created the
-+ * netns, so that raising the per netns limits does not let the netns use
-+ * memory outside of this cgroup. Do not use the current task: fqdir_init()
-+ * also runs when a module registers its pernet operations, for all the
-+ * existing netns, in the context of the task loading the module.
-+ */
-+static void fqdir_memcg_init(struct fqdir *fqdir)
-+{
-+	struct obj_cgroup *objcg = NULL;
-+	struct mem_cgroup *memcg, *old;
-+
-+	if (!memcg_kmem_online() || net_eq(fqdir->net, &init_net))
-+		return;
-+
-+	rcu_read_lock();
-+	memcg = mem_cgroup_from_virt(fqdir->net);
-+	for (; memcg && !mem_cgroup_is_root(memcg);
-+	     memcg = parent_mem_cgroup(memcg)) {
-+		if (mem_cgroup_tryget_online(memcg)) {
-+			old = set_active_memcg(memcg);
-+			objcg = get_obj_cgroup_from_current();
-+			set_active_memcg(old);
-+			mem_cgroup_put(memcg);
-+			break;
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	/* Nothing to limit for the root cgroup, and no reference to put. */
-+	if (objcg && obj_cgroup_is_root(objcg))
-+		objcg = NULL;
-+	fqdir->objcg = objcg;
-+}
-+
-+static void fqdir_memcg_exit(struct fqdir *fqdir)
-+{
-+	obj_cgroup_put(fqdir->objcg);
-+}
-+
-+/* Called in atomic context: a GFP_ATOMIC charge is forced and never fails.
-+ * A GFP_NOWAIT charge does not reclaim, and fails if it needs pages above
-+ * the cgroup limit. It can still be served by the per-cpu stock, so the
-+ * limit is not strict: bytes force charged elsewhere can end up here.
-+ */
-+static bool frag_memcg_charge(struct fqdir *fqdir, unsigned int size,
-+			      gfp_t gfp)
-+{
-+	return !fqdir->objcg || !obj_cgroup_charge(fqdir->objcg, gfp, size);
-+}
-+
-+static void frag_memcg_uncharge(struct fqdir *fqdir, unsigned int size)
-+{
-+	if (fqdir->objcg)
-+		obj_cgroup_uncharge(fqdir->objcg, size);
-+}
-+#else
-+static void fqdir_memcg_init(struct fqdir *fqdir)
-+{
-+}
-+
-+static void fqdir_memcg_exit(struct fqdir *fqdir)
-+{
-+}
-+
-+static bool frag_memcg_charge(struct fqdir *fqdir, unsigned int size,
-+			      gfp_t gfp)
-+{
-+	return true;
-+}
-+
-+static void frag_memcg_uncharge(struct fqdir *fqdir, unsigned int size)
-+{
-+}
-+#endif
-+
- int inet_frags_init(struct inet_frags *f)
- {
- 	f->frags_cachep = kmem_cache_create(f->frags_cache_name, f->qsize, 0, 0,
-@@ -170,6 +250,7 @@ static void fqdir_free_fn(struct work_struct *work)
- 		if (refcount_dec_and_test(&f->refcnt))
- 			complete(&f->completion);
- 
-+		fqdir_memcg_exit(fqdir);
- 		kfree(fqdir);
- 	}
- }
-@@ -200,6 +281,7 @@ int fqdir_init(struct fqdir **fqdirp, struct inet_frags *f, struct net *net)
- 		kfree(fqdir);
- 		return res;
- 	}
-+	fqdir_memcg_init(fqdir);
- 	refcount_inc(&f->refcnt);
- 	*fqdirp = fqdir;
- 	return 0;
-@@ -334,6 +416,7 @@ void inet_frag_queue_flush(struct inet_frag_queue *q,
- 	reason = reason ?: SKB_DROP_REASON_FRAG_REASM_TIMEOUT;
- 	sum = inet_frag_rbtree_purge(&q->rb_fragments, reason);
- 	sub_frag_mem_limit(q->fqdir, sum);
-+	frag_memcg_uncharge(q->fqdir, sum);
- 	q->rb_fragments = RB_ROOT;
- 	q->fragments_tail = NULL;
- 	q->last_run_head = NULL;
-@@ -363,6 +446,7 @@ void inet_frag_destroy(struct inet_frag_queue *q)
- 	call_rcu(&q->rcu, inet_frag_destroy_rcu);
- 
- 	sub_frag_mem_limit(fqdir, sum);
-+	frag_memcg_uncharge(fqdir, sum);
- }
- EXPORT_SYMBOL(inet_frag_destroy);
- 
-@@ -372,9 +456,14 @@ static struct inet_frag_queue *inet_frag_alloc(struct fqdir *fqdir,
- {
- 	struct inet_frag_queue *q;
- 
-+	if (!frag_memcg_charge(fqdir, f->qsize, GFP_NOWAIT))
-+		return NULL;
-+
- 	q = kmem_cache_zalloc(f->frags_cachep, GFP_ATOMIC);
--	if (!q)
-+	if (!q) {
-+		frag_memcg_uncharge(fqdir, f->qsize);
- 		return NULL;
-+	}
- 
- 	q->fqdir = fqdir;
- 	f->constructor(q, arg);
-@@ -443,6 +532,16 @@ struct inet_frag_queue *inet_frag_find(struct fqdir *fqdir, void *key,
- }
- EXPORT_SYMBOL(inet_frag_find);
- 
-+/* Charged right before the fragment is linked, so that a duplicate is
-+ * still dropped alone. Uncharged when the fragment leaves the queue, with
-+ * fqdir->mem that the caller increases after a successful insertion.
-+ */
-+static bool frag_memcg_charge_skb(struct inet_frag_queue *q,
-+				  struct sk_buff *skb)
-+{
-+	return frag_memcg_charge(q->fqdir, skb->truesize, GFP_NOWAIT);
-+}
-+
- int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
- 			   int offset, int end)
- {
-@@ -471,13 +570,17 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
- 	 * Duplicates, however, should be ignored (i.e. skb dropped, but the
- 	 * queue/fragments kept for later reassembly).
+ 	new_ns = kzalloc_obj(struct mnt_namespace, GFP_KERNEL_ACCOUNT);
+ 	if (!new_ns) {
+diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
+index 63c9759..5a1a870 100644
+--- a/fs/notify/fanotify/fanotify_user.c
++++ b/fs/notify/fanotify/fanotify_user.c
+@@ -1414,9 +1414,12 @@ static struct fsnotify_mark *fanotify_add_new_mark(struct fsnotify_group *group,
+ 	 * in the limited groups account.
  	 */
--	if (!last)
-+	if (!last) {
-+		if (!frag_memcg_charge_skb(q, skb))
-+			return IPFRAG_NOMEM;
- 		fragrun_create(q, skb);  /* First fragment. */
--	else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
-+	} else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
- 		/* This is the common case: skb goes to the end. */
- 		/* Detect and discard overlaps. */
- 		if (offset < FRAG_CB(last)->ip_defrag_offset + last->len)
- 			return IPFRAG_OVERLAP;
-+		if (!frag_memcg_charge_skb(q, skb))
-+			return IPFRAG_NOMEM;
- 		if (offset == FRAG_CB(last)->ip_defrag_offset + last->len)
- 			fragrun_append_to_last(q, skb);
- 		else
-@@ -510,6 +613,8 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
- 		/* Here we have parent properly set, and rbn pointing to
- 		 * one of its NULL left/right children. Insert skb.
- 		 */
-+		if (!frag_memcg_charge_skb(q, skb))
-+			return IPFRAG_NOMEM;
- 		fragcb_clear(skb);
- 		rb_link_node(&skb->rbnode, parent, rbn);
- 		rb_insert_color(&skb->rbnode, &q->rb_fragments);
-@@ -620,8 +725,13 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 		goto out_restore_sk;
- 
- 	delta += head->truesize;
--	if (delta)
-+	if (delta) {
- 		add_frag_mem_limit(q->fqdir, delta);
-+		/* skb_unclone() does not shrink truesize. The reassembly
-+		 * is about to release all this memory, force the charge.
-+		 */
-+		frag_memcg_charge(q->fqdir, delta, GFP_ATOMIC);
+ 	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_MARKS));
+-	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS) &&
+-	    !inc_ucount(ucounts->ns, ucounts->uid, UCOUNT_FANOTIFY_MARKS))
+-		return ERR_PTR(-ENOSPC);
++	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS)) {
++		ucounts = inc_ucount(ucounts->ns, ucounts->uid,
++				     UCOUNT_FANOTIFY_MARKS);
++		if (IS_ERR(ucounts))
++			return ERR_CAST(ucounts);
 +	}
  
- 	/* If the first fragment is fragmented itself, we split
- 	 * it to two chunks: the first with data and paged part
-@@ -644,6 +754,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 		clone->csum = 0;
- 		clone->ip_summed = head->ip_summed;
- 		add_frag_mem_limit(q->fqdir, clone->truesize);
-+		frag_memcg_charge(q->fqdir, clone->truesize, GFP_ATOMIC);
- 		skb_shinfo(head)->frag_list = clone;
- 		nextp = &clone->next;
- 	} else {
-@@ -731,6 +842,7 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
- 		}
+ 	fan_mark = kmem_cache_alloc(fanotify_mark_cache, GFP_KERNEL);
+ 	if (!fan_mark) {
+@@ -1589,6 +1592,7 @@ DEFINE_CLASS(fsnotify_group,
+ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+ {
+ 	struct user_namespace *user_ns = current_user_ns();
++	struct ucounts *ucounts;
+ 	int f_flags, fd;
+ 	unsigned int fid_mode = flags & FANOTIFY_FID_BITS;
+ 	unsigned int class = flags & FANOTIFY_CLASS_BITS;
+@@ -1676,11 +1680,11 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+ 		return PTR_ERR(group);
+ 
+ 	/* Enforce groups limits per user in all containing user ns */
+-	group->fanotify_data.ucounts = inc_ucount(user_ns, current_euid(),
+-						  UCOUNT_FANOTIFY_GROUPS);
+-	if (!group->fanotify_data.ucounts)
+-		return -EMFILE;
++	ucounts = inc_ucount(user_ns, current_euid(), UCOUNT_FANOTIFY_GROUPS);
++	if (IS_ERR(ucounts))
++		return PTR_ERR(ucounts) == -ENOSPC ? -EMFILE : PTR_ERR(ucounts);
+ 
++	group->fanotify_data.ucounts = ucounts;
+ 	group->fanotify_data.flags = flags | internal_flags;
+ 	group->memcg = get_mem_cgroup_from_mm(current->mm);
+ 	group->user_ns = get_user_ns(user_ns);
+diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
+index 5f19c24..3fed786 100644
+--- a/fs/notify/inotify/inotify_user.c
++++ b/fs/notify/inotify/inotify_user.c
+@@ -579,6 +579,7 @@ static int inotify_new_watch(struct fsnotify_group *group,
+ 			     u32 arg)
+ {
+ 	struct inotify_inode_mark *tmp_i_mark;
++	struct ucounts *ucounts;
+ 	int ret;
+ 	struct idr *idr = &group->inotify_data.idr;
+ 	spinlock_t *idr_lock = &group->inotify_data.idr_lock;
+@@ -597,9 +598,10 @@ static int inotify_new_watch(struct fsnotify_group *group,
+ 		goto out_err;
+ 
+ 	/* increment the number of watches the user has */
+-	if (!inc_inotify_watches(group->inotify_data.ucounts)) {
++	ucounts = inc_inotify_watches(group->inotify_data.ucounts);
++	if (IS_ERR(ucounts)) {
+ 		inotify_remove_from_idr(group, tmp_i_mark);
+-		ret = -ENOSPC;
++		ret = PTR_ERR(ucounts);
+ 		goto out_err;
  	}
- 	sub_frag_mem_limit(q->fqdir, sum_truesize);
-+	frag_memcg_uncharge(q->fqdir, sum_truesize);
  
- 	*nextp = NULL;
- 	skb_mark_not_on_list(head);
-@@ -767,6 +879,7 @@ struct sk_buff *inet_frag_pull_head(struct inet_frag_queue *q)
- 		q->fragments_tail = NULL;
+@@ -642,6 +644,7 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+ {
+ 	struct fsnotify_group *group;
+ 	struct inotify_event_info *oevent;
++	struct ucounts *ucounts;
  
- 	sub_frag_mem_limit(q->fqdir, head->truesize);
-+	frag_memcg_uncharge(q->fqdir, head->truesize);
+ 	group = fsnotify_alloc_group(&inotify_fsnotify_ops,
+ 				     FSNOTIFY_GROUP_USER);
+@@ -665,14 +668,14 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
  
- 	return head;
+ 	spin_lock_init(&group->inotify_data.idr_lock);
+ 	idr_init(&group->inotify_data.idr);
+-	group->inotify_data.ucounts = inc_ucount(current_user_ns(),
+-						 current_euid(),
+-						 UCOUNT_INOTIFY_INSTANCES);
+-
+-	if (!group->inotify_data.ucounts) {
++	ucounts = inc_ucount(current_user_ns(), current_euid(),
++			     UCOUNT_INOTIFY_INSTANCES);
++	if (IS_ERR(ucounts)) {
+ 		fsnotify_destroy_group(group);
+-		return ERR_PTR(-EMFILE);
++		return PTR_ERR(ucounts) == -ENOSPC ? ERR_PTR(-EMFILE) :
++						     ERR_CAST(ucounts);
+ 	}
++	group->inotify_data.ucounts = ucounts;
+ 
+ 	return group;
  }
-
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+diff --git a/ipc/namespace.c b/ipc/namespace.c
+index 69a7c94..90b8576 100644
+--- a/ipc/namespace.c
++++ b/ipc/namespace.c
+@@ -43,10 +43,9 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+ 	struct ucounts *ucounts;
+ 	int err;
+ 
+-	err = -ENOSPC;
+  again:
+ 	ucounts = inc_ipc_namespaces(user_ns);
+-	if (!ucounts) {
++	if (IS_ERR(ucounts)) {
+ 		/*
+ 		 * IPC namespaces are freed asynchronously, by free_ipc_work.
+ 		 * If frees were pending, flush_work will wait, and
+@@ -54,6 +53,7 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+ 		 */
+ 		if (flush_work(&free_ipc_work))
+ 			goto again;
++		err = PTR_ERR(ucounts);
+ 		goto fail;
+ 	}
+ 
+diff --git a/kernel/cgroup/namespace.c b/kernel/cgroup/namespace.c
+index 7666033..b78bf7b 100644
+--- a/kernel/cgroup/namespace.c
++++ b/kernel/cgroup/namespace.c
+@@ -63,8 +63,8 @@ struct cgroup_namespace *copy_cgroup_ns(u64 flags,
+ 		return ERR_PTR(-EPERM);
+ 
+ 	ucounts = inc_cgroup_namespaces(user_ns);
+-	if (!ucounts)
+-		return ERR_PTR(-ENOSPC);
++	if (IS_ERR(ucounts))
++		return ERR_CAST(ucounts);
+ 
+ 	/* It is not safe to take cgroup_mutex here */
+ 	spin_lock_irq(&css_set_lock);
+diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+index 127a5fd..f2f16ab 100644
+--- a/kernel/pid_namespace.c
++++ b/kernel/pid_namespace.c
+@@ -89,8 +89,10 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
+ 	if (level > MAX_PID_NS_LEVEL)
+ 		goto out;
+ 	ucounts = inc_pid_namespaces(user_ns);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		err = PTR_ERR(ucounts);
+ 		goto out;
++	}
+ 
+ 	err = -ENOMEM;
+ 	ns = kmem_cache_zalloc(pid_ns_cachep, GFP_KERNEL);
+diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
+index 635f7e5..f452cc4 100644
+--- a/kernel/time/namespace.c
++++ b/kernel/time/namespace.c
+@@ -85,10 +85,11 @@ static struct time_namespace *clone_time_ns(struct user_namespace *user_ns,
+ 	struct ucounts *ucounts;
+ 	int err;
+ 
+-	err = -ENOSPC;
+ 	ucounts = inc_time_namespaces(user_ns);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		err = PTR_ERR(ucounts);
+ 		goto fail;
++	}
+ 
+ 	err = -ENOMEM;
+ 	ns = kzalloc_obj(*ns, GFP_KERNEL_ACCOUNT);
+diff --git a/kernel/ucount.c b/kernel/ucount.c
+index 94b7050..52e8fb4 100644
+--- a/kernel/ucount.c
++++ b/kernel/ucount.c
+@@ -215,12 +215,20 @@ static inline bool atomic_long_inc_below(atomic_long_t *v, long u)
+ 	return true;
+ }
+ 
++/*
++ * Return: the charged ucounts, ERR_PTR(-ENOMEM) if it cannot be allocated, or
++ * ERR_PTR(-ENOSPC) if a limit of @ns or of one of its ancestors is reached.
++ */
+ struct ucounts *inc_ucount(struct user_namespace *ns, kuid_t uid,
+ 			   enum ucount_type type)
+ {
+ 	struct ucounts *ucounts, *iter, *bad;
+ 	struct user_namespace *tns;
++
+ 	ucounts = alloc_ucounts(ns, uid);
++	if (!ucounts)
++		return ERR_PTR(-ENOMEM);
++
+ 	for (iter = ucounts; iter; iter = tns->ucounts) {
+ 		long max;
+ 		tns = iter->ns;
+@@ -235,7 +243,7 @@ fail:
+ 		atomic_long_dec(&iter->ucount[type]);
+ 
+ 	put_ucounts(ucounts);
+-	return NULL;
++	return ERR_PTR(-ENOSPC);
+ }
+ EXPORT_SYMBOL_FOR_MODULES(inc_ucount, "binfmt_misc");
+ 
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index 5b04619..247e201 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -97,8 +97,10 @@ int create_user_ns(struct cred *new)
+ 		goto fail;
+ 
+ 	ucounts = inc_user_namespaces(parent_ns, owner);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		ret = PTR_ERR(ucounts);
+ 		goto fail;
++	}
+ 
+ 	/*
+ 	 * Verify that we can not violate the policy of which files
+diff --git a/kernel/utsname.c b/kernel/utsname.c
+index 1ebf87e..486e124 100644
+--- a/kernel/utsname.c
++++ b/kernel/utsname.c
+@@ -40,10 +40,11 @@ static struct uts_namespace *clone_uts_ns(struct user_namespace *user_ns,
+ 	struct ucounts *ucounts;
+ 	int err;
+ 
+-	err = -ENOSPC;
+ 	ucounts = inc_uts_namespaces(user_ns);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		err = PTR_ERR(ucounts);
+ 		goto fail;
++	}
+ 
+ 	err = -ENOMEM;
+ 	ns = kmem_cache_zalloc(uts_ns_cache, GFP_KERNEL);
+diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
+index 217021e..1fe3980 100644
+--- a/net/core/net_namespace.c
++++ b/net/core/net_namespace.c
+@@ -565,8 +565,8 @@ struct net *copy_net_ns(u64 flags,
+ 		return get_net(old_net);
+ 
+ 	ucounts = inc_net_namespaces(user_ns);
+-	if (!ucounts)
+-		return ERR_PTR(-ENOSPC);
++	if (IS_ERR(ucounts))
++		return ERR_CAST(ucounts);
+ 
+ 	net = net_alloc();
+ 	if (!net) {
 -- 
-2.43.0
+2.56.1
 
