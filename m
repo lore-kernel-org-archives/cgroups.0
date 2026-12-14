@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265773;
-	b=QDVzVQEWrLMyN7Ef1EDM9EFRkos7bojB8NBhqEDsr9vxc0qS8MrGartTILUoZMBDKWTb
-	 l4LLAOB/sCgONdiLdk+QzXypNfdpLrcXIx3RmvY0X+hOR+7OfEH4ygMPl/6vPKS5Jhfyd
-	 yEJ/Y+O2dRbMY5HKsP/H4jzRGX6pkGs93w1WQreC3QEIo8WTNUZv6Wz8206eqF2g2RBSv
-	 tLqARy9tzK73wLN1k6WavYaW0shf14xb7o9PRyqzZ+MJsPda2kBRE9rDOX97blsn6ZMvX
-	 d99FSgemIyWQ3TLqc8lhD3YQUTs4ERJmb2wwZa2/cEje+gJiT/+EOdo2Wsd8thDQ81Q==
+	t=1797265775;
+	b=46KLbdna538xL00C/Mu4ZNTQPJTZFGVBRhsIrW0gqPDaQMYpz2TLYBzMz/Q+dY9+B4A7
+	 JWdd0OP7DPc+/8izGISNN8FbEiL8G9X6WluktghdWKEO28FRjI/7jCSd+8XpJJkktyp+C
+	 1y+UPgsSrCbAbfBCq14jNd1jhXO2138b6SZDs1nFm9hPNogoWUrlo6eAXJOEDyy9OFOq6
+	 4blqQ0VRVBuc3AECh0BwOFIqujg+QwfHtnyY4v4TTGoxOe3yoQbpwenS1ghd4NpLy+3Qq
+	 EuxRk3f5768MFCkPPJM0dtNgBLJhEV1wJI/swjtP5qhu/0qlUuUktORWcI3KMhEHdow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265775;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OhiKoD1WYMguI0/750jjfrVQDrRp1Caz/1hp/3qLmlc=;
-	b=WqplnfLi4dYFRiLCdg85CIqmhM+hBtlctV2byN1s5u2lzeirJo+N0bYwgmyAE1tF+q2W
-	 AGp7DGvQF9ychrFxzFVwiEGk2znXckxXx7J+IllUP0fUQVP6JBJvK8ODwf6zgCh4KeeB6
-	 7Jhp3ZlYzwoy2ZGsw303OqzjABojCpmfITVMhkticHME/X8MsXbkzZCzzR9xwz1WFkgun
-	 C3HPmNUD6+U0vd580Ie+ss1gJmqYrh1+iswuzhcd42NrS7ERqK0wyezMZtP8CPIobhoMH
-	 N7ARCVWWMi0WTmJHZegscQutuR895hz91N5pDxbmB9dOV6UsWAAbF1iOLIoxT6URejA==
+	bh=WR0/jRpl8Tkyzq7LzKlxjlMSdDSSGSf5xio9fe3cjzQ=;
+	b=uh4VmmtnFheIQr1sYOZXzUEaW3YAwFLt+BQx0o4xM1e0zZC3ddevRXQm+iVXbQnZotvH
+	 dtrfDYEgPkWwScrBrsvHvtDjGYNMOs447Qs0hv+QJE+Qq156NdUDDS6X4PpsHBAstmXvG
+	 1phlDnhUp04bbWrVp7xIKS3eNYGGParI1nl/Hx9SFk7yJrFglWv/DOfXJFrmdcSoRLnIg
+	 oCJExYqpGmKIFhHg8btNr9kBY7b1HONo/AJIvZZrl/GUP+Rq1F5W0kunXPKFwX6Xq3TzL
+	 hRmOnjNGVgAY6ZR9Y2232azXMK0Y+0lB9JE7e9k5HgRWcgb8oX/B2seqqKS23Tkqp2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KdMhyGYS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="0/JDGlIb";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zqoPsmk4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4yWjaiWI;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55729606A697;
-	Mon, 14 Dec 2026 16:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55729606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D6FB606A6A7;
+	Mon, 14 Dec 2026 16:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D6FB606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KdMhyGYS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0/JDGlIb
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zqoPsmk4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4yWjaiWI
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797265770;
+	s=2020; t=1797265772;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OhiKoD1WYMguI0/750jjfrVQDrRp1Caz/1hp/3qLmlc=;
-	b=KdMhyGYS5iCjOdMzJscBTKu3PrMmUXthSd13K0DYi6D44ooXt2EI/aoWfF9UXYN6oTesEV
-	lcsUw75/KiW4CQpMmZWmny8u+Rx88JTXocQJraX4eOHBC/7D/wy42VzIbyW/4MAFpI8bwz
-	OfLgvFzV8yOc9gqSv7t6xSa3LtSLPG70qHMft7LuzYE+8gD9Gc9oX3sieeIJXpDTyB633T
-	EqxVltBhRIpOz8cBTH/QigW7VGXB9xvHI830BFT/s7nkmBrtm7HHqIw6cBux5pLcSSfJdE
-	JZUtxbIi05XXCoho5Al63+4yVPr72I3PVJoilzBdT6SGNDxi2QHZKUJdUOT+Pg==
+	bh=WR0/jRpl8Tkyzq7LzKlxjlMSdDSSGSf5xio9fe3cjzQ=;
+	b=zqoPsmk4wQHL41pPEoeecZE+p+u1jl5GcCNh5iOX2QVW7veqmZjtS2J/rYEXrCWR+TaGgF
+	/loPtomXYT41ZSGk5Llo6ezoW3mfPhWj90mIIgoPr7P/sIfxd3flSElml4Ab76v/MAxV/2
+	UkZHiVmKL/6tpIdc3eiWYBwihR2Gt+taQY1NuY5F45XJmJsR3akbaxHioF0a3Tc/UPUOxq
+	9Xxpc5kuYnB1BP91H4nECk0nbrVdtJz5QCEZk1rnebhKAzVFdJgj/pSxAsfIoQ4kdhhPST
+	Brq2w73VHxhcd40/nnxwsC59T1nCKJN+DIUIuU5YEwtqpSJmQE5A/XKoI+s88Q==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797265770;
+	s=2020e; t=1797265772;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OhiKoD1WYMguI0/750jjfrVQDrRp1Caz/1hp/3qLmlc=;
-	b=0/JDGlIbbtNUj//abHt/TxWQcS6WFPbfTZDIVhhTYYWIKEsW8xXbOAv4pMrarBCcP6slxq
-	avMGDjvjeOywj/Bw==
+	bh=WR0/jRpl8Tkyzq7LzKlxjlMSdDSSGSf5xio9fe3cjzQ=;
+	b=4yWjaiWIn1+D61S4CbUBG5CojQYJ/CKL1SpzSFEl3vbKibtY9L5PB42z3AZnVK9xMcVNPM
+	GV407T8cqUvUeeBg==
 To: linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	rcu@vger.kernel.org,
@@ -94,9 +94,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>
-Subject: [PATCH v7 3/7] sched: Add sysfs files for the per-CPU fair_server knobs
-Date: Mon, 14 Dec 2026 17:29:17 +0100
-Message-ID: <20261214-sched_dl-v7-3-7f8335bb9521@linutronix.de>
+Subject: [PATCH v7 5/7] Documentation/sched: Drop the section enumeration in sched-deadline
+Date: Mon, 14 Dec 2026 17:29:19 +0100
+Message-ID: <20261214-sched_dl-v7-5-7f8335bb9521@linutronix.de>
 In-Reply-To: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
 References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
 X-Mailing-List: cgroups@vger.kernel.org
@@ -111,389 +111,384 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-The fair_server exposes the runtime and period knobs per-CPU in the
-debugfs folder. The debugfs interface is not a stable ABI.
-Make the /sys/kernel/debug/sched/fair_server/cpu*/{period|runtime} knobs
-available as
-/sys/kernel/sched/cpuX/{fair_server_period|fair_server_runtime}_ns.
+Each headline within the document has a manual numbering. If a new
+section is added in the middle of the document then one has to renumber
+the sections that follow plus update the maunal TOC at the top of the
+document.
 
-It adds a struct kobject to the rq and exposes only those two. The
-per-runqueue folder is named `cpu' rather than `rq' since it might be
-more intuitive to the user than `rq' or `runqueue'.
-
-The set logic is pulled from the debugfs folder but it is still shared.
-That debugfs logic could be removed (after providing the same for
-ext-server) or symlinked for a while.
+Remove the manual created TOC and the numbers before the section. The
+rendered HTML has a TOC.
 
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- kernel/sched/deadline.c | 172 ++++++++++++++++++++++++++++++++++++++++++++=
-+++-
- kernel/sched/debug.c    |  65 ++----------------
- kernel/sched/sched.h    |  10 ++-
- 3 files changed, 181 insertions(+), 66 deletions(-)
+ Documentation/scheduler/sched-deadline.rst | 139 +++++++++++++------------=
+----
+ 1 file changed, 61 insertions(+), 78 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index b403d4e0a3543..be967a9045ec4 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1979,6 +1979,9 @@ void dl_server_init(struct sched_dl_entity *dl_se, st=
-ruct rq *rq,
- 	dl_se->server_pick_task =3D pick_task;
- }
+diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
+eduler/sched-deadline.rst
+index e05084d917abf..1d09553bf7d9a 100644
+--- a/Documentation/scheduler/sched-deadline.rst
++++ b/Documentation/scheduler/sched-deadline.rst
+@@ -2,53 +2,29 @@
+ Deadline Task Scheduling
+ =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 =20
-+static int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runti=
-me,
-+				  u64 period, bool init);
-+
- void sched_init_dl_servers(void)
- {
- 	int cpu;
-@@ -2043,7 +2046,8 @@ void __dl_server_attach_root(struct sched_dl_entity *=
-dl_se, struct rq *rq)
- 	__dl_add(dl_b, new_bw, dl_bw_cpus(cpu));
- }
-=20
--int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runtime, u64=
- period, bool init)
-+static int dl_server_apply_params(struct sched_dl_entity *dl_se, u64 runti=
-me,
-+				  u64 period, bool init)
- {
- 	u64 old_bw =3D (init || !dl_se->dl_bw_attached) ? 0 :
- 		     to_ratio(dl_se->dl_period, dl_se->dl_runtime);
-@@ -4268,6 +4272,68 @@ void print_dl_stats(struct seq_file *m, int cpu)
- 	print_dl_rq(m, cpu, &cpu_rq(cpu)->dl);
- }
-=20
-+static unsigned long dl_server_period_max =3D (1UL << 22) * NSEC_PER_USEC;=
- /* ~4 seconds */
-+static unsigned long dl_server_period_min =3D (100) * NSEC_PER_USEC;     /=
-* 100 us */
-+
-+int __sched_server_write_common(enum dl_param param, u64 value, struct rq =
-*rq,
-+				struct sched_dl_entity *dl_se, const char *sname)
-+{
-+	u64 old_runtime, runtime, period;
-+	int retval =3D 0;
-+
-+	scoped_guard (rq_lock_irqsave, rq) {
-+		old_runtime =3D runtime =3D dl_se->dl_runtime;
-+		period =3D dl_se->dl_period;
-+
-+		switch (param) {
-+		case DL_RUNTIME:
-+			if (runtime =3D=3D value)
-+				break;
-+			runtime =3D value;
-+			break;
-+		case DL_PERIOD:
-+			if (value =3D=3D period)
-+				break;
-+			period =3D value;
-+			break;
-+		}
-+
-+		if (runtime > period ||
-+		    period > dl_server_period_max ||
-+		    period < dl_server_period_min) {
-+			return  -EINVAL;
-+		}
-+
-+		/*
-+		 * Refuse the write while the runqueue is offline. This
-+		 * includes the windows where the CPU goes offline or comes
-+		 * online. The root domain then does not count the server's
-+		 * bandwidth, and may have no active CPU. rq->online is set
-+		 * under this lock when the CPU joins a root domain that
-+		 * counts it. cpu_active() is set before that. On the way
-+		 * down, cpu_active() is cleared first.
-+		 */
-+		if (!rq->online || !cpu_active(cpu_of(rq)))
-+			return -EBUSY;
-+
-+		update_rq_clock(rq);
-+		dl_server_stop(dl_se);
-+		retval =3D dl_server_apply_params(dl_se, runtime, period, 0);
-+		dl_server_start(dl_se);
-+
-+		if (retval < 0)
-+			return retval;
-+	}
-+	if (!!old_runtime ^ !!runtime) {
-+		pr_info("%s server %sabled on CPU %d%s.\n",
-+			sname,
-+			runtime ? "en" : "dis",
-+			cpu_of(rq),
-+			runtime ? "" : ", system may malfunction due to starvation");
-+	}
-+	return 0;
-+}
-+
- #define SCHED_ATTR(_name)					\
- 	static struct kobj_attribute sched_attr_## _name =3D	\
- 	__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
-@@ -4390,17 +4456,117 @@ static const struct attribute_group sched_global_a=
-ttrs_group =3D {
- 	.attrs =3D sched_global_attrs,
- };
-=20
-+/* RQ */
-+#define RQ_ATTR(_name)						\
-+	static struct kobj_attribute rq_## _name =3D	\
-+	__ATTR(_name, 0644, rq_##_name##_show, rq_##_name##_store)
-+
-+#define kobj_to_rq(__kobj) container_of(__kobj, struct rq, rq_kobj)
-+
-+static ssize_t rq_fair_server_runtime_ns_show(struct kobject *kobj, struct=
- kobj_attribute *attr,
-+					      char *buf)
-+{
-+	struct rq *rq =3D kobj_to_rq(kobj);
-+	u64 val;
-+
-+	/* Avoid warnings for sysfs output 32bit archs */
-+	val =3D data_race(rq->fair_server.dl_runtime);
-+	return sysfs_emit(buf, "%llu\n", val);
-+}
-+
-+static ssize_t rq_fair_server_runtime_ns_store(struct kobject *kobj, struc=
-t kobj_attribute *attr,
-+					       const char *buf, size_t count)
-+{
-+	struct rq *rq =3D kobj_to_rq(kobj);
-+	u64 val;
-+	int ret;
-+
-+	ret =3D kstrtoull(buf, 10, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret =3D  __sched_server_write_common(DL_RUNTIME, val, rq, &rq->fair_serve=
-r, "Fair");
-+	if (ret)
-+		return ret;
-+	return count;
-+}
-+RQ_ATTR(fair_server_runtime_ns);
-+
-+static ssize_t rq_fair_server_period_ns_show(struct kobject *kobj, struct =
-kobj_attribute *attr,
-+					     char *buf)
-+{
-+	struct rq *rq =3D kobj_to_rq(kobj);
-+	u64 val;
-+
-+	/* Avoid warnings for sysfs output 32bit archs */
-+	val =3D data_race(rq->fair_server.dl_period);
-+	return sysfs_emit(buf, "%llu\n", val);
-+}
-+
-+static ssize_t rq_fair_server_period_ns_store(struct kobject *kobj, struct=
- kobj_attribute *attr,
-+					      const char *buf, size_t count)
-+{
-+	struct rq *rq =3D kobj_to_rq(kobj);
-+	u64 val;
-+	int ret;
-+
-+	ret =3D kstrtoull(buf, 10, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret =3D  __sched_server_write_common(DL_PERIOD, val, rq, &rq->fair_server=
-, "Fair");
-+	if (ret)
-+		return ret;
-+	return count;
-+}
-+RQ_ATTR(fair_server_period_ns);
-+
-+static struct attribute *rq_attrs[] =3D {
-+	&rq_fair_server_runtime_ns.attr,
-+	&rq_fair_server_period_ns.attr,
-+	NULL
-+};
-+ATTRIBUTE_GROUPS(rq);
-+
-+static const struct kobj_type rq_ktype =3D {
-+	.sysfs_ops      =3D &kobj_sysfs_ops,
-+	.default_groups =3D rq_groups,
-+};
-+
-+static int sched_create_rq_sysfs(struct kobject *sched_kobj)
-+{
-+	unsigned int cpu;
-+	int ret;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct rq *rq =3D cpu_rq(cpu);
-+
-+		ret =3D kobject_init_and_add(&rq->rq_kobj, &rq_ktype, sched_kobj,
-+					   "cpu%d", cpu);
-+		if (ret) {
-+			pr_err("Failed to sched sysfs group for cpu%d\n", cpu);
-+			return ret;
-+		}
-+	}
-+	return 0;
-+}
-+
- static int __init sched_dl_init(void)
- {
- 	struct kobject *sched_kobj;
- 	int ret;
-=20
-+	if (!IS_ENABLED(CONFIG_SYSFS))
-+		return 0;
- 	sched_kobj =3D kobject_create_and_add("sched", kernel_kobj);
- 	if (!sched_kobj)
- 		return -ENOMEM;
- 	ret =3D sysfs_create_group(sched_kobj, &sched_global_attrs_group);
--	if (ret)
-+	if (ret) {
- 		kobject_put(sched_kobj);
--	return ret;
-+		pr_err("Failed to sched sysfs group\n");
-+		return ret;
-+	}
-+	return sched_create_rq_sysfs(sched_kobj);
- }
- late_initcall(sched_dl_init);
-diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
-index ae221bf214e3f..29ddf0a726c4c 100644
---- a/kernel/sched/debug.c
-+++ b/kernel/sched/debug.c
-@@ -353,23 +353,13 @@ static const struct file_operations sched_debug_fops =
-=3D {
- 	.release	=3D seq_release,
- };
-=20
--enum dl_param {
--	DL_RUNTIME =3D 0,
--	DL_PERIOD,
--};
+-.. CONTENTS
 -
--static unsigned long dl_server_period_max =3D (1UL << 22) * NSEC_PER_USEC;=
- /* ~4 seconds */
--static unsigned long dl_server_period_min =3D (100) * NSEC_PER_USEC;     /=
-* 100 us */
+-    0. WARNING
+-    1. Overview
+-    2. Scheduling algorithm
+-      2.1 Main algorithm
+-      2.2 Bandwidth reclaiming
+-    3. Scheduling Real-Time Tasks
+-      3.1 Definitions
+-      3.2 Schedulability Analysis for Uniprocessor Systems
+-      3.3 Schedulability Analysis for Multiprocessor Systems
+-      3.4 Relationship with SCHED_DEADLINE Parameters
+-    4. Bandwidth management
+-      4.1 System-wide settings
+-      4.2 Task interface
+-      4.3 Default behavior
+-      4.4 Behavior of sched_yield()
+-    5. Tasks CPU affinity
+-      5.1 Using cgroup v1 cpuset controller
+-      5.2 Using cgroup v2 cpuset controller
+-    6. Future plans
+-    A. Test suite
+-    B. Minimal main()
 -
- static ssize_t sched_server_write_common(struct file *filp, const char __u=
-ser *ubuf,
- 					 size_t cnt, loff_t *ppos, enum dl_param param,
- 					 void *server)
- {
- 	long cpu =3D (long) ((struct seq_file *) filp->private_data)->private;
- 	struct sched_dl_entity *dl_se =3D (struct sched_dl_entity *)server;
--	u64 old_runtime, runtime, period;
- 	struct rq *rq =3D cpu_rq(cpu);
--	int retval =3D 0;
- 	size_t err;
- 	u64 value;
+-
+-0. WARNING
+-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++WARNING
++=3D=3D=3D=3D=3D=3D=3D
 =20
-@@ -377,57 +367,10 @@ static ssize_t sched_server_write_common(struct file =
-*filp, const char __user *u
- 	if (err)
- 		return err;
+  Fiddling with these settings can result in an unpredictable or even unsta=
+ble
+  system behavior. As for -rt (group) scheduling, it is assumed that root u=
+sers
+  know what they're doing.
 =20
--	scoped_guard (rq_lock_irqsave, rq) {
--		old_runtime =3D runtime =3D dl_se->dl_runtime;
--		period =3D dl_se->dl_period;
--
--		switch (param) {
--		case DL_RUNTIME:
--			if (runtime =3D=3D value)
--				break;
--			runtime =3D value;
--			break;
--		case DL_PERIOD:
--			if (value =3D=3D period)
--				break;
--			period =3D value;
--			break;
--		}
--
--		if (runtime > period ||
--		    period > dl_server_period_max ||
--		    period < dl_server_period_min) {
--			return  -EINVAL;
--		}
--
--		/*
--		 * Refuse the write while the runqueue is offline. This
--		 * includes the windows where the CPU goes offline or comes
--		 * online. The root domain then does not count the server's
--		 * bandwidth, and may have no active CPU. rq->online is set
--		 * under this lock when the CPU joins a root domain that
--		 * counts it. cpu_active() is set before that. On the way
--		 * down, cpu_active() is cleared first.
--		 */
--		if (!rq->online || !cpu_active(cpu_of(rq)))
--			return -EBUSY;
--
--		update_rq_clock(rq);
--		dl_server_stop(dl_se);
--		retval =3D dl_server_apply_params(dl_se, runtime, period, 0);
--		dl_server_start(dl_se);
--
--		if (retval < 0)
--			return retval;
--	}
--
--	if (!!old_runtime ^ !!runtime) {
--		pr_info("%s server %sabled on CPU %d%s.\n",
--			server =3D=3D &rq->fair_server ? "Fair" : "Ext",
--			runtime ? "en" : "dis",
--			cpu_of(rq),
--			runtime ? "" : ", system may malfunction due to starvation");
--	}
-+	err =3D __sched_server_write_common(param, value, rq, dl_se,
-+					  server =3D=3D &rq->fair_server ? "Fair" : "Ext");
-+	if (err)
-+		return err;
 =20
- 	*ppos +=3D cnt;
- 	return cnt;
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 963a97ec04552..cb5d0f94fcd1b 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -436,8 +436,6 @@ extern void sched_init_dl_servers(void);
- extern void fair_server_init(struct rq *rq);
- extern void ext_server_init(struct rq *rq);
- extern void __dl_server_attach_root(struct sched_dl_entity *dl_se, struct =
-rq *rq);
--extern int dl_server_apply_params(struct sched_dl_entity *dl_se,
--		    u64 runtime, u64 period, bool init);
- extern int dl_server_attach_bw(struct sched_dl_entity *dl_se);
- extern void dl_server_detach_bw(struct sched_dl_entity *dl_se);
- extern int dl_server_swap_bw(struct sched_dl_entity *detach_se,
-@@ -1475,6 +1473,7 @@ struct rq {
- #endif
+-1. Overview
+-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++Overview
++=3D=3D=3D=3D=3D=3D=3D=3D
 =20
- 	atomic_t		nr_iowait;
-+	struct kobject		rq_kobj;
- } __no_randomize_layout;
+  The SCHED_DEADLINE policy contained inside the sched_dl scheduling class =
+is
+  basically an implementation of the Earliest Deadline First (EDF) scheduli=
+ng
+  algorithm, augmented with a mechanism (called Constant Bandwidth Server, =
+CBS)
+  that makes it possible to isolate the behavior of tasks between each othe=
+r.
 =20
- #ifdef CONFIG_FAIR_GROUP_SCHED
-@@ -3627,6 +3626,13 @@ extern void print_cfs_rq(struct seq_file *m, int cpu=
-, struct cfs_rq *cfs_rq);
- extern void print_rt_rq(struct seq_file *m, int cpu, struct rt_rq *rt_rq);
- extern void print_dl_rq(struct seq_file *m, int cpu, struct dl_rq *dl_rq);
++.. _scheduling_algorithm:
 =20
-+enum dl_param {
-+	DL_RUNTIME =3D 0,
-+	DL_PERIOD,
-+};
-+extern int __sched_server_write_common(enum dl_param param, u64 value, str=
-uct rq *rq,
-+				       struct sched_dl_entity *dl_se, const char *sname);
+-2. Scheduling algorithm
+-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++Scheduling algorithm
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=20
+-2.1 Main algorithm
+-------------------
++Main algorithm
++--------------
+=20
+  SCHED_DEADLINE [18] uses three parameters, named "runtime", "period", and
+  "deadline", to schedule tasks. A SCHED_DEADLINE task should receive
+@@ -60,7 +36,7 @@ Deadline Task Scheduling
+  scheduled using EDF[1] on these scheduling deadlines (the task with the
+  earliest scheduling deadline is selected for execution). Notice that the
+  task actually receives "runtime" time units within "deadline" if a proper
+- "admission control" strategy (see Section "4. Bandwidth management") is u=
+sed
++ "admission control" strategy (see :ref:`bandwidth_management`) is used
+  (clearly, if the system is overloaded this guarantee cannot be respected).
+=20
+  Summing up, the CBS[2,3] algorithm assigns scheduling deadlines to tasks =
+so
+@@ -68,8 +44,8 @@ Deadline Task Scheduling
+  interference between different tasks (bandwidth isolation), while the EDF=
+[1]
+  algorithm selects the task with the earliest scheduling deadline as the o=
+ne
+  to be executed next. Thanks to this feature, tasks that do not strictly c=
+omply
+- with the "traditional" real-time task model (see Section 3) can effective=
+ly
+- use the new policy.
++ with the "traditional" real-time task model (see :ref:`scheduling_real_ti=
+me_tasks`)
++ can effectively use the new policy.
+=20
+  In more details, the CBS algorithm assigns scheduling deadlines to
+  tasks in the following way:
+@@ -123,8 +99,8 @@ Deadline Task Scheduling
+  signals.
+=20
+=20
+-2.2 Bandwidth reclaiming
+-------------------------
++Bandwidth reclaiming
++--------------------
+=20
+  Bandwidth reclaiming for deadline tasks is based on the GRUB (Greedy
+  Reclamation of Unused Bandwidth) algorithm [15, 16, 17] and it is enabled
+@@ -287,8 +263,8 @@ Deadline Task Scheduling
+     running_bw is incremented.
+=20
+=20
+-2.3 Energy-aware scheduling
+----------------------------
++Energy-aware scheduling
++-----------------------
+=20
+  When cpufreq's schedutil governor is selected, SCHED_DEADLINE implements =
+the
+  GRUB-PA [19] algorithm, reducing the CPU operating frequency to the minim=
+um
+@@ -299,9 +275,10 @@ Deadline Task Scheduling
+  is of the same order of magnitude of the reservation period. In such case=
+s,
+  setting a fixed CPU frequency results in a lower amount of deadline misse=
+s.
+=20
++.. _scheduling_real_time_tasks:
+=20
+-3. Scheduling Real-Time Tasks
+-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
++Scheduling Real-Time Tasks
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+=20
+=20
+=20
+@@ -311,7 +288,7 @@ Deadline Task Scheduling
+=20
+    This section contains a (not-thorough) summary on classical deadline
+    scheduling theory, and how it applies to SCHED_DEADLINE.
+-   The reader can "safely" skip to Section 4 if only interested in seeing
++   The reader can "safely" skip to :ref:`bandwidth_management` if only int=
+erested in seeing
+    how the scheduling policy can be used. Anyway, we strongly recommend
+    to come back here and continue reading (once the urge for testing is
+    satisfied :P) to be sure of fully understanding all technical details.
+@@ -323,8 +300,8 @@ Deadline Task Scheduling
+  suited for periodic or sporadic real-time tasks that need guarantees on t=
+heir
+  timing behavior, e.g., multimedia, streaming, control applications, etc.
+=20
+-3.1 Definitions
+-------------------------
++Definitions
++-----------
+=20
+  A typical real-time task is composed of a repetition of computation phases
+  (task instances, or jobs) which are activated on a periodic or sporadic
+@@ -369,8 +346,8 @@ Deadline Task Scheduling
+  is the minimum WCET, and U_max =3D max{WCET_i/P_i} is the maximum
+  utilization[12].
+=20
+-3.2 Schedulability Analysis for Uniprocessor Systems
+-----------------------------------------------------
++Schedulability Analysis for Uniprocessor Systems
++------------------------------------------------
+=20
+  If M=3D1 (uniprocessor system), or in case of partitioned scheduling (each
+  real-time task is statically assigned to one and only one CPU), it is
+@@ -411,11 +388,12 @@ Deadline Task Scheduling
+  between 0 and a maximum value L. The cited papers contain all of the
+  mathematical details and explain how to compute h(t) and L.
+  In any case, this kind of analysis is too complex as well as too
+- time-consuming to be performed on-line. Hence, as explained in Section
+- 4 Linux uses an admission test based on the tasks' utilizations.
++ time-consuming to be performed on-line. Hence, as explained in
++ :ref:`bandwidth_management`
++ Linux uses an admission test based on the tasks' utilizations.
+=20
+-3.3 Schedulability Analysis for Multiprocessor Systems
+-------------------------------------------------------
++Schedulability Analysis for Multiprocessor Systems
++--------------------------------------------------
+=20
+  On multiprocessor systems with global EDF scheduling (non partitioned
+  systems), a sufficient test for schedulability can not be based on the
+@@ -464,16 +442,17 @@ Deadline Task Scheduling
+  the total utilization is smaller or equal than M then the response times =
+of
+  the tasks are limited.
+=20
+-3.4 Relationship with SCHED_DEADLINE Parameters
+------------------------------------------------
++Relationship with SCHED_DEADLINE Parameters
++-------------------------------------------
+=20
+  Finally, it is important to understand the relationship between the
+- SCHED_DEADLINE scheduling parameters described in Section 2 (runtime,
++ SCHED_DEADLINE scheduling parameters described in
++ :ref:`scheduling_algorithm` (runtime,
+  deadline and period) and the real-time task parameters (WCET, D, P)
+  described in this section. Note that the tasks' temporal constraints are
+  represented by its absolute deadlines d_j =3D r_j + D described above, wh=
+ile
+  SCHED_DEADLINE schedules the tasks according to scheduling deadlines (see
+- Section 2).
++ :ref:`scheduling_algorithm`).
+  If an admission test is used to guarantee that the scheduling deadlines
+  are respected, then SCHED_DEADLINE can be used to schedule real-time tasks
+  guaranteeing that all the jobs' deadlines of a task are respected.
+@@ -549,8 +528,10 @@ Deadline Task Scheduling
+        2018), Pau, France, April 2018.
+=20
+=20
+-4. Bandwidth management
+-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++.. _bandwidth_management:
 +
- extern void resched_latency_warn(int cpu, u64 latency);
++Bandwidth management
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 =20
- #ifdef CONFIG_NUMA_BALANCING
+  As previously mentioned, in order for -deadline scheduling to be
+  effective and useful (that is, to be able to provide "runtime" time units
+@@ -559,7 +540,8 @@ Deadline Task Scheduling
+  This is usually called "admission control" and if it is not performed, th=
+en
+  no guarantee can be given on the actual scheduling of the -deadline tasks.
+=20
+- As already stated in Section 3, a necessary condition to be respected to
++ As already stated in :ref:`scheduling_real_time_tasks`,
++ a necessary condition to be respected to
+  correctly schedule a set of real-time tasks is that the total utilization
+  is smaller than M. When talking about -deadline tasks, this requires that
+  the sum of the ratio between runtime and period for all tasks is smaller
+@@ -587,13 +569,13 @@ Deadline Task Scheduling
+  interface we can put a cap on total utilization of -deadline tasks (i.e.,
+  \Sum (runtime_i / period_i) < global_dl_utilization_cap).
+=20
+-4.1 System wide settings
+-------------------------
++System wide settings
++--------------------
+=20
+  The system wide settings are configured under /sys/kernel/sched.
+=20
+- The ideal situation (see 5.) is to run -rt tasks from a -deadline server;=
+ in
+- which case the -rt bandwidth is a direct subset of dl_bw.
++ The ideal situation (see :ref:`tasks_cpu_affinity`) is to run -rt tasks f=
+rom a
++ -deadline server; in which case the -rt bandwidth is a direct subset of d=
+l_bw.
+=20
+  This means that, for a root_domain comprising M CPUs, -deadline tasks
+  can be created while the sum of their bandwidths stays below:
+@@ -604,9 +586,8 @@ Deadline Task Scheduling
+  be thus free of oversubscribing the system up to any arbitrary level.
+  This is done by writing -1 in /sys/kernel/sched/dl_runtime_us.
+=20
+-
+-4.2 Task interface
+-------------------
++Task interface
++--------------
+=20
+  Specifying a periodic/sporadic task that executes for a given amount of
+  runtime at each instance, and that is scheduled according to the urgency =
+of
+@@ -640,8 +621,8 @@ Deadline Task Scheduling
+  reference, that is not directly usable from user-space.
+=20
+=20
+-4.3 Default behavior
+----------------------
++Default behavior
++----------------
+=20
+  The default value for SCHED_DEADLINE bandwidth is to have dl_runtime_us e=
+qual to
+  1000000. With rt_period_us equal to 1000000, by default, it means that -d=
+eadline
+@@ -651,7 +632,8 @@ Deadline Task Scheduling
+  and that -deadline tasks will receive their runtime with a guaranteed
+  worst-case delay respect to the "deadline" parameter. If "deadline" =3D "=
+period"
+  and the cpuset mechanism is used to implement partitioned scheduling (see
+- Section 5), then this simple setting of the bandwidth management is able =
+to
++ :ref:`tasks_cpu_affinity`),
++ then this simple setting of the bandwidth management is able to
+  deterministically guarantee that -deadline tasks will receive their runti=
+me
+  in a period.
+=20
+@@ -659,8 +641,8 @@ Deadline Task Scheduling
+  -deadline task cannot fork.
+=20
+=20
+-4.4 Behavior of sched_yield()
+------------------------------
++Behavior of sched_yield()
++-------------------------
+=20
+  When a SCHED_DEADLINE task calls sched_yield(), it gives up its
+  remaining runtime and is immediately throttled, until the next
+@@ -674,9 +656,10 @@ Deadline Task Scheduling
+  make the leftoever runtime available for reclamation by other
+  SCHED_DEADLINE tasks.
+=20
++.. _tasks_cpu_affinity:
+=20
+-5. Tasks CPU affinity
+-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++Tasks CPU affinity
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=20
+  Deadline tasks cannot have a cpu affinity mask smaller than the root doma=
+in they
+  are created on. So, using ``sched_setaffinity(2)`` won't work. Instead, t=
+he
+@@ -685,8 +668,8 @@ Deadline Task Scheduling
+  See :ref:`Documentation/admin-guide/cgroup-v1/cpusets.rst <cpusets>` and
+  :ref:`Documentation/admin-guide/cgroup-v2.rst <cgroup-v2>` for more infor=
+mation.
+=20
+-5.1 Using cgroup v1 cpuset controller
+--------------------------------------
++Using cgroup v1 cpuset controller
++---------------------------------
+=20
+  An example of a simple configuration (pin a -deadline task to CPU0) follo=
+ws::
+=20
+@@ -703,8 +686,8 @@ Deadline Task Scheduling
+    echo $$ > cpu0/tasks
+    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /d=
+ev/null
+=20
+-5.2 Using cgroup v2 cpuset controller
+--------------------------------------
++Using cgroup v2 cpuset controller
++---------------------------------
+=20
+  Assuming the cgroup v2 root is mounted at ``/sys/fs/cgroup``, an example =
+of a
+  simple configuration (pin a -deadline task to CPU0) follows::
+@@ -717,8 +700,8 @@ Deadline Task Scheduling
+    echo $$ > deadline_group/cgroup.procs
+    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /d=
+ev/null
+=20
+-6. Future plans
+-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++Future plans
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=20
+  Still missing:
+=20
 
 --=20
 2.55.0
