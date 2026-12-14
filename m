@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797219479;
-	b=z5pA7IVEHMSndw/1KncBb3TSqy4lrRe7KlZow4uuQGzq0vfVaJg0fwojSkBmA65ckjhB
-	 uBX2gVfkHUs1eN8FOojcEN2IJpFK+5EYM6QLKuXuuYkd2Vk1wcf2BJq8ZtwVMJbYGbRIF
-	 Nni4gS+6jt2J+hcNoTZRuecsfTWSaFicceJ7k/56gWhjLkyJihuRnPYEJhFVJw5u81sdf
-	 lpqatmEinbV09v3zEw0hounnb6Eh2uYtxx5DElnxQRa0NfW90eUF5b2TfJWJ9ehhBCgfF
-	 OjNqmxk3NbgUQUJ0zDyIr4VUqXoR/e71zE5sl0wBATqb62HPS8VYPEtlxAZAA9azwtA==
+	t=1797244729;
+	b=UMXukrC6Cr0ldWMcq32Qt+uHDf4MFS6rl2BFgqEBkbzFcGFkrojdy5O8x+9mCc9Rind/
+	 3LfkWln0tbFojiYDMYBGz/1V3pAVwxWuURndtoqf2a/42TNDF0YZn0yGDmN5QrMJmurCm
+	 o8Qg0X4R+7fDkWViD8G2JcSRrbE2zk0nNtR8w0FieiFUDtyQRyzQkUX6nOCw2IAQxOOva
+	 7r4a5/B32A9yKhB+YTEJAbPB9nDxLeDiPgyqHe4uThEoJyPJYPyZ6ZpoVkks9Huk+bGK5
+	 PFH6DIM2dSlIWETvkjVw91RpZarMTF83f4F4sDr6w2uKkB57AL2o7MS/XWISJVfJldw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219479;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7ZvnGzp8OCiZ+JLrhqiwnbX8N+2D8k1mAy3cMZG/wPI=;
-	b=xuO68s+Rfai7jQhCD3KOXWbitRkEUo5OjUuuhRIRqyzlpY3SIUNSMaUCs7pL3qy2s20C
-	 T4shEF+QlYsFPG1KMaDDwrKDcig3OS9CP9/6yv2DPj0PDVH7AkbTnQ3vT6+QZfxaIQTTy
-	 90ORDSYP/Yl1Ih6Wqjq5MTnYHXD5Mmy/wXMN6UYRIkjkMIZhYLgCNbS1+THR0/py+jqhK
-	 hczlVAsAeFIAfQhOCQQLwzaymmtcwU93PYkYW8CzkpGSgEzUlMNfBdjT9Pi0MOKPGR/Xq
-	 +/pWJI6cxIgiudH1AP0DvSGukFasfQmA7kobfYiCsbK1oYhVSa+Hf90raRhAwLLukFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244729;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=EZE/F4KjoC3T8BW7jFHFbgofy8NMZqOjItVChFV4O7s=;
+	b=TfEqWdt63mieI/8bGcAHWUNODL0NOwhq2BKp2VWHDoYrwXzCN8KPEWQ7fryp0FUBN/e5
+	 SDyqoIyC/29TKH3rPvNGCaMjOPPY+gfAOQKdCBQkGeN9PfR2SBl56GOfphi2nqeFKQQTM
+	 LO39+15/OgyJXhIp0VLHItBxradqMT3+p2qPqO9zHwUToNn7pRoq/yeZulj/M/b3g1o/s
+	 4RUqeLwJjVWygW+pql4iZGnxz7ur1wAZo35BWXmqgtC3S4QB8RyoTbXJAr0VKChwCz2nE
+	 jkX9gPxT+NIr1YHKYb/PDEHZ0YkWk/PE2moVHxZfuRhmd/9IcpWC+Mdghb4+foBvIIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MKYDDUll;
-	arc=none smtp.remote-ip=95.215.58.94
-Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=U7xZWVus;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D16606A329
-	for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 03:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D16606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D91A4606A329
+	for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 10:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D91A4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MKYDDUll
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nDcKsKNicSsttMpwUNtx5YQyguLo5GWAek/cXIc/EsA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797219475; v=1; x=1797824275;
- b=MKYDDUllLRaKmke1CaNeqCZsyAA5cCQ9Ne/3yRsVgGA4wP5eFn+Ps4fmujtpc1TsXkSvS2Gh
- /E2xlMrR69wdBU8oRfhTE0wNgdlBhTIprEY5G+FVgaCaXt1/pEkjoDbmSWBSXT39Dv1tE5mLW2+
- hcyLAm8YEzQOBDR9HDTqcu9c=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 243fe28b1c0713ab;
-	Mon, 14 Dec 2026 03:37:55 +0000
-X-Mizu-Trace-ID: 243fe28b1c0713ab
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a0bcb212-514f-4ff2-9d37-031b5083424d@linux.dev>
-Date: Mon, 14 Dec 2026 11:37:49 +0800
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=U7xZWVus
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1727406f8f.2
+        for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 02:38:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797244727; x=1797849527; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EZE/F4KjoC3T8BW7jFHFbgofy8NMZqOjItVChFV4O7s=;
+        b=U7xZWVusMQQkvJjtNG7hUyDdxr64saEclPTr/7iqojS1zahmqiRXyDyXxV8ZV7W7A7
+         vw/W0tiIKeaULmm4TJIpVbpvkL66bgiNXu0UArTPlAP/7svNs5/tOSo0mzHuwgP6UL2z
+         zoYmq4n1Gu+URQVGEk4pN6KG3VGpbXNHqeuwipGQL18PPwUYlEHtX8FP6Q1sl0dqywsl
+         qM1HTB9rV7sd09jg5Oh3zcjWDOLO3ATjNsxCc/qYyl9Ay/yx2uHfXw33MhdmEG6j3866
+         IWZ9SciSsTs4j6icEMM8wSgGX+fMCPSGiYxfhJza+TG9WXieQbuAlVfWopbc8yZybP70
+         R04A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244727; x=1797849527;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EZE/F4KjoC3T8BW7jFHFbgofy8NMZqOjItVChFV4O7s=;
+        b=JbiWcai0IPZI40b6VaMnVhiueLAhK0rh0wksA9bXP0lUEMh5GBszf+5yXDTjJa8HbQ
+         daIub0b06tZL61ILzvRUP2SmcRmFSFF0X4fZF6ri9GF6GtVE/p9wcC6nqrr08zlwAfFW
+         EYHAZ+BJB9PS8iGQ0XeXWUGJSFHP61ypV0TUIpHdgHVitaoXL1uEzN5mMbdLFOJBcoyi
+         29zMFmtXkilzprOCuLJsr99KhW5+KXRNhbONsNWYL6N0XKwxjCjOCFd7GIs3z6jw8I/d
+         IN3rgNtbpduoCFjd/pZbL0vbEXLffRQ+SfXYx+361KSV33N4S5JA5H66gRZtR4sh0Nww
+         W8Iw==
+X-Forwarded-Encrypted: i=1; AL+hErG6gIgo5hCLZBZ7nBhGs0VSH75l5pQiqbm7ojdASl/fs+pmKFCPqv46KWulToBt2Fa4cw1Fp/n+@vger.kernel.org
+X-Gm-Message-State: AB4q+uECES+PePLWQCmLtUgmO0zz9wJEVdmReXNuvLPWqO2Hm2fpERG5
+	u5pf5xxaodIv1S5ltjPuCLWRTkF/HwWGpTw/eFjgizqVhMhM3gqpIJzX0pOjTjXEboM=
+X-Gm-Gg: AZFdTZeJHQmYvJgrRCLFSNgZkKSi4QmU6st9B0uGdscO4ga3ud5sQqffZIf2xL5x1Rn
+	rnTv4j5ynpqBPyA9cSWxmJJfu83r4E5E8D2SApt6cQbNOJs3haZgA8o66U8MK8wTBIIx/v04mAW
+	oR9pzJqwHjVWyZdvLI4j2m2buqkU5Mb68PVmbDvdWydW/C25TrB2oIODeggiCt+v5iYz4yzzhaO
+	xHdQZOWdvD5S3b/Ltvt5E7Kqzo3PufEtTMxTeLkiDiKZ2x91LcQyA9YYId5ZQQDAzEoxIVD3cEk
+	AE6Oi4zgzzpzCYfOVM6SA680PAA1PCPhBm0Gy3qij8n/Pmc0N1OMgDE3x9k/fIzda0CcMK/M36z
+	/IhgVMQUdxuX/uHyibNXT+qJzeR+YmK9TSBGhRy4cExlOCLsuKvqVo6o8U+RtnljlFWAs2DC+wO
+	IBs1tW7xn1KwZdODaa47emXa/oqUAkZJOez2J+RQNK9MqlIfEefU/9+ibcfhaJibWfT2XS7Vaw6
+	VxwnZGB6/tPPhw369jxFgZI7J8yCXraE6b5qv6hbOof0oY5hcMEr7t93IBIoZrETjn0GWl/YrxE
+	m97mgPiRRRYJeI2ifUlCwxbi66q1mE8GUcSo9B93HbQ=
+X-Received: by 2002:a05:6000:40cd:b0:4df:5f43:cdec with SMTP id ffacd0b85a97d-4e5590ce6camr9064529f8f.55.1797244726620;
+        Mon, 14 Dec 2026 02:38:46 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e873ca1ed7sm161992f8f.19.2026.12.14.02.38.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:38:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:38:45 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	"Harry Yoo (Meta)" <harry@kernel.org>, cgroups@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Tejun Heo <tj@kernel.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Hui Zhu <hui.zhu@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
+ data race
+Message-ID: <ax_HNeXnGLGd-sa_@tiehlicka>
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -58,124 +105,65 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 02/14] cpuset: introduce partition_disable()
-To: sashiko-reviews@lists.linux.dev
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>
-References: <20261212102341.44275-1-ridong.chen@linux.dev>
- <20261212102341.44275-3-ridong.chen@linux.dev>
- <sashiko-outbox-265445@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <sashiko-outbox-265445@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
 
+On Sun 13-12-26 20:26:52, Chris Down wrote:
+> While working on another patch series I found that freeing memory
+> charged to a memcg while it goes offline can
+> 
+>     BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+> 
+>     write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+>      css_killed_work_fn+0x76/0x320
+>      process_one_work+0x59c/0xc50
+> 
+>     read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+>      mod_memcg_state.part.0+0x66/0x460
+>      uncharge_batch+0x17d/0x2d0
+>      __mem_cgroup_uncharge+0x64/0x90
+>      __folio_put+0x12f/0x220
+>      anon_pipe_put_page+0x15e/0x170
+>      anon_pipe_read+0x2b6/0x6c0
+> 
+>     value changed: 0x00000012 -> 0x00000014
+> 
+> get_non_dying_memcg_start() and __lruvec_get_live() check it under
+> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+> memcg is reparented, so that doesn't matter.
+> 
+> Other callers only use it to stop retrying a limit write, reclaim, etc
+> once the cgroup is being removed so it doesn't matter.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
+Acked-by: Michal Hocko <mhocko@suse.com>
+Thanks!
 
-On 12/12/2026 6:58 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] cpuset: partition_disable() transiently exposes clobbered
->    prs_err
-> --
+> ---
+>  include/linux/memcontrol.h | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> commit 0537f78b26fdb41c928744ffb35a521eeb88d077
-> Author: Ridong Chen <chenridong@xiaomi.com>
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 968789451035..e58506977552 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
+>  
+>  static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+>  {
+> -	return memcg ? css_is_dying(&memcg->css) : false;
+> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
+> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
+>  }
+>  
+>  static inline void mem_cgroup_protection(const struct mem_cgroup *root,
 > 
-> cpuset: introduce partition_disable()
-> 
-> This commit adds partition_disable() to consolidate the state updates, CPU
-> mask changes, scheduler domain rebuilds, and notifications performed when
-> disabling a local or remote cpuset partition.
-> 
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 55d797d8977bf..cee437506e5c4 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
->> @@ -1783,6 +1783,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
-> [ ... ]
->> +	spin_lock_irq(&callback_lock);
->> +	cs->remote_partition = false;
-> [ ... ]
->> +	partition_state_update(cs, new_prs, prs_err);
->> +	spin_unlock_irq(&callback_lock);
->> +	/* Only a valid partition has a sched domain to remove */
->> +	if (old_prs > 0)
->> +		cpuset_force_rebuild();
->> +
->> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
->> +	if (parent_changed) {
->> +		if (!parent)
->> +			parent = &top_cpuset;
->> +		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
->> +		update_sibling_cpumasks(parent, cs, tmp);
->> +		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
->> +		WRITE_ONCE(cs->prs_err, prs_err);
->> +	}
->> +	notify_partition_change(cs, old_prs);
-> 
-> [Severity: Low]
-> Can this transiently expose a clobbered cs->prs_err to concurrent readers of
-> cpuset.cpus.partition?
-> 
-> When a remote partition is disabled with a non-parent error such as
-> PERR_HOTPLUG, partition_state_update() publishes PRS_INVALID_ROOT or
-> PRS_INVALID_ISOLATED before update_sibling_cpumasks() walks from top_cpuset.
-> If a depth-1 ancestor's effective_cpus expands, that walk descends to cs.
-> 
-> In update_cpumasks_hier(), cs->partition_root_state is already non-zero and
-> its parent is not a valid partition root, so it overwrites cs->prs_err with
-> PERR_NOTPART or PERR_INVPARENT.  cpuset_partition_show() reads both fields
-> without cpuset_mutex or callback_lock:
-> 
-> CPU0                                      CPU1
-> partition_disable(cs, new_prs, prs_err)
->    cs->remote_partition = false
->    partition_state_update(cs, new_prs, prs_err)
->    update_sibling_cpumasks(&top_cpuset, ...)
->      update_cpumasks_hier(ancestor, ...)
->        WRITE_ONCE(cs->prs_err, PERR_NOTPART)
->                                            cpuset_partition_show(cs)
->                                              READ_ONCE(cs->prs_err)
->                                                <-- wrong error string
->        cpuset_update_tasks_cpumask(...)
->    WRITE_ONCE(cs->prs_err, prs_err)
-> 
-> While the sleepable walk runs (and even after notify_partition_change()
-> wakes monitors on any invalidated child partitions mid-walk), concurrent
-> readers of cs's cpuset.cpus.partition observe the invalid state paired with
-> the wrong error reason until WRITE_ONCE(cs->prs_err, prs_err) restores it.
-> 
-
-This was reported on v8 as well, see my reply there [1].
-
-This is an existing issue, not introduced by this patch. For a remote
-partition, update_sibling_cpumasks() walks the children of top_cpuset
-to update the siblings. It only skips cs when cs is a direct child of
-top_cpuset, so for a deeper remote partition the walk descends through
-its ancestor and reaches cs, whose remote_partition flag has already
-been cleared. update_cpumasks_hier() then overwrites cs->prs_err with
-PERR_NOTPART or PERR_INVPARENT. The baseline remote_partition_disable()
-does the same walk, and update_prstate() restores prs_err afterwards,
-so the same window exists there.
-
-The final value is correct, and only the error reason shown in the
-window may be stale. I don't see a clean way to avoid it in this
-series, as update_cpumasks_hier() does not know which cpuset started
-the disablement.
-
-In a follow-up series, which will be sent after this series is merged,
-I plan to stop using update_sibling_cpumasks() to update sibling
-partitions. The walk will then no longer reach cs, and this issue
-will go away.
-
-[1] 
-https://lore.kernel.org/cgroups/20261208112928.753766-1-ridong.chen@linux.dev/T/#ma3c28bab394fd73c106525c5bf69dd1761e88d66
+> base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
+> -- 
+> 2.56.1
 
 -- 
-Best regards
-Ridong
-
+Michal Hocko
+SUSE Labs
