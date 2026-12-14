@@ -1,80 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253570;
-	b=B6qeJI4gc8nHzTfWi/goLOuWMY9IssZDANZ/YuHMPlMUN8mz7utI6k7qwv5vHaGxFxRM
-	 FJ2L3xUlQ+ga8POKpkdlUOUXMYuyeEJUjPjxMCp1qZBurC0av45YawjHYJY9kX/XcZAk8
-	 7OfQiJI3qf1ygg2iAIq/KPxrmW/1FfoFjbHM3KsvS4ZXrw2rpa3cfh7vAQVGH771uJ3Js
-	 Px7jsrHz1PvHMpenCT/AZXWQs6MAAIRXNa0aELzC9Z0+S+MaVRgNoUznFjvjoe8MXKXUj
-	 NNREmes5QYGmkOJDZpf5i6AcsOrMC9CwP8kWPp30Rolm6C7B8NSLMXRF9qkXyvNLhSw==
+	t=1797254724;
+	b=nFmV+nplzZFV/eTO2rQkgLNCuER9lmxj21rpYRmoXJal9UU5iFk15dfD1DFS+V1kgJMf
+	 U8TUmFuHaDJnVhchwy0bEbueaMVsNs9udNv6QZhBk//m18NjC21lg/lmYbyC+YCjnM7w8
+	 7AoQNXqwrdie2d59yI2CYcXhvr9sbDbdJoZnneDz7V6xVO01kDRZcTql07ZPghT0K2Qfv
+	 xn+xm+hVy5Ebl+TTxKcqD7u8Je0EsxaJMfKEM+tsrfNpBSm7Bs5KU9yOs+S8QguqMoCmc
+	 SpnznwgOqp7eiDKKOx2nSgSmDij8uheO1fVbA4fB2Z1+cEqlNcLNqxo6+Ak3lBrHd8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253570;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
-	b=ClSfnshJTlo753t5UiQdzKIwkBTITFHlV/zYj9iBEPCUlnrecOFHC33Ewozoy/qSfya1
-	 CE6CHFHhMCEnvxCK7Gpw9UB0dS9+rCZ7jqQgvukDIT+QLX4S93fVsZBfT0hoUDxex+lru
-	 1Z7ayJXuo4ZGT8iNwF4wdb7tse36MZkEUDgMkRg48sjxM0VySm4/SkecYufsBvnItLMPE
-	 tDdiVetIwUfr0zy5iSSqTEp8VcxNtcjFW+lvj2ll7LykCk2WdDQ4A0EFTCSE+I4SHxHtY
-	 3Ra5dSb6Ag5DljBNBIU+G5OoX9cDHpJvh/E352nGCiuu9O9U83ERLuK59u/EGNBjjMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254724;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CH9YSD0Udfk+bm9LEHs4donO0jtyRLoh024mU5pmrhI=;
+	b=uZLPglVcFYilhqX0Ux1NnU7/M+eVDYynoyO2st0+Txvj66OZjnl35nQELh+r1tW4zkRf
+	 9BcgPg2TY4cMriD/Z7/rCkKwzf21dD5MzkvV1fHlmH4mMVJVc29Q9SRg/YIKngvejdWgf
+	 zEjUwjM/N8Npl0XYcEmOZNW9Z4elvZHxmGt+JkIopKzTnH1vTavxPdv2fA5MXDAvrDxyb
+	 9b4M5HdK41vxnpxVBgsGjy8QW5P85FHCmZOd4DuSP5qIb0worcRRYMIqAEv5e7iBaCEFx
+	 9Kayx14xLuzj0MPi5yTYHOkz8TmxoEY54syOglyIJdv6fxOF/WtufeL/x6ZFQrKc/Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R0INdTys;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gBuwgjxf;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D0A606A32E
-	for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 13:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2D0A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE289606A331;
+	Mon, 14 Dec 2026 13:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE289606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R0INdTys
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797253568;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
-	b=R0INdTysTRy1TL5g5O8Vqr6Z9Mxfly9pVMRvPMkmWypQB0y2LqwXlvsigPpRRlcjkKuuzW
-	BzGg5Rnz+nlTKIBauBIWzfL2l1MbSRLvgweaNGVrGyVL/eJQmmykxfNYUUSA0v3685FKKs
-	tfgEq5Oxx2plBG4Wd0tTzhYR3qlq5wI=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-132-YDLs5WVRNaqxM1OCYRuMCg-1; Mon,
- 14 Dec 2026 13:06:01 +0000
-X-MC-Unique: YDLs5WVRNaqxM1OCYRuMCg-1
-X-Mimecast-MFC-AGG-ID: YDLs5WVRNaqxM1OCYRuMCg_1797253560
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4D798195608F;
-	Mon, 14 Dec 2026 13:05:59 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 479B830002D3;
-	Mon, 14 Dec 2026 13:05:55 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Mon, 14 Dec 2026 14:05:58 +0100 (CET)
-Date: Mon, 14 Dec 2026 14:05:54 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>
-Subject: Re: [PATCH 01/13] sched/signal: Add helpers for using signal_struct
- to refer to a process
-Message-ID: <ax_psgvWUO5g8MqB@redhat.com>
-References: <20261212013028.2105011-1-tj@kernel.org>
- <20261212013028.2105011-2-tj@kernel.org>
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gBuwgjxf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=CH9YSD0Udfk+bm9LEHs4donO0jtyRLoh024mU5pmrhI=;
+  b=gBuwgjxfsaezk6zcU9+q7rCTjXjpG1P41aiCWLjMkLKnbJuhdxSkEjcx
+   Tb5IVM57pMZ7l/uNDV/T5EyqxZFYFs7IklqVrQAwa9SscKTZ0ZrkcEAYd
+   E6p3O8VM2lNCbPI64h02SqzWAlh47WP5zKBFMIzmh9tVG7+aTPk55F0lu
+   M=;
+X-CSE-ConnectionGUID: lVaf+009ToGo1Q/qWdSATg==
+X-CSE-MsgGUID: /ag7gCrfQPu3Rc5rLzStIA==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,100,1794870000"; 
+   d="scan'208";a="165617235"
+Received: from nr-lil-536.grid5000.fr (HELO gros-106.nancy.grid5000.fr) ([194.254.60.35])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 14:25:22 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Subject: [PATCH] cgroup/cpuset: Consider affinity of top cpuset when attaching
+Date: Mon, 14 Dec 2026 14:22:13 +0100
+Message-Id: <20261214132213.382602-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -84,50 +70,69 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212013028.2105011-2-tj@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Transfer-Encoding: 8bit
 
-On 12/11, Tejun Heo wrote:
->
-> signal_struct is shared by all threads of a process and lasts as long as the
-> thread group does, but nothing uses it to refer to a process. Only the tasks
-> of the thread group hold references on it, put_signal_struct() is static to
-> fork.c, and there is no way to get from one to the leader.
->
-> cgroup is going to track which cgroup a process is in through its
-> signal_struct and walk the processes of a cgroup through them. Prepare for
-> it by adding the helpers it needs.
->
-> - get_signal_struct() and put_signal_struct(), now available outside fork.c,
->   to pin the signal_struct a walk is at.
->
-> - signal_get_leader() for the leader with a reference, or NULL if it was
->   reaped.
->
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Cc: Oleg Nesterov <oleg@redhat.com>
+Tasks attached to top_cpuset can get all possible CPUs, while tasks
+attached to other cpusets only get active CPUs. On v2, cpuset_attach()
+skips updating the tasks if the source and destination cpusets have the
+same effective CPUs and memory nodes. This ignores the difference above
+when some possible CPUs are not active. As a result, a task moved from
+the root cgroup to a child cpuset keeps inactive CPUs in its affinity.
+It may run on them once they become online, even if they have been
+assigned to another partition.
 
-Tejun, this is the only patch in this series I can understand ;)
-And it looks obviously fine to me.
+Do not skip the task update if top_cpuset is the source or the
+destination and not all possible CPUs are active. Enabling the cpuset
+controller in the root cgroup moves tasks from top_cpuset to multiple
+child cpusets at once, so the task iteration can now be done with
+multiple destination cpusets. In this case, use the destination cpuset
+of each task and set old_mems_allowed in all of them.
 
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+This issue was found with the help of random testing. I used coding
+agents to help write this patch.
 
+Fixes: 7fd4da9c1584 ("cgroup/cpuset: Optimize cpuset_attach() on v2")
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+---
+This is based on cgroup/for-next.
+---
+ kernel/cgroup/cpuset.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-> +static inline struct task_struct *signal_get_leader(struct signal_struct *sig)
-> +{
-> +	struct task_struct *leader;
-> +
-> +	guard(rcu)();
-> +	leader = pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-> +	if (leader)
-> +		get_task_struct(leader);
-> +	return leader;
-
-Or simply
-
-	return get_pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-
-Oleg.
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 2a34edc4ae13..c960072dc54a 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -3414,19 +3414,26 @@ static void cpuset_attach(struct cgroup_taskset *tset)
+ 	 * and mems. In that case, we can optimize out by skipping the task
+ 	 * iteration and the destination cpuset list is iterated to set
+ 	 * old_mems_allowed.
++	 *
++	 * Tasks in top_cpuset get task_cpu_possible_mask() instead of active
++	 * CPUs, so don't skip if top_cpuset is the source or destination (it
++	 * is on an attach list only then) and not all possible CPUs are active.
+ 	 */
+-	if (cpuset_v2() && !attach_ctx.cpus_updated && !attach_ctx.mems_updated) {
++	if (cpuset_v2() && !attach_ctx.cpus_updated && !attach_ctx.mems_updated &&
++	    (!llist_on_list(&top_cpuset.attach_node) ||
++	     cpumask_equal(cpu_possible_mask, cpu_active_mask))) {
+ 		llist_for_each_entry(cs, dst_cs_head.first, attach_node)
+ 			cs->old_mems_allowed = attach_ctx.nodemask_to;
+ 		goto out;
+ 	}
+ 
+ 	cgroup_taskset_for_each(task, css, tset)
+-		cpuset_attach_task(cs, task);
++		cpuset_attach_task(css_cs(css), task);
+ 
+ 	if (attach_ctx.task_work_queued)
+ 		schedule_flush_migrate_mm();
+-	cs->old_mems_allowed = attach_ctx.nodemask_to;
++	llist_for_each_entry(cs, dst_cs_head.first, attach_node)
++		cs->old_mems_allowed = attach_ctx.nodemask_to;
+ out:
+ 	clear_attach_data(&src_cs_head, false);
+ 	clear_attach_data(&dst_cs_head, false);
+-- 
+2.34.1
 
