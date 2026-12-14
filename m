@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797259530;
-	b=K//sXYBCS7LwCiYo+aN0SsOq9qmBa/rURPVBmBjLHW3JFXOBnnUXv+G4GngDgkeB9p5A
-	 jk7DmOv21B2BwJa/6TRKqWZUffdiFZwgdiCeud8T4YnbnAK5WKS59zOO/eKy5A9rU1C4M
-	 3TU5BQUXtK8GGFy/FWdTv8ZGQjQP9kANjoHZPtQxR4YIL9SQjyZG/vnHKOzf/nZu7yWHP
-	 LiFQ2aw2MnJ29/SsYQYBsWXh0Skj5hTSaJPMwTqYuiHiUKA9gpd21JI+w4nQ8SCyizFFZ
-	 TR2Yrm3221eXCurlkAjdgf5Cl6bVKvR2oQYldIlUyi5IgxSOuI5PhMG+ITGHuGtVJqg==
+	b=5gyFpzIk7qwY9pmapjQVYy07nQ7Mb4tEWYq4cfML+bL3wow/SIbUz+bO5chdv/l3idC0
+	 BqIuXMJwpG7AO9kzZiJ3ztEXqrO1sNcltcTAkXZNHnbuoRYcdEB+wnvkdwwEuqwV7OdV/
+	 WjefASsMwPK+mWt2gG/8oy+C+9Hfg7IPyeTFyq4V/n+lwtM4L9W1AkzGa50F+F3AsZSBj
+	 CkGgnRh4u1YBfQ4vUuWkhz11insc1/kYWX/uHzBwx1mDmvlNMieKV5NJcGFC6Y00sPLhz
+	 pW/RxkLrb7ih9VpMZnwlw/N1mOQRZBW3yJUi51fqUEII2lr4X4yjOTtoi8izLJhu4rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259530;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MVjlHm+94LtDuzgxxrusaUURNm6uMKvQ6DgMiA8rKNE=;
-	b=z30jbBVwCKt1bMIxxiTL7uYuA2BVBDxDg70cDkKXIgryEbMv4VzTLfyHQUrj1GhVx9lM
-	 7hMzb4iwPqidIBOO/I8rowf7UoRgEmb7WUNg9aLDlWG1aUbP44VP2BXyAjjGi5PhQH1JH
-	 TDuNdZ+ie6Y3iC7eBDk1m9G25IvDzJ3eXUCvUG4Gpf2tF7LDo/i8uk4B+tbW4ilgt3lbR
-	 aydvpFMPE+AohUCCoG9QIpNwzQyz03gnOV0xoHAlXn1q7QKT4q/hst0YSyS5h1gbDvswn
-	 tu2F1MzoSS1UQ3z7vuS8hsSFdSV/IqpOwe3cfrRm+g8Jdj+F1GB/AmFONgavLKno1tw==
+	bh=oQBkMC5/A8nBIhJ1Hl6XlKeZRdT+nt2z3aAld9DAqo4=;
+	b=r21KNGJVEVlgD2wutRz+ypnxsS8bVwjgxUniuzYjLE8+4WShej2EVkoZFlToOadz1IOF
+	 NKzhUry3s0Iu+m1PQkosQN8nvv/k/itu6gCNyUlLs+ASdBBOKI9ViOjOZbN2K/F6//D63
+	 DCJoyaEIUqdNMo9/uAZQ1sDo65cubZjqUP0rW/Pd0WjmFDcld0pZ8wk+a+wKBDxDosKqn
+	 Hsdd5M1rMp8H5w6khaNIDLTphaU8jEn5rDzVX4+aBNaFc3AizqSEkpbQfkSbolgsjvXuu
+	 j1ziUVE/f1zBT2E4SnkYKgrwFeiH/wFBZfW1U1d9DXtEMMBuJLLjEfG0yrti7DZijrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Rv36RNfF;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dB82iyx8;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956046072113;
-	Mon, 14 Dec 2026 14:45:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956046072113
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07520607212F;
+	Mon, 14 Dec 2026 14:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07520607212F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Rv36RNfF
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dB82iyx8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259518;
-	bh=MVjlHm+94LtDuzgxxrusaUURNm6uMKvQ6DgMiA8rKNE=;
+	bh=oQBkMC5/A8nBIhJ1Hl6XlKeZRdT+nt2z3aAld9DAqo4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Rv36RNfF711ThW5uA0gjL4fSPrcJqc/sxO27zmQxJltwWyieMbFvF05M7kIglad0/
-	 7oQr7CANM54chEIuupA3GA/gPbeQmmjSr4SUvk3nOQIqB9mY31m361XNmmDwfnZFAf
-	 c2II7I/KQhHZOan2mug7cIcrq4vne1hsM1FASaPgpNI540bOAMWmxfJ4RTDh81e0Wj
-	 YkURVdufHYH0uLObt7mK8cJAHnNi0gYX6vpkoVtXVlMMXcDbiCgldnhsXz15RpOcUJ
-	 EUHZSaAPowgWw0CHo0aWO5q9x0l10W7PYLtY2HehAfb8PA+7Lqn8PytEIUWnkZOwz0
-	 PGWQpX1S4om/w==
+	b=dB82iyx8FoB/7vsxNlzoaFyuDzEO0wZQpBvXM2RbLDnHWPcQ9LSy8DvBKAhflYV4u
+	 NhyVKQEpLI1NJn1nBl7qppoFYAGT83syhAYy6X7un5OcW/UdktVWy83wxJeBo49dpF
+	 wAUGIFz4LQilTQBuFMZcvZbexBrWfKh4wSnCexZnx6aTFuIY9QGwcw+SPrCLLB2DoN
+	 LKiR8V2LqGiWkHpnrOLgM/dHlnYODPCBv1UeZYL/elRKRlciDnM8cGrmqWpy8SECHd
+	 82C396yACHHXdm1uxymakOTNstx8L2yJyM7qxGfcuneX+vwFQyDLlP2H+I0kiJ8mxA
+	 /vwPpsON6vOCg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z23SXzzgNR;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z262vczfZJ;
 	Mon, 14 Dec 2026 09:45:18 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 41/58] sched/deadline: Cancel the replenishment timer with the parameters
-Date: Mon, 14 Dec 2026 09:44:52 -0500
-Message-ID: <137d95b9231ae392e40b8c1c32763681b6bd442f.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 43/58] sched/deadline: Check the runtime of a task that comes back runnable
+Date: Mon, 14 Dec 2026 09:44:54 -0500
+Message-ID: <1d8949e5d063ea594c3826440b222ea73fe1ceff.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,63 +101,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE has its parameters cleared at its
-0-lag time. Its replenishment timer can still be armed then. If the
-task comes back and throttles before that timer fires, start_dl_timer()
-does not restart it, since it is queued. The replenishment would then
-come at the period of the reservation the task left. Too early, it would
-give the task runtime it has not earned. Too late, it would delay the
-task by up to a period.
+Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
+keeps the runtime and the deadline of a task that leaves
+SCHED_DEADLINE. A task that comes back before its deadline goes on with
+them. So leaving the class and coming back gives no new runtime.
 
-Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole") armed
-the replenishment timer when a task leaves the class. The timer then
-reset the task if it was still out. Commit 209a0cbda7a0
-("sched/deadline: Improve the tracking of active utilization") moved
-that reset to the inactive timer, at the 0-lag time. Nothing cancels
-the replenishment timer there.
+But the task can come back with new parameters. If it is asleep, its
+wakeup checks the runtime left against them, with dl_entity_overflow().
+If it is runnable, enqueue_dl_entity() starts a new period only if the
+deadline has passed. The runtime left is not checked.
 
-The timer of a throttled task fires at its next period, which can come
-after the 0-lag time. A task that yielded is throttled with runtime
-left. Its 0-lag time comes before its next period. Before this series,
-the 0-lag time of a constrained-deadline task that overran by little
-also came before its next period. "sched/deadline: Count the 0-lag time
-from the next period", earlier in this series, moves it after the next
-period.
+So a task can come back with a smaller runtime, and still run on the
+old one. Admission control counts only the new one. Juri Lelli found
+this case. On v7.4-rc2, a task of 50ms every 100ms came back through
+SCHED_OTHER with 10ms every 100ms. It ran 39ms of the next 100ms.
 
-Fix this by cancelling the timer where the parameters are cleared.
-This includes task_non_contending(). It clears them at once for a task
-that leaves the class after its 0-lag time.
+Fix this by applying the wakeup rule to a task that enters the class
+runnable, with update_dl_entity(). It starts a new period, or reduces
+the runtime of a constrained task, if the runtime left does not fit the
+new parameters. The task gets no more than a wakeup would give it.
 
-The Sashiko AI review of this series found this. It has no reproducer.
+The return_running_new_params case, added to deadline_bw_test later in
+this series, tests this. It fails on v7.4-rc2 and passes with this
+patch. The return_asleep_new_params case tests the wakeup, and passes on
+both.
 
-Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
+Fixes: a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
+Reported-by: Juri Lelli <juri.lelli@redhat.com>
+Closes: https://lore.kernel.org/all/avHvPjz4dL0zNyGb@jlelli-thinkpadt14gen4.remote.csb/
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 2 ++
- 1 file changed, 2 insertions(+)
+ kernel/sched/deadline.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index eb19aa4de2ab..c50139eafa80 100644
+index edaf12a86b51..a44507880706 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -815,6 +815,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
- 				if (dl_task && READ_ONCE(p->__state) == TASK_DEAD)
- 					sub_rq_bw(dl_se, &rq->dl);
- 				dl_task_release_bw(p);
-+				cancel_replenish_timer(dl_se);
- 				dl_release_params(dl_se);
- 			}
- 		}
-@@ -2677,6 +2678,7 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
- 		}
- 
- 		dl_task_release_bw(p);
-+		cancel_replenish_timer(dl_se);
- 		dl_release_params(dl_se);
- 
- 		goto unlock;
+@@ -2943,6 +2943,14 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		update_dl_entity(dl_se);
+ 	} else if (flags & ENQUEUE_REPLENISH) {
+ 		replenish_dl_entity(dl_se);
++	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
++		/*
++		 * The task enters the class runnable. It may come back before
++		 * its deadline, with the runtime left from older parameters.
++		 * Check that runtime against the new parameters, as a wakeup
++		 * does.
++		 */
++		update_dl_entity(dl_se);
+ 	} else if ((flags & ENQUEUE_MOVE) &&
+ 		   !is_dl_boosted(dl_se) &&
+ 		   dl_time_before(dl_se->deadline, rq_clock(rq_of_dl_se(dl_se)))) {
 -- 
 2.47.3
 
