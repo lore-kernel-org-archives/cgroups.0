@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259531;
-	b=nsuK8yS3qY0kBf+YMU6EtTIVYEty4beS/9HJgEUTlMTIOoD9ONpDqXGnNvVpfLQn0sKB
-	 0ITFyzIREOxUuiY3nj4DS61iItJuReXJShjokTl/EOVVfUHbVdCkC9RB5OoV0Ro1N5QVK
-	 TW40ksTwWKWADvpBV0BWwiuLs9ecOQeRWbGB/aq3MXrGKhKpgnmodb776BQ4oyspVIl1s
-	 qn8zxTkNItz5r/Jj3Ll9zVXraF7QkCQSngRHpfDt1iFyIy+faCcWrAutAmogvBXfB9utS
-	 /mNN8iZ9bA+IEgPuVz4LJzYUQ6CYLQRShiZ32Q35PJWNN/YGI9qnUwK8/T/k2DhtPuQ==
+	t=1797259537;
+	b=Dveq90tvXimkvYXCjm9vrktEkVvjz2tMuzfNSrN5xDwTeNBrAit6FvolOziSHlb+Z5+J
+	 8lJq6BClBhvgjmcu8p2sM1epS3RHtqRvxwjpw8DKYCN04wnLw8uvD92fwLhtruXNKSBnb
+	 KIQLmXAMMcXA5x4oodQI2MHvHROw2U+vDHAx953oMiEeM/LA9iDEAFdMo3/2Bfg4rrJBp
+	 4Db9On21lXKA1LTr82yLsphXYTuRoH1Rj/UPyC95yVwvwR12rDR2btWPWJO9rbzFnpPNb
+	 NFS584OYw9deQS4DQP+rZFjquy/3F4ylbxWD4mZ+3X6M/dWtzJwKC7xZA6tOYxezOKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259537;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NOJ7tter08B6SZMc1O93KeF08as+wLkrnpRTKW6uofQ=;
-	b=rM/sFY7G2YQFdXxoqLUp6/+NxQbaNV+D1b2DWD/FQnqaR9/JPMfdp1I21FXDBVw+AWcf
-	 R+4BH18DFDK4xhJmn4sYFUE+b4MAyVMZjNQZwpe4zOLysu2WAG/KmR4UOc6k9NL5rS2KL
-	 CoN/urpup/9RWVaxK/QIrCXlxfUE4gQ+fwhdzgFNsqOjaVU2b2nTx5waO5O8MgFc0Teyc
-	 E+46JYXjuwfeLjyF1I9KKB+GIyreaj09f89qVVj6srjAQWqXMU+GZDzW8JfyQu7NLcgki
-	 b6q5AqN3cgZiTEPnXu3GHcL3t5keDXq3IsBeX1ipEr0XQIQPbP7s5WhfzF8BZGdDW5g==
+	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
+	b=GeHVnjQ4rmDfaIZg/9X0MqM5Mcj5Vyr7c7KmpjRqpEztrUJdHTNcNPps83gaZvgDHTaW
+	 J1lQhs/jsOuWaIXx2OQM94Bi4JTADSm+noJnPZtI0KHs67lvqZgnpXSIx895yzdEYwUh4
+	 wtCXPSin3EyVDxIZfGssK6uU12atyV6mkNn6JEhx0cAeXXFu+oCIkd3Itc4Cz3tOrPaW+
+	 jAZWMC/Pk55EuavMi/rP62OC1jUsh5t3zcOoAv3F1EMWvG5ZiKxUVzOQ7lPpGbG1nqhqc
+	 7IVbiZzs+Ar15WOBgdHLKvfzH2HBWM+bqQSkMp8PUffSBhtuQ4exUl83ikxWOT9IVQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eZIUZ4E+;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pEfFC1Qe;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CFB60A2630;
-	Mon, 14 Dec 2026 14:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67CFB60A2630
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B7A6077CC2;
+	Mon, 14 Dec 2026 14:45:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B7A6077CC2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eZIUZ4E+
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pEfFC1Qe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259519;
-	bh=NOJ7tter08B6SZMc1O93KeF08as+wLkrnpRTKW6uofQ=;
+	s=smtpout1; t=1797259521;
+	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=eZIUZ4E+/h+dgG2G6Owmf1pRliHRZCy9GFXNFp8PtwByAVv1S8F5PGdLAZ8wgisWd
-	 op/tUsp0r+X1SSbWet9KLbfEpWhw1C9BWSszIFz70BJ2NU30TxQSsdIiEMUMgShpyb
-	 WHAYSSFFuSjvJvD6sK4Nv/PF0gHzuYycCmYyOMJHCQkDnSdqdlAmxJuFVwvyGvLC/q
-	 N91qhnIwmEEI8Se2S0eltULPTKImzYqVrnx4jYVJljaP8H4OlGn92Nqx8Ilai/N/CV
-	 GhiO2rwgpRzvtw283OmZuxirW9apBjbz3XwUW8sdEptjI2xqiohe8RZV1ta0tyQSvJ
-	 CW/F5Uqxf2cBw==
+	b=pEfFC1Qe+MTQE8elzyv4mZ0mXFYKFl5RnWSOncKZlFyNVEiSQ/SBvbXwST6Vul1/i
+	 pPOBh565bSaGlrPN9FBBOaxP9/UutWcPfWrNWhyS0y6bf1eof0/E05AoM2pgB4coD8
+	 p60sVGPm4v8eYsIV/S13KzKZkTEWFALfI/9kWsMQKqKceShcI/ue7XRfA2Ghr6o5uD
+	 Soi1M6WtWqOtFjrE1m1kU31gZB88nI0R/WPV2w3kGGYpvnFatbLyRo+OJdRyDMdj85
+	 xXfchQON5W2roceggE8lX5YibkpOSIFZiS+pq9BMTW+Hlm8p/8zqCjPW5jRlvZUDGF
+	 UUBIMT0aQgANw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z32hZlzgNV;
-	Mon, 14 Dec 2026 09:45:19 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z53yK2zfQZ;
+	Mon, 14 Dec 2026 09:45:21 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 46/58] sched/deadline: Add a flag to check the runtime at the next enqueue
-Date: Mon, 14 Dec 2026 09:44:57 -0500
-Message-ID: <80b5de0dc3adf587e78d4deaac3c3adec76dc7d7.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 58/58] sched/debug: Keep a dl server write out of a root domain rebuild
+Date: Mon, 14 Dec 2026 09:45:09 -0500
+Message-ID: <826e1c1143b3d2562a7f73b25bde7a1285a59d59.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,126 +101,206 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The later patch "sched/deadline: Keep the debt of a task across a
-change of parameters" applies new parameters to the period in progress
-at sched_setattr(). It leaves three kinds of task as they are:
-- A task with no period in progress: it is new to the class, or it
-  left the class and its old parameters were cleared.
-- A boosted task, which runs on the reservation of its donor.
-- A task that comes back to the class with the same parameters, before
-  its 0-lag time. It still has its old runtime and deadline.
+A write to the runtime or period file of a dl server in debugfs is an
+admission. dl_server_apply_params() tests the new bandwidth against the
+total_bw of the root domain. The enable and the disable of sched_ext
+admit server bandwidth too, when they attach the ext or fair server.
 
-The runtime left and the deadline of these tasks were set before the
-change. They need the check that a wakeup does in update_dl_entity().
-A wakeup does that check, and so does an enqueue that brings the task
-into the class. A requeue inside the class does not, such as the one
-of sched_setattr() or of a deboost.
+CPU hotplug and a change of a cpuset partition rebuild the root
+domains. A rebuild clears their total_bw, then walks the task list to
+count the deadline tasks again. In between, total_bw lacks the tasks.
+So the admission of a task takes cpuset_mutex, or dl_accounting_mutex
+without cpusets, as the rebuild does. The server admissions take
+neither lock. Inside a rebuild, they can go wrong in two ways:
+- An admission can pass where it should fail. The root domain then
+  holds more bandwidth than its limit, and its deadline tasks can miss
+  their deadlines.
+- A CPU passes through def_root_domain during a rebuild. An admission
+  there is tested against the wrong root domain, and can fail. When the
+  disable of sched_ext fails to attach the fair server, an RT task can
+  starve the fair tasks of that CPU.
 
-So add the flag dl_new_params. The next enqueue of a task that is not
-boosted checks its runtime left and clears the flag. For a queued
-task, this is the requeue of sched_setattr() itself. A throttled task
-keeps the flag, and its replenishment checks its runtime left. A
-boosted task keeps the flag until its first enqueue after the deboost.
+A test kept CPUs 6-7 in a partition root. In a loop, it made and
+unmade a partition root of CPU 7 below it. Meanwhile, it enabled and
+disabled scx_simple 300 times. Deadline tasks filled the root domain of
+CPUs 0-5, and the enable attaches a server on each CPU. So no enable
+should pass. The kernel was tip sched/core with "sched/deadline: Clear
+the default root domain in a rebuild of the accounting". In 2 guests of 8
+CPUs, 292 and 295 enables passed. One disable warned "failed to
+re-attach fair_server on CPU 6". With this patch, no enable passed.
+With room left in the root domain, all 300 enables and disables passed,
+with no warning. Lockdep reported nothing.
 
-The flag comes in its own patch, so that the later patch is smaller to
-review. Nothing sets the flag yet: no functional change.
+Fix this by taking cpuset_lock(), then dl_accounting_lock(), around the
+server admissions. They do not wait for a cpuset attach, unlike
+__sched_setscheduler(): an attach moves tasks, not servers.
 
+The lock order holds:
+- The debugfs write holds no lock when it takes them.
+- sched_ext takes them under scx_enable_mutex. Its enable already takes
+  cgroup_mutex there, and cpuset_mutex nests inside cgroup_mutex.
+- No holder of cpuset_mutex waits for the disable work.
+
+Older trees need cpuset_lock() only. Before "sched/deadline: Rebuild
+the root domains' accounting from the task list", only cpusets rebuilt
+the accounting. Trees without commit e7b63427fdb4 ("sched_ext:
+Auto-register/unregister dl_server reservations") need only the
+debugfs part.
+
+Fixes: d741f297bcea ("sched/fair: Fair server interface")
+Fixes: e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server reservations")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- include/linux/sched.h   |  6 ++++++
- kernel/sched/deadline.c | 32 ++++++++++++++++++++++++++------
- 2 files changed, 32 insertions(+), 6 deletions(-)
+ kernel/sched/debug.c   | 24 ++++++++++++++++++------
+ kernel/sched/ext/ext.c | 40 +++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 53 insertions(+), 11 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 8d42b125a5ba..1ca809cb40d6 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -711,6 +711,11 @@ struct sched_dl_entity {
- 	 * @dl_bw_oncpu tells if the this_bw of a runqueue counts the task's
- 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
- 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
-+	 *
-+	 * @dl_new_params tells that the runtime left still needs the check
-+	 * that a wakeup does, after sched_setattr(). The next enqueue does
-+	 * that check, or the replenishment of a throttled task. It stays
-+	 * set while the task is boosted.
- 	 */
- 	unsigned int			dl_throttled      : 1;
- 	unsigned int			dl_yielded        : 1;
-@@ -724,6 +729,7 @@ struct sched_dl_entity {
- 	unsigned int			dl_defer_idle     : 1;
- 	unsigned int			dl_bw_attached    : 1;
- 	unsigned int			dl_bw_oncpu       : 1;
-+	unsigned int			dl_new_params     : 1;
- 
- 	/*
- 	 * Bandwidth enforcement timer. Each -deadline task has its
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index fa89bb2c81df..55bc42a16edf 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2899,8 +2899,9 @@ static void __dequeue_dl_entity(struct sched_dl_entity *dl_se)
- static void
- enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- {
--	WARN_ON_ONCE(on_dl_rq(dl_se));
-+	bool new_params = dl_se->dl_new_params;
- 
-+	WARN_ON_ONCE(on_dl_rq(dl_se));
- 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
- 
- 	/*
-@@ -2938,6 +2939,15 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		return;
- 	}
+diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
+index ae221bf214e3..de627e1d087c 100644
+--- a/kernel/sched/debug.c
++++ b/kernel/sched/debug.c
+@@ -377,6 +377,13 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 	if (err)
+ 		return err;
  
 +	/*
-+	 * Clear the flag: the code below checks the runtime left, as a
-+	 * wakeup does. A throttled task keeps the flag until its
-+	 * replenishment. A boosted task runs on its donor's reservation:
-+	 * keep the flag for its first enqueue after the deboost.
++	 * A change of the server's bandwidth is an admission. Keep it out of
++	 * a rebuild of the root domains' accounting, like the admission of a
++	 * task (see dl_accounting_lock()).
 +	 */
-+	if (!is_dl_boosted(dl_se))
-+		dl_se->dl_new_params = 0;
-+
- 	/*
- 	 * If this is a wakeup or a new instance, the scheduling
- 	 * parameters of the task might need updating. Otherwise,
-@@ -2948,12 +2958,21 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		update_dl_entity(dl_se);
- 	} else if (flags & ENQUEUE_REPLENISH) {
- 		replenish_dl_entity(dl_se);
--	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
- 		/*
--		 * The task enters the class runnable. It may come back before
--		 * its deadline, with the runtime left from older parameters.
--		 * Check that runtime against the new parameters, as a wakeup
--		 * does.
-+		 * The replenishment starts the next period at the start of
-+		 * the last one, plus the new dl_period. After a change to a
-+		 * shorter period, that start can be in the past. The task
-+		 * would then get a full runtime with a deadline close to
-+		 * now. Check the runtime left, as a wakeup does.
-+		 */
-+		if (new_params && !is_dl_boosted(dl_se))
-+			update_dl_entity(dl_se);
-+	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
-+		   !is_dl_boosted(dl_se)) {
-+		/*
-+		 * The task enters the class while it is runnable, or it has
-+		 * dl_new_params set. Its runtime left may come from older
-+		 * parameters. Check it as a wakeup does.
- 		 */
- 		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
-@@ -5312,6 +5331,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
- 	dl_se->dl_defer_running		= 0;
- 	dl_se->dl_defer_armed		= 0;
- 	dl_se->dl_bw_oncpu		= 0;
-+	dl_se->dl_new_params		= 0;
- }
++	cpuset_lock();
++	dl_accounting_lock();
+ 	scoped_guard (rq_lock_irqsave, rq) {
+ 		old_runtime = runtime = dl_se->dl_runtime;
+ 		period = dl_se->dl_period;
+@@ -397,7 +404,8 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 		if (runtime > period ||
+ 		    period > dl_server_period_max ||
+ 		    period < dl_server_period_min) {
+-			return  -EINVAL;
++			retval = -EINVAL;
++			break;
+ 		}
  
- /*
+ 		/*
+@@ -409,17 +417,21 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 		 * counts it. cpu_active() is set before that. On the way
+ 		 * down, cpu_active() is cleared first.
+ 		 */
+-		if (!rq->online || !cpu_active(cpu_of(rq)))
+-			return -EBUSY;
++		if (!rq->online || !cpu_active(cpu_of(rq))) {
++			retval = -EBUSY;
++			break;
++		}
+ 
+ 		update_rq_clock(rq);
+ 		dl_server_stop(dl_se);
+ 		retval = dl_server_apply_params(dl_se, runtime, period, 0);
+ 		dl_server_start(dl_se);
+-
+-		if (retval < 0)
+-			return retval;
+ 	}
++	dl_accounting_unlock();
++	cpuset_unlock();
++
++	if (retval < 0)
++		return retval;
+ 
+ 	if (!!old_runtime ^ !!runtime) {
+ 		pr_info("%s server %sabled on CPU %d%s.\n",
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 81018f6fa45c..1fb780ef6b3e 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -7631,8 +7631,13 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	 * Tasks fall back to fair from here on. Attach fair_server now, or an
+ 	 * RT task can starve them while we wait for RCU grace periods below.
+ 	 * If its bandwidth doesn't fit, the swap at the end attaches it.
++	 *
++	 * The attach is an admission: keep it out of a rebuild of the root
++	 * domains' accounting, as the enable path does.
+ 	 */
+ 	if (was_switched_all) {
++		cpuset_lock();
++		dl_accounting_lock();
+ 		for_each_possible_cpu(cpu) {
+ 			struct rq *rq = cpu_rq(cpu);
+ 
+@@ -7640,6 +7645,8 @@ static void scx_root_disable(struct scx_sched *sch)
+ 			update_rq_clock(rq);
+ 			dl_server_attach_bw(&rq->fair_server);
+ 		}
++		dl_accounting_unlock();
++		cpuset_unlock();
+ 	}
+ 
+ 	static_branch_disable(&__scx_switched_all);
+@@ -7702,7 +7709,16 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	 * The swap can still fail with -EBUSY if someone bumped ext_server's
+ 	 * runtime via debugfs between enable and disable; in that narrow case
+ 	 * both servers end up detached and we just WARN.
++	 *
++	 * The swap is an admission too. Take cpuset_lock(), then
++	 * dl_accounting_lock(), as the enable path does. Inside a rebuild,
++	 * the CPU can sit in a root domain it is only passing through, and
++	 * the swap would be tested there. This disable holds
++	 * scx_enable_mutex. Only the enable and disable works take it, and
++	 * no holder of cpuset_mutex waits for them.
+ 	 */
++	cpuset_lock();
++	dl_accounting_lock();
+ 	for_each_possible_cpu(cpu) {
+ 		struct rq *rq = cpu_rq(cpu);
+ 
+@@ -7717,6 +7733,8 @@ static void scx_root_disable(struct scx_sched *sch)
+ 			}
+ 		}
+ 	}
++	dl_accounting_unlock();
++	cpuset_unlock();
+ 
+ 	scx_ops_cid_sched_updated_disable(sch);
+ 
+@@ -8910,7 +8928,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 	 * On failure, err_disable funnels into scx_root_disable() which
+ 	 * detaches ext_server, so partially-attached state is cleaned up
+ 	 * automatically.
++	 *
++	 * The attach is an admission. Keep it out of a rebuild of the root
++	 * domains' accounting, as a debugfs write to a server does: take
++	 * cpuset_lock(), then dl_accounting_lock(). A rebuild clears total_bw
++	 * before it counts the tasks again, and an attach in between would
++	 * be tested without them.
+ 	 */
++	cpuset_lock();
++	dl_accounting_lock();
+ 	for_each_possible_cpu(cpu) {
+ 		struct rq *rq = cpu_rq(cpu);
+ 
+@@ -8918,11 +8944,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 			update_rq_clock(rq);
+ 			ret = dl_server_attach_bw(&rq->ext_server);
+ 		}
+-		if (ret) {
+-			pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
+-				cpu, ret);
+-			goto err_disable;
+-		}
++		if (ret)
++			break;
++	}
++	dl_accounting_unlock();
++	cpuset_unlock();
++	if (ret) {
++		pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
++			cpu, ret);
++		goto err_disable;
+ 	}
+ 
+ 	/*
 -- 
 2.47.3
 
