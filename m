@@ -1,140 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261892;
-	b=AlWRBNIie3VA/jnmVpt2S4kScOhnnoqp6Xt+JeVSDemu0a8FF4lOroZofQzaJ5Ou026z
-	 2Gwnsxk3M62oQNgYRdcJAk7a4t7BL36SSVaITUShTMsIEkWXsMFHSjQVuYA8sQjpbXno+
-	 Qx+ClbsJR/tzAIf32HVCzwQmNqsFZWgdSxlOFzuTy1R/558l74f9w+fm9GuClmpoBnBFe
-	 mTZiuShu+vRk/ceVqvap6uORaLRBnpYvJTTh+ZV8tG6oUVb98J+07cI6BS6YfKrUeJqrO
-	 0ImRdr8VTl/V6snidUq6BFlFYGX396qk1GkACvtLXQGXnh3T7mjpGnt1rqMMXB1Ccxw==
+	t=1797262033;
+	b=4uBijxaFd7tZ2y7sA25k2oXic7pJAADYGGdVDWsZPlugrxaIpaODnJ1ru9dQhoYVjLeV
+	 Dvlh3HZ5pVOJAGeznq/TOKlA13EI7gyZHWRxfMMc58nwWfw3F8pS3N0G8k36kkChN8fdf
+	 TPGBELSm2K7vKZL/R1xFsTtc8DMJYOGna/BhaCXU6JxRN3N6H4pmNMGkQy8kLapqREtob
+	 b0tgswI4hXWJHaBDpOQIZkO4/P3EKeIc6vIRMs1IAqBBS7gcD4vOnZWojnB955Cd7hOxu
+	 2HaHW2Cq6/d71bzH9FMmwC/safiMqhfFWERVgNQvk7C/3ocKJoO5WIX0+KMELtgkiCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261892;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
-	b=FiOIKe6oRoTGZg3bM2cnDCwmKsV6N1q9XqQdM7FkZ9zewbvN9YPRppKp5mqSJnOlKmT1
-	 m6S86FciqsJUARFwNdcPf/pIERaxOQ6Y+13LI7D+bGsj88oinoYX4FPH00GrtGXus2hKw
-	 MEdKiW2IJVG3RGne+SUr63RVxbZK8NA6VoOiNOKjd8Wzez+bCrGKMBQ9fvo5k123uZGpa
-	 h208S3nmdTk70tf5qU8X1WG4B6f1CCS2Ub3SyEkZsxT/sBy71ZCkYMbQzoagsQJQkuXLA
-	 6e2x4VlRZTwx0fXIPijw6DnJne/2taAefVTTUphRbVUTXk6DGFgofFILHPoKnpWVURw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262033;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
+	b=MTo8/nkcjPpzOjFd1OPL8McurupEUAOIcjStc5f4ATX+9f7lWe6XJU0E5ScyWfjXiiKM
+	 WqFOND3fkxVHWItogjTNH0VjW2hqwDgJ9n3Hqht36nv2axBOJdYR3s055kSaogwRXmjDa
+	 5vlAEETKREOl3NuV4t+63YwTmz2xUb1qECK5Kb3WXqR8j3HCKXopfCwgmTZZnTsKjXSxi
+	 4MXr1JuGpKc6hzJn1desLorAr+il9WiHRfaAUZrPhlaI2PA3+p5EvcViObqYEixxedDJ8
+	 bc8sB1HuP7c5dRSsjH9/oW3/uHTXPhdlNV5/9YX7zMeB0iHF49Mau57irxbA6tLNYIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hudvpiGf;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VvHjXb0F;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaJBdlki;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0463E606A338
-	for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 15:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0463E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C85606A31D;
+	Mon, 14 Dec 2026 15:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hudvpiGf;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VvHjXb0F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797261891;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
-	b=hudvpiGfJT/qcRLZJRLbUt76TiEt2lBCO7BxjV0lk+yn5bfQC0+L/qLk39O6frBXYTZe55
-	UVjGug1+u3rc75qNJqQ0kiXJuUWVIHPN2cbywI4YCt51n5EZdL1SATVyts6ZhhV+6F/otu
-	cg3O+Edg5nCL5lrh59imaBlJtfpP2eI=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-251-wbQ7KcM1NF2m5I7xS2cC_w-1; Mon, 14 Dec 2026 15:24:49 +0000
-X-MC-Unique: wbQ7KcM1NF2m5I7xS2cC_w-1
-X-Mimecast-MFC-AGG-ID: wbQ7KcM1NF2m5I7xS2cC_w_1797261888
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0461e040so2583242f8f.0
-        for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 07:24:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797261887; x=1797866687; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
-        b=VvHjXb0F3xKNz3X8osO35D1bHaXfnrs94rtE2IYTwMYlzwRRBviyrNB+7c3tPXBdjo
-         CGs6ZNcMoRX5Kjx8WraLlhX0jKN/u8UpvfdS0HLoeRF08J67C7NSjdQAr2aWnDhxvFoE
-         6Fk7PRrv+oE5CVqpVJUQXWtezVxO3kJw00z0U7JNQPfB29HSIS+v2QLO511RKSBP66um
-         5BNbf+FDwukmIAb8KpEIc/2DZTeHXI9j/8O1dUh52MimpWddmH74137FTukYts/Ji80M
-         UK6eQcC4TewlFW+khyJNJ2kaEuiWNKobQc+8ghXGhAYun5paQkVDmth9yTtoaRSSLG+D
-         zTYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261887; x=1797866687;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
-        b=dE1UcZO9cPWDqLlERRcWLW79Mm91aJuh8IrtIiR9vjXjRGIShBMPsRXh0zvOauid/j
-         16TpPXkXExwR6PXenYym6OZiVwzb1PHXt/9LXQWeW/BePuAxdfbtXtd8lPu/UwXEDRrC
-         jHy4tar2aF2ywxfP484lZAhjBUEv1WHQWNwDiKgFCP0zEk/Kji6Peb+amDBCJOi4vl+D
-         SrnJQV5GgV++AZfoANMLkMy91JPyzzirkxySY8N/odVS2yPlFn41I9BUBF2AiZFGfYwV
-         LP5N14MNrtlC4y4tlopH21aXUwMh4E48zwUnHBDIt/3Zqdp4ayU46JtBboIYwZ8b5vjW
-         gXuA==
-X-Forwarded-Encrypted: i=1; AL+hErHfbK+HNLS7cLvYueWga50Z29NTzwVenBPm9QZGGPvrAgYFvAlL0elrPSXr7MKeG6LeHYy6KLWr@vger.kernel.org
-X-Gm-Message-State: AB4q+uES3rDGacepUEQePGcpSDsJvomALuHe3N4ZtSMCtnRyxsb68Fyh
-	534I92rzhMVK8fTyLF/3dP/fBWDFNGWX8ncYN/7XViHWvpfbUvXKkAZKFEeuWdHwCwJfZ0LuarT
-	wJb252UhvtnF6GKNSk9I/b4o1aDiwL/kSr4vZpmuHtiMmlwrq/HDyXsWzTwM=
-X-Gm-Gg: AZFdTZf5O1+POeIG/LgHCU2dda8Q7j9c6Vrvur+OVawoZ6jzHgTkutw7NNjPvtdMRvx
-	23PfbCktYMiVo/tYP3jr6pXG+AZbGel648loTUYemaTXPtDHOtagNk2trUdlX0EE12zuXN/kSzx
-	cVZWHS9W5zF1VHBXXGyfXm1n2NNysmrfOhf5BE1pfJcS2+kJHoq/WXkh8xRkMGxcQvqz6OH/OAr
-	TDLTrDZQDVlvzTQ4l4XP6BM18OEAzuBMSthMUPTOQQAE5cpuQOuzSu3HB/BJ4XoHabWS/RFx5vP
-	/YUZX9CZQot2QIPjaNeE69zNnfKuE9Kcjt52u0q/HGDKnZ76F0MoUtQLoBXDwQXP8n2eE8NB7y5
-	HzFKknsSJA9Meer/zUTyl4sB6qxivEY72JryqG84LDXOG7ftHr6853HbUtaN2l4mTJakBahOx+S
-	QBeWNXoM73AZ6Rcg==
-X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr10288631f8f.35.1797261887502;
-        Mon, 14 Dec 2026 07:24:47 -0800 (PST)
-X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr10288575f8f.35.1797261887157;
-        Mon, 14 Dec 2026 07:24:47 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ced4sm11074105f8f.43.2026.12.14.07.24.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:24:46 -0800 (PST)
-Date: Mon, 14 Dec 2026 16:24:43 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v6 6/7] Documentation/sched: Add fairserver to
- sched-deadline
-Message-ID: <ayAKO81EMctajjE9@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
- <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaJBdlki
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66481F01564;
+	Mon, 14 Dec 2026 15:27:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262033;
+	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XaJBdlki6QaBcdjF1OG0hCMXEbx/0dA2IpxfxW4th34eDMjS6BzWLDP5HGIfELQiJ
+	 5JWbuTb0ryHnE/fBmwDOU7dDWjd3NrxoU20/tNoKKh9l93e6W68Oix5J1eLxmcHz6g
+	 ItEfyZbhz5FEsIkBYLKHEviLGFmPCj52OrSeGmo5D6w5tAAue0kNNQ7biwLtGOBWHc
+	 Qh93SOldTxw33G9D4TO0mp6EWh4CF+VOfdSBf+ETzSYimPooSwNRbSEwRraRrJMjAM
+	 Dxeu8dKKm90tinOIeSI5KSbwFEpDnXbEoaX4ipgD31Jcpp2IPTmBAVe4X9F9elbhoB
+	 PohDkrBklzvSg==
+Date: Mon, 14 Dec 2026 15:27:06 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, david@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
+Message-ID: <ayAGSYq74ol43VN9@gremlin>
+References: <20261209183228.1312235-1-liam@infradead.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -146,43 +63,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
+In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
 
-Hello,
+On Wed, Dec 09, 2026 at 01:32:23PM -0500, Liam R. Howlett (Google) wrote:
+> The volatile ranges RFC [1] wants a cache to be able to give buffers up
+> to reclaim and take them back before use.  The replies pointed to
+> MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
+> MADV_FREE today is to write to every page.
+>
+> This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
+> yet.  It marks the folios dirty, which reclaim already checks, so there
+> is no vma flag, no vma split or merge, no TLB flush and no change to
+> reclaim.  Pages that are already gone can be found with userfaultfd
+> missing faults.
 
-On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
+Hmm interesting approach.
 
-...
+I do find the whole lazyfree 'mark it once and hey maybe you get to reuse
+it again maybe not who knows bye' thing a bit weird, so having some means
+of undoing it isn't too crazy.
 
->   A main difference between deadline bandwidth management and RT-throttling
-> - is that -deadline tasks have bandwidth on their own (while -rt ones don't!),
-> + is that -deadline tasks have bandwidth on their own (while real-time group
-> + scheduling has throttling and real-time task have throttling via the
-> + fair_server see below),
+>
+> Patch 4 keeps the per-vma lock for MADV_FREE and MADV_UNFREE on a
+> userfaultfd range, unless UFFD_FEATURE_EVENT_REMOVE is in use.
+>
+> Patch 5 is an optimisation to skip the folio lock in MADV_FREE for
+> exclusive folios.  The race with reclaim needs a close look.
+>
+> Without tests, this is 199 lines added across 9 files.  Volatile ranges
+> is 550 lines across 23 files.
 
-This is a bit hard to parse. Maybe "(while -rt tasks don't: they are
-throttled by RT group scheduling, if enabled, or by the fair server, see
-below)"?
+Nice :)
 
-...
+>
+> Time in ns to give up and take back a buffer, with both in one kernel
+> (v7.3-rc1) on a 4 CPU VM, median of 3 runs:
+>
+>                                  folios   volatile   MADV_UNFREE
+>   64K                                16       1035        481
+>   16M                              4096      18288      61266
+>   16M on 64K pages                  256          *      17139
+>   16M on 2M pages                     8          *        550
+>   64K, 3 threads in mmap/munmap      16      11981       1001
+>   same, userfaultfd registered       16      13211       1007
+>
+>   * - not supported, volatile ranges only reclaims order-0 folios
 
-> + By default, the runtime is 50 ms and the period is 1000 ms. This reserves
-> + 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
-> + tasks can use up to the remaining 95%. The reserved runtime is shared by
-> + fair-class tasks on that CPU; it is not a 50 ms guarantee for each
-> + individual task.
+Also nice!
 
-It might be worth adding that the fair server is deferred, so it only
-kicks in when needed, which is the nice difference from the old RT
-throttling. Something like:
+>
+> Volatile ranges splits and merges the vma on each call and walks every
+> pte to take the buffer back.  MADV_UNFREE does work on the folios so
+> there is a per-folio cost, which is faster for small buffers, when the
+> mmap lock is contended, and on large folios.  It does not operate as
+> well on many small folios.
+>
+> Reclaim and the fault path were not benchmarked.  Tested on x86_64.
+>
+> madvise(2) still needs an entry.
 
- The fair server runs in deferred mode: time that fair-class tasks get
- on their own (and idle time) is counted against its runtime, and the
- server only runs when fair-class tasks have been starved long enough
- that the remaining runtime barely fits before the end of the period.
- Until then, and whenever no fair-class task is runnable, real-time
- tasks run unthrottled; they can use the whole CPU if nothing else
- needs it.
+Yup, the perennial follow-up... :)
 
-Thanks,
-Juri
+>
+> [1] https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.net/
+>
+> Liam R. Howlett (Google) (5):
+>   mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
+>   selftests/mm: add a test for MADV_UNFREE
+>   docs/proc: say what MADV_UNFREE does to LazyFree in smaps
+>   mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under
+>     userfaultfd
+>   mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
+>
+>  Documentation/filesystems/proc.rst            |   4 +-
+>  arch/alpha/include/uapi/asm/mman.h            |   1 +
+>  arch/mips/include/uapi/asm/mman.h             |   1 +
+>  arch/parisc/include/uapi/asm/mman.h           |   1 +
+>  arch/xtensa/include/uapi/asm/mman.h           |   1 +
+>  include/linux/userfaultfd_k.h                 |  18 ++
+>  include/uapi/asm-generic/mman-common.h        |   1 +
+>  mm/madvise.c                                  | 175 +++++++++-
+>  tools/include/uapi/asm-generic/mman-common.h  |   1 +
+>  tools/testing/selftests/mm/Makefile           |   2 +
+>  .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
+>  tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
+>  tools/testing/selftests/mm/run_vmtests.sh     |   5 +
+>  13 files changed, 513 insertions(+), 4 deletions(-)
+>  create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
+>  create mode 100644 tools/testing/selftests/mm/madv_unfree.c
+>
+>
+> base-commit: e685fdf67323bade713c5f81015eda5094b3261b
+> --
+> 2.47.3
+>
+
+(Also I'd be inconsistent if I didn't ask for a new series to be sent as a
+separate mail :P replying in-thread kinda breaks b4 and other tooling +
+makes it easier to miss)
+
+--
+Cheers, Lorenzo
