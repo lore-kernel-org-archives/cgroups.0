@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797259531;
-	b=k9KYZ9MZ/+d4TNgD2ujFmaVYwh9cjhn0IME//xoGgtk7Yr9YpEriLudgiAKYjmBmN03T
-	 fEDm4GaOiWSTbUC7TOuGquCYmvmVsGvR7aeKfN6hC70iU8B9OUQMRGaQRdeaqTQSj2iv6
-	 rMo7HKr2qnJ+XqQrgYwPVfyrWdLw3hM+A+j/9NuqvTOYlT0RQObPiSFtWCttbalZMibHO
-	 OocfxsDEwAisAI9AIrcgc2/6nkxU8g7/sVG2UlhE5dDgZWWFeTj80VszGF8XmsHsrEulC
-	 YGB3KMnPBkyw06DkS4doPCJGvc/DvYAvNYH/jdwjaJGo1cQ0lSBMxXPpa21Gi98we7A==
+	b=nsuK8yS3qY0kBf+YMU6EtTIVYEty4beS/9HJgEUTlMTIOoD9ONpDqXGnNvVpfLQn0sKB
+	 0ITFyzIREOxUuiY3nj4DS61iItJuReXJShjokTl/EOVVfUHbVdCkC9RB5OoV0Ro1N5QVK
+	 TW40ksTwWKWADvpBV0BWwiuLs9ecOQeRWbGB/aq3MXrGKhKpgnmodb776BQ4oyspVIl1s
+	 qn8zxTkNItz5r/Jj3Ll9zVXraF7QkCQSngRHpfDt1iFyIy+faCcWrAutAmogvBXfB9utS
+	 /mNN8iZ9bA+IEgPuVz4LJzYUQ6CYLQRShiZ32Q35PJWNN/YGI9qnUwK8/T/k2DhtPuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259531;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Br7vy9LjyRrm7BY2eBaBJxCB0J4EA9UO9o3JmG7rde4=;
-	b=iFiarP+Rf0Dl887l2aDOPUMigPK+mLvsYgezVCcIZKpAzaJwD210aj/EwKkSRimInxui
-	 r48WwIG16+MsxClkw9rr5fVoEQtvbXiRh088bZUKh3e8vGaffr0AY3P060njgSJfWKljI
-	 uuJjGiFPKJErrASsMWJI3SJmrYBJsDGiOjT22g461fOAuqyma5YHHCQY1sthbgLtD5DvN
-	 96xy+XhyIFsEz29ecjtbk0KElCHb3Iccpr2kU1ImORmGFjRQUIACEUa6lMa5jCE7DrGSe
-	 G2b9sFmJ0//PJnDhJzfloaRRV3XIopBfQgCDRKbWJtTmHmbLhWx2z/oJPKtYDWW/X+A==
+	bh=NOJ7tter08B6SZMc1O93KeF08as+wLkrnpRTKW6uofQ=;
+	b=rM/sFY7G2YQFdXxoqLUp6/+NxQbaNV+D1b2DWD/FQnqaR9/JPMfdp1I21FXDBVw+AWcf
+	 R+4BH18DFDK4xhJmn4sYFUE+b4MAyVMZjNQZwpe4zOLysu2WAG/KmR4UOc6k9NL5rS2KL
+	 CoN/urpup/9RWVaxK/QIrCXlxfUE4gQ+fwhdzgFNsqOjaVU2b2nTx5waO5O8MgFc0Teyc
+	 E+46JYXjuwfeLjyF1I9KKB+GIyreaj09f89qVVj6srjAQWqXMU+GZDzW8JfyQu7NLcgki
+	 b6q5AqN3cgZiTEPnXu3GHcL3t5keDXq3IsBeX1ipEr0XQIQPbP7s5WhfzF8BZGdDW5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WCRCkM7c;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eZIUZ4E+;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62DD6073827;
-	Mon, 14 Dec 2026 14:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62DD6073827
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CFB60A2630;
+	Mon, 14 Dec 2026 14:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67CFB60A2630
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WCRCkM7c
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eZIUZ4E+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259519;
-	bh=Br7vy9LjyRrm7BY2eBaBJxCB0J4EA9UO9o3JmG7rde4=;
+	bh=NOJ7tter08B6SZMc1O93KeF08as+wLkrnpRTKW6uofQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WCRCkM7csAwmfENZUyNaH3X78uO9Kaek0GCTN4ia9wv3TGk6FZvWXDms9LsW8oe6E
-	 0lLyjB5I0zsjryafdW8odApy5CS9GwFx+if2Tkj4lO9jjVqtcSCfpjHf2UN3PP8kpf
-	 qJbCDAmAPPEkZdbNCTIJDNfVZPiCNdDIvoR0IlWObC+lW9WMchcsMj4pzmQbMGkaVa
-	 aPnJZPGdi98D1pJPXPg6ipt6cFM3S5gSlxREgpqZRnbE3ErGwkY0kEUuad/3PeFPc5
-	 zsfIYli8gEmG7vyoWr2e2kAQ5hYX/gH/EGp7LtWsej1Dz7D0Mdhq4/bofPQuapc4ME
-	 jvn/eKS/GU18A==
+	b=eZIUZ4E+/h+dgG2G6Owmf1pRliHRZCy9GFXNFp8PtwByAVv1S8F5PGdLAZ8wgisWd
+	 op/tUsp0r+X1SSbWet9KLbfEpWhw1C9BWSszIFz70BJ2NU30TxQSsdIiEMUMgShpyb
+	 WHAYSSFFuSjvJvD6sK4Nv/PF0gHzuYycCmYyOMJHCQkDnSdqdlAmxJuFVwvyGvLC/q
+	 N91qhnIwmEEI8Se2S0eltULPTKImzYqVrnx4jYVJljaP8H4OlGn92Nqx8Ilai/N/CV
+	 GhiO2rwgpRzvtw283OmZuxirW9apBjbz3XwUW8sdEptjI2xqiohe8RZV1ta0tyQSvJ
+	 CW/F5Uqxf2cBw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z31VPWzgNT;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z32hZlzgNV;
 	Mon, 14 Dec 2026 09:45:19 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 45/58] sched/deadline: Throttle a task enqueued with no runtime
-Date: Mon, 14 Dec 2026 09:44:56 -0500
-Message-ID: <ec15f6495dbc64c77e714c3434fa9b7d974f27d9.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 46/58] sched/deadline: Add a flag to check the runtime at the next enqueue
+Date: Mon, 14 Dec 2026 09:44:57 -0500
+Message-ID: <80b5de0dc3adf587e78d4deaac3c3adec76dc7d7.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,74 +101,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A constrained task that wakes up before its deadline gets the revised
-wakeup rule, update_dl_revised_wakeup(). It cuts the runtime left to
-what the density of the task allows until the deadline. The rule comes
-from commit 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule
-for suspending constrained dl tasks"). A task that wakes up after its
-deadline is throttled until its next period instead.
+The later patch "sched/deadline: Keep the debt of a task across a
+change of parameters" applies new parameters to the period in progress
+at sched_setattr(). It leaves three kinds of task as they are:
+- A task with no period in progress: it is new to the class, or it
+  left the class and its old parameters were cleared.
+- A boosted task, which runs on the reservation of its donor.
+- A task that comes back to the class with the same parameters, before
+  its 0-lag time. It still has its old runtime and deadline.
 
-A wakeup just before the deadline gets neither outcome. With less than
-dl_deadline / dl_runtime nanoseconds left, the rule gives a runtime of
-0, and nothing throttles the task. For a runtime of 2us and a deadline
-of 1s, that is about the last 500us. The deadline can also come from a
-PI donor. A task that wakes up boosted after its deadline gets the
-relative deadline of its donor, and keeps it after the deboost. Its
-next wakeup just before that deadline then gets a runtime of 0.
+The runtime left and the deadline of these tasks were set before the
+change. They need the check that a wakeup does in update_dl_entity().
+A wakeup does that check, and so does an enqueue that brings the task
+into the class. A requeue inside the class does not, such as the one
+of sched_setattr() or of a deboost.
 
-The task is then queued with no runtime. It runs until the next update
-of its runtime, at the latest the next tick or hrtick. A task whose
-runtime ends between two ticks overruns too, but only after it used
-the runtime that admission control granted. This task got none. It
-takes that time from tasks with later deadlines, which could then miss
-them. The task repays the overrun from its next jobs. A reproducer
-ran on tip sched/core with HZ=1000. Each of its 148 such wakeups of a
-deboosted task was queued with no runtime. The task overran by 48us in
-the median, and by up to 101us. An update of its runtime came before
-the tick and ended the overrun.
+So add the flag dl_new_params. The next enqueue of a task that is not
+boosted checks its runtime left and clears the flag. For a queued
+task, this is the requeue of sched_setattr() itself. A throttled task
+keeps the flag, and its replenishment checks its runtime left. A
+boosted task keeps the flag until its first enqueue after the deboost.
 
-Fix this by throttling a task queued with no runtime, at the enqueue,
-as the tick does. The timer then refills it at dl_next_period(). With
-a deadline from the donor, that time is off by the difference of the
-two relative deadlines, as it is at the tick. "sched/deadline: Keep
-the debt of a task across a change of parameters" makes
-dl_next_period() count from the start of the period.
+The flag comes in its own patch, so that the later patch is smaller to
+review. Nothing sets the flag yet: no functional change.
 
-Fixes: 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for suspending constrained dl tasks")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ include/linux/sched.h   |  6 ++++++
+ kernel/sched/deadline.c | 32 ++++++++++++++++++++++++++------
+ 2 files changed, 32 insertions(+), 6 deletions(-)
 
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 8d42b125a5ba..1ca809cb40d6 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -711,6 +711,11 @@ struct sched_dl_entity {
+ 	 * @dl_bw_oncpu tells if the this_bw of a runqueue counts the task's
+ 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
+ 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
++	 *
++	 * @dl_new_params tells that the runtime left still needs the check
++	 * that a wakeup does, after sched_setattr(). The next enqueue does
++	 * that check, or the replenishment of a throttled task. It stays
++	 * set while the task is boosted.
+ 	 */
+ 	unsigned int			dl_throttled      : 1;
+ 	unsigned int			dl_yielded        : 1;
+@@ -724,6 +729,7 @@ struct sched_dl_entity {
+ 	unsigned int			dl_defer_idle     : 1;
+ 	unsigned int			dl_bw_attached    : 1;
+ 	unsigned int			dl_bw_oncpu       : 1;
++	unsigned int			dl_new_params     : 1;
+ 
+ 	/*
+ 	 * Bandwidth enforcement timer. Each -deadline task has its
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 5b2a43d3b538..fa89bb2c81df 100644
+index fa89bb2c81df..55bc42a16edf 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2962,6 +2962,23 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		setup_new_dl_entity(dl_se);
+@@ -2899,8 +2899,9 @@ static void __dequeue_dl_entity(struct sched_dl_entity *dl_se)
+ static void
+ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ {
+-	WARN_ON_ONCE(on_dl_rq(dl_se));
++	bool new_params = dl_se->dl_new_params;
+ 
++	WARN_ON_ONCE(on_dl_rq(dl_se));
+ 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
+ 
+ 	/*
+@@ -2938,6 +2939,15 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		return;
  	}
  
 +	/*
-+	 * A task can be enqueued with no runtime left before its deadline,
-+	 * for example when update_dl_revised_wakeup() leaves it none at a
-+	 * wakeup just before that deadline. It would run until the next
-+	 * tick. Throttle it now, as update_curr_dl_se() would.
++	 * Clear the flag: the code below checks the runtime left, as a
++	 * wakeup does. A throttled task keeps the flag until its
++	 * replenishment. A boosted task runs on its donor's reservation:
++	 * keep the flag for its first enqueue after the deboost.
 +	 */
-+	if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
-+	    !dl_entity_is_special(dl_se) && dl_se->dl_runtime &&
-+	    !dl_se->dl_throttled && dl_se->runtime <= 0) {
-+		struct rq *rq = rq_of_dl_se(dl_se);
-+
-+		trace_sched_dl_throttle_tp(dl_se, cpu_of(rq), dl_get_type(dl_se, rq));
-+		dl_se->dl_throttled = 1;
-+		if (task_current_donor(rq, dl_task_of(dl_se)))
-+			resched_curr(rq);
-+	}
++	if (!is_dl_boosted(dl_se))
++		dl_se->dl_new_params = 0;
 +
  	/*
- 	 * If the reservation is still throttled, e.g., it got replenished but is a
- 	 * deferred task and still got to wait, don't enqueue.
+ 	 * If this is a wakeup or a new instance, the scheduling
+ 	 * parameters of the task might need updating. Otherwise,
+@@ -2948,12 +2958,21 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		update_dl_entity(dl_se);
+ 	} else if (flags & ENQUEUE_REPLENISH) {
+ 		replenish_dl_entity(dl_se);
+-	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
+ 		/*
+-		 * The task enters the class runnable. It may come back before
+-		 * its deadline, with the runtime left from older parameters.
+-		 * Check that runtime against the new parameters, as a wakeup
+-		 * does.
++		 * The replenishment starts the next period at the start of
++		 * the last one, plus the new dl_period. After a change to a
++		 * shorter period, that start can be in the past. The task
++		 * would then get a full runtime with a deadline close to
++		 * now. Check the runtime left, as a wakeup does.
++		 */
++		if (new_params && !is_dl_boosted(dl_se))
++			update_dl_entity(dl_se);
++	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
++		   !is_dl_boosted(dl_se)) {
++		/*
++		 * The task enters the class while it is runnable, or it has
++		 * dl_new_params set. Its runtime left may come from older
++		 * parameters. Check it as a wakeup does.
+ 		 */
+ 		update_dl_entity(dl_se);
+ 	} else if ((flags & ENQUEUE_MOVE) &&
+@@ -5312,6 +5331,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_defer_running		= 0;
+ 	dl_se->dl_defer_armed		= 0;
+ 	dl_se->dl_bw_oncpu		= 0;
++	dl_se->dl_new_params		= 0;
+ }
+ 
+ /*
 -- 
 2.47.3
 
