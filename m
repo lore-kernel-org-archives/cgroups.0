@@ -1,78 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265775;
-	b=46KLbdna538xL00C/Mu4ZNTQPJTZFGVBRhsIrW0gqPDaQMYpz2TLYBzMz/Q+dY9+B4A7
-	 JWdd0OP7DPc+/8izGISNN8FbEiL8G9X6WluktghdWKEO28FRjI/7jCSd+8XpJJkktyp+C
-	 1y+UPgsSrCbAbfBCq14jNd1jhXO2138b6SZDs1nFm9hPNogoWUrlo6eAXJOEDyy9OFOq6
-	 4blqQ0VRVBuc3AECh0BwOFIqujg+QwfHtnyY4v4TTGoxOe3yoQbpwenS1ghd4NpLy+3Qq
-	 EuxRk3f5768MFCkPPJM0dtNgBLJhEV1wJI/swjtP5qhu/0qlUuUktORWcI3KMhEHdow==
+	t=1797268219;
+	b=ZkSFEczr36gAadKsrr4rnu7LG7FBsKBJXqEX581R2Sr2Mq8kbZAqPwS4ZTb6SQPSegiD
+	 nz+rsrgSFTmLlR5lJV2D3tedBTYRQr9STzypbd8lLflPyf0EVBYR6mNUh9ZGaF/CRtlSk
+	 JWkg8aWKlCkC/ywWJWH/AmniG7j0TvuWpUelAtBDzAt6Yt75Y9fnJj6Wty9afORkXQET1
+	 OU80NID5TubLbivsQDyvPEQLUAeXTPeT4/Nwy3DVH7N10a9sf95R/VasXLWH6lV83LV9n
+	 B0L5fgjTrISOvkf0RwgJ6KQdHJ5KRlvUmo1hU5OQcN7dh84LcT/p0CgC1AajaCF4AzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265775;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WR0/jRpl8Tkyzq7LzKlxjlMSdDSSGSf5xio9fe3cjzQ=;
-	b=uh4VmmtnFheIQr1sYOZXzUEaW3YAwFLt+BQx0o4xM1e0zZC3ddevRXQm+iVXbQnZotvH
-	 dtrfDYEgPkWwScrBrsvHvtDjGYNMOs447Qs0hv+QJE+Qq156NdUDDS6X4PpsHBAstmXvG
-	 1phlDnhUp04bbWrVp7xIKS3eNYGGParI1nl/Hx9SFk7yJrFglWv/DOfXJFrmdcSoRLnIg
-	 oCJExYqpGmKIFhHg8btNr9kBY7b1HONo/AJIvZZrl/GUP+Rq1F5W0kunXPKFwX6Xq3TzL
-	 hRmOnjNGVgAY6ZR9Y2232azXMK0Y+0lB9JE7e9k5HgRWcgb8oX/B2seqqKS23Tkqp2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268219;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
+	b=137xzGOr5PTcGSOuERUdfSSKe6dDfu/FV/FpPl0d0F9o0teH/RGLbptbF9G8U9mGsirF
+	 1o3tBZOMBTKQ4H4kUSve7GGk/x8SzzZK7699GWzirfSjGQbYPkrt2H1Gg0WxEw7sgtvrg
+	 EFCuLUAIzSafBdI/8Evpx5oXbzqiICVK+Aq0OMEWGV7Rt35f+70y/UCzvmlhICuUSrKDW
+	 JtA5/eJWehbnha7aOB+P2LzrZFmQrjRkkfVMIl6OLcWchj6kY8+0LNQle9An/Og8fl7pu
+	 ADjZzOGs/CYdCjyeO8Ua6oKg9w39+4n5dxE1R1xH0U5lUEaJIrIravPE1bJ7rYhZJ1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zqoPsmk4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4yWjaiWI;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O2ioIB0E;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fUOOm7wE;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D6FB606A6A7;
-	Mon, 14 Dec 2026 16:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D6FB606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64712606A31D
+	for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 17:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64712606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zqoPsmk4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4yWjaiWI
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797265772;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O2ioIB0E;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fUOOm7wE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797268218;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=WR0/jRpl8Tkyzq7LzKlxjlMSdDSSGSf5xio9fe3cjzQ=;
-	b=zqoPsmk4wQHL41pPEoeecZE+p+u1jl5GcCNh5iOX2QVW7veqmZjtS2J/rYEXrCWR+TaGgF
-	/loPtomXYT41ZSGk5Llo6ezoW3mfPhWj90mIIgoPr7P/sIfxd3flSElml4Ab76v/MAxV/2
-	UkZHiVmKL/6tpIdc3eiWYBwihR2Gt+taQY1NuY5F45XJmJsR3akbaxHioF0a3Tc/UPUOxq
-	9Xxpc5kuYnB1BP91H4nECk0nbrVdtJz5QCEZk1rnebhKAzVFdJgj/pSxAsfIoQ4kdhhPST
-	Brq2w73VHxhcd40/nnxwsC59T1nCKJN+DIUIuU5YEwtqpSJmQE5A/XKoI+s88Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797265772;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WR0/jRpl8Tkyzq7LzKlxjlMSdDSSGSf5xio9fe3cjzQ=;
-	b=4yWjaiWIn1+D61S4CbUBG5CojQYJ/CKL1SpzSFEl3vbKibtY9L5PB42z3AZnVK9xMcVNPM
-	GV407T8cqUvUeeBg==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
+	b=O2ioIB0EeykUDNQbdwPEKWAhK+GeM0JsTO7XlaYT1ZPj9Z/ZfeWjbGogOQxAQZ3XNc5hEg
+	FHO72OUckqW1wiTRhvC9fXfTp7TU5MU8ILjrNdfrN5ICFaErDURbuSZxnc24PZgboi7sX6
+	Yzst0RkrGh0cd1NLuDi8nA8tgR5LR/c=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-655-PoQAxwQBNnaneqYZBG59UA-1; Mon, 14 Dec 2026 17:10:16 +0000
+X-MC-Unique: PoQAxwQBNnaneqYZBG59UA-1
+X-Mimecast-MFC-AGG-ID: PoQAxwQBNnaneqYZBG59UA_1797268216
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4aae099f5baso2059916f8f.1
+        for <cgroups@vger.kernel.org>; Mon, 14 Dec 2026 09:10:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797268215; x=1797873015; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
+        b=fUOOm7wEqPFxEPwl+A/vQKXClR1umBvzGNtFfY5vU3EFD8abYdiYbfpQYGg+b93S9d
+         v6DKQxUPbsDDT6ljz93KJY46xpv1XyNIIIobpw+FPMS5HM7jCpwl5R0HSaonKtItBW8L
+         PKJoqXrL1MP4N9pCtC0v5uU4++2UQ+lKDr11xnenQL8OzgxAXXQ9fYqEd43QuTXSiIBP
+         H4dWf9bfi2sNoc2kjbHXrFL2Ua2c+zfFrrmyRyY4OVaMN19LNyWL9JoeuuHZ4ZhK/TtR
+         NPbFt5HezPs+OhUjnAKHtKji9WtlxXs9PYu61E0RLPNRSqgaBb2pl/BrBpWH3GgNL34M
+         3kEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797268215; x=1797873015;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gtqt0qwK5acTTibqIXVIFzlOxISEx5w4szC58sIecno=;
+        b=dTeodKvGZYj3t4hR9reuonbGkjpz1UWrgQWQbLj/n0XaABB8J0G0Pa5RiuARINMait
+         PCfHQOfwWTc+JThDdMuxHpAioFMUGB5kcfrZI0Hv4eTf3eP4oMURrHhbHz7DG0CuPgRk
+         KLlgK0G6bSQ96WxbkKBjUsgPpY/Yekfdvoq2vS4oUPTLwUJAbkdL7yjVy76zK5aqrOJE
+         PozhNlO5PS4hBT53VXvliZVoXnVF8SkibOKoxMmqTEzoXibYgkpRUmQ8412Cc3J7gnDl
+         pCdfyfFXkCDw0I3ktO3zXwU9P+axECUus50xfsa3+aKGMp830QTm0iMhWrY/DRsajCEH
+         W00Q==
+X-Forwarded-Encrypted: i=1; AL+hErGUTZrV+HZAnb+JvV+3F2C8bwxNTV3BkEXMvOmQyJ+Bopj+B4hC71fIrO16fdxxw7NzEg+CrMxT@vger.kernel.org
+X-Gm-Message-State: AB4q+uET37mN59QmW2EMINLsgu347a13uvBgCgGOMgn9NtQVAHotaqXB
+	DyDnjKjhMaoxkrb3U0HtJTKb3vL7tzFeJf2z+BQ+FIxlaRLL6bKWuXIZ3VruanPo3buy0IlKVa4
+	5d8+LJNwyBKlN1uBcAcNDdodMloglE5gcH9By4nI5/Lv5yiwpWLzn00mOth8=
+X-Gm-Gg: AZFdTZfH9mC5fS+5VmSjL2zQLxj9l0ESPoNicxvcD7NxMYU1z7I0lUqS5pnwD8Z3PIg
+	L5vQ7tGwvaIbH7+hVxHbPzbKA/4QmGJKWcBH3vbrsCpuMFhLOfkRD05FafzFrRx+cAeknAOS0oL
+	CcX0kUFu/bFuBJmCsOpzQL62ZZFgfwfmjzAE0Zuz3hiodUPj9BjO1TemvVtg32qmBdc8DUlYdKn
+	8YhkGZatJumhsHgGw9TLj5E/12KjnF3US7OZEzRharjhNALT0fkE7f0Szp4qDnCIt400L7mfkVK
+	6SQe4SZQwxkoqtK3cBWsLR5GKlg+hadQGkkudRJ4aGBKLS3kIS+p55Ut2xPNMFWQFFvR36fMntR
+	7IMpGeBKzA7dQfI1B8uRcxSJRv8KQ+Wib3dAFzMj3luEG96JXlgR4tDDPMeA+GGXDCFP7cpg57Z
+	U=
+X-Received: by 2002:a05:6000:455c:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4e4e6c7fb4bmr10060633f8f.15.1797268215089;
+        Mon, 14 Dec 2026 09:10:15 -0800 (PST)
+X-Received: by 2002:a05:6000:455c:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4e4e6c7fb4bmr10060592f8f.15.1797268214665;
+        Mon, 14 Dec 2026 09:10:14 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093e1sm10442380f8f.20.2026.12.14.09.10.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:10:13 -0800 (PST)
+Date: Mon, 14 Dec 2026 18:10:10 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Dietmar Eggemann <dietmar.eggemann@arm.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
 	Valentin Schneider <vschneid@redhat.com>,
 	K Prateek Nayak <kprateek.nayak@amd.com>,
 	luca abeni <luca.abeni@santannapisa.it>,
@@ -83,22 +124,19 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
 	Joel Fernandes <joelagnelf@nvidia.com>,
 	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
 	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: [PATCH v7 5/7] Documentation/sched: Drop the section enumeration in sched-deadline
-Date: Mon, 14 Dec 2026 17:29:19 +0100
-Message-ID: <20261214-sched_dl-v7-5-7f8335bb9521@linutronix.de>
-In-Reply-To: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
+	John Ogness <john.ogness@linutronix.de>,
+	Andrea Righi <arighi@nvidia.com>
+Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -108,388 +146,48 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
 
-Each headline within the document has a manual numbering. If a new
-section is added in the middle of the document then one has to renumber
-the sections that follow plus update the maunal TOC at the top of the
-document.
+Hello,
 
-Remove the manual created TOC and the numbers before the section. The
-rendered HTML has a TOC.
+On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
 
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- Documentation/scheduler/sched-deadline.rst | 139 +++++++++++++------------=
-----
- 1 file changed, 61 insertions(+), 78 deletions(-)
+...
 
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
-eduler/sched-deadline.rst
-index e05084d917abf..1d09553bf7d9a 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -2,53 +2,29 @@
- Deadline Task Scheduling
- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
--.. CONTENTS
--
--    0. WARNING
--    1. Overview
--    2. Scheduling algorithm
--      2.1 Main algorithm
--      2.2 Bandwidth reclaiming
--    3. Scheduling Real-Time Tasks
--      3.1 Definitions
--      3.2 Schedulability Analysis for Uniprocessor Systems
--      3.3 Schedulability Analysis for Multiprocessor Systems
--      3.4 Relationship with SCHED_DEADLINE Parameters
--    4. Bandwidth management
--      4.1 System-wide settings
--      4.2 Task interface
--      4.3 Default behavior
--      4.4 Behavior of sched_yield()
--    5. Tasks CPU affinity
--      5.1 Using cgroup v1 cpuset controller
--      5.2 Using cgroup v2 cpuset controller
--    6. Future plans
--    A. Test suite
--    B. Minimal main()
--
--
--0. WARNING
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+WARNING
-+=3D=3D=3D=3D=3D=3D=3D
-=20
-  Fiddling with these settings can result in an unpredictable or even unsta=
-ble
-  system behavior. As for -rt (group) scheduling, it is assumed that root u=
-sers
-  know what they're doing.
-=20
-=20
--1. Overview
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Overview
-+=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  The SCHED_DEADLINE policy contained inside the sched_dl scheduling class =
-is
-  basically an implementation of the Earliest Deadline First (EDF) scheduli=
-ng
-  algorithm, augmented with a mechanism (called Constant Bandwidth Server, =
-CBS)
-  that makes it possible to isolate the behavior of tasks between each othe=
-r.
-=20
-+.. _scheduling_algorithm:
-=20
--2. Scheduling algorithm
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Scheduling algorithm
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
--2.1 Main algorithm
--------------------
-+Main algorithm
-+--------------
-=20
-  SCHED_DEADLINE [18] uses three parameters, named "runtime", "period", and
-  "deadline", to schedule tasks. A SCHED_DEADLINE task should receive
-@@ -60,7 +36,7 @@ Deadline Task Scheduling
-  scheduled using EDF[1] on these scheduling deadlines (the task with the
-  earliest scheduling deadline is selected for execution). Notice that the
-  task actually receives "runtime" time units within "deadline" if a proper
-- "admission control" strategy (see Section "4. Bandwidth management") is u=
-sed
-+ "admission control" strategy (see :ref:`bandwidth_management`) is used
-  (clearly, if the system is overloaded this guarantee cannot be respected).
-=20
-  Summing up, the CBS[2,3] algorithm assigns scheduling deadlines to tasks =
-so
-@@ -68,8 +44,8 @@ Deadline Task Scheduling
-  interference between different tasks (bandwidth isolation), while the EDF=
-[1]
-  algorithm selects the task with the earliest scheduling deadline as the o=
-ne
-  to be executed next. Thanks to this feature, tasks that do not strictly c=
-omply
-- with the "traditional" real-time task model (see Section 3) can effective=
-ly
-- use the new policy.
-+ with the "traditional" real-time task model (see :ref:`scheduling_real_ti=
-me_tasks`)
-+ can effectively use the new policy.
-=20
-  In more details, the CBS algorithm assigns scheduling deadlines to
-  tasks in the following way:
-@@ -123,8 +99,8 @@ Deadline Task Scheduling
-  signals.
-=20
-=20
--2.2 Bandwidth reclaiming
--------------------------
-+Bandwidth reclaiming
-+--------------------
-=20
-  Bandwidth reclaiming for deadline tasks is based on the GRUB (Greedy
-  Reclamation of Unused Bandwidth) algorithm [15, 16, 17] and it is enabled
-@@ -287,8 +263,8 @@ Deadline Task Scheduling
-     running_bw is incremented.
-=20
-=20
--2.3 Energy-aware scheduling
-----------------------------
-+Energy-aware scheduling
-+-----------------------
-=20
-  When cpufreq's schedutil governor is selected, SCHED_DEADLINE implements =
-the
-  GRUB-PA [19] algorithm, reducing the CPU operating frequency to the minim=
-um
-@@ -299,9 +275,10 @@ Deadline Task Scheduling
-  is of the same order of magnitude of the reservation period. In such case=
-s,
-  setting a fixed CPU frequency results in a lower amount of deadline misse=
-s.
-=20
-+.. _scheduling_real_time_tasks:
-=20
--3. Scheduling Real-Time Tasks
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
-+Scheduling Real-Time Tasks
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D
-=20
-=20
-=20
-@@ -311,7 +288,7 @@ Deadline Task Scheduling
-=20
-    This section contains a (not-thorough) summary on classical deadline
-    scheduling theory, and how it applies to SCHED_DEADLINE.
--   The reader can "safely" skip to Section 4 if only interested in seeing
-+   The reader can "safely" skip to :ref:`bandwidth_management` if only int=
-erested in seeing
-    how the scheduling policy can be used. Anyway, we strongly recommend
-    to come back here and continue reading (once the urge for testing is
-    satisfied :P) to be sure of fully understanding all technical details.
-@@ -323,8 +300,8 @@ Deadline Task Scheduling
-  suited for periodic or sporadic real-time tasks that need guarantees on t=
-heir
-  timing behavior, e.g., multimedia, streaming, control applications, etc.
-=20
--3.1 Definitions
--------------------------
-+Definitions
-+-----------
-=20
-  A typical real-time task is composed of a repetition of computation phases
-  (task instances, or jobs) which are activated on a periodic or sporadic
-@@ -369,8 +346,8 @@ Deadline Task Scheduling
-  is the minimum WCET, and U_max =3D max{WCET_i/P_i} is the maximum
-  utilization[12].
-=20
--3.2 Schedulability Analysis for Uniprocessor Systems
------------------------------------------------------
-+Schedulability Analysis for Uniprocessor Systems
-+------------------------------------------------
-=20
-  If M=3D1 (uniprocessor system), or in case of partitioned scheduling (each
-  real-time task is statically assigned to one and only one CPU), it is
-@@ -411,11 +388,12 @@ Deadline Task Scheduling
-  between 0 and a maximum value L. The cited papers contain all of the
-  mathematical details and explain how to compute h(t) and L.
-  In any case, this kind of analysis is too complex as well as too
-- time-consuming to be performed on-line. Hence, as explained in Section
-- 4 Linux uses an admission test based on the tasks' utilizations.
-+ time-consuming to be performed on-line. Hence, as explained in
-+ :ref:`bandwidth_management`
-+ Linux uses an admission test based on the tasks' utilizations.
-=20
--3.3 Schedulability Analysis for Multiprocessor Systems
--------------------------------------------------------
-+Schedulability Analysis for Multiprocessor Systems
-+--------------------------------------------------
-=20
-  On multiprocessor systems with global EDF scheduling (non partitioned
-  systems), a sufficient test for schedulability can not be based on the
-@@ -464,16 +442,17 @@ Deadline Task Scheduling
-  the total utilization is smaller or equal than M then the response times =
-of
-  the tasks are limited.
-=20
--3.4 Relationship with SCHED_DEADLINE Parameters
-------------------------------------------------
-+Relationship with SCHED_DEADLINE Parameters
-+-------------------------------------------
-=20
-  Finally, it is important to understand the relationship between the
-- SCHED_DEADLINE scheduling parameters described in Section 2 (runtime,
-+ SCHED_DEADLINE scheduling parameters described in
-+ :ref:`scheduling_algorithm` (runtime,
-  deadline and period) and the real-time task parameters (WCET, D, P)
-  described in this section. Note that the tasks' temporal constraints are
-  represented by its absolute deadlines d_j =3D r_j + D described above, wh=
-ile
-  SCHED_DEADLINE schedules the tasks according to scheduling deadlines (see
-- Section 2).
-+ :ref:`scheduling_algorithm`).
-  If an admission test is used to guarantee that the scheduling deadlines
-  are respected, then SCHED_DEADLINE can be used to schedule real-time tasks
-  guaranteeing that all the jobs' deadlines of a task are respected.
-@@ -549,8 +528,10 @@ Deadline Task Scheduling
-        2018), Pau, France, April 2018.
-=20
-=20
--4. Bandwidth management
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+.. _bandwidth_management:
-+
-+Bandwidth management
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  As previously mentioned, in order for -deadline scheduling to be
-  effective and useful (that is, to be able to provide "runtime" time units
-@@ -559,7 +540,8 @@ Deadline Task Scheduling
-  This is usually called "admission control" and if it is not performed, th=
-en
-  no guarantee can be given on the actual scheduling of the -deadline tasks.
-=20
-- As already stated in Section 3, a necessary condition to be respected to
-+ As already stated in :ref:`scheduling_real_time_tasks`,
-+ a necessary condition to be respected to
-  correctly schedule a set of real-time tasks is that the total utilization
-  is smaller than M. When talking about -deadline tasks, this requires that
-  the sum of the ratio between runtime and period for all tasks is smaller
-@@ -587,13 +569,13 @@ Deadline Task Scheduling
-  interface we can put a cap on total utilization of -deadline tasks (i.e.,
-  \Sum (runtime_i / period_i) < global_dl_utilization_cap).
-=20
--4.1 System wide settings
--------------------------
-+System wide settings
-+--------------------
-=20
-  The system wide settings are configured under /sys/kernel/sched.
-=20
-- The ideal situation (see 5.) is to run -rt tasks from a -deadline server;=
- in
-- which case the -rt bandwidth is a direct subset of dl_bw.
-+ The ideal situation (see :ref:`tasks_cpu_affinity`) is to run -rt tasks f=
-rom a
-+ -deadline server; in which case the -rt bandwidth is a direct subset of d=
-l_bw.
-=20
-  This means that, for a root_domain comprising M CPUs, -deadline tasks
-  can be created while the sum of their bandwidths stays below:
-@@ -604,9 +586,8 @@ Deadline Task Scheduling
-  be thus free of oversubscribing the system up to any arbitrary level.
-  This is done by writing -1 in /sys/kernel/sched/dl_runtime_us.
-=20
--
--4.2 Task interface
--------------------
-+Task interface
-+--------------
-=20
-  Specifying a periodic/sporadic task that executes for a given amount of
-  runtime at each instance, and that is scheduled according to the urgency =
-of
-@@ -640,8 +621,8 @@ Deadline Task Scheduling
-  reference, that is not directly usable from user-space.
-=20
-=20
--4.3 Default behavior
-----------------------
-+Default behavior
-+----------------
-=20
-  The default value for SCHED_DEADLINE bandwidth is to have dl_runtime_us e=
-qual to
-  1000000. With rt_period_us equal to 1000000, by default, it means that -d=
-eadline
-@@ -651,7 +632,8 @@ Deadline Task Scheduling
-  and that -deadline tasks will receive their runtime with a guaranteed
-  worst-case delay respect to the "deadline" parameter. If "deadline" =3D "=
-period"
-  and the cpuset mechanism is used to implement partitioned scheduling (see
-- Section 5), then this simple setting of the bandwidth management is able =
-to
-+ :ref:`tasks_cpu_affinity`),
-+ then this simple setting of the bandwidth management is able to
-  deterministically guarantee that -deadline tasks will receive their runti=
-me
-  in a period.
-=20
-@@ -659,8 +641,8 @@ Deadline Task Scheduling
-  -deadline task cannot fork.
-=20
-=20
--4.4 Behavior of sched_yield()
-------------------------------
-+Behavior of sched_yield()
-+-------------------------
-=20
-  When a SCHED_DEADLINE task calls sched_yield(), it gives up its
-  remaining runtime and is immediately throttled, until the next
-@@ -674,9 +656,10 @@ Deadline Task Scheduling
-  make the leftoever runtime available for reclamation by other
-  SCHED_DEADLINE tasks.
-=20
-+.. _tasks_cpu_affinity:
-=20
--5. Tasks CPU affinity
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Tasks CPU affinity
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  Deadline tasks cannot have a cpu affinity mask smaller than the root doma=
-in they
-  are created on. So, using ``sched_setaffinity(2)`` won't work. Instead, t=
-he
-@@ -685,8 +668,8 @@ Deadline Task Scheduling
-  See :ref:`Documentation/admin-guide/cgroup-v1/cpusets.rst <cpusets>` and
-  :ref:`Documentation/admin-guide/cgroup-v2.rst <cgroup-v2>` for more infor=
-mation.
-=20
--5.1 Using cgroup v1 cpuset controller
---------------------------------------
-+Using cgroup v1 cpuset controller
-+---------------------------------
-=20
-  An example of a simple configuration (pin a -deadline task to CPU0) follo=
-ws::
-=20
-@@ -703,8 +686,8 @@ Deadline Task Scheduling
-    echo $$ > cpu0/tasks
-    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /d=
-ev/null
-=20
--5.2 Using cgroup v2 cpuset controller
---------------------------------------
-+Using cgroup v2 cpuset controller
-+---------------------------------
-=20
-  Assuming the cgroup v2 root is mounted at ``/sys/fs/cgroup``, an example =
-of a
-  simple configuration (pin a -deadline task to CPU0) follows::
-@@ -717,8 +700,8 @@ Deadline Task Scheduling
-    echo $$ > deadline_group/cgroup.procs
-    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /d=
-ev/null
-=20
--6. Future plans
--=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+Future plans
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-  Still missing:
-=20
+>    - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
+>      kobj are allocated on per-CPU and added to rq and not allocated
+>      at runtime and miss a release callback. Given that the rq is never
+>      released I don't see why the kobj should be allocated at runtime.
 
---=20
-2.55.0
+Agreed, embedding it in the rq is fine with me.
 
+...
+
+>    - Sashiko complains that the sysfs interface does not verify RT_GROUP
+>      budget (which is marked broken). Do want that? It also complains
+>      about the rollback in the RT_GROUP case which I am not to worried
+>      about because we want to remove it…
+
+Agreed, with RT_GROUP_SCHED depending on BROKEN I wouldn't add anything
+for it. If anything, I'd rather drop sched_rt_global_validate() and the
+rollback from the procfs handlers too, so procfs and sysfs behave the
+same and there is less code to remove later.
+
+...
+
+I wonder if we should add cpuX/ext_server_{runtime,period}_ns as well,
+since with a BPF scheduler in switch-all mode the ext server is the one
+doing the job. Not to put more work on your plate (and we can leave this
+as a follow-up series), I've put together a few patches on top of this
+series doing that (plus the sched_ext selftest update), feel free to
+take them if they look useful:
+
+  https://github.com/jlelli/linux/commits/wip/sched-ext-server-sysfs
+
+Also, Andrea (Cc-ed), what do you think?
+
+Thanks,
+Juri
