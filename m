@@ -1,70 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362275;
-	b=IrppS255+ij4OEITSIW+3+l385/FIZKQ+/CP3ACAZbFzh586u6lI35JzfSOMDS8aFdGY
-	 b+BRTpKMKAooKPMQ8bWKDGaTkVRZgjlXX7guKgjK0PgJyV2F9RavD8SOmDi7oY2N5U/xg
-	 HbWUn2FjOTG3yS33s80Kd7r+m/a4QoUgE5sXG4JTqLKj6X5vyOk07OqqrQC2hIxTDB1Lw
-	 Xg5RyN/geT7TVGYFXXgH91XAsnGtYwdGi8IHl4+Fu7ogigO39qSeXolj7hBzq8O0trZir
-	 GfqsFO9+i28VwPzh/devhB4cMEhmft7j4b8dnKV1+S/hNv8j3bmlVIRv8YCk03G/G5g==
+	t=1797363394;
+	b=ozwqhcguHkhdTUNSrSUqXqp0npZJlHmun26qHkoSpufWLCkNJP8Dr7s3kTzeVfCAcXCJ
+	 b3SH8rUS5Ml/P16nbIJSdewlReeCZnGypcWZcDZJV75xsMVell7NwdYTn6GvbOr+bdGd2
+	 OHjN9olwqEDbN5gwVSlD41yNIEVBvjDg5QuSaSsed5Syc4IfCuAZr3HQVNNd5O2waEwi3
+	 79nYK0aq45qq1hWzRjop68zpBIsxHn0z8BHi4LLdwivljaQ0baz7nyM4b1xbXBSc3C1c7
+	 DmtbY8zLpwCbb10lqZd4GisrcpY4uTZYlvrQnzCJoIlenVIk3ZdwTo913viDsxZ7pag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362275;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UJ02ZNgxlRZ+p+gh+GUzAmregZVhN/MgVzi99pLOExI=;
-	b=wVVoYGitKQ+hpbNmtV0VZRKrMB8Fe7/n0IPc21LSVXE9qipEuhLR12uuhmWucpK2j5+W
-	 S2XlW9rlJehEN2TeiqdEH3FYjwo156LYwfj8bOXICoOhJs+jXB28tgbEKKME19KaE+BPC
-	 W+CB1rd0wgR30D2ssy+o1E5/yKUjOWEQ+Twc/sVB+oRlz4iYJWtndKoWHozzNXTjUXGxx
-	 14HVvB6cRoBCzSQlJ8JXkQ0BhgNnEG2RjwdlE90oUB+AIet1uFPKtgSXgGVH8A48Sr2fc
-	 VaO2JULcG39jN/VsWOsYqStBUZnRATRRvOZVLhHmnWfZFzW0k+XhRX6XrDzqPKNmUbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363394;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Su/h34yPyuvtmCztLXaRCDwtTj5AvPCt3oK+kcDrD0k=;
+	b=dM+mVwmlG01YSczWJ06bxG9RmjdaLSI2L8iJwUzXrJR8fPmkgI+izclULCQXLiYiw2sp
+	 Unur6NpSUcQhpoccCjIMYiLhQkSTkPJPz7BBAy2XKkMgtflryOCfd3LJogX1HSZrb2u2C
+	 AkyZJUDgEbx2dcq4n3ySiZt0dgz7Jpxo3t0J3nL/9OzSLBQvm4NmCWtVpoiFc2jGeYPsI
+	 iXcmE5YwELn8eDT7iQD89SAZYjjtAmpiXXhi5+t8U8/wQdTpf5VduRKkJ46XflVmgHJ5i
+	 EOzHh5ZMsa7V9fNkQ80uOH1afSHQnrhEmCI9SH4vPzjJHjPKdfAH/7GyNiaoZqFLEEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bdERUo5V;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1404F606A31D;
-	Tue, 15 Dec 2026 19:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1404F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d21xy2Km;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5B2606A31D;
+	Tue, 15 Dec 2026 19:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bdERUo5V
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 17C1320B716D; Tue, 15 Dec 2026 11:17:48 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 17C1320B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797362268;
-	bh=UJ02ZNgxlRZ+p+gh+GUzAmregZVhN/MgVzi99pLOExI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bdERUo5V+Iy0HgMP3D9lSc8gaTRS6m8OTR99tocnjfqKxVpRnzYZFGO2QvTERH0ig
-	 f3wityReVLkWRYTxpWc/5bZMlB1eVBLd23MV6bspASTjSoDLeA30O3a+kvCRyE7TTw
-	 ZZnlYrvKVP0cBWwA9cTQ0HhUoZs39jEW0/zy6yyk=
-Date: Tue, 15 Dec 2026 11:17:48 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: kees@kernel.org, rppt@kernel.org, juri.lelli@redhat.com,
-	nik.borisov@suse.com, tglx@kernel.org, vschneid@redhat.com,
-	kprateek.nayak@amd.com, vincent.guittot@linaro.org, bp@alien8.de,
-	jpoimboe@kernel.org, cgroups@vger.kernel.org, tony.luck@intel.com,
-	david@kernel.org, mingo@redhat.com, akpm@linux-foundation.org,
-	linux-mm@kvack.org, seanjc@google.com, ljs@kernel.org,
-	zhangguopeng@kylinos.cn, dietmar.eggemann@arm.com, mhocko@suse.com,
-	vinicius.gomes@intel.com, vbabka@kernel.org,
-	linux-kernel@vger.kernel.org, peterz@infradead.org,
-	surenb@google.com, hpa@zytor.com, x86@kernel.org,
-	dmatlack@google.com, tim.c.chen@linux.intel.com,
-	kexec@lists.infradead.org, pratyush@kernel.org,
-	dave.hansen@linux.intel.com, rostedt@goodmis.org,
-	gmonaco@redhat.com, jgross@suse.com, mgorman@suse.de,
-	graf@amazon.com, linux-edac@vger.kernel.org, liam@infradead.org,
-	ridong.chen@linux.dev, blum@kernel.org, longman@redhat.com,
-	bsegall@google.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [PATCH v2 0/8] x86, sched, mm: Speed up CPU hotplug on large
- systems
-Message-ID: <ayGSXCel82tmLhd0@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261019011446.834487-1-pasha.tatashin@soleen.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d21xy2Km
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B3781F00936;
+	Tue, 15 Dec 2026 19:36:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797363394;
+	bh=Su/h34yPyuvtmCztLXaRCDwtTj5AvPCt3oK+kcDrD0k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=d21xy2KmZ5EH+DLM0P1MB4+6PhBTlmhgxdc/sdmno1//0ozK4HER1pIDUGQQPF80n
+	 f4hXKLxTDZ4ZlBgAApgek5LXxw8nDdoa19Q10snXYFbqLpbkCuMluZ+wAmYWUjiJrC
+	 w2MVpP87I82ICPMaYFmCCmA4/L4RxAgvL5XlOJEgCmzbv8/1ni67cuBkUldfTDqo8O
+	 FeI3MpUzNJrDD8iMyyYkuBerZz3RN+sJ1U4hTjkA3NPf3rpFe1XDHa44XB/vKis2fZ
+	 76l5Lm7vUd3NoyLkDnkG0mo0UaFpdMico+YwGtcK0m2ima1YYkzzxzdnFcUk7IA3aB
+	 7V4kK3E7/Pk9w==
+Date: Tue, 15 Dec 2026 09:36:33 -1000
+Message-ID: <c6ccfcb7f336f17a9567258b36df57f1@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Jin Huang <studyjinhuang@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] selftests: cgroup: fix pipe fd leak in test_memcg_sock()
+In-Reply-To: <20261210010125.723547-1-studyjinhuang@gmail.com>
+References: <20261210010125.723547-1-studyjinhuang@gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -74,42 +70,32 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="XbXIUWgv9NCHF7v8"
-Content-Disposition: inline
-In-Reply-To: <20261019011446.834487-1-pasha.tatashin@soleen.com>
-
-
---XbXIUWgv9NCHF7v8
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
 
-On Sun, Oct 18, 2026 at 09:14:38PM -0400, Pasha Tatashin wrote:
-> For live update we require a fast CPU online and offline capability.
-> However, sequentially offlining and onlining all application processors
-> on modern high-core-count x86 servers exposes a series of hardware and
-> algorithmic bottlenecks across arch/x86, the scheduler topology builder,
-> deadline bandwidth accounting, and vmstat.
+On Wed, Dec 09, 2026 at 06:01:25PM -0700, Jin Huang wrote:
+> test_memcg_sock() creates a pipe for each tcp_server child it starts,
+> through which the child reports whether it could set up its listening
+> socket. Two error paths jump to cleanup without closing that pipe:
+>
+> - if cg_run_nowait() fails, both ends of the pipe are leaked;
+> - if the report cannot be read, e.g. because the child exited or was
+>   killed before writing it, the read end is leaked.
+>
+> The leaked fds stay open until test_memcontrol exits.
+>
+> Close the remaining pipe ends on both error paths.
+>
+> Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 
-The scheduler patches also help at boot, when sched_init_smp() builds
-the sched domains for all CPUs. On a Hyper-V guest with 640 vCPUs (AMD
-EPYC 9965, 10 NUMA nodes), patches 5-7 on top of a v7.3 based tree
-take sched_init_smp() from 85 ms to 35 ms (mean of 3 boots each). The
-boot logs show no new warnings. I didn't test CPU hotplug with them.
+Andrew, as we recently had a conflict in this file between -mm and
+cgroup, do you want to take this one? It applies cleanly on mm-stable.
 
-Tested-by: Saurabh Sengar <ssengar@linux.microsoft.com> # 5/8-7/8, boot
+Thanks.
 
-- Saurabh
-
---XbXIUWgv9NCHF7v8
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayGSWwAKCRBbHLbp+maJ
-pkFnAPoDjHS4vOxds3Jcf++GYkuMPqeFQENBowzSp8ugdAY76wD+P+vfI6uKphVg
-A/KX+HtoMrQx1k7+6C5zpw4/YJ5jDwM=
-=ZQTt
------END PGP SIGNATURE-----
-
---XbXIUWgv9NCHF7v8--
+--
+tejun
