@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.120
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797364806;
-	b=NOJdipd1qKx/lcchPuz9XcSCSDEZ5/ugMJE2J1OFXGXIkmkLJfhLPyfkqVyE/DagWWxw
-	 aSL/R3GRnODHCpYUfyAnkzBL8BLgDv2hbsIgkOXALr3GggDbvwR86CuRuajOH7RSWb3dL
-	 PUz7a8OQCyuEPEZZqQXmVrmI7990LfopKbiCaZfN9NH6F10c8fAk75z/eOWAidcL/e8GX
-	 tp2Y4+A/+u+qKMR+bantiEteSrQlff1aPtZuX2J8+n7+RZRqzXL/xzZSVwJ8VovFZeTtP
-	 PN5YfxE2noWoUapk2gDfqVtYkSENzQR2j+an2zKf51nwGX/aLPDBGnjd2gFE0DYy3NA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364806;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=K3+MrmJXv9xZ8zRsG0L2/+pjQ0iVDq/ioIEySgHwCQM=;
-	b=Hom4BBRVWTv0k2KiizHrwGTmOCb1G3ELzURMDTxrXdpr7Cav6Irg1txZdElo2mD8A8mQ
-	 UuXLgpHpf7ktGmV0z6JD13v9BtrJf4rQPdvaJCJV3oa2YRu1ol3rngbLIwXsi2ssZhIYY
-	 HqXyHI/KfkpfN/0lMha+t7NiCWBGjVkFJzu0ES8/4KDZs1Nn+oWhFvJjzo/t1QmrLYuOr
-	 jvxhTCDlAAqNulqHCO5LvpacVzGeAXr13z5DTgULAgBbU5aZM16oEeoPEh6FL65YniyPu
-	 XyCDI5mUq0qNR5M8yQ48wIwwVD9KWAjqv9cDfN+CW83gLLH55JbVz2Iv+2JMR4UvwWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nebius.com;
-	spf=pass smtp.mailfrom=nebius.com;
-	dkim=pass header.d=nebius.com header.i=@nebius.com header.a=rsa-sha256 header.s=selector1 header.b=YddIfEwT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.120
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023120.outbound.protection.outlook.com [52.101.72.120])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797368023;
+	b=0R3iGj3Qcbhl9ghAzvTWb1TBRPsXSRq07LdjDIoGvOsTcihBh99GXIdPMTU/5bd3zOzy
+	 cqpHaRlIq7kGEOPjhumnfNnemi9PqXo6H9JDdP50mm3rbkWxY8L+8vyTep2F3MOR4gMEI
+	 61W6TEEG/rlVpXRHQfQ8DxW9x1ZkDddFYToyW8VhCwtieMYk+uop0wkaSzy3X4N/GsmSa
+	 hGxOnDM12Cvp2OaqKsI8QRiKr6kjhGeM29scvJxdSyOCeKdCfxuED8vUJx0/1FtE71RDi
+	 8TrbOjZojzuKYC9bWsslen7cdKl9d3aV9arI78xjmArlJTscveQkXidmXpq75liXtGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368023;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5Th10ev/g0+tZgeEaozSkD98T3sU2jnHy8/A3gDiYQI=;
+	b=YKrYQWO02itIPu050jzJ3UuwDo1XDFynD6VtNba1HpJPPzpEmizTP8CXIVoO+gjQrf9r
+	 1idodVyXFFPMPofL113smAibrKB091CetKTjfoDc0rLoYwwyNQ1VOOBMLI8aj4lCx7lG+
+	 QOKi+74hniOd/moJkDmhIjw29L/1oV3tSYkqFz6CDF44GKHoPgY0hQx47fxHc7JxNjtij
+	 q5/YJphalzZu19xoqxb5a7ahapLEumpMdzmFZFtJqJF6smdpOVmpE4PS0J5N5e2Pyjj71
+	 1cz2nj3SZkGf2P0N/aRxznyyvtUFEvPMGQbpT/+sUv8bJmGJXvkw8cwSsdRPrO48mcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieHIwqXi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F375606A331;
-	Tue, 15 Dec 2026 20:00:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F375606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nebius.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebius.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E238606A322;
+	Tue, 15 Dec 2026 20:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nebius.com header.i=@nebius.com header.a=rsa-sha256 header.s=selector1 header.b=YddIfEwT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jkO7Xrs7bBhTX+y6GBV792JGHVnpMLXjakxQQ12iL3yFuy8Q6CSyKjwYaXTIl59r36cBI4LMnQy0+M+dEfkGGsTzgVJPYZPESRuBDXZMWR6u7GKHCwhAxFw6RN+Rr40IibL7QwQZZZrd5TQPYl2rzUsuZZ1BDXQOpd1yK7gK+ZijllvdauFpM6QmSKEieWwVjCYIdAYewziwyhwnZGlJzIKw6OdYwSCzneCOuQ6OCmUgvvKAEKeQbQwOt2ldmg27RVchdd9r1lJDwJPrb2Fgdj3X178QjOBQjAADkrQ/zcUZW+Y0mhqBuU4epH6uF8OP5zX9g0egubz2LPYvXlk0tg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=K3+MrmJXv9xZ8zRsG0L2/+pjQ0iVDq/ioIEySgHwCQM=;
- b=blDkubsthw8OmrxCIGqWrwxAd1C29xoAQZvAVeyRQ6oICobPwpct62+FlgC2vy0dHDz3wyG79pu03Metq6uLb4BnQNiPTCoSHtHQEHMW/2Sa32qqWY3J7blruU7tMOxyGiDGPE0Zgk/gz9+7J50qwwhD208N2euN2XmhRqe3JXfEjMsvgVd/ssbQ/8g0Dmo7hXpGkW1MDg5w3WnaUxZ5Nf+I/lg6n3JmIO+HoJ6YQnOjHTZkjO+l7am4QszmcnJV0DgnynipyvyUJzNy0Fd+M/OnoKnz+AVQ8DhRokT7Uk+0YcnDJr82qit85p3L18GSSIfxp2mefe6xEUJD1urtpw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nebius.com; dmarc=pass action=none header.from=nebius.com;
- dkim=pass header.d=nebius.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nebius.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=K3+MrmJXv9xZ8zRsG0L2/+pjQ0iVDq/ioIEySgHwCQM=;
- b=YddIfEwTqkzkI/hZ+fpA3g5GJvGhhgMoiI8LNI4oH5tACnZ0cW+I+6FDKadBjNzv+McxRut6Aj9MyHIk6PXv17ZR0orZg1MiC8kqx38LOvgO+mFB0YvCqGHfZhNrrGJh/sHKhaKkN7tTt2XCFaqRtsDzRUFPskpahvgTtEIvRj83tGHDn2TdvQAsC+lTnx5CcHiToA3Fy/vK5i4HsKF9ouqf7HevXbZoZsbikM2roIdJ+ddVJP5oRAz4KFiAnBNUJEE6b00uYR4SE7eF8ZYQr/vmZhHXRcnHbH49KzrHwJRQnzQ8ZgamfDUfHb+y5GZ1Z30CuqmgZhDSwFLf4dULAQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nebius.com;
-Received: from FRZP190MB2168.EURP190.PROD.OUTLOOK.COM (2603:10a6:d10:136::11)
- by DU4P190MB2591.EURP190.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 15 Dec 2026
- 19:59:58 +0000
-Received: from FRZP190MB2168.EURP190.PROD.OUTLOOK.COM
- ([fe80::5bc4:60c2:40fe:506f]) by FRZP190MB2168.EURP190.PROD.OUTLOOK.COM
- ([fe80::5bc4:60c2:40fe:506f%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 19:59:58 +0000
-Message-ID: <427fc2b7-34d0-487e-b72c-d5182c6ac6c8@nebius.com>
-Date: Tue, 15 Dec 2026 20:59:55 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/7] selftests: memcg: Fix test_memcontrol test failures
- with large page sizes
-To: Waiman Long <longman@redhat.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Shuah Khan <shuah@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- Sean Christopherson <seanjc@google.com>,
- James Houghton <jthoughton@google.com>,
- Sebastian Chlad <sebastianchlad@gmail.com>,
- Guopeng Zhang <zhangguopeng@kylinos.cn>, Li Wang <liwan@redhat.com>
-References: <20260319173752.1472864-1-longman@redhat.com>
-Content-Language: en-US
-From: Anton Kuchin <antonkuchin@nebius.com>
-In-Reply-To: <20260319173752.1472864-1-longman@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: AS4P190CA0052.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:656::24) To FRZP190MB2168.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:d10:136::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieHIwqXi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2781F1F00936;
+	Tue, 15 Dec 2026 20:53:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797368023;
+	bh=5Th10ev/g0+tZgeEaozSkD98T3sU2jnHy8/A3gDiYQI=;
+	h=From:To:Cc:Subject:Date;
+	b=ieHIwqXiU/0OFGj9RsqQlCG3L4XuFumlrhNPmH7dqsLg1IJILulOf+iWGzWrxVBPk
+	 jPZWbdqBurpscVGnOzouqfvcVmfU5aM7s6nXL4EJvQqIAytfgbuMscZvx0VnBDo/pt
+	 5pBvZrS6flhVbxA0+NHC3j3Qu1DQMXyYuTbglZMZfmoy43VIivxJMBzS8vnadlotBE
+	 OiTm+A8fAAaEN1kK0/v1JgLUOBZ0ftCT3zqi8prdE1JQH3W5dt5BLg0FY0gcRp/s4F
+	 oKDf0ffmU33pnBRhwYOQqjfZXXZZAGbcH2EZwPu9ywd+NzpxwjJbYyBoy6Khr6wf2L
+	 Ze9q+qt0oafVQ==
+From: Tejun Heo <tj@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Oleg Nesterov <oleg@redhat.com>,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own cgroup membership
+Date: Tue, 15 Dec 2026 10:53:29 -1000
+Message-ID: <20261215205342.1042564-1-tj@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -107,135 +64,127 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: FRZP190MB2168:EE_|DU4P190MB2591:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 8dc8f705-20bd-4a5d-a594-63004dd423f0
-request-id: 71a84d5d-66a2-4423-bec6-08df5ae5ff01
-X-MS-Office365-Filtering-Correlation-Id: 71a84d5d-66a2-4423-bec6-08df5ae5ff01
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|10070799003|23010399003|376014|366016|18002099003|921020|22082099003|10067099003|261022105027099003|261021123027099003|261022075727099003|261021135927099003|261021121427099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	FDrSDcmz9Nw6KbYdhOm4mgVBp2G0DereDHXJPAMQ3+qmbzvyf8SgO5Ro7dhlPZ/j60AdmQKrIlNSxSC8m5UxsH964Y5ORNfyr9d1rVM1qM3j4h+D1L7p18UHUlpmkK3dXmrdT/o20U+Z82UQ5mp1tGfJpqfEt1FQIFjjGQiilu0zrsb+4yFcuSdJqrzKktz9dr4QNIfXINR7lpCCPSPIAAFAidH7WW1JzLrhXEKAbp4OJwQl3uE1LUMwx7Td1w5A6zYocZj0hf+6RthNbuOBlEpM8keaiSFgS7mHefRIqUey3byoRko7up+/M97KhekttoBJUAPg2aI4+iHOkR0O1m3l00mxT34p3OBBn/TqhbvsFFVX5quTq/fnDDuDj7+izaXXICum0qNtkBg9Z7S+JPiK+g2FZpgjLLX6Wkcd7LSWd1Dp+i4frv9YOUgDWVEMnT2YviyIJOLFHlzBfECht/F8t8reY4wlfMpp9d6TdpfS3/hbo/EDGuJ+fA8OHRLZvupWgoXrGfAOWTc3nCh1x2LUQ5GYr3qxnmjFcM+WziZXXNdswZcPLcKnMySOeLSJreRV0sdB1JDsMT+1ZOuPWCB3g2qLrRGSGtlteJ9ryI5QAivjOX5s697g7ql7LizK2sEkkS6rUk4vCmG2a36Z+USTTV01HKezhu0OXBL9TU7cmqmc49jitfHr9nzDHxVOpkD3MH0VN5XdYMGwBJTcTw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(10070799003)(23010399003)(376014)(366016)(18002099003)(921020)(22082099003)(10067099003)(261022105027099003)(261021123027099003)(261022075727099003)(261021135927099003)(261021121427099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?anNCMFhHZGZBbGhKNEFjd0c5VWk3RXp3Qm9GWHRRRzhaVnB1d3gyUE15NkF2?=
- =?utf-8?B?eTVrTDJCZTkzYzM5TStqTDF1Ync2bm9WdVNpMTcyLzVlVXlNNVpnZ1hoakdm?=
- =?utf-8?B?K0s3N2hYZ2czYWdod3VWZlJkU0k0aWJuVWt1ZkdhTUdYTlpzVkpCRmt2em12?=
- =?utf-8?B?S3F1amIrTTh1SmxIUnEyM3J1VlFWaFhoN0hjbmVmcUxJN2NUNHpuQmNvR3JG?=
- =?utf-8?B?RUc5M2dVQ2J5ZTN1UWNhdE5nNHU0SHA5c3k0NWZVLzhkNEMzcldMNXFJK3Jn?=
- =?utf-8?B?S2ptT1Z6QWNLcTQ2MjB5Ly9BMStUaHVrWDhtY21QK0xLTHBNZnExeis4eDNN?=
- =?utf-8?B?MzdUZVJFS0V0S00vdFhTQ3NMRUV3V1haYVFVUUJNT0xIenZLU3EzUG5LTnFO?=
- =?utf-8?B?SWxhUWZsR2RBdXlkSWROcXR3RGMzUmp0SC9oWkJwZ29kdWdFNzhtL1JRYlh2?=
- =?utf-8?B?NHFPTjVHaEtyZmVtSGJPaFNWWEg5VW11ZGNlZkJ1R3NsT24xdkZ3T1hSMnNV?=
- =?utf-8?B?WG5HTXkxcnpXK2IvZ0g2WkQxV1JreVNydjhNRG92ekQ3eHFGajhXK2ZGVVdO?=
- =?utf-8?B?UmN2TU1DRGNhODZ4d3dJcFh4Y3FlS0lPUmRQeUpaZmxTYkxvV1RCNXA0TjJS?=
- =?utf-8?B?bE93YnNSVmdVc3FrOG9vTG9kUTBaU2xlS2VSb3FiczQ2VmRaa2g3RHJPcU91?=
- =?utf-8?B?NXpVTkJZa2RQZS83bFoxRFFnSXNmWXZ4N1d4Vmo2SSsyRnVUcWhERFNSSU9t?=
- =?utf-8?B?R0Exb3llYXFsUG9rZ04vS0JHL0hDckdIajVMaEoxRXdzOGlLdDUyZXVrZmpX?=
- =?utf-8?B?REVYYmpPOERSeGM3aWNCcTY3YnY0VkRyVDNnSGwxaVBkamttck1aYmdUSkk5?=
- =?utf-8?B?b3p4S1ZhWGFTd0F5NzV2ZlZaUSsvZmlqcXhDem5sNFVnNG0rQ1Zmdk9BY2xq?=
- =?utf-8?B?TVRTeXdpdXlqV0pjZ3NEZ1dXNlJDbnh4UUM1TFR0UGtleHk3ZHJudTBLeFpH?=
- =?utf-8?B?dVAxa2FkYkpCTEtGdCtwbi9rbDZFOW5tU2M3K2dxSmltci9xZ0g2TjlpeTMy?=
- =?utf-8?B?RlhWYS9kZWh0N2ZVNmhIaFRZRVlUWkNhQlNRUG9PdXhkNk1Sb0tmU0ZMY3Zp?=
- =?utf-8?B?OEVkNHZVMEg1WVdtRTQwTjAxbmFYV1JJQlJDUDIrQWxDcGVxbHl4bHRud0Nh?=
- =?utf-8?B?dTdIemp5VldsbFh2aEFmUkI3ZTFYakhDMnlFaFU0RHV2SjRjbEVYL1pVdU1G?=
- =?utf-8?B?cG1FRmw0bjRoRlczV2plMnpkZnFKSmJVbEM5WG5qNjcxM01yNjAvci9FcXFp?=
- =?utf-8?B?MWx3WVNvMkRoQ2ZUWjF1bmNCaDZIa3g2WGxybk1BTExqQmtMMkJic001c0FO?=
- =?utf-8?B?ajdZZjdhajZBT05tSzB4VjYveURrcThoODlsa3FISHVPNVRqeXNhMlVBekhK?=
- =?utf-8?B?MXVQZ3JCcXpnTFgzRlFqQXVQTGdtTnh4WDErcWgrbC8yZXZncHhRVFk5VUZL?=
- =?utf-8?B?YlB5endRZmhnMDJqVk5Xem5EOXZjOW9zclNqT29HRFpLTytQS1F6L2tBY1R3?=
- =?utf-8?B?MHh3MUhxb3M5MWIrT3A3U1FKRUN4VHFHYitCNFhsVDdYRDRDMjN2c29SMzZr?=
- =?utf-8?B?RHNsQlpMdUVmKzk2cnJZQmNLZ09IQ1lITkhtTGhkaHo4T0JGa3c3My9IbEtS?=
- =?utf-8?B?aTNWMVN1dFp4bzNXVWlhc3hVNGE1cmk4bXM1ZzJKRENFOXo5bnU5OTZzLzlR?=
- =?utf-8?B?cDlWNDJQYWdyRTVuQ3JHZWpQNFZQQUdPUVJwYTVsWU1XTHVMaXhVVnZTQk9v?=
- =?utf-8?B?YzdiOUZQN3FIOUtZUVNKY0RvVEwwR2Q0OUpTekxVL2JGdnVJb2RXMjNrbjB4?=
- =?utf-8?B?UDVVNmRab2Q4ZWV1SmlwcXJlMU80TnBJczZ3bUZITWNrT21uTTZRekVZWnZR?=
- =?utf-8?B?QWlyOHdnb1YvVjVqSUpSNFhwckx0ZHF0MWZuWGJQbkxkU3gvQklpNWl3WHFW?=
- =?utf-8?B?L3N5eDN6Tk5CUUpGNWtmRnVWZWI4NzNlWW9nYW9obUJleTdiNElYMHN3VXZJ?=
- =?utf-8?B?WFZiTWhnczJjR1N3VlhObWNWbE9lSXg2eTRvV2tlSkpEak0yYzdyeXE2R0ps?=
- =?utf-8?B?RWtoOW9hdFpxekhwQk50bjQ1NFlRanpPZzBuYk1tbE1nOWJlYS9wMWhoNW5X?=
- =?utf-8?B?UE82YVJZSHBVVFNzNDhXbDNXR201Q3lxYWVUcjhUYkpiZDkycXBQc3Q3dlpC?=
- =?utf-8?B?VXRSVXU4dXVKdmwwUUc0VXFmalRmWHM3S2I4ZGt1TUdaRkFnK2ptczdZcGJu?=
- =?utf-8?B?KzJCcUhnWWIrRmduUTk0WkRUVFNvbUthZ1NLamtvUlBkRDFkcVBJemtFdlJh?=
- =?utf-8?Q?uvPDP5jijiqE6plgbiXTvYqfj/jTJUZiZu1JvdOXB0Xsv?=
-X-MS-Exchange-AntiSpam-MessageData-1: 2rknJQv0gGcAGg==
-X-OriginatorOrg: nebius.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 71a84d5d-66a2-4423-bec6-08df5ae5ff01
-X-MS-Exchange-CrossTenant-AuthSource: FRZP190MB2168.EURP190.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:59:58.3668
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4eb23c52-f3a5-49bc-b555-0b061267a984
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GNTQBDjnZIxNA8eO8GakKiYNEcoP6pCBkDKjy+9gTjRuDxArJdA2orlDMSJ+nJt1EFK+/I8/ea98lk9DqvIiTA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4P190MB2591
+Content-Transfer-Encoding: 8bit
 
-On 19/03/2026 18:37, Waiman Long wrote:
-> There are a number of test failures with the running of the
-> test_memcontrol selftest on a 128-core arm64 system on kernels with
-> 4k/16k/64k page sizes. This patch series makes some minor changes to
-> the kernel and the test_memcontrol selftest to address these failures.
-> 
-> The first kernel patch scales the memcg vmstats flush threshold
-> logarithmetically instead of linearly with the total number of CPUs. The
-> second kernel patch scale down MEMCG_CHARGE_BATCH with increases in page
-> size. These 2 patches help to reduce the discrepancies between the
-> reported usage data with the real ones.
->
+Hello,
 
-Hi! I'm wondering if these patches are no longer required and the 
-problem has been solved in a different way.
+v2 (review fixes, prerequisite applied):
+- Use get_pid_task() in signal_get_leader() (#1, Oleg).
+- Initialize ->cgroup_threadgroup_rwsem in cgroup_signal_fork() (#2, Oleg).
+- Keep showing the cgroups of the thread in /proc/TID/cgroup of a thread
+  which isn't the leader (#10).
+- Mark the css_task flags precise in the verifier so that state pruning
+  can't skip the check (#12).
+- "cgroup: Don't miss migrated tasks in task walks" and its follow-up
+  patches are applied, so the patchset is based on cgroup/for-7.5 alone.
 
-Looks like I've encountered similar problem just not in tests but while 
-running small k8s containers on large hosts with 64k kernel - they OOM 
-sometimes during start.
+v1: https://lore.kernel.org/r/20261212013028.2105011-1-tj@kernel.org
 
-Tracing memory consumption shows that it grows in big increments and 
-sometimes crosses the threshold. Obviously I can just increase the 
-limit, but with these patches counter changes more smoothly and more 
-precisely represents the amount of used memory. That's why I think if 
-would be nice to have them in mainline.
+cgroup tracks membership per task, and that is what controllers work with
+as resources are consumed by threads. What users see is processes:
+cgroup.procs lists and moves them, /proc/PID/cgroup reports where one is
+and the memcg OOM killer picks one to kill. cgroup has nothing which stands
+for a process, so it uses the thread group leader in its place. A process
+is in the cgroup which its leader is in, and a walk over the processes of a
+cgroup is a walk over the leaders.
 
-I don't see big objections in the thread so I'd like to ask if v2 is 
-still planned. If not I can try to apply suggestions, test and respin if 
-that's OK.
+This breaks down when the leader exits while other threads live on. An
+exiting task is not migrated, so a cgroup.procs write or a
+cgroup.subtree_control change moves the live threads and leaves the leader
+behind. From then on, the process is reported where its leader was left and
+not where it runs. cgroup.procs of the cgroup it runs in doesn't list it,
+and a memcg OOM there can't find it while one in the cgroup it left can
+pick it. Zhan Xusheng reported this and posted a series which made the
+leader walk visit such a process through one of its live threads [1].
 
-> 
-> The next 5 test_memcontrol selftest patches adjust the testing code to
-> greatly reduce the chance that it will report failure, though some
-> occasional failures is still possible.
-> 
-> To verify the changes, the test_memcontrol selftest was run 100
-> times each on a 128-core arm64 system on kernels with 4k/16k/64k
-> page sizes.  No failure was observed other than some failures of the
-> test_memcg_reclaim test when running on a 16k page size kernel. The
-> reclaim_until() call failed because of the unexpected over-reclaim of
-> memory. This will need a further look but it happens with the 16k page
-> size kernel only and I don't have a production ready kernel config file
-> to use in buildinig this 16k page size kernel. The new test_memcontrol
-> selftest and kernel were also run on a 96-core x86 system to make sure
-> there was no regression.
-> 
-> Waiman Long (7):
->    memcg: Scale up vmstats flush threshold with log2(nums_possible_cpus)
->    memcg: Scale down MEMCG_CHARGE_BATCH with increase in PAGE_SIZE
->    selftests: memcg: Iterate pages based on the actual page size
->    selftests: memcg: Increase error tolerance in accordance with page
->      size
->    selftests: memcg: Reduce the expected swap.peak with larger page size
->    selftests: memcg: Don't call reclaim_until() if already in target
->    selftests: memcg: Treat failure for zeroing sock in test_memcg_sock as
->      XFAIL
-> 
->   include/linux/memcontrol.h                    |  8 +-
->   mm/memcontrol.c                               | 17 ++--
->   .../cgroup/lib/include/cgroup_util.h          |  1 +
->   .../selftests/cgroup/test_memcontrol.c        | 83 +++++++++++++++----
->   4 files changed, 87 insertions(+), 22 deletions(-)
-> 
+This patchset gives the process a membership of its own instead. A
+task_struct can't stand for a process, as the leader can exit early and is
+replaced on exec from another thread. signal_struct can. All threads of a
+process share one and it lasts as long as the thread group does. It is
+linked to a css_set, the domain css_set of the process's live tasks, and
+follows them when they are migrated. Tasks keep their own css_sets and
+nothing changes for controllers. The process membership is a layer in
+cgroup core which matches what users see to what controllers work with.
 
+css_proc_iter walks the processes of a css through that membership, and
+everything which walked leaders is converted to it:
+
+- cgroup.procs lists a process in the cgroup it belongs to, and a write to
+  it checks permission against that cgroup.
+
+- /proc/PID/cgroup shows the cgroups of the process.
+  /proc/PID/task/TID/cgroup keeps showing those of the task.
+
+- The memcg OOM killer scans the processes which belong to the memcg.
+
+- BPF programs get the css_proc iterator. The css_task iterator stops
+  taking CSS_TASK_ITER_PROCS and a program which passes it is rejected by
+  the verifier with a message which points to css_proc.
+
+With the leader walks gone, CSS_TASK_ITER_PROCS and css_set->dying_tasks,
+which only existed to keep a dead leader visible to them, are removed.
+
+Nothing changes for a process with a live leader outside of threaded
+subtrees. In a threaded subtree, a process belongs to the thread root no
+matter where its leader is, and the files above now say so.
+
+Based on cgroup/for-7.5 (ccc2e4547ca5).
+
+This patchset contains the following 13 patches.
+
+ 0001 sched/signal: Add helpers for using signal_struct to refer to a process
+ 0002 cgroup: Use signal_struct to track which css_set a process belongs to
+ 0003 cgroup: Resolve the position of css_task_iter when it is consumed
+ 0004 cgroup: Add css_task_iter_clear_cur_cset()
+ 0005 cgroup: Move the css_set iteration state of css_task_iter into its own struct
+ 0006 cgroup: Factor css_set iteration out of css_task_iter
+ 0007 cgroup: Rename the task walking seq_file handlers to cgroup_threads_*()
+ 0008 cgroup: Add css_proc_iter and list cgroup.procs through it
+ 0009 cgroup: Check cgroup.procs write permission against the process's cgroup
+ 0010 cgroup: Show the cgroups of the process in /proc/PID/cgroup
+ 0011 mm/memcontrol: Walk processes with css_proc_iter in OOM scans
+ 0012 bpf: Add the css_proc iterator and drop CSS_TASK_ITER_PROCS from css_task
+ 0013 cgroup: Remove CSS_TASK_ITER_PROCS and css_set->dying_tasks
+
+The patches are organized as follows:
+
+- 0001-0002 add the process membership.
+
+- 0003-0007 prepare css_task_iter so that the walk over css_sets can be
+  shared with a second iterator.
+
+- 0008 adds css_proc_iter and converts cgroup.procs.
+
+- 0009-0012 convert the other users.
+
+- 0013 removes the leader walk.
+
+The patchset is also available in the following git branch:
+
+ git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git cgroup-process-membership-v2
+
+diffstat follows. Thanks.
+
+ Documentation/admin-guide/cgroup-v2.rst                |   9 +
+ fs/proc/base.c                                         |   2 +-
+ include/linux/cgroup-defs.h                            |  11 +-
+ include/linux/cgroup.h                                 | 113 +++++-
+ include/linux/sched/signal.h                           |  28 ++
+ init/init_task.c                                       |   3 -
+ kernel/bpf/helpers.c                                   |  22 ++
+ kernel/bpf/task_iter.c                                 |  58 ++-
+ kernel/bpf/verifier.c                                  |  48 ++-
+ kernel/cgroup/cgroup-internal.h                        |   5 +-
+ kernel/cgroup/cgroup.c                                 | 703 +++++++++++++++++++++++-------------
+ kernel/cgroup/debug.c                                  |  14 +-
+ kernel/fork.c                                          |   7 +-
+ mm/memcontrol.c                                        |  32 +-
+ tools/testing/selftests/bpf/bpf_experimental.h         |   7 +
+ tools/testing/selftests/bpf/progs/iters_css_task.c     |  41 ++-
+ tools/testing/selftests/bpf/progs/iters_task_failure.c |  22 +-
+ 17 files changed, 799 insertions(+), 326 deletions(-)
+
+--
+tejun
+
+[1] https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
