@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362008;
-	b=KKu9cyrTTxt7+pVSrWfXqM3wDUZ4NGIEB8522TQd69k14CpY6GA1fLlrXRBuh8OoCu2X
-	 FrQajg6vcMns3HcxlCkc/R4V+b5EJLsQ+NW1LqGhxRJKn7QoJurj5+OKjNhLCgZiS5HcT
-	 lO0ORjKUlZKKlPhJZhXEIT61Eo8HdgJgpGKDNJ+iRe5h0oSz+S2f9A0WRSYo8FkbxpbzR
-	 SzYuvVly3P3yoDF2ukdsdzaSmgg9o5b9fedi1G4sdqZN/2zxGSgAItC+yqkO54kent54M
-	 pVKrEXx9W46NdoV1t3k3ehZc6FZ2a/3gPxLfdZc1UOSH/k3LBROQVhBogrIVRxXj7ow==
+	t=1797362275;
+	b=IrppS255+ij4OEITSIW+3+l385/FIZKQ+/CP3ACAZbFzh586u6lI35JzfSOMDS8aFdGY
+	 b+BRTpKMKAooKPMQ8bWKDGaTkVRZgjlXX7guKgjK0PgJyV2F9RavD8SOmDi7oY2N5U/xg
+	 HbWUn2FjOTG3yS33s80Kd7r+m/a4QoUgE5sXG4JTqLKj6X5vyOk07OqqrQC2hIxTDB1Lw
+	 Xg5RyN/geT7TVGYFXXgH91XAsnGtYwdGi8IHl4+Fu7ogigO39qSeXolj7hBzq8O0trZir
+	 GfqsFO9+i28VwPzh/devhB4cMEhmft7j4b8dnKV1+S/hNv8j3bmlVIRv8YCk03G/G5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362275;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=8NRE/HsRfxbvXDO5rn3UvgarUahNwicaID+ukkox3B8=;
-	b=4lZWpw8gOGZIg02cIbr6D1M4yOSz6Qr5ih1H8ztxfLaciPqAMLrNsg5i3CG70v8bzPV2
-	 /hdQy/90GEnQVgLajPxhuovNvNHYbKXHnUjAp3q8m9zXLi2laSmy+ZxC20rsf4j32YsUt
-	 Qix6UPpFxrZ8J3x8EFr+ygbE07ZwAATmjdEB8CGXaRY7CvNyZV6yhuPHMzBfQF5YBacPE
-	 2cth5i7bTWP8/oQJhw+i9Bef0hi2OA0Jvkbih+xW5NnX1Jpryv0izSfoQEhjtnq4ekX2A
-	 suCZ4OyumN71zisIEc7eW+JQ+zeEmUxUnO6tD1yOFWdHERNZa9Q5Kf4FsbU4AQpbY5w==
+	bh=UJ02ZNgxlRZ+p+gh+GUzAmregZVhN/MgVzi99pLOExI=;
+	b=wVVoYGitKQ+hpbNmtV0VZRKrMB8Fe7/n0IPc21LSVXE9qipEuhLR12uuhmWucpK2j5+W
+	 S2XlW9rlJehEN2TeiqdEH3FYjwo156LYwfj8bOXICoOhJs+jXB28tgbEKKME19KaE+BPC
+	 W+CB1rd0wgR30D2ssy+o1E5/yKUjOWEQ+Twc/sVB+oRlz4iYJWtndKoWHozzNXTjUXGxx
+	 14HVvB6cRoBCzSQlJ8JXkQ0BhgNnEG2RjwdlE90oUB+AIet1uFPKtgSXgGVH8A48Sr2fc
+	 VaO2JULcG39jN/VsWOsYqStBUZnRATRRvOZVLhHmnWfZFzW0k+XhRX6XrDzqPKNmUbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jpE6PVe7;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bdERUo5V;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B32D606A31D;
-	Tue, 15 Dec 2026 19:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B32D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1404F606A31D;
+	Tue, 15 Dec 2026 19:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1404F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jpE6PVe7
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bdERUo5V
 Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 2067920B716C; Tue, 15 Dec 2026 11:13:21 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2067920B716C
+	id 17C1320B716D; Tue, 15 Dec 2026 11:17:48 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 17C1320B716D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797362001;
-	bh=8NRE/HsRfxbvXDO5rn3UvgarUahNwicaID+ukkox3B8=;
+	s=default; t=1797362268;
+	bh=UJ02ZNgxlRZ+p+gh+GUzAmregZVhN/MgVzi99pLOExI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=jpE6PVe7Uuur6Iqt3vsQeKeBynXd/9L2PnKL87XzC2pxVRvwRicwof1vBcOpXA0HQ
-	 yyq5LYPYVduRWwSsmd2yLrFcDKRTDagkd2TiomNGoXh2UUu/94d9KCPEtT0F8EDAkI
-	 ZCHMtudWl1mnONuZVD+Oqk5a2NEcf35hWnaNe8Rw=
-Date: Tue, 15 Dec 2026 11:13:21 -0800
+	b=bdERUo5V+Iy0HgMP3D9lSc8gaTRS6m8OTR99tocnjfqKxVpRnzYZFGO2QvTERH0ig
+	 f3wityReVLkWRYTxpWc/5bZMlB1eVBLd23MV6bspASTjSoDLeA30O3a+kvCRyE7TTw
+	 ZZnlYrvKVP0cBWwA9cTQ0HhUoZs39jEW0/zy6yyk=
+Date: Tue, 15 Dec 2026 11:17:48 -0800
 From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
 To: Pasha Tatashin <pasha.tatashin@soleen.com>
 Cc: kees@kernel.org, rppt@kernel.org, juri.lelli@redhat.com,
@@ -61,11 +61,10 @@ Cc: kees@kernel.org, rppt@kernel.org, juri.lelli@redhat.com,
 	ridong.chen@linux.dev, blum@kernel.org, longman@redhat.com,
 	bsegall@google.com, srivatsa@csail.mit.edu,
 	jloeser@linux.microsoft.com
-Subject: Re: [PATCH v2 4/8] x86/cacheinfo, mtrr: Skip stop_machine rendezvous
- in cache_ap_online() when MTRRs match
-Message-ID: <ayGRUUBYSMetB4LM@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+Subject: Re: [PATCH v2 0/8] x86, sched, mm: Speed up CPU hotplug on large
+ systems
+Message-ID: <ayGSXCel82tmLhd0@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
 References: <20261019011446.834487-1-pasha.tatashin@soleen.com>
- <20261019011446.834487-5-pasha.tatashin@soleen.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -76,100 +75,41 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="s80DGtgJQ10uoz9g"
+	protocol="application/pgp-signature"; boundary="XbXIUWgv9NCHF7v8"
 Content-Disposition: inline
-In-Reply-To: <20261019011446.834487-5-pasha.tatashin@soleen.com>
+In-Reply-To: <20261019011446.834487-1-pasha.tatashin@soleen.com>
 
 
---s80DGtgJQ10uoz9g
+--XbXIUWgv9NCHF7v8
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Oct 18, 2026 at 09:14:42PM -0400, Pasha Tatashin wrote:
-> During initial boot (cache_aps_init()) and across warm CPU offline/online
-> cycles, the AP's hardware MTRR MSRs have already been programmed to match
-> the saved mtrr_state. Stopping all online CPUs in stop_machine (and
-> flushing caches on the AP) when the AP's MTRRs already match mtrr_state
-> is unnecessary.
+On Sun, Oct 18, 2026 at 09:14:38PM -0400, Pasha Tatashin wrote:
+> For live update we require a fast CPU online and offline capability.
+> However, sequentially offlining and onlining all application processors
+> on modern high-core-count x86 servers exposes a series of hardware and
+> algorithmic bottlenecks across arch/x86, the scheduler topology builder,
+> deadline bandwidth accounting, and vmstat.
 
-The same check can help at boot as well. Once all the CPUs are up,
-cache_aps_init() stops them all with stop_machine(), and each CPU sets
-up its MTRRs and PAT again in cache_cpu_init(). That takes
-cache_disable_lock, so the CPUs do it one at a time, and each one may
-flush its caches while the others wait. With 640 vCPUs that adds up to
-about 50 ms.
+The scheduler patches also help at boot, when sched_init_smp() builds
+the sched domains for all CPUs. On a Hyper-V guest with 640 vCPUs (AMD
+EPYC 9965, 10 NUMA nodes), patches 5-7 on top of a v7.3 based tree
+take sched_init_smp() from 85 ms to 35 ms (mean of 3 boots each). The
+boot logs show no new warnings. I didn't test CPU hotplug with them.
 
-Since the MTRRs normally match already, all the CPUs can instead check
-them at the same time with mtrr_generic_state_matches() from this patch
-and just set up their PAT. The stop_machine() rendezvous is then only
-needed if a CPU doesn't match. Something like this on top of your
-patch:
-
---- a/arch/x86/kernel/cpu/cacheinfo.c
-+++ b/arch/x86/kernel/cpu/cacheinfo.c
-@@ -802,15 +802,41 @@ static int cache_ap_offline(unsigned int cpu)
- 	return 0;
- }
-=20
-+static void cache_check_mtrrs(void *info)
-+{
-+	atomic_t *mismatch =3D info;
-+
-+	if ((memory_caching_control & CACHE_MTRR) &&
-+	    !mtrr_generic_state_matches()) {
-+		atomic_inc(mismatch);
-+		return;
-+	}
-+
-+	if (memory_caching_control & CACHE_PAT)
-+		pat_cpu_init();
-+}
-+
- /*
-  * Delayed cache initialization for all AP's
-  */
- void cache_aps_init(void)
- {
-+	atomic_t mismatch =3D ATOMIC_INIT(0);
-+
- 	if (!memory_caching_control || !get_cache_aps_delayed_init())
- 		return;
-=20
--	stop_machine(cache_rendezvous_handler, NULL, cpu_online_mask);
-+	/*
-+	 * The firmware normally sets up the same MTRRs on all CPUs, so they
-+	 * already match mtrr_state, which was read from the boot CPU. Check
-+	 * all CPUs at the same time, and only stop them all if one of them
-+	 * differs: cache_cpu_init() runs on one CPU after the other and
-+	 * flushes the caches, which adds up with many CPUs.
-+	 */
-+	on_each_cpu(cache_check_mtrrs, &mismatch, 1);
-+	if (atomic_read(&mismatch))
-+		stop_machine(cache_rendezvous_handler, NULL, cpu_online_mask);
-+
- 	set_cache_aps_delayed_init(false);
- }
-=20
-
-On a Hyper-V guest with 640 vCPUs (AMD EPYC 9965), smp_init() goes
-=66rom 837 ms to 780 ms with this on top of your patch (mean of 3 boots
-each). The boot logs show no new warnings, and after boot the PAT and
-the MTRRs read back the same on all 640 CPUs as without the change.
-If you think it fits your series, feel free to fold it in. Otherwise I
-can post it on top once yours is in.
+Tested-by: Saurabh Sengar <ssengar@linux.microsoft.com> # 5/8-7/8, boot
 
 - Saurabh
 
---s80DGtgJQ10uoz9g
+--XbXIUWgv9NCHF7v8
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayGRTAAKCRBbHLbp+maJ
-pnJJAP49ac6nQXs6MAa3/anR7zqn3JY4P18xO3qZLYAFLVy9YQEAtJ1cNOnlMU1s
-7OlNeNwj5ZyEYNuWa186PZjC4/KU4gk=
-=KdfD
+iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayGSWwAKCRBbHLbp+maJ
+pkFnAPoDjHS4vOxds3Jcf++GYkuMPqeFQENBowzSp8ugdAY76wD+P+vfI6uKphVg
+A/KX+HtoMrQx1k7+6C5zpw4/YJ5jDwM=
+=ZQTt
 -----END PGP SIGNATURE-----
 
---s80DGtgJQ10uoz9g--
+--XbXIUWgv9NCHF7v8--
