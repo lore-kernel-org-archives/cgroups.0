@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797322339;
-	b=s+ijLK27q+U//82HsZ+VdQh2+zpoVjsH277DdnDQPdw+2NT12JONk6wVJ5XA1dFEjhRZ
-	 VAfAA7xbbUYXDoFz3ESZEqfOdq81qqfTaVpGW9Xxm5gjZvtDVe7FX6Nz9PE7j+BV08ThU
-	 TIpogUKHSnfxQN5JYYgseXQYRpof2clEiEL1LNf987P53gpbPjTQdj5EZv7j+REEBLX+G
-	 0sG8i1hP7Ytv2eII5qUhM9T/VuiO6aZawVyRnCbJSwFuges54mv4+dmEAc3/fqs/pJ/kg
-	 dBYOehhc+Q/qtv85AObNnatQZwVKaEHEZhxoCYHF2APbWOTfmpR4vswKD2JNnYPAQ3Q==
+	t=1797322346;
+	b=QY7gAMYg7uoardBQaI6C65RsfCgnrVfdjr8S+dXCpxoSauOd6YWLM+rMKzXu7tuhpoXz
+	 jdXf7MMhb4tSDNhj9su487y5oquUgO4kpLYE3h1GVN8kvpSQQJ/QOQifvXc78YatpbnDE
+	 rx6rPqa0dAsOrIb43komYML4yVvAQK140/NuFqieYBEER4JQYVFW8wRxS/qhGAPYV+Esy
+	 8z4RPfAGSPuD2ZpE7hifVl1ebZmDC+egnjTaYoVWcUb4NycieV3ZGb0ZX+sMLzDFQOZRu
+	 l9nfggYEvQ226Kya80iAi6fSx6JiCpQYt0eAZYqQSQiLLW8iHbvA5au9J/Ks1vZ12lA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322346;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
@@ -28,97 +28,96 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID;
-	bh=5Qxacex3zZHNjpDt7ba8uxmdE4ZXn1rpTgL5RYTnf/c=;
-	b=j26o2/wTDPkwZMSz/os+CDvLr8SWptFDO5BhS+Pfl2HxEdr+2T/1CVtEojsPTOOTlqlL
-	 ouHNEy+7EK9dxilzhJAF8kGQDCWWyJRRisYv0tv2EOoknCBkCXpTINpJp7GueVecCgpSm
-	 gYiUCcWK3A4Ql6rqVK1Z8BfXSeLgwWR0CWO/J8L0DgLKHwHP9t3B13xSB2K/Esf1A6YLV
-	 ZJWzG72NUKauWQp7AC3EAbr1SQs1lhY9U+Q59RJSgBZQW3kw27TR5lrdfFblt0g5IehrQ
-	 819697zUsQNPKoxs/Z69/29oS8j1cOElcLahdAOqPBQ679C6OiD6QRnACNPSvqNsfVQ==
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc;
+	bh=xrZqk94KGRyhpfyWLyuwVuQrRw49ZzAV/jkHsg/CL/Y=;
+	b=CSKuAnlDHdyObTtRAd71SP1hZVCxif7RZ3BuY3RcV84Olnc44sW65LaGJquOrSY9FCqL
+	 pv5ZL+diNEGFelbUA91wvld9o5oA0iQBxK4CJUw9gJkJbV13lcbJpbpc+bTY25s2oe6k7
+	 hPUo3WohTXX48YBk5d1np4QqNdJUjoCZp7EqKtcDB1LuuV/XB2JDX5y6Pzq/YMa2qcRtQ
+	 B8wmwP60oYxvKE7gkbdV9G0Lu/Lg40WYzhHB1gB3fEmMy12YmhOLNyWvPRdNU2lB+pZZV
+	 INQAczxXXzRYKnR/nhTSyPBvkBzGLYUPLCneFtJ1JzmDYUAB12B/OmJ+8Fh4/ZCADdg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=dtlwySUC;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=K5FQCEQO;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b="CE/TxM+c";
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b="HEW2K/XY";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
 Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97135606A31D
-	for <cgroups@vger.kernel.org>; Tue, 15 Dec 2026 08:12:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97135606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22027606A339
+	for <cgroups@vger.kernel.org>; Tue, 15 Dec 2026 08:12:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22027606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=dtlwySUC;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=K5FQCEQO
-Received: from pps.filterd (m0333521.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3tcpX1914600;
-	Tue, 15 Dec 2026 08:12:05 GMT
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=CE/TxM+c;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=HEW2K/XY
+Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3tfPm1218273;
+	Tue, 15 Dec 2026 08:12:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=5Qxacex3zZHNjpDt7ba8uxmdE4ZXn1rpTgL5RYTnf/c=; b=
-	dtlwySUCTb53NU6aVY1mY+d2Rk6NUeYVik+EBLw/a+fm0z798YugVrHqR4Bkn5sQ
-	nx6LMa9+vhemk5jc7DrkXyhYzMwsTKeZHrkmrEikNZpAakHP7LL6JPWx3qg++VNc
-	GoygEdGb3QVbZ7n3gUScZVdBcC1oMyQMYmFiuHp3ruQ20Ik0XeJxb4mKoP3c3R0s
-	CuM6bAMhQt4vqWHo94W4WGQqUEgYiSCZCUEpI/6yjDSn8KwoKgnqArQ0HtVMzM0K
-	OikxZBW7tdWtOmGQKwti+IjJxMI6Au6B0Lh3mzl9U5UjfwiUADkIUb+hVPOALvcc
-	4smm+qVJrL4S4YLnWj27Cw==
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgypu3f1u-1
+	corp-2026-11-19; bh=xrZqk94KGRyhpfyWLyuwVuQrRw49ZzAV/jkHsg/CL/Y=; b=
+	CE/TxM+cQ6dttu2XotM/HdvFVyfFH4clB/5JYo1AVmP0dZwJTR7UWCMAAs8W2p7i
+	in4GsSIpczy1L0PDOIfVXIz/WLMcuSWjthY5oG+nYgRDDaWbVR7RdJpj2flLp331
+	+NA3RxlWoXD0Mf0XJmTorJc6gi3V4lz1gmNz8oSIYvArSjrjdHlpaNMPsIAohBwE
+	SUNqttkc8kJVtOTHkWeJu6hPlcV4GLt38EOYLM3uYfjGmnD1WhDkPuSx34Cgtc7y
+	JP3tF8kaUAi93X+7kzGgdB2iYhfTNi/7EC5RzDLsL7EPycyRLDF2R9MzFIIlbqDs
+	FqRbJc872XGTJzoO5qmcLA==
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyh53e9r-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 08:12:05 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF78Qk51786927;
-	Tue, 15 Dec 2026 08:12:05 GMT
-Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013040.outbound.protection.outlook.com [40.93.201.40])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jk0w71svf-1
+	Tue, 15 Dec 2026 08:12:10 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF84Rci1258462;
+	Tue, 15 Dec 2026 08:12:10 GMT
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013051.outbound.protection.outlook.com [40.93.201.51])
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jk1qh88gr-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Tue, 15 Dec 2026 08:12:05 +0000 (GMT)
+	Tue, 15 Dec 2026 08:12:10 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IxjKMyuSPDRXduDhBV3MI82kn/nTddC19Psc6fVALnLRwU7eyhgRi3AkZV4fA24npKX/hBqL448WKoUn5ktN1siOW5EWHQqZZr2dFA1rIYcatt4DQ3j9Bh5WvOB/1HazhA9prk2RVhI6rsEHE7lKJSyZkOUsJo5yTV0ZtgYItmsma7lHFIVOVNV3RsVOQ8M8TccSw0k/8Zqkwr53S5YRYPwISGjzID4H74IxFkgIqo8W6okGQZoppB2hlKQE4fiUoU3twaWFyhUNQxZdMjLBtMF6ul34vdd3QTt4wbnsHmp/yJt8W4+1vmNyss+8z6t07ftmr/k+HURlHlwFEk+b8A==
+ b=WJZcrm7CZwyn1jVD19RKZHLFCTq2KY+6HJQP83SlJJ/T0qKeSedhEHpmPqbKbTH3VE3j+aqtmQBj0/pUX6sX+eW2sM6HQ9PPPocPDbXoCvSHv6p/zvft2QmeOL0SANJhFdB2ncK/W7ojONaKyaxh8+2lMpfLEpQh68AyYbamwobYsUyd1nqaSJKcwPDme+ci88u+kVJ2NghQtEvRaeuhkjUiGEZleBR56cpaUzgkted1i3bpNgf1GJKG0Su9uuMUZgCkWpYOdMsgZQkKsRsJqg2rrGlM4aI7o/ghTj2NR9VWUhuZysGgSK+lqDyAJqJ4SkxXu9+9WAo7wmj0Euuayw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5Qxacex3zZHNjpDt7ba8uxmdE4ZXn1rpTgL5RYTnf/c=;
- b=SgZ7q/yK+lGA3dcBFrSFQeBV64jbh990Em6HJ/jtNo7YHA91fPG30VWcFIP+yOyWIR/wZHhn6MqrHp10/si0VqHsh89ODgFP9c0/hJkI7imgGLv4AsQ8RHxirDGrsFXU011/RE0i19rL/h3ftgujZ95d3nY0oCbjDM86nMGOd1YzU2ji6SA/Y6PIFxPErmjlglSwIB3P6BZv2xbZve6sMW+3F5Km77mJ5q1PlCP+gMmlJwptDrdiMNi0jH5yJU88RuUXee4tVQfoP+VU8JWDHkUmvk4UCv0mX4k6kU0IJWnegWPMM70i5ZlBDpmoz4tRmH01bjGCuWjRr8sh+z5VNQ==
+ bh=xrZqk94KGRyhpfyWLyuwVuQrRw49ZzAV/jkHsg/CL/Y=;
+ b=W0kwXiqQh5F4i/THuP3Jzrh3+ZJy1TAKRn7uPnvgb7sNSdDqhzxTByMOtNMlns2sRBF03tefTBCNoxJuyVPagmKTfFtnt/LlwGOimWTfOjGv/X5q8op3LI0M/Fzh3fdCcnsGMKIUVyueSpDE0czo7D4FZjtg4IKAEU4TfzGCyjgEoe0RVpHZkkFlw4b6GTPVJ62Zscwy6FNccczJu7LzszR+tZkdHLj7raquVkiYHszL4foYErdiOuOFNRiAo/QO9NR4d+tHk+6EIFQh+lraSr89+4oGDXJOXhFDARKvO2YrFWG7hsFyuLObuBltgCNdryZ018M7ZR23ifpLmJxubw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5Qxacex3zZHNjpDt7ba8uxmdE4ZXn1rpTgL5RYTnf/c=;
- b=K5FQCEQOTcH7cWHsl/5fwVUwAnaGLPBUSG0BVIfAj61eFwf+ORUgR7BQZT0Tahay2F5NloC81Z9vIsNVg77U/2eXB6z4ZvFtUXdgwdqjbNbSI5XNN0OQQ9EkCyMsEd57On9k9P6wksoPRq8G0bmLAG23vwEki244MOlFZSnvuJE=
+ bh=xrZqk94KGRyhpfyWLyuwVuQrRw49ZzAV/jkHsg/CL/Y=;
+ b=HEW2K/XYofpcsDWXEA4WORpRvQsMrUBmholU/5YUXtQlJYNUh1J1fioyfBxP8bYcnm6KaQBZbTI+67NmO5n+/uK+6i9qdTWonyKlyGrvvIztU3TXP2rwBT4dL8nYhfarvW8KBJplcNekwjGqbbVidv1dpS5kCUsnj1bztsKZ0zc=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oracle.com;
 Received: from IA4PR10MB8469.namprd10.prod.outlook.com (2603:10b6:208:561::8)
  by IA3PR10MB441089.namprd10.prod.outlook.com (2603:10b6:208:712::5) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 08:12:03 +0000
+ 2026 08:12:08 +0000
 Received: from IA4PR10MB8469.namprd10.prod.outlook.com
  ([fe80::9433:d7f0:6026:ef8d]) by IA4PR10MB8469.namprd10.prod.outlook.com
  ([fe80::9433:d7f0:6026:ef8d%5]) with mapi id 15.21.0688.011; Tue, 15 Dec 2026
- 08:12:03 +0000
+ 08:12:08 +0000
 From: gregory.herrero@oracle.com
 To: cgroups@vger.kernel.org
 Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, longman@redhat.com,
         ridong.chen@linux.dev, peterz@infradead.org
-Subject: [PATCH v2 1/2] cgroup/cpuset: Avoid allocating masks during partition teardown
-Date: Tue, 15 Dec 2026 09:11:45 +0100
-Message-ID: <86d0c5bbfd2f8387810dc063d40220e854d1fe0b.1797322208.git.gregory.herrero@oracle.com>
+Subject: [PATCH v2 2/2] cgroup/cpuset: Serialize partition reset against writers
+Date: Tue, 15 Dec 2026 09:11:46 +0100
+Message-ID: <0c7868472c0434928baa08f637a0819dad83498c.1797322208.git.gregory.herrero@oracle.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797322208.git.gregory.herrero@oracle.com>
 References: <20261214205302.12083-1-gregory.herrero@oracle.com> <cover.1797322208.git.gregory.herrero@oracle.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: LO4P265CA0112.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2c3::15) To IA4PR10MB8469.namprd10.prod.outlook.com
+X-ClientProxiedBy: LO4P265CA0117.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c3::20) To IA4PR10MB8469.namprd10.prod.outlook.com
  (2603:10b6:208:561::8)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -131,257 +130,164 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: IA4PR10MB8469:EE_|IA3PR10MB441089:EE_
-X-MS-Office365-Filtering-Correlation-Id: 094f4301-ca3e-4a2e-d747-08df5a8319fa
+X-MS-Office365-Filtering-Correlation-Id: 9473bf9c-2fff-4a4c-702d-08df5a831ccc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|56012099006|4143699003|18002099003|22082099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021135927099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|56012099006|4143699003|18002099003|22082099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	YvvKVYYECwJ229kJFWLiD1W5LFWeg66J1ddCVOHWpLfe17Q6BDRBEQtEo6jt4QWFttFTh3V7NfgyW5hFrTA9GGuIiXEnlqmIpnuigsxwHGVP6J7gVGa8mERIC7SP5ANIuL8WF8O2/gsJZ9kc2ENRYhIOAl/7obYDq2OlyfMJ79s0PaLD4HNcMLMUhSwWA51mobdyQHDUv8Q13/FHlppaNgAssWLhLsDAo0dlAifF8xv24Fms8RewH1Nrx71vEz2vrx4Pm6hA7ucN95dbr+x6VXt6GvvwqAhmSn6YSwBW/J/ojldTC08RjKQFhXZDslNLnofEIsdrj8CAtiyAq4detpk64zOXNIIKZI/LnKgjNEvCix/RtpNgGJL2r9VemKQGE5yg7vCSAxHhjVGJpnE/ccAMsns5uFqrApIJ+SF0H+wDGoFBJvF6cj00FY3dzlVZSz6dgkvwk3qXxezRXi0Hxp2Kiyzg/rgpdmrhjlpFHLgbzOaWWKvyHo2OJa2sdCtYIPcp7j0BjAFh/Dr/BL/QWGkECkbfHa8d3YrSKlZjo9hkqJ5zEY5LjBzJfcVzj+wovqPxpSUyKVeDeN9K9ak9mLPSpMUYAAg3jbByN4eUa3nrmlqfclV82rcGaurABaXwY2Wqut/1j6IRYQ0vNuGaf6bGTIJtEnDB3HX8ed049D8=
+	r29NnpD+ZMKQHGmuT6TpWM/z2xJnYEsLvjznl8hUMTXk3qfuXrzcIgLbJ+f6mJamfbKBuP5qx4vDwxxF6ekgrKg4zcXqZ9cMAopUjzM60EjfIQgStAIo8Xf8BgtCeRDMZu6qXIN2DiVdCktPGe/cELxy7q25IELqw2ezT7Qq+1aHPGn5uQRzO0vO4SZJbkqSb/k3br8wQBgxQpud3eP3NHEwYVZEMQ7tkaW4Nx3luIGuYJabn0Z4KCJxDCI/+r6OpiqOwm+VNAQjSXr/0bz0NN3uG6Wa+LKQ1n0pcyDltT1O3MpAfW8b/6qOyIEbcjn3CONuc1yRyEdOvsr/YZeX8hBr8TiXF1IM0AjdfBtL+SbpiWkm3D604XUG5LoxAJLWW01rzqOawnoCR0Uh50/TUZs/LgfebsNT4Gh9/MAvvL4O72i3LcEz8+SbE3vDf0zRzXca5YbeVU5MHtciQDXFlYUGtHOF59hKzm9965b3h6NDJMML1j7xIcDTTNpqFEfCiNXsHaOvzq7/djx9RPnTKbagNsnvLoCqQkj7iK9alU92IFyf1B6m3A+L3a5Qz1OHc33E4eq33R9G0yh89Um2Y3mMmS7noMzjXwPJUENRYCGI6jCCgkDq4InG3WoehBHC6G20QmAOmXpNlGcFtpww7aa4o3n+u/9rHrWb7NulYWI=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR10MB8469.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR10MB8469.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7mMtJTQKAb4OCuteGnxLuGYmmS/g3BAVh8vSi+V6lBYnQcb7KFbgyXefv4Cv?=
- =?us-ascii?Q?z0v3ZRLJ6S3GHydr9azSi4wDHpg18xiCQDzv1uCNx5S0X8JATY6k2IfUHSn7?=
- =?us-ascii?Q?rcKTqSjhyLkmTYPTiCYhBUfwIem/Ev22DpbhrkBRYaY7UybrKjP6SetVptDm?=
- =?us-ascii?Q?rESrrS94LP7mLEcTk+4vrnJjfSfLcOLl2RIzSaIi1wucySMXXD4ygZkUrdXe?=
- =?us-ascii?Q?IaTS9vUnz2zU6Udn2cH96ZVRQv1e3F4JAFYPfZigsufq6oDV3wn46UjNfchQ?=
- =?us-ascii?Q?JM2VGFavij3jHD/nJE16CcfPPVJd5lwELt7B2zN5lmk8qaVo2Xp3NAjNU/C4?=
- =?us-ascii?Q?sH7mLtbBgZue48calT6LGoTbjngtkyIUgTfj2BL9k2yLSJbBUJF27syZ5/7F?=
- =?us-ascii?Q?0rXC1QVgJzTKr1CpjsgSja/o2LSpufbJkFOMWruDksQKfNSRWvbUjmzdjCGD?=
- =?us-ascii?Q?sNUP+i2hZdRBEX2HHvaVbu2oYDCQHIhhHkPve8rOmRy99M9guq8HIqyzK0Ms?=
- =?us-ascii?Q?Ubjvzvh2yLObXLilTkPN6cvvCv9hTSb0DXO1TSpRjvoG+6U7QIbLHsrqYKrd?=
- =?us-ascii?Q?fsxDlgtWANiwk+gKZFDJGoW0rPaFKswT+ngx48Qd/k9qH8yEs9+NqeSyD4dR?=
- =?us-ascii?Q?a3jd59WyJBonOaOl85nvouRmhI8BrJGPK+NhyuAapMjYFsvbjzU4CR929HSy?=
- =?us-ascii?Q?XiLcVAdL7jpRT/GLUUI4HBlwny3NtQQfm2FIYTRuWN875GzXQUoKJYeJpe0J?=
- =?us-ascii?Q?VTGKaos+ErTUmey1ii6XOCdfbNVldbeb8UXD4oCrnu2STRhBOR8odVJaE6Hl?=
- =?us-ascii?Q?C2xpQotcIJxtfG7dzrEr45dKFgIfO0aS16bDqMkEij++G3GuZjMGonuyyX2G?=
- =?us-ascii?Q?c6D0B7G2RZ8JFkBY1vC593keRzacmMibEvWdjZXi01A5q/FtEOQv4lI87StN?=
- =?us-ascii?Q?qJ4E/T5sy+Zhcqc7QMPe4EpnyLscR5NzXrOhdLxqxSHjeLIsABds74c34BBX?=
- =?us-ascii?Q?B9Wna4LKqm0M8+aeOCj+/p1giZXvK4Jqj0egWu5ea94Kv30ZCIXoXFgXbtvd?=
- =?us-ascii?Q?ZGkUgjOn9Sd8LRomeYK5PUCiDZ+7um8PAnA12z7vT/RT8ge5ark/0d48Sw1l?=
- =?us-ascii?Q?4111SNeG1enmDlT6Wk1uWkEj/L66lUpFpD70gXiYOzOqRgua8Sd36LLMgmKO?=
- =?us-ascii?Q?bgmaawSBXyk/Y+LsuNXZXOzhyxExKWnbaqVhWf8eNvn93WxEyEbQvRq3yiWn?=
- =?us-ascii?Q?QsnQd5H+QAqwuhRsNngLBNvbzl83w2FArLxtqgPe9wPhHXyr2t0uGBg8Zy+D?=
- =?us-ascii?Q?5lNEnXq723/mz+KNCYMTaXnXcdqGpAbzgSzx50aQAZKkBxd01nQkXAPtnrKz?=
- =?us-ascii?Q?7yp3/gB3yLkRvOzmrIIKkImfED5cMYyC3RNw5wS2ZO6UwZdUx6e8geXP4P2T?=
- =?us-ascii?Q?Yu0U6J3dkWEd8tRqQfVJdsgQ0P+R8ToIwZgt9slnVqsYV7T+ESuqdY5N9InN?=
- =?us-ascii?Q?69KXciHjRmN0B0IQOr1TXJDWlLhJAftfe+DZMdkCQ4ScXQpvK/yIb7nGmAGV?=
- =?us-ascii?Q?SgR+fFn5393OqUDWVkKTMQ/7pXuzFoKbbB1C4yqGF0gSCMqewoJT0mHVrVF0?=
- =?us-ascii?Q?Yms78gUeEM3AXYbA9dKFkF7uln9sB286UGaKWKX9a8twyc0fwOlPaYbISNBP?=
- =?us-ascii?Q?6EMJxscxEgwOLNNqsb8yFcHnJFJsdfFAa/EwR/nqhEz/PPBKNRCJURGdZZYL?=
- =?us-ascii?Q?SXPuIUdYShl0xhJWfPUhcTyOhmXELck=3D?=
+	=?us-ascii?Q?D9Xv+X7u3ukPhF/kyjrdxbdR9x8ZjfJcQpY80krJ0la9pb9WQHvXKlYmerbx?=
+ =?us-ascii?Q?bh69EgM0lRx6PSXAnTWyG/5u3PvkVmGjwPXiqIehDajfMtFXvO2HUOzB/uEz?=
+ =?us-ascii?Q?vUmJ0cwiWYz3hUibINCfDi2N13hPvSyxbRbmR27NHgqB5FRL6dj4Wg7cNkKU?=
+ =?us-ascii?Q?xOYPocf52bWTeQOfVZAXsWo20zs/N+98bfFJN9QWLKksTQHeuI5SIb//ofDj?=
+ =?us-ascii?Q?KoZTDepxlBTeAEDigPbyzIMU/jlOjEZtDuMGXQQBphN7Iq2kjp/ilIj4B29h?=
+ =?us-ascii?Q?bxm9y6ERa2c37tjBVuQuV7of3ui+HfQa+rdYXDnB56lI8yfdQEMEU6pe68kD?=
+ =?us-ascii?Q?sWbaTsjAelPgVndSumHC83l/N+QR387M8j3cyDoxwL/mP/6dkwnxCsrBsyDT?=
+ =?us-ascii?Q?rFzIhijeCbvbmdbBv7XD8wAEhCfX8kf7P6SUzgKtZCmcLfsMPlfR8Djcz5nr?=
+ =?us-ascii?Q?vZnPlNQZHAJcyOUJvQUUyL/yht02iMYS/bjyd69k1qfZeqAbVQjcBU/eIPbv?=
+ =?us-ascii?Q?cQ/Bs6E/zwaJ3emjo6sNO0FbKOnUIIr9w2X5gaHx1JqvxaGEk2vM1Zhy0Iw5?=
+ =?us-ascii?Q?zR4i+U8CQcUHUfUPa/pSGxAqaZ7N4q8Svbaka8aOe/YfG+8AieSaZE7wrQmX?=
+ =?us-ascii?Q?85/PpevKwgBV38QDmRpicyryZTZVTTIKX9/tj0/4RWdOBGKg0SsdpR4VInCj?=
+ =?us-ascii?Q?9C1FVPMftTkzNcVGMxZHxRVG4Y4NH60rA/9nJ0OgJYt9reN2NhwnvJwUqCtO?=
+ =?us-ascii?Q?ybAWLIZm+ettV3QTBa5ZHg5tlRTJeqKGqArrPu+nGIud8VDZH4fBBCdsb23d?=
+ =?us-ascii?Q?G1bvTZERX9FSTRAxIyMxMFO1wB6TzKv5Fat9aM2CxSbJcf72BnJ3kK+9/q0S?=
+ =?us-ascii?Q?TD5kxF/gjAlHiQAlNVx+GieQtKe1q33w7vDzaG1EDEfhb/SKk34YidohKmZr?=
+ =?us-ascii?Q?5kEvfOjd4kXhhhIEw8UWtHrAeeE6m2MxD+2xO0gfEfHGDGrkD21QevXThsrJ?=
+ =?us-ascii?Q?jz9nCPoagFAZGeu7IvusAev4C4OC1YDzkMHxS2hrL2ZkLIIP5eaeRaK22R3s?=
+ =?us-ascii?Q?X/7xm/aGW7db9vQ3j2lEnDJbbY5CSNMS64BDlbEALExI0IRnbBm9TecqbwWm?=
+ =?us-ascii?Q?SyGtEzlklF6dj//QP5hIyqy+PvhCK9kQob6PqHXPjaEzMHEYWMVNmJqmP2+j?=
+ =?us-ascii?Q?LZNQ9pXWEiyFHlHIud1I58t54xUczpHbi9tEy2zsvobd6nokzzrUfVOW1UeZ?=
+ =?us-ascii?Q?paeT7K9dU1sHTxcGY8p7ByOHs8MBT/mZYL33H4Ic0ZPmt6Igdgu6gDzoy3eY?=
+ =?us-ascii?Q?ydLEGMLL6GcqAa6iDuA3Uc9SQXmTwdnBCzsViO2RxH8Co8qRYYBr5ld9FaET?=
+ =?us-ascii?Q?UXKcWxmPdtryMaP8aQ0cPW+uFMlk4/N5u77pTGBZoxW1XEV1qlKGCeig4BwA?=
+ =?us-ascii?Q?nPJ0lApVHub2h5XheSPIxC9ouUKQ5vPmCikZ2gnGA5tsA3C8T2H7aB8r9qOE?=
+ =?us-ascii?Q?4p933zHPTEA0M92h+/4SITmR88VpLGILb1GFW1z2nbJCQUgqDjJ6CixtPoIT?=
+ =?us-ascii?Q?gV3gjBGLMSZx0TCAnAxFpdHJwkqeMYp2RLRR2kDNid/JqPazRTZGm7sc2+fq?=
+ =?us-ascii?Q?F667+8R7ktT8mionp/Tgm+U2yZZbbcJwq80+v8D2/lCAJMqsfJTbI8czcLHi?=
+ =?us-ascii?Q?H/ppbHMBtFVWV+TcwPytS2k1pBLqYYNFDDhbnL35j6aydneqmr05QOwqXAca?=
+ =?us-ascii?Q?5/Lp5ZYB9Q5/eH/rTX2ZS8G5B+QNuGc=3D?=
 X-Exchange-RoutingPolicyChecked:
-	ICC6ZVDWn8halOB3iMqglxJzvhMq0WFtAa0tZV95w0M+zXZblR94vsIeh8TSoEa2JYTYtHd9fQPrHk3ipi73uryXCs8qlNqLiv6g3edNwUXzCsiB37z7QyKiSx0MsQPgRkRQEnLxL+WGP+b2dO+RXrFzDjgEH6Ih8FQcLtlNVB35OK8OeqQ5QU8F4JQy0+4y9K/IxkWxXj3gkjNTWcoXjsgVwNRpe8e7I3K3UYe3ZFk0QFvMZ22Gb/U4+P9Sr413E+nw5iz1Jg9vNXlf6ljANNBP0VJzcukmFSSm2z+mgD9J8NvG2JhJMNjDPW6i7cq5OKQuyQn1mOj1gn5V+YRbOw==
+	ALGiN9HiMbxJgB7Vyi2rdHZLYiAsl6uakNyfdCbaJ8WSaysH0pe2unYsHkc39m21/Fz247Y7L2CHis5n0lHaz+5WGlHX5Zlg0oKYhJ8V3Anxb6tDoedkc+7cxI1+xQcQ3bR+JzEweKLjjxFnElx3NSIJDDprKQGTWfEvWcl2EDGXplMLHlJIYMadXvW1gE3zpcKCkc4U3C4DdKblgOX9jzwMN6ZJdKPQM2mQ3/K0rzmF+LSUWiv2EflIQZGjbxOTc9TFAVLPfYeh45pROgnLyZRDdpl5cEPvNDl1BIrEL8sSGEgg7AFOYgFwEnLyy3RcCm/GYHwcWmhERb3uN3Fj+w==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	HDaBiViFp7jeFDrQAmpO34p3zkkf4sZj5sN4Z5O5mF02H68sJljyHVEF82K2+pBLwlhtQqaJFk3lY0n/xx8khkvXQB15QquatOBmSZfsYGElXkzPratauczGY7b9392TfoXQfiVzXl0wAHy8GOh2zH3JRWM7d5QJBdfNSFElGN7tOw194GDvX5Lv6/ZByrCRc8058cOb+FgVXm/WZAGM2hpoE5/X4jZK/vY38km+Qjl6MSDh7zyHCs54bhvLxNZz5PIAyd8xCoNYgQ42TqKiggiB1QTgmApp3JCgAOPnobpougkn+8bB+kxVWPCBHFoPcrHmMkd4JOaBN4XETfFDiuKkyFngZms5aUyE8ZnVDE+xjucHVGR9iTBQljeRgL/a2AT4sEYBEMgZKLyO18wO7QJhisXkKMFUFhr9FqAb08t9U2cpjRtjPpzdBn3+glrY0kvTbCytcM1N0e8LGJPRBmXIQ5FvodFQyXGHKa3RDXMK1xTlGdkxr00V18FZBMN0db2Bc6SfzSisNf9Z+SUlBBTb7Al3uRNImaJc4HH2SimeDnT3cu/pxxbU5qqfcC2ye4ni5L4WJEnhrPZZGSjrXb2njG92fQN1+Z5D3bs5WE0=
+	xLxpKJwUmqKltDtg6PMVVLpCEczaJYb6QUQ/+uSGUzRbTZJpD+B2+kUsRAqvB81LtWFvjauSfJ8pHc/360XIBndWkjSQn84n5O8sN6TPXHEx/0f2isCC3LMByT4KQHvLHo+PNBLtR/dGgNVR0lZL+ueKHLbQb6zoJpFUSmoH4wPHg0mKfxJKY6pyN1hjoYg4iuXiX0wglOAGZq4dj+JYPE7yI+1ZdF8AAivQxZLb7dvBVmhL6DnUr3KGcMuGtUeJnJtW3s/u4dqVPQbQW96x0ZE2hPwB8xfAF+E4WgyQwN4HrgL45LtOtFnCQ22eT283Ecx4ZL0JI2MQLCHbVfgimeUFm08AOdgza6ZT9h4Zeh9jxqrElsFpunKGAS/K2aqcwZoY5vsVJRXuSUBhzIo/YDhQ3sGQJvHXJzT7qJ/nBAly2tWY5hHp/skqn8s+ANhH1qun3bNcZF+KRBY9QAXugiyWbeTJ/+Ra+93mSj7emmMdYIIosuSHjEW2zjAzlFP8Ts7A5gXwRylhQUehNZQu2GoWZOi0zy59X9s8vkzzIh6P1A7BRKQknjo9enHk9St7W6+1SbIfOxQ27YwtBVIRKUr9Y7ct2oewoeKWrcPyzi8=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 094f4301-ca3e-4a2e-d747-08df5a8319fa
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9473bf9c-2fff-4a4c-702d-08df5a831ccc
 X-MS-Exchange-CrossTenant-AuthSource: IA4PR10MB8469.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:12:03.5084
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:12:08.1861
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: C9EObdrcnTzIKR6vHapNBWActDacd2V3eXlIEUM6gOZ6bOllMIEV6YFvCmwNg49nt2a1KaljzmP2lZOieJJfvaYZVJ/vbVvY/MR2mG5qCYE=
+X-MS-Exchange-CrossTenant-UserPrincipalName: QiBcg3VSZx5FsH3sUXGtYC2VEPbPaN6KasscPAe+UO37iDI+yTHZ6DROGPlrzpBgVUpljn4UerYXZPMt+R3eYwz7V4ZmDoVzhn/ou/QVojM=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB441089
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- malwarescore=0 mlxscore=0 suspectscore=0 bulkscore=0 phishscore=0
- lowpriorityscore=0 spamscore=0 adultscore=0 classifier=spam adjust=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ spamscore=0 suspectscore=0 mlxscore=0 malwarescore=0 phishscore=0
+ mlxlogscore=999 adultscore=0 lowpriorityscore=0 classifier=spam adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150032
-X-Proofpoint-ORIG-GUID: dbSTAWXmo8IRf8BeNAN-Cn0_tIyai2oG
-X-Authority-Analysis: v=2.4 cv=I5fw19gg c=1 sm=1 tr=0 ts=6b20f655 b=1 cx=c_pps
- a=WeWmnZmh0fydH62SvGsd2A==:117 a=WeWmnZmh0fydH62SvGsd2A==:17
+X-Proofpoint-GUID: WNs2AYQDj1-FXcwQitFwWehhqOfm-kx6
+X-Authority-Analysis: v=2.4 cv=RMsmjIi+ c=1 sm=1 tr=0 ts=6b20f65a cx=c_pps
+ a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
  a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
  a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=x0eKOSpe3m1H3M0S9YoZ:22 a=yPCof4ZbAAAA:8 a=WnRm-Na99LwZi2WQxt0A:9
- a=WmVTiCyuxqgg3mnwYu6p:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMiBTYWx0ZWRfXxObjPDGMrFQn
- jQArSvoGVHrwSYg8KEZirUZngUeoqErf8nCGyGRHBW8xWiWWq9kvrv7hNpBxw491PtIQviNtYGl
- u+8f6pL+8Z1oFa2XSyNkTlXbw2IsuudovPqHBDk0oZh4SDY7H2wZzQrhUVzCGGtH/Jmq+qlEXry
- lquFfdK7CiXJj9BqyNBYW8mo3jkB9vPr53mB4lXwh0ZPkeEfDrTzz6v4hPvYAsL7NkVcMPXZ1UA
- TcgcnghxsgabkR5C+lGo+S37nm6MDq7EhDATYU8lPLvpWJQf+DOiZSdt2rOB16oWOfcriAQsroX
- d7EeJnUj2zLWwGrk+Pn1xWRG5BztlvDeqGp/+813bx+VHeoSslVMmFdzV7VDbkvUD3Lme9YM2Zg
- zfrIErlGNUZ4BPJdVbkw0Sva+mATubtxAfbPk738sFCE5kDGI6hPpnl+xgczCHQuTSKGj24Urb3
- OHl61UOqkjWDY+xWh8g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMiBTYWx0ZWRfX6WJo7YSiq5WV
- KkKF91MwKW0rF9OugWDa6dPA50SdvW+7EThA+f2SkQ8ehVRXOHmyrcO0QO5YRTF3mStIfjGpmX/
- 0dziA9yOgLiqmZ2V/CuRE0tzdix5GKlHGV/PWVDEmG23Hp+K05Zl
-X-Proofpoint-GUID: dbSTAWXmo8IRf8BeNAN-Cn0_tIyai2oG
+ a=EIcjfB9IiI4px24ztqRk:22 a=yPCof4ZbAAAA:8 a=VwQbUJbxAAAA:8
+ a=xkN8coCbD8m2QDSCbk8A:9
+X-Proofpoint-ORIG-GUID: WNs2AYQDj1-FXcwQitFwWehhqOfm-kx6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMiBTYWx0ZWRfXzkVhXKSPuQjf
+ iQbj1ZDzVKiWHphpR5r0GT7sCIbilIBQJEQAWgLiAaoFj9pFqfRizsAmuZ5HsPBrOZIS+REvcWt
+ ssq1bL605JDCgB3fVOmaE8BXNMKL0m7NXkdD9kayGLoa4/wOlYf/
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMiBTYWx0ZWRfXxDrHeyXwqTU4
+ rC5FFosuOjQuk3WiBNgm4XsSXCN1/444fad5fGQHV6mVyfMk/GoeHZjdHW8MCO8a3EhjJwI79yV
+ me0/TrjL0O6ERXsgXu98XSSqZHTlXZHKqiUSLr88pcLUWpFKuQiQXzstPuxc6H36iriBnCX4cRa
+ 2LbAy4ihAcwhyh1e45XAb/vrzmWxtgWd88MGhV6UOyS7X5KrVo6yIlkAP4rfnek87WIlOPBTGXl
+ NlRvwK+Qv0f9dW5UxSmP8pzPH90jOheJPSZmmmhirJoVfZuqATl4emqQH0YEQK+RH5g/kjQei+t
+ Xl5IvCqjTGLj9kiqIQTvFwF603BACCkoHDt5bNEaFZ58vgmDivXdDqb4mXakEydlYubTmDKfLJ/
+ O4flL/Frp3iAM0S9zpyNQQZ4gYqhDA0lW6f9oiavKHL22Ms8aZsk7CMhE0IxQCzvJciN9vomqwp
+ 0aPfgZ8Dk2jzMdRQdvg==
 
 From: Gregory Herrero <gregory.herrero@oracle.com>
 
-Commit ee8dde0cd2ce ("cpuset: Add new v2 cpuset.sched.partition flag")
-added a partition reset to cpuset_css_offline() through
-update_prstate(). If allocating its scratch cpumasks fails, the reset
-returns without releasing the partition's exclusive CPUs. The offline
-callback ignores the error.
-
 Commit a22b3d54de94 ("cgroup/cpuset: Fix race between newly created
-partition and dying one") moved the reset to cpuset_css_killed(),
-which also ignores the error. With failslab targeting the first
-scratch allocation, rmdir() succeeds but the parent's effective CPU
-mask still excludes the removed partition's CPU.
+partition and dying one") moved partition cleanup to css_killed().
+cpuset_css_killed() resets the partition and releases cpuset_mutex
+before cgroup core sets CSS_DYING.
 
-Allocate the scratch masks once in cpuset_init() using alloc_tmpmasks().
-Reuse them under cpuset_mutex and clear them before each use. With the
-allocation out of the reset path, make update_prstate() return void.
-Partition state errors are still reported through prs_err.
+A write to cpuset.cpus.partition can acquire cpuset_mutex in that
+window and promote the dying cpuset back to a partition root. The
+offline callback no longer resets the partition, so its CPUs can
+remain reserved after rmdir() returns.
 
-OpenAI Codex assisted with the patch, changelog and failslab test.
-Sashiko suggested using alloc_tmpmasks() at boot and returning void.
+Set a cpuset-private CS_DYING bit after the reset and before releasing
+cpuset_mutex. Writers check it under the same mutex through
+is_cpuset_online(). Recheck it under cpuset_mutex during hotplug, as
+the traversal can select a cpuset before teardown and acquire the
+mutex afterward.
 
-Fixes: ee8dde0cd2ce ("cpuset: Add new v2 cpuset.sched.partition flag")
+OpenAI Codex assisted with the patch, changelog and race test.
+Sashiko suggested tracking the dying state in cpuset's own flags.
+
+Fixes: a22b3d54de94 ("cgroup/cpuset: Fix race between newly created partition and dying one")
+Cc: stable@vger.kernel.org
 Signed-off-by: Gregory Herrero <gregory.herrero@oracle.com>
 ---
- kernel/cgroup/cpuset.c | 43 ++++++++++++++++++++++++------------------
- 1 file changed, 25 insertions(+), 18 deletions(-)
+ kernel/cgroup/cpuset-internal.h | 3 ++-
+ kernel/cgroup/cpuset.c          | 5 +++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
+index 1ba94ffaff9d..8e3f7b69897f 100644
+--- a/kernel/cgroup/cpuset-internal.h
++++ b/kernel/cgroup/cpuset-internal.h
+@@ -47,6 +47,7 @@ typedef enum {
+ 	CS_SCHED_LOAD_BALANCE,
+ 	CS_SPREAD_PAGE,
+ 	CS_SPREAD_SLAB,
++	CS_DYING,
+ } cpuset_flagbits_t;
+ 
+ /* The various types of files and directories in a cpuset file system */
+@@ -218,7 +219,7 @@ static inline struct cpuset *parent_cs(struct cpuset *cs)
+ /* convenient tests for these bits */
+ static inline bool is_cpuset_online(struct cpuset *cs)
+ {
+-	return css_is_online(&cs->css) && !css_is_dying(&cs->css);
++	return !test_bit(CS_DYING, &cs->flags) && css_is_online(&cs->css);
+ }
+ 
+ static inline int is_cpu_exclusive(const struct cpuset *cs)
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 089f22e4a71a..2ebc1b38cc0c 100644
+index 2ebc1b38cc0c..e4b1b010d252 100644
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -225,6 +225,9 @@ struct tmpmasks {
- 	cpumask_var_t new_cpus;		/* For update_cpumasks_hier() */
- };
- 
-+/* Scratch masks for update_prstate(), protected by cpuset_mutex. */
-+static struct tmpmasks partition_tmpmasks;
+@@ -3754,6 +3754,8 @@ static void cpuset_css_killed(struct cgroup_subsys_state *css)
+ 	/* Reset valid partition back to member */
+ 	if (is_partition_valid(cs))
+ 		update_prstate(cs, PRS_MEMBER);
 +
- void inc_dl_tasks_cs(struct task_struct *p)
- {
- 	struct cpuset *cs = task_cs(p);
-@@ -2936,21 +2939,22 @@ bool current_cpuset_is_being_rebound(void)
-  * update_prstate - update partition_root_state
-  * @cs: the cpuset to update
-  * @new_prs: new partition root state
-- * Return: 0 if successful, != 0 if error
-  *
-  * Call with cpuset_mutex held.
-  */
--static int update_prstate(struct cpuset *cs, int new_prs)
-+static void update_prstate(struct cpuset *cs, int new_prs)
- {
-+	struct tmpmasks *tmp = &partition_tmpmasks;
- 	int err = PERR_NONE, old_prs = cs->partition_root_state;
- 	struct cpuset *parent = parent_cs(cs);
--	struct tmpmasks tmpmask;
- 	int parent_prs = parent->partition_root_state;
- 	bool isolcpus_updated = false;
- 	bool disable_partition = false;
- 
-+	lockdep_assert_held(&cpuset_mutex);
-+
- 	if (old_prs == new_prs)
--		return 0;
-+		return;
- 
- 	/*
- 	 * Treat a previously invalid partition root as if it is a "member".
-@@ -2958,8 +2962,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 	if (new_prs && is_partition_invalid(cs))
- 		old_prs = PRS_MEMBER;
- 
--	if (alloc_tmpmasks(&tmpmask))
--		return -ENOMEM;
-+	cpumask_clear(tmp->new_cpus);
-+	cpumask_clear(tmp->addmask);
-+	cpumask_clear(tmp->delmask);
- 
- 	if (!old_prs) {
- 		/*
-@@ -2999,9 +3004,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 				err = PERR_ISOPARENT;
- 				goto out;
- 			}
--			err = update_parent_effective_cpumask(cs, cmd, NULL, &tmpmask);
-+			err = update_parent_effective_cpumask(cs, cmd, NULL, tmp);
- 		} else {
--			err = remote_partition_enable(cs, new_prs, &tmpmask);
-+			err = remote_partition_enable(cs, new_prs, tmp);
- 		}
- 	} else if (old_prs && new_prs) {
- 		int parent_prs = is_remote_partition(cs)
-@@ -3031,12 +3036,12 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 			 * invalidated in update_cpumasks_hier().
- 			 */
- 			isolcpus_updated = true;
--			cpumask_copy(tmpmask.new_cpus, cs->effective_xcpus);
-+			cpumask_copy(tmp->new_cpus, cs->effective_xcpus);
- 			rcu_read_lock();
- 			cpuset_for_each_child(child, css, cs) {
- 				if (!is_partition_valid(child))
- 					continue;
--				cpumask_andnot(tmpmask.new_cpus, tmpmask.new_cpus,
-+				cpumask_andnot(tmp->new_cpus, tmp->new_cpus,
- 					       child->effective_xcpus);
- 			}
- 			rcu_read_unlock();
-@@ -3051,10 +3056,10 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 
- 	if (disable_partition) {
- 		if (is_remote_partition(cs))
--			remote_partition_disable(cs, &tmpmask);
-+			remote_partition_disable(cs, tmp);
- 		else
- 			update_parent_effective_cpumask(cs, partcmd_disable,
--							NULL, &tmpmask);
-+							NULL, tmp);
- 
- 		/*
- 		 * Invalidation of child partitions will be done in
-@@ -3074,11 +3079,11 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 	if (!is_partition_valid(cs))
- 		reset_partition_data(cs);
- 	else if (isolcpus_updated)
--		isolated_cpus_update(new_prs, tmpmask.new_cpus);
-+		isolated_cpus_update(new_prs, tmp->new_cpus);
- 	spin_unlock_irq(&callback_lock);
- 
- 	/* Force update if partition is disabled & update effective_xcpus */
--	update_cpumasks_hier(cs, &tmpmask, disable_partition);
-+	update_cpumasks_hier(cs, tmp, disable_partition);
- 
- 	/* A newly created partition must have effective_xcpus set */
- 	WARN_ON_ONCE(!old_prs && (new_prs > 0)
-@@ -3088,8 +3093,6 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 	update_partition_sd_lb(cs, old_prs);
- 
- 	notify_partition_change(cs, old_prs);
--	free_tmpmasks(&tmpmask);
--	return 0;
- }
- 
- /*
-@@ -3582,8 +3585,10 @@ static ssize_t cpuset_partition_write(struct kernfs_open_file *of, char *buf,
- 	cpus_read_lock();
- 	wait_attach_done_lock();
- 
--	if (is_cpuset_online(cs))
--		retval = update_prstate(cs, val);
-+	if (is_cpuset_online(cs)) {
-+		update_prstate(cs, val);
-+		retval = 0;
-+	}
++	set_bit(CS_DYING, &cs->flags);
  	cpuset_update_sd_hk_unlock();
- 	return retval ?: nbytes;
  }
-@@ -3923,6 +3928,8 @@ int __init cpuset_init(void)
- 	BUG_ON(!zalloc_cpumask_var(&subpartitions_cpus, GFP_KERNEL));
- 	BUG_ON(!zalloc_cpumask_var(&isolated_cpus, GFP_KERNEL));
- 	BUG_ON(!zalloc_cpumask_var(&isolated_hk_cpus, GFP_KERNEL));
-+	if (alloc_tmpmasks(&partition_tmpmasks))
-+		panic("cpuset: Failed to allocate partition scratch masks");
  
- 	cpumask_setall(top_cpuset.cpus_allowed);
- 	nodes_setall(top_cpuset.mems_allowed);
+@@ -3996,6 +3998,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+ 	struct cpuset *parent;
+ 
+ 	wait_attach_done_lock();
++	if (!is_cpuset_online(cs))
++		goto unlock;
++
+ 	parent = parent_cs(cs);
+ 	compute_effective_cpumask(&new_cpus, cs, parent);
+ 	compute_effective_nodemask(&new_mems, cs, parent);
 -- 
 2.56.1
 
