@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361681;
-	b=Nt/gghvOaYTgGHpsXeZOfTKN/268UbJyB7bIh9xJbNzs/yTdoxIa+kuhULMNRXRA+ni/
-	 HxOjwTpp/iYV6JS79fbEs+DlZcJs7Rnj3AxeLxovbnWGJbIT0vqGTLfRKvDErJLT0ehvp
-	 hxjnqgCAcJIbR33S2yKukz6BKZ4Uq4YroVmHn9W059XHBIcKKAzcX9iGcfevIcOA/w4US
-	 Qqg+fgsMAaXlSgTO7hk+zJpPEpXHJJYp55OLoUQ0L6HhiSH5qKqIFSsB2aOaRwVXKUbI8
-	 JFAOVJAa64aLD6OZeKh8h/67l7RzRfLwP95jqfCHlAQkCP8PHk1o0Gix5txeZSPLUSA==
+	t=1797361682;
+	b=B4LG1Oc5MNCNz4TqgIJrd1rhvCCnmuFzwcStyGcXR341latIvkVsZk2UW6E6N2x4sQaC
+	 nEzv9cFpPREe5qWFwMmgNgdGDQvoNbjFBk+p77nTATIwTnm/e0yZDjgzQEfiMGsOmzrD/
+	 M00fi8IWp0jcrqA/Csu++3Cm6X/CQSSy2ld/FKxYU3GNkJHrEEHw3JjMBNCN9iSGJwKUz
+	 SRrzds+VlTJPQpyNzSfmFiMPcL3bRtEI5IOjsys9KQuAtBj9riEI6XoFrGh8atJRXudpn
+	 uirX1OUqanHjL3QbZTYY0kchhGFlngulo1Uyv40nINKKGxUla4CP0AZRpyuNCnB8rvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361682;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
 	bh=psC4NgKCtEYat/Uib4+IFSS0sQa8liAyXOKNZfMYvcA=;
-	b=AiKu+rf2KOgIK9kOQGusVMxhcGUKOB+5KXViO+QDWcJQsjUfLTu19jxrC4FAZIZxmGOZ
-	 p42YoA/YYod2age2SMj5uuY0oCBmwzekeaEqwBcgEOjM2nQ4PySPev5h1ucplLMHeWL61
-	 p9qktHl4WduuxbgZYGvOg3n8L53HTHPJd99tZwoOpVpRm9ciH+VT4H4Qvv/OBE2h8URWx
-	 9+CUXFIf4lyzxC4vIxLp8xuz2JnOOKE3FI1LA6g0KEjfxSDg9i4fhTwBQfifhvjZW9paQ
-	 WitCCoI0Hj0OSQxsmb4kRL5+odDdNjBxpxS74Vvf/TrRNE16D1BSGI1E0yyQ26A1jCg==
+	b=S0tJTqv0nqyU0Yt14EvnXZ+I5odgtcvqET6J4xQ+EHL3JisGwGXG5BGNMQbp9/Mt1aPW
+	 WH4R0T6Vr/9oO8fcmKvsVAGDt5dqZViL+nO7yqY7/ek8AyZB/WYzo5ixnJlPTneG2CGjp
+	 mvzhEPpUWXhWVqT2cSWefX8am6Z+lg6q3XMTcoScmtcFYPd5lLEEB3rsk98+G8rM+v1Xx
+	 JDYda6Zy+kdoxrY/tyPZ5tgpgw3uLlvSfRAGpQGcQZGafW9Tdk9WKGdBn7qCQuKrYrLrV
+	 hkiLwZvGg830soZllybSs2jJpR3MOroU0rvhNVDecp0lzgLgEbmr9yhMKbMDFwdwivA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7CyhYFj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6s24cj3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931B9606A31D;
-	Tue, 15 Dec 2026 19:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E7A606A332;
+	Tue, 15 Dec 2026 19:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7CyhYFj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31791F00936;
-	Tue, 15 Dec 2026 19:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6s24cj3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19BB81F00936;
+	Tue, 15 Dec 2026 19:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797361681;
+	s=k20260515; t=1797361682;
 	bh=psC4NgKCtEYat/Uib4+IFSS0sQa8liAyXOKNZfMYvcA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Q7CyhYFjqu5l4Wy0rBaDULlQVlfMh6jOZ5I79zFasgOD8joeqKzqXW5eAoiO07EOv
-	 gXoC1ga8t/GsylORyAylwcopwcYQyuY2Hr3yuqwbUvq+15VyQu+FmhKLSJu+XNz7Ip
-	 02pNBjfEIXvpd7Y8BzICzNElaiWEwOHLTWYd3MnKVjT+uBOPpELPx0EI4HZGJN+0Pm
-	 YHE4PRhhk2FMZx0o/Tx4LwrncBohxMcXj9WfIGLzCy2qilNRxs30Mvm7+rO60TDyXr
-	 jqOq3JlRg4laMRFpIsudSwJbaqsgV80qU8TrmKXt6nAcHodrgUK0qA0GIcF3tAkXaV
-	 JYOPm9Kb5fB2g==
-Date: Tue, 15 Dec 2026 09:08:00 -1000
-Message-ID: <43409e3cedd7a55861ef292a6cdef08e@kernel.org>
+	b=O6s24cj30yNNIfwBd1dmXbFt2suWYwA/p/HHud/1VEiCZUu8Fz5wptBgnamJMCvdq
+	 2S3m4IMaukAVlrNyqUus4p2QwLQFylH8PD/Yt1HkcM8mPQmH9z3yEDruwi+sGk9TOd
+	 +VRhEbsbgJxF0ZddLZFj890Hqil1Q/10Ej552Epb6YZx4wuQYkYu8kommsFrhomfyi
+	 C+vWdLfRVSSAYbwqjFMTJHvrAMLHNgLrblan8F8Oib01GCSGYZSGDX5CGiRDEOxrYt
+	 ne5a7opPi1R3GpHU5oW//Aa9aKBCpERKM+83NfENyDWulJc9JLlJd3TGt1LqaaxF2y
+	 PDc/1DMHaO8xA==
+Date: Tue, 15 Dec 2026 09:08:01 -1000
+Message-ID: <6b340589b0e4b76926a00da3313e6f0d@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: mahuixin <enjoyyourlife615@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+Cc: hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	roman.gushchin@linux.dev,
 	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] selftests/cgroup: Rebuild cgroup_util.o when its header changes
-In-Reply-To: <20261213062859.11815-1-enjoyyourlife615@gmail.com>
-References: <20261213062859.11815-1-enjoyyourlife615@gmail.com>
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3] selftests/cgroup: wait for fresh freezer migration events
+In-Reply-To: <20261210193907.15902-1-enjoyyourlife615@gmail.com>
+References: <20261210185848.12611-1-enjoyyourlife615@gmail.com> <20261210193907.15902-1-enjoyyourlife615@gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
