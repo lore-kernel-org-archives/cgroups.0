@@ -1,125 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353249;
-	b=HOWE0zKoh8kBkzPAgKlAXShx2MGLMyzM5a2vB1Rryx9ZJc2yM8GxvfQaDzApTRHDD1CL
-	 1EbOLYDoS1Nxdm+zwcyrZ5FajbUOBkj3nY7Y28jvSGYMnCh6E5pTZ0iUOmRCbH7Zjznc9
-	 cwJ0pvJ6dtdbuBM0SZHrIdvUZfbtCIUbnizv9Y9YfmCXVNxU2V9qu/zRkZGmJv84LObu3
-	 ZU7QZRRFP8u9lv1amjAGq4/2rVMeOTQvJ7WyZgynRmNRTk1BvaWDQnUN+znYe80+2de87
-	 RbshEphapmoyc8cE7OKqv7zTYltD3W/eroHk+1hXaLxjsiXYZogO0asaoc274wvpREQ==
+	t=1797355214;
+	b=gDMQixVqASy+QpEpGp0xX9uiqNHJnl5zkZ3uf17qTvdngXLI/352WxnD6LfNZwSVw1rc
+	 RZdl9nCsOiVQ7xYlOHeawpdEvOK6YGTEZCf7vVzK8sliwIDAw/PHn3nCA1vEs2rTaDHmd
+	 0a61vhL9jzflKWH6vcop0vOm3gF2WupNLBEPALs+6300BWp1iLTy0zJqevYq1wAmkkQdb
+	 G9PDAe2TZaoNOO/N2YyTgf93l1u2o/lnyd2rhoR0QqMgMH+GPCPARxaqs+9NGok+GzYDQ
+	 869IdsiA6+CnZeuPZHBZ/cpkAVx/pemiWfYgcdK3bFi2zwOeQs280GIjZ+wiZ9jtKBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353249;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
-	b=Wn1J5vyMIFFBDBagnXtUIYM+tgkrerRMx0FcojQNyvO0lLrJpXs24mgdPuBZNYG9zcwC
-	 UkK59d6pJWcxEIdUMl5KXDdbrc66wY0++ni7BV0Bh9oHDB34onDn8Zu+YuB+ZE9E8vuOC
-	 6jqc0MNlHkhIqPtAtZqkKHpiSQlC5QwKfUWDI4sfG72T/sAozHaWtnJTIclKNe2y7GwiH
-	 r8YNAr/tGKr7m99Xd1GMNPzf8EV4Yz+q4ru9iTWxH2z6MpcteOcbkwz4vfutll8TeqGx0
-	 oTcKVOfs3xKPfJ7iiqMKToubhnBX7K4OOK/2kC45KxgfLWtBx6DMCKc1CxDnkkoFpFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355214;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=;
+	b=VXAouxsM0qSZv1kV02OsB627UW/eAVcdLKnvM5mzudWbETXpaZzIeEC5NC1GD0OQeD3F
+	 YjoObbiEi56Td9FfwjzYTnX7+ggXopw23J3/3fxVa213kj3pBBt9YPHs7L7wB1HIHZkaa
+	 KFJbUGVrLK4sB+aXL7/IRCQFx2MbJQtls7Js+k0fNB1p8zLBFaxgQXeF4bXsfya0o4pgB
+	 RGgEf70l8ErgEqrZJAO6jr8+DPga8S77ftgaw0Y/M9a9y/FMAQyaGkq4Q/sptXQI8Pnuw
+	 WNzLFF+e/8v41zjmGBFScdGX1ODFUzz2/YXE3Lyaghm7j/LBy/JmckbJHKnnnfhpyuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X84WRtvL;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pGVoEFV1;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lWJ1XU/8";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99758606A31F
-	for <cgroups@vger.kernel.org>; Tue, 15 Dec 2026 16:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99758606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301CA606A321;
+	Tue, 15 Dec 2026 17:20:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X84WRtvL;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pGVoEFV1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797353247;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
-	b=X84WRtvLljXVH6VZIBZoV0ckmKsIkPRw/K47X+3sJyI0Vmbfh6X17e0kB+R5zq01w+kBvD
-	EwRiJbEgGdWXwhk/eiVkjfI3k8d9H0sFV7miFueMVpx9y2g4BQJu8uQKAegglHw8Dgwvuo
-	ivCZ38YONo7gwEQDwJnJuqU5kMjc8FI=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-607-8X2OC41ePY6oWbvmCayN1w-1; Tue, 15 Dec 2026 16:47:25 +0000
-X-MC-Unique: 8X2OC41ePY6oWbvmCayN1w-1
-X-Mimecast-MFC-AGG-ID: 8X2OC41ePY6oWbvmCayN1w_1797353244
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e9a85bf034so380800f8f.3
-        for <cgroups@vger.kernel.org>; Tue, 15 Dec 2026 08:47:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797353244; x=1797958044; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
-        b=pGVoEFV1YZZ2PlJ++4GKYZ9h5CEDMvkBmvf8EtxnvsC49UREHeFx2WDGwT7/FI2uxT
-         n5k7B/PHBDZ2pKYJQnAZXfRtkeoJO12OTREH0XXAPsMZxoz3iWbgdZhanxd1FJG66CQL
-         7C0XYemr5CrPPgN01uLa3owFo0UNha8hstJ7AJz1nNQgE02L+WjRep0C+rIP/fE9f0YM
-         5nfrRodtH/ELsDCX3nJd0nbzNbmc7NsrscrWTnTaTRoigGKWhbMXxfi1Ti4JctUlAHPA
-         Fhs9KM/r7YqQ91pXl23q0qm85+RtKUaxP0AWAsceB6ZOCX+N2tb7OHBjigvxvXM6279x
-         C9Xg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353244; x=1797958044;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
-        b=JvNLL6KRTjeA6Ypm6aCa5DewjsMQ9KcRfme1ls+kkVw1gF5Jz8Sxeof8RMj2KGb4ae
-         J0j5ZpnJOY44CQlc7EBOgx0cBi6T5fcpoTTxZxEhZb8T3FPuGG5skaouQPB+FHn6S+Fi
-         0NnHyA9DlFsZW4V0hA04aYvxX0095BifjZXPmSfVRUNOxkCxyi5Ik0VqUTNkFV+AJBWp
-         3HRsZR3vVQxtHrME/FG8f4hzrQmO3S3l9ucaVCSu6RoVGmpqNq1T7J2N82NH2aoGglK5
-         4yeRA58a/ZLMa0sSObWCC8tX3SP/e0vwqgMXxIqv5NtHllWD6uzl9pfE1saVcFWrbQ+k
-         SAXw==
-X-Forwarded-Encrypted: i=1; AL+hErEgvXwc5gSyvHcXYdPXstNLXP958huVGle+3r5AED4iCsNFocv//YbrZ+ZWWO2O/bJ06ZF0kjfl@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQRiYxYs4njKfhrqQfnZ1MC+VhtcY9TlO4fu6BTm+vH6Pj5ty1
-	yBMm/vLdbm4kQU4t8JQnljTHOHYwRKwCJY7IFRTBAvqdghYUORdBN/3eLNaj/vfFVBnkuHrgzZE
-	k2pqzXh35enZWPF3XykW9OCL1DzdcmPkmOoKAGtQyClUHU1WECVJtEFCotBQ=
-X-Gm-Gg: AZFdTZd+Q4dMWqePv4m6RYUkU8E7Ybc67jGbr++2hvaW2YCmgcWTPzu3ngd9M0r0DCT
-	JTk/5ak4sY+MMM4V5VXsndV6uX0ige4Y13mICgtGUrInb6Qe/0HRQPpKAFl3NAf0fA/ABP/NuKg
-	Fri7emKvNv95Rglm1MGuL5E5S5BFzoOe41rciOMnzZElAELHEGGuesSG6dSFGQoTERzUPPH7r2P
-	bMh0gcI6PNh9fZz4H4ZjkgNyXjfJ6QwuuFqk7Xb12WXWoO6EGHIU/5nNpmgiiFqkZqGlBDDBTyx
-	b8nX/q3AnyM5aJHE2Hl1Wg2XmjwFfOpRNijCmQmqPeMHdNBq+RSwvX20AvPP6AGq9rsh9y6SylC
-	M/5TulAPa8g57pcLN+8WVELcNeODRiAB04pQ2DcGwHinvKo65DPl73F6NqfI/uDdvSRco7piQIq
-	54BpIDUR9edR24yA==
-X-Received: by 2002:a05:6000:22c1:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e5594a510bmr17186526f8f.12.1797353243824;
-        Tue, 15 Dec 2026 08:47:23 -0800 (PST)
-X-Received: by 2002:a05:6000:22c1:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e5594a510bmr17186466f8f.12.1797353243409;
-        Tue, 15 Dec 2026 08:47:23 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edca3b5sm4607706f8f.44.2026.12.15.08.47.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:47:22 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:47:19 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 03/58] sched/deadline: Replenish a throttled task
- boosted while asleep
-Message-ID: <ayFvF3WjBrPnx2mo@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lWJ1XU/8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=; b=lWJ1XU/8DIgJhSXi+wHG/OmNRc
+	vQBiyfoYoDUc4pZVvYZ5rGWLolAIuYCFXwumDMoWT8l8vEyU2Av8ZN0epPJnC59N6xi5MzU6atuM8
+	ngiThl2bWqSOfCAGzbudvinpE36aXWXPLxGaNyLKGd3MWBBEImuwKELBZIlnvYKreH9zSKifhpl8k
+	YJfp/ls/0Zdu3aU3m44eSsvExWc9DZqHXcpYJqOqOBj7s/RJRYrbDNb6yg5LMk3VH79GxRwNjC5KP
+	LayuVWLHs3b1iVa532NCSnwlsvac8Ctp9xGmpCEGiC51yiIml9zIF7kkHAr+9x9MgVhE7SdyITyoK
+	07yyuz8Q==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdWC7-0000000BG0I-0RUT;
+	Tue, 15 Dec 2026 17:20:07 +0000
+Date: Tue, 15 Dec 2026 12:20:02 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
+	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
+	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
+	ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <vjmebl6dtxlgwhv3thvuxy2pdbkn5gj2464u2yjhnasznvozul@z4wbsgvmmhcn>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+ <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+ <ayAK8nY1eVuuVirb@gremlin>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -131,66 +81,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <ayAK8nY1eVuuVirb@gremlin>
 
-Hello,
+On 26/12/14 03:42PM, Lorenzo Stoakes (ARM) wrote:
+> On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
+> > On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> > > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> > >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> > >>>
+> > >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> > >>> will now use one.
+> > >>>
+> > >>>                                pte dirty   folio dirty   folio dirty
+> > >>>                                                           + patch 5
+> > >>>     64K                              922           683           490
+> > >>>     1M                              2902          6493          4089
+> > >>>     16M                            38996        102127         62346
+> > >>>     64K, 3 other threads           10303          1377          1003
+> > >>>     1M,  3 other threads           12191         11341          7440
+> > >>>     16M, 3 other threads           65322        139170         87777
+> > >>>
+> > >>>
+> > >>>
+> > >>> The pte is cheaper for a large buffer in a single threaded task, but it
+> > >>> costs a TLB flush on the next MADV_FREE.
+> > >>
+> > >> You'd assume that if you unfree that you actually want to use it and write to it? :)
+> > >
+> > > I guess if you want to use it instead of make better numbers for ASCII
+> > > tables.. ;)
+> >
+> > ;)
+> 
+> Yeah I think this is best overall, both ways get the lazyfree'd range to be
+> not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
+> range if pte clean), and NUMA balancing will also not skip if pte_dirty().
+> 
+> So get some 'bonus' properties too that way.
 
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
+That'll be addressed in v2, it marks the ptes as dirty.
 
-...
+> 
+> And yeah, the flush might be pricey but obviously as David says you would expect
+> somebody to be wanting to write to that range afterwards.
+> 
+> I guess there's also a bit of a philosophical problem here  - if I may (sorry
+> :P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
+> failing if it encounters already-freed parts of the range.
+> 
+> So what does it mean if a tree fal... err, a range is 'un' freed having been
+> freed?
 
-> @@ -1346,6 +1346,14 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
->  	p = dl_task_of(dl_se);
->  	rq = task_rq_lock(p, &rf);
->  
-> +	/*
-> +	 * The timer was armed again while this handler waited for the rq
-> +	 * lock: the task ran and was throttled again. A refill now would come
-> +	 * before its next period. Leave the task to the new expiry.
-> +	 */
-> +	if (hrtimer_is_queued(timer))
-> +		goto unlock;
-> +
+In v2 it will return 1 to let you know, or you use the uffd to keep
+track yourself.  The return of 1 seems to be a good 'simple' use.
 
-This looks right, but the race seems possible on tip already: a
-boosted wakeup lifts the throttle while the handler waits for the rq
-lock, then a deboost and a new throttle re-arm the timer, and the
-handler refills the task early. Maybe a separate patch with its own
-Fixes?
+> 
+> I guess as long as you manage expectations - if there's stuff still there it
+> saves it from lazyfree, if it was already freed tough luck right?
+> 
+> But the invariant being that after you've done it, nothing more in that range
+> will be lazyfreed.
+> 
+> Actually, how does it work in terms of ranges that are currently non-present,
+> e.g. undergoing migration?
 
-...
+v2 will wait for migrations to finish, it was a bug here.
 
-> @@ -1363,10 +1371,12 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
->  	}
->  
->  	/*
-> -	 * The task might have been boosted by someone else and might be in the
-> -	 * boosting/deboosting path, its not throttled.
-> +	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
-> +	 * boosted task is enqueued, so a queued task needs nothing here. A
-> +	 * sleeping task can be boosted and deboosted before it wakes up.
-> +	 * Nothing would lift its throttle then, so replenish it below.
->  	 */
-> -	if (is_dl_boosted(dl_se))
-> +	if (is_dl_boosted(dl_se) && task_on_rq_queued(p))
->  		goto unlock;
+> 
+> Because if it skips those, then that invariant doesn't hold, so I think the
+> series really should be clear about establishing that invariant.
+> 
+> For me I'd find it very confusing if I marked a range as 'unfreed' only to find
+> that some of it got migrated, retaining lazyfree, then got freed later.
+> 
+> I think that would have to definitely be locked down right?
 
-I wonder if we need a refill here. For a queued task, enqueue_task_dl()
-handles the boost by lifting the throttle, nothing else. Could we do the
-same for a sleeping one?
+Yes, that has to hold.  When you say you need the data it cannot
+disappear because you said you can live without it sometime in the past.
 
-	if (is_dl_boosted(dl_se)) {
-		if (!task_on_rq_queued(p))
-			dl_se->dl_throttled = 0;
-		goto unlock;
-	}
+Thanks for looking at this,
+Liam
 
-The timer fires at the start of the next period, so the deadline has
-passed by then. Whenever the task wakes up, boosted or not,
-update_dl_entity() starts a new period with the right parameters, as
-for any late wakeup. No refill from the donor's parameters while
-asleep, so it would also take care of the overrun point already raised
-on this patch?
 
-Thanks,
-Juri
