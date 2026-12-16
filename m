@@ -1,116 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440625;
-	b=IqN9EdVVZvzI/q5NphhWBzDMUV6DThLT9f0R95vnBhwVaD1iYw5yQnMwQmzfAbIznAbr
-	 uq1zz6T8emWeavGFMUcYmKUcfage86lHf/6ESE32K+/+8frRq3vmAQTONpzYawar3DRKE
-	 HD6debVRQmsY6Rkz+jNFQAhkUWDUx4paVJ2vIb5he8FN62qe863LTlNtDBIE7pHf6uLNl
-	 ICyS0IbKA7P+JAmFPYiK9yFOO4HLPMc5N4N6xWFXNAFrNUAc06McOxDw1+GQMI+Yvv0NF
-	 rmvxmuI3iNkybHkCkpiRHOmLQm7GSiksZhrGW+Zz38C8BJEHaV15EiCGcOwC73rrb4w==
+	t=1797440644;
+	b=H3dZJuKuZsWAqudnq5yEelQmO7DIS3TWm8JABJUSk1RBuKyREKuNVRm6hMv66SA7dIwb
+	 ITjM0FWBZQNI7SjIAvhf2SV7ifHu8GtBEg4bVDA0ACwTI4ZclMhykAtjZhmmRPGJNs2uj
+	 BJ160IPLe5SzPXEMJE44p3eljp6XZ01Yw7P42zdba36bBWsMF5TgUgrLw3YDz6V82VGJZ
+	 r0cFn9Gtkc0U3UUsBtJWiMDLGcvbhu6aJcETxmrLwEc8OH8gsbyqCr83tR9fffE9DCpjK
+	 P6jVoan+uMaFZot7SIKDPFrFpkETgDKtXC/YnwAO9iy+33sau3salftmDzGNJmXTcSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440625;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LwLjoI/kMj3A7r/fNhRfSRxdGAfMCudazxrB2c8JxZs=;
-	b=tv40GWrp0wbdAecXD8mQzymU7WZr7/e4yHJ28RGP9rCMrIzkSynT6ylNtuiI5wyKzSJa
-	 II1i4T3zkvcK1l90p8gopNKVOXY6FyPOJ8kZQrIbJr3boOfVeVQFvpglH5ln4Cfhsjsqz
-	 Ic8pSdRiK1yDeWiqZNMIWOLRaACCxHuWaljI52xtWGW/iVust9QxGA85QOoi5eSCB8qwH
-	 q3GRqynKgwZXxxMklf5D9OGFYqrC6OItrGM7hMsdZTLUekSRymFFZ8MLGRQHypAjuJYAt
-	 H9FNlUDc7ogvmYyHknqjp0b/izUhTWczzEGmy1lAwf8F+gb4Iz1Jg0uzmUTkyWdRRQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440644;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=foBPgX3QkVX7EzLbKPPQuMmJ5GtKi6B9Tz/C0t3pwAc=;
+	b=FGpU1hPKt3x9hHjuXnDF1t3dpumpuZD+8UEew+DxLZgkCdT0DaWyyV9VS4/b4n7glP7l
+	 QGBonxa/n7lmuRIujq6ydC740t3CxrDijAmN2Ph7kXdBdrxt7x7iYVH+JINBjMHiO5ndY
+	 LXN/O7SF3MOvj6azPdthaXuce6WvnHCzMdp8oqMjjPkSikgsbqJFn2sihIO02Eh0vUq6u
+	 bYMMBy7Af/tpSpK4u1oTSu9iK+41H1x4NChOn8v++QtZbqmnu4sMtbY0hxqa2Z4jgaj7c
+	 9/pQykaytjKmWT4PdRIrrxHqRF7JD7DAJvQWNpw2+U+sBEvL4H92s0btlIWxDHbkZPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gflb2B6l;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TDuKUI2L;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="NF/65EGF";
+	arc=none smtp.remote-ip=95.215.58.194
+Received: from mta1.migadu.com (out-194.mta1.migadu.com [95.215.58.194])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BBA606A320
-	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 17:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7BBA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BF8606A320
+	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 17:04:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1BF8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gflb2B6l;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TDuKUI2L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797440624;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LwLjoI/kMj3A7r/fNhRfSRxdGAfMCudazxrB2c8JxZs=;
-	b=gflb2B6lZSvTVYno2ujWcCH9/Hh8T8MMQG7DXNmem39/ftm9xtiCOfHeaDUp+SQ+xxUMEX
-	+5nQVbumDnTA1R7ScR9nFv/PPZc/EaD5LQRPXqR46GQOX+t3kOCygamOOZZZBG/TIxdbf3
-	1Is/FWw3Yewhimr0f0pDhnEbwjiG/Ok=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-93-G12JBeVLPFm4uuyB-uHa1Q-1; Wed, 16 Dec 2026 17:03:41 +0000
-X-MC-Unique: G12JBeVLPFm4uuyB-uHa1Q-1
-X-Mimecast-MFC-AGG-ID: G12JBeVLPFm4uuyB-uHa1Q_1797440619
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4e8c2910d1cso1422581f8f.2
-        for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 09:03:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797440619; x=1798045419; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LwLjoI/kMj3A7r/fNhRfSRxdGAfMCudazxrB2c8JxZs=;
-        b=TDuKUI2LbwzW8PN/aaIBnVa7Bi9rN+/2mS0fmEISXmPS977xI5lUWpuiXQcMVxSIIQ
-         DtvFt4l3/J0hadFxBMdvHVbdisTFe+8qpniQNSUeHYd8kuRn8J3FLOeMb7qnKeCJHxpz
-         9eLN9yDB6LCc9hm4xPVOQMUmW8p3tIPQYs0VTcqw6wlmEbu6d9/aQ2/EWiUG8sKq6voW
-         87wVH1mPvcuJEd58vzehx1vHD3sFbWL45OFmklOadhpM3R0yJylfU7zsc92+DuyUNT75
-         zJRiuoI3TYUeD0Mo2z9zzvhfTLVfiIzVcOgMNX69cXao7vN0lF1Ja/OxWSnsB2lBJmje
-         7XCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440619; x=1798045419;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LwLjoI/kMj3A7r/fNhRfSRxdGAfMCudazxrB2c8JxZs=;
-        b=x2hTdP5yhIWFZZLOgFzL9rizwubZ5mOLTygY8WCa6KelV60eyLcIkewlCAFvzpkARR
-         ynY9QNtBI8IwiZ9KU3MRN+O4QTd8WmA2i5fay1ySUK29UMl6vS/rO2w82CgYoyVTBHfg
-         DfT8uw6LhxCw+4tv4E5bglFX1NYFHwiJjDeAV4jmP20B/QVn0NvHGZ81p2qhcdfDTTA6
-         gc077CTQUWsa9WVDq46x7D5t1LMOSnJ5jQ1gvUdg9m+cd5SViXkxkgNg7Vr7kvCxxXrT
-         u9PpFbjkQET/2yrx7EkbCh7sCuCiRF1pYR7qiPuu4cm1HK/IK0TMD+7Sf3bI8UL8OiSH
-         nd9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHxd1lGPvvxO1ZONej23QvWih2XKtiNU1FHmaStQCG6U9lDpy8+F6ao+P9Yp4XMzR49PE1g/61u@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFud85Ec9nSuGz/fKkW4YurDI2VTQb4LKQ1RAhUw5VFTe8po/+
-	p8DV75lcSxTsgyQm5L7m6f68JVpELqAhmEB7RTiDwPiP33gx0iujdfJoJhUqIDktKvwr1FNiO8q
-	ulTRYJgMVqPYaFsPr/Vl1Ww0x1T2VyQiCEFoGKoktjkzpKFKEAEtnX1swWoN8tYWZVfvUCA==
-X-Gm-Gg: AZFdTZeqCCuRXNVShJsJeos6/NbPcA8yG55YNXjN1J34qltZ+riKNZvrQ/WmBECa2wm
-	NnUibe/Q8o1D4DtZxTzigjgaGnnl9vSingBJtZgvMX3hhb4WUZGO0BYVVTK76tLmsHQRnXRt3CE
-	C1w7IMljn/4RBa996OIU8vNy8EcCSw758vVBJXgXqQPX0HSjNaAlyeCR8R8niClmbPLgpnseUkM
-	pcOifM6wbmyXuI8ripU/35Txs0eEfyoHMDhdU8J+vuqSfLIre5q0T2zbHcSATf/jnFeBfeB++89
-	QdmIZDBKkF9thBhHZoiJs9bpHEiYmWd7McHPRkYY3hIjdOXsLK3nDeSwvZIvdrwzsHy4zKgaQQ5
-	XJ7EODYOdtQEr/oe0NZQyazT33wNC1pNg3gJZ24xjjF97Q6ai4dJw7fMrj+B2Pyd/4Z2vbwlwEO
-	/5MY5OpnNMGuKupQ==
-X-Received: by 2002:a05:6000:2886:b0:4cf:418d:84e9 with SMTP id ffacd0b85a97d-4ea7ad5e15fmr5214779f8f.1.1797440619192;
-        Wed, 16 Dec 2026 09:03:39 -0800 (PST)
-X-Received: by 2002:a05:6000:2886:b0:4cf:418d:84e9 with SMTP id ffacd0b85a97d-4ea7ad5e15fmr5214706f8f.1.1797440618770;
-        Wed, 16 Dec 2026 09:03:38 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebb679bb54sm135265f8f.49.2026.12.16.09.03.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:03:38 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:03:35 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: mumumu0722@gmail.com, Waiman Long <longman@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Tejun Heo <tj@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: RT/DL tasks in isolated cpuset partitions
-Message-ID: <ayLEZxaly9N6tpYg@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NF/65EGF
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=x6MOwwerdHEBhMw9Ti2PiNtFvfmNv7u8SsCDwwEOKAk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797440642; v=1; x=1798045442;
+ b=NF/65EGF9ok57zAZfDv3TXfzfTscxp1mMMO9mcL32tTohyVteOIwDrMnRPyVcPn/kDLLD/d4
+ fU+zrHHnKp6VwLw+mFdTYAel89inVHaDviEce83v4v7pizNmypupbpW7w5lj1HOB+nin5dBa9Nb
+ WYybtuRC72a7ZffJavWvZBBg=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 750eeaa1cd64d1db;
+	Wed, 16 Dec 2026 17:04:01 +0000
+X-Mizu-Trace-ID: 750eeaa1cd64d1db
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 09:04:00 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Vlastimil Babka <vbabka@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Meta kernel team <kernel-team@meta.com>, syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
+	Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in
+ __remove_mapping()
+Message-ID: <ayLEDoS37zHr3qJ6@linux.dev>
+References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+ <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -120,48 +72,68 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
 
-Hello,
+On Wed, Dec 16, 2026 at 08:37:33AM -0800, Yosry Ahmed wrote:
+> On Wed, Dec 16, 2026 at 7:45 AM Shakeel Butt <shakeel.butt@linux.dev> wrote:
+> >
+> > syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
+> > disabled, __remove_mapping() can free swap entries through
+> > __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> > zswap_invalidate(). When that drops the last reference to an old zswap
+> > pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
+> > warns because IRQs are disabled.
+> >
+> > __remove_mapping() takes the swap cluster lock with IRQs disabled when
+> > it removes a swap cache folio. The lock itself doesn't need this, as it
+> > is never taken from IRQ context. The only reason is __memcg1_swapout(),
+> > which requires its caller to disable IRQs.
+> >
+> > Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+> > the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+> > memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+> > and the uncharge path can update the same counters from IRQ context.
+> > The rest of the function is safe with IRQs enabled.
+> >
+> > So disable IRQs around these updates inside __memcg1_swapout(), as
+> > memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+> > replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+> > where spin_lock_irq() does not disable IRQs, and
+> > VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
+> >
+> > Then take the swap cluster lock in __remove_mapping() without disabling
+> > IRQs, and drop the IRQ requirement from the comments of
+> > __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
+> > lock needs IRQs disabled. workingset_eviction() only does atomic
+> > updates, the swap cache stats use the IRQ-safe helpers, and
+> > swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
+> > enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+> > apart from the cgroup v1 event counter update.
+> >
+> > VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+> > CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+> >
+> > Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize layer")
+> > Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> > Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
+> > Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> > Tested-by: Masaharu Noguchi <nogunix@gmail.com>
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+> 
+> LGTM, thanks:
+> 
+> Reviewed-by: Yosry Ahmed <yosry@kernel.org>
 
-On 07/12/26 15:43, Keisuke Nishimura wrote:
+Thanks.
 
-...
+> 
+> Aside: I also wonder if shmem_replace_folio() should be disabling IRQs
+> while locking the swap cluster.
 
-> First, with deadline admission control enabled, no deadline task can be
-> created in an isolated partition once there are two isolated partitions
-> (or an isolated partition and isolcpus=).
-
-Right, that's not intended; it's a side effect of all isolated CPUs
-being attached to def_root_domain, so the span check in
-__sched_setscheduler() / dl_task_check_affinity() sees all of them. It
-also means they share a single DEADLINE bandwidth pool, and RT push IPIs
-(rto_mask lives in the root domain) can cross from one isolated
-partition to another. Giving isolated partitions their own root
-domain(s) instead of sharing def_root_domain is probably the direction
-to look at; whether per partition or per CPU changes RT/DL migration
-inside multi-CPU isolated partitions, so it needs some thought.
-
-...
-
-> Second, ... RT and deadline tasks can move within the partition
-> via push/pull if their affinity allows it. Is my understanding
-> correct? 
-
-Yes. Isolated partitions only lose sched-domain (fair) load balancing;
-RT/DL wakeup placement and push/pull work on the root domain, so tasks
-whose affinity spans several CPUs of the partition can still migrate.
-Waiman, that's why the "should not move" expectation doesn't hold for
-RT/DL today.
-
-On the doc patch, a few nits: please mention deadline tasks as well as
-RT in cgroup-v2.rst, and in sched-deadline.rst please avoid "do not use
-isolated partitions": a single isolated partition (with no
-isolcpus=domain) works. Better to say the affinity must cover all
-isolated CPUs when admission control is enabled, and point to the
-example above (cpuset.cpus.partition set to "root") for pinning.
-
-Thanks,
-Juri
+Yes, shmem_replace_folio don't need IRQ disabling and even
+__folio_migrate_mapping can be converted to not need IRQ disabling. Let's do
+this cleanup after 7.5-rc1.
