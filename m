@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434158;
-	b=m1IRLqfrXkZr0iM83hsLJF2hlSdYmv7psRI2MEC5zDbhg0ofjH2pxL2QAF+6CCwmHPvw
-	 T2SIZzbAkP4RXbEXB3Nfs8tiPUb+2H0F5fvr8QbJdPjAj//PzWmPFI2Dzpy8HEXLwTUCr
-	 0zmTesfMaTJ5eLpt7ZpwC2glN7HSX8LB46VBDFDUMsq5OzjllN9wdtuq5Q3WV8zlI3lYn
-	 64/K7Bi9p7yxJPQIBbjXouI4828tG9YkJqIO2k4+dvASTt2jXhK9RJk0TFU3vJBiHmzZS
-	 hfW4YI+6l7NYaS8z2N4zw8vuXVQ7nfnb9f3AdOTf9JtJkDHnPMbmOXs+V0zEuYQROMg==
+	t=1797434174;
+	b=eNQQAuLCQB1LfphJMsoqtaftpVd6hXQef6Gy+Q/2ZM+cBPBkdkRan2rUbtrv2OnR+y0f
+	 sesMa+7L6DdRzNE8r3Hwea+1B2UxmHED9E6e1/R7nBzMUqA8CpS8Reg+JGBoFY4V19K8u
+	 tGZqWFj/LAamKOAo/EZBm+b98jkz64QL7OOnDKBg3ktPUv2MYETaekDZ4bEQ4RowbJ1Gn
+	 uTgacqlfSi+YX0aULq+xXNeJza7PJqDrkpAnLBlUoWqGhjnzB3RUORYBmTP2VjTS0gq4D
+	 wTyyAtRcerJ3WS/QgCAqYsTMuBqFgphh1DW/7G9GjY9UkxOr2h6mqGsHRgjvcrCD5tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434158;
-	h=DMARC-Filter:DKIM-Signature:X-Mailer:Content-Type:From:In-Reply-To:
-	 Content-Transfer-Encoding:Subject:Message-Id:Mime-Version:References:
-	 X-Original-From:To:Cc:Date:X-Lms-Return-Path;
-	bh=O8AUlw/5iFS0WJUd2RNg3YTu5KPFTFPwG4n+On5zXwo=;
-	b=WBo7UghYBBeLJGH3t81ctoRFTLtk0MJlpP4SkCyMPjelyiTS0JJ1KFWBAq5unxN+1Ec9
-	 /L2KToxRgJ/kT4R+T/o5fMjXfF/ivPyH6XHF1bZldDk39tm0beNNKFMhwggRdJXfFG4Vi
-	 92hUm2BVIhflL0XkDd5NHvFH+snrTtoNBLF61n7O9OSydhLnaM9cqUo3/auHBxeFXCu4x
-	 3GOoEiX423ZZCoIUv5jRKRGwtUoyAxS/Uy1RpbgkDsF8/zZ5PdyibjwLuq/S0aRH5Y3ub
-	 zw/2lmMJ/RH8rsPwgxj1G83OnFydfP7u6QX/T+KEDrqnMzQ5mMf3d2M9tszQiiH3A7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434174;
+	h=DMARC-Filter:DKIM-Signature:To:Message-Id:X-Original-From:Date:
+	 Content-Transfer-Encoding:Content-Type:Subject:Mime-Version:X-Mailer:
+	 X-Lms-Return-Path:Cc:From:References:In-Reply-To;
+	bh=dSKeY8bhXJMyOvCEOYwR/zOdlNJ9S0TJ5IGiM2q7zJM=;
+	b=LtA+8O69QSPLY8Z3OVL75mxuEpnRgUSpb7jpBeyyM1ZZXH82DDbBkcUW99dBZGQactlf
+	 imxRCRGg1g3ImB3f8mo8aSKvHgVEEGln6OJSRBWvOU1LnVmb+GhNzShws11hKXbyvC9DK
+	 Bxgxd3cjMJ2oqWPpHKCGeqs9p243RKDChjXnfkkLTNtyCIOxbJj9Yqlh1n1/qxIjnAI0/
+	 fzX/gGxX/v7J3BsVfGYpEJqS17BTqDU0WScLSF0rcgC6OBFPM7RjolK/HFVL/SAZnu0qp
+	 P73ffMSZ8WvfB6nmQpai7bHXBslzklajC9FsN12eY9wbSWqnlq77SsTSFPENZpLf08g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XcPx8djy;
-	arc=none smtp.remote-ip=209.127.231.113
-Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=L20EfloT;
+	arc=none smtp.remote-ip=209.127.231.112
+Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B707606A320
-	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 15:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B707606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F06606A320
+	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 15:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F06606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XcPx8djy
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=L20EfloT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797434153; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797434166; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=O8AUlw/5iFS0WJUd2RNg3YTu5KPFTFPwG4n+On5zXwo=;
- b=XcPx8djywqzonOdfbS9n4dvE9ck+ddZyx2h26mi/7QQGB8e8kKG+Ni0V2VNuu4Q+Jzw3Ma
- sB3I3r5dDHOFWJHuYqPPNMc8X15WwiLR95DJxsKGP0v37mIstKp8dhhEAzFdViEPYfTfQ1
- sC9G+i8PMqE26kxgDLEEDdUaQltnhtvSUGVSx2TEsVS/eZtPL1fPiMyOxi6uPgoF/WXlrs
- 2dIMIai9DeTUy8g+7GmeTobdkvD3IzdC35IeasGHSEzrHx3UTM8URciS16HYp/apyL8TRu
- E+n17rjOrjM8UqObjcX8h5yyIWaXNYzcrsGRP6t+x6CY1zevwdqzyKb1sPMmTA==
-X-Mailer: git-send-email 2.20.1
-Content-Type: text/plain; charset=UTF-8
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-In-Reply-To: <cover.1797406441.git.zhouchuyi@bytedance.com>
+ bh=dSKeY8bhXJMyOvCEOYwR/zOdlNJ9S0TJ5IGiM2q7zJM=;
+ b=L20EfloTEnyETXxZ7nFIatMQM/DSq7bdig1H4rvRSOZqJcfnTZm7zHw9NFnq2h/kpTFJJo
+ jzigSVRovnSVjTxGh1Spil/wLMFPUdJV/uFN9dP9FtAyOyATVXAJvz8nKEshZ9B0bBz6wN
+ kTuU20haXz4AZGUx1JzvyJ9TbiZmw54tHM0JQ3wpp7yfihbw/2a8Dhe0MhZlvhWP5vHe2U
+ gCT0J4BQfY3gRhh2MgJFMGNRwNi7/Ts99bKmUqAAdapHS/y9jrnsm2fNBRUFygl42EKDig
+ TtqWml/pUtS10MIKzeJ/dlPT2DAQHZqdaRed79Kn9JJNgnELBFjLCV7smXCCzw==
+To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+Message-Id: <2c28b3ad0d94263e27779eef08873e33c237eaaf.1797406441.git.zhouchuyi@bytedance.com>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+Date: Wed, 16 Dec 2026 23:15:11 +0800
 Content-Transfer-Encoding: 7bit
-Subject: [RFC PATCH 1/6] cgroup/rstat: Store base flush list links per CPU
-Message-Id: <a4341da04a8866147b1400bd7804df8ebccea51e.1797406441.git.zhouchuyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Subject: [RFC PATCH 2/6] cgroup/rstat: Sum per-CPU subtree totals when reading cpu.stat
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,176 +59,266 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <cover.1797406441.git.zhouchuyi@bytedance.com>
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+X-Mailer: git-send-email 2.20.1
+X-Lms-Return-Path: <lba+26b22ab35+cc5ecf+vger.kernel.org+zhouchuyi@bytedance.com>
 Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
 	<ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>, 
 	<eddyz87@gmail.com>, <memxor@gmail.com>, <cgroups@vger.kernel.org>, 
 	<bpf@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Date: Wed, 16 Dec 2026 23:15:10 +0800
-X-Lms-Return-Path: <lba+26b22ab27+1d5abd+vger.kernel.org+zhouchuyi@bytedance.com>
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+References: <cover.1797406441.git.zhouchuyi@bytedance.com>
+In-Reply-To: <cover.1797406441.git.zhouchuyi@bytedance.com>
 
-Each CPU has its own tree of updated cgroups. For a given CPU,
-css_rstat_updated_list() builds a temporary list from that tree so
-that children are flushed before their parents.
+For each non-root cgroup, cgrp->bstat holds the total CPU time of the
+subtree. Each CPU's subtree_bstat holds its contribution to that total.
+After flushing all possible CPUs, a read of cpu.stat copies cgrp->bstat
+and adjusts user and system time under rstat_base_lock.
 
-The same cgroup can have pending updates on several CPUs. Its css has
-only one rstat_flush_next pointer. Building a list for one CPU could
-overwrite a link in another CPU's list. The global rstat_base_lock
-prevents this by serializing both construction and traversal.
+Maintaining cgrp->bstat requires serialization across CPUs. Even when
+flushing two sibling cgroups for different CPUs, both deltas can be
+added to the same parent counter.
 
-Store the link for base statistics in struct cgroup_rstat_base_cpu.
-This gives each CPU an independent list at the cost of one pointer
-per possible CPU per cgroup.
+Compute the total during the existing walk over possible CPUs. Add
+the target cgroup's subtree_bstat after flushing each CPU, including
+CPUs with no pending updates. Time charged before a task migrated or
+a CPU went offline still contributes to the total. Remove the shared
+bstat and last_bstat fields from struct cgroup and the corresponding
+delta propagation.
 
-Keep the link in the css for controllers. Their subsystem locks
-already serialize list construction and traversal.
+With the total accumulated one CPU at a time, locking only the final
+adjustment would allow two readers of the same cgroup to pass samples
+to cputime_adjust() out of order.
+
+    Reader A                         Reader B
+    Sample 10 ms of CPU time
+                                     Sample 12 ms of CPU time
+                                     Adjust user and system times
+    Adjust user and system times
+
+With tick accounting, cputime_adjust() preserves the last adjusted
+values if the runtime goes backwards. Reader A could then report
+10 ms of usage with user and system times adding up to 12 ms.
+
+Serialize sampling and adjustment with a mutex on the target cgroup.
+Propagation to ancestors does not require taking their mutexes.
 
 Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
 ---
- include/linux/cgroup-defs.h | 11 ++++++++---
- kernel/cgroup/rstat.c       | 39 ++++++++++++++++++++++++-------------
- 2 files changed, 34 insertions(+), 16 deletions(-)
+ include/linux/cgroup-defs.h | 13 +++---
+ kernel/cgroup/cgroup.c      |  1 +
+ kernel/cgroup/rstat.c       | 85 +++++++++++++++++++++++--------------
+ 3 files changed, 59 insertions(+), 40 deletions(-)
 
 diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index cbfe8937647c..2f97f1d4662d 100644
+index 2f97f1d4662d..245102668a32 100644
 --- a/include/linux/cgroup-defs.h
 +++ b/include/linux/cgroup-defs.h
-@@ -268,10 +268,9 @@ struct cgroup_subsys_state {
+@@ -427,7 +427,7 @@ struct cgroup_rstat_base_cpu {
+ 
  	/*
- 	 * A singly-linked list of css structures to be rstat flushed.
- 	 * This is a scratch field to be used exclusively by
--	 * css_rstat_flush().
-+	 * css_rstat_flush() when css is not cgroup::self.
- 	 *
--	 * Protected by rstat_base_lock when css is cgroup::self.
--	 * Protected by css->ss->rstat_ss_lock otherwise.
-+	 * Protected by css->ss->rstat_ss_lock.
+ 	 * Snapshots at the last reading.  These are used to calculate the
+-	 * deltas to propagate to the global counters.
++	 * deltas to propagate to the per-cpu subtree_bstat.
  	 */
- 	struct cgroup_subsys_state *rstat_flush_next;
- };
-@@ -445,6 +444,12 @@ struct cgroup_rstat_base_cpu {
- 	 * deltas to propagate to the per-cpu subtree_bstat.
+ 	struct cgroup_base_stat last_bstat;
+ 
+@@ -441,7 +441,7 @@ struct cgroup_rstat_base_cpu {
+ 
+ 	/*
+ 	 * Snapshots at the last reading. These are used to calculate the
+-	 * deltas to propagate to the per-cpu subtree_bstat.
++	 * deltas to propagate to the parent's per-cpu subtree_bstat.
  	 */
  	struct cgroup_base_stat last_subtree_bstat;
-+
-+	/*
-+	 * Per-cpu counterpart of rstat_flush_next for cgroup::self.
-+	 * Protected by rstat_base_lock.
-+	 */
-+	struct cgroup_subsys_state *flush_next;
- };
  
- struct cgroup_freezer_state {
+@@ -614,14 +614,13 @@ struct cgroup {
+ 
+ 	/*
+ 	 * Add padding to keep the read mostly rstat per-cpu pointer on a
+-	 * different cacheline than the following *bstat fields which can have
+-	 * frequent updates.
++	 * different cacheline than the following cpu_stat_mutex and
++	 * prev_cputime fields which can have frequent updates.
+ 	 */
+ 	CACHELINE_PADDING(_pad_);
+ 
+-	/* cgroup basic resource statistics */
+-	struct cgroup_base_stat last_bstat;
+-	struct cgroup_base_stat bstat;
++	/* Serialize sampling and cputime adjustment of this cgroup only. */
++	struct mutex cpu_stat_mutex;
+ 	struct prev_cputime prev_cputime;	/* for printing out cputime */
+ 
+ 	/*
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index e5f92b92362a..86c3464cd034 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -2139,6 +2139,7 @@ static void init_cgroup_housekeeping(struct cgroup *cgrp)
+ 	cgrp->dom_cgrp = cgrp;
+ 	cgrp->max_descendants = INT_MAX;
+ 	cgrp->max_depth = INT_MAX;
++	mutex_init(&cgrp->cpu_stat_mutex);
+ 	prev_cputime_init(&cgrp->prev_cputime);
+ 
+ 	for_each_subsys(ss, ssid)
 diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
-index d72fe721cea0..3ebb5e69a1a6 100644
+index 3ebb5e69a1a6..4455aec83a8a 100644
 --- a/kernel/cgroup/rstat.c
 +++ b/kernel/cgroup/rstat.c
-@@ -38,6 +38,20 @@ static struct cgroup_rstat_base_cpu *cgroup_rstat_base_cpu(
- 	return per_cpu_ptr(cgrp->rstat_base_cpu, cpu);
- }
+@@ -14,6 +14,8 @@ static DEFINE_SPINLOCK(rstat_base_lock);
+ static DEFINE_PER_CPU(struct llist_head, rstat_backlog_list);
  
-+/*
-+ * Controllers can reuse one link per css because the subsystem lock
-+ * serializes their flushes across CPUs. Base flushes use the link for
-+ * the CPU whose update tree is being drained.
-+ */
-+static struct cgroup_subsys_state **
-+css_rstat_flush_link(struct cgroup_subsys_state *css, int cpu)
-+{
-+	if (css->ss)
-+		return &css->rstat_flush_next;
-+
-+	return &cgroup_rstat_base_cpu(css->cgroup, cpu)->flush_next;
-+}
-+
- static spinlock_t *ss_rstat_lock(struct cgroup_subsys *ss)
- {
- 	if (ss)
-@@ -201,7 +215,7 @@ static void css_process_update_tree(struct cgroup_subsys *ss, int cpu)
-  *
-  * Iteratively traverse down the css_rstat_cpu updated tree level by
-  * level and push all the parents first before their next level children
-- * into a singly linked list via the rstat_flush_next pointer built from the
-+ * into a singly linked list via the flush list pointer built from the
-  * tail backward like "pushing" css's into a stack. The root is pushed by
-  * the caller.
-  */
-@@ -214,18 +228,17 @@ static struct cgroup_subsys_state *css_rstat_push_children(
- 	struct cgroup_subsys_state *parent, *grandchild;
- 	struct css_rstat_cpu *crstatc;
+ static void cgroup_base_stat_flush(struct cgroup *cgrp, int cpu);
++static void cgroup_base_stat_add(struct cgroup_base_stat *dst_bstat,
++				 struct cgroup_base_stat *src_bstat);
  
--	child->rstat_flush_next = NULL;
--
+ /*
+  * Determines whether a given css can participate in rstat.
+@@ -231,7 +233,7 @@ static struct cgroup_subsys_state *css_rstat_push_children(
  	/*
--	 * The subsystem rstat lock must be held for the whole duration from
--	 * here as the rstat_flush_next list is being constructed to when
-+	 * The rstat lock must be held for the whole duration from
-+	 * here as the flush list is being constructed to when
- 	 * it is consumed later in css_rstat_flush().
+ 	 * The rstat lock must be held for the whole duration from
+ 	 * here as the flush list is being constructed to when
+-	 * it is consumed later in css_rstat_flush().
++	 * it is consumed later in css_rstat_flush_stats().
  	 */
  	lockdep_assert_held(ss_rstat_lock(head->ss));
-+	*css_rstat_flush_link(child, cpu) = NULL;
+ 	*css_rstat_flush_link(child, cpu) = NULL;
+@@ -373,10 +375,8 @@ __bpf_hook_end();
+  * Helper functions for locking.
+  *
+  * This makes it easier to diagnose locking issues and contention in
+- * production environments.  The parameter @cpu_in_loop indicate lock
+- * was released and re-taken when collection data from the CPUs. The
+- * value -1 is used when obtaining the main lock else this is the CPU
+- * number processed last.
++ * production environments.  The parameter @cpu_in_loop indicates the
++ * CPU from which data is being collected.
+  */
+ static inline void __css_rstat_lock(struct cgroup_subsys_state *css,
+ 		int cpu_in_loop)
+@@ -407,26 +407,19 @@ static inline void __css_rstat_unlock(struct cgroup_subsys_state *css,
+ 	spin_unlock_irq(lock);
+ }
+ 
+-/**
+- * css_rstat_flush - flush stats in @css's rstat subtree
+- * @css: target cgroup subsystem state
+- *
+- * Collect all per-cpu stats in @css's subtree into the global counters
+- * and propagate them upwards. After this function returns, all rstat
+- * nodes in the subtree have up-to-date ->stat.
+- *
+- * This also gets all rstat nodes in the subtree including @css off the
+- * ->updated_children lists.
+- *
+- * This function may block.
++/*
++ * Non-root cpu.stat readers pass a zeroed accumulator. Add the target's
++ * subtree total once per CPU while the lock still protects it against
++ * updates from other flushers. A NULL sum requests propagation only.
+  */
+-__bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
++static void css_rstat_flush_stats(struct cgroup_subsys_state *css,
++				  struct cgroup_base_stat *sum)
+ {
+ 	int cpu;
+ 	bool is_self = css_is_self(css);
  
  	/*
- 	 * Notation: -> updated_next pointer
--	 *	     => rstat_flush_next pointer
-+	 *	     => rstat_flush_next or flush_next pointer
- 	 *
- 	 * Assuming the following sample updated_children lists:
- 	 *  P: C1 -> C2 -> P
-@@ -233,28 +246,28 @@ static struct cgroup_subsys_state *css_rstat_push_children(
- 	 *  C2: G21 -> G22 -> C2
- 	 *
- 	 * After 1st iteration:
--	 *  head => C2 => C1 => NULL
-+	 *  head => C2 => C1 => P => NULL
- 	 *  ghead => G21 => G11 => NULL
- 	 *
- 	 * After 2nd iteration:
--	 *  head => G12 => G11 => G22 => G21 => C2 => C1 => NULL
-+	 *  head => G12 => G11 => G22 => G21 => C2 => C1 => P => NULL
+-	 * Since bpf programs can call this function, prevent access to
++	 * Since bpf programs can call css_rstat_flush(), prevent access to
+ 	 * uninitialized rstat pointers.
  	 */
- next_level:
- 	while (cnext) {
- 		child = cnext;
--		cnext = child->rstat_flush_next;
-+		cnext = *css_rstat_flush_link(child, cpu);
- 		parent = child->parent;
+ 	if (!css_uses_rstat(css))
+@@ -447,12 +440,41 @@ __bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
+ 			} else
+ 				pos->ss->css_rstat_flush(pos, cpu);
+ 		}
++
++		/*
++		 * Even with an empty flush list, the target's subtree total
++		 * includes time charged before tasks migrated or the CPU
++		 * went offline.
++		 */
++		if (sum) {
++			struct cgroup_rstat_base_cpu *bc;
++
++			bc = cgroup_rstat_base_cpu(css->cgroup, cpu);
++			cgroup_base_stat_add(sum, &bc->subtree_bstat);
++		}
+ 		__css_rstat_unlock(css, cpu);
+ 		if (!cond_resched())
+ 			cpu_relax();
+ 	}
+ }
  
- 		/* updated_next is parent cgroup terminated if !NULL */
- 		while (child != parent) {
--			child->rstat_flush_next = head;
-+			*css_rstat_flush_link(child, cpu) = head;
- 			head = child;
- 			crstatc = css_rstat_cpu(child, cpu);
- 			grandchild = crstatc->updated_children;
- 			if (grandchild != child) {
- 				/* Push the grand child to the next level */
- 				crstatc->updated_children = child;
--				grandchild->rstat_flush_next = ghead;
-+				*css_rstat_flush_link(grandchild, cpu) = ghead;
- 				ghead = grandchild;
- 			}
- 			child = crstatc->updated_next;
-@@ -325,7 +338,7 @@ static struct cgroup_subsys_state *css_rstat_updated_list(
++/**
++ * css_rstat_flush - flush stats in @css's rstat subtree
++ * @css: target cgroup subsystem state
++ *
++ * Collect all per-cpu stats in @css's subtree and propagate them
++ * upwards. Base stats are kept in per-cpu subtree counters.
++ *
++ * This also gets all rstat nodes in the subtree including @css off the
++ * ->updated_children lists. Concurrent updates can queue them again.
++ *
++ * This function may block.
++ */
++__bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
++{
++	css_rstat_flush_stats(css, NULL);
++}
++
+ int css_rstat_init(struct cgroup_subsys_state *css)
+ {
+ 	struct cgroup *cgrp = css->cgroup;
+@@ -601,19 +623,13 @@ static void cgroup_base_stat_flush(struct cgroup *cgrp, int cpu)
+ 		delta = rstatbc->bstat;
+ 	} while (__u64_stats_fetch_retry(&rstatbc->bsync, seq));
  
- 	/* Push @root to the list first before pushing the children */
- 	head = root;
--	root->rstat_flush_next = NULL;
-+	*css_rstat_flush_link(root, cpu) = NULL;
- 	child = rstatc->updated_children;
- 	rstatc->updated_children = root;
- 	if (child != root)
-@@ -426,7 +439,7 @@ __bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
- 		/* Reacquire for each CPU to avoid disabling IRQs too long */
- 		__css_rstat_lock(css, cpu);
- 		pos = css_rstat_updated_list(css, cpu);
--		for (; pos; pos = pos->rstat_flush_next) {
-+		for (; pos; pos = *css_rstat_flush_link(pos, cpu)) {
- 			if (is_self) {
- 				cgroup_base_stat_flush(pos->cgroup, cpu);
- 				bpf_rstat_flush(pos->cgroup,
+-	/* propagate per-cpu delta to cgroup and per-cpu global statistics */
++	/* propagate per-cpu delta to per-cpu subtree statistics */
+ 	cgroup_base_stat_sub(&delta, &rstatbc->last_bstat);
+-	cgroup_base_stat_add(&cgrp->bstat, &delta);
+ 	cgroup_base_stat_add(&rstatbc->last_bstat, &delta);
+ 	cgroup_base_stat_add(&rstatbc->subtree_bstat, &delta);
+ 
+-	/* propagate cgroup and per-cpu global delta to parent (unless that's root) */
++	/* propagate per-cpu subtree delta to parent (unless that's root) */
+ 	if (cgroup_parent(parent)) {
+-		delta = cgrp->bstat;
+-		cgroup_base_stat_sub(&delta, &cgrp->last_bstat);
+-		cgroup_base_stat_add(&parent->bstat, &delta);
+-		cgroup_base_stat_add(&cgrp->last_bstat, &delta);
+-
+ 		delta = rstatbc->subtree_bstat;
+ 		prstatbc = cgroup_rstat_base_cpu(parent, cpu);
+ 		cgroup_base_stat_sub(&delta, &rstatbc->last_subtree_bstat);
+@@ -736,15 +752,18 @@ static void cgroup_force_idle_show(struct seq_file *seq, struct cgroup_base_stat
+ void cgroup_base_stat_cputime_show(struct seq_file *seq)
+ {
+ 	struct cgroup *cgrp = seq_css(seq)->cgroup;
+-	struct cgroup_base_stat bstat;
++	struct cgroup_base_stat bstat = {};
+ 
+ 	if (cgroup_parent(cgrp)) {
+-		css_rstat_flush(&cgrp->self);
+-		__css_rstat_lock(&cgrp->self, -1);
+-		bstat = cgrp->bstat;
+-		cputime_adjust(&cgrp->bstat.cputime, &cgrp->prev_cputime,
++		/*
++		 * Never submit an older sample to cputime_adjust() after a
++		 * newer one. Propagation takes no ancestor reader mutexes.
++		 */
++		mutex_lock(&cgrp->cpu_stat_mutex);
++		css_rstat_flush_stats(&cgrp->self, &bstat);
++		cputime_adjust(&bstat.cputime, &cgrp->prev_cputime,
+ 			       &bstat.cputime.utime, &bstat.cputime.stime);
+-		__css_rstat_unlock(&cgrp->self, -1);
++		mutex_unlock(&cgrp->cpu_stat_mutex);
+ 	} else {
+ 		root_cgroup_cputime(&bstat);
+ 	}
 -- 
 2.20.1
