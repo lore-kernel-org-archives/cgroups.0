@@ -1,106 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.72
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797429010;
-	b=Cjum5uM2S0P1BirN9Nxg8LZRyExj0kFGwgltwwKkounkeIyZ+xPYUFlAVcEMQ5OUgj6i
-	 CeH5P+T+5oDZHv9U/OUINqbJzM73vQmEPLSON9io2aVB2uuLHrQaeCM1LpoKWDqLIv0t8
-	 IRnjuAXLFYqaITDB8N5lqBpg0KbND9B5VOkOXBUGQmve1oIzuJ7touaZJohrdpZyjE1F0
-	 BxfiCHL6aBjrB+2tddN8KA80B1mLxmJdM6GhW19frnStt47KnGC9W3gApXJ0QrkdxIioC
-	 U14sMlUp4C2fNIiMbKSYtxtbNjsNPJ1fXx6eRZjp8cbETAnklQcOg9N5Kg3WhO8GgtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429010;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TPYgFCbdTXEHzI+jpXbPa73bD2jIq2BwRf7bX9nOzGM=;
-	b=XN0Sid7TvDdHb7exQsuQm77Ge15G/tDlX1AIBKlkik4frC1DTCT+nXvHc2IzK/IyAfwZ
-	 GP01hIW2VPYUrNaz2jNf1DFqhCmygGD8bAyK7yDIVu6fL02yYWNgByU2WxOsYBgC2f+Of
-	 4S0A6w90Qdwa98ax7d9m6Izg+g2gTRvVJiFJo9otX7Qbchtz7NAnU8ndKWr0ryR7ss/7D
-	 7pKx5G0Lu/6K+Wbmia/tHKB0Um3DjTMV/NemQYIKchOtgDUjKuXPQwIGKjq7xnizxOdaQ
-	 PdMB7RxtCT8qJdabhuRtZ1J1mIjMELMxgXbOptu9OWSrqvM4c4DnxbXo/rOZuc0vcEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=hjXNI9nz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.72
-Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020072.outbound.protection.outlook.com [52.101.191.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797429044;
+	b=rY1af1s+m3+5Kid6WNsgL5/S7v6bpaRXwG5hQNvi9au0/l3PblM9mMZPhgfjc5bJiFXV
+	 1h9W/KGZBFdf2ok7w3bJIEzVTqX2fUQ7RsnJS0hSOO7pLFZvYneXcsqkDWA86fov7TIRp
+	 g3qvAq321F+ZDOrkYBrMZMGTvcpAyHzZbhGspJkYQicCEbVKKGb8qy+46ZtWFL1GWJvJn
+	 vFDqeLf6WqsQNkj+vwVJIAPdgoLX2vxIPumwIZqBa5qOzLyKLd9RFZJEr3IXjLH3jeaYB
+	 c/F0AWXCUns1r0jikHZYm+M7E1C6R4IRuFBwRG/DwqbglxDYXbDBlQRNAXEVS2q6uMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429044;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8BaTL3SS49nWWV+lhH/PLls6bmIo4qXJ2jYhL0iCzXs=;
+	b=i4q10P0UAmwd8Rd0RFPcRVm98e/DuEHIzwqbhowHPFk05JSccrY9p9IdcnhUIoPZN9K8
+	 Gli3hwed3r5hrnty3NJKy89m0nMR8YYnb9xR1g8lcaegfuw3Fr8Mj2hSNdp5PCU+WtPY2
+	 y7Y4nvO7PXxnZPS2gNhKECB8fbRWmu+t8Oe93j+99/egFO4bTBzaUPX0EUU9sgP85hU8E
+	 t/IkU8T+NHeZT7d7Vhrfu9gK5NATJJXxkxEnWCfDV+o30rmerolPWTWr34OKl96b535zp
+	 MF0Eu1CdUfPO1YadthrCFimIsnqZM27gtqchAv9fupEnEP6MzK/S3fst8Z42Mv20naw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MgVLm35K;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RvqgnAx4;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9EF606A320;
-	Wed, 16 Dec 2026 13:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9EF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE27606A333
+	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 13:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE27606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=hjXNI9nz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nLm3b1Wv5P4LPlZTD/cAQGa3YRUF8YpylgR75n2QxL/esPfNrFxPQ31jicxA/ANFa+1OHKjU3lxQk80eiig91tCNLYbCh/GuWLUX8SY4+LHcL2qMXhVsfwBsluqH400wQ035FFChhWjDTfi3rRn9nhR7aZE1yT0deCG2iChbCXCRHdoF0058LRNcaLXuUaC52kRnsThACl+cBj3ScX6K6nTfMxjqN7q2uZkNHzcQc0JJ1E3eEhCLkshgcyS0VFtoDusaLRtGFpH1D6enNJCXu/plr8sS4ApdfDXhqOFHGnax2GMkFH+e1+RCo6g2wx8RBadSXK/4/mY1YXbCNfqRkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TPYgFCbdTXEHzI+jpXbPa73bD2jIq2BwRf7bX9nOzGM=;
- b=OMDQAYkWHrn4m/arUkYu6Qb/NW6Otth6e/xYnzOLut1aH17uKZqdopGncpW0hUFIChuqlM4AoNcEngwmuNha8M4cGixGDxbDBJGRC6BPScbe+yrIWoWPc8M+aOFhtKTIxv4sxASJFbdxc++7J+j5mEonPWMEnzWNx5GchrLb1bhTe0qPN8G3tOZwPFnQSbWuKYdPFXDei3OvhOkhSkl6vEM8ronFTzHpWgtb4FvSAyKAsrBeYQVlF+uTTlNCm0VdrujJNmBv488gjj+Zl0B8a4g4aHpGMzSXubViNh/aFh0m8WnPWIQYTquJUG3FpeRNs0z0om2HC79o1/QOzzQBIQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TPYgFCbdTXEHzI+jpXbPa73bD2jIq2BwRf7bX9nOzGM=;
- b=hjXNI9nzStoPXBAIj8rx3sEExbVEDLghTToeZuAwmr68oUJCc6z5a1ut1xGqeO9HF2CuOGXzwpVHbO7ppHDGD0rKnCQf8yOkxOUt/AhLQ+ryU32c4twcW4bbBnphSyVjns4jKRla4LSgjzlefyxro3YlYeXjSmVpJuQ1kLFBHRPY7QJ4EZmKbn4sTHpyenjoXaG3BkmvmVxzKfa4gHyVwgd5W5v6BqyQXUU//xd+s5JJujKV4DGx5ck9OyqEd2o8cp9SHAH2TTFgxk1QfIf9ZLWukw80Fo7VWeOQhQbdSS/DNpc1fJxMIDqxBzncA4D/7snJqfKPVCtRnkQPBguKlQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YQ1PR01MB884671.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c00:106::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 13:50:08 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0709.009; Wed, 16 Dec 2026
- 13:50:08 +0000
-Message-ID: <e5915fca-95ea-48ab-af3f-f9cc049da206@efficios.com>
-Date: Wed, 16 Dec 2026 08:50:07 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 08/58] sched/deadline: Leave an active task alone in
- the inactive timer
-To: Juri Lelli <juri.lelli@redhat.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MgVLm35K;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RvqgnAx4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797429042;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8BaTL3SS49nWWV+lhH/PLls6bmIo4qXJ2jYhL0iCzXs=;
+	b=MgVLm35KO6qhk8dcUtd/+MJFiY7cz/wk+3y0VtlSzCUo+wghWcL9voLpdF9/lCJxOgkpjT
+	8aPIXrIvflSBJ5VfKW2LnVLjO90TpqYC07avhJ38JXz3DlVgN9HczE9X26w+KNBfgiNV0r
+	3KBxYgXJcmttJ4WgAaytdXgD4JPiNfE=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-550-rnMF-ncYPv2Xyz6StAJOZw-1; Wed, 16 Dec 2026 13:50:40 +0000
+X-MC-Unique: rnMF-ncYPv2Xyz6StAJOZw-1
+X-Mimecast-MFC-AGG-ID: rnMF-ncYPv2Xyz6StAJOZw_1797429039
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bd8f9a9742so9296715e9.0
+        for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 05:50:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797429039; x=1798033839; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8BaTL3SS49nWWV+lhH/PLls6bmIo4qXJ2jYhL0iCzXs=;
+        b=RvqgnAx4mQyhdvKbns2JpyvXvcJOHCpAaiQ0Cy6vjixZf8leRyP8WktantqorJhtiy
+         PkVE6ZkDTQwsQMNRK8/EmKfBoIBI1UrS6lzs9XU6JOIoPgEZe4HPa5GUnN7mNNOMgW8H
+         4vQi4CQkzt9ZZBsqVDlR+W8nw9L5ou5Qv2xKXgAmaaQFc4bFHSn0++g+G34wetp3S/s7
+         TXBf2ZN2Dc8NWJg2OyLCoi+cRwvbOqlRvWdt9XxkGcaPb+pAXEbumJxzfTuvRHGLLX0I
+         Fe0bkfevNMR+Yt3BxtSspLppZVN9TS4mDJcbGLkLJs2o4YWGAGDxG+ucRNtudq4c+DE9
+         Xvmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429039; x=1798033839;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8BaTL3SS49nWWV+lhH/PLls6bmIo4qXJ2jYhL0iCzXs=;
+        b=DY1CsRVxhtVpveKxcQMHLVsZPB668VZ/X+hg8xmwLqq/SWETEpzo4JSf9wFzAkCT/A
+         PQ8RoLmPHYJQaveZOJr/tCqYoFnDFbsfd5DGSJkJyodLnvqpjwoMAwZuCF3lZufSzHrf
+         s7ht3qJti2QynabbpxAhxUU1RYpKnsnpNXJlujQhyUdaQZ3apXLEMF87bIUxNQ43qNNN
+         ovSCE9He4T63DD1L54kV9Erj5IxVvZYQ8GhBFkkyR6ZuItvZ4e/I2WIlSblQUpYCKAph
+         aiU3KbW2xO6NWJqLZov2YYr9jq7S4vUVZK4hs0M5TCyThHpTydCZh23LzhEb2WpDZDc3
+         Qflw==
+X-Forwarded-Encrypted: i=1; AL+hErEMtfWXytcd2KONcD7iw5XNQJkpG7C4FtTNpzHyS1rmvuO4fjBDDeYZdT1XvyaE70PLolXW+Zja@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoqo6SJDYTRoQQPe56Var9AyoYLh7JbshJrNviwJknF+X35oaL
+	UkApLylhOsvZ7yYbkTHTRJ6SSiz4pDItYfUXTAgjos+78GbqZNQ2W2Vkv1kYYHzzwAih6GvEAKS
+	x7BK9/4CCnsfPvkgpDnNv1rKe4EZIOSqEEm8NHnI627kZHHty1F/rcPwfpseJtfrPMtPJ2w==
+X-Gm-Gg: AZFdTZfwPv4pNSohWxTa5gsief27/rZLj/XcA0bLDOy1H7xkV6HqA3iHCH16JmYSwBY
+	pEoxL66ZinLYZ0Uab7UjQMtwROlASymfuKgwvG2Xyyvo0tI/3ogKBMoZ9AkKKWRW7/OFTummoKX
+	y6ssZ5hmYpKznuXkPDRktTt7PM56zHDvsYH2j7jaWJe2QoYOFFwgT3wfjRopxpLtksraJq1NOQt
+	uqXUa/5QhgHT+QEIuYWV2hWe6i1CEsKOpOJH/BMyRK56mkb89amj1Y/vAK7hOyrzvPDBrB5QewM
+	H/oA4kdCDOHhvenKZQH7qv8b57/3e3Si7aNOEn77amdb3cOIkmuXH1x3ocZTz6K+hF6iyRVrDxH
+	ORvUurYhO0SnNe6fdPJfpynOL6IY1CRW61e4q3wn2q63zEj55/BcrAvC6De10ge55/af1dVVlLJ
+	WqfzlnXpN3BU0mTg==
+X-Received: by 2002:a05:600c:34cb:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bd92e4b579mr51846935e9.26.1797429039094;
+        Wed, 16 Dec 2026 05:50:39 -0800 (PST)
+X-Received: by 2002:a05:600c:34cb:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bd92e4b579mr51846415e9.26.1797429038694;
+        Wed, 16 Dec 2026 05:50:38 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad3csm5901440f8f.6.2026.12.16.05.50.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:50:38 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:50:35 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
- will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 09/58] sched/deadline: Keep the deadline of a
+ departed constrained task
+Message-ID: <ayKXK7pWudfW_tlR@jlelli-thinkpadt14gen4.remote.csb>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <bd04d1f3cd84ae3cf40d49944e1edfbdeac1eb87.1797258820.git.mathieu.desnoyers@efficios.com>
- <ayJ0Zr04tSOTpa4J@jlelli-thinkpadt14gen4.remote.csb>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <ayJ0Zr04tSOTpa4J@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4PR01CA0203.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:ad::28) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+ <9bc3e33d5f205d12642c5f5ee30e646e8a80ef6b.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -110,104 +129,78 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQ1PR01MB884671:EE_
-X-MS-Office365-Filtering-Correlation-Id: 689b8c30-6196-4333-4480-08df5b7b7f47
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	PCn38tbqPfBzYQ0f4lyKCd5YBmfcsSJVda9ck05+WfJuV+WFu7XHyYRAXFaZBxrRiHokvKpEfo5XEqRrhXNI/rr5pO0tTNWvu+eGRNNfMOKUPkQ5NjmCuVMh3Vh6xDJx69FpGsnsUAb71kKhbEtGF/O2VePGza/JDd+tBz2Csk6Gvd/tnDB4iVlXaXDB5G/yZn0Ji+4WS2BAKs/cFxxUK8RyV0Ufl362SCDwKc8Ts/rV3FINjDWbTBCExj9rgQo7+jzgkBaTU4XZjmfrISXxO1nt7JjFBDREum5iF20hIo9ws6c6WmnAgJ49aeIXaNcZrViL0Hl4JdMV4HPwtiMoIOwzrXCIQRTY7qKFBWAfqmxxOdkRnATRp1HI8oddSLxc5+968/b/5k3u74/ISyY2x3wJo407bNWoctP1ShIVNs/1Ajue5BhVZZgTo1vCqwPaChDhB/bmKVCaoTh7eqqfDPs811mJHz7YLQyU64w2rKOTzByzfTNdMSHu676pscq/NGdjCkE88tStM8zwltcnyV7Zmr5TbU4IKnnESpLoNatA6WBRDLxhZK3CdL+d/Fyjw/XxZRTDDcW1KoCbjw0/1QkKMdYd1LShPPOJe2oN4Qg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?U1ErMzBnNUU0cElXY1JES1VRYVhiSXJ6RG0veW9GNnRseXZ3dStUY2dOcm9O?=
- =?utf-8?B?cStCeklWNWtZd0xLWDV6aGJsR2ZweVhvbUs2KzBHUmZteFFaSSsydkVqVmJo?=
- =?utf-8?B?dm5MVmhoUFhZOEoyeWNEbExYV2IyajFyWENRNFc3Q3hjUGt6LzRIL1dXWTd4?=
- =?utf-8?B?cTdIZ2x4NDNYc1p0bGZhZUdTMitpUm5NeHVaNVRKbEhGbDZFQUt2MlBFZzd5?=
- =?utf-8?B?d1VDNjF2S2daRTBGdEw4ZlNERER6bXZtbEJpNWtERzY5MWFJV3JXWTZiRHlD?=
- =?utf-8?B?dXBTZzdOaFJiT200M2YvdHlQQ1pZNlFWWTZjOGxCZS9DR3hoc0I4MmRmMkFv?=
- =?utf-8?B?T0lpcW9oUXlvYk9qQ1YyWnEyN0E1WEpLeklCYjlXN3FMSzExNUZIclRBclJC?=
- =?utf-8?B?TWlvRUN3b0FqWXRMeUVTMnNOOGNsUGpXd3BWakJJdzJwYkFsdDRQVENwWEdr?=
- =?utf-8?B?UHVCcnFKMDBkdXl0ZE5adVhVZWVlVXlNSWprcklNZHZHVWtyZjBISXVQU3Qx?=
- =?utf-8?B?U0FMWTdmN0xxcFhHZDB5NHVEWkV6aUdaKzU2YmhPc3BrUWRaUWV3S0xqdXdu?=
- =?utf-8?B?ZGxrSis4bkF4NmFCeDdTRjcyZks3RHFtWVIrL0hvZXcxUU12dDRZUm5saG5P?=
- =?utf-8?B?cHlkN2dZT2libjFmUHBRVmNVQUw0TFpEMW1SK1ZLekxwSVVvK09RRExsRFU1?=
- =?utf-8?B?VVRnOWQ4R3RtbVBYMHMyRTlUUTdqZmFtaFZodE5sT0JIRThLdE9jTENQMG5q?=
- =?utf-8?B?TG1jQnVqd0VUWDdOZ3E0SkhuQnBTZEJIQnNzKzliUTREV1MzVCs0MFhCRmVs?=
- =?utf-8?B?cUdMUzJvSDVaZWdIWEpYMHhKRmhza3UvRUVDaG5hSU9xRkNSSGRtenhhVCs5?=
- =?utf-8?B?Tlg2Qlg1UGdPYzg0NEt1SjF0ZE9yQVBPdTBnbHBYVWUzdmxiVnBBUCtwbEFn?=
- =?utf-8?B?VjJzYlVMTml4Z3Fmc1pORnRLQVhKRkw3UVg1UTF5Z1ppMTFyTkFlbE9nc3FP?=
- =?utf-8?B?U0k0VDFoVkUyNng1YnRzN0JiV2dmMEpoN214VkNBcm1HQzhnVVRBT1AvNU05?=
- =?utf-8?B?cEwrcmErTmFUSHRiMm5YUFdUc1ZsN1Y0ZG9CK2UzSVd4WkJieXNIV1I3QzNp?=
- =?utf-8?B?SVRlL3ZidmYxR3JnTTIrSHBFNERYV3ZvZTdSUEU1R1BXUXN3dE9iMWZpR0JS?=
- =?utf-8?B?aWdrditsU3JibTFGZVNUK1hKTnF5aFdob1RBcVJ1b0ZQbHY0cmZndGhkWlhZ?=
- =?utf-8?B?UExCSXVFZ1JCTWdaMzVUbHdnbEU1ZjJtYm5QM3Exam9BaXl5ODJpMHQxV0J4?=
- =?utf-8?B?dlF1N0tjKzNVZHdocFV6dFNQd0t5SGowTGI4M05mTzBsZitXR1UrV25CUk80?=
- =?utf-8?B?dXpmdkt5TmxrRWg0N1FscmMwdVVQUVNWWVNkZFlqZCt1V0VOSzBiQ1dDTVkx?=
- =?utf-8?B?SElZZm5yZWFiamVPc05YcGFCaHpXYTd3Q0txVW5yYWM1UVpMKzQ5SGR0UCtp?=
- =?utf-8?B?bWhES2dob09aNk9oWHRUbnM5MWVldG5vOG5SVlA4eW1yNWREZ09EUzZiWnov?=
- =?utf-8?B?Z2JuQzVFU2oxMy9kQ2NDTEFXQkhleWo4RXd0ejJoaUFJakRTMEY0bGdlMjI4?=
- =?utf-8?B?bHZpRjZVVzNiL3ZtWXlTRGpTTzNSb0NVL2JueUE5T2pTaTFJNG8yWFozVlJn?=
- =?utf-8?B?NHN6RmhDcVpnTC96Rm5ZcXVEYUpndXk4Y2xoRTQzSTY2SXNqcUUrajBzOTFX?=
- =?utf-8?B?QU5hN0N2a1hidWQwODUvTm9HRUx4aklaTjFhamkvOXhmN0xmM2FhYXpQRGlP?=
- =?utf-8?B?VGRWcVBmQ2x4TFlmY2QzaEw2YU1LYmtqRWNYR1BpUzRpb1VZSlVsSFVMRTBJ?=
- =?utf-8?B?MkFtTnoxNThHblM5Y2FxVnAyeFdKb2d1RndrVHJaKzlnSEsvV0piZE1tcHJH?=
- =?utf-8?B?K2IzVTYrZ29JRmppNXZ2ckQ3aDhwM1BSUjJWU3c3Tm1VeGtrZUlwcTh4SXRq?=
- =?utf-8?B?WjBGaGJ0Wlk4SWl6eldheGpxR2gxeXowZmJpd2hiWHdjVXFNZW5MR1dsS3ov?=
- =?utf-8?B?cDJxRHhBbm1PVFlmQWptL05ZRGFyUDJXZFBHSTB5T3Z2bmNKMXpORkVFcTQ5?=
- =?utf-8?B?b3pVMndscVd1OEFSbDNVNHBwM2ZGbDc4akUyUS9ZWTNWNnp3MzZSTjZmcTR4?=
- =?utf-8?B?VXQwSHNzR21nMVNmTGtZNlNTOExwbktmL1l5enJOVWNKVHdqM1ZuREY5TXJW?=
- =?utf-8?B?bjJxdWgybzA0enBKbFFSN2tGRFB4Nk5tL0RhalVIWGhXeXlLZStSWS9uSEl5?=
- =?utf-8?B?SVJ2VEJXc045K2JDTEJIVmxLbndKbWNPVFNHb0RCRnQvSXYySXJRZkY5Vmpq?=
- =?utf-8?Q?0oSiOBeAcL7Lhhfw=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 689b8c30-6196-4333-4480-08df5b7b7f47
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 13:50:08.5359
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 82VqEsGhx4AlG2gn+Es7yg8QuhJmHcz4y+hi1NQztjQGimpiyWR55/1wHcX64FTlW++Von2ARW7sDcl570TZMx4wYFweJuVsRQQO18tWkVg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQ1PR01MB884671
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9bc3e33d5f205d12642c5f5ee30e646e8a80ef6b.1797258820.git.mathieu.desnoyers@efficios.com>
 
-Hi Juri,
+Hello,
 
-> Minor nit, probably not worth acting on: after this, a task only gets
-> to no_task with dl_non_contending set, so the check there is only
-> needed for the server. Fine to leave it as is.
+On 14/12/26 09:44, Mathieu Desnoyers wrote:
 
-Right. The next version leaves the check in place, since the server
-still needs it.
+...
 
-> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+> +/*
+> + * Clear the parameters of a task which left the class, once its
+> + * bandwidth is released. A task with a constrained deadline keeps its
+> + * deadline, so that coming back before its next period gives it no new
+> + * runtime. Back in the class, it waits for that period:
+> + * - between its deadline and its next period, dl_check_constrained_dl()
+> + *   throttles it, as it does a task asleep in the class;
+> + * - before its deadline, it has no runtime left.
+> + *
+> + * An implicit deadline task keeps nothing. A task which stays in the
+> + * class also starts a new period when it wakes up after its 0-lag time.
+> + */
+> +static void dl_release_params(struct sched_dl_entity *dl_se)
+> +{
+> +	u64 deadline = dl_se->deadline;
+> +	bool constrained = !dl_is_implicit(dl_se);
+> +
+> +	/*
+> +	 * Released already: inactive_task_timer() waited for the rq lock
+> +	 * while the task left the class. dl_deadline and dl_period are then
+> +	 * 0, so the task would look implicit, and lose its deadline.
+> +	 */
+> +	if (!dl_se->dl_runtime)
+> +		return;
+> +
+> +	__dl_clear_params(dl_se);
+> +	if (constrained)
+> +		dl_se->deadline = deadline;
+> +}
 
-Thanks! In the next version, only the comment above the new check
-changes. It names the condition first, then what cleared the flag. It
-also adds a case: a change of parameters clears the flag too, in
-dl_rq_change_utilization():
+Thanks, this is much simpler than the v13 version.
 
-  /*
-   * Leave a deadline task alone once dl_non_contending is clear, even
-   * if it is dying. Its last dequeue needs its parameters to remove
-   * its bandwidth. While this handler waited for the rq lock, a wakeup
-   * or a change of parameters cleared the flag, or the task came back
-   * into the class, which it left with the flag clear.
-   */
+On your cover letter question (a boost that starts while the departed
+task sleeps): yes, I think its wakeup should start a new period from
+the donor's parameters. The kept deadline doesn't survive a boost
+anyway. A released task has dl_runtime == 0, so at the deboost
+switched_from_dl() takes the "boosted" branch and resets its deadline
+and runtime. Keeping it while boosted only makes the lock owner wait
+behind tasks with earlier deadlines, and its donor with it.
 
-The code and the message stay as in v16. I will keep your tag, unless
-you object.
+So I'd drop the kept deadline when a boost starts on a task with no
+parameters of its own, sleeping or runnable. Then both cases behave
+the same, as for a task that never had a deadline. Fine as a
+follow-up, I don't think it needs to hold this patch.
+
+Nit: I got a bit lost in the list of limits in the changelog. They are
+in the cover letter already, and they are about what this patch leaves
+open, not about the fix. Maybe keep one line in the changelog, and put
+the ones about the kept deadline in the comment above
+dl_release_params(), where whoever touches this next will look?
+Something like:
+
+ * The kept deadline does not cover everything:
+ * - a task that comes back between its 0-lag time and its deadline
+ *   has no runtime until its next period;
+ * - a boost replaces the kept deadline of a runnable task, and leaves
+ *   it in place for a sleeping one;
+ * - the kept deadline does not age: a task that comes back much later
+ *   with a longer dl_period is throttled until the kept start of its
+ *   period plus that dl_period.
+
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
 Thanks,
-
-Mathieu
-
-
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+Juri
