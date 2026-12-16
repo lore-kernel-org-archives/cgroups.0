@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434187;
-	b=d52/eF9y+42m+iVbOejKMFJ9OyLb8xqVzwydedtOxHS544fnINdlOW8P5OyUamFA4ap/
-	 heSVUfLb4Uyiq5Ix5cSybnBJ0J+1bkO66UkaN7lT9LNrpPfGDTWxjK0huKVMkOpu3UlVO
-	 2tH3PhwMQPaEPLdhPDl8RvOaujF5CMcY+0rcmbSyzE5TpQf//4eFWkFpQeD16fTMElmdB
-	 UfKcjpqsk0eRUS/Rndyd6rhjML8zYi3ao5DezvAQ3PudYvIlIFyLZdr7p2KdFbQjsur6D
-	 TEXGB7a5h9FDtudx1lUjxevQfjzSSzR4T4ns5c4fzxoVfEvlEUClbVsaCKtEZuLwOlg==
+	t=1797434199;
+	b=jDVS7xBP7kMI5tqL4XDTqi/cyCWa6P2v/dpFKKTL9Ns7B68dwKdOdewgImv+luS+32V6
+	 JBxJtyJV1uw7gijEE5Mg2KynO3ApyyOAhX0t0aRfPx0q0oIUbCObqp0n0F0jM1larp2e8
+	 FTX1/AHrU0EODW1AXHj/oS4P1bAlsj3M3KbbNFLbNNL0X9t9eRHUmco62iR1Ue7MQF0NZ
+	 iqUfhUEsDVkxt6dsVZ6cDTbN47yvOd0mNxT9Po1meFoUGnOcQ457LnyA4faZzfw1HgWZl
+	 u4nFRXOfx04uX5vOFAAov58nFdo8hMkry4UhkVw+6ZUAF4C/a5m+PGP2nbR0Ra/k/Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434187;
-	h=DMARC-Filter:DKIM-Signature:Cc:Date:References:In-Reply-To:
-	 X-Lms-Return-Path:From:Subject:Content-Transfer-Encoding:X-Mailer:
-	 Content-Type:X-Original-From:To:Message-Id:Mime-Version;
-	bh=z2gnyVj0rAadu4zdpxrmv8CYfG0WWjErSpjOiqOaGPQ=;
-	b=AldCL8QlS1wtD5ZHFHbOASUyoEkitmvhkRIGnbfw80rB6IoBAZptdwM12YjwHY7zOgHC
-	 LigwSFPL+xoyfnEgkPYF4DcvxDuklHdUIJbKEZlmVQaMmxI+hZn9JECFjlTb5rTffFbmW
-	 VvymqCXbMokCSqExVUCLrrPCQqZ/7mnxH+b612nchWjEQ18p8O/atCojYSYOj000odbBa
-	 9qs/04W4pxKhiMrBLkdaL7Yiu5yJGfwmV2LBEy3wzdAtjMGDCaBk+NfKgbbPLSSXAg9BX
-	 9qS/Ho+ZakD4CYHzRWkRxlI2CzRV5oh1jufeg5v491yNcb2vX5SLpxalZnLFjFp4KGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434199;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:In-Reply-To:References:Cc:To:
+	 Subject:Date:X-Lms-Return-Path:X-Original-From:From:Mime-Version:
+	 Content-Transfer-Encoding:X-Mailer:Content-Type;
+	bh=VcaITJ7b426edKQ5WEVlb/fM8vs99ppdeda7+XTYa/Q=;
+	b=zKAVGhCl9MKdtLQTNljR1MtVFXH1rWqhOOS2RKagHE2oTb7jOEqmVRXiQyzHGtcOvI9F
+	 2eGj9FaIokLW7lWh0gWn/l0VsCG2NpdvoCm27kWeDquFaEGqKCWF3zB8BMq02NKkLnYvU
+	 hDjU3YpwHJQQPvpHyB01CwgghtJpj4Bk8mK+S/+NocqYHeCGp7Gohgm+zoz2PFkHo40w9
+	 JjPK3ef7dFoaz6jGFstfzbBMuAQPrt1VJzQhrH6Kfb2ligNBcvOx9xndnX1QGOA2i0VOQ
+	 CwlvOkFVlI7HrvOCfA4IC1Duf2TqthWKaFDWj+ewKP6WONVYdr7BxF1xQ3lC6ardIdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WNsZqlpB;
-	arc=none smtp.remote-ip=209.127.231.115
-Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VLTnX6kQ;
+	arc=none smtp.remote-ip=209.127.231.114
+Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2B9606A320
-	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 15:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF2B9606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F85606A31D
+	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 15:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F85606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WNsZqlpB
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VLTnX6kQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797434182; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797434195; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=z2gnyVj0rAadu4zdpxrmv8CYfG0WWjErSpjOiqOaGPQ=;
- b=WNsZqlpBM+uuVIqjhmJHNxsQa8RQMfwbHHtXt6cm8+HqmKw8HCKZgjyExaJWoCOuscIhwo
- MeBdUwfAuV8nJlW/pCteV/US9sO4Z0EzFnjl4z13ftihuOlQqWw5TVxzjhgkse4XfgW0O7
- E1sUhVDHZxMBmUJHsW/lMHDsmjs0uCOPbK5GSJxkbacXViJ0InAUxqRgMAfccAfX8Kr+rn
- Z1umHlygIm84o5UP4HW4smTTzML9A8TOXKLoHPdjap9E4I5tfpYDasHgwy8dLNu4feFiGc
- gZFQludznNalXHXdIllQrkgYjO2iZRXQ8q7MKuQQq/8b90nB8n/FXLCPk7sE9w==
+ bh=VcaITJ7b426edKQ5WEVlb/fM8vs99ppdeda7+XTYa/Q=;
+ b=VLTnX6kQ8pZt+o8/7/IzNIrvITA2sQTUSc2IXeNyJqyQKGausRBr5p6955IDhGv/j3H3u3
+ BErAUBih/JJdjiKliFhFVvNXFfNpwaNVYSi230XMythNfUMpV1YJ7TQlJIGaW0q0n6OXig
+ EzzDNTSnvwCtSthUUivjbXx39euVAgxoouB124A8C+q0GpLpf3g2AuDgiD8FfOWuK6dypH
+ zZDdazCe/KUDg0dsvHjx1Rjo/MODgM18rYejtwhqGpm/j3IUYAr5yPM+OaaXWbuBTE+RnV
+ Ny97rnt3+Ja3D7OBsEY6T95/SH4uZT7hcAbw83cB0OmBceeQeH6wpQg2yw1EFA==
+Message-Id: <464edf23ab9c7d7bd55667c542fe0fa6ba8446cb.1797406441.git.zhouchuyi@bytedance.com>
+In-Reply-To: <cover.1797406441.git.zhouchuyi@bytedance.com>
+References: <cover.1797406441.git.zhouchuyi@bytedance.com>
 Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
 	<ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>, 
 	<eddyz87@gmail.com>, <memxor@gmail.com>, <cgroups@vger.kernel.org>, 
 	<bpf@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Date: Wed, 16 Dec 2026 23:15:12 +0800
-References: <cover.1797406441.git.zhouchuyi@bytedance.com>
-In-Reply-To: <cover.1797406441.git.zhouchuyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b22ab44+aba5be+vger.kernel.org+zhouchuyi@bytedance.com>
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Subject: [RFC PATCH 3/6] cgroup/rstat: Use per-CPU locks for base rstat flushes
-Content-Transfer-Encoding: 7bit
-X-Mailer: git-send-email 2.20.1
-Content-Type: text/plain; charset=UTF-8
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
 To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
-Message-Id: <864ac9a4892ca2087700f44b725b5e89c9fac48c.1797406441.git.zhouchuyi@bytedance.com>
+Subject: [RFC PATCH 4/6] cgroup/rstat: Stagger CPU scans for concurrent cpu.stat reads
+Date: Wed, 16 Dec 2026 23:15:13 +0800
+X-Lms-Return-Path: <lba+26b22ab51+0faa31+vger.kernel.org+zhouchuyi@bytedance.com>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -68,187 +65,70 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.20.1
+Content-Type: text/plain; charset=UTF-8
 
-Reading cpu.stat in a non-root cgroup requires taking rstat_base_lock
-once for each possible CPU. The lock is dropped between CPUs to bound
-the time spent with interrupts disabled.
+Each non-root cpu.stat read takes the base rstat lock for every
+possible CPU. Readers starting together take these locks in the
+same order and can queue behind each other even when reading
+unrelated cgroups.
 
-Readers of unrelated cgroups contend on this lock even when flushing
-different CPUs. The update tree, flush list and subtree totals are all
-per-CPU. Even propagation to the parent updates only the parent's
-total for the CPU being flushed.
-
-Use a separate base lock for each possible CPU, indexed by the CPU
-whose backlog is being drained. Hold it while processing the update
-tree, propagating the deltas and sampling the subtree total. This
-also covers pending updates on CPUs that have gone offline.
-
-BPF programs attached to bpf_rstat_flush() can update a shared parent
-counter without atomic operations. Preserve mutual exclusion across
-CPUs by taking a separate global lock around each callback.
-
-Flushing subtrees with many active descendants can still cause
-contention on this lock even when no BPF program is attached.
+Start the scan on the reader's current CPU and wrap around at the
+end of cpu_possible_mask. Sample the CPU number only once so that
+migration during the scan cannot change the set of CPUs visited.
+Keep the original order for flushes that do not collect a sum.
 
 On a two-socket system with 240 logical CPUs, readers sampled cpu.stat
 for 48 cgroups about every 100 ms. Each cgroup ran four busy tasks on a
-disjoint set of four CPUs. No BPF program was attached to the hook.
+disjoint set of four CPUs.
 
-The table shows the median time to read all 48 files. A single reader
-has to access a separate lock cache line for each CPU and sum the
-per-CPU totals without benefiting from reduced lock contention.
+Both scan orders were tested in the same kernel with no BPF program
+attached to bpf_rstat_flush(). The table shows the median of the
+per-run median times to read all 48 files, in us. The reduction is
+the median percentage reduction across paired runs.
 
-    Readers    Global totals and lock    Per-CPU totals and locks
-          1                  1.003 ms                    1.273 ms
-          4                  4.602 ms                    0.674 ms
-         16                  4.082 ms                    0.262 ms
+    Readers    From CPU 0    From reader's CPU    Reduction
+          1        1194.3               1177.7         1.4%
+          4         673.9                636.0         4.8%
+         16         232.0                189.6        17.4%
 
-A second test used 1024 cgroups. Each cgroup had a quota of two CPUs
-and could run on four randomly chosen CPUs. Each of its two threads
-used about 500 us of CPU time every 20 ms.
-
-Each reader repeatedly scanned all 1024 cpu.stat files using its
-own file descriptors. The table shows total reads per second across
-all readers, using the median of three 3-second runs.
-
-    Readers    Global totals and lock    Per-CPU totals and locks
-          1                    32,334                      29,780
-          2                    15,239                      35,248
-          4                    10,261                      68,369
-          8                    10,839                     134,516
-         16                    11,340                     266,875
-
-With 16 readers each scheduled to scan all 1024 files once a second,
-the median time for all readers to finish fell from 1.49 s to 64 ms.
+The single reader ran on CPU 0, so both scans followed the same
+order. With 16 readers, starting at the reader's CPU reduced the
+time to read all 48 files in all six paired runs.
 
 Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
 ---
- include/trace/events/cgroup.h |  2 +-
- kernel/cgroup/rstat.c         | 36 ++++++++++++++++++++++++-----------
- 2 files changed, 26 insertions(+), 12 deletions(-)
+ kernel/cgroup/rstat.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/include/trace/events/cgroup.h b/include/trace/events/cgroup.h
-index b736da06340a..091bb00ff03e 100644
---- a/include/trace/events/cgroup.h
-+++ b/include/trace/events/cgroup.h
-@@ -233,7 +233,7 @@ DECLARE_EVENT_CLASS(cgroup_rstat,
- 
- /*
-  * Related to locks:
-- * global rstat_base_lock for base stats
-+ * per-CPU rstat_base_lock for base stats
-  * cgroup_subsys::rstat_ss_lock for subsystem stats
-  */
- DEFINE_EVENT(cgroup_rstat, cgroup_rstat_lock_contended,
 diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
-index 4455aec83a8a..8802b13aed10 100644
+index 8802b13aed10..c9b2c7092b6b 100644
 --- a/kernel/cgroup/rstat.c
 +++ b/kernel/cgroup/rstat.c
-@@ -10,7 +10,9 @@
- 
- #include <trace/events/cgroup.h>
- 
--static DEFINE_SPINLOCK(rstat_base_lock);
-+/* Indexed by the CPU being drained, including offline CPUs. */
-+static DEFINE_PER_CPU_SHARED_ALIGNED(spinlock_t, rstat_base_lock);
-+static DEFINE_SPINLOCK(rstat_bpf_lock);
- static DEFINE_PER_CPU(struct llist_head, rstat_backlog_list);
- 
- static void cgroup_base_stat_flush(struct cgroup *cgrp, int cpu);
-@@ -54,12 +56,12 @@ css_rstat_flush_link(struct cgroup_subsys_state *css, int cpu)
- 	return &cgroup_rstat_base_cpu(css->cgroup, cpu)->flush_next;
- }
- 
--static spinlock_t *ss_rstat_lock(struct cgroup_subsys *ss)
-+static spinlock_t *ss_rstat_lock(struct cgroup_subsys *ss, int cpu)
+@@ -418,8 +418,8 @@ static inline void __css_rstat_unlock(struct cgroup_subsys_state *css,
+ static void css_rstat_flush_stats(struct cgroup_subsys_state *css,
+ 				  struct cgroup_base_stat *sum)
  {
- 	if (ss)
- 		return &ss->rstat_ss_lock;
- 
--	return &rstat_base_lock;
-+	return per_cpu_ptr(&rstat_base_lock, cpu);
- }
- 
- static inline struct llist_head *ss_lhead_cpu(struct cgroup_subsys *ss, int cpu)
-@@ -235,7 +237,7 @@ static struct cgroup_subsys_state *css_rstat_push_children(
- 	 * here as the flush list is being constructed to when
- 	 * it is consumed later in css_rstat_flush_stats().
- 	 */
--	lockdep_assert_held(ss_rstat_lock(head->ss));
-+	lockdep_assert_held(ss_rstat_lock(head->ss, cpu));
- 	*css_rstat_flush_link(child, cpu) = NULL;
+-	int cpu;
+ 	bool is_self = css_is_self(css);
++	int cpu, start = 0;
  
  	/*
-@@ -376,17 +378,18 @@ __bpf_hook_end();
-  *
-  * This makes it easier to diagnose locking issues and contention in
-  * production environments.  The parameter @cpu_in_loop indicates the
-- * CPU from which data is being collected.
-+ * CPU from which data is being collected. For base stats, it also
-+ * selects the per-CPU lock.
-  */
- static inline void __css_rstat_lock(struct cgroup_subsys_state *css,
- 		int cpu_in_loop)
--	__acquires(ss_rstat_lock(css->ss))
-+	__acquires(ss_rstat_lock(css->ss, cpu_in_loop))
- {
- 	struct cgroup *cgrp = css->cgroup;
- 	spinlock_t *lock;
- 	bool contended;
+ 	 * Since bpf programs can call css_rstat_flush(), prevent access to
+@@ -429,7 +429,12 @@ static void css_rstat_flush_stats(struct cgroup_subsys_state *css,
+ 		return;
  
--	lock = ss_rstat_lock(css->ss);
-+	lock = ss_rstat_lock(css->ss, cpu_in_loop);
- 	contended = !spin_trylock_irq(lock);
- 	if (contended) {
- 		trace_cgroup_rstat_lock_contended(cgrp, cpu_in_loop, contended);
-@@ -397,12 +400,12 @@ static inline void __css_rstat_lock(struct cgroup_subsys_state *css,
- 
- static inline void __css_rstat_unlock(struct cgroup_subsys_state *css,
- 				      int cpu_in_loop)
--	__releases(ss_rstat_lock(css->ss))
-+	__releases(ss_rstat_lock(css->ss, cpu_in_loop))
- {
- 	struct cgroup *cgrp = css->cgroup;
- 	spinlock_t *lock;
- 
--	lock = ss_rstat_lock(css->ss);
-+	lock = ss_rstat_lock(css->ss, cpu_in_loop);
- 	trace_cgroup_rstat_unlock(cgrp, cpu_in_loop, false);
- 	spin_unlock_irq(lock);
- }
-@@ -435,10 +438,18 @@ static void css_rstat_flush_stats(struct cgroup_subsys_state *css,
- 		for (; pos; pos = *css_rstat_flush_link(pos, cpu)) {
- 			if (is_self) {
- 				cgroup_base_stat_flush(pos->cgroup, cpu);
+ 	might_sleep();
+-	for_each_possible_cpu(cpu) {
 +
-+				/*
-+				 * Concurrent BPF callbacks could lose
-+				 * updates to shared counters.
-+				 */
-+				spin_lock(&rstat_bpf_lock);
- 				bpf_rstat_flush(pos->cgroup,
- 						cgroup_parent(pos->cgroup), cpu);
--			} else
-+				spin_unlock(&rstat_bpf_lock);
-+			} else {
- 				pos->ss->css_rstat_flush(pos, cpu);
-+			}
- 		}
++	/* Avoid starting concurrent cpu.stat reads on the same lock. */
++	if (sum)
++		start = raw_smp_processor_id();
++
++	for_each_possible_cpu_wrap(cpu, start) {
+ 		struct cgroup_subsys_state *pos;
  
- 		/*
-@@ -568,9 +579,12 @@ int __init ss_rstat_init(struct cgroup_subsys *ss)
- 		ss->lhead = alloc_percpu(struct llist_head);
- 		if (!ss->lhead)
- 			return -ENOMEM;
-+		spin_lock_init(&ss->rstat_ss_lock);
-+	} else {
-+		for_each_possible_cpu(cpu)
-+			spin_lock_init(per_cpu_ptr(&rstat_base_lock, cpu));
- 	}
- 
--	spin_lock_init(ss_rstat_lock(ss));
- 	for_each_possible_cpu(cpu)
- 		init_llist_head(ss_lhead_cpu(ss, cpu));
- 
+ 		/* Reacquire for each CPU to avoid disabling IRQs too long */
 -- 
 2.20.1
