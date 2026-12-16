@@ -1,109 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435476;
-	b=vim6XPIMla835tS/OClFIqizyRKCvqSqkrFkoj2NREuwXQoaK9UEc0N0NU1XzEsc1B6g
-	 s7TOFB8szSaJIBSw3jGq1maGD5cgUlZR1kLpAZ5qEScmU+HYciER53AVPWH+yXbXUn2uH
-	 ZFzx33SYRFsEVWboqf3WRJocZ+xmF5Oj7AD0wwuMeLqKNKmNgNkzZlyFWU6W4U3i0H09O
-	 NndsjISbdruMJqpGOuU1ApfCfcL28X5rHeNu6/Vn72EAZzxbzHRDOCPzDOccV57g+M25t
-	 63rr9cvKeADZTBDvJ5J2c3To+piFHuDQgAaZ3RAV5IU4Y3LXGIQV+eaEVE7E//6/UKg==
+	t=1797435921;
+	b=K5ieS+c7scyeqVRCgVeWfM9w0eXe1m4xwHL8nf5CMm5dBopHNTagqw4MOPOuASl7L6T3
+	 NlrVnhxPYnD12SJwP5JSHgkcxJEQIt5umKJX7b/2e/Vcm9SByLjH4/CRayspm5M9Bfpo4
+	 BBZROpjydxCOdw3xSk+vCJ4kgcPA+QlZSjsJ+FG5fJOmtCpDVKVFR7VLcKwyFNlrndVtM
+	 XeBUDAzBGJyrv9wL12GfrCJunZFgqHVFCW0/uT8HFemcVV0CfhIZqpiR6YMjhFd78jGjv
+	 0bGHHgt1IPji29oNuWF11wyh1gLJlWclUI7IWzZ7zKMaRCPHNbwuwagyxj5pIHpjkUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435476;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
-	b=Rx44XP8725hps72o0Yjo6oH63K0CWjYJPpt5yGvu4lzzZEuXMohch407PkgFl7ZT/tKl
-	 S2PY6LOxKZwxqvXez3SyAPH0jOyRrfb33CQ4aTAKp74x6gjhxlYT2ED8hoG+F1hG22alE
-	 +G86aCna7D0WEqauRnDDn34xM421au882rGvN9ENhjixMrgOoED/2ViYqhr4xCrtUfgsS
-	 2fJoFtvsOUtq1Sl8kHakV/hjsEgktGZ5IXS//FBWFoo/AxmiZHVCbfjO9L9XMxmpy7pph
-	 L1E0gqu36LT6zJsixnBRjBmtUcqpxca0c29ERm+S6c1C+I0905fZB1UfzDecngshaJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435921;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SItCmK1Upn2ycupb4Er50oay68ZOdZgcOZgqM3M002w=;
+	b=Yt9Bj2yMb+eFsab2vEGPF9TIvaGQBalkufxhZYxBmE/DSitr6TtnVy2M3QcTnC2NGyGR
+	 JHfawqgQgqq/9/7TVoXuUuf2GjSt8H1T2W8Uc4dh5unjsvhWLW02WgTbkxP3XQtT66plF
+	 WK6CvtK/PCBf1RvhhRvQeSK+ixOKj+NXJWJXaI/nbFSylo1JfdkVNtDQTmwJQS3jJ0kRW
+	 YoOavU+Shq18Uy+ozjc+rYe5S+AuaoNomd7ESVtDzqlc/fivSTXvJmQp7KXx4Y57NszOW
+	 G3rqQtK/zTSVl0ljOFp/t8Lo03hNh+PKMoWVJPNtsFvJLLx3CwMjZQAVZV7eTstH0Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=trnXLkvA;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=08r1m7Ob;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Ip8w/ke8";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nR9bUxAP;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=seZQoS6D;
+	arc=none smtp.remote-ip=91.218.175.167
+Received: from mta0.migadu.com (out-167.mta0.migadu.com [91.218.175.167])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC28606A31D;
-	Wed, 16 Dec 2026 15:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC28606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD41606A32C
+	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 15:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD41606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=trnXLkvA;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=08r1m7Ob;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ip8w/ke8;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nR9bUxAP
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 84A1C220CE;
-	Wed, 16 Dec 2026 15:37:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797435472; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
-	b=trnXLkvAruhHn2TM1QpY1+lSRENaP/kv7yT5Wpp2RO8MFSjOXnYpdTrtuD+rum7WGGfD5b
-	BawtevMkfMbhA6PLuUvSsBCqOoYRF/zCSFjBxFrh1FVwpaFGzKTMbtKxfeje9YtrsPGsqn
-	w99EAjmio77idBNgwYpHzEvcu39NgxI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797435472;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
-	b=08r1m7ObsEP9gC3XJmc6LZ61EnCQRaZbzxgEdCtcf4TYpRfu+0eq2GFcM6fMAlUuK/xVn8
-	Tp+gdGIzdurQ+WAw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797435471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
-	b=Ip8w/ke822Re9wikWKZkq1w/7lqDozFTDd6yYfWHx2/J9P8P9e6xMqCTVzNbc9IWuY3ARx
-	meESvkMZ26+mhxEBq5cJ6zcvfonTiMpYwCdA10IPrm74iSMs7d9m3SDmRr3SUQtq8QJ/5J
-	AOxxWzYGTUXRXw5M4oIoKu8L2jiPkh8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797435471;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
-	b=nR9bUxAPOh2oFoeriuhWq8W4GzmqpOmsXlloBT7HnSXbCqZovYkwFisDc9LFHcpf6TDuJW
-	0GmyPDaPgH8G4+AQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7D1A613408;
-	Wed, 16 Dec 2026 15:37:43 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Ywp6HUewImtTawAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:37:43 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 1A61513D9D8; Wed, 16 Dec 2026 16:37:43 +0100 (CET)
-Date: Wed, 16 Dec 2026 16:37:43 +0100
-From: Jan Kara <jack@suse.cz>
-To: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Tejun Heo <tj@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] writeback: yield wb_switch_rwsem in
- process_inode_switch_wbs()
-Message-ID: <y3onfzhqnnk6a35tcevapycl7la57cralb4aksi7j6jdlxt7xp@lsvtcyhhysa7>
-References: <20261214124906.60735-1-zhujia.zj@bytedance.com>
- <20261215141252.22749-1-zhujia.zj@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=seZQoS6D
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=o9PDmhYXyIG369wbWVFAcBfWFCkv98TXLGcWXOWE19k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797435918; v=1; x=1798040718;
+ b=seZQoS6DN7/EryyVg926AVwSsNKxN/Nxsu/98whABkqpOIwtfx+lmPveybxzvx3W1PXLyEUK
+ dSR0gf/yJpE3eRDjjIqt1OPM7JDDSJaGxoGlJ5AHXHPsW3EG46NO2qJz6X0/3YcTHicaBDfNOk+
+ 41M9Ri4iJrOftI1D0XUcnZWk=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 89de66201e1d6301;
+	Wed, 16 Dec 2026 15:45:16 +0000
+X-Mizu-Trace-ID: 89de66201e1d6301
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Meta kernel team <kernel-team@meta.com>,
+	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com,
+	Yosry Ahmed <yosry@kernel.org>,
+	Masaharu Noguchi <nogunix@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
+Date: Wed, 16 Dec 2026 07:44:55 -0800
+Message-ID: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -113,147 +78,176 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215141252.22749-1-zhujia.zj@bytedance.com>
-X-Spam-Flag: NO
-X-Spam-Score: -9.30
-X-Spamd-Result: default: False [-9.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	SEM_URIBL(3.50)[bytedance.com:email];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[bytedance.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.com:email]
-X-Spam-Level: 
+Content-Transfer-Encoding: 8bit
 
-On Tue 15-12-26 22:12:52, Jia Zhu wrote:
-> process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
-> entire isw batch, keeping it held across mid-loop cond_resched() and any
-> preemption between unlocking the wb list_locks and up_read().
-> 
-> On busy storage/container colocation and short-lived container hosts, a
-> batch of up to 126 inodes with many dirty folios can be rescheduled or
-> preempted repeatedly while scanning i_pages. The accumulated runqueue
-> delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
-> warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
-> subsequent switch workers, and cgroup_writeback_umount().
-> 
-> When need_resched() is set with inodes remaining, break out of the loop,
-> drop both list_locks and wb_switch_rwsem under preempt_disable(), and
-> cond_resched() before reacquiring the locks for the remaining inodes.
-> 
-> 4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
-> 
->                                         Before           After
->   sched_switch holding read lock            51               0
->   wb_switch_rwsem hold p99/max   4.7 / 11.4 ms    0.5 / 0.8 ms
->   sync_inodes_sb() wait p99/max   3.5 / 8.7 ms     11 / 181 us
-> 
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
+disabled, __remove_mapping() can free swap entries through
+__swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+zswap_invalidate(). When that drops the last reference to an old zswap
+pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
+warns because IRQs are disabled.
 
-Looks good. Feel free to add:
+__remove_mapping() takes the swap cluster lock with IRQs disabled when
+it removes a swap cache folio. The lock itself doesn't need this, as it
+is never taken from IRQ context. The only reason is __memcg1_swapout(),
+which requires its caller to disable IRQs.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+and the uncharge path can update the same counters from IRQ context.
+The rest of the function is safe with IRQs enabled.
 
-								Honza
+So disable IRQs around these updates inside __memcg1_swapout(), as
+memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+where spin_lock_irq() does not disable IRQs, and
+VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
 
-> ---
-> Changes in v2:
-> - Defer wb_wakeup(), wb_put_many(), iput(), and cgroup_writeback_unpin()
->   until the full batch finishes instead of running them per chunk,
->   avoiding redundant flusher wakeups/refcnt updates and mid-batch iput()
->   blocking while I_WB_SWITCH remains set on unswitched inodes. (Sashiko)
-> - Link to v1: https://lore.kernel.org/r/20261214124906.60735-1-zhujia.zj@bytedance.com
-> 
->  fs/fs-writeback.c | 33 +++++++++++++++++++--------------
->  1 file changed, 19 insertions(+), 14 deletions(-)
-> 
-> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-> index 15260cf2a29b0..de1ba8dbafd50 100644
-> --- a/fs/fs-writeback.c
-> +++ b/fs/fs-writeback.c
-> @@ -524,17 +524,13 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
->  {
->  	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
->  	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
-> +	struct inode **inodep = isw->inodes;
->  	unsigned long nr_switched = 0;
-> -	struct inode **inodep;
->  
->  	/*
->  	 * If @inode switches cgwb membership while sync_inodes_sb() is
->  	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
-> -	 */
-> -	down_read(&bdi->wb_switch_rwsem);
-> -
-> -	inodep = isw->inodes;
-> -	/*
-> +	 *
->  	 * By the time control reaches here, RCU grace period has passed
->  	 * since I_WB_SWITCH assertion and all wb stat update transactions
->  	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
-> @@ -544,7 +540,9 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
->  	 * gives us exclusion against all wb related operations on @inode
->  	 * including IO list manipulations and stat updates.
->  	 */
-> -relock:
-> +again:
-> +	down_read(&bdi->wb_switch_rwsem);
-> +
->  	if (old_wb < new_wb) {
->  		spin_lock(&old_wb->list_lock);
->  		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
-> @@ -558,19 +556,26 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
->  		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
->  			nr_switched++;
->  		inodep++;
-> -		if (*inodep && need_resched()) {
-> -			spin_unlock(&new_wb->list_lock);
-> -			spin_unlock(&old_wb->list_lock);
-> -			cond_resched();
-> -			goto relock;
-> -		}
-> +		if (*inodep && need_resched())
-> +			break;
->  	}
->  
->  	wb_io_lists_depopulated(old_wb);
-> +	/*
-> +	 * Release wb_switch_rwsem before enabling preemption so a pending
-> +	 * reschedule on spin_unlock() does not preempt us with the read lock
-> +	 * still held.
-> +	 */
-> +	preempt_disable();
->  	spin_unlock(&new_wb->list_lock);
->  	spin_unlock(&old_wb->list_lock);
-> -
->  	up_read(&bdi->wb_switch_rwsem);
-> +	preempt_enable();
-> +
-> +	if (*inodep) {
-> +		cond_resched();
-> +		goto again;
-> +	}
->  
->  	if (nr_switched) {
->  		wb_wakeup(new_wb);
-> -- 
-> 2.39.5 (Apple Git-154)
+Then take the swap cluster lock in __remove_mapping() without disabling
+IRQs, and drop the IRQ requirement from the comments of
+__memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
+lock needs IRQs disabled. workingset_eviction() only does atomic
+updates, the swap cache stats use the IRQ-safe helpers, and
+swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
+enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+apart from the cgroup v1 event counter update.
+
+VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+
+Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize layer")
+Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
+Suggested-by: Yosry Ahmed <yosry@kernel.org>
+Tested-by: Masaharu Noguchi <nogunix@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+---
+ include/linux/mmdebug.h |  6 ------
+ lib/Kconfig.debug       |  3 ---
+ mm/memcontrol-v1.c      | 13 ++++++-------
+ mm/swap_state.c         |  3 +--
+ mm/vmscan.c             |  6 +++---
+ 5 files changed, 10 insertions(+), 21 deletions(-)
+
+diff --git a/include/linux/mmdebug.h b/include/linux/mmdebug.h
+index ab60ffba08f5..dcfb20564bce 100644
+--- a/include/linux/mmdebug.h
++++ b/include/linux/mmdebug.h
+@@ -142,12 +142,6 @@ void vma_iter_dump_tree(const struct vma_iterator *vmi);
+ #define VM_WARN(cond, format...) BUILD_BUG_ON_INVALID(cond)
+ #endif /* CONFIG_DEBUG_VM */
+ 
+-#ifdef CONFIG_DEBUG_VM_IRQSOFF
+-#define VM_WARN_ON_IRQS_ENABLED() WARN_ON_ONCE(!irqs_disabled())
+-#else
+-#define VM_WARN_ON_IRQS_ENABLED() do { } while (0)
+-#endif
+-
+ #ifdef CONFIG_DEBUG_VIRTUAL
+ #define VIRTUAL_BUG_ON(cond) BUG_ON(cond)
+ #else
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..f63c89ee7d95 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -871,9 +871,6 @@ config DEBUG_VFS
+ 
+ 	  If unsure, say N.
+ 
+-config DEBUG_VM_IRQSOFF
+-	def_bool DEBUG_VM && !PREEMPT_RT
+-
+ config DEBUG_VM
+ 	bool "Debug VM"
+ 	depends on DEBUG_KERNEL
+diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+index b7f286888507..70d54c712a47 100644
+--- a/mm/memcontrol-v1.c
++++ b/mm/memcontrol-v1.c
+@@ -264,7 +264,7 @@ void memcg1_commit_charge(struct folio *folio, struct mem_cgroup *memcg)
+  * folio->swap.
+  *
+  * Context: folio must be isolated, unmapped, locked and is just about to
+- * be freed, and caller must disable IRQs and hold the swap cluster lock.
++ * be freed, and caller must hold the swap cluster lock.
+  */
+ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+ {
+@@ -272,6 +272,7 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+ 	struct obj_cgroup *objcg;
+ 	unsigned int nr_entries;
+ 	unsigned short private_id;
++	unsigned long flags;
+ 
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+@@ -314,15 +315,13 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+ 	}
+ 
+ 	/*
+-	 * The caller must hold the swap cluster lock with IRQ off. It is
+-	 * important here to have the interrupts disabled because it is the
+-	 * only synchronisation we have for updating the per-CPU variables.
++	 * The uncharge path can update the per-CPU event counters from IRQ
++	 * context, so disable IRQs while updating them here.
+ 	 */
+-	preempt_disable_nested();
+-	VM_WARN_ON_IRQS_ENABLED();
++	local_irq_save(flags);
+ 	memcg1_charge_statistics(memcg, -folio_nr_pages(folio));
+-	preempt_enable_nested();
+ 	memcg1_check_events(memcg);
++	local_irq_restore(flags);
+ 
+ 	rcu_read_unlock();
+ 	obj_cgroup_put(objcg);
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index 886b58bea86b..3ab1a2e5d8b5 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -328,8 +328,7 @@ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
+  *
+  * Context: Caller must ensure the folio is locked and in the swap cache
+  * using the index of @entry, and lock the cluster that holds the entries.
+- * If @swapout is set, the folio should be in reclaim path and IRQs
+- * should be disabled.
++ * If @swapout is set, the folio should be in reclaim path.
+  */
+ void __swap_cache_del_folio(struct swap_cluster_info *ci, struct folio *folio,
+ 			    swp_entry_t entry, void *shadow, bool swapout)
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index ca2b39ccb1f3..a395d4c4f061 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -649,7 +649,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 	BUG_ON(mapping != folio_mapping(folio));
+ 
+ 	if (folio_test_swapcache(folio)) {
+-		ci = swap_cluster_get_and_lock_irq(folio);
++		ci = swap_cluster_get_and_lock(folio);
+ 	} else {
+ 		spin_lock(&mapping->host->i_lock);
+ 		xa_lock_irq(&mapping->i_pages);
+@@ -695,7 +695,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 		if (reclaimed && !mapping_exiting(mapping))
+ 			shadow = workingset_eviction(folio, target_memcg);
+ 		__swap_cache_del_folio(ci, folio, swap, shadow, true);
+-		swap_cluster_unlock_irq(ci);
++		swap_cluster_unlock(ci);
+ 	} else {
+ 		void (*free_folio)(struct folio *);
+ 
+@@ -733,7 +733,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 
+ cannot_free:
+ 	if (folio_test_swapcache(folio)) {
+-		swap_cluster_unlock_irq(ci);
++		swap_cluster_unlock(ci);
+ 	} else {
+ 		xa_unlock_irq(&mapping->i_pages);
+ 		spin_unlock(&mapping->host->i_lock);
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.53.1-Meta
+
