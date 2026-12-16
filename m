@@ -1,85 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411317;
-	b=DoxiGIt4tXPe2+P/t+V7IOn4pROYr2hltI4X6Qb2WvMoiePdvojKocL5YshilGb+2iqO
-	 CeeFWdu/dWb750RQUqZsGvaXx1yGlk9J7AxBqDKAlT8Yy9sEKzU+/Nr/xv5lsFcud/kyY
-	 Cr0TvXv8o/1mf4yyJrKA6YPZ6ql7XqhTcNMN1JwpT5ZJKPNURJetr0vIgiDNElN+aDXpP
-	 /HiGqUCxsLlbLWGcRU+hjsCJVFakHccF4mizfhDq5qOZdgPqpsTM/0d4lHZqMOq9Wstlb
-	 7bM5vC63+M9Ybpw7ncdZV1/7uZCIc8ZJQnkp6sztUmNqzh4lZPoG88IHRTq/VkL0kBA==
+	t=1797414937;
+	b=p6aUCFjEBmejBXO269eob7tkCPgmCn3YJzjU9p4qFN1P+5cf1vnboRzX/EcRN6Ba5+e5
+	 hUk8h40Zet0DqvCJATtzEjf26R50ue5Vamm5q1pwjPSgieaq/F817uMr1Aso8RKmBxyAz
+	 Ym5GO8en56do04+zqIomHCv9b9j+VuuX/JeQ8fK+Wyf8oTvlq1sk0rxKI7xx4qC4dUwAD
+	 cvsYDjkwgCVLtHbR+s5+ZW9wPpKWSrAIT5DvWEZWuv5uyA74VORILS+L+R0qxp0+8iL6x
+	 euc73NiTyIA0jvSgvcDzpefnJlFVZ7AtFZCMLyoApXN+spmHU9b45Xm0ke6EbuQywCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411317;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To;
-	bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
-	b=LxwBUPrbdk8Oizf2xksS09XlpKGW5G8BBJ0gFnW12PLQh8ItdI9+e4FY2St05Brn/p1G
-	 GxbRAVhLXP59gE39SzOyFiRoki41S4ChQdo9v0YSsANM9laVxy7vW7FrGntEImyHg1gFj
-	 D9YuLGYVEPAlSOccg32XNRx4t3W2Mlylxp4Ntp5GPRcSSV6Xn7AY/P3IfHbAfEVt+d0gK
-	 QlsGXm+3vRp1HJ6Mm/wbaBPo12Rh/Xx4qgAM6oR3KmOTB0v5SA7XPK5TupnJ6D1S36Yd8
-	 7VeI9NyyryBjhy8QyefXfTGVYmRBLsb6cUmCzK/8MOPNKcwhCW3XIWquACtiLzqmkZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414937;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+	b=zr9sDEwlhedQyNGmFVpZjZoHsp6e2WFGtZ8ywnEtr/nO5+GwmHgvrrpUYV1SxyAHAGx9
+	 65Q0Y/KKdXeztP6YWJXISnnky3lxC+TXgZGVO6Z1RFcZaJfKdpCiacph/hlj3+NzW/SH1
+	 5bZeUIEwpsNiBYppbYnWjggeE0kyAK6b9mEGyaBCKQa+FpqviBJ0tagy8o4zGVgxGoryz
+	 4SVjVJbQOrszAwzZJCqjk/EhYt7tG1bU0WwmWhGVoni76vl6IqwA6biJM4YftNOr5jui/
+	 JScRfU6yMRRkVaAPP2N6iVdZvQ2ceq6hbifepcG+zbRGG7Fmc5vfgX0VEoSZBtgJL4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwiBOHBH;
-	arc=none smtp.remote-ip=74.125.230.203
-Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="L/IW5ZlU";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MlbCcgMX;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C08606A334
-	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 08:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C08606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A82606A321
+	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 09:55:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A82606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwiBOHBH
-Received: by mail-qk2-f11.google.com with SMTP id af79cd13be357-94b33759afcso92645285a.1
-        for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 00:55:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L/IW5ZlU;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MlbCcgMX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797414935;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+	b=L/IW5ZlUABWrv6ig2BsSEwEOdNyGB12eBYRsLcsPfaZpu8/qM3aRr4d4kzKBiVSz1xaO4I
+	g84/nofk9CA7lHo8KeYERvZx4KdRGsQwfw00PuIGWw2SFSWG4roS21c9O2cDQEXhy6iJsp
+	boCPw4gsCJ4MxxNrK7hbeo5zn8Bs0O0=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-31-PX-t8D6-N0Wtdt8TfTnfvw-1; Wed, 16 Dec 2026 09:55:34 +0000
+X-MC-Unique: PX-t8D6-N0Wtdt8TfTnfvw-1
+X-Mimecast-MFC-AGG-ID: PX-t8D6-N0Wtdt8TfTnfvw_1797414933
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4eb13dbc60bso119516f8f.1
+        for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 01:55:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797411316; x=1798016116; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
-        b=LwiBOHBHlQMRwMNwytrdSFJtFK3Nxcq+EIWsvYfmLm+2W0n4yiBySR2Dp5BPPz1k81
-         lfv4UubPGzWCIIMF/0wYPWW28KyeMbi21yE+J+rHSoytypcU6hpnQgA0BBjzdelqqiyd
-         lr2jVPo2fHrSZFskk/uzUVlo07UxjQqN60OZKXix85WsifR1ZemgE7vjXsg41xWDaov0
-         /GmG7EXtwTp4KIRssHbO3p0Q6+dpf0eA1hKfdtwP3sOkW1ZUYgzzzkY0SWeZKt04rggL
-         vk9XXQGr1owgacySplZnldpUtI5V1YYKCTXs+Q53O9Uwy6EOgedBFNaafJKAhJ0PN/pU
-         sVfg==
+        d=redhat.com; s=google; t=1797414933; x=1798019733; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+        b=MlbCcgMXA2f7HBEUKV0tmNXQxH1oO/AVCdVWiNrjb0aU8x9YJrNS/bo4MQAj2S7wRN
+         RqYPADLVzg1x8ZM3MJJePpFzOANsN0VkqJI011FY4GGOHrxvt3JtPC4RQnW3hSmdvAn+
+         DeqECLKMnFMkGo5+r+udqxcsejGv5TZ86gxW14lxFg6/SygU2Ly6Wwdy9sNxEa03nPf2
+         mqoUL1+TMKptC5NCZSPcNB4bYcf5xRsPZXIpAdpY/5GbSi/xVv7HyEYT59yqyiausigQ
+         TnXDWnh9fSHl7CrDRrs/ekRt58BxvC//mbRj7oHZSiGRV7yZAzRW8lySz7lk+6PB2HUb
+         NRMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411316; x=1798016116;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797414933; x=1798019733;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
-        b=g+0khx/SWovnMbkGXSBqW1q2CfXZ31L4lnHz8mht5JmyW1AanfBAdFBU3IIh9B1XC9
-         XcDu3tS+hHfc7nQuD0TSUIorS8GnSRZDMyCWrpO5FnIHjPnZ+BhSrTdEqutAtZctkiiy
-         KxFBTqr5LMFdz0cMJYk2SjaEGQj0APcJMA8pERP3TZxrj7g7Kf0X1p+MF1LoElgbMFdf
-         yCv1AmfWt11WTge1MtszBA8tGn8lE4uvgzjPBBVhW6gdJeBq1pwYZrr89ydQUalE7lwn
-         zkn80+3Io2shDwuczNpJxNH6+j5xm+NmdE6Zozhj3PM8g2Ktb7f9pcLpTgSWt7HSjvEf
-         nPkQ==
-X-Gm-Message-State: AB4q+uHmQo8UABS2lb0lfwUruAqUtJx4vdR9o2YfmLuHIjXz/JRWLeCQ
-	SGtvCxomlRRNoeXTvAbr9GywhTufa+ToPQPIDTAIdieGBgfoaDo1/pv4
-X-Gm-Gg: AZFdTZdJLIcTBkeL/Dw2MIKuTehJozMBCirZthDluE+Oyxk2uZe3vcoS+ylQkKsnJIS
-	9AYb6lB6zAVLHedwHDzeRoqACnoNSno4inuGG3m7nR6x7ua5RfTOZ/KSnHJLEGPdpG0LFTiNMBU
-	vuJyktC7TAqMU+reNjbCvWffwKZXlJ93d7a063GfhDA06G7QskQ90V//0L7hONlRfKsjTPlxZH6
-	ywubLQNC1uGhdYpIin0Jvai0uZ/9YKxzVjbkWco48U+UV3zN6P2LCC1QK2o6VmraHViUt7GUSKn
-	vNnpzpGf+KcbNCStKlabRaTiphw0O3y7+SxfX5OT+f5K2Q0Gd8PMlx0D9zWrh5/sWD2HOTIJYTA
-	9tSeKdfe58ycpvNYaZ4IGVMIYEVzlzG8IgB5z0awTwMp28jfDUbQQlsEg404UB74g/ZAUfBpV2Q
-	D2AraIVxbJwQIFIkXEfvzNap7sdFJeQoLwaBf0GJb16+/ZmgDgucNc1S4onyewi2h7sYyw1E4Re
-	kA52p/Kbsw5A6MXEFOBQ9pcwYiVdjMPIB9uJUSVRDuTpizgMxPkOYswt1w1x2D4bUV7gMBm96rM
-	jY2EUpIUQZKs4hhNzhD8/QYhDQEI/8z8zkm9zrkgsWPCsLRx5PaPvNiaCpY5Ahy3YwkAxnOzyLn
-	LmrAM7JmICPF672PGItbknV1tPrr/gX9qNfK0iM2yH6zwGmbjOItYrAhNGrTlIgI1P4j8ED0zpp
-	ANSRI=
-X-Received: by 2002:a05:620a:414d:b0:94a:96e:82b with SMTP id af79cd13be357-94d485ae24fmr364563385a.51.1797411316400;
-        Wed, 16 Dec 2026 00:55:16 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:73::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm88263285a.39.2026.12.16.00.55.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 00:55:15 -0800 (PST)
+        bh=9sPw1vFkZtU4dKtQLpL7i1nA1lUGU/JXP3cFkyIF8kk=;
+        b=zvmd1W2c1Ij5XZUJOCTQ7Nn1tlDabnKac3A7bSTpFk2IgyLfYN9Ta3ytcZOE2aVpfl
+         fCiWcUxysdZLAqBhr12RcUWtUYmCaUzfaJ5nSIwgCHMo3QBJZvb7Xnp4PgwPG5pfwYIN
+         UXRcjjvQR5DxH79yA7WyuW44Hur+p6Wui6VK/5ab5VC6ejZ+HUrtdi/dwk8aXlwMMM8H
+         HMS/uQVN1KLg2Px5vuDaXcSRFKWdIxeFMSI/Ca80spGttZYqhX5LjOirYz7WMcQqoMZp
+         hLTwgZ8QRur/n7o+lkjj7NrLKVLi0BSmhtQYjehlynv6QhLsoEMrhU/eUiHGF+CbbUkp
+         DZhg==
+X-Forwarded-Encrypted: i=1; AL+hErFbhWXquy0/SUDU7Jle0zZxChiIm1FjD52B7bPftcdhGVB82+GvnaqF3UwEyxViL29EYmMHbS1k@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQNbKnfPz+0o9NXnuqoJGFnW7pe5iFKpazxKgU+UtkWH73Thyk
+	CMJicmeW67llsxvt47sD+GMpWlX7AqYFBbzR7QaWjXIjXnVwj4CdO0BslMNQCd/RNJRU0TJTPXJ
+	NjoMqjqYNgtWg9RMTT3B5kDiCS0wRZGGQN47ZeexhlV5cerg126Qm555L3yA=
+X-Gm-Gg: AZFdTZcPQ13BqirVs54WXQsXlpWzUnRleAb4WhIRindLRFN6LRgABTvmCK4djJqzsOb
+	4nPKKZa9w948TwzxMYY/vAaHAJUJ4qISKmXN5Mt/DEjuwnmb8mZ8tJ8rOA5iIBcKyWyl1ngsSb2
+	gWKpH3mSRMpoDaQK0s96sosZC4EfvArl3T6MCp0rYQ6q5X+zhfU6xtbx+/yRxbGXTsVBlGIqTxv
+	WeEcnw4rLryB/RtHOqWLqvD33LAZZ8mG0ufoeP9Ekjz6BQxdzrBxPaOPXMCpN0/k9X/UMItMu8Y
+	OY2e80j1Ri95QYbfPCTMj3o8SIqALAYy3+PwLDGVzQBFeHZHn4yT6qZ6U+37IPjgHhNnEevVxX1
+	7CN7YOzV87cpamY84D4dj+Q8ljN2XENiXs14h2tVR7Lgh6mBDzbwAi0JWPGp7t23mk8/gh6jfoP
+	zyqQnTW+oP4aMO2w==
+X-Received: by 2002:a05:600c:8b2b:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd93a094d9mr35175205e9.4.1797414932598;
+        Wed, 16 Dec 2026 01:55:32 -0800 (PST)
+X-Received: by 2002:a05:600c:8b2b:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd93a094d9mr35174525e9.4.1797414931822;
+        Wed, 16 Dec 2026 01:55:31 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb891csm110316685e9.3.2026.12.16.01.55.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:55:31 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:55:28 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Tejun Heo <tj@kernel.org>, luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>, bsegall@google.com,
+	cgroups@vger.kernel.org, dietmar.eggemann@arm.com,
+	hannes@cmpxchg.org, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, mgorman@suse.de, mingo@redhat.com,
+	mkoutny@suse.com, rostedt@goodmis.org, vincent.guittot@linaro.org,
+	vschneid@redhat.com, yuri.andriaccio@santannapisa.it,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [RFC PATCH v7 00/29] Hierarchical Constant Bandwidth Server
+Message-ID: <ayJgEA5IxvxB0KM5@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261120120659.2e902463@linux.fritz.box>
+ <6fef47e08a37079c08806b3c57994778@kernel.org>
+ <20261120212418.10221f2e@linux.fritz.box>
+ <06f4c157677f99fc5386dba4c9d68cd2@kernel.org>
+ <20261123084345.4e24e3ca@luca64>
+ <awQTy09VbrDn9RpA@jlelli-thinkpadt14gen4.remote.csb>
+ <20261127114828.GS49833@noisy.programming.kicks-ass.net>
+ <awmVSkc4T0AuFntw@jlelli-thinkpadt14gen4.remote.csb>
+ <4f3afbc84c522f9477d62a35ad01d5a5@kernel.org>
+ <20261130133822.GE2668564@noisy.programming.kicks-ass.net>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -88,117 +129,141 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 09:55:14 +0100
-Message-Id: <DNM14UH7JKGE.1887S3BQ503S2@gmail.com>
-Subject: Re: [PATCH 12/13] bpf: Add the css_proc iterator and drop
- CSS_TASK_ITER_PROCS from css_task
-From: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
-To: "Tejun Heo" <tj@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>,
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-mm@kvack.org>, <bpf@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, "Oleg Nesterov" <oleg@redhat.com>, "Zhan
- Xusheng" <zhanxusheng@xiaomi.com>, "Zhan Xusheng"
- <zhanxusheng1024@gmail.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>, "Chuyi Zhou"
- <zhouchuyi@bytedance.com>
-X-Mailer: aerc 0.22.0
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261215205342.1042564-13-tj@kernel.org>
-In-Reply-To: <20261215205342.1042564-13-tj@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130133822.GE2668564@noisy.programming.kicks-ass.net>
 
-On Tue Dec 15, 2026 at 9:53 PM CET, Tejun Heo wrote:
-> A walk of a css's tasks with CSS_TASK_ITER_PROCS returns the thread group
-> leaders in it, and that is how cgroup.procs and the memcg OOM killer list=
-ed
-> processes. It is wrong for a process which is migrated while its leader i=
-s
-> exiting. The leader is left behind, so the process is found in the old
-> cgroup and not where its threads run.
->
-> cgroup now tracks which css_set a process belongs to through its
-> signal_struct, and the kernel users walk processes with css_proc_iter.
-> CSS_TASK_ITER_PROCS is going away, and the following patch removes it. Th=
-e
-> css_task BPF iterator takes the flag, has the same problem, and is its la=
-st
-> user. Keeping it would also mean keeping css_set->dying_tasks, which hold=
-s
-> exited tasks only so that a walk can find a dead leader with live threads=
-.
->
-> Add the css_proc open-coded iterator on top of css_proc_iter. It yields t=
-he
-> signal_struct of each process, as the leader may be gone, and
-> bpf_task_from_signal() returns the leader of one if it is still there. Th=
-e
-> iterator takes css_set_lock like css_task does and is allowed in the same
-> program types.
->
-> The css_task iterator no longer takes any flags. bpf_for_each() ignores a
-> failing constructor, so a loop which passes CSS_TASK_ITER_PROCS would
-> silently run zero times if the flag were only rejected at run time. Have =
-the
-> verifier reject it so that such a program fails to load with a message wh=
-ich
-> points to css_proc. The selftests are the only users in the tree and are
-> converted.
->
-> v2: Mark the flags precise so that state pruning can't skip the check.
->
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> Cc: Oleg Nesterov <oleg@redhat.com>
-> Cc: Alexei Starovoitov <ast@kernel.org>
-> Cc: Daniel Borkmann <daniel@iogearbox.net>
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: Eduard Zingerman <eddyz87@gmail.com>
-> Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-> Cc: Chuyi Zhou <zhouchuyi@bytedance.com>
-> ---
-> [...]
->
->  	return func_id =3D=3D special_kfunc_list[KF_bpf_obj_new] ||
-> @@ -14884,19 +14895,38 @@ static int process_kf_arg_ptr_to_rbtree_node(st=
-ruct bpf_verifier_env *env,
->   * Any sleepable progs are also safe since bpf_check_attach_target() enf=
-orce
->   * them can only be attached to some specific hook points.
->   */
-> -static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
-> +static int check_css_task_iter_allowlist(struct bpf_verifier_env *env,
-> +					 struct bpf_call_arg_meta *meta)
->  {
->  	enum bpf_prog_type prog_type =3D resolve_prog_type(env->prog);
-> +	bool is_task =3D is_bpf_iter_css_task_new_kfunc(meta);
-> +	int err;
-> +
-> +	/* bpf_for_each() ignores a failing constructor, deny the flags here */
-> +	if (is_task) {
-> +		if (!tnum_equals_const(cur_regs(env)[BPF_REG_3].var_off, 0)) {
-> +			verbose(env, "css_task_iter no longer supports CSS_TASK_ITER_PROCS an=
-d CSS_TASK_ITER_THREADED, use css_proc_iter\n");
-> +			return -EINVAL;
-> +		}
+Hello,
 
-I think here additionally, need to check that R3 is a scalar, otherwise
-mark_chain_precision() will hit WARNING.
+On 30/11/26 14:38, Peter Zijlstra wrote:
+> On Fri, Nov 27, 2026 at 09:22:27PM -1000, Tejun Heo wrote:
+> > Hello, Juri.
+> > 
+> > On Fri, Nov 27, 2026 at 03:35:54PM +0100, Juri Lelli wrote:
+> > ...
+> > > Either the entry's bandwidth
+> > > stays claimed while its CPU is unreachable, so cpuset changes never
+> > > fail but that bandwidth sits unused, or it's released and claimed again
+> > > when the CPU becomes reachable, which means growing a cpuset can fail
+> > > because of the cpu controller. Tejun, Peter, does either work for both
+> > > of you?
+> > 
+> > My preference is the former. I'd like to avoid intertwining the two
+> > controllers as much as possible, so an entry would keep its bandwidth
+> > claimed whatever cpuset says and a cpuset change wouldn't fail because
+> > of cpu.rt.max.
+> 
+> I don't see how we can avoid failing extending the cpumask. At all times
+> the bandwidth allocated must be less or equal to 1.
+> 
+> If we have 4 CPUs, and 2 disjoint cpusets: A, B; then both A and B can
+> claim up to full bandwidth for each of their CPUs. The moment we want to
+> extend the cpumask of either group to overlap with the other, we must
+> guarantee the bandwidth allocation remains valid.
+> 
+> Example; let A have cpus 0,1 and B 2,3. Have them all have 0.8 bandwidth
+> for all CPUs. Then if we try and extend A to include CPU 2, that CPU
+> would end up with 1.6, which is not valid and must therefore be
+> rejected.
 
-Instead of tnum_equals_const(), we can do:
-if (!bpf_register_is_null(&cur_regs(env)[BPF_REG_3])) {
+The thread has grown long (apologies for adding another long reply), but
+Yuri and Luca are waiting to know what to implement for v8, and I'll
+have forgotten all of this after the Xmas break :), so let me try to sum
+up where I think we are. Please correct me where I got you wrong.
 
-After fixing that, you can add:
+I think the example above shows that the two of you are working from
+two different models, and that this is most of the disagreement.
 
-Acked-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+ - Peter: the CPUs a cgroup has bandwidth on come from its cpuset.
+   Growing the cpuset adds demand, so it has to be checked and may
+   fail.
 
-> +		/* the check relied on the value, keep pruning from losing it */
-> +		err =3D mark_chain_precision(env, BPF_REG_3);
-> +		if (err)
-> +			return err;
-> +	}
->
-> [...]
+ - Tejun: the CPUs come from cpu.rt.max alone. An entry claims its
+   bandwidth whether or not the CPU is in the cpuset. In the example,
+   A having 0.8 on CPU2 would be refused when cpu.rt.max is written,
+   since B already has 0.8 there. Growing A's cpuset to CPU2 later adds
+   no demand, because the demand was already admitted, so it has
+   nothing to fail on.
+
+Either way no CPU ever ends up above 1. What changes is which write
+fails: the cpu.rt.max write (Tejun) or the cpuset write (Peter).
+
+What I think everybody already agrees on:
+
+ - per-CPU admission. Cgroup servers are added to total_bw like the
+   fair/ext servers, with a check on each CPU that what is pinned there
+   fits, i.e. Peter's "give each CPU 100%, subtract the per-cpu demands
+   and hand out the rest to the global pool";
+ - no bandwidth set aside for cgroups up front. The root defaults to
+   "max", and budgets are admitted against the DL bandwidth directly;
+ - zero is a regular value, meaning no RT on that CPU;
+ - "max" exists: a cgroup with no constraint is served by its nearest
+   constrained ancestor;
+ - unprivileged FIFO/RR in cgroups is dropped;
+ - for now, switching between "max" and a budget while RT tasks are
+   present is refused.
+
+The open questions:
+
+1. Can a single cgroup have a budget on some CPUs and be "max" on the
+   others?
+
+   Tejun called this "a fundamental part of the interface" [1], and his
+   S/P/Q example [2] depends on it. Peter called it "lunacy" [3]. Luca
+   is also against it: a task migrating between CPUs would move between
+   reservations (or out of any) without anybody asking for it.
+
+   Tejun, could you live with a cgroup being either "max" on all CPUs
+   or carrying an entry (possibly zero) for every CPU?
+
+   Peter, what [2] needs is a cap: the admin limits what a delegated
+   subtree can reserve, on some CPUs only, while RT threads elsewhere
+   keep running as they do today. Do you see a way to support that
+   without the mix, or do you think it isn't a use case worth
+   supporting?
+
+2. Does the bandwidth follow cpuset, or only cpu.rt.max?
+
+   Tejun's argument is that cpuset is not only about RT tasks: in [2]
+   the normal threads of the container run on 0-10 while the RT budget
+   is on 4-10 only, so the two masks can legitimately differ. Peter's
+   argument is that keeping both is duplication and error prone.
+   Keeping the entries independent of cpuset, with the bandwidth always
+   claimed, avoids cross-controller failures. The cost is that the
+   admin states the CPUs explicitly.
+
+On a related note, Peter wrote in the thread for Sebastian's RT
+throttling cleanup series [4] that he wants to hold the sysfs
+interfaces for the global DL knobs and the fair_server parameters
+until this is sorted, so that all servers use the same format, and
+that ideally the global knob goes away. So whatever cpu.rt.max ends up
+looking like is likely the template for the fair/ext servers too,
+which have no hierarchy and are inherently per CPU. Something like
+(file name made up):
+
+  # cat /sys/kernel/sched/fair_server
+  0-3,8-127 runtime=50000 period=1000000
+  4-7 runtime=0 period=1000000
+
+where a write without CPUs ("runtime=50000 period=1000000") can only
+mean the same value on every CPU: there is no cpuset to divide over.
+That seems to me one more argument for per-CPU entries being the
+primary form, with a global write as shorthand for all CPUs.
+
+Peter, when you say "granular (read per-cpu) or global things", what
+does a global write mean for you: the same value on every CPU, or the
+runtime/nr_cpus over the cpuset's effective CPUs you suggested
+earlier? The latter only makes sense if the bandwidth follows cpuset,
+so it ties back to question 2.
+
+Once these two are settled, I think Yuri and Luca have everything they
+need for v8.
+
+Thanks,
+Juri
+
+1 - https://lore.kernel.org/all/58cb2cbaf82c0f671213eaca46465cd5@kernel.org/
+2 - https://lore.kernel.org/all/c9eeab238a98617755772b8030109a31@kernel.org/
+3 - https://lore.kernel.org/all/20261130134522.GF2668564@noisy.programming.kicks-ass.net/
+4 - https://lore.kernel.org/all/20261216075633.GE2160990@noisy.programming.kicks-ass.net/
