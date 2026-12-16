@@ -1,128 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441569;
-	b=m9xDqdyY3uhAB39AGPfsxRX3r+/LqDOdPApHLd0gXLJkTGQWu9sltg5jCmpDnNmrHZDC
-	 X0Ydc0OHrJUl+WiPLhM4M9I1Ss+WuZnXwGCIEDD6zVV0qu6IcOKbxBJimxu8IoyLbrMjd
-	 Hj+iu96tIvzy95AQ1/nR9Jgx4sejC31NPVr3d76059+7Ph+Baa7sCwf3Qm32V2v+1F11O
-	 d6ghSlb1lVGLAlwRuB0OhE1NnKJWBGSfj6UPyeKQnmG0EG+eVV/xLiTV3i0Q7+CzfBYLf
-	 Gu9zdSw4qKrnIDHCGEA4HS5xQn8rVi+LOB7USsG+/PYNKub7xQnuL3n4U+NLiO3/dog==
+	t=1797444212;
+	b=bG/oL8iGcWT/lJ0Zwws91hI0AFxd+DJ0lWvg6EDw8C48nK0AnVo+03hWSNeQbJkUfCdH
+	 85caYmMiF1F9qF0JTtJXq5R3e0zn4d3Gk8GPsTw6b4rUvDorvJHcXaHOUUC2xVJJMUKGq
+	 6ZYWptCI1bK9jj4uRJ8IoZ5CuOC1fBt0ytCsQz6ImVFmiCmCJ81MIlvN8RUAMmAUTi44u
+	 QoAeTrViDWdzv15Msa8HZJP1S+SZmtGTb5A7tLQCOsnmBIFORrmPX1D1CeJmlyye6rgBT
+	 OC8POMcb6l6pNEnryggSmLdtNxw4NgrNeNNbPAddVvOmoYEnQEj9LA/lZ+aVhYK7AbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441569;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WWxEgYRmzrPiZFEoj7l50+tue9PF27ekoHkF6VaOwgk=;
-	b=DuDLfcqHTAOFkVxBiQ4VFRjtDQABs9eR6amu8MirIIsy3MzWLzbGBoc/vpSicjG8WdJS
-	 FAyWgNMkLHvLXFRFwyvlegbYHUIw+TUadSm5H6UyPtIZ9XNWVJS6DH5OvNN+anARAcDgw
-	 6CVlgDXmOkgqXol9558rpYMEdIykZ/fzKjble/z5k29qAfvUqX6v0pvzbrx9MMrUfqjQl
-	 8UkS52wlmtxsIyMOj+NafaF6RfJSmy5CPIrrwQWatZli9zFkuhkoXHMimmMhlJ4N1PFPZ
-	 9/GyoqHzNf3W52r/efx12XOa0Q3UkKFDkwWUkGphuVCrYd5WRjUxl5T1WPrtnS9OBEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444212;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=r3zJAa7XyqIt5ThvaMyC7XNzxGB1zxddiKAj5il1Vlo=;
+	b=keFJ9pt93rje4PVt/Y9GPEWdeuk5mfhnhGLaLGnTXNg98LEK+qQruH10YosUyvND79AQ
+	 o2wQRLQEtnayK/dRHUwBrMtS5seDCjoUSI9YOncJeY+gPbaC53yOJxTHIMXo3pw3CyP7z
+	 onzEoAMbXYe2k4Zy1xrYQc9a/G73w9qud5uxJWpwU1OEkwa5MATvA6v3LdRrP79EJcfSm
+	 iSsY8dM1u9ztBbTPGPT6TyrJmoIkRErk92UdnSf+n/AEFwkHIppOsjeJ/oWUcMRbT04O0
+	 W+QfnvipVs7DXDFv3I+AWajA7Ge4ikdQ9d9uVSPTAcgwNJNT2sfKdcIbX2XFVpFijEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="fmMV/I8G";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="mTn/Fr8/";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl6h8Wc6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24323606A31D
-	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 17:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24323606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5FE606A333;
+	Wed, 16 Dec 2026 18:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fmMV/I8G;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mTn/Fr8/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797441568;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WWxEgYRmzrPiZFEoj7l50+tue9PF27ekoHkF6VaOwgk=;
-	b=fmMV/I8G/Rrs5w7Y2E2yljvZWhOlhNk23A05GL0MUd3hTXiOdp3xeO5eSV0BtEBBsnvW/H
-	3jAzyLTrG48Ax4km7PtVAyczq3nwrpYt7K27jjHHVfkrGQ3h7GLhvK0IIxywlNfazgjDRC
-	9PN8Vsq5IZ4MMm4LdULoPwQzP4aITIM=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-374-nJAKDXcfP16M481mwR38BQ-1; Wed, 16 Dec 2026 17:19:26 +0000
-X-MC-Unique: nJAKDXcfP16M481mwR38BQ-1
-X-Mimecast-MFC-AGG-ID: nJAKDXcfP16M481mwR38BQ_1797441565
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a16dc2323cso17195705e9.3
-        for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 09:19:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797441565; x=1798046365; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WWxEgYRmzrPiZFEoj7l50+tue9PF27ekoHkF6VaOwgk=;
-        b=mTn/Fr8/MFcj9jxA1EyS0So+TQQulz5qN0r3TywvsnP7gPi9XCd53WdR+d2Sl05tne
-         QbXL/8ATnWt9XZhCyQtQy2vKr41UwIQ1wriELbQ0yxYcSSU75k6wknWMPGHgSXLmCNLJ
-         IvrDJ7kw3IxYoXqXSZvUh0KcmlOV7ZZL1tc2yHpmrCBix/PytRlI5BKLahNrOgVUMnUw
-         pMmbT0pg1v4708zOn8plI2vbNhZBUEkogHvfWjiADJ7wzcEeihmTIGG17kkVQnSDckuH
-         0ABl/NXfuHXWA/WRoy5ph+rB5dYsd1PryPA4uVp0bzvhdmzsgjP1zddnZJ7zsG4l0IY0
-         jHMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441565; x=1798046365;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WWxEgYRmzrPiZFEoj7l50+tue9PF27ekoHkF6VaOwgk=;
-        b=UmJ0yYsIUhH0cXjZbPuUfJXl2frQhiXZOkyFhVursdPteszP8ydqPrJLr9JAP3w8P2
-         vw3MITyz10fSMZap67QA6MZxiB5X8Gob58CHAlQwQQPm0koL5i9SA8lJbn9xzE6LqJd8
-         GWP1aSzTKTSSW8KGOpLpcnBXLLG+ODCRyembJ7QdmrKKZXUjHidgHPUD0aWBVi++x6H2
-         YRk81sFSXTs1QZ3mYZrDRMse6aFdVKlLvBTLMVKE+iHWwDYM8RMDiIJYilQrQXPtAnaJ
-         gDhg37sd/ppTe7TdIrQSKUk18BEK/6eoNMLlPo7sASj6NukzRbL6mHyTysZTFfpc0x5K
-         px2g==
-X-Forwarded-Encrypted: i=1; AL+hErGRwaDF1QgMCqozSTl5nZ3DXjGQF3FGX3QKFbuapoGE8wtSO6dr+uv9UHVxesr311f/Gv3v0ecO@vger.kernel.org
-X-Gm-Message-State: AB4q+uEs4AtSGtH8um9R/IsJI755GWD8zOzTaWq3i35aTaquhMmG2ef0
-	09yNRvLZ3YZB5TftW9wGrdET8rJbirBUQZWiSq52pdw2KeZMTXh0PxeHFfU7jLizZSwbfiUsM48
-	6Ret/hHTaapFjGErdFRI9H3AGkt5JSUiWVh/x3eSpOvY4BS4ozTVpKnGwJtU=
-X-Gm-Gg: AZFdTZfK0WwGTOjQlINXB0WCRIYVrdJjvWcjwyJydzixKIGjfuMFRVN8Yp+jd+9tYNK
-	ja6t5ot3Y77wRdT9KAFCFWQuadoalHqucBY1DkYvopFRZomw5HN8wtjbobujTSYJzlYIeSUPtd8
-	hbp/0RECR7GxiaxLNt5ygeMhukD6NE5fPD64LxwoK2a23/vnvhsB+oxaXW637zOAAUHPtKn32TF
-	IKDm/Kw9+IRVN19C12e8QrbV4BPUsBGEmkPu4QL8g6Cb/V1yOd/8tcZxtfQ8nJGsoK+JY+/V1Ja
-	BE5wtF64yueGgo8UjfX+Kf1Sd/XB2kHPD9lGQzo+zrHvI+uX2OvOG/zI9liSePAvg3h8fNQfnMr
-	ntQp/XGVdS0xayiwknx2pVKoQODtE7shzuYFoK/H9jZ10XuvQrDf3XAn5ftlP3q/uuZRsTGUcQ8
-	6ZzUQA15b/cVqKeA==
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bd940be0a4mr52824875e9.25.1797441565200;
-        Wed, 16 Dec 2026 09:19:25 -0800 (PST)
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bd940be0a4mr52824535e9.25.1797441564785;
-        Wed, 16 Dec 2026 09:19:24 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9286e05esm48836185e9.1.2026.12.16.09.19.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:19:24 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:19:21 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>, bsegall@google.com,
-	cgroups@vger.kernel.org, dietmar.eggemann@arm.com,
-	hannes@cmpxchg.org, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, mgorman@suse.de, mingo@redhat.com,
-	mkoutny@suse.com, rostedt@goodmis.org, vincent.guittot@linaro.org,
-	vschneid@redhat.com, yuri.andriaccio@santannapisa.it
-Subject: Re: [RFC PATCH v7 00/29] Hierarchical Constant Bandwidth Server
-Message-ID: <ayLIGUNGOO_9tU3b@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261120212418.10221f2e@linux.fritz.box>
- <06f4c157677f99fc5386dba4c9d68cd2@kernel.org>
- <20261123084345.4e24e3ca@luca64>
- <awQTy09VbrDn9RpA@jlelli-thinkpadt14gen4.remote.csb>
- <20261127114828.GS49833@noisy.programming.kicks-ass.net>
- <awmVSkc4T0AuFntw@jlelli-thinkpadt14gen4.remote.csb>
- <4f3afbc84c522f9477d62a35ad01d5a5@kernel.org>
- <20261130133822.GE2668564@noisy.programming.kicks-ass.net>
- <ayJgEA5IxvxB0KM5@jlelli-thinkpadt14gen4.remote.csb>
- <20261216162251.VA_7a2W6@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl6h8Wc6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7701F01562;
+	Wed, 16 Dec 2026 18:03:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444212;
+	bh=r3zJAa7XyqIt5ThvaMyC7XNzxGB1zxddiKAj5il1Vlo=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=Jl6h8Wc6MtxZP/j7zCo49Z26RvHG5j20TRb+u4GSlBYzSnzUktEO2/JMD6rgbeP1q
+	 NJlRNjxxm/aI+6b9TwFWDqXQWsTclWljiRaZpIy3TCZg4V0Ic7QqRwIty8hQdqGv5e
+	 TK+2no2Pth1fvyMyYxZDYpRX4fk7f63C8QX8PSaVlqmVYhGRxlS64+D0RIWHPEOcep
+	 /6txDQm0LKLGGntoKbV8hoCHXiqeRBrQCr5zgEykWHawReq6twkyKUPiXWv1rBH0tc
+	 tBq5eKIXanJN7M35anzuj+cTCFFEi+U24oHD+x+NCQ4ALEnLcL2Eup9W73N3CGx8Jx
+	 XWgBgBy2uM6Vg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 5AB29CE0B4D; Wed, 16 Dec 2026 10:03:32 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:03:32 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Fengnan Chang <changfengnan@bytedance.com>
+Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
+	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
+	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
+ RCU-only fast path to bio_associate_blkg()
+Message-ID: <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <cover.1796614246.git.changfengnan@bytedance.com>
+ <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
+ <20261208092216.GC1809@lst.de>
+ <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+ <20261211032049.455048-1-changfengnan@bytedance.com>
+ <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+ <20261215090414.1567292-1-changfengnan@bytedance.com>
+ <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
+ <20261216072454.2659889-1-changfengnan@bytedance.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -132,75 +72,114 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216162251.VA_7a2W6@linutronix.de>
+In-Reply-To: <20261216072454.2659889-1-changfengnan@bytedance.com>
 
-On 16/12/26 17:22, Sebastian Andrzej Siewior wrote:
-> On 2026-12-16 10:55:28 [+0100], Juri Lelli wrote:
-> > Hello,
-> Hi,
+On Wed, Dec 16, 2026 at 07:24:54AM +0000, Fengnan Chang wrote:
+> Hi Paul,
 > 
-> > What I think everybody already agrees on:
-> > 
-> >  - unprivileged FIFO/RR in cgroups is dropped;
+> On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
+> > On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
+> > > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
+> > > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
+> > > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
+> > > for PREEMPT_RT) looks like a low-risk, small change with a direct win
+> > > for server deployments that are fine with non-preemptible RCU.
+> >
+> > Fair enough, and please see below for an alleged (untested) patch.
+> > As you say, the actual patch is straightforward, but it does increase
+> > RCU's Kconfig space and is also provides another way for users to mess
+> > up their kernel builds.
+> >
+> > But if this change helps real users running real workloads, and the
+> > inlining we discuss below (which does not increase RCU's Kconfig space)
+> > does not suffice, we definitely need to look into this.
 > 
-> What is "unprivileged FIFO/RR"?
-
-Patch 24 of v7 ("sched/syscalls: Allow unpriviledged tasks to set RT
-priority inside cgroups."). It let a task without CAP_SYS_NICE or
-RLIMIT_RTPRIO switch to FIFO/RR if its cgroup has an HCBS budget, on
-the grounds that the budget already bounds what it can take. Tejun
-asked to drop it: cgroup configs limit how much of a resource a group
-gets, but they don't change what a task is allowed to do, which stays
-with RLIMIT_RTPRIO and CAP_SYS_NICE. Luca and Yuri agreed.
-
-> >   # cat /sys/kernel/sched/fair_server
-> >   0-3,8-127 runtime=50000 period=1000000
-> >   4-7 runtime=0 period=1000000
-> > 
-> > where a write without CPUs ("runtime=50000 period=1000000") can only
-> > mean the same value on every CPU: there is no cpuset to divide over.
-> > That seems to me one more argument for per-CPU entries being the
-> > primary form, with a global write as shorthand for all CPUs.
+> Agreed -- improving the default PREEMPT_RCU fast path via inlining
+> avoids adding another Kconfig combination, so it makes sense to look
+> at that first.
 > 
-> Is this read-only summary of what is configured? It looks hard to parse…
+> One small note on the Kconfig diff below in case it is needed later:
+> since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
+> PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
+> PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
+> "if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
+> PREEMPT_RCU).
 
-It's read-write. It is the nested-keyed format cgroup2 uses for
-io.max: one line per key, and the key here is a cpulist. Reads merge
-the CPUs that share a config, so a 1k CPU machine with the same value
-everywhere shows a single line. Writes take a cpulist and the keys to
-change:
+Good catch, thank you!
 
-  # echo "4-7 runtime=0" > /sys/kernel/sched/fair_server
+In addition, PREEMPT_LAZY needs special handling, so please see the
+updated patch below.  I am getting a bit concerned about the amount of
+hair on this simple change.  ;-)
 
-and a write with no cpulist applies to all CPUs.
-
-To get the value of a CPU you have to find the line whose cpulist holds
-it, which is more work than reading cpuN/runtime, indeed. The upside is
-that it's one file instead of two per CPU, and the same format as
-cpu.rt.max. But this is exactly the kind of thing that should be decided
-together, so it's useful to have it raised now. I am not sure myself :).
-
-> > Peter, when you say "granular (read per-cpu) or global things", what
-> > does a global write mean for you: the same value on every CPU, or the
-> > runtime/nr_cpus over the cpuset's effective CPUs you suggested
-> > earlier? The latter only makes sense if the bandwidth follows cpuset,
-> > so it ties back to question 2.
-> > 
-> > Once these two are settled, I think Yuri and Luca have everything they
-> > need for v8.
+> > > On storage servers with multiple NVMe drives using blk-mq per-CPU queues
+> > > and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
+> > > relatively low, so a few percent of per-core CPU overhead may still
+> > > matter under multi-core load.  If helpful, I can also try to get
+> > > multi-core CPU-bound SMP numbers using multiple drives or null_blk.
+> >
+> > Here also, the big question is "will this matter to a real workload
+> > that people actually run?"  Which means that we do need measurements
+> > from real workloads.
+> >
+> > So, do people do single-core runs of these NVMe SSD workloads in real
+> > life?  If not, then we need measurements from a real-world setup.
 > 
-> Let me then hold off the sysfs bits until this settled.
-> But we still want RT_GROUP_SCHED broken/ gone and this HCBS as new
-> thing, right?
+> Yes, we do run that pattern in production: a common setup in our
+> storage servers is one dedicated I/O thread per NVMe drive, pinned to
+> a single CPU core.  So the per-core I/O hot path overhead directly
+> translates to per-drive IOPS / CPU efficiency in real deployments,
+> even though the overall server is an SMP system with multiple drives.
 
-That would be my understanding, yes. Luca and Yuri are fine with a new
-name for HCBS. Since the series already removes the old implementation,
-v8 could introduce its own Kconfig symbol and delete RT_GROUP_SCHED at
-the same time, instead of reusing it. But I would like Peter and others
-to keep me honest.
+OK, so this is real.  I was afraid of that.  ;-)
 
-Thanks,
-Juri
+> > Assuming we get (or already have) hard data justifying this change from
+> > real-world workloads, would you like to implement this?  Or would you
+> > prefer that I do so?
+> 
+> I'm not familiar enough with RCU internals and I have other work on my
+> plate at the moment, so I would prefer that you implement it.  If you
+> put together a patch (or prototype) for inlining __rcu_read_lock() and
+> __rcu_read_unlock(), I'd be happy to test it on our NVMe storage
+> workloads and report back the end-to-end numbers.  If needed, I can
+> also run tests closer to real-world storage workloads rather than just
+> raw t/io_uring.
+
+I will put something together, and I thank you very much in advance
+for the testing.  I am thinking of using __no_caller_saved_registers
+for any called functions in order to reduce code size due to inlining.
+Or do the barrier() calls make that pointless?
+
+							Thanx, Paul
+
+------------------------------------------------------------------------
+
+diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
+index b413ac69f3125..79cdf53060f58 100644
+--- a/kernel/rcu/Kconfig
++++ b/kernel/rcu/Kconfig
+@@ -17,8 +17,8 @@ config TREE_RCU
+ 	  smaller systems.
+ 
+ config PREEMPT_RCU
+-	bool
+-	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)
++	bool "Force preemptible RCU" if RCU_EXPERT && !PREEMPT_RT && !PREEMPT_LAZY
++	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC) && !PREEMPT_LAZY
+ 	select TREE_RCU
+ 	help
+ 	  This option selects the RCU implementation that is
+@@ -27,7 +27,11 @@ config PREEMPT_RCU
+ 	  is also required.  It also scales down nicely to
+ 	  smaller systems.
+ 
+-	  Select this option if you are unsure.
++	  Manual control of this Kconfig option allows users to build
++	  kernels with PREEMPT_DYNAMIC, but also with the lower-cost
++	  (but higher-latency) RCU readers from !PREEMPT_RCU.
++
++	  Take the default if you are unsure.
+ 
+ config TINY_RCU
+ 	bool
