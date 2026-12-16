@@ -1,51 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405918;
-	b=CeWBUQNWiswCmE5TcG+PK7ryg6KRbfaxWL3SSNmvpTT/DSb1h8GqrFhKE0kbk1+OOav8
-	 pO9mATBG5BQnDB8h/MKmGRRo0sk+Jikz8lPsvomN5u7HT7xgtE2gEo1AaGdfMlBTVyIXe
-	 rbns+UpqXAKfKQwXd9xnPRmh163udYBOdj/E/E3A0Y2t1PjiT4ouWvgsNHmIs1liuBqf+
-	 fOA4we9a4VLsh6P5CB/LkcCai65Xn7WvDrF/JI3c0TG1Q5LHMp7Ci0vZU9PiISUvtikUU
-	 WddyDclwq5GTLR4iCrsV80poNZyeQjJ1o2n0k2tg0Lgpy4tV+WPoh+FAsl4whlBaFVg==
+	t=1797407811;
+	b=lmTjkP0XxKmPDaAm2mbAO5DncJhjl0E+OaFbAWCB3It3dg8nAluwnMphIgMzzWGUunMa
+	 43+HiO002dUEkQ/5Z8i2WLe2Zl9Q9EC2kTTzqfUtfG14SxGguo+dJeYUM2k1i0ofnPS7j
+	 HUF8FzQduD9dR+IardaElsHLv4MEoCXhZ8iTVPSDPd0C2BEdSHZA/FKKVCXPLpUaTxqzc
+	 VItOjrf0J91nrfPY24zMuA3pCrCkqzt5dqOhN1FWoLJCwclegHStR8jPlR3RpN1Gvs+ki
+	 bwgFNgxJ7sszxQ/PRPNNbuPXQ1P6o6FAnDP4Z201XdKIwOyV+7g1KsJwBFLn27AuAUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405918;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:References:
-	 Subject:Mime-Version:Content-Type:To:From:X-Lms-Return-Path:Cc:
-	 X-Mailer:In-Reply-To:X-Original-From:Date:Message-Id;
-	bh=Njt+Ibq7GpJaejMsXUkRhhs0esJD5CAV4WHlzB86qZA=;
-	b=iUH/iWJAphSupK6gsHn5xZ8O9BEUmdTVfibMsti0SicV9JUfgcb5M5vkSKdrYmAMXqKJ
-	 5i4db/sFMmRipKe6TSGLGfdHJD2F6nsmXvdQK2kTC6X9pd5rVb4sjBbyvkjQf9Di1QM51
-	 hLgQtk+rFAkNAdpBy3cA0qIqpaXm8ItOQ6pE75mkz6IZ1bN2u3hZmAjodHXgLg3+Dr6Is
-	 HfdEHUY8xZkwfsD3icz4QMTCRNSOSG3G/w7pAto9EwG7y1Ph8q5VihYgvC3lMJw6lAVEN
-	 caOP1BKfXqVfWjk0iA4gOsOj4rElSbdOA1ctgknpJxX7KyQ9Om+Bhhd31VpKZPh1vqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407811;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=kGIwNx+6aedQ8j6nR68gg4tItZZFgqvLEMNpKEv++FQ=;
+	b=XWCL/YXnxl4wL2KU/mocaOevl8uOX8XU7fpeGpP5VhlYHN24eHvYaxCwAJWncA++S3Te
+	 0EEbhQa8HM7GUmtD3J8RcjYxXg6nL+13X50/sNqPm/nyP4+XjKlDTHuqj/Gir7q/lndUS
+	 lxsXVvjY3lv+8cuNPINy0z5jPFrWoo3ALF+Tl4InnVJyEt/nsXMVF2hKduByL3Ol9uG1E
+	 7pqGhNXGt9C4ux1k3eVIp8838AkgM3FZ4tVXeasO4aHLjas3TenhUa6e0CpVgSCGuVolc
+	 /KQ+jTFqBUuwhUDUuRA1Co3xWiZllY/sK/aYAHMwJATDYhbd8yIrcOr6zxpZcgUEd2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OzkzPlj6;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HJLNjl5e;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B034606A321
-	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 07:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B034606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B82C606A327;
+	Wed, 16 Dec 2026 07:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B82C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OzkzPlj6
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HJLNjl5e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797405913; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Njt+Ibq7GpJaejMsXUkRhhs0esJD5CAV4WHlzB86qZA=;
- b=OzkzPlj6k4q92PKjhkyQSXwtv2VTBImL3wT7AHeHccaVra0CVwxttAxeYIWkF9RPvY+LOg
- 7NvnllkoHD7nlVaPx34TbJWeR+WEblsf9oI8l+cd80H0yj9aPUk0gwNnaYSPuo6V1N1ZXZ
- HzJhEPa/bEpkFq5AoPF3p/1JEGSmQwxMJOvvcXE1Ck69oB6vWIXpCKD37DfQ3oBKmhD71C
- n0nI7D2cocPQZ6JoNGGXTvgsO+K7jZJtjyhdEwzJtd9/iSge7L+kN7/8fN+KMVrYr349Wr
- VptR05CzOblrmM0uRPio9eDG4lpRsCmaf4OvkBNqIOYvVeRCrLOWxpYi55RkRA==
-Content-Transfer-Encoding: 7bit
-References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop> <20261215090414.1567292-1-changfengnan@bytedance.com> <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=kGIwNx+6aedQ8j6nR68gg4tItZZFgqvLEMNpKEv++FQ=; b=HJLNjl5e7XwfVf5hjBx4I4a3jp
+	P/W2mScBDcKED3+J097CSos2kWiKfKEPtdTxWwvUMboAFTlDJRKHeFgExDB1vd/dwbRLNcnmFeDLi
+	+AT/16wi8ZsOk6sYV1Kc7MPajt+seyfjmGlGRfrDnVcrR9iP7CtbRE5EkHu31QiHQTNJi1PzKFLv2
+	IRTBM0HnHetGJB2ALtVOdIN6XY8EHVtYWlPREhVnDZyVGmnE33qKMpc9pzx7IbAEArQ96m9Jv2eRs
+	1iVvaq8sgJ7RYr4siWL0LYFZr9eJymhJ1LpQmGDKHdCYY9y+3zxeRsVKdwCXrpNKHq39oGCoujc6Z
+	DYvTYw+A==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdjsK-00000006IK0-0lgl;
+	Wed, 16 Dec 2026 07:56:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id ED951300462; Wed, 16 Dec 2026 08:56:33 +0100 (CET)
+Date: Wed, 16 Dec 2026 08:56:33 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Juri Lelli <juri.lelli@redhat.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Andrea Righi <arighi@nvidia.com>
+Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <20261216075633.GE2160990@noisy.programming.kicks-ass.net>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215135710.no0iC4m5@linutronix.de>
+ <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+ <20261215141556.TA42_0KW@linutronix.de>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,82 +98,46 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-To: "Paul E. McKenney" <paulmck@kernel.org>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b223cd7+af5957+vger.kernel.org+changfengnan@bytedance.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-Date: Wed, 16 Dec 2026 07:24:54 +0000
-Message-Id: <20261216072454.2659889-1-changfengnan@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215141556.TA42_0KW@linutronix.de>
 
-Hi Paul,
+On Tue, Dec 15, 2026 at 03:15:56PM +0100, Sebastian Andrzej Siewior wrote:
+> On 2026-12-15 15:04:21 [+0100], Peter Zijlstra wrote:
+> > On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
+> > 
+> > > > 
+> > > > I am all for it if the interface suits everyone. Not sure if we want to
+> > > > move both interfaces at once or one after the other. But they look
+> > > > reasonable enough to pick them for the v8.
+> > > 
+> > > Not sure either. Would be nice to hear what Peter and others think about
+> > > it.
+> > 
+> > I wanted to sit on the debugfs interface until we get that whole
+> > rt-on-deadline-server thing sorted. By then we'll hopefully have a
+> > better idea of what our interface requirements actually are.
+> 
+> What do you mean by that? Don't we have this already as the fair-server
+> or do I miss something?
 
-On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
-> On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
-> > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-> > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-> > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-> > for PREEMPT_RT) looks like a low-risk, small change with a direct win
-> > for server deployments that are fine with non-preemptible RCU.
->
-> Fair enough, and please see below for an alleged (untested) patch.
-> As you say, the actual patch is straightforward, but it does increase
-> RCU's Kconfig space and is also provides another way for users to mess
-> up their kernel builds.
->
-> But if this change helps real users running real workloads, and the
-> inlining we discuss below (which does not increase RCU's Kconfig space)
-> does not suffice, we definitely need to look into this.
+That all lives in /debugfs and is per cpu. This is one global control
+and then we get cgroup controls that are looking to be a single file
+where you can write granular (read per-cpu) or global things into.
+Something we can probably use for the fair/ext servers too.
 
-Agreed -- improving the default PREEMPT_RCU fast path via inlining
-avoids adding another Kconfig combination, so it makes sense to look
-at that first.
+It would be nice; if we're going to break things (like moving procfs to
+sysfs will be) to make sure they're all aligned.
 
-One small note on the Kconfig diff below in case it is needed later:
-since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
-PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
-PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
-"if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
-PREEMPT_RCU).
+Also, at this point I'm not sure what remains of the global setting
+beyond perhaps disabling bandwidth control entirely -- ideally we'd get
+rid of that option and limit it to inside a server.
 
-> > On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-> > and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-> > relatively low, so a few percent of per-core CPU overhead may still
-> > matter under multi-core load.  If helpful, I can also try to get
-> > multi-core CPU-bound SMP numbers using multiple drives or null_blk.
->
-> Here also, the big question is "will this matter to a real workload
-> that people actually run?"  Which means that we do need measurements
-> from real workloads.
->
-> So, do people do single-core runs of these NVMe SSD workloads in real
-> life?  If not, then we need measurements from a real-world setup.
+This then completely removes the need for this global knob.
 
-Yes, we do run that pattern in production: a common setup in our
-storage servers is one dedicated I/O thread per NVMe drive, pinned to
-a single CPU core.  So the per-core I/O hot path overhead directly
-translates to per-drive IOPS / CPU efficiency in real deployments,
-even though the overall server is an SMP system with multiple drives.
+Anyway, once we have all the pieces in place, we should look at what the
+full interface actually should look like.
 
-> Assuming we get (or already have) hard data justifying this change from
-> real-world workloads, would you like to implement this?  Or would you
-> prefer that I do so?
-
-I'm not familiar enough with RCU internals and I have other work on my
-plate at the moment, so I would prefer that you implement it.  If you
-put together a patch (or prototype) for inlining __rcu_read_lock() and
-__rcu_read_unlock(), I'd be happy to test it on our NVMe storage
-workloads and report back the end-to-end numbers.  If needed, I can
-also run tests closer to real-world storage workloads rather than just
-raw t/io_uring.
-
-Thanks,
-Fengnan
+Have all the various server controls take the same format; remove
+redundant settings, etc.
