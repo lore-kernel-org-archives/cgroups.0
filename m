@@ -1,124 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434083;
-	b=qZhRM5K4/X2WBifaCJitOT/J0pg+cSHrntLA4z6EgoPDKFEljtXCk4yZ/zwsfvCmn0MZ
-	 PEpsREhXbieA7yV5ncidK29ivgRSDzbUHA+PNRUL0j+CkdWOLLla9jyzBZzyDHzHjDL1t
-	 cEDeq8oHWl1ts5bD95qLzrwLbGVeegLPdP76Wk9SEF9v9xzqDKSZfbrC4bqMjrNL+/cOI
-	 oReqdaZRELFmSt573BJBd3xx3s3EuUIZy2Y9RiD4Wu4t1TodBdMg2iyFEs8gUGJLOOUpD
-	 4ZdejYHwexzUSSrgEzD3fYNfKJR8GGgl7dG0eXQOHvIWrIunPQAL4mFKpq1SEteQv5w==
+	t=1797434145;
+	b=LVI/TxZpoIX66q5LNcAgZjIkag/D6IwRC3u5PJhg1MJPXcbJjzuFy93Ql1zVlKFs/j3O
+	 9VnXHMB77HfsCenDNekTCpMSKp41qRznjHK5SxsV01LL278KlJukeJS69HdMoWTKcpGPZ
+	 lAgZnQos67BP9++HiqDJyNjTfm/DTUjwvb6LaHWvEeI8HS8bnALR731fTX+NGEveW+MnT
+	 WASmLWBvzRxSTmtxGc6/GqRSec0zJAewns9MKmvJMEEZx41d7u1zlILjsOwfy4omqQWVU
+	 nmj6BrVrkNyTyzJOPgr3vDviK+bIc5vndXgc0h2z6V3D1wLggy9XJ3eZi8IFDmxZMlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434083;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
-	b=ckmeXqLAQitlJjiNz/i5fRfAPaFKgJwZycxEDGtbrgqUIrjMOhnfNFUE1Afr23Pf0X2M
-	 1J5gs1q/6XLtCKzsprY7bRLKFKGoWk9wARun5kUhNkVlDnXM1RJI5dSOr1TFKiw+zLzW4
-	 N2oOdJR2QUTCkhjFDVj5L5AZBH1Np2RoikRZFSVLj0D4mzAARx55tquxAceN6f9Pu9BT+
-	 y29ERtMy/FWY8Sn7B8nZJmuOqT3D1y0kz0pXkNjM97dm5R2K+8Dnt13mNv++LkHpufPqR
-	 F/hJUQw3N6sTDZqYWogWcbBoJbptHv4LvOPL5cr6F4A9WvFRAAQzz2YKyDKJQmCpVeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434145;
+	h=DMARC-Filter:DKIM-Signature:X-Mailer:From:Subject:Message-Id:
+	 Content-Transfer-Encoding:Content-Type:Cc:Mime-Version:
+	 X-Original-From:To:Date:X-Lms-Return-Path;
+	bh=LQ38LtwVJkSnJPG8qv6N/SjYL8VzNOTzYW1jCrLhK68=;
+	b=3LI6RKjMf/d7vWdVBBihJwKjMz/tSJP1w+iq66KZq/AGQlBgxghGN9k3BX+QzA4B8fhL
+	 hqY18FOztqw01FIYDRXRjzlxXI7OMf63J3P5njonIznqt7hCySU4RTm/5oLJeYOMeSOyX
+	 0HGyBNQqC4+9PM7WjJFZjeDurY1mjSOgsridyiq8B/x2O2leET4upYxgRYGDdM1IYarqH
+	 6V7QPkBH1lBewJJIbpNlDSmU8Wjqrmfi4xDUUMET9rJ6esUUezbSFyOb/xaFaTxi5WBsM
+	 fk074xqXJi/IQaCI/pU7LiFHoYEacXC5PQLr4QdaLmkopnx93ATdLzUUHCQIR6BN18Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bU0znrsM;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F1D0ydcR;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=E7KoTyfp;
+	arc=none smtp.remote-ip=209.127.231.115
+Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CB5606A320
-	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 15:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CB5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C58C606A31D
+	for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 15:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C58C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bU0znrsM;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F1D0ydcR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797434081;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
-	b=bU0znrsMQDUy+TSIYPy4yFOb2vJW0icTKzKWBW/00Aq/L8d6El4fYQMmV80a7kqIqNG0mV
-	9dzJbJwWyD3MIHX2Sja37GBPTJJv66UsxR3+mgxzye5/WP35/dclTcIAui8eZGYveRoSC+
-	SHe9gXhAqojBL5bibHpAMC2CEWYgsVc=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-550-nyDBMmVlNhqxOgt19BKnNA-1; Wed, 16 Dec 2026 15:14:39 +0000
-X-MC-Unique: nyDBMmVlNhqxOgt19BKnNA-1
-X-Mimecast-MFC-AGG-ID: nyDBMmVlNhqxOgt19BKnNA_1797434078
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4e8c2910d1cso1350485f8f.2
-        for <cgroups@vger.kernel.org>; Wed, 16 Dec 2026 07:14:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797434078; x=1798038878; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
-        b=F1D0ydcRwmy+5Xg0r1pOPR9RhUbNlnieC3542PcACEkC/AzW4ROfPk7GTvM57wR7w+
-         30rkKaf38sycvEyIta7XFLEIQmq9PdcosnLcAOPvAXYFlomqGdEwz6TG/hyvyjTIVYJ8
-         u2Av5doIC89/+2SlZjdGe1AetEOR3ys1sLMY1WBqBzPhYOb5Jim2SS7LwUUDp1hJrAis
-         iST7+j2grVAfsD8UYmqj+UhYp0A3UW7auZTIfm0kbK0ooyDOH/F4vpJ9nHjubBhMGE5i
-         eBEDEbwJHoPIYpYOz+snf0JFsREuIoIRqWYgn3YDDU6C05pUtuWX70oQq1a+qNe1K8Xz
-         WKxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434078; x=1798038878;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
-        b=JsDqOiwg/mpylcf+SFpbOo+9gulnakilKzI+8/NQDPoCbvg6GIvaOmrMD27Y6TvwKW
-         o7aHm6kSTIMZCqcIeS7KTGHn6lboIzy6mnuiPp7ISJJSKH6Dtt4aBDB+Ya84G2FIa35R
-         HkUIytw2seNwZknwmBYxtg5yzqMzkmQHCw6HTtcQ9/YolKKFUzd03b9TbOItLEkTT0J0
-         ll+P+w6OGaSgTre4OjmmcvzaxjXB3CMIHo0lQvvm6gF2WnDwOPHjK9n3bdIv6haE+f4n
-         5m/AH16lsFe8AJntYZhAAoa5b4kFfdzVIMy8XaOSMcv2g1i/uclQe8VFTlZXdkCgTBFn
-         GjZg==
-X-Forwarded-Encrypted: i=1; AL+hErE6HiLuDF/LtCyLSOZGkUbRBoXeY1D0wb/vRH1cmlcKEo+j73Hly2AcAnz5pWOW18BxvYtZYDNM@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpFwBiE1K797v6abUhjM41tvGv2ExvVOcfRoqohBjNLrJ7v2xj
-	yHHhDFq7AnZnIchrROzYVfOh2WSrg5+wl5ENgh/Zp7ZN5flRPftX8/ajHraDsDUO5mmOgnIqJe5
-	OTPr6Ez0v++o69tYeOT66Jf3cAXh9/w7WOhbFJ71q49/Lf56dmnxC5M7se2c=
-X-Gm-Gg: AZFdTZcn+FMh+s9fb/pUripgIaB69rWkoMmh7WYcHm456W4dnXh0QSYS/FwgnEQKgtL
-	+6PRCsjeHr1hzGk1Oz0PLUs0UCcVxHMnDVyRoQf2BBQfuATaDb4zI4FJ2brgGDZm719cVpFTclj
-	yqkhiofqGXkrAPWIPi5226wTYwSZirdtDA9/N8X0CDE/4cZU4T5OTw231aDr+ei1guC0srI1w36
-	E1K9a+HRQD/oyyajC3mtsCMQSEUonq7VsPvKIv7FJkwyHPGFfqCPyWcmTZJwoF10W+xcN0ocjmP
-	Yxiz1Ongu+h7Ouu77OsuqnTCV4fAsquKb2HSmysWGdaNHMLGCWu1DQepjGo/zUUlfN2eaSumwxt
-	+Imm4zysPXlJEF06LysGWGY6uUg3DBAwvpGDK4vdz97zbtsq005Z5CNKB3y5n/x7kC7WH8DrJql
-	1B+l4KlpFUYl8s/Q==
-X-Received: by 2002:a05:6000:2911:b0:4aa:323a:d7b7 with SMTP id ffacd0b85a97d-4ea7f19e6fdmr5073114f8f.23.1797434078208;
-        Wed, 16 Dec 2026 07:14:38 -0800 (PST)
-X-Received: by 2002:a05:6000:2911:b0:4aa:323a:d7b7 with SMTP id ffacd0b85a97d-4ea7f19e6fdmr5073047f8f.23.1797434077817;
-        Wed, 16 Dec 2026 07:14:37 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm6421118f8f.40.2026.12.16.07.14.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:14:37 -0800 (PST)
-Date: Wed, 16 Dec 2026 16:14:34 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 00/58] sched/deadline: bandwidth accounting fixes and
- selftests
-Message-ID: <ayKq2iHgQ2WNoImr@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=E7KoTyfp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797434139; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=LQ38LtwVJkSnJPG8qv6N/SjYL8VzNOTzYW1jCrLhK68=;
+ b=E7KoTyfpOPOgrBWeC5evhliTJ/DVV7yU/p6gIKziAjXHggCLH+ksXWNKhdEn8GSyMU8UXt
+ ppvsuGr0UWRk4lu4I7esiGOFEmnVr1XdRbc0a62DK0FIdYRvsBf4VYZAJcOGOnrH2s/5aa
+ TRFPKcOKn3ieapzbzwI4xLEPAHSzvaFRgwgtKBIu65taKyElrMQicnbdDf02nI1Hws154G
+ nnk6Vvn6F8x0HdpWa3KzrLzfovxrLgthuhs/ycPgyjCROjqItJFhct7OahfcD5Si1x3Z/l
+ wtYOgSePZy/p0Qb71m4qbbx14TUdxrx262t3vQRemjUBVx9hAjDeAmgFAjVn/w==
+X-Mailer: git-send-email 2.20.1
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+Subject: [RFC PATCH 0/6] cgroup/rstat: Scale concurrent cpu.stat reads with per-CPU locks
+Message-Id: <cover.1797406441.git.zhouchuyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
+	<ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>, 
+	<eddyz87@gmail.com>, <memxor@gmail.com>, <cgroups@vger.kernel.org>, 
+	<bpf@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -127,46 +61,165 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+Mime-Version: 1.0
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+Date: Wed, 16 Dec 2026 23:15:09 +0800
+X-Lms-Return-Path: <lba+26b22ab19+0103f9+vger.kernel.org+zhouchuyi@bytedance.com>
 
-Hello,
+This series allows concurrent cpu.stat readers to flush base rstat
+updates for different CPUs in parallel.
 
-Thanks a lot again for all this work!
+On hosts running hundreds of containers, several monitoring agents
+may collect CPU usage independently [1]. A single agent may also
+divide the work among several readers to finish each scan sooner.
 
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
-> This is v16. It fixes bugs of SCHED_DEADLINE in 42 patches.
+Consider an agent that scans 1024 cgroups once a second. It wakes
+16 readers together, each responsible for a different set of 64
+cpu.stat files. Each file is read only once per second, but up to
+16 reads can be in progress at the same time.
 
-...
+Each read of a non-root cpu.stat takes and drops rstat_base_lock for
+every possible CPU, including CPUs on which no task in the subtree
+has ever run. Only after taking the lock does the reader check for
+pending updates to the target subtree on that CPU.
 
-The first set of these fixes [1] went in by splitting it out of the
-bigger series, and it is now in tip sched/core. I'd like to try the same
-again: take out a part that is ready, or close, and get it merged
-sooner, 1-10 plus 42 and 43 (the Xmas edition :). They are all fixes,
-apply on tip sched/core as they are, and add about 330 lines.
+On a system with 240 possible CPUs, the flushes alone take the same
+lock 245,760 times per scan. Readers of cgroups with disjoint cpusets
+can contend on this lock even when flushing different CPUs. Adding
+readers can therefore make the scan take longer.
+Under heavy contention, readers can spend much of their time spinning
+on rstat_base_lock, driving up system CPU usage.
 
-From the reviews so far, for v17 of that part:
-- 01: the walk change I proposed, pending Peter's view on how far we
-  want to go with rtmutex changes before proxy execution.
-- 03: lift the throttle instead of the refill, and the
-  hrtimer_is_queued() check as a patch of its own.
-- 09: the new version, which I'll look at again.
-- 11: drop it here, it goes with your sysrq-n series.
+Per-CPU base rstat locks
+------------------------
 
-It also needs its tests. Could you carve out of 29 and 49 a small test
-patch with only the cases these fixes make pass? In my runs these fail
-on tip and pass with the fixes: params_return_full,
-return_running_new_params, wake_constrained_new_params,
-server_write_vs_rebuild and the five reenter_*_in_gap cases.
+Each CPU already has its own tree of updated cgroups. The first two
+patches make the flush list and the propagation of CPU time per-CPU.
+The next two split the lock and stagger the scans.
 
-The rest (12 onwards) has the design questions we are still discussing,
-and can follow as its own series.
+  1. The same cgroup can appear on several CPUs' flush lists. Building
+     one list could overwrite css->rstat_flush_next while another
+     reader is following it. Give each CPU its own link for base
+     statistics at a cost of one pointer per possible CPU per cgroup.
 
-Peter, Ingo: would that first part work for you?
+  2. Flushing siblings on different CPUs can update the same parent
+     counter. Drop the shared cgrp->bstat and keep the existing
+     per-CPU subtree_bstat counters. Sum the target cgroup's counters
+     during the scan. Even a CPU with no pending updates can have
+     contributed CPU time before a task migrated or the CPU went
+     offline.
 
-Thanks,
-Juri
+     Two readers of the same cgroup could then pass their samples to
+     cputime_adjust() out of order. Hold the target's cpu_stat_mutex
+     across sampling and adjustment. Propagation does not require
+     taking the ancestors' mutexes.
 
-1 - https://lore.kernel.org/all/cover.1795115075.git.mathieu.desnoyers@efficios.com/
+  3. Use a separate base lock for each possible CPU. The CPU whose
+     backlog is being drained determines which lock to take. Hold it
+     while walking the update tree, building and processing the flush
+     list and sampling the subtree total. Controllers retain their
+     subsystem locks.
+
+  4. Readers starting together can still queue on the same sequence of
+     locks. Start the cpu.stat scan at the reader's current CPU and
+     wrap around to visit every possible CPU once.
+
+For example, A and B are children of a non-root cgroup P. A reader of
+P/cpu.stat takes one base lock at a time. Each child propagates only
+its delta to P on the same CPU. The reader adds P's cumulative totals
+to its local sum.
+
+        CPU 0 lock                       CPU 1 lock
+     A[0]        B[0]                 A[1]        B[1]
+       \          /                     \          /
+        v        v                       v        v
+     P[0].subtree_bstat               P[1].subtree_bstat
+              |                                |
+              +----------> local sum <---------+
+                               |
+                               v
+                        cputime_adjust()
+
+Results with patches 1-4
+------------------------
+
+I tested on a two-socket system with 240 logical CPUs and 1024 leaf
+cgroups. Each cgroup had a quota of two CPUs and could run on four
+randomly chosen CPUs. Each of its two threads used about 500 us of
+CPU time every 20 ms. No BPF program was attached to bpf_rstat_flush().
+
+In the split case, readers divided the files evenly among themselves.
+In the full scan case, each reader scanned all 1024 files in the same
+order using its own file descriptors. The table shows aggregate reads
+per second, taking the median of three 3-second runs.
+
+    Readers           Split                  Full scan
+                 Base    Patches 1-4       Base    Patches 1-4
+          1    32,334         29,508     32,334         29,508
+          2    14,864         33,730     15,239         33,841
+          4    10,108         65,388     10,261         65,968
+          8    10,575        127,580     10,839        129,062
+         16    11,055        255,734     11,340        258,773
+
+With 16 readers splitting the files, throughput rose to 23.1 times
+that of the base kernel. With one reader it fell by 8.7%. A single
+reader has to touch a separate lock cache line for each CPU and sum
+the per-CPU totals without benefiting from reduced contention.
+
+With collection scheduled once a second, the median time for 16
+readers to finish a round fell from 91.8 ms to 4.3 ms when splitting
+the files and from 1.49 s to 64.7 ms when each reader scanned them all.
+
+Serializing BPF callbacks
+-------------------------
+
+BPF programs can rely on the global lock for updates to shared
+counters. For example, the cgroup_hierarchical_stats BPF selftest
+uses parent_counter->pending += delta. Two callbacks running under
+different CPU locks could lose an update. Patch 3 therefore takes
+a global rstat_bpf_lock around each call to bpf_rstat_flush().
+
+Flushing a parent with many active descendants takes this lock once
+per updated cgroup per CPU. Readers flushing disjoint subtrees can
+contend on it even when the hook is empty.
+
+Checking for attached programs and skipping just the lock would let
+a program attach between the check and the call and run unlocked.
+The last two patches allow the caller to skip the call as well.
+
+  5. Allow a built-in hook to associate a static key with the lifetime
+     of its BPF trampoline. The key can be enabled before attachment
+     and remain enabled after detachment.
+
+  6. Skip both rstat_bpf_lock and bpf_rstat_flush() when the key is
+     disabled. Otherwise, always call the hook under the lock.
+
+Skipping the call also affects tracing. Neither a kprobe nor the
+function tracer creates a BPF trampoline for bpf_rstat_flush().
+Without a trampoline, the static key stays disabled, so the kprobe
+does not fire and the tracer records no calls to the hook.
+
+[1] https://lists.openwall.net/linux-kernel/2025/06/30/1116
+
+Chuyi Zhou (6):
+  cgroup/rstat: Store base flush list links per CPU
+  cgroup/rstat: Sum per-CPU subtree totals when reading cpu.stat
+  cgroup/rstat: Use per-CPU locks for base rstat flushes
+  cgroup/rstat: Stagger CPU scans for concurrent cpu.stat reads
+  bpf: Track trampoline lifetime with a static key for built-in hooks
+  cgroup/rstat: Skip the BPF flush hook when it has no trampoline
+
+ include/asm-generic/vmlinux.lds.h |   1 +
+ include/linux/bpf.h               |  29 +++++
+ include/linux/cgroup-defs.h       |  24 +++--
+ include/trace/events/cgroup.h     |   2 +-
+ kernel/bpf/trampoline.c           |  42 ++++++++
+ kernel/cgroup/cgroup.c            |   1 +
+ kernel/cgroup/rstat.c             | 171 ++++++++++++++++++++----------
+ 7 files changed, 201 insertions(+), 69 deletions(-)
+
+
+base-commit: bdf68bbd018fd8d9ca507a412ab0a20508eace9a
+-- 
+2.20.1
