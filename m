@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520310;
-	b=ddi02dINrP/1M3hi47INlC9mQj9iNdM8pZXdw4VmmJbraQVQZuiUm/14Pnq5sFcRvYgT
-	 BjxmXG/W7ybBSMzmEWECkLgafpbz/Nh0Vw1R1NDkW7m29dIYgKVDpVuJTSZYgLrPooGYm
-	 2SiPZWGjh6DjJAwhm5tcN7sCMd/coSYaU0+yPOLYqWT5Ls/ueSvO43ut0Bw52+Y+35Fh9
-	 dISXWpTGxiLOu6S8CR++V0hPxICK+hNrzZYBUPQNUbhsfE56Pos+Wavnv2kkMnHG6oVlw
-	 LUDo2aHtzEhsJOq3xVRXpkZJ+WFwvg4gq9s9uawTU1Acn5K8kli5W+F9EzHRkEyeMAQ==
+	t=1797522110;
+	b=OatSVeLMfWY2uWKPbEF/l7Rwl/bi6WrDB6P9m9VKrB/D3I3S0Slnyggd14ABGKWfOnV3
+	 8a5uOam+FJWwA3GiIZGmSW4z0Nr9sSiDY4HIfwyI3dxYoXZOdK17KNDbLqpjHuYDtW+3q
+	 ZnSm4ZIHKSifWmCh89xyPyVJbIB9W72fGcfvl0VrnekSAPy62hEymmvH7VDOPGz9Dijcs
+	 b21NOApLuqFWdF1am5SfKQ0A38ZYH4ldF0ZiZXkO6lKFocQHdka8odZOPQKpMi1dr7Neg
+	 NDIzhAv532Bq/dqL2jCBFVkdzpLHnbpLCmmTVSargMcnqXOuwEsb1ch7/y8q4iiffTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520310;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
-	b=v82wKwoPT27H5+MCPerCWh2/9Ec6F/h8s1mRpq0++s7IHn0yU8cEZWXomvwsb6pX/KZ3
-	 B0sH/5cgeezyjqHtDusLJfgZa6s2HDhs4onrQ/3DW9hpLEELn3uw0q1a1XTp1HpIr0FKC
-	 foj6ko596xFL8Zad2buYY3lHV5LlKYEZfIM1K1QYOHQe2/F2qI/qV9+i/nY8/N4WMVx4z
-	 BIIoU5bKGTWI0usgYwDt39UVeBm9g+AF1xk33+2Zx96YFI6RT8QlYqdJJjD1N4hU0hpS3
-	 BCkjI4i/J1A4bldXPLJzy5bwVmc3e9pd426jUPdkpHcfwCNvoW/LSvmGTx+hqACANAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522110;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZeF2Srndpy8MG5JqtkeGkwgcNhs838WfUN/P3VuTn9o=;
+	b=IeaJMb9I4BWj6Mk8P3gbGD9CP5EvQjc4js8WzE1PAqrxW8loAKdNca3WlR7NSDosgkj3
+	 taooXLPpp2IJvZxh57nGLLtcDjhnworoXv8JxduDJ9t77viisu/WgfSrsBO48e9RQX46q
+	 FzLXTED7PGU9O4qBnB0tzBiBNIazuYXbVePPAadfWhGZujQrouDXS/4ETZy0yYc82WmVT
+	 J8eR4EpSXU9sPesnEInZiA8LJR/X+MHFHNpsacbv2hw3S7+a1TDHs+W1YUW1+kvEeqSi9
+	 o3TAg4uydvSmyWEegAe6kyPtOypnwPVSOXjGXtbJUwcxKOHZwR3oqDXfekA1hbAm16A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="GB20/VZK";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="ed62nLN/";
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED65606A31D
-	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 15:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED65606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1464E606A32C;
+	Thu, 17 Dec 2026 15:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1464E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=GB20/VZK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 198F113000EF
-	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 10:11:49 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:11:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797520308;
-	 x=1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=
-	GB20/VZK74Gtjjk+13Ab5tGfTOYOqDQRQOcYXjYJE4Xr79Mz9wxe5OS6WgD1BTKb
-	UsRDEcbiRVI0y0I4D78zTNrl+ZfFIQe+3hZAVuGIn3is4tu+NcSnJgNjYqGFNnhz
-	DKMh53I9Ja2VACKxcRfQJ3mtRqda+QgK92E5GNOSeTZd3x4WZBTdPoSP2k0s/4ov
-	tSV7KnwflihfToo22XOuGe0u3d5sNiYmy8LR1wXi1xypFvlthsYP5Qwj70QWVeFI
-	7DTCGlAi+zEWm2i1GIuHsOMzJri554FDQ38LD8AmkXI/RYM+TiyRyBQc4yJHPWYe
-	Dhm67jzox4DbBC5szmV0ZQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797520308; x=
-	1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=O
-	BNjoN27/j4yAcVUZAHVYymH+mSHIetOjDXBiyLwGq60JghwZW2huGGVbvAu3Ydlp
-	XEVKpWKCvTxyqOSvquCP6uD64hfHmiISKhnjbMZvBvfHZyrWyxvOvhYTKizWaG/x
-	fLslZE/aza6uP6BqpTp0/FxcWOP+7k9kQVk0mqS34flIz+qK8k+2xIKNm6H31r53
-	e1PibHmWcSGt0xG0oLrSAeY0Tzy50kn57V/xW5rrdaTyCE7ph8B3mY1vXsErnAWS
-	JBGb3SDDgoxojcpFveOdPuwFJzwg3l3+fVFmUEeNiDbMpxmjIJxRu5KSAzmIgVMZ
-	XfNid1nKziVPq+3SdVRqA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797520308; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGNncm91cHNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:AqQSNfFWTM5m+o3X6aAc982O6yWqQlpPm5vZZhQoxxmO1fu
-	rC7RKlf3TNmVYtIBzECyKbb/jnLbdmxWPh5ZE4hbKgGPbrDaonRt+1uOuKC2Airx
-	cAOnKJYJzPZ80SDhDNEvTUCa7F8285cKbktQxPvDeS7IaUlU8JzjbtSOGoae0kOD
-	Qywy9YtLrB1DKAL0eK4ZtTZqVKapi1XKOImr7G7GJIN3zKuaubvEBEKTw2V+uiWr
-	kYSvR1OpK+FrVovRyGWQxxE0U+lzMbHMgvY/X0r2p8DV+wC2fnmqnzG7T9n/S4Cu
-	/xJckz6gfBqYR7wfYUVqEp13jCHPZq0WNPz6J7Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:oAuo9h+tHAlfWggLN47wxok4SQJfk3/grJmR5Jytnlw=:JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
-X-ME-Sender: <xms:s_sja7oX7l1gtIS6bz6l3lrBsinkwJbHqz7qN2H87mB-BClPKe1duA>
-    <xme:s_sjawcKuO4VIqEImIB0eWaZhYwJTWdFw1phflGYj08bMGArzpaTx8jIy5IdtLLW5
-    r9ZW2dBkYnXzcLTcAXNWpNgGnX_0vgTYFbYPbWa1U46gBUGlau54bGI>
-X-ME-Proxy-Cause: dmFkZTGbD5zQwo6xwHTTbxMQL0Lf6UejL+yOjtvy8HMtQXixQCIh+hyeDGM4fVZiwcS4eX
-    MUcDipaJ/twaf5WnejIYC04Am/gxrfD9R1sv0Vn+VBJH/iR0HNxMQzSPnk5vpP7jVfljRx
-    +pzEdB2JELCZT7OBJMniYk+ksFgDRTc3QCPJxPAjit1ILi5RIumisxxYmK9M/ID84TmJ4e
-    J7CPU7aWwvn4wabnR67G/W7SzDKpMiYbvRhN9aZalYnon734NVNWBPrBxMq74X4eP4ycTD
-    o4GFOChf/F+dBkXdwaA/Hhslv93V+ZaWBvLQ2pLUgqIvLL9KzDXDM1cdTymo3YRFfDcgRn
-    MZWkHXDzYRXjENpmqSnWF2msbc8Ulp3Sf8009eLVvo5qImmXTtVX0FJTiHE3ARSZedUq9+
-    aaD1Rcy1La6JVl7Iw01n9Cg6956XpUfrcIx0MJGMUjLqUGwrP2h5ER7I7fLulu6jsw3TDz
-    rlclIrm4/OSSE191wDJkuoViDwt8A/VUCKj3lh48NSMOrhUfxqVPmUOfbzSRUx38DvMNDP
-    9qTkEO+haQnmMY6yLJ3jauUdh/2nuaP1W+O7YfhNxACNmF1U8n83iDw+Sc7PR+FiYPX9a2
-    7sEcNcdUP5/BYZU31OCk1kprjGvgCzapaFusmZnWM538OjoD0mGMDUGv+atg
-X-ME-Proxy: <xmx:s_sja_-K657rtBiKBQeKb3XmHTHBPAXkazMc8zPITeo-QZBJeWH6Sg>
-    <xmx:s_sja1tmKAO84Mvk2_yHtrf-_LeMDUV1IFWNgZvgsSccGYmJNLsCWQ>
-    <xmx:s_sjazrlSxKkfCHp9hUYiNenyfjHXmB1dkO1sX2LzckdBwkkAVnlyg>
-    <xmx:s_sja5qzcnguc1fG5GQBlQbLZysgQYPr3pjQTdiBPaEob0hTFIz4Ug>
-    <xmx:tPsjayQdZO5DczNhTZXNcsKWaMp8iJ-buRTENgfisR8pQeckmcclK1Vb>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id C2458B6006E; Thu, 17 Dec 2026 10:11:47 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ed62nLN/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ZeF2Srndpy8MG5JqtkeGkwgcNhs838WfUN/P3VuTn9o=; b=ed62nLN/s1ONSivXrhPYOi/7iM
+	xENRkf0fhzdczKuEr4cN7Mvj+1xmZ/Mi7aQ/RCUZrpqVq1rk70KckJoSc5OE34eU7N9Rxoc7g66og
+	b958Z4zDOb38v/LRogj27a4g/FMzlBNQKCL1usLNyDI0QQTf9NdieobYgvnBwLXf4LZCW4U7eihb4
+	eNBvAMxVJKevyhGeGSw3OQPCznSrXukWPRrBz3Jq+XdGlfma17VjB3lsQs+xFjmPC3sHPPh4a5Nlz
+	dd3PXJGX5IvdtW+HefVxM4y6MGtI9oGWGWz2wi6RicxLfOoVV6tOE0jharJy0ivgURcQqr6sYjKTq
+	BRYEBo7A==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeDbp-00000006edn-25eE;
+	Thu, 17 Dec 2026 15:41:33 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 87C4E300454; Thu, 17 Dec 2026 16:41:29 +0100 (CET)
+Date: Thu, 17 Dec 2026 16:41:29 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, mingo@redhat.com,
+	vincent.guittot@linaro.org, tglx@kernel.org,
+	anna-maria@linutronix.de, frederic@kernel.org, will@kernel.org,
+	boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+	kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
+	longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+	bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 00/58] sched/deadline: bandwidth accounting fixes and
+ selftests
+Message-ID: <20261217154129.GX2668804@noisy.programming.kicks-ass.net>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <ayKq2iHgQ2WNoImr@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -115,25 +80,45 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AgRk5jLVp6PN
-Date: Thu, 17 Dec 2026 10:11:27 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Lucas Jacques" <contact@lucasjacques.com>
-Cc: axboe@kernel.dk, tj@kernel.org, cgroups@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <1797513520.e73e880499b31a6c@bacik.io>
-In-Reply-To: <20261217121929.33229-1-contact@lucasjacques.com>
-References: <20261217121929.33229-1-contact@lucasjacques.com>
-Subject: Re: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayKq2iHgQ2WNoImr@jlelli-thinkpadt14gen4.remote.csb>
 
-On Thu, Dec 17, 2026 at 01:19:29PM +0100, Lucas Jacques wrote:
-> Read jiffies once and use it for both computations.
+On Wed, Dec 16, 2026 at 04:14:34PM +0100, Juri Lelli wrote:
+> Hello,
+> 
+> Thanks a lot again for all this work!
+> 
+> On 14/12/26 09:44, Mathieu Desnoyers wrote:
+> > This is v16. It fixes bugs of SCHED_DEADLINE in 42 patches.
+> 
+> ...
+> 
+> The first set of these fixes [1] went in by splitting it out of the
+> bigger series, and it is now in tip sched/core. I'd like to try the same
+> again: take out a part that is ready, or close, and get it merged
+> sooner, 1-10 plus 42 and 43 (the Xmas edition :). They are all fixes,
+> apply on tip sched/core as they are, and add about 330 lines.
+> 
+> From the reviews so far, for v17 of that part:
+> - 01: the walk change I proposed, pending Peter's view on how far we
+>   want to go with rtmutex changes before proxy execution.
+> - 03: lift the throttle instead of the refill, and the
+>   hrtimer_is_queued() check as a patch of its own.
+> - 09: the new version, which I'll look at again.
+> - 11: drop it here, it goes with your sysrq-n series.
+> 
+> It also needs its tests. Could you carve out of 29 and 49 a small test
+> patch with only the cases these fixes make pass? In my runs these fail
+> on tip and pass with the fixes: params_return_full,
+> return_running_new_params, wake_constrained_new_params,
+> server_write_vs_rebuild and the five reenter_*_in_gap cases.
+> 
+> The rest (12 onwards) has the design questions we are still discussing,
+> and can follow as its own series.
+> 
+> Peter, Ingo: would that first part work for you?
 
-Reviewed-by: Josef Bacik <josef@bacik.io>
+Yes; A quick read through those patches mentioned and the changes
+discussed for v17 seem reasonably.
 
-Thanks,
-
-Josef
