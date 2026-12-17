@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490591;
-	b=tAYwGfwhoS4q6LnmEIxIq4hfCijbErzqG+MC6ClELCWStpaqNwhChP2rwWppjZbY8KZ5
-	 BjoLV5xFvEc3cwkBU1DAfPptEcktxsNT3eg07PmQCpl8el/p7KfynBc9z0PIHZqKJ9ivL
-	 nFhb11IYmmyvapFUCgUfNTh91gq72f98TXoJYYwENvM8PJvJtG628IBaWXYDETqc4A/tA
-	 D2pzb4s5uJTVzwHl37NgwcPrKnmhqkAaanS7RnXKb6svnU0YDkhkzwV59ZGiKOmwP7ODV
-	 mSCe3eooidx+1nRqmn6OxLwE0GWIQnKLzwKGjlzmhf6ZtGYoyMV/5R5Bc0B3rPL5JkQ==
+	t=1797490605;
+	b=iz+PL6IvsDMHD6qyGExVBPOSsRavWTJixsOcY7YcAoFJLKQ2SPg9ysOEcZL1aQNXSssF
+	 C/LuAjmhut8ZdGRWHUpQtPnYgUNw51jHrEgaBxwdIKMvvfcxr0hNr5dcqOFo3omgbv6k/
+	 o8p6KUKAwA/9ZflV7FQWjpvy3bH80Kx8XLVMoTQObNv7nVd3Yg9bDNyh28+4OVQkcSKB2
+	 hRRnjrYd32UgfkFgFajAXt964IYkSP60T3vaLFUJKhq0LUyh++F/A/lRSRQaunIW8TXPp
+	 LDzxRXuAgt2fvAXstUuzfzjaXpoKoGHK0j3rzXrB7/NIKU80r8u7KxOMdlEBcn7EIjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490605;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sQvg/97XIMt8JvI7u1e3DVfyeWuyYuPEynuJQE17jk8=;
-	b=NJFJhq056xkOFz9L2JhMzWj5MXRDgKKlPlaUKEmLtySJScHF3nvS+IK3ErD5nuXt0obZ
-	 GuylXP4M1DTk+X7Kh+ivHsEQJtSSzuShowYJgqvnsk1KHF8m6GeGQuSzJidx6zdBphuak
-	 vIdHK7S4lv4/uMg7Uq+s1Mr34M5rhEOOdhNvrWnT9Tz1iBk3H7XdkBKaNbB2xJBBt5QvI
-	 0UTWFxon8WPW+W+JnXZU/evlgB1NOhBNqXZG1qDmx9QMnkw0COtnxjflG3w+QV1N9wgdb
-	 Z+4l2695ltKguVhqLuXDLAd3DoNB6oZn7uycsxMBeUSPfjJ+jUnfzIDFnqjeVKduO7w==
+	bh=u9IUPB7tbFCI8dM2P5H9DJVf+yGYXUfIBPzXXwGNJ+w=;
+	b=YYBsxp0Tvm8t8/CX30twyqWkWTfx3aA6P5l9GBMQDqMwH9bYff2A/f3J9qh8IHqsK1KI
+	 oZxpKkSPUVm9dfOU4Ancl2aXRj7aYwiG9qOzXp4BuZm7ynb36FoRmSAf6jrW8yzpi3oqw
+	 yMKZisFcCYhf9YEnkSmOotgzMLMzS+sJWW6dNNPFNRFQvhKSIk+ohzBBJMe6MnJ3SVdnX
+	 KlndNVGBuhbd7bGhyBH49WhquSejXIZeYKDdlLjpV/LztFQvJrzudKRvftlWV6ceEmGVC
+	 Ss/W1UQtqkrqrX6zAkjTiKAABHt8OuUfkOidr+QeGlcFWpqCe715BdXsPQQXW0PQeAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JvtCEVjd;
-	arc=none smtp.remote-ip=95.215.58.135
-Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Spcd7wjy;
+	arc=none smtp.remote-ip=95.215.58.148
+Received: from mta1.migadu.com (out-148.mta1.migadu.com [95.215.58.148])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3F0606A32C
-	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 06:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C3F0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FB0606A32C
+	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 06:56:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FB0606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JvtCEVjd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Spcd7wjy
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KhAXCp8BR3VgdCAWg/892sKfj/MGLCd4mjy3qfFWUtI=;
+DKIM-Signature: a=rsa-sha256; bh=kOKiINygBep8JpdpXqSleGL93jrSGbv91I18N25+lQU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797490588; v=1; x=1798095388;
- b=JvtCEVjdu6SAo6UHA53Bgx4oPhQFMM54GMkhMHlZ64sGJhIpZZZdtNuDF/k6NX7DaJM9x7F6
- lkxgLybZnRZNAzPPXWBaDlD3sUf1RAZK7J/y7p61y6IJj1G0yVTKoSQG2uf2mpmwSttgDTJRgd9
- YBE79Cg2YbblmgtF7PsleXLo=
+ t=1797490601; v=1; x=1798095401;
+ b=Spcd7wjyne/f2Xzd5/zTNKaJSQmimVIin+NqmEbebyDOVmaPsSp7zSHfNmv4JLbi9zspKWeR
+ YI5XH8Gq/YEJJqZv0Bn8AIqot2LF5tKNyUmb4SDmRJwNW5FBa1ijPTnGb8z0SQhMFJc5RrsKyEI
+ UFQVoOcFl3qTvu78gwEsbvl8=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 1ee7bd65c4a728e9;
-	Thu, 17 Dec 2026 06:56:28 +0000
-X-Mizu-Trace-ID: 1ee7bd65c4a728e9
+Received: by mta10.migadu.com with ESMTPS id ce2fd7404109ea05;
+	Thu, 17 Dec 2026 06:56:41 +0000
+X-Mizu-Trace-ID: ce2fd7404109ea05
 X-Migadu-Flow: FLOW_OUT
 From: Hui Zhu <hui.zhu@linux.dev>
 To: Alexei Starovoitov <ast@kernel.org>,
@@ -107,10 +107,10 @@ To: Alexei Starovoitov <ast@kernel.org>,
 	linux-mm@kvack.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Cc: Yafang Shao <laoar.shao@gmail.com>
-Subject: [RFC PATCH bpf-next v3 3/6] selftests/bpf: add a cgroupfs lock-holder bpf_memcg_ops sample
-Date: Thu, 17 Dec 2026 14:55:14 +0800
-Message-ID: <4626fef9b72eba78bccd8bcf091483a4cf3da16e.1797488932.git.zhuhui@kylinos.cn>
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+Subject: [RFC PATCH bpf-next v3 4/6] selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
+Date: Thu, 17 Dec 2026 14:55:15 +0800
+Message-ID: <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
 References: <cover.1797488932.git.zhuhui@kylinos.cn>
@@ -125,289 +125,343 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-A bpf_memcg_ops policy that keeps tasks holding a cgroupfs kernfs lock out
-of inline memory.high enforcement.
+Add a prog_tests runner for the lock-holder sample
+(./test_progs -t memcg_ops_lockholder).
 
-About forty functions take that lock, one of them through guard(rwsem_read),
-so the sample tracks the lock rather than its callers.  A SEC("syscall")
-program finds kernfs_rwsem and kernfs_supers_rwsem inside
-cgrp_dfl_root.kf_root, and fentry/fexit on the rwsem primitives keeps a
-per-task depth for those two addresses.  Every other kernfs user has its own
-kernfs_root, so its own locks, which keeps this to cgroupfs.
+A child cgroup watches memory.events and memory.events.local with many
+inotify instances, then goes over memory.high and charges again.  The
+debt-paying reclaim notifies both files; the kernfs notify worker
+delivers the events holding cgroupfs read locks, charging the delivery
+to the watcher.  Many instances are needed because one event is absorbed
+by the per-cpu object stock while inline enforcement needs two charges.
 
-down_*() return once the lock is held, so an acquire is counted on their
-exit and a release on the entry of up_*().  The killable, interruptible and
-trylock forms are covered too, checking the return so a failed acquire does
-not count.  downgrade_write() needs no hook.  The depth is clamped at zero
-for tasks already holding the lock when the hooks went on.
+Assert a holder was deferred, none reached inline enforcement and none
+went untracked.  Kill the child on the first deferral to avoid a
+two-second throttle on a cgroup with nothing reclaimable.
 
-Two counters guard against passing for the wrong reason: one counts a holder
-that reached inline enforcement anyway, and one counts a holder that could
-not be tracked.  Both must be 0.
-
-Measured with a reproducer [1] for the bug fixed by the patch proposed
-in [2], on a kernel without that fix:
-
-                                      baseline    policy    upstream fix
-  max kernfs_rwsem hold, worker        2.049 s     199 us   not taken
-  max kernfs_supers_rwsem hold         2.049 s     4.8 ms   2.056 s
-  max kernfs_rwsem write wait          4.096 s     6.2 ms   8.7 ms
-  walker passes over /sys/fs/cgroup        352       5711   6700
-  churn mkdir+rmdir ops                 13 059    364 832   415 488
-  churn max latency                     30.7 s    15.1 ms   12.7 ms
-
-The policy does better than the fix on kernfs_supers_rwsem, which the fix
-does not help: it drops kernfs_rwsem from the delivery loop, while the
-policy stops the worker stalling at all.
-
-The throughput columns are about 8% under what the same policy reaches
-hooking one function.  That is the cost of the tracking and motivates
-more optimized way to track the shared locks which can cause isolation
-issues between unrelated workloads.
-
-There is no harness yet, so these numbers come from the reproducer and not
-from the test suite.
-
-[1] https://github.com/shakeelb/mempressure-repros/tree/main/kernfs-notify-memcg
-[2] https://lore.kernel.org/20260910045406.485295-1-shakeel.butt@linux.dev/
-
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Tested-by: Yafang Shao <laoar.shao@gmail.com>
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 ---
- .../bpf/progs/memcg_ops_lockholder.c          | 222 ++++++++++++++++++
- 1 file changed, 222 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
+ .../bpf/prog_tests/memcg_ops_lockholder.c     | 309 ++++++++++++++++++
+ 1 file changed, 309 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
 
-diff --git a/tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c b/tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
+diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
 new file mode 100644
-index 000000000000..09a74f21f3da
+index 000000000000..4fdf2294f44c
 --- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
-@@ -0,0 +1,222 @@
++++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+@@ -0,0 +1,309 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Keep tasks holding a cgroupfs kernfs lock out of inline memory.high
-+ * enforcement.
-+ */
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include <bpf/bpf_core_read.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+/* cgrp_dfl_root has no BTF variable, so take it as an untyped ksym. */
-+extern const void cgrp_dfl_root __ksym;
-+
-+/* Set by resolve_locks() below, before any of the hooks are attached. */
-+__u64 kernfs_rwsem_addr;
-+__u64 kernfs_supers_rwsem_addr;
-+
-+struct lock_state {
-+	__s32 depth;
-+};
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_TASK_STORAGE);
-+	__uint(map_flags, BPF_F_NO_PREALLOC);
-+	__type(key, int);
-+	__type(value, struct lock_state);
-+} lock_state SEC(".maps");
-+
-+/* Charges from a task holding one of the locks: each is a stall avoided. */
-+__u64 deferrals;
-+/* Charges from everyone else, where we said nothing. */
-+__u64 passthroughs;
-+/* A holder reached inline enforcement anyway.  Must stay zero. */
-+__u64 violations;
-+/*
-+ * A holder went untracked because task storage could not be created.  That
-+ * looks just like a pass, and gets likelier under the pressure we are
-+ * testing.  Must stay zero too.
-+ */
-+__u64 mark_failures;
-+
-+/*
-+ * Find the two rw_semaphores in the cgroup2 kernfs_root.  The loader runs this
-+ * once before attaching the hooks, so none of them sees a zero address.  Every
-+ * other kernfs user has its own kernfs_root, hence its own locks, which is
-+ * what keeps this to cgroupfs.
-+ */
-+SEC("syscall")
-+int resolve_locks(void *ctx)
-+{
-+	struct cgroup_root *root = (struct cgroup_root *)&cgrp_dfl_root;
-+	struct kernfs_root *kf;
-+
-+	kf = BPF_CORE_READ(root, kf_root);
-+	if (!kf)
-+		return 1;
-+
-+	kernfs_rwsem_addr = (__u64)kf +
-+		bpf_core_field_offset(struct kernfs_root, kernfs_rwsem);
-+	kernfs_supers_rwsem_addr = (__u64)kf +
-+		bpf_core_field_offset(struct kernfs_root, kernfs_supers_rwsem);
-+	return 0;
-+}
-+
-+static __always_inline bool is_cgroup_kernfs_lock(const void *sem)
-+{
-+	__u64 addr = (__u64)sem;
-+
-+	return addr && (addr == kernfs_rwsem_addr ||
-+			addr == kernfs_supers_rwsem_addr);
-+}
-+
-+static __always_inline void note_acquire(const void *sem)
-+{
-+	struct lock_state *st;
-+
-+	if (!is_cgroup_kernfs_lock(sem))
-+		return;
-+
-+	st = bpf_task_storage_get(&lock_state, bpf_get_current_task_btf(), NULL,
-+				  BPF_LOCAL_STORAGE_GET_F_CREATE);
-+	if (!st) {
-+		__sync_fetch_and_add(&mark_failures, 1);
-+		return;
-+	}
-+	st->depth++;
-+}
-+
-+static __always_inline void note_release(const void *sem)
-+{
-+	struct lock_state *st;
-+
-+	if (!is_cgroup_kernfs_lock(sem))
-+		return;
-+
-+	st = bpf_task_storage_get(&lock_state, bpf_get_current_task_btf(), NULL, 0);
-+	if (!st)
-+		return;
-+	/* A task already holding it when we attached has no acquire to match. */
-+	if (st->depth > 0)
-+		st->depth--;
-+}
-+
-+/*
-+ * down_*() return once the lock is held, so the hold runs from their exit to
-+ * the entry of up_*().  That excludes the wait.
++ * Drive the memcg_ops_lockholder sample: put a cgroup over memory.high,
++ * make the kernfs notify worker charge that cgroup while it holds the
++ * cgroupfs locks, and check that the attached policy kept inline
++ * enforcement away from it.
 + *
-+ * downgrade_write() needs no hook: the lock stays held, and the up_read()
-+ * after it pairs with the original down_write().
++ * The charge comes from fsnotify, which bills the delivery of an event to
++ * the memcg of the group that asked for it.  So the watches have to be
++ * created by a task inside the cgroup under test, and memory.events is the
++ * file to watch: it is notified by the very reclaim that an over-high cgroup
++ * runs.
 + */
 +
-+SEC("fexit/down_read")
-+int BPF_PROG(down_read_exit, struct rw_semaphore *sem)
++#include <errno.h>
++#include <signal.h>
++#include <string.h>
++#include <sys/inotify.h>
++#include <sys/mman.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++#include <bpf/bpf.h>
++#include <bpf/libbpf.h>
++
++#include <test_progs.h>
++#include "cgroup_helpers.h"
++#include "memcg_ops_lockholder.skel.h"
++
++#define CGROUP_PATH	"/memcg_ops_lockholder"
++#define MEM_HIGH	"1M"
++#define OVERAGE_SZ	(8UL << 20)
++#define RETOUCH_SZ	(2UL << 20)
++#define NR_WATCHES	64
++#define MIN_WATCHES	8
++#define CHURN_ROUNDS	32
++#define MAX_LINKS	32
++#define POLL_US		1000
++#define WAIT_LOOPS	(20 * 1000 * 1000 / POLL_US)
++
++/*
++ * One notification is worth one event per watch, and an event is a few dozen
++ * bytes, which the per-cpu object stock of the cgroup swallows whole: it takes
++ * a page worth of them before a charge reaches try_charge_memcg() again, and
++ * the debt one charge adds is exactly the batch the inline enforcement needs
++ * to be *more* than.  Watching the same files from many groups turns one
++ * notification into a batch of charges and clears both hurdles at once.
++ *
++ * fs.inotify.max_user_instances caps how many groups there can be, and it is
++ * per user rather than per test, so settle for whatever it allows.
++ */
++static int watch_memory_events(void)
 +{
-+	note_acquire(sem);
++	static const char * const files[] = {
++		"memory.events", "memory.events.local",
++	};
++	int fd, i, j;
++
++	for (i = 0; i < NR_WATCHES; i++) {
++		fd = inotify_init1(IN_NONBLOCK);
++		if (fd < 0)
++			break;
++		for (j = 0; j < ARRAY_SIZE(files); j++) {
++			if (inotify_add_watch(fd, files[j], IN_MODIFY) >= 0)
++				continue;
++			fprintf(stderr, "child: watch %s: %s\n", files[j],
++				strerror(errno));
++			return -1;
++		}
++		/* Left open on purpose: the fds die with this task. */
++	}
++
++	if (i < MIN_WATCHES) {
++		fprintf(stderr, "child: only %d inotify instances: %s\n", i,
++			strerror(errno));
++		return -1;
++	}
++	if (i < NR_WATCHES)
++		fprintf(stderr, "child: %d of %d inotify instances\n", i,
++			NR_WATCHES);
++
 +	return 0;
 +}
 +
-+SEC("fexit/down_write")
-+int BPF_PROG(down_write_exit, struct rw_semaphore *sem)
++/*
++ * The cgroup has nothing reclaimable, so a task in it that charges memory is
++ * throttled for up to two seconds on every return to userspace.  Everything
++ * this test checks lives in the skeleton rather than in that task, so the
++ * parent does not wait for it: it polls for a deferral and kills it.
++ */
++static void breach_and_churn(int cgfd)
 +{
-+	note_acquire(sem);
-+	return 0;
-+}
++	char *mem;
++	int i;
 +
-+/* The killable and interruptible forms return 0 when they got the lock. */
-+SEC("fexit/down_read_killable")
-+int BPF_PROG(down_read_killable_exit, struct rw_semaphore *sem, int ret)
-+{
-+	if (!ret)
-+		note_acquire(sem);
-+	return 0;
-+}
-+
-+SEC("fexit/down_read_interruptible")
-+int BPF_PROG(down_read_interruptible_exit, struct rw_semaphore *sem, int ret)
-+{
-+	if (!ret)
-+		note_acquire(sem);
-+	return 0;
-+}
-+
-+SEC("fexit/down_write_killable")
-+int BPF_PROG(down_write_killable_exit, struct rw_semaphore *sem, int ret)
-+{
-+	if (!ret)
-+		note_acquire(sem);
-+	return 0;
-+}
-+
-+/* The trylocks return 1 when they got the lock. */
-+SEC("fexit/down_read_trylock")
-+int BPF_PROG(down_read_trylock_exit, struct rw_semaphore *sem, int ret)
-+{
-+	if (ret == 1)
-+		note_acquire(sem);
-+	return 0;
-+}
-+
-+SEC("fexit/down_write_trylock")
-+int BPF_PROG(down_write_trylock_exit, struct rw_semaphore *sem, int ret)
-+{
-+	if (ret == 1)
-+		note_acquire(sem);
-+	return 0;
-+}
-+
-+SEC("fentry/up_read")
-+int BPF_PROG(up_read_enter, struct rw_semaphore *sem)
-+{
-+	note_release(sem);
-+	return 0;
-+}
-+
-+SEC("fentry/up_write")
-+int BPF_PROG(up_write_enter, struct rw_semaphore *sem)
-+{
-+	note_release(sem);
-+	return 0;
-+}
-+
-+/* If a holder gets here, the policy did not work. */
-+SEC("fentry/__mem_cgroup_handle_over_high")
-+int BPF_PROG(over_high_enter)
-+{
-+	struct lock_state *st;
-+
-+	st = bpf_task_storage_get(&lock_state, bpf_get_current_task_btf(), NULL, 0);
-+	if (st && st->depth > 0)
-+		__sync_fetch_and_add(&violations, 1);
-+	return 0;
-+}
-+
-+/* BPF_PROG() uses "ctx" for the raw argument array, hence "mctx" here. */
-+SEC("struct_ops")
-+__u32 BPF_PROG(kernfs_high_policy, const struct bpf_memcg_ctx *mctx)
-+{
-+	struct lock_state *st;
++	if (fchdir(cgfd)) {
++		fprintf(stderr, "child: fchdir: %s\n", strerror(errno));
++		_exit(1);
++	}
 +
 +	/*
-+	 * mctx->task is the charging task.  No F_CREATE, so this is just an
-+	 * RCU read, and the counters are atomics on .bss.  Both are fine here.
++	 * Take the cgroupfs locks once, while nothing is over its limit.  The
++	 * policy tracks holders in per-task storage, and a task whose storage
++	 * could not be created looks exactly like one that holds nothing.
 +	 */
-+	st = bpf_task_storage_get(&lock_state, mctx->task, NULL, 0);
-+	if (!st || st->depth <= 0) {
-+		__sync_fetch_and_add(&passthroughs, 1);
-+		return BPF_MEMCG_HIGH_NO_OPINION;
++	mkdir("warmup", 0700);
++	rmdir("warmup");
++
++	/*
++	 * The notify worker delivers with both kernfs locks held for read, and
++	 * inotify_init1() records the memcg this task is in as the one that
++	 * pays for the delivery.
++	 */
++	if (watch_memory_events())
++		_exit(1);
++
++	/*
++	 * Touch the overage while memory.high is still "max", so that these
++	 * charges build no debt and cannot be throttled.
++	 */
++	mem = mmap(NULL, OVERAGE_SZ, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (mem == MAP_FAILED) {
++		fprintf(stderr, "child: mmap: %s\n", strerror(errno));
++		_exit(1);
++	}
++	memset(mem, 0xa5, OVERAGE_SZ);
++
++	/*
++	 * The helpers name the workdir after the pid of the test, so from a
++	 * child it takes the _parent() variant to find the same one.
++	 */
++	if (write_cgroup_file_parent(CGROUP_PATH, "memory.high", MEM_HIGH)) {
++		fprintf(stderr, "child: cannot set memory.high\n");
++		_exit(1);
 +	}
 +
-+	__sync_fetch_and_add(&deferrals, 1);
++	/*
++	 * Charge again, now that the limit is in place.  Drop the pages first
++	 * so that these faults are new charges rather than writes to memory
++	 * the cgroup already owns: the reclaim they provoke is what notifies
++	 * memory.events, and the slab the churn below allocates may well be
++	 * served from the per-cpu stock without ever reaching the counter.
++	 */
++	if (madvise(mem, RETOUCH_SZ, MADV_DONTNEED)) {
++		fprintf(stderr, "child: madvise: %s\n", strerror(errno));
++		_exit(1);
++	}
++	memset(mem, 0xa5, RETOUCH_SZ);
 +
-+	/* The kernel ORs this with what the other policies return. */
-+	return BPF_MEMCG_HIGH_DEFER_INLINE;
++	/*
++	 * Every charge from here on is over memory.high, and the reclaim a
++	 * task runs to pay its debt notifies memory.events, which sends the
++	 * worker back into this cgroup with the locks held.  The churn adds
++	 * charges and notifications of its own.
++	 */
++	for (i = 0; i < CHURN_ROUNDS; i++) {
++		mkdir("kid", 0700);
++		rmdir("kid");
++	}
++
++	/* Let the parent kill this task rather than serve the throttle. */
++	pause();
++	_exit(0);
 +}
 +
-+SEC(".struct_ops.link")
-+struct bpf_memcg_ops kernfs_lockholder = {
-+	.high_policy = (void *)kernfs_high_policy,
-+};
++/*
++ * Say what the cgroup looked like, so that a run with no deferral can be told
++ * apart from one where the pressure was never there.
++ */
++static void report_cgroup(int status, bool exited)
++{
++	char events[512] = "", high[64] = "";
++
++	read_cgroup_file(CGROUP_PATH, "memory.high", high, sizeof(high) - 1);
++	read_cgroup_file(CGROUP_PATH, "memory.events", events,
++			 sizeof(events) - 1);
++	high[strcspn(high, "\n")] = '\0';
++
++	if (exited)
++		fprintf(stderr, "child exited with %d, ", WEXITSTATUS(status));
++	fprintf(stderr, "memory.high=%s, memory.events:\n%s", high, events);
++}
++
++void test_memcg_ops_lockholder(void)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts);
++	struct memcg_ops_lockholder *skel = NULL;
++	struct bpf_link *links[MAX_LINKS] = {};
++	struct bpf_link *ops_link = NULL;
++	struct bpf_program *prog;
++	bool exited = false;
++	int cgfd, nr_links = 0, status = 0, i;
++	pid_t pid;
++
++	cgfd = test__join_cgroup(CGROUP_PATH);
++	if (!ASSERT_GE(cgfd, 0, "join_cgroup"))
++		return;
++
++	/*
++	 * All the pressure below goes through memory.high, so the memory
++	 * controller has to be available in this hierarchy.  It is not, for
++	 * example, when it is still claimed by cgroup v1.
++	 */
++	if (write_cgroup_file(CGROUP_PATH, "memory.high", "max")) {
++		char controllers[256] = "";
++
++		read_cgroup_file("", "cgroup.controllers", controllers,
++				 sizeof(controllers) - 1);
++		controllers[strcspn(controllers, "\n")] = '\0';
++		fprintf(stderr, "no memory controller, cgroup.controllers: %s\n",
++			controllers);
++		test__skip();
++		goto done;
++	}
++
++	skel = memcg_ops_lockholder__open();
++	if (!ASSERT_OK_PTR(skel, "open"))
++		goto done;
++
++	if (!ASSERT_OK(memcg_ops_lockholder__load(skel), "load"))
++		goto done;
++
++	/*
++	 * resolve_locks() fills in the two addresses every hook filters on,
++	 * so it has to run before any of them is attached.
++	 */
++	if (!ASSERT_OK(bpf_prog_test_run_opts(bpf_program__fd(skel->progs.resolve_locks),
++					      &topts), "run_resolve_locks"))
++		goto done;
++	if (!ASSERT_EQ(topts.retval, 0, "resolve_locks"))
++		goto done;
++	if (!ASSERT_NEQ(skel->bss->kernfs_rwsem_addr, 0ULL, "kernfs_rwsem_addr"))
++		goto done;
++	if (!ASSERT_NEQ(skel->bss->kernfs_supers_rwsem_addr, 0ULL,
++			"kernfs_supers_rwsem_addr"))
++		goto done;
++
++	/* The hooks and the syscall program: only the hooks get attached. */
++	bpf_object__for_each_program(prog, skel->obj) {
++		if (bpf_program__type(prog) != BPF_PROG_TYPE_TRACING)
++			continue;
++
++		if (!ASSERT_LT(nr_links, MAX_LINKS, "nr_links"))
++			goto done;
++
++		links[nr_links] = bpf_program__attach(prog);
++		if (!ASSERT_OK_PTR(links[nr_links], bpf_program__name(prog)))
++			goto done;
++		nr_links++;
++	}
++
++	ops_link = bpf_map__attach_cgroup_opts(skel->maps.kernfs_lockholder,
++					       cgfd, NULL);
++	if (!ASSERT_OK_PTR(ops_link, "attach_ops"))
++		goto done;
++
++	pid = fork();
++	if (pid == 0) {
++		breach_and_churn(cgfd);
++		_exit(1);
++	}
++	if (!ASSERT_GE(pid, 0, "fork"))
++		goto done;
++
++	/*
++	 * Poll for the first deferral.  A child that is already gone cannot
++	 * produce one, so there is nothing left to wait for either.
++	 */
++	for (i = 0; i < WAIT_LOOPS; i++) {
++		if (skel->bss->deferrals)
++			break;
++		if (waitpid(pid, &status, WNOHANG) == pid) {
++			exited = true;
++			break;
++		}
++		usleep(POLL_US);
++	}
++
++	if (!exited) {
++		kill(pid, SIGKILL);
++		while (waitpid(pid, &status, 0) < 0 && errno == EINTR)
++			;
++	}
++
++	write_cgroup_file(CGROUP_PATH, "memory.high", "max");
++
++	if (!ASSERT_GT(skel->bss->deferrals, 0ULL, "deferrals")) {
++		report_cgroup(status, exited && WIFEXITED(status));
++		fprintf(stderr,
++			"passthroughs %llu violations %llu mark_failures %llu\n",
++			(unsigned long long)skel->bss->passthroughs,
++			(unsigned long long)skel->bss->violations,
++			(unsigned long long)skel->bss->mark_failures);
++	}
++
++	/* A holder that reached inline enforcement means the policy failed. */
++	ASSERT_EQ(skel->bss->violations, 0ULL, "violations");
++	/* An untracked holder would have passed for the wrong reason. */
++	ASSERT_EQ(skel->bss->mark_failures, 0ULL, "mark_failures");
++
++done:
++	bpf_link__destroy(ops_link);
++	for (i = 0; i < nr_links; i++)
++		bpf_link__destroy(links[i]);
++	memcg_ops_lockholder__destroy(skel);
++	close(cgfd);
++}
 -- 
 2.43.0
 
