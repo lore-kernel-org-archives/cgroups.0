@@ -1,106 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.121
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797459638;
-	b=cLClc3JF/dsX1nCysbVUDVRn80SIEOtHFtLS9rTpwtXDXxFlIK2mXpH7ME39DcbnzjIi
-	 TmmN7l1pb5T0sqw90UExbtu865nK/wPdI9rCld9idHwNS/sXvzZWjvIbwhZs91cRzL8AF
-	 drzjV6uR+sWBdws1+SLHtSi3ttnUzT8FVUupI2dOQGKZm2sOfMVfRY27KOZZBIDet9j3d
-	 bkx9/o0iBf9DyfoT/4op2TB5rrmigRZgS2mEWx7n58+Rr/i/s2ZJQ17UNJMUvakkHGKyx
-	 /EslbCz/LVHlYzlDJ8zTIi82Jkk7kYsmZtwjxNiJJns5CloCrZ21Fk6eGGsc+saP+yQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459638;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=02xVD0TpoPna6vvoA3TEyC8jC6IehSpa1NNpm2UNxPg=;
-	b=Tgod79IDgf5kYWe7N0zZ/2+EX5+PUyFZjfVkHIrmLJ5HxRp3RIC4GukYwd9kRNOGH5oI
-	 5mECpDEwm64F7/RngagimVcL/IN8Jjrqg2Cgu8pPKzFtGfx/0l2K2XBleqpuyJg4//vAJ
-	 tml+XnV76P6nxW/5qO8PPGHVQzs9wHuhlDwYkoSrzwh9h2VAPRfoi1oVM695X/DMQlECx
-	 kgo6tpHuFQ/QLdgNUH6SC0IWm8ARv7Z9UemfIf/S06ZSJWhv+m5T2jcJ2qLs6WE3X4HrK
-	 N5ts5rTE75bI+s4nVOykUsREM7mXyi0o0v6QYcwEF8vACW6qClb8PNJ7lJR/R7kmrBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=aEYarZWm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.121
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020121.outbound.protection.outlook.com [52.101.189.121])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797466480;
+	b=XVh+vkVuiHFWvB6SjliC0YnuEhnMsr0dx+gYToZH0cstBqKHfTK6eU+asWxmN0YynJYA
+	 9d7eMK98aSiwWA1xWZ8kYC9HrFmrXOoIO3DCjZDaLmkNISTrPBl6qQo867TIN1XqNZn5v
+	 7pIJcpfPUcQNKr5oDM7O+NDOuVpkrQHakYtSI6P5crnNzCwWxCDeexWTZLK7ZaYcntYjm
+	 gAJLxD4zCGvguEQY12u7hONA94Za65KausomSKA95niFV8Ydro5uqfHSdGubRckxhBX1s
+	 Vqxw6SWjH2wd23DRY31uSjW0UUDjfv5vfSx/pMTnZAfNEIEUraYSHIRbIsG05Gu/uUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466480;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ATGVTtDQLaM0xi4lHrx6zAiJnBFmeO3CaOam9yHW144=;
+	b=QIFs9RUvI4leE0yyhsrEv4M0V3tq5uEupm1VphNdkv+ygFN/Nd1A4Bdk+MfsT/iMXvav
+	 o1rXHtrCuly02GYlJqz9DkN+ADSiGyN68Mx0pmMPO25vMbKaDMpdl2S3mHl3bZ3Yyb0uH
+	 1gMO9bN2XnBqwh2WZhHNSxLYNIdJBf1VgG9hG47+dkLZchLl/iK0fA5PpjHzCOAj35f/y
+	 6rifQNNKz3mI7lD57ZjshrFIqHGIgXBH930BU6viRAoXHz+xzRbdVLms1Hm3je7rq52Bi
+	 Kr6aFTXHHdZf/SuN7p3fl5Rc59ffjZPHtJJd+bxu6DymQgI2zYTQWYn9RlHpUGh83Ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcG92QtU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60664606A339;
-	Wed, 16 Dec 2026 22:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60664606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DBA606A31D;
+	Thu, 17 Dec 2026 00:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=aEYarZWm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FA6GSNaOuTgLPnGzQhkiobZabMcd+6Hz9Z9siBM9OGezrXyyxiSsQG4avaHArSnCyGFMIH+fqvlhIJBbaQKrfNxbmaAncvuhzUGcaSWrbRVEACKcPzftq5GT3pPOfC0TJYcBJQEDMyqohNWhG3Edlg1zcPVO9l0xzOV0oCvqPLCpZpjVis/aAUuHBcYuCw15Mb/8V18W5RBRU9Vo8CTmKbcMSmaUkaKSsi69wVw9bMtvKsKGb+EvicAQkyei1tNdvL0E9IgHHP8V6MDvjSfP4izcpTXfelTsr547X6aPBwFJNksCJki4wialZC9ayT81/3ridBUK7EjT+6dzQt4W7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=02xVD0TpoPna6vvoA3TEyC8jC6IehSpa1NNpm2UNxPg=;
- b=oGqJB35fBZZFKZukGXwhi1aEAbvSyhJcBvyC+nKCfTdR95xIUtj1+gG8F+Fjl5tddZk2jhS9yKC8EK4PnXnfdhOdMTfMmj8grOJesmxjp5fQUL73zaQ6CabinmkFaJgDkFXdu2sb3/f6zR7mRPdw609spkl7zU/QxrnmY5jyM+h8chtyCyTAwwEFN9U5xLtrfpr9m96mqm75J7pthpX/3K8zm9HiiPbc/DAN2s+WPVRTsS/BhqQIBxtmcUFJO22z1XYNKN4XjTDiawVwg9ukJQ1Piwu838u4RCy8UZKpQlIWoCkDFlm9Jt1B1kCPVLssQch1ElJ2uohc8Ea5xc+ggQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=02xVD0TpoPna6vvoA3TEyC8jC6IehSpa1NNpm2UNxPg=;
- b=aEYarZWm9bhudjNePYSEqXnlxYX+4OJ/YW3rOs23+FIl0DZPk6nb77qcNq9C1UJ+Bkx8yZr9jSqkTaq67o8EVU+lb/cyMxNJoTvn+dUnOcMdW5vNP7taOR6t4st8XHdqCHrMBUxROKk+fLLX0Q9BJ+7k0KlM0C42MJsf+DzyNAdS/cA5Pra7que9eFKeRYKwM3bWeUfx3tmhWAzizTW9vpnZE3YKuSz7yqWC1sSheMFqBDoWyceD0CP3ZE+bYVb0HEAJ52KNpKdCO5vsVtYRrETn6Mnnl1nOyAm6vi1hYTC8kg6PcPLkxfF0lp//2OUOvRYA2WtbtKr9J69Pa91Q+g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1c7::14) by YQBPR0101MB6304.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:39::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Wed, 16 Dec
- 2026 22:20:29 +0000
-Received: from YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::c44:538a:b098:c192]) by YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::c44:538a:b098:c192%5]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 22:20:29 +0000
-Message-ID: <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
-Date: Wed, 16 Dec 2026 17:20:27 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the
- chain
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
- will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
- <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0096.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:4::29) To YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1c7::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcG92QtU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A34D1F01564;
+	Thu, 17 Dec 2026 00:14:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797466479;
+	bh=ATGVTtDQLaM0xi4lHrx6zAiJnBFmeO3CaOam9yHW144=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IcG92QtU77KzSQ2qFu1YotdclDfC+DKnMx/NqjgKNejUJQkOTxDohHuuc5FTfZNtE
+	 Tzf6eJdFItR8zEiVQM4AsvTwvLk6TIGjKpf45AcWZhTgoWW82U+LYUn/Z4msUDf7oK
+	 dbrA4nVKrVqws1LQNzoMM5jDTs0uk5bdeKkqLh1n/ewz4im99LTW04+tHgHlpFKbaF
+	 2D0/9+tSFoSC56Wy134l+bMCo4OVq2Zuq+OC00dEqTrSC27W+MzNP39zj+IachzyaY
+	 OszpSL2iAib6DUHEWVTJ+B1iDP+je5qAecMowQ7FlidHvW+tvys+v/QGkT1KuZqWE7
+	 UMyfZ38JVLzwA==
+Subject: Re: [PATCH net-next] inet: frags: charge reassembly queues to the
+ netns memory cgroup
+From: netdev-bot+sashiko@kernel.org
+To: flashhhhha@gmail.com
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, dsahern@kernel.org, idosch@nvidia.com,
+ willemb@google.com, horms@kernel.org, fw@strlen.de, hannes@cmpxchg.org,
+ mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev,
+ muchun.song@linux.dev, netdev@vger.kernel.org,
+ netfilter-devel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 00:14:38 +0000
+Message-ID: <179746647810.3147.4254481929577127743@kernel.org>
+In-Reply-To: <20261213081138.2237272-1-flashhhhha@gmail.com>
+References: <20261213081138.2237272-1-flashhhhha@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -110,180 +67,236 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT3PR01MB205979:EE_|YQBPR0101MB6304:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1eb9ed16-ba09-4ed6-0df2-08df5bc2ca98
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|7416014|5023799004|56012099006|4143699003|3023799007|22082099003|18002099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261021135927099003|261026121527099003|261021121427099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	0RkJbxaD+9pUgorzx8IDRmP0lyuW8ipBdmd8vFKPw8t/yX2+QMOFkqlQFsCFMruBmYWheQIYgmZDJ7ixtDpOhYHqWgeMruNLg8JBLRbDz6Qh3AuQZ93lwdxyBK/wH4jBgN/g7Y9ISq/VeaJtK/f9ExKEAd0vTJFjYb41PmVtpEyBI/y42D1/PTnrqOsUppUkwpT4TKahKwpuz4k84Ib5E84bEEiVYZmNmpYZD3wvNpXROQiaCRs6/3qVt2D4JHCq21hxz4jtHifntpyIslMguwqqR7YBt8FdxWl91LSIS5zU1+YWH1AuJz1kz8NcE/llSd7zcJYL1xDMqcbqMtYdFqNx0/LCvV4+LN5j+fDOn7UnWurRZoGAo23rOwe+WGRpmoAnP3/FXqPabL0JLpsHvQqhUG5WJCNy8OGfhfE17F24vsnF8bKuwJm4WAMqHUqu8CM3o3RaFV7rmBhQxUF92AcPZjItit1bAllKOSuQ8u6owuHCzTAdd0TLtBpHn1WuoiSI7znIgqjZ7BihAvn0vF6kfgehFVR78R38HROLdZng5d/UiKrCmnv1SeKPaDLCMG2vAA3D4zRt4cRCkt6NPngbUje53pzbO22/upl5zvg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(7416014)(5023799004)(56012099006)(4143699003)(3023799007)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021135927099003)(261026121527099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?S1RQa3BJQkU2N3BCU0pXMkZmMUtkTFBqbWVBOWt4QkNKaFJQeUhnQ2lmWDhB?=
- =?utf-8?B?NS9saWV4cUoxQ1dRRlZpUmM1VjVnalptNGhUNUpETE5sbW5wQ2h6bE1wTjJz?=
- =?utf-8?B?cmVCVjNLVEFjS3hZVkVGSU5kb1VpTnVlKy96VTVEYzlCMTd3OG5PdmlnaTBJ?=
- =?utf-8?B?MDdMK1IzQzRmN3Z4QmFVQXhxZllaK1pBdE43dnF0aC84STEwekdJc05TUUg0?=
- =?utf-8?B?cm1jTTkwVGtsOFhpdFB3c29qVHNHZDFGaXEvS1lHaGlSQ2dhc0dCeWdWUEFJ?=
- =?utf-8?B?SHN3K01tM0NTSldhdHdEVzErN0NaL29UdlFncGJhbElpOXNEZ3lFT05ibzNl?=
- =?utf-8?B?OGY0engzZjhpWFQ4QWY2SXc1UUl1VFBCUjllMTFuVGtvZlptelQ0RHFzMk50?=
- =?utf-8?B?ZWFvYWpXdDdoUXp3ZENWUWJIZTFQSmk3YVlKbXFqamFHVmhSRUFVOFFETVFJ?=
- =?utf-8?B?aG5LZWRJRDhrRk9iWEh5Nytna0VDYkJ1Z0RsRUJRM21hMS9WK3dzZ1RVZk05?=
- =?utf-8?B?YUhja29XaVQySytTZDd3bFlrZENEWDkxQlVjWGJsNFUzdkNzcU14Ui84VG5p?=
- =?utf-8?B?cHpFTXVaTGVUQmZ4MWp3Y3VBem9VSjd0VXB1VVZVZ3ZqTjUrenJOdzF1MXdi?=
- =?utf-8?B?NGU1TzJLVWxwRU03OTJXOWh2TXFXam1NdDQxbDl2QnlSK0t4dE9DQ3dqVXU0?=
- =?utf-8?B?V2djRDVlK2YrS3c2UDk3YXNtL1NTN3lENC9SQXdKcmpCUG95WG8rSVJEY0RH?=
- =?utf-8?B?YjhwU1g2S2s1ejVqRjN6cXlUTWdrMUl3UDZFY3VQMFR6aXhPOEJjK1FDZ3Ra?=
- =?utf-8?B?UlY2b3gweWV4QThZZENYYXF2WlU5Znc1UWF3Rk55d1RiMi8vcjMzUHczdnVw?=
- =?utf-8?B?enYwdUVEeWdNeS92bElueXJvZjkxUkt6WGhKcllwbnU4YzZLWC9Pb2ZOWUxL?=
- =?utf-8?B?WDdWRFNPSWtzb2lXdFFDQWJ6NVhZS29mN3h4dFdzRWIvbXNVK1Uzd0dua0pO?=
- =?utf-8?B?Mm5UMG5kUUhmMWw4Vy9wdUE2Snkya3BGVlBxdDRnYWFVV3JWYXVtUUpnVGF5?=
- =?utf-8?B?NGUyZUFzWk55SEwrSXc1d0pYM2ppZDNPV1BEU2g0aTZiTHd4ak42UTZYOFM1?=
- =?utf-8?B?L09ralk3dHdhenJEeUdheis5VnMxU09RUzJ5YWpYdDNZdkZaT2EwSXlFUkE2?=
- =?utf-8?B?dzg4eGZ3NkV4M0VOTnBqVDc1SVN0dFJnUWhPOVBJTlgrVXBrbHJNOTFqVzM4?=
- =?utf-8?B?STVRMDNOTkpiME5jSXBHTTRTWklDak5NVzZra0E2aU9tc0g1NFU1UDdpaGN1?=
- =?utf-8?B?OGltc09CN20wYXU3NjNOZzdmVDRxYkk4L29iZVh2ZlZxV29tWldJWVFJYkhn?=
- =?utf-8?B?QTlMbnNmeTY1K2Q3bTFPOWhyaU5MdWQ5YmJWNUxNblRReHBqQ1FpMDMzV1hJ?=
- =?utf-8?B?em9yMGRWcmRmNnV4TXR0b0Urb0dLZlNjWEFyMC81Zzd0ZlRSNWwvaGMvSFln?=
- =?utf-8?B?M0ZVczJETWNPQzBuR1pjUUZKWHJndzRNU3NSRTdETnVKdXBFcDZlL2pBVTA2?=
- =?utf-8?B?d0lXaENhVDBZb2RzWlR0bDFkdTllU3laVGxWV1RLb2o3dEZUa1BKamFYcjJS?=
- =?utf-8?B?VjBDbDRYYXZzOVd3WGFGTURlL1FaRVI0cmpjWENCM2N0MHJ2SEJjVkJZNHN2?=
- =?utf-8?B?RWxJcWNYNWlFRXZleHhETUFKZXZaY29LQzlXaHczcVVzN2NsUmVuOG1HQ3B5?=
- =?utf-8?B?VTBMck1QUVNnTW1pcE95ZkZlRnk2WHA4MTNyK3VaYTBJNjhUVXZLR0trekln?=
- =?utf-8?B?NFY5ZHdNTlJjZlZVT0ZNOCtnWmYycEQwUk02dy9jSWE1cmE3YkMweEh5WWF6?=
- =?utf-8?B?VjZZWm1vQUNzQUlkby9sRURiWnkyTjhPMWJPSFNQaVQrckxsN2dzeW41Ymk0?=
- =?utf-8?B?OVBWeTBpNjhZWmwwbTNzVTZ4SG5VMTRsSjROZWFBL2FuWFdEK2tnM0R5UDdk?=
- =?utf-8?B?eFhBeVpKS2s4aE53SFltVFBnWWFzUWpQVTl1dFhjR1Y2djNFTERjOEtTS1hC?=
- =?utf-8?B?MGMzT0lzR25UeFRuMXNORFR2SFZBdm5URmRsS1BCL2tjaXdKQXF2ZTY3NFhC?=
- =?utf-8?B?dzR2Vk1aRExrTGNkd0E0MzR3R3Y2SG12bFV0WGxmckptcys3VTVoY3pNa29y?=
- =?utf-8?B?UE0xTXI3UlNCWExaRVo4L3YveEhWY0JXRHd2ZW1KTUdmU1pkWVlPaXlYME5n?=
- =?utf-8?B?czh6b1lhazVQd1doY3JMVE1FM2ZhKzZCTGdtWW5FTUphWmNzc2ZXYm9wVkZr?=
- =?utf-8?B?WHB3aStDbjcvMUhsZjc2OG1VZ1drTG9VclFHa2JtODFJeWxrVGgyV1o3Yksw?=
- =?utf-8?Q?eyhqLYs5gsCGTuJ3A+GbagVgtwpA/kfOgX3xV?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1eb9ed16-ba09-4ed6-0df2-08df5bc2ca98
-X-MS-Exchange-CrossTenant-AuthSource: YT3PR01MB205979.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:20:29.1532
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xyDovhXjoPqnzmCLpd9AIkK+LwyC9Yy+j3FhJSEExVOxsr0ECourC6vSCnepfI4jtxpFpV/i7VsSFYlpKh9qdbkk4qAuQEXqeLamyJhiOGs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQBPR0101MB6304
 
-Hi Juri,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-> I wonder, though, if we can get away with something simpler here. With
-> proxy execution, the whole pi_se donor business should (hopefully) go
-> away, so I'd rather not add new plumbing to the chain walk that we'll
-> need to remove soon after. What about simply not stopping the walk
-> early at a task with a deadline priority?
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-Agreed, your version is simpler, and it fixes both outcomes. My
-reproducer gives the same results as yours, on one CPU under KASAN. The
-changelog below has them. With the whole series on top of your patch,
-the deadline selftests pass. They pass with and without proxy
-execution, and on PREEMPT_RT.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-02/58 stays, with your Reviewed-by. A walk can be preempted before it
-reaches the owner, and the owner then keeps the old donor for a while.
-02/58 keeps that donor readable until then.
+- [Medium] Legitimate fragmented traffic can be dropped when the netns
+  memcg is at memory.max only because of reclaimable page cache.
+- [Medium] Any host that can send packets to a netns, including remote
+  hosts, can now put unreclaimable memory into a memcg that does not…
+- [Low] Drops caused by the new memcg limit are indistinguishable from
+  malformed-datagram failures.
 
-The next version carries your patch as 01, in place of mine, with you
-as its author. Can I add your Signed-off-by? Here is the changelog I
-wrote for it. Please correct anything you see wrong.
+--
 
-rtmutex: Do not stop the chain walk early at a deadline task
+inet: frags: charge reassembly queues to the netns memory cgroup
 
-A task boosted by a SCHED_DEADLINE task runs on the parameters of its
-donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
-priority inheritance with multiple scheduling classes"),
-rt_mutex_setprio() copies the donor of the top waiter to the owner. A
-waiter in the middle of a chain can be a SCHED_OTHER task, with no
-deadline parameters of its own. So each owner along a chain points at
-the deadline task at its head.
+This patch charges the memory held by IP fragment reassembly queues
+(fqdir->mem) to the memory cgroup of struct net, and keeps an obj_cgroup
+reference in the fqdir. New queues and queued fragments are charged with
+GFP_NOWAIT and dropped when the charge fails. Memory added during
+reassembly is force charged with GFP_ATOMIC.
 
-The chain walk stops at a task in two cases, because nothing below can
-change then:
-- the waiter of the task already has its priority and its deadline;
-- the waiter which the walk follows is not the top waiter of the task.
+> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+> index f809ba8b5f7d2..cd1a25abcd4fc 100644
+> --- a/net/ipv4/inet_fragment.c
+> +++ b/net/ipv4/inet_fragment.c
 
-That commit made the donor a third value, and these checks miss it.
-The donor of a blocked task can change while its priority and its
-deadline stay the same: nothing updates its deadline while it sleeps.
-The walk then stops at that task, and the owners below keep the old
-donor.
+[ ... ]
 
-For example, O and M are SCHED_OTHER tasks, and A and B are
-SCHED_DEADLINE tasks. A task points to the lock it waits on, and a lock
-points to its owner:
+> @@ -102,6 +104,84 @@ const u8 ip_frag_ecn_table[16] = {
+>  };
+>  EXPORT_SYMBOL(ip_frag_ecn_table);
+>  
+> +#ifdef CONFIG_MEMCG
+> +/* Queued fragments are orphaned, and might have been sent by someone else.
+> + * Charge the memory of the queues of a netns to the memory cgroup which
+> + * struct net is charged to, i.e. the one of the task which created the
+> + * netns, so that raising the per netns limits does not let the netns use
+> + * memory outside of this cgroup. Do not use the current task: fqdir_init()
+> + * also runs when a module registers its pernet operations, for all the
+> + * existing netns, in the context of the task loading the module.
+> + */
+> +static void fqdir_memcg_init(struct fqdir *fqdir)
+> +{
+> +	struct obj_cgroup *objcg = NULL;
+> +	struct mem_cgroup *memcg, *old;
+> +
+> +	if (!memcg_kmem_online() || net_eq(fqdir->net, &init_net))
+> +		return;
+> +
+> +	rcu_read_lock();
+> +	memcg = mem_cgroup_from_virt(fqdir->net);
 
-    A --> L1 --> M --> L2 --> O
-                 ^
-                 |
-    B --> L1b ---+
+[Severity: Medium]
+Can remote senders now put unreclaimable memory into a cgroup that has
+nothing to do with them?
 
-A has the earlier deadline, so M and O run on the parameters of A.
-Each of two events gives M the donor B, and leaves O with the donor A:
-- The wait of A on L1 times out. The walk from M stops at the first
-  check.
-- Another task switches A to SCHED_OTHER. The walk from A stops at M
-  at the second check: A is no longer the top waiter of M.
+struct net comes from net_cachep, which net_ns_init() creates with
+SLAB_ACCOUNT. That means this lookup returns the cgroup of whichever task
+created the netns:
 
-O keeps the donor A until it releases L2. This goes wrong when A
-leaves the class or exits:
-- A switches to SCHED_OTHER. Its parameters are cleared at its 0-lag
-  time. replenish_dl_entity() then gives O a deadline of now. The
-  deadline tasks on its CPU wait behind O and miss their deadlines.
-- A exits. A is freed after its 0-lag time, and O then reads its
-  parameters from freed memory. "sched/deadline: Hold a reference on
-  the deadline donor of a boosted task" keeps them readable. The first
-  case then applies.
+net/core/net_namespace.c:net_ns_init() {
+    ...
+	net_cachep = kmem_cache_create("net_namespace", sizeof(struct net),
+					SMP_CACHE_BYTES,
+					SLAB_PANIC|SLAB_ACCOUNT, NULL);
+    ...
+}
 
-The locks can be PI futexes. Setting up the deadline tasks needs
-CAP_SYS_NICE. The other steps need no privilege: FUTEX_LOCK_PI calls
-with a timeout, and a switch of one's own task to SCHED_OTHER.
+Every queue created in inet_frag_alloc() and every fragment linked in
+inet_frag_queue_insert() is then charged to that objcg. Both happen only
+because packets were received. The only bounds are fqdir->high_thresh
+(4 MiB per fqdir by default, unbounded if the userns owner raises it) and
+a reassembly timeout that the sender can keep refreshing.
 
-Both outcomes were reproduced in a VM with one CPU. In the timeout
-runs, B waited on L1 itself. A third deadline task ran 3ms jobs every
-50ms while O held L2:
-- With the patch named above and without this one, it missed 1 or 2
-  of every 3 deadlines. The count depends on the case.
-- Without both patches, KASAN reported a use after free in
-  replenish_dl_entity() in 3 of 4 runs, with O holding L2 for 8
-  seconds.
+In the usual case, a flood of incomplete fragments can hold up to the sum
+of high_thresh over ipv4, ipv6 and nf_conntrack ipv6 inside the
+container's budget. This memory has no shrinker. The container's own
+GFP_KERNEL allocations then have to reclaim other memory or hit memcg OOM.
 
-Fix this by not stopping the walk early at a task with a deadline
-priority. The checks cannot see a change of donor, so the walk skips
-them at such a task. rt_mutex_adjust_pi() makes the first check before
-it starts a walk, and now skips it the same way. sched_setscheduler()
-needs this. A blocked SCHED_DEADLINE task can leave the class while a
-deadline task waits on it. It then takes the donor of that waiter, and
-keeps its priority and its deadline.
+Some runtime daemons create the pod netns from their own process (for
+example a CRI runtime). In that case the queues of every tenant are
+charged to the daemon's cgroup, e.g. containerd.service. Before this patch
+that memory was not charged to any memcg.
 
-The cost: a walk through a deadline-boosted chain always goes to its
-end. Such chains should be rare and short, and max_lock_depth still
-bounds the walk. Passing the change of donor down the chain would stop
-the walk earlier. But proxy execution should replace the donor later,
-and that code in the chain walk would then go again. A small change
-also suits stable.
+If that cgroup or one of its ancestors is limited (for example by an
+enforced system-reserved), could traffic to many pods push the daemon
+into reclaim or memcg OOM?
 
-With this patch, the third task met its deadlines, and KASAN reported
-nothing. This holds with and without the patch named above.
+The commit message says:
 
-Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
+    When a daemon creates the netns on behalf of a container, the queues
+    are charged to the daemon's cgroup, as struct net already is.
 
-Thanks,
+struct net and the other per-netns objects are bounded and cannot be
+grown remotely, but fragment memory can. Should the commit message
+mention this difference?
 
-Mathieu
+> +	for (; memcg && !mem_cgroup_is_root(memcg);
+> +	     memcg = parent_mem_cgroup(memcg)) {
+
+[ ... ]
+
+> @@ -372,9 +456,14 @@ static struct inet_frag_queue *inet_frag_alloc(struct fqdir *fqdir,
+>  {
+>  	struct inet_frag_queue *q;
+>  
+> +	if (!frag_memcg_charge(fqdir, f->qsize, GFP_NOWAIT))
+> +		return NULL;
+> +
+
+[Severity: Medium]
+Can this drop legitimate fragmented traffic when the cgroup is at
+memory.max only because of reclaimable page cache?
+
+GFP_NOWAIT has neither __GFP_DIRECT_RECLAIM nor __GFP_HIGH. Once
+page_counter_try_charge() fails, try_charge_memcg() goes straight to
+nomem and returns -ENOMEM. It does no reclaim and queues no async
+reclaim:
+
+mm/memcontrol.c:try_charge_memcg() {
+    ...
+	if (!gfpflags_allow_blocking(gfp_mask))
+		goto nomem;
+    ...
+nomem:
+	...
+	if (!(gfp_mask & (__GFP_NOFAIL | __GFP_HIGH))) {
+		ret = -ENOMEM;
+		goto out;
+	}
+    ...
+}
+
+A container doing file IO usually sits at memory.max, full of reclaimable
+page cache. For such a container, the queue charge here and the
+per-fragment charges in inet_frag_queue_insert() only succeed when
+consume_obj_stock() or consume_stock() find bytes or pages already in the
+receiving CPU's per-cpu stock. Otherwise the queue is not created, or the
+fragment gets IPFRAG_NOMEM, and the datagram is lost.
+
+Whether that happens depends on which CPU last charged the memcg, on
+RSS/RPS spreading, and on other memcgs evicting the stock.
+
+The notes below the --- say that refusing the charges at memory.max
+dropped 5-10% of the datagrams in this same page cache case. The "no
+loss" result reported for that case seems to depend on the per-cpu stock
+leakage, which the commit message only describes as weaker enforcement.
+
+The existing socket code behaves differently. mem_cgroup_sk_charge() uses
+gfp_memcg_charge():
+
+include/net/sock.h:gfp_memcg_charge() {
+	return in_softirq() ? GFP_ATOMIC : GFP_KERNEL;
+}
+
+In softirq, socket RX memory is force charged and pressure is applied
+afterwards. The packet is not refused.
+
+Should the commit message at least say that containers at memory.max can
+lose fragmented UDP, DNS or tunnel traffic this way?
+
+>  	q = kmem_cache_zalloc(f->frags_cachep, GFP_ATOMIC);
+> -	if (!q)
+> +	if (!q) {
+
+[ ... ]
+
+> @@ -471,13 +570,17 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+>  	 * Duplicates, however, should be ignored (i.e. skb dropped, but the
+>  	 * queue/fragments kept for later reassembly).
+>  	 */
+> -	if (!last)
+> +	if (!last) {
+> +		if (!frag_memcg_charge_skb(q, skb))
+> +			return IPFRAG_NOMEM;
+
+[Severity: Low]
+Can drops caused by the new memcg limit be told apart from drops of
+malformed datagrams?
+
+ip_frag_queue() only special-cases IPFRAG_DUP. IPFRAG_NOMEM therefore
+falls through to discard_qp, and the skb is freed with the default
+SKB_DROP_REASON_NOT_SPECIFIED. Overlap, too-big and mixed-secpath errors
+get the same reason:
+
+net/ipv4/ip_fragment.c:ip_frag_queue() {
+    ...
+insert_error:
+	if (err == IPFRAG_DUP) {
+		SKB_DR_SET(reason, DUP_FRAG);
+		err = -EINVAL;
+		goto err;
+	}
+	...
+discard_qp:
+	inet_frag_kill(&qp->q, refs);
+	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
+err:
+	kfree_skb_reason(skb, reason);
+    ...
+}
+
+ip6_frag_queue() in net/ipv6/reassembly.c follows the same pattern.
+
+The new-queue path has the same gap. When frag_memcg_charge() fails in
+inet_frag_alloc(), inet_frag_create() returns NULL without setting
+*reason, and ip_defrag() frees the skb as NOT_SPECIFIED.
+
+Killing the queue on IPFRAG_NOMEM is described in the commit message, and
+nf_ct_frag6_queue() does the same. lowpan_frag_queue() only frees the skb
+for all insertion errors, and that predates this patch. What remains is
+the drop reason.
+
+The existing per-netns limit in inet_frag_find() reports
+SKB_DROP_REASON_FRAG_MEM_LIMIT. Could the memcg failures use that reason,
+or a new one?
+
+>  		fragrun_create(q, skb);  /* First fragment. */
+> -	else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+> +	} else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+
+[ ... ]
 
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213081138.2237272-1-flashhhhha%40gmail.com
