@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509983;
-	b=lYoF2PvbIeUSiA5f6Dke3J+uQ5UaURe/FJYygO25Mjmo1IrCW5/gFI/MHVAPQVrgelFr
-	 XyyGG/7XHDRfQ6VD/yT/LnoAi0tWxbn8Z1xQCBr1tLr+/8lR6wEP3i2kRNxByERtRs0TL
-	 GDqCaacIlepmXmdaG0VJDU0cJZN7+5hNfOHXQ/8vIASlUnK5x875NaFZcy+6iTAcf+0lg
-	 mkS6aXG7xm9Rneb2RUzuoychfEH5LsjfT4F5JTUndytwNlll43+DqXUrxQ1H7HDVkQXZ7
-	 X04kshg8T9Ms8ln48HCKonYL7Jz7PVchBy/5FwedriNNJ1r9Qwh4ZuxrkWcI+rQ8XlA==
+	t=1797511790;
+	b=R2YjinLH2cP20ihNqfEAzVu3AU6zk5oS39mypJB71I0s/dkeuM2b5aZzPvmHYuZqoflv
+	 S/vpQW5FPj3GeIgHHCUmEQM/eCgdkod0XTaHMTVzdc6kFbK5xOkdlSza3ybwuZEWPLG0j
+	 8EdrWTyonBDNvO0gL4w+mgttTJm9dYQH/drJ2C6ymhuLs4/Kks1ZIc2llCB6hjnmLTbHa
+	 T23QjlWTs2Jr7uLMh7XFnlYQ8O9IBAHWmT1MTyg5yURFd171vN/Q9UjIGP7Xwpoxuzki9
+	 EHVk/eSeDWRMofGLnq0o6VjHLakENyTvkKRTkrKAzghWyQXSE7ZC9Kg88sedkomsfwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509983;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
-	 X-Spam-Flag:UI-OutboundReport;
-	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
-	b=z7eNq/C51XSr0MfBqUy4Gh4hOoXTb/L8mbwsnqqHw+zdR8mRQjCcgyaDPZqCI6y9Qi7A
-	 ywTLuDOClF8QXEazvOlK/Or/SPEzEG/8CjmQy012vARAdsmA88XaAQsbvqM3CkK4/GP5O
-	 UIoRrFEFBk4x10s7KWHD8DpgsNo3AJrE21a9wyLk3wW9nDdQfp8mMDre744IGI29pkUu1
-	 sxxn0+4+tiAhi4m+XW8fNjtZGcIsKqMIzqTwFY1cR7CU1apj92pCvjiYrK2jQadrBXtkS
-	 im1UnQ5OxKjb1CEyC3ynVPfEU88zsxoOieZ4e1ykntB3PmTH1gGw7BxMVhZZs/kN3SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511790;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YbcIA9M64L33eay6rO/6psvcxwvYjUxfBkTmnYPHkMs=;
+	b=UHgiOT3kFbTx3Jg+1el3BBpgdNnQEmtdP2gHiJ8JxlI9qQwSplrE2ZFT5jkzY4fyq/zd
+	 nFZ/TFmMAq8d2U57YfHwenstGTzC+dgEeoB7jXSHs7a1KdJLdrXS8Pi0/KXoKKe7qxIfH
+	 PUPIq1f6Xd6obmMDpClLUgaO/WZQvctTYRdoeH2p0zLG4Kjb749lfvBNk/5Vk0fOYV9+V
+	 kn6oR+S/RCUUR7g1igsymQZUpXPggGDIBsH6lwAe33QCYFK1YNdzR1LLylq3aGRIgYkDC
+	 ZJrDU6NagVFhHX6aHOF4RbBUZ/cqSNDyYWj7Zbi3eSBuLKKSgmSfWX6VQ4ltUkXC8pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucasjacques.com;
-	spf=pass smtp.mailfrom=lucasjacques.com;
-	dkim=pass header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE;
-	arc=none smtp.remote-ip=212.227.126.133
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IQp1Ddsi;
+	arc=none smtp.remote-ip=95.215.58.16
+Received: from mta1.migadu.com (out-16.mta1.migadu.com [95.215.58.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9A6606A31D
-	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 12:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D9A6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucasjacques.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucasjacques.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611C6606A329
+	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 12:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611C6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE
-DKIM2-Signature:  i=1; m=1; t=1797509973;
- mf=PGNvbnRhY3RAbHVjYXNqYWNxdWVzLmNvbT4=;
- rt=PGNncm91cHNAdmdlci5rZXJuZWwub3JnPg==;
- d=lucasjacques.com;
- s=s1-ionos:rsa-sha256:WvkfN8o7IdkjT5LRwoXFSc5RUo1v
-   KJC7xUUwdDOVi5CYGq8//Exl5L1UROLRqO+l/dWHo/BdGeY0yhJvwmNt4CwsATPPMPk1dpAXPf2
-   1SVx/s3SYMA9xxUmWg3oFGCbtA7T7HVuIQRE680nUBvz/IsHHee9tR9lWkkyGdAgXdC2OtUpJ6W
-   xjLgDFx80aj1CnnlRXLoe5LP9hhUkTGX6k/9mwSCe0ECvsfn6FOJaJR58YOgsQjSeNjJLHoUUW5
-   IouTMgsVYIrpUDrdMQ8GD8TxUmgUzyDCod48BzfWK9SOlH8fw7b3ev0fnHU8hXPDBYywqjo1rtD
-   +nn8nwWlg5x77Q==;
-Message-Instance:  m=1;
- h=sha256:
-   XdHuf8+5oO1pU7mYbl6/dVe+/5OyLiXPkJGP8FZxsLo=:
-   Alz8IAtRJWOBq40j2zON5lN2miVaVn1iE/qa4o/+r9U=,
-  sha512:
-   kbvWC1J2QYnwcIGb0v0rlGd8CTNvuEWXalU/xr+X6cSyTyx/CiCsI3BdnPl1BvWMkvTkhE5DT/EolhaU0x3KZg==:
-   YWp5sg/18bYDKYuV6Lhm28RhLgZ4LRToAMpeu+ET4w4fIBHZ6/oYlDlR9Il9+vWoC2ps7bX4oESndzh2VllExg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucasjacques.com;
-	s=s1-ionos; t=1797509973; x=1798114773; i=contact@lucasjacques.com;
-	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=MJHsl5TEHGCuCi5w5QxZ1G5U3NmG2zwcYFEKzX9L5yEVzX/uHaFbwVIjaTuNCfEw
-	 Z4HRyu8H/LIHPGRGR9kSmEhBXjVPlQPsA+R+InHktrIh/AZjN9h8jmJyElMBTNpnM
-	 s1Gt0ZPIjseFwwSkiGnhiePLYU3FAy4zDZRXRI8zvO8bj4PJKsI+vPK/lg73lOrFg
-	 ZGG2yj6Cu1rtt7hmqZ/ZBk/inpq+6u5WnFadoyVGQ9buLP/5xfX/Q7UXp9ytqblGQ
-	 MWbYMrVlGCZrU1/04vCOFGXHVlDPGFyp58WEpzsSsspApJvUk2sEfW41Bjq4l6EBS
-	 FzFIRzAt+Cgu+qEAwQ==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
- [213.165.67.103]) with ESMTPSA (Nemesis) id 1Mwfj0-1yanU72eHi-00qrJS; Thu, 17
- Dec 2026 13:19:33 +0100
-From: Lucas Jacques <contact@lucasjacques.com>
-To: axboe@kernel.dk
-Cc: tj@kernel.org,
-	josef@bacik.io,
-	cgroups@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lucas Jacques <contact@lucasjacques.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
-Date: Thu, 17 Dec 2026 13:19:29 +0100
-Message-ID: <20261217121929.33229-1-contact@lucasjacques.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IQp1Ddsi
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=05sspAiKWAVbUBDVeTEcYhfFRKk9TTpGg5JPxheaBkA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797511787; v=1; x=1798116587;
+ b=IQp1DdsilgpEoDeFBkBrlvNfWWA9KEQ8QROZtcqcIS7bqPEGN9fjnY4DdfirG61wqTxBV66c
+ vEOCp/d5tRe2i2DaAGU+8X9fMK5ZWF1Vq8Jo+UIzLpDE6Nrdk3rx/pwhtMteW5AZI4UAL8PwVx+
+ PUN3yYx+J4jIkF4ZpvrNtBVE=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id de2ebe9df229b485;
+	Thu, 17 Dec 2026 12:49:47 +0000
+X-Mizu-Trace-ID: de2ebe9df229b485
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <eac9f1eb-421c-4aa8-99d7-51a065fd31b6@linux.dev>
+Date: Thu, 17 Dec 2026 20:49:37 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -90,135 +58,131 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ervjw+//Je9Bwi+8l0ERsS63En/qsoEEVwTIAqq9kRTnWjutdnh
- QonSvee5eyvAwk6AYiik76whv3ccPPXuQioRKlUYv0qp1zL6rLFBb486yBFlbrsg5uORJnd
- iUON4YdldlvRCjtriyCVALztyyEXnpinVXf8nd5KovspkQcHJVKiR6sQxGL7BTyvOCu6gfP
- 3HnzMWKi2LS1W2VhU4SNw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:bcLDmvpftLE=;+TPLnrVgWxA56+F1dyNnZMwWyeO
- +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
- D6NqZJOqw5I2ZfHZGwxEGjDiBtlYwFY=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/13] cgroup: Rename the task walking seq_file handlers
+ to cgroup_threads_*()
+To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ Zhan Xusheng <zhanxusheng1024@gmail.com>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-8-tj@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261215205342.1042564-8-tj@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-throtl_trim_slice() reads jiffies twice: once to set slice_end and once
-to compute how far slice_start advances. If the CPU stalls between the
-two reads, slice_start can pass slice_end, and the next trim of that
-group hits:
 
-  BUG_ON(time_before(tg->slice_end[rw], tg->slice_start[rw]));
 
-On bare metal the window is a few instructions, but a guest vCPU can be
-descheduled by the host right there. We hit this three times on a KVM
-guest running 6.12.12, where any parent of an io.max limited cgroup can
-trigger it, with slice_start 1-2 jiffies past slice_end in the oops
-registers:
+On 12/16/2026 4:53 AM, Tejun Heo wrote:
+> cgroup.procs and cgroup.threads share the seq_file handlers which walk
+> tasks, and they are named after cgroup.procs. Rename them to
+> cgroup_threads_*() to prepare for cgroup.procs getting handlers of its own.
+> No functional change.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> ---
+>   kernel/cgroup/cgroup.c | 28 +++++++++++++---------------
+>   1 file changed, 13 insertions(+), 15 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index d5618f6c5552..a6816c01550c 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -5635,7 +5635,7 @@ void css_task_iter_end(struct css_task_iter *it)
+>   		put_task_struct(it->cur_task);
+>   }
+>   
+> -static void cgroup_procs_release(struct kernfs_open_file *of)
+> +static void cgroup_threads_release(struct kernfs_open_file *of)
+>   {
+>   	struct cgroup_file_ctx *ctx = of->priv;
+>   
+> @@ -5643,7 +5643,7 @@ static void cgroup_procs_release(struct kernfs_open_file *of)
+>   		css_task_iter_end(&ctx->procs.iter);
+>   }
+>   
+> -static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+> +static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> @@ -5654,8 +5654,7 @@ static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+>   	return css_task_iter_next(&ctx->procs.iter);
+>   }
+>   
+> -static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
+> -				  unsigned int iter_flags)
+> +static void *__cgroup_threads_start(struct seq_file *s, loff_t *pos, unsigned int iter_flags)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+> @@ -5677,7 +5676,7 @@ static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
+>   	} else
+>   		return it->cur_task;
+>   
+> -	return cgroup_procs_next(s, NULL, NULL);
+> +	return cgroup_threads_next(s, NULL, NULL);
+>   }
+>   
+>   static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+> @@ -5693,11 +5692,10 @@ static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+>   	if (cgroup_is_threaded(cgrp))
+>   		return ERR_PTR(-EOPNOTSUPP);
+>   
+> -	return __cgroup_procs_start(s, pos, CSS_TASK_ITER_PROCS |
+> -					    CSS_TASK_ITER_THREADED);
+> +	return __cgroup_threads_start(s, pos, CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED);
+>   }
+>   
+> -static int cgroup_procs_show(struct seq_file *s, void *v)
+> +static int cgroup_threads_show(struct seq_file *s, void *v)
+>   {
+>   	seq_printf(s, "%d\n", task_pid_vnr(v));
+>   	return 0;
+> @@ -5824,7 +5822,7 @@ static ssize_t cgroup_procs_write(struct kernfs_open_file *of,
+>   
+>   static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+>   {
+> -	return __cgroup_procs_start(s, pos, 0);
+> +	return __cgroup_threads_start(s, pos, 0);
+>   }
+>   
+>   static ssize_t cgroup_threads_write(struct kernfs_open_file *of,
+> @@ -5845,19 +5843,19 @@ static struct cftype cgroup_base_files[] = {
+>   		.name = "cgroup.procs",
+>   		.flags = CFTYPE_NS_DELEGATABLE,
+>   		.file_offset = offsetof(struct cgroup, procs_file),
+> -		.release = cgroup_procs_release,
+> +		.release = cgroup_threads_release,
+>   		.seq_start = cgroup_procs_start,
+> -		.seq_next = cgroup_procs_next,
+> -		.seq_show = cgroup_procs_show,
+> +		.seq_next = cgroup_threads_next,
+> +		.seq_show = cgroup_threads_show,
+>   		.write = cgroup_procs_write,
+>   	},
+>   	{
+>   		.name = "cgroup.threads",
+>   		.flags = CFTYPE_NS_DELEGATABLE,
+> -		.release = cgroup_procs_release,
+> +		.release = cgroup_threads_release,
+>   		.seq_start = cgroup_threads_start,
+> -		.seq_next = cgroup_procs_next,
+> -		.seq_show = cgroup_procs_show,
+> +		.seq_next = cgroup_threads_next,
+> +		.seq_show = cgroup_threads_show,
+>   		.write = cgroup_threads_write,
+>   	},
+>   	{
 
-  kernel BUG at block/blk-throttle.c:585!
-  RIP: 0010:throtl_trim_slice+0x2c6/0x370
-  Call Trace:
-   __blk_throtl_bio
-   submit_bio_noacct
-   bio_submit_split
-   blk_mq_submit_bio
-   blk_throtl_dispatch_work_fn
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
 
-Current kernels need a longer stall, more than two 100ms slices, and only
-a group without an iops limit trimming for a BIO_BPS_THROTTLED bio skips
-the slice update that would repair it, but the BUG_ON is still reachable.
-
-Read jiffies once and use it for both computations.
-
-Developed with an AI coding assistant (Claude Code, Anthropic), which
-analysed the crash and wrote this fix and a reproducer; I reviewed both.
-
-Fixes: d1ae8ffdfaa1 ("blk-throttle: Trim/adjust slice_end once a bio has b=
-een dispatched")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lucas Jacques <contact@lucasjacques.com>
-=2D--
-
-Notes:
-    Reproducer: block/for-7.5/block plus a test-only mdelay(500) after
-    throtl_set_slice_end(), in a 4-vCPU QEMU guest, with a parent cgroup
-    limited by wiops, a child limited by wbps, and 1M O_DIRECT writes from
-    the child to null_blk with max_sectors_kb=3D64. Without this patch the
-    first delay hits the BUG_ON (blk-throttle.c:666); with it, 96 delays
-    pass and the writes complete.
-
- block/blk-throttle.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/block/blk-throttle.c b/block/blk-throttle.c
-index 78a2c6aca5f..39f1175430c 100644
-=2D-- a/block/blk-throttle.c
-+++ b/block/blk-throttle.c
-@@ -658,7 +658,7 @@ static int throtl_trim_iops(struct throtl_grp *tg, boo=
-l rw,
- /* Trim the used slices and adjust slice start accordingly */
- static inline void throtl_trim_slice(struct throtl_grp *tg, bool rw)
- {
--	unsigned long time_elapsed;
-+	unsigned long time_elapsed, now;
- 	long long bytes_trim;
- 	int io_trim;
-=20
-@@ -679,10 +679,10 @@ static inline void throtl_trim_slice(struct throtl_g=
-rp *tg, bool rw)
- 	 * sooner, then we need to reduce slice_end. A high bogus slice_end
- 	 * is bad because it does not allow new slice to start.
- 	 */
--	throtl_set_slice_end(tg, rw, jiffies + DFL_THROTL_SLICE);
-+	now =3D jiffies;
-+	throtl_set_slice_end(tg, rw, now + DFL_THROTL_SLICE);
-=20
--	time_elapsed =3D rounddown(jiffies - tg->slice_start[rw],
--				 DFL_THROTL_SLICE);
-+	time_elapsed =3D rounddown(now - tg->slice_start[rw], DFL_THROTL_SLICE);
- 	/* Don't trim slice until at least 2 slices are used */
- 	if (time_elapsed < DFL_THROTL_SLICE * 2)
- 		return;
-
-base-commit: f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
-=2D-=20
-2.54.0 (Apple Git-157)
+-- 
+Best regards
+Ridong
 
