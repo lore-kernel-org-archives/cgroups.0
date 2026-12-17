@@ -1,127 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504678;
-	b=biTsX76dZWopb32lkElzI2nBGtsiBGA/wJgYAqi069Oeej83VgIk0GFqg6NyI8K2xFEg
-	 edh7x+2oDf77Ye1yTPayTmf0SY+jhAcUdInd920L5khICYLYLl6xVkaR6JAHBLJPIZOrV
-	 mhUcvbCgROjkdTLHOpVHDbne43vm8Zz2Csz2g3Bbn/uDBDi4jgvoAxw11cNji2Ag9TWib
-	 /6xPGzyjaeHl3VZ/Z040ot+SJUIZdrY0oEz+OpdSocruE+14O5OKj0i/xSAa1ZN0sYjhR
-	 DDaGMxIwkarWTCQpL2Si3m7bpXejbnPpK3tfUfJBLHkiFyE6JSr2dT1dNxIZdMPAN3w==
+	t=1797507522;
+	b=u48GVUGSPJdJ6oJ9Cej5ceaGvD6szp/EoFMvL/0T9ea0a7Le6YMztL//0I4TrrMrrHYP
+	 NID+uCRqNwhn+50yt7zZoSIqzD2m1Lvu2DaFRG7+RICFy0+kWZgoz3poT91klkPilMbR3
+	 DwtTDT3RpoWCtsOSWP13M7y5YD701WQsFuG2yT0xJB5eO4JOJXMnta8/3MkBFAUurjCZy
+	 PyvMzlx6O6qdxcXxArox7PUTPttmTQVEml96v+55yIbnzWUVL2V/8OvOagZfeOLB9bGwF
+	 McUUUcmNkjjLjj7HsuRg5ZunQWkYb+u7Y7MezOUuij538evU5ASKwVe2BTQVPWer5qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504678;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
-	b=3t59QFwCKcEuBIpSXlexiYqSltE3D851fDOthGoFQai8WZiaKwGMWz8TF3I5EN/AMD8L
-	 QtJYdS/6mXopnY52JNa0sFpeNHkAGCrfRyprFgHcVNk7J1yU/cl4a31eb2ahFV22z2GwE
-	 Fv0ZqgUGzxfpSrHvEYE9gIOqNIrrki9htxC+WM45CVqpSnpf+SgKVxb2Sz10nhfurSXv9
-	 dB81CJhHUKtVTyWOvE55VJ3nseh26OlZpp99pxfRCpnmkjBX1R4SlcNeb7tx5M82i07Hf
-	 khOsyw1twzRs1S0pLgGK0ct6NNYmNXsrYItLA5bxqcrkwU/M7lEC/0/e1tOT9Vpy1Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507522;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=QMdON+VppTYB42Szlxt1bXlf7idVw4EZiz9v9SUcY/Q=;
+	b=2sj52kkt6yuH5lNB/FJ9Cf+03k0PIY+hIhJk/qG++fVWiW/zZ5ZWjuLSx+U9uK741rq+
+	 gsDkEat1YATWXxCDLr8E2YMmabmkF7/m6yy6nRrbxRU5x5X7r3InP2y27b90DMOU+PS5M
+	 iL9Thec7GG4nD3VRf44TWZJnB+g+/oGq49s3Svx6OzfiMOta5LuCsJ0p0WrgxLQqL6TL5
+	 k2ivAYyZFThaf9OzagFBt/4BWRZUG8PBDO7QEPNuHmJ3R+Lk/LDaXMD26q2E3pXno57Y6
+	 NIBB4eikWck5XHk5WjtfXUGtBLmH32JNg1Rjb9QBZ1MYS7QNsn3jqKxGC1G27sn8skg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OI+hywu2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MaxyUNGr;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.199
+Received: from mail-oi2-f7.google.com (mail-oi2-f7.google.com [74.125.231.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C57D606A32C
-	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 10:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C57D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OI+hywu2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MaxyUNGr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797504676;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
-	b=OI+hywu2bVAsfu0u8hwEhVQqz2b5cX1KotL2dEePNIwpt95b3OIQNDmdBnMhQirDq/5kCW
-	zhWcwpbFfn/Weu3PEu6WXGRGZ00wEA4Sz6IlaFgCDPlXeGQOdts/2kh+Wo5Rx6HKbwQP+P
-	Y3A9PS5WfojPi7/omxfXh8mNziUS2y0=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-35-hjC3Jw0-ODSrR71r_rwIOQ-1; Thu, 17 Dec 2026 10:51:14 +0000
-X-MC-Unique: hjC3Jw0-ODSrR71r_rwIOQ-1
-X-Mimecast-MFC-AGG-ID: hjC3Jw0-ODSrR71r_rwIOQ_1797504673
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso5683645e9.1
-        for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 02:51:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797504673; x=1798109473; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
-        b=MaxyUNGrvEVQXxVl0QUv4qRWs38H84EBjDqjb0T1yHfjMI73lWu125s4GCEb5dsb9m
-         pZ5gcvjJ2DSXC7vTuXGwYQ6Gsh7r2fVNWuWBTa5zO1OJDwGJTbIUegUwuX5hdYINFxj6
-         CGcwB0Rq0+YhfQtepSWXF9F97Ehc+AoeRsCw0y/+zZQUk0eokOTv7ev+oiWkmBqL0xTe
-         f0lH26OE4iSS7nWFjHFuH5QCK9ZTDdU4P6M8jvbLcS4l/suU0AcCTQEBKKTJKwkijFec
-         df9W91E/pJ8AYtUzQ2kBJqy3MMAKI0aIuwMgsinF3iyDgp2TiMo1m4pQjfIF2AlZe9X2
-         G9Mg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A05606A32C
+	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 11:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A05606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f7.google.com with SMTP id 5614622812f47-4b94bb43008so51285b6e.0
+        for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 03:38:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504673; x=1798109473;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797507521; x=1798112321;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
-        b=iQRLIuX93mrdBOaGlj4gVLTQH2joabzB3A4HcHnabWzrK4Q05pAToHZ1oTIXLQYMMe
-         dmrByOCj5TlnlWRJfngqHB0Bmq4A4z71WpNd60pYStsR32ad3qK6i7BUl71FRVkhHjku
-         BJHl17MBCyrfjEhqrDxGh61hckttCw7di4bhn9lgdxK8ozUm6kdwbRp5uzFIUFUp4Xwh
-         aXSh9v9/EcTnkq0mch6Hx8Xss6QYSZ5c35KXGPlu8z/N12OiTUlcxvg9WocVhomfEUNv
-         udtOTgYZfkeH6EjstuPXYtvOZ7o1O1WRCVBqye4HhNtKLN0ML+Oa/qn3L+fNm7/idcaR
-         PDJQ==
-X-Forwarded-Encrypted: i=1; AL+hErF6nq3a1VC+084dSluLdnNoYZ2eBOOJAJdHd/6b4WsHi+Gkt/3Tk1Qdi/FwG4ryv8iZagaWDlGI@vger.kernel.org
-X-Gm-Message-State: AB4q+uESJayH3zqQJVf0wTuvhNxlkQktns/WZNW6+loBDeSVpXu/FPdD
-	muzcmvR557CPMNdFSsXiHHu3C7ilFmLpzzBkNZHcJZz/mBXP+osGFn/Znq3VPYGzJgYqE08dban
-	3lojttvTeMK4Un7EiKgLLXsb9smMCaZhGr29lYb/lp16JkjtwAN6PjGwGDrM=
-X-Gm-Gg: AZFdTZdgx69i176KrDJMHsw18XjUGRE6X+YPylH/E4jWZF321LxxBTcJxbrI3CTDSVX
-	+nx4y3wVVB+LCLcskDqmW8AZW9gicriQLrrMGbXs9vZ6Z0bzmZ+B2iMAPKNMMLo62zuDEohwHzR
-	7hfxCv7JD7gekTrk4IZCW0nHWaiskpkjs/NNwvoGgBawKIeWcapKcvlez6VDeSLT1sySO79O3Uq
-	5+MPdIoJUR3Y30C1RsJCITX6TA1CGqI59rgCE+FyOsVA+torg7kUHMRMEG2vi3eQI1QbV91q8O+
-	7n2jFwHIsJTQCefnSDbHpIEivWjFhD1TkqMEamgyjdIr79mvQ8NUjeQi0SP/AnUAdsfXYqVXFHb
-	lCsmuENgyyAVtt8e5taxV+pyz4Di8gd8Ydipw8vlFBbxcK4KWbEiMA4UIuyiJAepZtnLBgznUE5
-	aCkvSRATg7roUcEg==
-X-Received: by 2002:a05:600c:8b6d:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bd9e0eaa05mr21730225e9.35.1797504672464;
-        Thu, 17 Dec 2026 02:51:12 -0800 (PST)
-X-Received: by 2002:a05:600c:8b6d:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bd9e0eaa05mr21729505e9.35.1797504671937;
-        Thu, 17 Dec 2026 02:51:11 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm295599385e9.15.2026.12.17.02.51.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:51:10 -0800 (PST)
-Date: Thu, 17 Dec 2026 11:51:07 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the
- chain
-Message-ID: <ayO-mwcdEeex7ks0@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
- <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
- <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
+        bh=QMdON+VppTYB42Szlxt1bXlf7idVw4EZiz9v9SUcY/Q=;
+        b=zP97BBoRPALUIZZ2LfDUcrF9FprdnJGwQfhsh408PZ0ICjbW/arIf9F3WLgzPkGft/
+         wmio5CXZap30hXA3Z1A/5VbX+EiCecpjEzZdzdly1xea9I4QCVgbPH/JHoyAu9Pxv47r
+         rHeua80e0+p9WstW35T9X515lgni258vVhI59OqHrX/QA2hJTvQtJ2LwTjk3ZI75o4KF
+         uLDTNH8QBoUxBfaIf7KqSvYiIQaX4NygrhYwGoxjjzlP59s4SfaPAqkGnXfFovtIqkSe
+         KHvt0EiqQpcw2vPLCXVIthtq61MQQXlhAtQnOpsKnv4q9OTdXfwG0RuT2mlsnz141wpp
+         fV0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGMzY/+KOQtdA85FJswUnNmGO4v2l+zN8il2EXEmxoSOpwbWgy0g9/kIV2ZfONo29wXIvS2MeiC@vger.kernel.org
+X-Gm-Message-State: AB4q+uE610e+NPFWs5X5SL9eU+Ha2+tWEoG5zumOrBbyoRKALaMTCum3
+	eSY5FN6+sv3+zIqFoRn8iOy5hXJW7IekVeXE10ZuJqkm0EJMlOGmHFItc2KW4FJYQ86XsV471Hy
+	cNij6OtVD1OmXAkiRacxuRbETwZ9VQQgY8hSmyTCaSEa3ZhYkRkI2Lw85mRk=
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -131,169 +58,299 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
+X-Received: by 2002:a05:6808:318b:b0:57d:108f:2461 with SMTP id
+ 5614622812f47-58272db3fffmr798590b6e.30.1797507521634; Thu, 17 Dec 2026
+ 03:38:41 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:38:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b23c9c1.85da8077.280ac3.0005.GAE@google.com>
+Subject: [syzbot] [block?] KASAN: slab-use-after-free Read in bfqq_group
+From: syzbot <syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, cgroups@vger.kernel.org, josef@toxicpanda.com, 
+	lee.tibbert@gmail.com, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, lucmiccio@gmail.com, oleksandr@natalenko.name, 
+	paolo.valente@linaro.org, syzkaller-bugs@googlegroups.com, tj@kernel.org, 
+	yukuai@fygo.io
+Content-Type: text/plain; charset="UTF-8"
 
 Hello,
 
-On 16/12/26 17:20, Mathieu Desnoyers wrote:
+syzbot found the following issue on:
 
-...
+HEAD commit:    239844758791 Merge tag 'watchdog-for-v7.4-rc7' of git://gi..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=11f35d6d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=1aa50774379f0420d8f9
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-> The next version carries your patch as 01, in place of mine, with you
-> as its author. Can I add your Signed-off-by? Here is the changelog I
-> wrote for it. Please correct anything you see wrong.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Sure, thanks for writing it up.
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-23984475.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/3db534752eae/vmlinux-23984475.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/ff1099c8da19/bzImage-23984475.xz
 
-I found the changelog a bit hard to follow, mostly because the checks
-come before the chain they apply to. Below is a reworked version: the
-example moves right after the first paragraph, and the rest is a
-little shorter. The content is the same, except for the cost paragraph
-(see after it). It carries my Signed-off-by. I left yours out, since I
-changed your text: please add it back if you're fine with the result.
+The issue was bisected by AI to:
 
-  rtmutex: Do not stop the chain walk early at a deadline task
+commit 24bfd19bb7890255693ee5cb6dc100d8d215d00b
+Author: Paolo Valente <paolo.valente@linaro.org>
+Date:   Mon Nov 13 06:34:09 2017 +0000
 
-  A task boosted by a SCHED_DEADLINE task runs on the parameters of its
-  donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
-  priority inheritance with multiple scheduling classes"),
-  rt_mutex_setprio() copies the donor of the top waiter to the owner,
-  not the waiter itself: a waiter in the middle of a chain can be a
-  SCHED_OTHER task, with no deadline parameters of its own. So the
-  owners along a deadline-boosted chain all point at the deadline task
-  at the head of the chain, unless they have an earlier deadline of
-  their own.
+    block, bfq: update blkio stats outside the scheduler lock
 
-  For example, O and M are SCHED_OTHER tasks, and A and B are
-  SCHED_DEADLINE tasks. A task points to the lock it waits on, and a
-  lock points to its owner:
+reasoning:      https://syzkaller.appspot.com/ai_job?id=356dd2e5-0c7b-4dc9-a997-d0a16110ab08
 
-      A --> L1 --> M --> L2 --> O
-                   ^
-                   |
-      B --> L1b ---+
+AI-generated root cause summary:
+In `bfq_insert_request()`, `bfqd->lock` is released before calling
+`bfq_update_insert_stats()`, leaving the request `rq` visible for immediate
+dispatch and completion while `bfq_update_insert_stats()` subsequently
+dereferences `bfqq` without holding `bfqd->lock` or a dedicated reference to
+`bfqq`. Concurrently, `blk_mq_submit_bio()` transfers its sole `q_usage_counter`
+reference to `rq` before calling `blk_mq_insert_request()`, so as soon as
+another CPU dispatches, completes, and frees `rq` (`__blk_mq_free_request()` ->
+`blk_queue_exit()`), `q->q_usage_counter` can drop to zero while the submitting
+task is still inside `bfq_insert_request()`. This allows a concurrent
+`elv_iosched_store()` -> `elevator_change()` -> `blk_mq_freeze_queue()` to
+complete and execute `elevator_exit()` -> `bfq_exit_queue()`, which drops the
+remaining `bic` and async group references and frees `bfqq` before
+`bfq_update_insert_stats()` calls `bfqq_group(bfqq)`.
 
-  A has the earlier deadline, so M and O run on the parameters of A.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=1aa50774379f0420d8f9
 
-  When a waiter changes, the chain walk passes the change down the
-  chain, one owner at a time. At an owner in the middle of the chain,
-  the walk stops early in two cases, because nothing below can change
-  then:
-  - the owner already waits on its lock with its current priority and
-    absolute deadline;
-  - the waiter which the walk followed to the owner is not its top
-    waiter.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com
 
-  These checks compare only priorities and absolute deadlines. Since
-  that commit, the walk also passes down the donor, and the checks
-  don't look at it. In the example, the donor of M can change while M
-  keeps its priority and its absolute deadline: M sleeps on L2, so it
-  is not replenished meanwhile. The walk then stops at M, and O keeps
-  the old donor. Each of two events gives M the donor B, and leaves O
-  with the donor A:
-  - The wait of A on L1 times out. The walk from M stops at the first
-    check.
-  - Another task switches A to SCHED_OTHER. The walk from A stops at M
-    at the second check: A is no longer the top waiter of M.
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 24bfd19bb789 ("block, bfq: update blkio stats outside the scheduler lock")
 
-  O keeps the donor A until it releases L2. This goes wrong when A
-  leaves the class or exits:
-  - If A switches to SCHED_OTHER, its parameters are cleared at its
-    0-lag time. replenish_dl_entity() then gives O a deadline of now,
-    and the deadline tasks on its CPU miss their deadlines.
-  - If A exits, O reads its parameters from freed memory.
-    "sched/deadline: Hold a reference on the deadline donor of a
-    boosted task" keeps them readable, and the first case applies.
+==================================================================
+BUG: KASAN: slab-use-after-free in bfqq_group+0x38/0xa0 block/bfq-cgroup.c:324
+Read of size 8 at addr ffff8880358feea8 by task syz.0.0/5365
 
-  The locks can be PI futexes. Only setting up the deadline tasks
-  needs CAP_SYS_NICE: timed FUTEX_LOCK_PI calls and a switch of one's
-  own task to SCHED_OTHER need no privilege.
+CPU: 0 UID: 0 PID: 5365 Comm: syz.0.0 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ bfqq_group+0x38/0xa0 block/bfq-cgroup.c:324
+ bfq_update_insert_stats block/bfq-iosched.c:6223 [inline]
+ bfq_insert_request block/bfq-iosched.c:6289 [inline]
+ bfq_insert_requests+0x3b80/0x50c0 block/bfq-iosched.c:6302
+ blk_mq_insert_request+0x77d/0x9a0 block/blk-mq.c:2663
+ blk_mq_submit_bio+0x2152/0x2eb0 block/blk-mq.c:3239
+ __submit_bio_noacct_mq block/blk-core.c:755 [inline]
+ submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
+ gfs2_log_submit_write+0x7e/0xb0 fs/gfs2/lops.c:247
+ __gfs2_log_flush+0xaed/0x1d90 fs/gfs2/log.c:1142
+ gfs2_log_flush+0x34/0x50 fs/gfs2/log.c:1217
+ gfs2_write_inode+0x1cd/0x360 fs/gfs2/super.c:450
+ write_inode fs/fs-writeback.c:1629 [inline]
+ __writeback_single_inode+0x69d/0x1220 fs/fs-writeback.c:1872
+ writeback_single_inode+0x544/0xf70 fs/fs-writeback.c:1947
+ sync_inode_metadata+0x122/0x1d0 fs/fs-writeback.c:3122
+ gfs2_fsync+0x1bd/0x350 fs/gfs2/file.c:769
+ __gfs2_fallocate+0x1ad2/0x1e60 fs/gfs2/file.c:1375
+ gfs2_fallocate+0x37f/0x4c0 fs/gfs2/file.c:1422
+ vfs_fallocate+0x65a/0x7e0 fs/open.c:338
+ ksys_fallocate fs/open.c:362 [inline]
+ __do_sys_fallocate fs/open.c:367 [inline]
+ __se_sys_fallocate fs/open.c:365 [inline]
+ __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fe26aba9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fe266f2efe8 EFLAGS: 00000246 ORIG_RAX: 000000000000011d
+RAX: ffffffffffffffda RBX: 00007fe26ae36760 RCX: 00007fe26aba9c99
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
+RBP: 00007fe26ac3b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe26ae367f8 R14: 00007fe26ae36760 R15: 00007ffc021b0a18
+ </TASK>
 
-  Fix this by not stopping the walk early at an owner with a deadline
-  priority.
+Allocated by task 5365:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ unpoison_slab_object mm/kasan/common.c:354 [inline]
+ __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_node_noprof+0x34f/0x600 mm/slub.c:5105
+ bfq_get_queue+0x29a/0x1160 block/bfq-iosched.c:5851
+ __bfq_get_bfqq_handle_split+0x12a/0x490 block/bfq-iosched.c:6754
+ bfq_get_bfqq_handle_split block/bfq-iosched.c:6862 [inline]
+ bfq_init_rq block/bfq-iosched.c:6954 [inline]
+ bfq_insert_request block/bfq-iosched.c:6252 [inline]
+ bfq_insert_requests+0x671/0x50c0 block/bfq-iosched.c:6302
+ blk_mq_insert_request+0x77d/0x9a0 block/blk-mq.c:2663
+ blk_mq_submit_bio+0x2152/0x2eb0 block/blk-mq.c:3239
+ __submit_bio_noacct_mq block/blk-core.c:755 [inline]
+ submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
+ gfs2_log_submit_write+0x7e/0xb0 fs/gfs2/lops.c:247
+ __gfs2_log_flush+0xaed/0x1d90 fs/gfs2/log.c:1142
+ gfs2_log_flush+0x34/0x50 fs/gfs2/log.c:1217
+ gfs2_write_inode+0x1cd/0x360 fs/gfs2/super.c:450
+ write_inode fs/fs-writeback.c:1629 [inline]
+ __writeback_single_inode+0x69d/0x1220 fs/fs-writeback.c:1872
+ writeback_single_inode+0x544/0xf70 fs/fs-writeback.c:1947
+ sync_inode_metadata+0x122/0x1d0 fs/fs-writeback.c:3122
+ gfs2_fsync+0x1bd/0x350 fs/gfs2/file.c:769
+ __gfs2_fallocate+0x1ad2/0x1e60 fs/gfs2/file.c:1375
+ gfs2_fallocate+0x37f/0x4c0 fs/gfs2/file.c:1422
+ vfs_fallocate+0x65a/0x7e0 fs/open.c:338
+ ksys_fallocate fs/open.c:362 [inline]
+ __do_sys_fallocate fs/open.c:367 [inline]
+ __se_sys_fallocate fs/open.c:365 [inline]
+ __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-  sched_setscheduler() can also change the donor of a blocked task, and
-  then calls rt_mutex_adjust_pi(). That function makes the first check
-  before it starts a walk, so skip the check there as well.
+Freed by task 5363:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kmem_cache_free+0x184/0x660 mm/slub.c:6764
+ bfq_put_queue+0x579/0x8b0 block/bfq-iosched.c:5408
+ __bfq_put_async_bfqq+0x345/0x620 block/bfq-iosched.c:7085
+ bfq_put_async_queues+0x14f/0x420 block/bfq-iosched.c:7103
+ bfq_pd_offline+0x470/0xec0 block/bfq-cgroup.c:932
+ blkcg_policy_teardown_pds+0x15b/0x320 block/blk-cgroup.c:1583
+ blkcg_deactivate_policy+0x190/0x290 block/blk-cgroup.c:1739
+ bfq_exit_queue+0x270/0x340 block/bfq-iosched.c:7165
+ blk_mq_exit_sched+0x220/0x4a0 block/blk-mq-sched.c:706
+ elevator_exit+0xa9/0xf0 block/elevator.c:161
+ elevator_switch+0x245/0x7b0 block/elevator.c:580
+ elevator_change+0x2fa/0x480 block/elevator.c:681
+ elv_iosched_store+0x50e/0x630 block/elevator.c:831
+ queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
+ kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
+ iter_file_splice_write+0x9f9/0x11c0 fs/splice.c:660
+ do_splice_from fs/splice.c:863 [inline]
+ direct_splice_actor+0x101/0x160 fs/splice.c:1114
+ splice_direct_to_actor+0x57b/0xcb0 fs/splice.c:1023
+ do_splice_direct_actor fs/splice.c:1157 [inline]
+ do_splice_direct+0x195/0x290 fs/splice.c:1183
+ do_sendfile+0x52e/0x7c0 fs/read_write.c:1351
+ __do_sys_sendfile64 fs/read_write.c:1406 [inline]
+ __se_sys_sendfile64+0xdf/0x1a0 fs/read_write.c:1398
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-  The cost: a walk through a deadline-boosted chain always goes to its
-  end, and calls rt_mutex_setprio() at every owner. Such chains should
-  be rare and short, and max_lock_depth still bounds the walk. A
-  following patch keeps those calls from replenishing an owner whose
-  donor did not change.
+The buggy address belongs to the object at ffff8880358fedc0
+ which belongs to the cache bfq_queue of size 576
+The buggy address is located 232 bytes inside of
+ freed 576-byte region [ffff8880358fedc0, ffff8880358ff000)
 
-  Both outcomes were reproduced in a VM with one CPU, with a third
-  deadline task running 3ms jobs every 50ms while O held L2. Without
-  this patch, it missed 1 or 2 of every 3 deadlines. Without the
-  reference patch too, KASAN reported a use after free in
-  replenish_dl_entity(). With this patch, the third task met its
-  deadlines and KASAN reported nothing, with and without the reference
-  patch.
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff8880358ff080 pfn:0x358fe
+head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x4fff00000000240(workingset|head|node=1|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 04fff00000000240 ffff8880344a6b40 ffff8880344a7b88 ffff8880344a7b88
+raw: ffff8880358ff080 00000002000b0006 00000000f5000000 0000000000000000
+head: 04fff00000000240 ffff8880344a6b40 ffff8880344a7b88 ffff8880344a7b88
+head: ffff8880358ff080 00000002000b0006 00000000f5000000 0000000000000000
+head: 04fff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 1, migratetype Unmovable, gfp_mask 0xd2800(GFP_NOWAIT|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5365, tgid 5352 (syz.0.0), ts 88490711534
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
+ get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
+ alloc_slab_page mm/slub.c:3384 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3499
+ new_slab mm/slub.c:3550 [inline]
+ refill_objects+0x2d5/0x350 mm/slub.c:7554
+ refill_sheaf mm/slub.c:2917 [inline]
+ __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
+ alloc_from_pcs mm/slub.c:4887 [inline]
+ slab_alloc_node mm/slub.c:5021 [inline]
+ kmem_cache_alloc_node_noprof+0x432/0x600 mm/slub.c:5105
+ bfq_get_queue+0x29a/0x1160 block/bfq-iosched.c:5851
+ __bfq_get_bfqq_handle_split+0x12a/0x490 block/bfq-iosched.c:6754
+ bfq_get_bfqq_handle_split block/bfq-iosched.c:6862 [inline]
+ bfq_init_rq block/bfq-iosched.c:6954 [inline]
+ bfq_insert_request block/bfq-iosched.c:6252 [inline]
+ bfq_insert_requests+0x671/0x50c0 block/bfq-iosched.c:6302
+ blk_mq_insert_request+0x77d/0x9a0 block/blk-mq.c:2663
+ blk_mq_submit_bio+0x2152/0x2eb0 block/blk-mq.c:3239
+ __submit_bio_noacct_mq block/blk-core.c:755 [inline]
+ submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
+ gfs2_log_submit_write+0x7e/0xb0 fs/gfs2/lops.c:247
+ __gfs2_log_flush+0xaed/0x1d90 fs/gfs2/log.c:1142
+page last free pid 537 tgid 537 ts 87291474744 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1415 [inline]
+ __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2971
+ __slab_free+0x269/0x2c0 mm/slub.c:5926
+ qlink_free mm/kasan/quarantine.c:163 [inline]
+ qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
+ kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
+ __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_node_noprof+0x34f/0x600 mm/slub.c:5105
+ __alloc_skb+0x1db/0x7a0 net/core/skbuff.c:705
+ alloc_skb include/linux/skbuff.h:1391 [inline]
+ mld_newpack+0x165/0xcb0 net/ipv6/mcast.c:1816
+ add_grhead net/ipv6/mcast.c:1927 [inline]
+ add_grec+0x119f/0x19d0 net/ipv6/mcast.c:2066
+ mld_send_initial_cr+0x288/0x550 net/ipv6/mcast.c:2311
+ ipv6_mc_dad_complete+0x87/0x410 net/ipv6/mcast.c:2322
+ addrconf_dad_completed+0x8af/0xe60 net/ipv6/addrconf.c:4404
+ addrconf_dad_work+0xcf8/0x15c0 net/ipv6/addrconf.c:-1
+ process_one_work kernel/workqueue.c:3512 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+ kthread+0x38b/0x480 kernel/kthread.c:436
 
-  Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
-  Cc: stable@vger.kernel.org
-  Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
+Memory state around the buggy address:
+ ffff8880358fed80: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+ ffff8880358fee00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff8880358fee80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                  ^
+ ffff8880358fef00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff8880358fef80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
 
-About the cost paragraph: the walk also calls rt_mutex_setprio() at
-every owner, and for a deadline priority that re-enqueues the owner with
-ENQUEUE_REPLENISH, also when nothing changed for it. That is the refill
-Sashiko asked about [1]. You answered there that tip already does this
-to M on a no-op sched_setscheduler(). That's true, but only for M, and
-the caller needs the right to change the scheduling of M. With this
-patch, any FUTEX_LOCK_PI on a lock of the chain does it to every owner
-below, and futex PI waits always walk the full chain. A SCHED_OTHER task
-looping timed locks on L1 is enough to keep refilling O.
 
-That's why I'd add a small patch on top, which only replenishes an
-owner when its donor changes:
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
----8<---
-+/*
-+ * Would rt_mutex_setprio() leave the donor of the deadline task @p as it
-+ * is? It picks the donor of @pi_task when @p has no deadline parameters
-+ * of its own, or when @pi_task has the earlier deadline, and @p itself
-+ * otherwise.
-+ */
-+static bool dl_donor_unchanged(struct task_struct *p, struct task_struct *pi_task)
-+{
-+	if (!dl_prio(p->normal_prio) ||
-+	    (pi_task && dl_prio(pi_task->prio) &&
-+	     dl_entity_preempt(&pi_task->dl, &p->dl)))
-+		return p->dl.pi_se == READ_ONCE(pi_task->dl.pi_se);
-+
-+	return p->dl.pi_se == &p->dl;
-+}
-+
-@@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 	/*
- 	 * For FIFO/RR we only need to set prio, if that matches we're done.
-+	 * For DEADLINE the donor must match too. A chain walk calls in here
-+	 * at every owner of a deadline-boosted chain, and the re-enqueue
-+	 * below would replenish the owner for nothing.
- 	 */
--	if (prio == p->prio && !dl_prio(prio))
-+	if (prio == p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_task)))
- 		goto out_unlock;
----8<---
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-It makes the same choice of donor as the boost branch below it, so a
-change of donor still goes through. I tested it on top of 01, with and
-without 02, under KASAN, with the reproducer on one CPU. I added an
-external SCHED_OTHER process looping 50us timed locks on L1. Without
-the guard, O was re-enqueued once per lock attempt (about 45k times in
-2.5s). With it, O was re-enqueued twice, at boost and at release, as
-on tip. The switch and exit cases still pass, and so do the deadline
-selftests. I couldn't turn the refill into a missed deadline for C,
-though, so this is about closing the path more than about a failure
-I've seen.
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-If it makes sense to you, feel free to carry it as a separate patch
-after 01, or to fold it into 01, whichever you prefer. If you fold it,
-the last sentence of the cost paragraph needs adjusting.
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-Thanks,
-Juri
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-1 - https://lore.kernel.org/all/20261216222630.904622-1-mathieu.desnoyers@efficios.com/
+If you want to undo deduplication, reply with:
+#syz undup
