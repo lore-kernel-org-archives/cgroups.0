@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550377;
-	b=BhYrbAQ/PLNpHc2vb5JdermMCkYs21MOu0MuSJA8OxsYSzIo9y6kb+4+KvyjW3Q5qUO1
-	 aiMKbrd0yowqExgf2bXvj/NflPNb0aZmBWEevr1cVpzuo+fPdLMG24l8gsRQIWbirhwOV
-	 UHppblhY8ukVAVdTzU8ZdDIVhcWXhMuKqC6DbRf1LbRGaraDXUhBsQz6aUni80sDeAcKP
-	 6/RM45f4BqK0cSyX79ls+ehOo9mes+HrhtnykASW8xsEVCSgIz/E9fOt1Hz6ssz53FOK/
-	 r6DHBYPfB24L5Ib///1y5EgCSHYJtJytNU++JbP73VYvuMwwT+qTIWIrXBm58v/j8+A==
+	t=1797550379;
+	b=Cj35CXjDbaeWh3OsBBzKJLsQ/PeDtuZnhdfMVpmMoCexEGoGJD7FwASvcQ+0LYTEft7T
+	 ouh2wf5HHtTDPvxTgxi96tKfTpFdLRQQ2RTQ1UhQj/TXqbm+h8E1BmGNdx7JNG3qBfM2G
+	 PGo9ONYOyYynGjKKBzAdxRkvDXDNCTjiRxvrwVxv7v4on8UJBJ2dGT4Sj1DGIq73FE6nx
+	 hfLmpuNPo+FLMFeP4Y0cFCD+ubtYLjTkCL+wxddmt62YROT6V1LIH9q2BhE7n56JHLcvB
+	 EYBxzqBqsl/2jYDbW4g5fwZcX/k14Tegi3073VSxSywQOnqg0j2EeXulkloiiu40Iyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=zPv4w+tK9zJP0gS6e6mV0/EkOqpiL1eQe3MxXEqWEJU=;
-	b=z1uH4MkANNDkxSxDaIjHKwgsKITuy0gy69oxpXNdkCgya1jIDMjatug1tpZSvAwjrEK6
-	 Upoq5gbNS0jSpq2BCjyEopZo/uvZnGoGeGcb7zMfxHzvFERNfquKnKpDejHlO0Uq5ATMZ
-	 Zpn9Z219PgYx+71tTHbB7+yw54u/x3MY389wpwOhpjOA0kV+hN2/GhpWPWmsJdd484zvc
-	 aA2/m9AOECqTcjXlpGbC06CwOzL0n5EASBp7/Bc9ZoRrwk6b0go9m0C1V8SvjaKIz3tEI
-	 5YRbSVSxoX8WTpIErmtvnbF3Vtp7x09xUOrLP6bhquKAKsBBJO+Gk15JWfKb32iWBFQ==
+	bh=DaVBWlnhlUKuiElGu9fbUs9W/SZMUPm3iIZf+Wp0Dk0=;
+	b=P7cvXF9QFOhquzV+K9XwIMbsErSGYIuwLUViiE3QBG6zceEfs+jRdPb2+r5ERdmm2vEt
+	 qCNGfuqx+t0TF98L8WaugJMTi1bnS6OqOtWdvXURuCmodJQbJDjgLzgz9Y6/Cq5h5zZyx
+	 mtM4KYzTzv4TlU21l0LUHBYTBLSAjUw/oPbMIPqRkN3q013sJAHYzxjAJbFOaxcp20y8/
+	 6atNlva672B0CV+KKEPDBZfv5OpPlMlAauZpVciD4zLF71VxsMeHuhrbJVYlkOXpDBQqM
+	 xzjeu4XV0f+WOLhvCZ+B5cV6SQEEUQMx4Fh1ds+M2hWlauLrEp7bdvQmwmjU3NTrDYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=efleMW1D;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SlgRz9t9;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E50D60A3822
-	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 23:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E50D60A3822
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BF8606AFAD
+	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 23:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BF8606AFAD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=efleMW1D
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-45e6091d8a1so1197453fac.1
-        for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 15:32:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SlgRz9t9
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57fbeb95fe9so1715031b6e.3
+        for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 15:32:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550375; x=1798155175; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797550378; x=1798155178; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zPv4w+tK9zJP0gS6e6mV0/EkOqpiL1eQe3MxXEqWEJU=;
-        b=efleMW1DfsWpHY/onHlezi1f3k6bcGhDgqTLtTzYcilCW3mFevLgrJi6pieYxWBv1W
-         32zA5qb8XPIPvRNIN8nn6jlWDuVdBhQ6ypQ+ESR5XpW5B76YVD4THKw65Mrw1sakW4IJ
-         hI1X3LGg+ns/YTESjyzxeei3bYtkaEssuSlWXCINJKuga4hWOl2VOcE9U/3LneREeXMY
-         N1btATFYPtFlPIDMfk5zko6Xpc3F7Nb4ptkxoIRcES7JcY4U7LZKQSJu4bsQKEi70M8c
-         MnPYQ3kof9lZt/Te1BNAOxkZc4QhRvBWQhgy3KddhpfKzOiaJ2M0t9plDQOeV3itH8/u
-         wmJQ==
+        bh=DaVBWlnhlUKuiElGu9fbUs9W/SZMUPm3iIZf+Wp0Dk0=;
+        b=SlgRz9t9hj+6VEMTAPH0PLqZwQi8ozswf0k18YXiGlW1crJygolZGhkKm07jYgyfBO
+         62qWrkRXmbi+eeq5DPMQ7nvCmDE1Q8RLAtee6ChNAIeiZFd2BnzeZxDFsc3c4WaU+Y/g
+         bOmU0OtCQV8H80cHL3+m4TKwFSvuVaf1wmLQ1oeFPKb13vPxNWqbQAN2BXcvIATafVZb
+         OCTH4R0qepAmGPmtX71cqavzxYlBidjzhtm6PGHTv7kCCOvYcn+6RKvFbFDlgGCp+EIF
+         Hs8bMvqp9PNV7MNcz832frw8i6Og/sBDXIUzEQhfLsvBiHhRL4NGk8ZowFglQKVVmlx6
+         DP1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550375; x=1798155175;
+        d=1e100.net; s=20260707; t=1797550378; x=1798155178;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zPv4w+tK9zJP0gS6e6mV0/EkOqpiL1eQe3MxXEqWEJU=;
-        b=l2uJEGNxGDjtua/Zi385n7565qeyJ6agxlovMO1tDt3XZfK434/wMVvay0ZHLbgOaK
-         YevMHMWCAYbPMdMqlFF3VAGikXyhAak67g9epeMEaN323fYyDezRI9Kwhngy+EQsXH7P
-         LDYvvL9z2pTytGab7NXjYWrZjef1WzbE5lBVzAJ8/rta0wqzg5LBoBqkw3jGAdJy3BWQ
-         HHzjHfQ3D+iwtnl9DlkzVtrfLJYlmTVurXZ/sXi7OF3rwKiund2jB4oC6SUNiEUeemmi
-         vius5C+6SVAmZdhmtqOnZdfD0547nSmOwKZXhKQmX/b3/h9gw4heqZWfID5KdeC6dZrc
-         Dtrg==
-X-Forwarded-Encrypted: i=1; AL+hErG4ZurP+h06nZKID4mlM8GXrHOfC1HsrFDwBxX0o7aQGEoti6lkqLwB3zw7w6CVIdGzuHevpE/+@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUMZxiFb7o7P3kTQ6CpW4p28yMTNfTSZvd9tuDkNIn882g/zHE
-	qaRR7SPqLIbtlYLl9YG0sHGTRw/mpgRZoTeqxuu5pNza7RtGSBVBR5h+iKMmOVNkbp9wD7oLDG8
-	ojWcHiBCNxA==
-X-Received: from jabgn24.prod.google.com ([2002:a05:6638:2c18:b0:61c:b6b7:f372])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1a28:b0:4fa:8d48:3a6a
- with SMTP id 5614622812f47-58272976e91mr2818171b6e.18.1797550375304; Thu, 17
- Dec 2026 15:32:55 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:31:56 -0800
+        bh=DaVBWlnhlUKuiElGu9fbUs9W/SZMUPm3iIZf+Wp0Dk0=;
+        b=HUDoCSdkCO13+s3+09wIOedTWvOcIQikXt6MpzyYPv7/EQCwWa/Ns/a0p1/EBzyISN
+         ZRC59e7aderL/VbZ/nGS/uZUWe0f9ss3AEDjIMzqFLY2BYGU/cZyQ8/EFBfml7iFqZbB
+         MCwe2QBPDA7I0K/zv3PafyCrtRi7Up1PnUFaRgDejLmYzOSsSCyFed6OIFZg4CXFLB8o
+         pjY6dV3cUKQKdgOoxUHjzhYHkrBzfzfMkvoftaYAtyMMaak3g29gsNJl1HwnnNRTckZm
+         OsMxM4d87QiaRO9pp+J9L3nfGdNmNL+H4NMvxWz3SZ190P91fNxbLlt7tuK8rHL48Ig1
+         bW1A==
+X-Forwarded-Encrypted: i=1; AL+hErGMsIimRIgA3nKHF4wP0Ax7V5PgPL0mYHcToMoL0XzoxMvqQRQ4VU1U56/TSrbREyKChmpJR5Uv@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2KH57gp1CQh42ClDPlPs4D4LPpLSgmDQkiXAZ2fxq+gx9Zrdq
+	ULRq88Bbx/OV8sAc/3KfcHl1bVBNoYJ8WRDSEzBVfOv7EBAdhhPe9N4rpN1cpRDvmU7KOcuE6Sg
+	dGEq2YYsq+g==
+X-Received: from ilbdv7-n2.prod.google.com ([2002:a05:6e02:4007:20b0:53d:20f2:6884])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1985:b0:573:b907:d551
+ with SMTP id 5614622812f47-5826e787c83mr2881769b6e.6.1797550377827; Thu, 17
+ Dec 2026 15:32:57 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:31:58 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <9e7847d80bd7df382289951d8ef34c08a35f1276.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 27/36] selftests/bpf: Enable CONFIG_PSI
+Message-ID: <77597fabaa0ced35c7e669b6fda443b4279c6e3d.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 29/36] selftests/bpf: Add PSI tracepoint OOM test
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -101,41 +101,269 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
 	Ingo Molnar <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	JP Kobryn <inwardvessel@gmail.com>, Ben Gardon <bgardon@google.com>
+	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-From: JP Kobryn <inwardvessel@gmail.com>
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-Include CONFIG_PSI to allow dependent tests to build.
+Add a BPF selftest attaching to the psi_avgs_work_tp tracepoint to
+monitor memory pressure in a cgroup throttled by memory.high.
 
-Suggested-by: Song Liu <song@kernel.org>
-Signed-off-by: JP Kobryn <inwardvessel@gmail.com>
+When full memory stall growth exceeds 50 ms within an update interval,
+the tracepoint schedules a sleepable bpf_task_work callback that invokes
+bpf_out_of_memory() for the pressured cgroup, verifying that the
+allocating task is terminated with SIGKILL and memory.events records
+oom_kill 1.
+
 Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Co-developed-by: Ben Gardon <bgardon@google.com>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
 v5 -> v6:
-- Re-merged from proactive follow-up series.
+- Re-merged from proactive follow-up series and switched strstr() check
+  to ASSERT_HAS_SUBSTR().
+
+v4 -> v5:
+- Read group->total via BPF_CORE_READ_INTO() so progs/test_psi.c
+  compiles regardless of whether pahole/bpftool emits total as a 1D or
+  2D array in vmlinux.h.
 
 v3 -> v4:
-- Standardized subject prefix.
+- Updated subject/body from stale "PSI struct ops test" to reflect the
+  psi_avgs_work_tp tracepoint design.
+- Indexed the BTF-flattened group->total array explicitly as
+  total[PSI_AVGS * (NR_PSI_STATES - 1) + PSI_MEM_FULL], added missing
+  SPDX header, removed redundant extern __ksym declarations, and
+  dropped the first-interval skip.
+- Replaced cgroup freezing and racy fork/migration with a sync pipe,
+  removed dead struct_ops remnants and FD/child leaks, added runtime PSI
+  skip check, verified SIGKILL, and renamed to serial_test_psi().
 
-v3: https://lore.kernel.org/all/20260127024421.494929-17-roman.gushchin@linux.dev/
+v3: https://lore.kernel.org/all/20260127024421.494929-18-roman.gushchin@linux.dev/
 ---
- tools/testing/selftests/bpf/config | 1 +
- 1 file changed, 1 insertion(+)
+ .../selftests/bpf/prog_tests/test_psi.c       | 116 ++++++++++++++++++
+ tools/testing/selftests/bpf/progs/test_psi.c  |  89 ++++++++++++++
+ 2 files changed, 205 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_psi.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_psi.c
 
-diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
-index fcf6d71287a9..6ed35468e892 100644
---- a/tools/testing/selftests/bpf/config
-+++ b/tools/testing/selftests/bpf/config
-@@ -124,6 +124,7 @@ CONFIG_IP6_NF_IPTABLES=y
- CONFIG_IP6_NF_FILTER=y
- CONFIG_NF_NAT=y
- CONFIG_PACKET=y
-+CONFIG_PSI=y
- CONFIG_RC_CORE=y
- CONFIG_SAMPLES=y
- CONFIG_SAMPLE_LIVEPATCH=m
+diff --git a/tools/testing/selftests/bpf/prog_tests/test_psi.c b/tools/testing/selftests/bpf/prog_tests/test_psi.c
+new file mode 100644
+index 000000000000..f859a8cd6348
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/test_psi.c
+@@ -0,0 +1,116 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <sys/wait.h>
++#include <test_progs.h>
++#include <bpf/bpf.h>
++#include <bpf/btf.h>
++
++#include "cgroup_helpers.h"
++#include "memory_holder.h"
++
++#define MB (1024UL * 1024UL)
++#include "test_psi.skel.h"
++
++/*
++ * Serialized because this test attaches to the global psi_avgs_work_tp
++ * tracepoint and drives real memory pressure / OOM under memory.high, which
++ * can interfere with other OOM tests running concurrently under test_progs -j.
++ */
++void serial_test_psi(void)
++{
++	const char *parent_cg = "/psi_test";
++	const char *target_cg = "/psi_test/cg";
++	struct test_psi *skel = NULL;
++	struct memory_holder worker;
++	int parent_fd = -1, target_fd = -1;
++	int status = 0, err;
++	unsigned long long cg_id;
++	char buf[4096] = {};
++
++	memory_holder_init(&worker);
++
++	if (access("/proc/pressure/memory", R_OK) != 0) {
++		printf("%s:SKIP:/proc/pressure/memory is not available\n",
++		       __func__);
++		test__skip();
++		return;
++	}
++
++	err = setup_cgroup_environment();
++	if (!ASSERT_OK(err, "setup_cgroup_environment"))
++		goto cleanup;
++
++	parent_fd = create_and_get_cgroup(parent_cg);
++	if (!ASSERT_GE(parent_fd, 0, "create parent cgroup"))
++		goto cleanup;
++
++	err = write_cgroup_file(parent_cg, "cgroup.subtree_control", "+memory");
++	if (!ASSERT_OK(err, "enable memory controller"))
++		goto cleanup;
++
++	target_fd = create_and_get_cgroup(target_cg);
++	if (!ASSERT_GE(target_fd, 0, "create target cgroup"))
++		goto cleanup;
++
++	if (read_cgroup_file(target_cg, "memory.pressure", buf, sizeof(buf))) {
++		printf("%s:SKIP:cgroup memory.pressure is not available\n",
++		       __func__);
++		test__skip();
++		goto cleanup;
++	}
++
++	cg_id = get_cgroup_id(target_cg);
++	if (!ASSERT_GT(cg_id, 0, "get_cgroup_id"))
++		goto cleanup;
++
++	snprintf(buf, sizeof(buf), "%lu", 40 * MB);
++	err = write_cgroup_file(target_cg, "memory.high", buf);
++	if (!ASSERT_OK(err, "set memory.high"))
++		goto cleanup;
++	write_cgroup_file(target_cg, "memory.swap.max", "0");
++
++	err = memory_holder_spawn(&worker, 500 * MB, MB, 0, true);
++	if (!ASSERT_OK(err, "spawn worker"))
++		goto cleanup;
++
++	snprintf(buf, sizeof(buf), "%d", worker.pid);
++	err = write_cgroup_file(target_cg, "cgroup.procs", buf);
++	if (!ASSERT_OK(err, "put child into cgroup"))
++		goto cleanup;
++
++	skel = test_psi__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		goto cleanup;
++
++	skel->bss->high_pressure_cgroup_id = cg_id;
++	skel->bss->my_pid = getpid();
++
++	err = test_psi__attach(skel);
++	if (!ASSERT_OK(err, "attach"))
++		goto cleanup;
++
++	/* Release worker now that it is inside target_cg and PSI BPF is attached */
++	if (!ASSERT_OK(memory_holder_start(&worker), "release worker"))
++		goto cleanup;
++
++	if (!ASSERT_EQ(waitpid(worker.pid, &status, 0), worker.pid,
++		       "waitpid worker"))
++		goto cleanup;
++	worker.pid = -1;
++
++	ASSERT_TRUE(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL,
++		    "worker terminated by SIGKILL");
++
++	if (ASSERT_OK(read_cgroup_file(target_cg, "memory.events",
++				       buf, sizeof(buf)),
++		      "read memory.events"))
++		ASSERT_HAS_SUBSTR(buf, "oom_kill 1", "oom_kill count check");
++
++cleanup:
++	memory_holder_cleanup(&worker);
++	if (target_fd >= 0)
++		close(target_fd);
++	if (parent_fd >= 0)
++		close(parent_fd);
++	test_psi__destroy(skel);
++	cleanup_cgroup_environment();
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_psi.c b/tools/testing/selftests/bpf/progs/test_psi.c
+new file mode 100644
+index 000000000000..8c1ede2ca998
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_psi.c
+@@ -0,0 +1,89 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include "bpf_experimental.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include <bpf/bpf_core_read.h>
++
++char _license[] SEC("license") = "GPL";
++
++/* cgroup which will experience the high memory pressure */
++u64 high_pressure_cgroup_id;
++u32 my_pid = 0;
++
++/* last total full memory pressure value */
++u64 last_mem_full_total = 0;
++
++struct elem {
++	struct bpf_task_work tw;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, struct elem);
++} tw_map SEC(".maps");
++
++static int psi_oom_work(struct bpf_map *map, void *key, void *value)
++{
++	struct cgroup *cgrp;
++	struct mem_cgroup *memcg;
++
++	cgrp = bpf_cgroup_from_id(high_pressure_cgroup_id);
++	if (!cgrp)
++		return 0;
++
++	memcg = bpf_get_mem_cgroup(&cgrp->self);
++	if (memcg) {
++		bpf_out_of_memory(memcg, 0, BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK);
++		bpf_put_mem_cgroup(memcg);
++	}
++
++	bpf_cgroup_release(cgrp);
++	return 0;
++}
++
++static void schedule_oom_work(void)
++{
++	struct task_struct *task;
++	struct elem *val;
++	int key = 0;
++
++	task = bpf_task_from_pid(my_pid);
++	if (task) {
++		val = bpf_map_lookup_elem(&tw_map, &key);
++		if (val)
++			bpf_task_work_schedule_signal(task, &val->tw,
++						      &tw_map, psi_oom_work);
++		bpf_task_release(task);
++	}
++}
++
++SEC("tp_btf/psi_avgs_work_tp")
++int BPF_PROG(psi_avgs, struct psi_group *group)
++{
++	u64 totals[NR_PSI_AGGREGATORS * (NR_PSI_STATES - 1)];
++	u64 current_total;
++	u64 growth;
++
++	/* Monitor only a single target cgroup */
++	if (group->cgroup_id != high_pressure_cgroup_id)
++		return 0;
++
++	/*
++	 * Check for memory pressure. Read the full total array via
++	 * BPF_CORE_READ_INTO() so this compiles regardless of whether
++	 * pahole/bpftool emits total as a 1D or 2D array in vmlinux.h.
++	 */
++	BPF_CORE_READ_INTO(&totals, group, total);
++	current_total = totals[PSI_AVGS * (NR_PSI_STATES - 1) + PSI_MEM_FULL];
++	growth = current_total - last_mem_full_total;
++	last_mem_full_total = current_total;
++
++	/* Declare an OOM if growth > 50ms within the update period */
++	if (growth > 50000000)
++		schedule_oom_work();
++
++	return 0;
++}
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
