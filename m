@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490605;
-	b=iz+PL6IvsDMHD6qyGExVBPOSsRavWTJixsOcY7YcAoFJLKQ2SPg9ysOEcZL1aQNXSssF
-	 C/LuAjmhut8ZdGRWHUpQtPnYgUNw51jHrEgaBxwdIKMvvfcxr0hNr5dcqOFo3omgbv6k/
-	 o8p6KUKAwA/9ZflV7FQWjpvy3bH80Kx8XLVMoTQObNv7nVd3Yg9bDNyh28+4OVQkcSKB2
-	 hRRnjrYd32UgfkFgFajAXt964IYkSP60T3vaLFUJKhq0LUyh++F/A/lRSRQaunIW8TXPp
-	 LDzxRXuAgt2fvAXstUuzfzjaXpoKoGHK0j3rzXrB7/NIKU80r8u7KxOMdlEBcn7EIjA==
+	t=1797490620;
+	b=dBRZwDZqezzYNBdVb0CPsEP1Ht/1ALRmuz/sB0teRwTQWKoxGVRxMUu54osq3czg8xvq
+	 O//k0oUOG047QS7X+zXDbHX4kNhmOw9ifgwngBu7XatzeoTRm8dZER2XSSD0iDPlPKSde
+	 RzMzapR5hnc9HlBaXTAaoH/rcaNAdvAiIELCM61+inEGiYNCEAauaLPn8tY8YJYQd1FDM
+	 xTO/ITxWC/mMVXef7dpHs5P1giQ3TI2fot4Oe5lg0JWjZUYCI/1wzoQo84T4tLyGy2SV5
+	 /Omap+0Z2zWDKKcCZTtIUUgCJz7TlJrWBWizBcNQKuuVkbAO1IzMQcv+rCj5UEj1/dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490620;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=u9IUPB7tbFCI8dM2P5H9DJVf+yGYXUfIBPzXXwGNJ+w=;
-	b=YYBsxp0Tvm8t8/CX30twyqWkWTfx3aA6P5l9GBMQDqMwH9bYff2A/f3J9qh8IHqsK1KI
-	 oZxpKkSPUVm9dfOU4Ancl2aXRj7aYwiG9qOzXp4BuZm7ynb36FoRmSAf6jrW8yzpi3oqw
-	 yMKZisFcCYhf9YEnkSmOotgzMLMzS+sJWW6dNNPFNRFQvhKSIk+ohzBBJMe6MnJ3SVdnX
-	 KlndNVGBuhbd7bGhyBH49WhquSejXIZeYKDdlLjpV/LztFQvJrzudKRvftlWV6ceEmGVC
-	 Ss/W1UQtqkrqrX6zAkjTiKAABHt8OuUfkOidr+QeGlcFWpqCe715BdXsPQQXW0PQeAw==
+	bh=YMPRwFqAYX0CMGLLiGaOat3ujgy57dIz6DxIz1uqLic=;
+	b=BSD5GjXoirW8Dpdrgoy/Z2rrQaaAUbjowOmh4oWB97aEJV8Mfjs57qEVLU69+xEOZSPF
+	 3FzLCENTfzYiU9Qu0cCdbWlM8GA3CDavDgHtZQ/L0kWmOagffkf6OsGgULKP+6uXnj+pe
+	 xgU+rawd616xwy3MsI9XheUQTXCvBFYbPr0M5HyxNdKCXrNEpQgr5NYQrdcbdh0q8Y6a8
+	 9sDPwvQo3ju9jMPK/TPnbpLRhuOTzmBKYGlhqzv8tUQCPNp+VW8RpbOYtZkHwHqUt2T+m
+	 5nbaFRDdi45ZUJkheq/Qx65qScZhYndR/I5nOWf2NNPUh6gsLeebh99Z74vauP/qyAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Spcd7wjy;
-	arc=none smtp.remote-ip=95.215.58.148
-Received: from mta1.migadu.com (out-148.mta1.migadu.com [95.215.58.148])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EaLOuzzY;
+	arc=none smtp.remote-ip=95.215.58.171
+Received: from mta1.migadu.com (out-171.mta1.migadu.com [95.215.58.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FB0606A32C
-	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 06:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FB0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804F1606A329
+	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 06:56:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804F1606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Spcd7wjy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EaLOuzzY
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kOKiINygBep8JpdpXqSleGL93jrSGbv91I18N25+lQU=;
+DKIM-Signature: a=rsa-sha256; bh=nR+ou1bxj17+gk7GJF4VKX5RFBdRGbr96OclggEfihE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797490601; v=1; x=1798095401;
- b=Spcd7wjyne/f2Xzd5/zTNKaJSQmimVIin+NqmEbebyDOVmaPsSp7zSHfNmv4JLbi9zspKWeR
- YI5XH8Gq/YEJJqZv0Bn8AIqot2LF5tKNyUmb4SDmRJwNW5FBa1ijPTnGb8z0SQhMFJc5RrsKyEI
- UFQVoOcFl3qTvu78gwEsbvl8=
+ t=1797490617; v=1; x=1798095417;
+ b=EaLOuzzYngyQZAcqKbeCvwJ+ozfewr9fBWGIEHfJwthBAY9iviI/Od4yN983kPjJDmuIsE0A
+ E3wLXbD7HRBLunl9DC4tGMk2I4Y9En+v8bXfkLOeMd/V3TZ/bef28ZuipuB3uDIvNWX24j8t05X
+ Vxv9zzOxi7j63mzI7Rr/RCfM=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id ce2fd7404109ea05;
-	Thu, 17 Dec 2026 06:56:41 +0000
-X-Mizu-Trace-ID: ce2fd7404109ea05
+Received: by mta10.migadu.com with ESMTPS id 890d8c50c5eb6d86;
+	Thu, 17 Dec 2026 06:56:53 +0000
+X-Mizu-Trace-ID: 890d8c50c5eb6d86
 X-Migadu-Flow: FLOW_OUT
 From: Hui Zhu <hui.zhu@linux.dev>
 To: Alexei Starovoitov <ast@kernel.org>,
@@ -108,9 +108,9 @@ To: Alexei Starovoitov <ast@kernel.org>,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
 Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [RFC PATCH bpf-next v3 4/6] selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
-Date: Thu, 17 Dec 2026 14:55:15 +0800
-Message-ID: <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
+Subject: [RFC PATCH bpf-next v3 5/6] memcg_ext: arbitrate low protection requests like memory.low
+Date: Thu, 17 Dec 2026 14:55:16 +0800
+Message-ID: <28581019cef03d93d234b5402031891c1738dee1.1797488932.git.zhuhui@kylinos.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
 References: <cover.1797488932.git.zhuhui@kylinos.cn>
@@ -127,341 +127,575 @@ Content-Transfer-Encoding: 8bit
 
 From: Hui Zhu <zhuhui@kylinos.cn>
 
-Add a prog_tests runner for the lock-holder sample
-(./test_progs -t memcg_ops_lockholder).
+Let a bpf_memcg_ops policy request memory.low protection.  Collect the
+request before the effective value is derived and arbitrate it like a
+declared memory.low: the claim is max(memory.low, request), capped by
+the parent's effective protection and shared among siblings.  A request
+can redistribute protection within the parent's budget but cannot raise
+the subtree above it, so a policy on a delegated cgroup cannot grant
+itself more protection than its parent affords.
 
-A child cgroup watches memory.events and memory.events.local with many
-inotify instances, then goes over memory.high and charges again.  The
-debt-paying reclaim notifies both files; the kernfs notify worker
-delivers the events holding cgroupfs read locks, charging the delivery
-to the watcher.  Many instances are needed because one event is absorbed
-by the per-cpu object stock while inline enforcement needs two charges.
+Add the low_request callback to mem_cgroup_calculate_protection() and
+its _path() variant.  Recompute the request every pass and report it as
+none when no program is attached, so detaching the last program drops
+its request on the next pass with no cleanup.
 
-Assert a holder was deferred, none reached inline enforcement and none
-went untracked.  Kill the child on the first deferral to avoid a
-two-second throttle on a cgroup with nothing reclaimable.
+The callback runs for every memcg reclaim visits (with MGLRU, every
+memcg on the node).  With nothing attached the cost is a page counter
+read, a static key check and one comparison.
 
 Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 ---
- .../bpf/prog_tests/memcg_ops_lockholder.c     | 309 ++++++++++++++++++
- 1 file changed, 309 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+ include/linux/bpf_memcontrol.h |  97 ++++++++++++++++++++-
+ include/linux/page_counter.h   |   8 ++
+ mm/bpf_memcontrol.c            | 155 +++++++++++++++++++++++++--------
+ mm/memcontrol.c                |  30 +++++++
+ mm/page_counter.c              |  51 ++++++++++-
+ 5 files changed, 299 insertions(+), 42 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
-new file mode 100644
-index 000000000000..4fdf2294f44c
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
-@@ -0,0 +1,309 @@
-+// SPDX-License-Identifier: GPL-2.0
+diff --git a/include/linux/bpf_memcontrol.h b/include/linux/bpf_memcontrol.h
+index 76ea5d1c3d32..23ee0d29bd24 100644
+--- a/include/linux/bpf_memcontrol.h
++++ b/include/linux/bpf_memcontrol.h
+@@ -2,9 +2,9 @@
+ /*
+  * BPF policy hooks for the memory controller.
+  *
+- * A bpf_memcg_ops is attached to a cgroup.  A charge runs the policies of
+- * that cgroup and of every ancestor, and the kernel combines what they
+- * return.  BPF only picks between things the kernel already does.
++ * A bpf_memcg_ops is attached to a cgroup.  A hook runs the policies of that
++ * cgroup and of every ancestor, and the kernel combines what they return.
++ * BPF only picks between things the kernel already does.
+  */
+ #ifndef _LINUX_BPF_MEMCONTROL_H
+ #define _LINUX_BPF_MEMCONTROL_H
+@@ -30,6 +30,25 @@ enum bpf_memcg_high_request {
+ 
+ #define BPF_MEMCG_HIGH_VALID_MASK	BPF_MEMCG_HIGH_DEFER_INLINE
+ 
 +/*
-+ * Drive the memcg_ops_lockholder sample: put a cgroup over memory.high,
-+ * make the kernfs notify worker charge that cgroup while it holds the
-+ * cgroupfs locks, and check that the attached policy kept inline
-+ * enforcement away from it.
-+ *
-+ * The charge comes from fsnotify, which bills the delivery of an event to
-+ * the memcg of the group that asked for it.  So the watches have to be
-+ * created by a task inside the cgroup under test, and memory.events is the
-+ * file to watch: it is notified by the very reclaim that an over-high cgroup
-+ * runs.
++ * What a policy can ask for when reclaim computes memory.low protection.
++ * The kernel takes the requests of the cgroup and of every ancestor and acts
++ * on the largest, so one policy cannot take back what another asked for, nor
++ * what the user declared in memory.low.
 + */
++enum bpf_memcg_prot_request {
++	BPF_MEMCG_PROT_NO_REQUEST	= 0,
++	/*
++	 * Ask that this cgroup's current usage be taken as its declared
++	 * memory.low for this pass.  Arbitrated exactly like a declared
++	 * value: capped by the parent's effective protection and shared
++	 * with the siblings.
++	 */
++	BPF_MEMCG_PROT_REQUEST_USAGE	= 1U << 0,
++};
 +
-+#include <errno.h>
-+#include <signal.h>
-+#include <string.h>
-+#include <sys/inotify.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
++#define BPF_MEMCG_PROT_VALID_MASK	BPF_MEMCG_PROT_REQUEST_USAGE
 +
-+#include <bpf/bpf.h>
-+#include <bpf/libbpf.h>
-+
-+#include <test_progs.h>
-+#include "cgroup_helpers.h"
-+#include "memcg_ops_lockholder.skel.h"
-+
-+#define CGROUP_PATH	"/memcg_ops_lockholder"
-+#define MEM_HIGH	"1M"
-+#define OVERAGE_SZ	(8UL << 20)
-+#define RETOUCH_SZ	(2UL << 20)
-+#define NR_WATCHES	64
-+#define MIN_WATCHES	8
-+#define CHURN_ROUNDS	32
-+#define MAX_LINKS	32
-+#define POLL_US		1000
-+#define WAIT_LOOPS	(20 * 1000 * 1000 / POLL_US)
-+
+ /* Read-only snapshot.  Only values the caller already has. */
+ struct bpf_memcg_ctx {
+ 	struct mem_cgroup	*memcg;			/* charged memcg */
+@@ -41,6 +60,22 @@ struct bpf_memcg_ctx {
+ 	u32			gfp_flags;
+ };
+ 
 +/*
-+ * One notification is worth one event per watch, and an event is a few dozen
-+ * bytes, which the per-cpu object stock of the cgroup swallows whole: it takes
-+ * a page worth of them before a charge reaches try_charge_memcg() again, and
-+ * the debt one charge adds is exactly the batch the inline enforcement needs
-+ * to be *more* than.  Watching the same files from many groups turns one
-+ * notification into a batch of charges and clears both hurdles at once.
-+ *
-+ * fs.inotify.max_user_instances caps how many groups there can be, and it is
-+ * per user rather than per test, so settle for whatever it allows.
++ * Read-only snapshot taken while reclaim is about to compute memory.low
++ * protection.  @threshold is the effective memory.low left behind by the
++ * previous calculation, not what this pass will end up with - that also
++ * depends on the request.
 + */
-+static int watch_memory_events(void)
++struct bpf_memcg_prot_ctx {
++	struct mem_cgroup	*memcg;			/* cgroup checked */
++	struct mem_cgroup	*target;		/* NULL for global reclaim */
++	struct task_struct	*task;			/* current */
++	u64			cgroup_id;
++	u64			target_cgroup_id;	/* 0 if none */
++	u64			threshold;		/* previous elow, pages */
++	u64			usage;			/* pages */
++};
++
+ struct bpf_memcg_ops {
+ 	/**
+ 	 * high_policy - say where memory.high should be enforced
+@@ -50,8 +85,31 @@ struct bpf_memcg_ops {
+ 	 * are dropped.
+ 	 */
+ 	u32 (*high_policy)(const struct bpf_memcg_ctx *ctx);
++
++	/**
++	 * low_request - ask for memory.low protection for this pass
++	 * @ctx: snapshot of the cgroup protection is about to be computed for
++	 *
++	 * Runs before the effective memory.low is calculated, for every cgroup
++	 * reclaim visits, whether or not it is already protected.  What a
++	 * policy asks for is arbitrated together with the memory.low declared
++	 * by the cgroup and by its siblings, so a request can move protection
++	 * around inside the parent's budget but can never take the subtree
++	 * above what its parent affords.
++	 *
++	 * Only memory.low is covered for now; a memory.min counterpart is
++	 * left for later.  Hard protection has no fallback once nothing else
++	 * is reclaimable, so a request recomputed every pass needs more
++	 * thought before it is safe.
++	 *
++	 * Return: bits from enum bpf_memcg_prot_request, or 0.  Other bits
++	 * are dropped.
++	 */
++	u32 (*low_request)(const struct bpf_memcg_prot_ctx *ctx);
+ };
+ 
++#if IS_ENABLED(CONFIG_BPF_SYSCALL)
++
+ /*
+  * Run every high_policy on @memcg's cgroup and its ancestors, and return the
+  * combined request for the caller to act on.
+@@ -63,4 +121,37 @@ struct bpf_memcg_ops {
+ u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
+ 			  struct mem_cgroup *over_limit, gfp_t gfp_mask);
+ 
++/*
++ * Run every low_request on @memcg's cgroup and its ancestors, and return the
++ * protection they ask for, in pages: @usage if any of them requested it, 0 if
++ * none did.  The caller feeds the result to page_counter_set_low_req() before
++ * the effective value is computed.
++ *
++ * @memcg:	the memcg protection is about to be computed for, never the root
++ * @target:	the reclaim root, or NULL for global reclaim
++ * @usage:	the current usage, in pages
++ */
++unsigned long bpf_memcg_low_request(struct mem_cgroup *memcg,
++				    struct mem_cgroup *target,
++				    unsigned long usage);
++
++#else /* CONFIG_BPF_SYSCALL */
++
++/* mm/bpf_memcontrol.c is only built with struct_ops support. */
++static inline u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
++					struct mem_cgroup *over_limit,
++					gfp_t gfp_mask)
 +{
-+	static const char * const files[] = {
-+		"memory.events", "memory.events.local",
-+	};
-+	int fd, i, j;
++	return BPF_MEMCG_HIGH_NO_OPINION;
++}
 +
-+	for (i = 0; i < NR_WATCHES; i++) {
-+		fd = inotify_init1(IN_NONBLOCK);
-+		if (fd < 0)
-+			break;
-+		for (j = 0; j < ARRAY_SIZE(files); j++) {
-+			if (inotify_add_watch(fd, files[j], IN_MODIFY) >= 0)
-+				continue;
-+			fprintf(stderr, "child: watch %s: %s\n", files[j],
-+				strerror(errno));
-+			return -1;
-+		}
-+		/* Left open on purpose: the fds die with this task. */
-+	}
-+
-+	if (i < MIN_WATCHES) {
-+		fprintf(stderr, "child: only %d inotify instances: %s\n", i,
-+			strerror(errno));
-+		return -1;
-+	}
-+	if (i < NR_WATCHES)
-+		fprintf(stderr, "child: %d of %d inotify instances\n", i,
-+			NR_WATCHES);
-+
++static inline unsigned long bpf_memcg_low_request(struct mem_cgroup *memcg,
++						  struct mem_cgroup *target,
++						  unsigned long usage)
++{
 +	return 0;
 +}
 +
-+/*
-+ * The cgroup has nothing reclaimable, so a task in it that charges memory is
-+ * throttled for up to two seconds on every return to userspace.  Everything
-+ * this test checks lives in the skeleton rather than in that task, so the
-+ * parent does not wait for it: it polls for a deferral and kills it.
-+ */
-+static void breach_and_churn(int cgfd)
++#endif /* CONFIG_BPF_SYSCALL */
++
+ #endif /* _LINUX_BPF_MEMCONTROL_H */
+diff --git a/include/linux/page_counter.h b/include/linux/page_counter.h
+index 2baf7a2b29b2..4b03e4cafea9 100644
+--- a/include/linux/page_counter.h
++++ b/include/linux/page_counter.h
+@@ -38,6 +38,12 @@ struct page_counter {
+ 	bool track_failcnt;
+ 	unsigned long min;
+ 	unsigned long low;
++	/*
++	 * Protection requested for this pass by an attached policy, in pages.
++	 * Arbitrated exactly like @low - see effective_protection() - so a
++	 * request can redistribute the parent's budget but never exceed it.
++	 */
++	unsigned long low_req;
+ 	unsigned long high;
+ 	unsigned long max;
+ 	struct page_counter *parent;
+@@ -77,6 +83,8 @@ bool page_counter_try_charge(struct page_counter *counter,
+ void page_counter_uncharge(struct page_counter *counter, unsigned long nr_pages);
+ void page_counter_set_min(struct page_counter *counter, unsigned long nr_pages);
+ void page_counter_set_low(struct page_counter *counter, unsigned long nr_pages);
++void page_counter_set_low_req(struct page_counter *counter,
++			      unsigned long nr_pages);
+ 
+ static inline void page_counter_set_high(struct page_counter *counter,
+ 					 unsigned long nr_pages)
+diff --git a/mm/bpf_memcontrol.c b/mm/bpf_memcontrol.c
+index cfd0f1d443c9..50c243cdc7d2 100644
+--- a/mm/bpf_memcontrol.c
++++ b/mm/bpf_memcontrol.c
+@@ -255,8 +255,14 @@ static u32 high_policy_stub(const struct bpf_memcg_ctx *ctx)
+ 	return BPF_MEMCG_HIGH_NO_OPINION;
+ }
+ 
++static u32 low_request_stub(const struct bpf_memcg_prot_ctx *ctx)
 +{
-+	char *mem;
-+	int i;
-+
-+	if (fchdir(cgfd)) {
-+		fprintf(stderr, "child: fchdir: %s\n", strerror(errno));
-+		_exit(1);
-+	}
-+
-+	/*
-+	 * Take the cgroupfs locks once, while nothing is over its limit.  The
-+	 * policy tracks holders in per-task storage, and a task whose storage
-+	 * could not be created looks exactly like one that holds nothing.
-+	 */
-+	mkdir("warmup", 0700);
-+	rmdir("warmup");
-+
-+	/*
-+	 * The notify worker delivers with both kernfs locks held for read, and
-+	 * inotify_init1() records the memcg this task is in as the one that
-+	 * pays for the delivery.
-+	 */
-+	if (watch_memory_events())
-+		_exit(1);
-+
-+	/*
-+	 * Touch the overage while memory.high is still "max", so that these
-+	 * charges build no debt and cannot be throttled.
-+	 */
-+	mem = mmap(NULL, OVERAGE_SZ, PROT_READ | PROT_WRITE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (mem == MAP_FAILED) {
-+		fprintf(stderr, "child: mmap: %s\n", strerror(errno));
-+		_exit(1);
-+	}
-+	memset(mem, 0xa5, OVERAGE_SZ);
-+
-+	/*
-+	 * The helpers name the workdir after the pid of the test, so from a
-+	 * child it takes the _parent() variant to find the same one.
-+	 */
-+	if (write_cgroup_file_parent(CGROUP_PATH, "memory.high", MEM_HIGH)) {
-+		fprintf(stderr, "child: cannot set memory.high\n");
-+		_exit(1);
-+	}
-+
-+	/*
-+	 * Charge again, now that the limit is in place.  Drop the pages first
-+	 * so that these faults are new charges rather than writes to memory
-+	 * the cgroup already owns: the reclaim they provoke is what notifies
-+	 * memory.events, and the slab the churn below allocates may well be
-+	 * served from the per-cpu stock without ever reaching the counter.
-+	 */
-+	if (madvise(mem, RETOUCH_SZ, MADV_DONTNEED)) {
-+		fprintf(stderr, "child: madvise: %s\n", strerror(errno));
-+		_exit(1);
-+	}
-+	memset(mem, 0xa5, RETOUCH_SZ);
-+
-+	/*
-+	 * Every charge from here on is over memory.high, and the reclaim a
-+	 * task runs to pay its debt notifies memory.events, which sends the
-+	 * worker back into this cgroup with the locks held.  The churn adds
-+	 * charges and notifications of its own.
-+	 */
-+	for (i = 0; i < CHURN_ROUNDS; i++) {
-+		mkdir("kid", 0700);
-+		rmdir("kid");
-+	}
-+
-+	/* Let the parent kill this task rather than serve the throttle. */
-+	pause();
-+	_exit(0);
++	return BPF_MEMCG_PROT_NO_REQUEST;
 +}
 +
+ static struct bpf_memcg_ops __bpf_memcg_ops = {
+ 	.high_policy = high_policy_stub,
++	.low_request = low_request_stub,
+ };
+ 
+ static const struct bpf_func_proto *
+@@ -264,7 +270,7 @@ bpf_memcg_get_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ {
+ 	/*
+ 	 * The base set is all a policy needs today, and none of it sleeps.
+-	 * Anything added here must be safe from the charge path.
++	 * Anything added here must be safe from the charge and reclaim paths.
+ 	 */
+ 	return bpf_base_func_proto(func_id, prog);
+ }
+@@ -293,7 +299,7 @@ static int bpf_memcg_check_member(const struct btf_type *t,
+ 				  const struct btf_member *member,
+ 				  const struct bpf_prog *prog)
+ {
+-	/* Members run from the charge path, which cannot sleep. */
++	/* Members run from the charge and reclaim paths, which cannot sleep. */
+ 	if (prog->sleepable)
+ 		return -EINVAL;
+ 
+@@ -335,6 +341,62 @@ static struct bpf_struct_ops bpf_memcg_ops_desc = {
+ 	 */
+ };
+ 
 +/*
-+ * Say what the cgroup looked like, so that a run with no deferral can be told
-+ * apart from one where the pressure was never there.
++ * Prepare to run the policies attached to @memcg's cgroup and its ancestors.
++ *
++ * On success returns the cgroup with its bpf reference held, inside the RCU
++ * section the effective array walk needs; the caller finishes with
++ * bpf_memcg_walk_end().  NULL means no policy can run - nothing attached, a
++ * v1 hierarchy, re-entry from a policy, or a dying cgroup - and a caller
++ * collecting a request reports none.  Reporting none rather than "unchanged"
++ * is what lets a request expire on the next pass, with no detach hook.
 + */
-+static void report_cgroup(int status, bool exited)
++static inline struct cgroup *bpf_memcg_walk_begin(const struct mem_cgroup *memcg)
 +{
-+	char events[512] = "", high[64] = "";
++	struct cgroup *cgrp = memcg->css.cgroup;
 +
-+	read_cgroup_file(CGROUP_PATH, "memory.high", high, sizeof(high) - 1);
-+	read_cgroup_file(CGROUP_PATH, "memory.events", events,
-+			 sizeof(events) - 1);
-+	high[strcspn(high, "\n")] = '\0';
++	if (!cgroup_bpf_enabled(CGROUP_MEMCG_OPS))
++		return NULL;
 +
-+	if (exited)
-+		fprintf(stderr, "child exited with %d, ", WEXITSTATUS(status));
-+	fprintf(stderr, "memory.high=%s, memory.events:\n%s", high, events);
++	/*
++	 * Only the default hierarchy has a cgroup_bpf, and the static key is
++	 * global, so one policy anywhere turns this on for v1 memcgs too.  A
++	 * v1 cgroup has no effective array and an uninitialised
++	 * cgrp->bpf.refcnt.
++	 */
++	if (!cgroup_on_dfl(cgrp))
++		return NULL;
++
++	/*
++	 * A program can allocate or reclaim and re-enter a hook.  Skip the
++	 * nested call.
++	 */
++	if (current->in_bpf_memcg)
++		return NULL;
++	current->in_bpf_memcg = 1;
++
++	rcu_read_lock_dont_migrate();
++
++	/*
++	 * A memcg outlives its cgroup while it has charges, and
++	 * cgroup_bpf_release() frees the arrays when the cgroup goes.
++	 */
++	if (!cgroup_bpf_tryget_live(cgrp)) {
++		rcu_read_unlock_migrate();
++		current->in_bpf_memcg = 0;
++		return NULL;
++	}
++
++	return cgrp;
 +}
 +
-+void test_memcg_ops_lockholder(void)
++static inline void bpf_memcg_walk_end(struct cgroup *cgrp)
 +{
-+	LIBBPF_OPTS(bpf_test_run_opts, topts);
-+	struct memcg_ops_lockholder *skel = NULL;
-+	struct bpf_link *links[MAX_LINKS] = {};
-+	struct bpf_link *ops_link = NULL;
-+	struct bpf_program *prog;
-+	bool exited = false;
-+	int cgfd, nr_links = 0, status = 0, i;
-+	pid_t pid;
++	cgroup_bpf_put(cgrp);
++	rcu_read_unlock_migrate();
++	current->in_bpf_memcg = 0;
++}
 +
-+	cgfd = test__join_cgroup(CGROUP_PATH);
-+	if (!ASSERT_GE(cgfd, 0, "join_cgroup"))
+ static void bpf_memcg_ctx_init(struct bpf_memcg_ctx *ctx,
+ 			       struct mem_cgroup *memcg,
+ 			       struct mem_cgroup *over_limit, gfp_t gfp_mask)
+@@ -358,36 +420,9 @@ u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
+ 	u32 acc = BPF_MEMCG_HIGH_NO_OPINION;
+ 	struct cgroup *cgrp;
+ 
+-	if (!cgroup_bpf_enabled(CGROUP_MEMCG_OPS))
+-		return acc;
+-
+-	/*
+-	 * Only the default hierarchy has a cgroup_bpf, and the static key is
+-	 * global, so one policy anywhere turns this on for v1 memcgs too.  A
+-	 * v1 memcg still cannot get here, because memory.high and swap.high
+-	 * are both v2-only and so it never builds the debt that leads to this
+-	 * call.  A hook on a path v1 can reach needs its own cgroup_on_dfl()
+-	 * test: a v1 cgroup has no effective array and an uninitialised
+-	 * cgrp->bpf.refcnt.
+-	 */
+-	cgrp = memcg->css.cgroup;
+-
+-	/*
+-	 * A program can allocate and re-enter the charge path.  Skip the
+-	 * nested call.  This guards the callbacks only.
+-	 */
+-	if (current->in_bpf_memcg)
++	cgrp = bpf_memcg_walk_begin(memcg);
++	if (!cgrp)
+ 		return acc;
+-	current->in_bpf_memcg = 1;
+-
+-	rcu_read_lock_dont_migrate();
+-
+-	/*
+-	 * A memcg outlives its cgroup while it has charges, and
+-	 * cgroup_bpf_release() frees the arrays when the cgroup goes.
+-	 */
+-	if (!cgroup_bpf_tryget_live(cgrp))
+-		goto out;
+ 
+ 	bpf_memcg_ctx_init(&ctx, memcg, over_limit, gfp_mask);
+ 
+@@ -397,15 +432,63 @@ u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
+ 			       BPF_MEMCG_HIGH_VALID_MASK;
+ 	}
+ 
+-	cgroup_bpf_put(cgrp);
+-out:
+-	rcu_read_unlock_migrate();
+-
+-	current->in_bpf_memcg = 0;
++	bpf_memcg_walk_end(cgrp);
+ 
+ 	return acc;
+ }
+ 
++/*
++ * Run every low_request on @memcg's cgroup and its ancestors, and return the
++ * protection they ask for, in pages.
++ *
++ * The requests are ORed: the combination is monotone, a policy can raise
++ * what a cgroup claims but never take back what the user declared or
++ * another policy asked for.
++ */
++unsigned long bpf_memcg_low_request(struct mem_cgroup *memcg,
++				    struct mem_cgroup *target,
++				    unsigned long usage)
++{
++	const struct bpf_prog_array_item *item;
++	const struct bpf_memcg_ops *ops;
++	struct bpf_memcg_prot_ctx ctx;
++	u32 acc = BPF_MEMCG_PROT_NO_REQUEST;
++	struct cgroup *cgrp;
++
++	cgrp = bpf_memcg_walk_begin(memcg);
++	if (!cgrp)
++		return 0;
++
++	/*
++	 * @threshold is the elow the last calculation left behind: the
++	 * request has to be known before effective_protection() runs, so
++	 * this pass's value does not exist yet.  The ctx is not const
++	 * because a program may hand ctx->memcg to the memcg kfuncs.
++	 */
++	ctx = (struct bpf_memcg_prot_ctx) {
++		.memcg			= memcg,
++		.target			= target,
++		.task			= current,
++		.cgroup_id		= cgroup_id(cgrp),
++		.target_cgroup_id	= target ?
++					cgroup_id(target->css.cgroup) : 0,
++		.threshold		= READ_ONCE(memcg->memory.elow),
++		.usage			= usage,
++	};
++
++	bpf_cgroup_struct_ops_foreach(ops, item, cgrp, CGROUP_MEMCG_OPS) {
++		u32 (*request)(const struct bpf_memcg_prot_ctx *ctx);
++
++		request = ops->low_request;
++		if (request)
++			acc |= request(&ctx) & BPF_MEMCG_PROT_VALID_MASK;
++	}
++
++	bpf_memcg_walk_end(cgrp);
++
++	return (acc & BPF_MEMCG_PROT_REQUEST_USAGE) ? usage : 0;
++}
++
+ static int __init bpf_memcg_ops_register(void)
+ {
+ 	/*
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index d57cd9243fda..a0ed31c9e893 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -4501,6 +4501,7 @@ static void mem_cgroup_css_offline(struct cgroup_subsys_state *css)
+ 
+ 	page_counter_set_min(&memcg->memory, 0);
+ 	page_counter_set_low(&memcg->memory, 0);
++	page_counter_set_low_req(&memcg->memory, 0);
+ 	page_counter_set_high(&memcg->memory, PAGE_COUNTER_MAX);
+ 	page_counter_set_high(&memcg->swap, PAGE_COUNTER_MAX);
+ 
+@@ -4585,6 +4586,7 @@ static void mem_cgroup_css_reset(struct cgroup_subsys_state *css)
+ #endif
+ 	page_counter_set_min(&memcg->memory, 0);
+ 	page_counter_set_low(&memcg->memory, 0);
++	page_counter_set_low_req(&memcg->memory, 0);
+ 	page_counter_set_high(&memcg->memory, PAGE_COUNTER_MAX);
+ 	page_counter_set_high(&memcg->swap, PAGE_COUNTER_MAX);
+ 	memcg_wb_domain_size_changed(memcg);
+@@ -5346,6 +5348,7 @@ void mem_cgroup_calculate_protection(struct mem_cgroup *root,
+ {
+ 	bool recursive_protection =
+ 		cgrp_dfl_root.flags & CGRP_ROOT_MEMORY_RECURSIVE_PROT;
++	struct mem_cgroup *target = root;
+ 
+ 	if (mem_cgroup_disabled())
+ 		return;
+@@ -5353,6 +5356,19 @@ void mem_cgroup_calculate_protection(struct mem_cgroup *root,
+ 	if (!root)
+ 		root = root_mem_cgroup;
+ 
++	/*
++	 * Collect the request before elow is computed: it is an input to the
++	 * arbitration.  The reclaim root's own protection is ignored, so
++	 * there is nothing to ask for there.  @target keeps the caller's
++	 * NULL, which is how a policy recognises global reclaim.
++	 */
++	if (root != memcg) {
++		unsigned long usage = page_counter_read(&memcg->memory);
++		unsigned long req = bpf_memcg_low_request(memcg, target, usage);
++
++		page_counter_set_low_req(&memcg->memory, req);
++	}
++
+ 	page_counter_calculate_protection(&root->memory, &memcg->memory, recursive_protection);
+ }
+ 
+@@ -5371,6 +5387,8 @@ void mem_cgroup_calculate_protection_path(struct mem_cgroup *root,
+ {
+ 	bool recursive_protection =
+ 		cgrp_dfl_root.flags & CGRP_ROOT_MEMORY_RECURSIVE_PROT;
++	struct mem_cgroup *target = root;
++	unsigned long usage, req;
+ 	struct cgroup *cg;
+ 	int root_level, i;
+ 
+@@ -5383,6 +5401,18 @@ void mem_cgroup_calculate_protection_path(struct mem_cgroup *root,
+ 	if (memcg == root)
+ 		return;
+ 
++	/*
++	 * Ask for @memcg only: shrink_one() calls this per memcg, so asking
++	 * per level would multiply the cost by the depth of the tree.  The
++	 * ancestors keep the request the last top-down traversal left them
++	 * with; their elow - the cap @memcg is arbitrated against - is no
++	 * more stale than it already is for a value computed outside the
++	 * reclaim iteration.
++	 */
++	usage = page_counter_read(&memcg->memory);
++	req = bpf_memcg_low_request(memcg, target, usage);
++	page_counter_set_low_req(&memcg->memory, req);
++
+ 	root_level = root->css.cgroup->level;
+ 	cg = memcg->css.cgroup;
+ 
+diff --git a/mm/page_counter.c b/mm/page_counter.c
+index 5293460831f8..e19e6cd8bebc 100644
+--- a/mm/page_counter.c
++++ b/mm/page_counter.c
+@@ -19,6 +19,16 @@ static bool track_protection(struct page_counter *c)
+ 	return c->protection_support;
+ }
+ 
++/*
++ * What a counter claims as low protection: what the user declared, or what a
++ * policy requested for this pass, whichever is larger.  A request can only
++ * raise the claim, never take back what memory.low already grants.
++ */
++static unsigned long low_setting(const struct page_counter *c)
++{
++	return max(READ_ONCE(c->low), READ_ONCE(c->low_req));
++}
++
+ static void propagate_protected_usage(struct page_counter *c,
+ 				      unsigned long usage)
+ {
+@@ -37,7 +47,7 @@ static void propagate_protected_usage(struct page_counter *c,
+ 			atomic_long_add(delta, &c->parent->children_min_usage);
+ 	}
+ 
+-	protected = min(usage, READ_ONCE(c->low));
++	protected = min(usage, low_setting(c));
+ 	old_protected = atomic_long_read(&c->low_usage);
+ 	if (protected != old_protected) {
+ 		old_protected = atomic_long_xchg(&c->low_usage, protected);
+@@ -281,6 +291,36 @@ void page_counter_set_low(struct page_counter *counter, unsigned long nr_pages)
+ 		propagate_protected_usage(c, atomic_long_read(&c->usage));
+ }
+ 
++/**
++ * page_counter_set_low_req - set the low protection a policy requested
++ * @counter: counter
++ * @nr_pages: value to set, in pages
++ *
++ * Unlike page_counter_set_low(), this runs from reclaim and may be called
++ * for the same counter concurrently: the request is last-writer-wins, and
++ * propagate_protected_usage() keeps the parent's aggregate with an
++ * xchg-and-delta, so racing callers converge rather than leak.  A stale
++ * aggregate can skew how the siblings share the budget for one pass, but
++ * each cgroup's cap still comes from parent->elow, so no cgroup is ever
++ * protected beyond what the parent affords.
++ *
++ * Returns early when unchanged: reclaim asks on every pass for every
++ * cgroup, and re-walking to the root each time is not free.
++ */
++void page_counter_set_low_req(struct page_counter *counter,
++			      unsigned long nr_pages)
++{
++	struct page_counter *c;
++
++	if (READ_ONCE(counter->low_req) == nr_pages)
 +		return;
 +
-+	/*
-+	 * All the pressure below goes through memory.high, so the memory
-+	 * controller has to be available in this hierarchy.  It is not, for
-+	 * example, when it is still claimed by cgroup v1.
-+	 */
-+	if (write_cgroup_file(CGROUP_PATH, "memory.high", "max")) {
-+		char controllers[256] = "";
++	WRITE_ONCE(counter->low_req, nr_pages);
 +
-+		read_cgroup_file("", "cgroup.controllers", controllers,
-+				 sizeof(controllers) - 1);
-+		controllers[strcspn(controllers, "\n")] = '\0';
-+		fprintf(stderr, "no memory controller, cgroup.controllers: %s\n",
-+			controllers);
-+		test__skip();
-+		goto done;
-+	}
-+
-+	skel = memcg_ops_lockholder__open();
-+	if (!ASSERT_OK_PTR(skel, "open"))
-+		goto done;
-+
-+	if (!ASSERT_OK(memcg_ops_lockholder__load(skel), "load"))
-+		goto done;
-+
-+	/*
-+	 * resolve_locks() fills in the two addresses every hook filters on,
-+	 * so it has to run before any of them is attached.
-+	 */
-+	if (!ASSERT_OK(bpf_prog_test_run_opts(bpf_program__fd(skel->progs.resolve_locks),
-+					      &topts), "run_resolve_locks"))
-+		goto done;
-+	if (!ASSERT_EQ(topts.retval, 0, "resolve_locks"))
-+		goto done;
-+	if (!ASSERT_NEQ(skel->bss->kernfs_rwsem_addr, 0ULL, "kernfs_rwsem_addr"))
-+		goto done;
-+	if (!ASSERT_NEQ(skel->bss->kernfs_supers_rwsem_addr, 0ULL,
-+			"kernfs_supers_rwsem_addr"))
-+		goto done;
-+
-+	/* The hooks and the syscall program: only the hooks get attached. */
-+	bpf_object__for_each_program(prog, skel->obj) {
-+		if (bpf_program__type(prog) != BPF_PROG_TYPE_TRACING)
-+			continue;
-+
-+		if (!ASSERT_LT(nr_links, MAX_LINKS, "nr_links"))
-+			goto done;
-+
-+		links[nr_links] = bpf_program__attach(prog);
-+		if (!ASSERT_OK_PTR(links[nr_links], bpf_program__name(prog)))
-+			goto done;
-+		nr_links++;
-+	}
-+
-+	ops_link = bpf_map__attach_cgroup_opts(skel->maps.kernfs_lockholder,
-+					       cgfd, NULL);
-+	if (!ASSERT_OK_PTR(ops_link, "attach_ops"))
-+		goto done;
-+
-+	pid = fork();
-+	if (pid == 0) {
-+		breach_and_churn(cgfd);
-+		_exit(1);
-+	}
-+	if (!ASSERT_GE(pid, 0, "fork"))
-+		goto done;
-+
-+	/*
-+	 * Poll for the first deferral.  A child that is already gone cannot
-+	 * produce one, so there is nothing left to wait for either.
-+	 */
-+	for (i = 0; i < WAIT_LOOPS; i++) {
-+		if (skel->bss->deferrals)
-+			break;
-+		if (waitpid(pid, &status, WNOHANG) == pid) {
-+			exited = true;
-+			break;
-+		}
-+		usleep(POLL_US);
-+	}
-+
-+	if (!exited) {
-+		kill(pid, SIGKILL);
-+		while (waitpid(pid, &status, 0) < 0 && errno == EINTR)
-+			;
-+	}
-+
-+	write_cgroup_file(CGROUP_PATH, "memory.high", "max");
-+
-+	if (!ASSERT_GT(skel->bss->deferrals, 0ULL, "deferrals")) {
-+		report_cgroup(status, exited && WIFEXITED(status));
-+		fprintf(stderr,
-+			"passthroughs %llu violations %llu mark_failures %llu\n",
-+			(unsigned long long)skel->bss->passthroughs,
-+			(unsigned long long)skel->bss->violations,
-+			(unsigned long long)skel->bss->mark_failures);
-+	}
-+
-+	/* A holder that reached inline enforcement means the policy failed. */
-+	ASSERT_EQ(skel->bss->violations, 0ULL, "violations");
-+	/* An untracked holder would have passed for the wrong reason. */
-+	ASSERT_EQ(skel->bss->mark_failures, 0ULL, "mark_failures");
-+
-+done:
-+	bpf_link__destroy(ops_link);
-+	for (i = 0; i < nr_links; i++)
-+		bpf_link__destroy(links[i]);
-+	memcg_ops_lockholder__destroy(skel);
-+	close(cgfd);
++	for (c = counter; c; c = c->parent)
++		propagate_protected_usage(c, atomic_long_read(&c->usage));
 +}
++
+ /**
+  * page_counter_memparse - memparse() for page counter limits
+  * @buf: string to parse
+@@ -354,6 +394,11 @@ int page_counter_memparse(const char *buf, const char *max,
+  * Note that 4. and 5. are not in conflict: 4. is about protecting
+  * against immediate siblings whereas 5. is about protecting against
+  * neighboring subtrees.
++ *
++ * For memory.low, @setting is the larger of what the user declared and what
++ * an attached policy requested for this pass; see low_setting().  A request
++ * goes through every rule above, so it can redistribute the parent's budget
++ * among siblings but cannot lift the cap rule 2 puts on the subtree.
+  */
+ static unsigned long effective_protection(unsigned long usage,
+ 					  unsigned long parent_usage,
+@@ -473,7 +518,7 @@ void page_counter_calculate_protection(struct page_counter *root,
+ 
+ 	if (parent == root) {
+ 		WRITE_ONCE(counter->emin, READ_ONCE(counter->min));
+-		WRITE_ONCE(counter->elow, READ_ONCE(counter->low));
++		WRITE_ONCE(counter->elow, low_setting(counter));
+ 		return;
+ 	}
+ 
+@@ -486,7 +531,7 @@ void page_counter_calculate_protection(struct page_counter *root,
+ 			recursive_protection));
+ 
+ 	WRITE_ONCE(counter->elow, effective_protection(usage, parent_usage,
+-			READ_ONCE(counter->low),
++			low_setting(counter),
+ 			READ_ONCE(parent->elow),
+ 			atomic_long_read(&parent->children_low_usage),
+ 			recursive_protection));
 -- 
 2.43.0
 
