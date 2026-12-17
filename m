@@ -1,97 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518133;
-	b=rxvMG7H6V2M+AJJjAklNmZVLO2TanlkJ3hVvuzbAZPFj3clLLxJAUJwIozNfgnyuPstg
-	 fluOH/pD5684PK6d0iT+pqGZbL8A9UhfQOLMDBp2PBYBX2wDOHUNExXLCZD274qt8UeJG
-	 rWRyoJowyjVCoT6cURkFKyMdvzu+kiOoW3BHWG6Z9eyNBSGB5Emr8tqdAAllU4b9SUjCu
-	 dTASDAlaQnCzD84mP7Ags40ksk1N9hLJRDjm8q7YkGQ0AuHYVac9Dft2WJCpoJnDfy9sb
-	 B3RTcL3rVfDSfrKAmu7HwQnsbFnFHMVEbuiqhytv8XQQ0YWHDrZENbLSgwpXYRE11kg==
+	t=1797520310;
+	b=ddi02dINrP/1M3hi47INlC9mQj9iNdM8pZXdw4VmmJbraQVQZuiUm/14Pnq5sFcRvYgT
+	 BjxmXG/W7ybBSMzmEWECkLgafpbz/Nh0Vw1R1NDkW7m29dIYgKVDpVuJTSZYgLrPooGYm
+	 2SiPZWGjh6DjJAwhm5tcN7sCMd/coSYaU0+yPOLYqWT5Ls/ueSvO43ut0Bw52+Y+35Fh9
+	 dISXWpTGxiLOu6S8CR++V0hPxICK+hNrzZYBUPQNUbhsfE56Pos+Wavnv2kkMnHG6oVlw
+	 LUDo2aHtzEhsJOq3xVRXpkZJ+WFwvg4gq9s9uawTU1Acn5K8kli5W+F9EzHRkEyeMAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518133;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=yyMCA7t+UIv0OFGg/Uyqs5nahYuOTecWR8XS/BZ1r1VsmywYXWdpl8ZaOnbTk0UfHKz0
-	 OGPwOh1c06f0AP7nqlKgPR6uQK+8/s0a5TDZhHPpEWn0f10I2lTYj8dQ5mmdcwIBJrVsH
-	 YP+F5aQgvUvyslCGaAivf3mXXaePefVQXJ5lJBHPtfiH3c89/rAXIa42nDi4EiAQ69wXR
-	 Oo2bDekyNVXBWEvpmrd1I9EYwueQ7gerLJaMNVB8GlKT+ruvKhwByY0S9ru/BSiKlwD/e
-	 sPSK+NJ71bgoVCiqPVjVgNiR/j3atSPikfbjrRmNKOCDUS/J7ge90c8t1RM/a+uFjZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520310;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
+	b=v82wKwoPT27H5+MCPerCWh2/9Ec6F/h8s1mRpq0++s7IHn0yU8cEZWXomvwsb6pX/KZ3
+	 B0sH/5cgeezyjqHtDusLJfgZa6s2HDhs4onrQ/3DW9hpLEELn3uw0q1a1XTp1HpIr0FKC
+	 foj6ko596xFL8Zad2buYY3lHV5LlKYEZfIM1K1QYOHQe2/F2qI/qV9+i/nY8/N4WMVx4z
+	 BIIoU5bKGTWI0usgYwDt39UVeBm9g+AF1xk33+2Zx96YFI6RT8QlYqdJJjD1N4hU0hpS3
+	 BCkjI4i/J1A4bldXPLJzy5bwVmc3e9pd426jUPdkpHcfwCNvoW/LSvmGTx+hqACANAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="GB20/VZK";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED0F606A32C;
-	Thu, 17 Dec 2026 14:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED0F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED65606A31D
+	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 15:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED65606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm
-Date: Thu, 17 Dec 2026 15:35:28 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797518131;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=fkJ1aYnDVW2p+8KSNU6lcFrsJTWyYHZ5ayGF1MGUF8qmrmU/jIsHvMysGLjdsjoRQ5Mxh1
-	QNbf/Zv/HsI07Hs8fbFW1fTY+FjNTbU3mXkCeOqp+ckkNpT96HQ30L2H6DbfOeRgTeoqTW
-	ZvVpX/WRIeph6nYo5sknSjj+wjnAl0fAC2zefX7JQVBCkjpkPyZfHrwIhxlFIZJ9huZR3O
-	UA1anUgYmQSR20wPvSVPdW8Gdrk7siAHlJKwf5vkzHDcgVgzhwwnHYLL45pBD5bbijEsZa
-	/UlmzST6skZjOql0E790ZX8MUMEZqvK7uzXS01I2eECT8JFkCFb605iWLKCi8Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797518131;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=f0rW7LmmEeSKZDrZRQpyDjqwExw5ndzF4PBDOCn6TXXT6oxFOjnUp1pZYwAHbA8TvQ9pmW
-	pVbC9pHdnZa+nkAQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v7 1/7] sched: Mark RT_GROUP_SCHED broken
-Message-ID: <20261217143528.HDn3Jpgr@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
- <20261214-sched_dl-v7-1-7f8335bb9521@linutronix.de>
- <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=GB20/VZK;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 198F113000EF
+	for <cgroups@vger.kernel.org>; Thu, 17 Dec 2026 10:11:49 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:11:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797520308;
+	 x=1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=
+	GB20/VZK74Gtjjk+13Ab5tGfTOYOqDQRQOcYXjYJE4Xr79Mz9wxe5OS6WgD1BTKb
+	UsRDEcbiRVI0y0I4D78zTNrl+ZfFIQe+3hZAVuGIn3is4tu+NcSnJgNjYqGFNnhz
+	DKMh53I9Ja2VACKxcRfQJ3mtRqda+QgK92E5GNOSeTZd3x4WZBTdPoSP2k0s/4ov
+	tSV7KnwflihfToo22XOuGe0u3d5sNiYmy8LR1wXi1xypFvlthsYP5Qwj70QWVeFI
+	7DTCGlAi+zEWm2i1GIuHsOMzJri554FDQ38LD8AmkXI/RYM+TiyRyBQc4yJHPWYe
+	Dhm67jzox4DbBC5szmV0ZQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797520308; x=
+	1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=O
+	BNjoN27/j4yAcVUZAHVYymH+mSHIetOjDXBiyLwGq60JghwZW2huGGVbvAu3Ydlp
+	XEVKpWKCvTxyqOSvquCP6uD64hfHmiISKhnjbMZvBvfHZyrWyxvOvhYTKizWaG/x
+	fLslZE/aza6uP6BqpTp0/FxcWOP+7k9kQVk0mqS34flIz+qK8k+2xIKNm6H31r53
+	e1PibHmWcSGt0xG0oLrSAeY0Tzy50kn57V/xW5rrdaTyCE7ph8B3mY1vXsErnAWS
+	JBGb3SDDgoxojcpFveOdPuwFJzwg3l3+fVFmUEeNiDbMpxmjIJxRu5KSAzmIgVMZ
+	XfNid1nKziVPq+3SdVRqA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797520308; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGNncm91cHNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:AqQSNfFWTM5m+o3X6aAc982O6yWqQlpPm5vZZhQoxxmO1fu
+	rC7RKlf3TNmVYtIBzECyKbb/jnLbdmxWPh5ZE4hbKgGPbrDaonRt+1uOuKC2Airx
+	cAOnKJYJzPZ80SDhDNEvTUCa7F8285cKbktQxPvDeS7IaUlU8JzjbtSOGoae0kOD
+	Qywy9YtLrB1DKAL0eK4ZtTZqVKapi1XKOImr7G7GJIN3zKuaubvEBEKTw2V+uiWr
+	kYSvR1OpK+FrVovRyGWQxxE0U+lzMbHMgvY/X0r2p8DV+wC2fnmqnzG7T9n/S4Cu
+	/xJckz6gfBqYR7wfYUVqEp13jCHPZq0WNPz6J7Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:oAuo9h+tHAlfWggLN47wxok4SQJfk3/grJmR5Jytnlw=:JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
+X-ME-Sender: <xms:s_sja7oX7l1gtIS6bz6l3lrBsinkwJbHqz7qN2H87mB-BClPKe1duA>
+    <xme:s_sjawcKuO4VIqEImIB0eWaZhYwJTWdFw1phflGYj08bMGArzpaTx8jIy5IdtLLW5
+    r9ZW2dBkYnXzcLTcAXNWpNgGnX_0vgTYFbYPbWa1U46gBUGlau54bGI>
+X-ME-Proxy-Cause: dmFkZTGbD5zQwo6xwHTTbxMQL0Lf6UejL+yOjtvy8HMtQXixQCIh+hyeDGM4fVZiwcS4eX
+    MUcDipaJ/twaf5WnejIYC04Am/gxrfD9R1sv0Vn+VBJH/iR0HNxMQzSPnk5vpP7jVfljRx
+    +pzEdB2JELCZT7OBJMniYk+ksFgDRTc3QCPJxPAjit1ILi5RIumisxxYmK9M/ID84TmJ4e
+    J7CPU7aWwvn4wabnR67G/W7SzDKpMiYbvRhN9aZalYnon734NVNWBPrBxMq74X4eP4ycTD
+    o4GFOChf/F+dBkXdwaA/Hhslv93V+ZaWBvLQ2pLUgqIvLL9KzDXDM1cdTymo3YRFfDcgRn
+    MZWkHXDzYRXjENpmqSnWF2msbc8Ulp3Sf8009eLVvo5qImmXTtVX0FJTiHE3ARSZedUq9+
+    aaD1Rcy1La6JVl7Iw01n9Cg6956XpUfrcIx0MJGMUjLqUGwrP2h5ER7I7fLulu6jsw3TDz
+    rlclIrm4/OSSE191wDJkuoViDwt8A/VUCKj3lh48NSMOrhUfxqVPmUOfbzSRUx38DvMNDP
+    9qTkEO+haQnmMY6yLJ3jauUdh/2nuaP1W+O7YfhNxACNmF1U8n83iDw+Sc7PR+FiYPX9a2
+    7sEcNcdUP5/BYZU31OCk1kprjGvgCzapaFusmZnWM538OjoD0mGMDUGv+atg
+X-ME-Proxy: <xmx:s_sja_-K657rtBiKBQeKb3XmHTHBPAXkazMc8zPITeo-QZBJeWH6Sg>
+    <xmx:s_sja1tmKAO84Mvk2_yHtrf-_LeMDUV1IFWNgZvgsSccGYmJNLsCWQ>
+    <xmx:s_sjazrlSxKkfCHp9hUYiNenyfjHXmB1dkO1sX2LzckdBwkkAVnlyg>
+    <xmx:s_sja5qzcnguc1fG5GQBlQbLZysgQYPr3pjQTdiBPaEob0hTFIz4Ug>
+    <xmx:tPsjayQdZO5DczNhTZXNcsKWaMp8iJ-buRTENgfisR8pQeckmcclK1Vb>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id C2458B6006E; Thu, 17 Dec 2026 10:11:47 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -101,50 +115,25 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
+X-ThreadId: AgRk5jLVp6PN
+Date: Thu, 17 Dec 2026 10:11:27 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Lucas Jacques" <contact@lucasjacques.com>
+Cc: axboe@kernel.dk, tj@kernel.org, cgroups@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Message-Id: <1797513520.e73e880499b31a6c@bacik.io>
+In-Reply-To: <20261217121929.33229-1-contact@lucasjacques.com>
+References: <20261217121929.33229-1-contact@lucasjacques.com>
+Subject: Re: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-17 10:33:45 [+0100], Matteo Martelli wrote:
-> 
-> Hi Sebastian,
-Hi Matteo,
+On Thu, Dec 17, 2026 at 01:19:29PM +0100, Lucas Jacques wrote:
+> Read jiffies once and use it for both computations.
 
-> On Mon, 14 Dec 2026 17:29:15 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> > [...]
-> >  ---------------------
-> >  
-> >  The default values for sched_rt_period_us (1000000 or 1s) and
-> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
-> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
-> >  real-time tasks will not lock up the machine but leave a little time to recover
-> >  it.  By setting runtime to -1 you'd get the old behaviour back.
-> 
-> I think this text is very confusing now without mentioning fair servers here. So
-> perhaps something like the following might be more clear?
-> 
-> The default values for sched_rt_period_us (1000000 or 1s) and
-> sched_rt_runtime_us (1000000 or 1s). This means that SCHED_OTHER (non-RT tasks)
-> would never run (0% CPU time reservation) if the whole CPU bandwidth is taken by
-> real-time tasks. However, note that fair servers are enabled by default to
-> implement RT-throttling, and they reserve 5% of the CPU time for fair-class
-> tasks (TODO reference to Fair Server section in sched-deadline.rst). These
-> defaults were chosen so that a run-away real-time tasks will not lock up the
-> machine but leave a little time to recover it. [...]
-> 
-> And then add a reference to the fair server section in your later patch.
+Reviewed-by: Josef Bacik <josef@bacik.io>
 
-That might mix up things. _THIS_ rt-throttling is only related to the
-group-RT scheduler. So if you never add tasks here then you will never
-experience it. Also the fair-server will not help here if your RT tasks
-run away.
-This is one of reasons why I want to nuke it away because it is
-confusing it its current form.
+Thanks,
 
-> > [...]
-> 
-> Thanks,
-> Matteo Martelli
-
-Sebastian
+Josef
