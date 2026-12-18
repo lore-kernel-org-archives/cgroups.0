@@ -1,127 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797586225;
-	b=xjqTMlP/80vIOTC6VywC9X72NWW2PzgdfXPUN4EcK+Zfs0B8utmFjvqDFPsvm3Olhmu7
-	 d9L1kc9JqG16angpzpcBm7uGWcfcFuTJyI3ocTA1JoWGbt9lsdi53ebQtjrxL10/fVYTr
-	 qJU/m+zfIQ2wjsuhCFbOqa97mnyDzCGb2XHbNgZ3MFPWLgO/BQJ5QAQ+TGSwKP22v8ufK
-	 kR7pqGGFYWiK7f+Egg2cizGJwXGx231S0E2Vr9vs9Gr3itBxed31edIrJlf792enN3+9U
-	 Ork1sMyDQ0nb/lsXupSik9inZ/AyhKzfpbMJrYOTCaS7KxLVcOIhd0VNUa0G6XPB5QQ==
+	t=1797587243;
+	b=gQS8V2GPfuAUU53XkrvjZVxR6d6WQq14ctea1V7ZIUZ39k61/u/5DTIVS87m+386OAJD
+	 TjN5P/5uyexoLJkgOZf/SKK6rae5dxS0xP4niIrJN5sjofb8Ko9jyyc0lGWOeXD1IgYqK
+	 grQMxH1mK8CVVIZjOnTfuMZenKNKJV0pyJHSqTvIJyW+EqA8YCaNjJ+3nUZZuGYr+3NnR
+	 n7TqVMFSN8WNPo4RkzmIGyJlvxegPALnGzXVxQZW094VKdVZdDwXvCIaPvtQ72rHQ/olz
+	 k2bnSU+ddYozzjEvRtaVf7EiSXMyID1yb7hC7GLrDDFxwRsCiYRN1EPVai+q73dAx8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586225;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID;
-	bh=tAeMF/vWAs0xnqckXfYL6SlrqKZGgmqFD32wkRnaBFA=;
-	b=zRw9P4R5PjpJEkB0FDDnjMGJTTlhggZS2iO1vMgu8lD4Tq7FMWiLK/Athl7GrT69FLgS
-	 3sXWP8Yp6SkSWhH7uaAf3cXwTYkqnUmrGHCNg+c/RG3POD7An7Sz5+3Y+XGNbXNtJM5SV
-	 NZ3zh+YtTddOOp8dtzS3X+mkJ8Fdoq77PSz9uvZBQ/z+ZTM8NeNe6XiZv/nAB/8zyz5Uw
-	 6zfvTE4jB7fc/iz3YsCvSFnN8ERgwrlzzFrHsfLGv0wqMkXXYLR9/FKu1hcnY0cDUsyUY
-	 KQE+cOsSGYOujc1n2MpINSwzjSojClRmIuDhjDHpk9RBBt95Bl36GAgKP0lPGl2x4DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587243;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Pc0XbZqx+Zni3oICXG3mtBdxgHTfHUZAZc7PW+BUZ3g=;
+	b=tF2ASNGVlgw2Ggs4cUxonHoN6Eky7mOrh7ibYxt/R4xT1ujYZkO1JLRJYQfWYNJl/fvL
+	 bVJbEsCHSptVlvFB2z4Yjh7zl9Ki72xY5VZoyF56xk3Je6kriO1uFv+waoj9I82lrrV4w
+	 wI3z/1V4zQiFfCAmGByeTZy+k8ir+abQmCgusG9qSQYQn0eYNl+JGmNKD9HxP9kj0uScx
+	 tniS4A6RdTFWorWPY7YjwiN/ed3+15ciCCjQrfqm7TlbjaumCpe/1j3GdlF0vsV58Tn9F
+	 Wa8/uBYX5+2H0BmjRPLhZLPWukSHQ34hffREn9C2u+hK90+Ax/AKina5VKK+e+oY9Dw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=e70yXX8y;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=zx5FLMxn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
-Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3TLUBpp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B76606A32F;
+	Fri, 18 Dec 2026 09:47:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3TLUBpp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797587242;
+	b=uEmZvKqKXSPXWbhn4WIXW+Xjsr5WedsMtZhOAmaXMQ68JNhr92JHoXXfJ7Z6c4LqokCp
+	 div0R081CnMugwvip72bNL5NoPByJW4lJChULcZ0MLQgc8SKehLhFrKZtHFC8dE2jH0wc
+	 NXvaAzr5l5S4fMJzqCIF1opL+wbahMdjzyf6/AyI6aBFVv1WP9qQRJdvLSwiKn4oGxVTY
+	 +SwYLfzDUHUR/+JxmPvKZXCE6wf4q5aNP0f3jHz39YaAX4fO6hIImlrBoHPJgWigFl35o
+	 auoS6eLvYmt6O1v/4rhc5vpjrmMMucJVAD+wWNMy5S77kR53DqEjezTWVYl56GCH8ug==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797587242;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Pc0XbZqx+Zni3oICXG3mtBdxgHTfHUZAZc7PW+BUZ3g=;
+	b=Q6ESW6hvy70PBGnVdXp0maNcvD0cFRpb0rJ1F+PDoGiBa+Xa7hJ2ghowZL4xT7SZyKLH
+	 9Gn0tqOHg6asrxyqsyszwwj0m0e9LYLmAaod+n2rB6Jc+GHeC9/jWhbD3jikdfAY0w0Lo
+	 eVNOwVg5MeFHpIHCxSOnnyjUjv6bNGorZNQVJwx8Lsts2n9UD48zH4vp98sNKS7AyJ9O3
+	 eNOWA19pOmYFezaDMQdPYKX3+59Vsd8OqeghYSG4JmDVTcrzh6cjUpYbj8X8/djpklQTt
+	 isvjgXOZQMnOSZzaHnWiBuEdz+hKPcIyJ3vJI0/zwD0sQmEEKg7eM3xV6tX/g+/ZTOw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6E1606A6A6
-	for <cgroups@vger.kernel.org>; Fri, 18 Dec 2026 09:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F6E1606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=e70yXX8y;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=zx5FLMxn
-Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI6UnJ93922356;
-	Fri, 18 Dec 2026 09:30:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=corp-2026-11-19; bh=tAeMF/vWAs0xnqckXf
-	YL6SlrqKZGgmqFD32wkRnaBFA=; b=e70yXX8y4tqYJ6R8+OnQxwUSP34jHkN7O4
-	Reyq81RdDswyjA/3aWHTV1iPXYAMXlZKlO7fFnr0nY7NX5yQQMN7U6dQXy3XoivS
-	1QXa07BZMIfknYaGv450UmS+QfkUGOjGAJCaQwNtnYEKGK6jiofIxyD8CzZPUzEP
-	kgrLnePfWRKxvwErp0dxZsyqxiU1A6y1NwbvT5Cgejfy2NzWGAWNIKY/ih+M46N1
-	1h6fePVGwWQcqMHu0pAEzttNPn3Zk6PJcVOjw8z9Nxtpw4SmReogvhpK33Zo0Reg
-	c0jvz7mynehcX4HjyZa1FjmVNigpiO5J2Wtvw4U3rULUVgYSCuCQ==
-Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyet9sm4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 09:30:06 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7O91k613226;
-	Fri, 18 Dec 2026 09:30:05 GMT
-Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011058.outbound.protection.outlook.com [40.93.194.58])
-	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jn011byaf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 09:30:05 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=igO4Re/YTxduXw1RvTM9U5snGsYv/HXxIxrw1QWY8kHq9BGdErLmIDz5jz3qZ7gZ8gGk9PXnOS23U32hqIjN1xXl20mXsC7sieGP6RSl7nVo6RcDkXIIX4Fr/S3q2YrT05o4rq1NAhevwKlfFwQEf2tW1w6PsIojXsn6KZsGLiHGP7ATRoKioBHTGk3r1xRyu9h4nFcRURPto03+qtqv4PS0WTXnnG03V8AiHk0tWadVk6PEEQZ43Jhd2GyjROsRZazeell0ca5pPgIuQwxLxQwXlSIQNMcKPlNhPfgkGi/P9x+T78sWAbUwSiBQo1jEtxoxqkyuQAq9h9udc/xe1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tAeMF/vWAs0xnqckXfYL6SlrqKZGgmqFD32wkRnaBFA=;
- b=L0wOCoW9uGd7LadRefw1djokHLWeLL6tMf+dR5+yJxlm6evBz+hEbzknro1SnIGgEMZ+nKeVmMUVuIuScdfLp1SSqhxLO0+2NIu228HQ499fBpwWCyGW2j/D9HvtRx2LVKj3mVTTiPCP+2dAfjtoX3NIt79JGdcTJd3dP7+Xfphn3VJlUXTx8SXwaXAqucYWCzLoZGq130NX+JJnCnIjzSy4xIcY3x5+N526SXrmIbBEKdgteA2fGYZroHKXkQzb5U1zRD6NitZSPJ2tENQqKtT6UBksIeq8YzViLySyTYL81b/5vg8BQO2Wf4xlcV2tsEX9+O3tJmitnqliWWzNoA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tAeMF/vWAs0xnqckXfYL6SlrqKZGgmqFD32wkRnaBFA=;
- b=zx5FLMxneCxKNXgh1zFCcyjeTbp88VbQoIc5n4Q4b1A7rJogQaRwYG/mVAMvMGgKkV4UfUa7mJYHwRNDN5G0eyRvltZzO13cvpP3oko0h29WoihiasetRgbWFEuaIilSx4Czuurtmc0SfagB7OVIZLurp7Y7LUA9+sgupo0qpoI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oracle.com;
-Received: from IA4PR10MB8469.namprd10.prod.outlook.com (2603:10b6:208:561::8)
- by PH7PR10MB6178.namprd10.prod.outlook.com (2603:10b6:510:1f2::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
- 2026 09:30:02 +0000
-Received: from IA4PR10MB8469.namprd10.prod.outlook.com
- ([fe80::9433:d7f0:6026:ef8d]) by IA4PR10MB8469.namprd10.prod.outlook.com
- ([fe80::9433:d7f0:6026:ef8d%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 09:30:02 +0000
-Date: Fri, 18 Dec 2026 10:30:00 +0100
-From: Gregory Herrero <gregory.herrero@oracle.com>
-To: Ridong Chen <ridong.chen@linux.dev>
-Cc: Waiman Long <longman@redhat.com>, cgroups@vger.kernel.org, tj@kernel.org,
-        hannes@cmpxchg.org, mkoutny@suse.com, peterz@infradead.org
-Subject: Re: [PATCH v2 2/2] cgroup/cpuset: Serialize partition reset against
- writers
-Message-ID: <ayT9GLoE6SDaoWZX@gregorys-mbp-2.home>
-References: <20261214205302.12083-1-gregory.herrero@oracle.com>
- <cover.1797322208.git.gregory.herrero@oracle.com>
- <0c7868472c0434928baa08f637a0819dad83498c.1797322208.git.gregory.herrero@oracle.com>
- <9f8d902c-cd9f-46f1-a376-71e161c771cf@redhat.com>
- <606b10b0-02d0-4e96-aae0-b35081d2927d@linux.dev>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <606b10b0-02d0-4e96-aae0-b35081d2927d@linux.dev>
-X-ClientProxiedBy: LN2PEPF0002027E.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:608:1::55b) To IA4PR10MB8469.namprd10.prod.outlook.com
- (2603:10b6:208:561::8)
+	by smtp.kernel.org (Postfix) with ESMTPS id D064C1F000D9;
+	Fri, 18 Dec 2026 09:47:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797587242;
+	bh=Pc0XbZqx+Zni3oICXG3mtBdxgHTfHUZAZc7PW+BUZ3g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=I3TLUBpphzEmgagEcrW2XDYfEwfUn5n5VIrmxBSRuduI6gQ5eL+dRTkn75KWdA6Rt
+	 wpzc021wTTUWNmygcvJX3MClQgx3q7QDED56iG9+89Y3dOavbrTo/hIoaNfHKiNzQe
+	 LYe1dT6Zjkc0Q+c0zrOhsEgP2Xd1yqY9FzoFh1ms+FJ4KVs4ZYIHcgMZtgYWZlavKO
+	 mgcpIwxSoDcrvoocgXetPzUuYkoLSla3bRSAujxlP8v5uJetIE6tUg8nghQBlY2ejk
+	 NDxkrKOvofuCl9IewsbSnzsL3UftjD4O5wXQ6OTmBF/ZIWQOYHbwwmGF8tpS5NAAeH
+	 Ho/2wCkKZPZtQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5D8EE551F5;
+	Fri, 18 Dec 2026 09:47:21 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Fri, 18 Dec 2026 18:47:21 +0900
+Subject: [PATCH v4] mm: fix /proc/kpagecgroup oops during large folio
+ allocation
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -131,152 +83,272 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR10MB8469:EE_|PH7PR10MB6178:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02934157-dc43-4c3e-1a64-08df5ce97e38
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|4143699003|56012099006|10067099003|18002099003|22082099003|261028144727099003|261022105027099003|261009223027099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	NXB0jeC5w7xfeY5Ulze3mzlOfw0xV9eoFNXxJzQh4iUvvXYJ3whaqhEJKyyGBo3pbYIIDKKjQKOtf0nVJ4NS0QYrV6Z5mUqgGQWuM3ZGkyvWWSJXA20QyThhNxz7YP0ZDTfpR8Mz+12qPKtUEW42shVg1091MUPAC10SELAj5cTIj2fCwTnr0juyi0EJSqEHs8H42c/esSNDUbK84eX1AgdkypaJm02rMHPlUAM2UPmwjkrU5Y5u8w7OYiimgKUIB/TnuklTRolGGVDEVSnAm5Qwg23SFPGB38Y8q5K2zDbqF3PWzk8fyNB2FhhHHHxonq3CgPIgoeTP5EbatYtMgC82+zhfie/zI087v+x6O4bKMEtkonmQvCLJ6Gonqpt2RAuKhd+Qo+4d7cLqKu8e/xEBMLt6agxUmRqoyEvv52KLVTZdacQUjmBGwC4BWIUfs5trPTY5kSTgq0zxTur+sgi5PQ6f1fnGyO69zaK4UYyF3au1S/q6lBBuYK0L3vKqqXHTD9Kbl2nPKFdW4uXwekYNOWdVlwVIii7OJa18HpPQxDJVGG0KiNsQqvX13uGEUglMa24+xH6/icPEDTu7PEPNysFfkrXw2GKgl5b8c+6SW56W1TdLKkSIYTMCF2Ch5iInUptCpVoC6+zQxgmIawQBr+mapS0NGq1V5EXMczs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR10MB8469.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(4143699003)(56012099006)(10067099003)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261009223027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?UobOtVRsxYPDyIAhYYYoRys1iUWoSuiK07x4ozjGa+Uz00VGqFwgYNXfv3vE?=
- =?us-ascii?Q?eRkuwEETaV7pHWi1gO4z+0WFx72FNfHcVduB3dVu+Z51/R984d6Xzh3HYcbR?=
- =?us-ascii?Q?N5SPyjFg/ysKVYur0G2DkqvKGf2FM/VGmirbcRws0bifVnQzk66A9w7TEhEI?=
- =?us-ascii?Q?AxeepN9nS59v6s+YF2k8BQgfdzWNzM2Ej3e6gjF2EkwLBKT+dgxjFzCsD4rL?=
- =?us-ascii?Q?hH7eNDKOLRDJ3MRm+6/SEEDSUbhy9K+yOdnks+XzuQ0krNyP1wN9lkEkNZVJ?=
- =?us-ascii?Q?iKsvesbfANYHa0lGFQK0FD7JwdYCb9eNQ0p/Zt3CyNwX1b6VDE/ETQihDdo3?=
- =?us-ascii?Q?QXmHfdcQPcoOTKS0pEm0yBvrp7n1t8/d0lnwogVIY5GLOaKs6VA7eMIISI7r?=
- =?us-ascii?Q?fMtfgzkCD6BFchycC8NKaVNEpRK4jeQ6yX7eOJflKNSzFdI5NLEJzPZdU09f?=
- =?us-ascii?Q?NYFG69bLn443IkIhyiHvA9i4xMMtygGORFiK9ZKn12t49B4/r2c9CP6isp7Q?=
- =?us-ascii?Q?E1Je8PeDtX4bDCszQOM6S4UlBHwUjhcbI13TIN4n7+zj1ucj+XglbpLPDJXg?=
- =?us-ascii?Q?mNNM+ooADSda8iziZ96/5+k8YK01d0jaG7LWhRC9t98YB9CyvPb5pPNLkbwp?=
- =?us-ascii?Q?w4Id4+aGRiHscWaLxCXz1KwO98dbdR/TD8S5m+VKpDivTI+ObyufPYAvKTpI?=
- =?us-ascii?Q?o1eheelgqGEO9vrAkjfG0patpILzSWFjRltLD9cflny6cqz6hxUI4WMD7pJo?=
- =?us-ascii?Q?bx8f6SKPFzls9FfxMiNLBbghbnqsjJtiBCcw0uJTQzRl6oKEAbSGCKMC8tCc?=
- =?us-ascii?Q?Ong3yNtajLLaNmbnmwZ6zP/+7SajpBOl1IvHp+uU3ELgHRJftTCPDVxYrJ2b?=
- =?us-ascii?Q?QPiis1YFG0pReV7uVdtLv6radg9FwGl1ngWSH1QtjUzbsk2rCH1B+gLeZCyB?=
- =?us-ascii?Q?w315zzj3C4gxVNJkXK19JrV3B4WCcuNEnpCDFXGDGsR6Ggs95EJFAyPPT6H1?=
- =?us-ascii?Q?pfBIz7V0NQxJJNmCOC6GRAfN0agNrNHeQ0TlhDVL5kCA1Q0Sn3F0Ha36eHhv?=
- =?us-ascii?Q?VoHHeBtoyrAbF9kcYtyO6LNTGt78v1Nua6EWfgqLgZyoC/6OL8y9Wn+zdXfE?=
- =?us-ascii?Q?cmQZ9YgjNyggF4eIinKag151bL8uAEREnK24oTNVxai+IguUg440lzjSDRHI?=
- =?us-ascii?Q?xIYD9wHlNVP5T8x96qs8xVELWYA+YwShUe0vv5IkSX9m+1ian0K2B8tKHf8b?=
- =?us-ascii?Q?m5v//Ei2WMizKLJj4dOTatgT44rQY8SCUvghucAnawvRjH4EeTyywwZk/Cez?=
- =?us-ascii?Q?L21u7EArR6xUlJmDEnCBrAOm6EPcGAJdaY6EXRE+dFhIP9GRHMXMJZ76U4rn?=
- =?us-ascii?Q?qqOG1IU3Zdg46YsCgu8S3hhkxsQL3hyQWlQYorEnxBne5bT6bYC3azou8iNA?=
- =?us-ascii?Q?38OUxBjaYEzJHPF6OBXOuGeS7FYqMhGi7/s8oEXylKREJvoeItPdmRj/7KGY?=
- =?us-ascii?Q?HAcLy6AnX46+mhzdOvQw4ebTTwKhWVxXRYWKcEaIac818ILnw5Ll0raz+ytp?=
- =?us-ascii?Q?F0hUPM8MwGuUcoGAY86qI43sXutJfK2OJgPR57PukJjYetgQqex4/rG7bCN4?=
- =?us-ascii?Q?Cgx+F+KkltN98zSalug395dJUur4m5neAzb/ct15vPH2q5XrLGw/nCbMEgX6?=
- =?us-ascii?Q?gViGXNUAbq36CCpo2gfGNPb0JlZsTpQ0PDYJplIecze/BdlgfeumDrzwm84u?=
- =?us-ascii?Q?qca3fgINPjXqT2s5vNSC2spgP4VoutU=3D?=
-X-Exchange-RoutingPolicyChecked:
-	UJjd2Jt4fhA++Yp/szNmc9XRFdlbG2PTxZqbiA8TP8kDBIJOlX8SHEi/Iy8uuIvmyvRHPAdLxFFou3nHnY7Fh68A33X25iIL882C1jy6qKs4J7oQjA2J96nGaYDtXJoZbVxFEoAI8LWt1kLcEP1smQ1F3OZiUwiUQYJpYaoSiWY4GqyJeyHXAhwKape26iHx7e8qFWLxlquy9rClECsq0AzQBE8mswEpxD5Z1M2Dq0GJddFTK7SDZiDrFR7p3IYhQNiL4eTgkWZ3xhY3ohOgDWUSpVFFdZ9CQe+ypuStNr+CA9GaSglynTzbJqb7I3/yMsVbJ4fVye/oB/X/pPrPgQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	TvZ6TVJkd8R10Xx44xBqUBd+LXewD+RyXX+JOCaeYBZo+Ki2AhZrKnimn+jwxV9+lKWgR4lquYPYATj/LIst/8FLHm/9Opv1cIegr5FJskipzu3FVLy5DnNzCP9/6hriWkzd3W1mYSruclvQnTMYEPqJpaYvpKsB9lexXPMk6fK/mFEZUDikkKzESN0pLJxNZYw+ZO5VLUzORnEFJ8j/WmQtJ94UcIZAeYiHq90YfgbsyCO4shTl7u7KK0magFEq1ghE4EDr5gXsvOSFvkcIwnDbiGiZxwdDhKBmyBqiAzWW3bCxfe0rPlKOf1oVilCNHNvyc5JaLr9QJP8bYW/Ahl95RkpB+faC2wypwAhwQYcP+raCXk97xyTcYBCz/9fQdtOFXpPJgjnaxQ+RahX96b8iKhNZZt+lT5uYJQNeAhdF8LWbtm7S8mdEWwfYXbrtXDttG2m3v/8hW6KkJySgztIdxdjHEhc2D9+yIxupa0t0HzFz9VORIBylxPtkHTp1ntfdMgAj6z0QlVygpRuO3lA2zS7w9BNGLQ0qizHL6+QRygc0M30TqU2Eb8PrC4hlndtFNk1HMqfXBruI/XWMh4JX+VZqBuURlxaggHiZm1w=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02934157-dc43-4c3e-1a64-08df5ce97e38
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR10MB8469.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:30:02.7161
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8i8VFleicftSaM1VNbPm9MN1k2Yo7+ROvYQoEV4MS+7K5dw07kqDtiKuPAgrXMzLrElRt4duPonDJYYb78uycTKRSQVA9HWnCCcE7o+7Q8c=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR10MB6178
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 phishscore=0
- mlxscore=0 malwarescore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612180037
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfXx3cFETaiih9F
- qGwxa475GToDxaGQq9ZQ1osB2gHFEKg0Sx0IZkZFhm/C/DK1/bD9CNyUOq8TkBSqjiX662cSvCk
- I44oR8QiTjuEA6CwE7x7U+ya0wXb1RDYillmiAG5bUHOlcHr8u+51NcizIySrZiHjzhj6iMqzwO
- a7NJN1E8mQvbmlyrWida/n38awOO9xA2eWHA1PgPzPN9ckTeoc6u2aZ32yMyWpuCoE0y4tWgZH2
- D4gjvUkG1OMqDKy1gkmilBV+qYuGonsRd95WnehyKozUT0+a+Zpo2E7z1VmscDssddTjC+r4zin
- cELFAGzz6xgun00VfplRaOfHuxlBrTYGUR4bs3PNHuwcAAYmHcSJchNLhy7OLkvzWOu/Oz7NZ1c
- lQBgHLpWJFD20vXiAYfJauKjO5Rsz/gnWNgEPbLRqH8Sidg4wHXoEozZJj2gR/nBp8eBo6qpM6a
- yI12utk5QgEodwub8yw==
-X-Authority-Analysis: v=2.4 cv=LKLz05W9 c=1 sm=1 tr=0 ts=6b24fd1e cx=c_pps
- a=OOZaFjgC48PWsiFpTAqLcw==:117 a=OOZaFjgC48PWsiFpTAqLcw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=3I1J8UUJPc9JN9BFgKH3:22 a=yPCof4ZbAAAA:8
- a=VwQbUJbxAAAA:8 a=LL07UprI9-XWre4QEiYA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: vO3xc_QBYPl2DNu-wxHrUOYOyzPws4EK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfXyDakVLmd9/To
- koEBbyuPlN8KBmvUDdexh6qe5b9SvoO+dJ5L5vR7lDM7LCZbYWzZQh3oqOaAqeiwMoMkPhCSxA4
- YRwUyPHHpx9egXsj3R3DLlzSYHjCY07wltb+ABWqjZSu0xV31re+
-X-Proofpoint-GUID: vO3xc_QBYPl2DNu-wxHrUOYOyzPws4EK
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
+X-B4-Tracking: v=1; b=H4sIACgBJWsC/4XN0Q6CIBSA4VdxXEcDTMGueo/WBRwRWSoOktWc7
+ x56VavVdm7+s53vzChob3VAx2xGXkcbrBtSHHYZglYORmNbp0aMsJIyIvB1lEaD8W4asew6B1g
+ XtSpVAawRgNLd6HVj75t5vqRubbg5/9heRLpuf2mRYoqFpjxNKXgNpyD7MA1mD65HqxfZX4Mlg
+ 5SyUpI0nBD1aeSvRvXNyJNRCUJFLinlIN6NZVmeZGcM9zwBAAA=
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Matthew Wilcox <willy@infradead.org>, Zi Yan <ziy@nvidia.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Harry Yoo <harry@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com, 
+ Sashiko <sashiko-bot@kernel.org>, Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797587240; l=9161;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=r2tnHlhH0xvRmLg0L6uOKv3yAemY589MmMf3ZbVQZZk=;
+ b=y9ZNfPHOdIWiAK96hbTJW1tiyhJGk7KS7Tqa7JIyrnzUyJIucj4rIuMEHKUjteMwQ3a6/11DQ
+ SPpWkaVe87oChzWfgw63pp4LbnLBkE0PTdrX1BASyhfHJ5KyKm8b8iG
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 11:02:19AM +0800, Ridong Chen wrote:
-> On 12/18/2026 4:39 AM, Waiman Long wrote:
-> > On 12/15/26 3:11 AM, gregory.herrero@oracle.com wrote:
-> >> From: Gregory Herrero <gregory.herrero@oracle.com>
-> >>
-> >> Commit a22b3d54de94 ("cgroup/cpuset: Fix race between newly created
-> >> partition and dying one") moved partition cleanup to css_killed().
-> >> cpuset_css_killed() resets the partition and releases cpuset_mutex
-> >> before cgroup core sets CSS_DYING.
-> >>
-> >> A write to cpuset.cpus.partition can acquire cpuset_mutex in that
-> >> window and promote the dying cpuset back to a partition root. The
-> >> offline callback no longer resets the partition, so its CPUs can
-> >> remain reserved after rmdir() returns.
-> >>
-> >> Set a cpuset-private CS_DYING bit after the reset and before releasing
-> >> cpuset_mutex. Writers check it under the same mutex through
-> >> is_cpuset_online(). Recheck it under cpuset_mutex during hotplug, as
-> >> the traversal can select a cpuset before teardown and acquire the
-> >> mutex afterward.
-> >>
-> >> OpenAI Codex assisted with the patch, changelog and race test.
-> >> Sashiko suggested tracking the dying state in cpuset's own flags.
-> >>
-> >> Fixes: a22b3d54de94 ("cgroup/cpuset: Fix race between newly created partition
-> 
-> >> and dying one")
-> >> Cc: stable@vger.kernel.org
-> >> Signed-off-by: Gregory Herrero <gregory.herrero@oracle.com>
-> >> ---
-> >>   kernel/cgroup/cpuset-internal.h | 3 ++-
-> >>   kernel/cgroup/cpuset.c          | 5 +++++
-> >>   2 files changed, 7 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.
-> h
-> >> index 1ba94ffaff9d..8e3f7b69897f 100644
-> >> --- a/kernel/cgroup/cpuset-internal.h
-> >> +++ b/kernel/cgroup/cpuset-internal.h
-> >> @@ -47,6 +47,7 @@ typedef enum {
-> >>       CS_SCHED_LOAD_BALANCE,
-> >>       CS_SPREAD_PAGE,
-> >>       CS_SPREAD_SLAB,
-> >> +    CS_DYING,
-> 
-> The other bits here are features configured by the user, while
-> CS_DYING is a state of the cpuset. I agree cpuset needs its own dying
-> state, as CSS_DYING is only set after css_killed() returns, but it
-> looks a bit odd among these bits.
-> 
-I see your point. We used to have CS_ONLINE in the same enum before
-commit 4c70fb2624ab ("cpuset: remove redundant CS_ONLINE flag").
+From: Daejun Park <daejun7.park@samsung.com>
 
-I thought reusing the existing flags field would be preferable to
-adding another member to struct cpuset.
+Reading /proc/kpagecgroup can oops when a large folio is allocated at
+the same time. Reading the page_owner debugfs file can oops in the
+same way. Both need root.
 
-Would separating CS_DYING from the other flags with a blank line
-and a comment indicating that it represents internal state make
-sense to you?
+page_cgroup_ino() can see a free page as a folio and then load its
+memcg_data after prep_compound_page() made it a first tail page. There
+memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+objcg pointer.
 
-Thanks,
-Greg
+A PageTail() recheck after the load misses a page that becomes a tail
+and stops being one in between. Instead, decode the loaded value in both
+readers with memcg_data_lockless_objcg(). It returns NULL for every
+value _nr_pages can take. On 64-bit big endian it also returns NULL for
+an objcg at a power of two from 2 << 32 to MAX_FOLIO_NR_PAGES << 32.
+For example, s390 maps memory at address 0 by default, so with more
+than 8 GiB an objcg can sit there. Non-kmem folios charged to that
+objcg then read as uncharged, and the hwpoison memcg filter skips them.
+
+Fixes: 4996fc547f5b ("mm: let _folio_nr_pages overlay memcg_data in first tail page")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org/
+Suggested-by: Zi Yan <ziy@nvidia.com>
+Suggested-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+Tested on x86_64 with KASAN (mm-new): six threads read
+/proc/kpagecgroup at head + 1 of THPs that are faulted in and
+unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
+of 4. With a test-only udelay(200) before the load, base oopsed
+after 0.23 s and this patch ran 300 s, rejecting _nr_pages at least
+120,480 times (0x200 in all 600 logged). Compile-tested on s390 and
+i386, not run on big endian. The allocation race was run only
+through /proc/kpagecgroup.
+
+The decode is from Zi's reply. He wrote it with an LLM and tested
+it on arm64. A folio reference would miss charged large kmalloc
+pages: they are frozen, so folio_try_get() fails on them (David and
+Lance on v3).
+
+"mm/huge_memory: set memcg_data before a split page leaves the
+folio" and "mm/page_owner: also check PageTail before reading
+memcg_data" are still needed so that a split reports the memcg.
+This patch updates a comment the first one added.
+
+Before v7.1, memcg_data of an LRU folio holds a mem_cgroup pointer,
+so a backport to 6.15 through 7.0 needs a different decode. 7.1
+through 7.3 also need commit 877c1d0059ca ("mm: memcontrol: make
+obj_cgroup_memcg() handle NULL objcg").
+
+Changes in v4:
+- Start the _nr_pages range in memcg_data_lockless_objcg() at 2, as
+  Lance suggested. This changes the result only on 64-bit big
+  endian, where an objcg at a power of two below 2 << 32 no longer
+  reads as uncharged. Update the comments and the commit message to
+  match.
+- Keep Zi's Reviewed-by from v3. The lower bound is the only
+  functional change since then.
+- Rebase onto mm-new and test again.
+
+Changes in v3:
+- Decode memcg_data in the two readers instead of setting bit 0 of
+  _nr_pages, as Zi suggested.
+
+Changes in v2:
+- Subject and opening paragraph as Andrew suggested; drop Cc: stable.
+---
+ include/linux/memcontrol.h | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/mm_types.h   | 10 ++++++++++
+ mm/huge_memory.c           |  3 ++-
+ mm/memcontrol.c            |  4 +++-
+ mm/page_owner.c            |  2 +-
+ 5 files changed, 61 insertions(+), 3 deletions(-)
+
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index e5850697755..bc7d41c841c 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -15,6 +15,7 @@
+ #include <linux/hardirq.h>
+ #include <linux/jump_label.h>
+ #include <linux/kernel.h>
++#include <linux/log2.h>
+ #include <linux/page_counter.h>
+ #include <linux/vmpressure.h>
+ #include <linux/eventfd.h>
+@@ -24,6 +25,7 @@
+ #include <linux/page-flags.h>
+ #include <linux/shrinker.h>
+ #include <linux/irq_work_types.h>
++#include <asm/byteorder.h>
+ 
+ struct mem_cgroup;
+ struct obj_cgroup;
+@@ -504,6 +506,49 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
+ 	return obj_cgroup_memcg(objcg);
+ }
+ 
++/* Where folio->_nr_pages sits in the memcg_data word that it overlays */
++#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
++#define MEMCG_DATA_NR_PAGES_SHIFT	32
++#else
++#define MEMCG_DATA_NR_PAGES_SHIFT	0
++#endif
++
++/**
++ * memcg_data_lockless_objcg - decode memcg_data read without a reference
++ * @memcg_data: page->memcg_data, read with READ_ONCE()
++ *
++ * A PFN walker that holds no reference can take the first tail page of a
++ * large folio for a folio. There memcg_data overlays folio->_nr_pages,
++ * which is 0 or a power of two from 2 to MAX_FOLIO_NR_PAGES, and the rest
++ * of the word is zero. A recheck after the load does not help: the page
++ * can become a tail page and stop being one again in between.
++ *
++ * So decide from the value: return NULL for such a page count. A real
++ * memcg_data is 0, has MEMCG_DATA_OBJEXTS set, or holds an objcg address,
++ * which lies above that range on 32-bit and 64-bit little endian. On
++ * 64-bit big endian the count sits in the upper half, and an objcg at a
++ * power of two from 2 << 32 to MAX_FOLIO_NR_PAGES << 32 reads as
++ * uncharged.
++ *
++ * The caller must load @memcg_data and use the result inside one RCU
++ * read-side critical section.
++ *
++ * Return: the objcg that @memcg_data points to, or NULL.
++ */
++static inline struct obj_cgroup *
++memcg_data_lockless_objcg(unsigned long memcg_data)
++{
++	if (memcg_data & MEMCG_DATA_OBJEXTS)
++		return NULL;
++
++	if (is_power_of_2(memcg_data) &&
++	    memcg_data >= (2UL << MEMCG_DATA_NR_PAGES_SHIFT) &&
++	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
++		return NULL;
++
++	return (struct obj_cgroup *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
++}
++
+ static inline struct mem_cgroup *get_mem_cgroup_from_objcg(const struct obj_cgroup *objcg)
+ {
+ 	struct mem_cgroup *memcg;
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index cd742c4dc5f..b424a02002d 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -463,6 +463,13 @@ struct folio {
+ 			atomic_t _refcount_1;
+ 	/* public: */
+ #ifdef NR_PAGES_IN_LARGE_FOLIO
++			/*
++			 * Overlays memcg_data, which PFN walkers that hold
++			 * no reference may read. memcg_data_lockless_objcg()
++			 * relies on this being 0 or a power of two from 2 to
++			 * MAX_FOLIO_NR_PAGES, and on the rest of that word
++			 * staying zero.
++			 */
+ 			unsigned int _nr_pages;
+ #endif /* NR_PAGES_IN_LARGE_FOLIO */
+ 	/* private: the union with struct page is transitional */
+@@ -525,6 +532,9 @@ FOLIO_MATCH(flags, _flags_1);
+ FOLIO_MATCH(compound_info, _head_1);
+ FOLIO_MATCH(_mapcount, _mapcount_1);
+ FOLIO_MATCH(_refcount, _refcount_1);
++#ifdef CONFIG_MEMCG
++FOLIO_MATCH(memcg_data, _nr_pages);
++#endif
+ #undef FOLIO_MATCH
+ #define FOLIO_MATCH(pg, fl)						\
+ 	static_assert(offsetof(struct folio, fl) ==			\
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 5c5201d5901..3c6ba47b804 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3861,7 +3861,8 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+ 		 * clear_compound_head() makes new_folio visible as a folio to
+ 		 * lockless, reference-free PFN walkers. In the first tail page,
+ 		 * memcg_data overlays folio->_nr_pages. Set it before clearing
+-		 * compound_head so readers cannot mistake _nr_pages for an objcg.
++		 * compound_head so readers see the folio's memcg rather
++		 * than no memcg.
+ 		 */
+ 		new_folio->memcg_data = folio->memcg_data;
+ #endif
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index f077e59a339..47f1374716a 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -368,6 +368,7 @@ struct cgroup_subsys_state *get_mem_cgroup_css_from_folio(const struct folio *fo
+ ino_t page_cgroup_ino(const struct page *page)
+ {
+ 	const struct folio *folio;
++	struct obj_cgroup *objcg;
+ 	struct mem_cgroup *memcg;
+ 	unsigned long ino = 0;
+ 
+@@ -379,7 +380,8 @@ ino_t page_cgroup_ino(const struct page *page)
+ 	 * page_folio(). Pairs with smp_wmb() in __split_folio_to_order().
+ 	 */
+ 	smp_rmb();
+-	memcg = folio_memcg_check(folio);
++	objcg = memcg_data_lockless_objcg(READ_ONCE(folio->memcg_data));
++	memcg = obj_cgroup_memcg(objcg);
+ 
+ 	while (memcg && !css_is_online(&memcg->css))
+ 		memcg = parent_mem_cgroup(memcg);
+diff --git a/mm/page_owner.c b/mm/page_owner.c
+index 4c040a06f31..f602691be37 100644
+--- a/mm/page_owner.c
++++ b/mm/page_owner.c
+@@ -581,7 +581,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
+ 		goto out_unlock;
+ 	}
+ 
+-	objcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
++	objcg = memcg_data_lockless_objcg(memcg_data);
+ 	memcg = obj_cgroup_memcg(objcg);
+ 	if (!memcg)
+ 		goto out_unlock;
+
+---
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+change-id: 20261208-kpagecgroup-alloc-e5db6b5c2f8c
+
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
+
+
