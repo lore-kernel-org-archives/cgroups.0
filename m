@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587857;
-	b=dy20BK9l7DsuYQRfvgi8C8s85uaD2KlAioH23R3k/ZVZ7ODuRAVfEusHpmsz0KdbF+5m
-	 e0Wrl/WUzRGHz2tvXLHOTVBxOcJmPheo3HYVhGTTzd4RmNRFcVFFg8euvTGCYzq2uB/5c
-	 P5P8DPozef99daFOj6GnrAMXbtOJtdTA8e+KIzO0UJmBXEgpGS9JR8EudUAbw3+1YzSg2
-	 DTjy4KRGIyWqRp01W2NsHbByxLbR0xvMJWHi25Ecj1ldnCSn1ergFdUyQOqOG6p2NxFpT
-	 hRL1LzwAi51SFLgfp+zRHPZMgkRKI/LtgeLVw34WYS7204pNZSg7qpWZSEtXqKiNxbg==
+	t=1797588822;
+	b=J6s/6KMkWU6RPeOYa1U/dzAns2A9VgQ3zPk1AXNI3zhTK6NQ+D2YBvE9aAMkzjDughyv
+	 pkifCuhWO69B3rDAWOxm4yH+aK65CcAc7jBpdccKacF/+z+5MUGfe/BJfX6D9ahSQfxYs
+	 jV+0HX70sfvtKbkjgtIdGJSrpK82bsDYgB5a6SY2UEg1gHfe08exDXtIw2XuHIkR2gDO/
+	 611BLzW2lXmKw+HuZXT+qT5BsejCMiiAEBg1iw2xxYmJBAlassW7WzpDbihQrSyH75sRs
+	 s2uD0OSnLvOll1FBpDZuFNB7OBOfZNekDEqyW88G08ulQ1ww02iq3kabxPgMWtz/XRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587857;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588822;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
 	 Content-Transfer-Encoding;
-	bh=2FTxSGiNuACzQGG85Wt0njM0Ahfvr8YXjYzItKv40RU=;
-	b=HWuBqRlEZMj/UdvTEVjpMqTgb9gVV7foMX/j40C8VTjvgdU0Iit5aG0v39He6n4+0uJC
-	 z4+SG1ZIKLH3Q5qcndpbYNqvX1WMB5USAGm1BrYc3svj8jjQlQdi543LQ5x+VdG7BxDn2
-	 eigGnN7r3ekr3iEk9qMYG0CdwtDH8qS2VMgQMursoS+1CHYlr9LDVdWt9YfCZ3Q/3+Wmr
-	 jTB4omIG1bRP2mxUCew6azEsT/xbCJSzDNaEL5xnrWJ29uAN5dImbQhB1tVp1IAVtvBwD
-	 Rvm4yEOfOVE6hu9Pu4ezQzhptP2VyEnaZud+Mb9ojEs7FVi6MpwIzutvaS4o7X5+WgA==
+	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
+	b=29pymGVRdJ/6Z9lVOnW45IvtAipM7b9fyiBbkWYSLbWKT4lKB6rcEl94wCH6g1BOrygW
+	 +8rVNCOTSX7Lg/SXfLUUwLVK59VOYFIrEAdbHPpT3ZDCr7j4K4CiNWAb2Ei2L7QqZdO8J
+	 yT8wuneGSrQ80qqqxTxWNJvsoDOzTFhZqFYKt/VRGw73QKGysb+UUVAaL2wcTYHfiU9xo
+	 TTHyS2MCAB/NCMcWP/CwQCvLC2abVKQCDWMB9ia2+tfn7WCBwtNIKJKWOoEg04gEfZXYO
+	 sHEXCkO9Hw454IUVH309qEie+uST9FC0n1I4P0UOSAJrKAPKzQJajXhICU1t621r/Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kecyaKmB;
-	arc=none smtp.remote-ip=95.215.58.126
-Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pP4SI7zq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sFA+BOjl;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85900606A680
-	for <cgroups@vger.kernel.org>; Fri, 18 Dec 2026 09:57:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85900606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956D7606A32D;
+	Fri, 18 Dec 2026 10:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956D7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kecyaKmB
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vDOmVFMcoLslSIC3kk8krG0NJqeAygczHZqgbi5nVaI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797587854; v=1; x=1798192654;
- b=kecyaKmByc0DpJkuung4IQF8Ybvy/YPIgXnHJAyKLACwJ+oUOTCi5RPFEsL0IF9i6UVOy/K8
- EYmi5W6XebfeCjA3hv3bzpUGbke0IAfJB+1LC4eNYf8hIv/+acccX5nXyrDH4SlVX0bbzEo/eL2
- R0Eodf8V9lz/Pzuz4BejVaPI=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bcd177cfa433142f;
-	Fri, 18 Dec 2026 09:57:34 +0000
-X-Mizu-Trace-ID: bcd177cfa433142f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <37df1b6d-3c41-4623-8c40-a7ad66ba302f@linux.dev>
-Date: Fri, 18 Dec 2026 17:57:27 +0800
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pP4SI7zq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sFA+BOjl
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797588817;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
+	b=pP4SI7zq91pFHJJdqV+oJNg3gffy/PqwV4APBtQS6+0kQu70xlKBCrKYMl0+ZkCk51KN3q
+	nUr2/L7BijYWW9fVWULIZhAnHnTkijUDVr8pae6rmjo7rD80n3Mz2crpy7l7gnDRrHnGmp
+	lwEi83ph8wBjFuSiYSbfOl7bTPZoJSWX0lZKxE+e878cx4E399AHT5x/lJLIC7ZYeAqHSH
+	wlBu5jEO+j9/f/GmkU95xSKnefrtZf1ftiXC1arvMYBEVJEUJeHwP4xqjPoBzEbk4RPj7W
+	ilLnf2ur/SgMN/UbZpFKsYrnU0IaCJ9pVlajIKiC2YZuXa7fxA1/K5qJkIpAHQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797588817;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ycpj4RfwkMT7JFqM1xlbihp4x1DQd1PfRN6VVyVncpg=;
+	b=sFA+BOjl9MHpsI2l2X6P5PwTBpnZ2b61FsxY2bfHjJL91OKSoFMmmTgBdd0X1LaVmLfZM3
+	vYAMT1NQ8Gm7SSBA==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: [PATCH v8 0/6] sched: RT throttling cleanup and a bit of documentation
+Date: Fri, 18 Dec 2026 11:13:25 +0100
+Message-ID: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -58,69 +105,160 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH cgroup/for-7.4-fixes] cgroup/cpuset: Handle the mm of a
- thread group whose leader has exited
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>, Jonathan Corbet <corbet@lwn.net>,
- Waiman Long <longman@redhat.com>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Zefan Li <lizefan@huawei.com>,
- cgroups@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
-References: <20261212130049.185644-1-ridong.chen@linux.dev>
- <560b68c4f0a15a93bbaf7f2db4e91429@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <560b68c4f0a15a93bbaf7f2db4e91429@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261110-sched_dl-a9727787112f
+Content-Transfer-Encoding: quoted-printable
 
+People used to disable the RT throttling mechanism by writing -1 to
+/proc/sys/kernel/sched_rt_runtime_us. Since v6.12 they can still do this
+but they don't disable RT throttling anymore. Instead this throttling
+mechanism has been taken over by the fair_server which can be configured
+via debugfs.
+This is not really documented but a hint appeared a few cycles later in
+Documentation/scheduler/sched-rt-group.rst. This can be found once you
+know what you are looking for because this document describes the RT
+group scheduling (CONFIG_RT_GROUP_SCHED). The fair_server is used even
+without it.
+The then there is global DL resource control which also shares this
+file proc file (which is stuck if CONFIG_RT_GROUP_SCHED is enabled).
 
+This little series:
+- Marks CONFIG_RT_GROUP_SCHED as broken because I was not allowed to
+  remove it.
 
-On 12/16/2026 4:55 AM, Tejun Heo wrote:
-> Hello, Ridong.
-> 
-> On Sat, Dec 12, 2026 at 09:00:49PM +0800, Ridong Chen wrote:
->> Add task_is_mm_owner() to choose the thread that handles the mm, which
->> is the leader if it is alive, or the first live thread with an mm in the
->> thread group otherwise.
-> 
-> The following patchset makes cgroup track which cgroups a process belongs
-> to on its own, so that a process whose leader has exited is found where
-> its threads are:
-> 
->    https://lore.kernel.org/r/20261215205342.1042564-1-tj@kernel.org
-> 
-> It adds css_proc_iter, which walks the processes of a css and visits each
-> once whether its leader is alive or not. Can you take a look and see
-> whether handling the mm through it would work for you?
-> 
-Hi Tejun,
+- I tried to correct/ update documentation while at it. I added the -doc
+  folks on Cc so they are aware. I can drop them in the next posting, I
+  expect that this gets routed via the sched/-tip.
 
-Thanks for the pointer. I looked at whether the mm can be handled
-through css_proc_iter.
+- The DL admission knobs stay where they are for now and so do the fair
+  server knobs. With the upcoming HCBS there might a different
+  requirement to configure things so it is seems better not to make any
+  final decisions just now.
 
-For cpuset_update_tasks_nodemask(), it works for the mm part: walk the
-processes, and for each one find a live thread with the mm through
-find_lock_task_mm(), as the memcg OOM scan does in patch 11. The
-leader from signal_get_leader() may have exited with a NULL mm, so the
-iterator alone isn't enough, but with find_lock_task_mm() each process
-is handled once and task_is_mm_owner() isn't needed there. The
-per-task nodemask update still needs the task walk. In a threaded
-subtree, processes belong to the thread root, so the walk finds no
-process in a threaded cgroup below it.
+v6=E2=80=A6v7: https://patch.msgid.link/20261211-sched_dl-v6-0-0ccc98cd8c98=
+@linutronix.de
+  - Docs slightly updated as suggested by Juri and Matteo.
+  - The interfaces changes have been dropped. PeterZ fears that with the
+    HCBS changes we might need different knobs so it makes no sense to
+    finalise the current ones now. So everything sysfs related has been
+    dropped.
 
-For the attach path, cpuset_attach_task() works on the tasks being
-migrated in the taskset rather than walking the cgroup, so
-css_proc_iter doesn't apply there, and task_is_mm_owner() is still
-needed to pick the thread which handles the mm.
+v5=E2=80=A6v6: https://patch.msgid.link/20261209-sched_dl-v5-0-2a3fa8558f35=
+@linutronix.de
+  - #2 admission control
+   - The sysfs parameters (period+runtime) are saved as int instead u64.
+     This simplifies much. Including unlocked reads and so on.
+   - sched_dl_try_boundary() uses a pointer as parameter so it can be
+     distiguished between an paramter which is updated and omitted.
+   - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
+     kobj are allocated on per-CPU and added to rq and not allocated
+     at runtime and miss a release callback. Given that the rq is never
+     released I don't see why the kobj should be allocated at runtime.
+     The kobj adds 64bytes per-runqueue. If we don't want to increase
+     size of runqueue, I could make a separate structure but I don't
+     think that this changes much. Also I don't think that it makes
+     sense to relase it during CPU shutdown.
+   - Sashiko complains that the sysfs interface does not verify RT_GROUP
+     budget (which is marked broken). Do want that? It also complains
+     about the rollback in the RT_GROUP case which I am not to worried
+     about because we want to remove it=E2=80=A6
+   - The proc parsing is using a temp struct ctl_table to make everyone
+     happy again.
+  - Fair server sysfs
+   - Sashiko complains about 64bit variables (runtime+period) read
+     lockless which can be updated at the same time. I see this less of
+     a problem because those values are written to sysfs only and the
+     user issued the update. So it is not an unexpected update leading
+     to this. If this is considered imporant, I could add a seqcount to
+     cover this on 32bit.
+  - The docs were updated a bit.
 
-So css_proc_iter can cover the nodemask path, but not the attach path.
-As the fix is meant for stable, would it be fine to keep it as is and
-convert cpuset_update_tasks_nodemask() to css_proc_iter after your
-series lands?
+v4=E2=80=A6v5: https://patch.msgid.link/20261123-sched_dl-v4-0-d523e4d960d3=
+@linutronix.de
+  - Rewrite the warning in case the old proc interface is still used
+  - The proc and sysfs values are now the same.
+  - The section numbers have been removed and the reference to those
+    numbers has been replaced with reference macros.
+  - Add Documentation/ABI/testing/sysfs-kernel-sched for newly added
+    sysfs files.
+  - Rebased on top of tip/sched/core
 
--- 
-Best regards
-Ridong
+v3=E2=80=A6v4: https://patch.msgid.link/20261113-sched_dl-v3-0-a76ffa1cdeee=
+@linutronix.de
+  - Drop the cpu_active() verification for DL admission control updates.
+    Mathieu is working on getting it to work so I preserve it and don't
+    touch it.
+
+  - Drop the RCU-torture changes. Joel is reworking it so it no longer
+    needs to disable the RT-throttling (or the fair_server now).
+
+  - The proc/ sysctl knobs are not removed. Update to the sysctl
+    interface are mirror to the sysfs admission control but not the
+    other way around. An update to the sysctl interface without
+    CONFIG_RT_GROUP_SCHED enabled will print a warning.
+    LTP was complaining about the removal. On the other hand it was just
+    complaining that writting -2 to runtime resulted in EBADF instead
+    EINVAL. So=E2=80=A6
+
+v2=E2=80=A6v3: https://patch.msgid.link/20261110-sched_dl-v2-0-cc9399f7aeb1=
+@linutronix.de
+  - Corrected in wording sched-rt-group.rst (Pointed out by Randy)
+  - RCU-torture now disables the fair_server from its boost-thread. The
+    code expects the CPU to be active which is after the CPU-hotplug
+    notifier is run. An alternative would be to not start the
+    fair_server (in the RCU-torture built-in case).
+  - sched_dl_try_boundary() has now a private mutex to perform the
+    update. sashiko complains that the values are read outside of
+    sched_domains_mutex and written back while it is held, making it
+    possible to write stale period/ runtime values back.
+  - proper u64 casting for NSEC_PER_USEC multiplication.
+  - sysfs_dl_runtime is not static and accessed in
+    dl_bandwidth_enabled(). This was missed earlier.
+    The remaining sysctl_sched_rt_{runtime|period} are now also hidden
+    behind CONFIG_RT_GROUP_SCHED.
+
+v1=E2=80=A6v2: https://lore.kernel.org/all/20261105164724.yxONBd03@linutron=
+ix.de/
+  - Tejun and PeterZ asked for marking CONFIG_RT_GROUP_SCHED broken
+    first.
+  - Everything after patch #1 that got queued up.
+
+RFC=E2=80=A6v1: https://lore.kernel.org/all/20261023161348.t3lpPLQZ@linutro=
+nix.de/
+  - Try to remove RT-GROUP-sched after figuring out that it is useless.
+
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+---
+Changes in v8:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v7: https://patch.msgid.link/20261214-sched_dl-v7-0-7f8335bb9521@=
+linutronix.de
+
+---
+Sebastian Andrzej Siewior (6):
+      sched: Mark RT_GROUP_SCHED broken
+      sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SC=
+HED
+      Documentation/sched: Drop the section enumeration in sched-deadline
+      Documentation/sched: Update SCHED_DL admission control
+      Documentation/sched: Add fairserver to sched-deadline
+      Documentation/sched: Replace wrong reference to CPU affinity
+
+ Documentation/scheduler/sched-deadline.rst | 197 +++++++++++++++++--------=
+----
+ Documentation/scheduler/sched-rt-group.rst |   7 +-
+ init/Kconfig                               |   2 +-
+ kernel/sched/features.h                    |   2 +
+ kernel/sched/rt.c                          |  23 ++--
+ kernel/sched/sched.h                       |  19 +--
+ 6 files changed, 148 insertions(+), 102 deletions(-)
+---
+base-commit: 225ee624ae3a8f070d51f99429a895faa3de765c
+change-id: 20261110-sched_dl-a9727787112f
+
+Best regards,
+--=20=20
+Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
