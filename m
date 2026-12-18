@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617611;
-	b=m97MYHZ0QrCy/wpaOGY4ynm04UXZP80slP9f+BJ+5BEJoF1cF/Aofp857V2Gw2RyqLOr
-	 sYVb/14ezXfskxMQ7079dJ0cFvPq0v7EoQcBVrhSF974JuS8EUCkHiD3cYM2XTUqPW88b
-	 g0SZ8Avs6kuSd0wtC2XAy4pF8BgPii6LUWrKuDTx1jzEYnBW4tlQxKOp6sag4CUl1PC91
-	 +QalaOoLbgkErragQ6Jbu8n7wgMYt8JpY7mIEnGnoV+kRMYo4yIpIjEIOSFASMESvg/ya
-	 RLHf1Wqxc6qMZ/tEtlhOn1Oqoz2bUUGZbp2RvCFVh9ns82Wv4qp1+/vvYcQjSXoE3Xg==
+	t=1797617613;
+	b=02atd+2o2R1KqhzU5cXMudjViRmdCL0BrHjOU7d42Pw8Js6k0r5z+ByqaVgycUMYbcB9
+	 xZKkW23PXWqos9AjCvqqEHWrThzwTjVlU+EXo02PZjzyVKlPFEuxFxjmeqU6zbXh/cWXn
+	 K1G26XhiXkdVbI+sghwngwlXmOYaecfZsqJe3C877mFo6/cVjCmbmQIx8oB/U3pwzhKdL
+	 qW2f5c1qj1bQOTgK57KWjX4LLbG/kqjhzmBkywaOlzDXuuuFkluJhZa58n1S2/cQ3w5ml
+	 3Fguoo1iYVU0LqYk2KMMM0KEqFNHWFg7IxWy4PJFEQdXb82moXyMRCdfNaxePAZHT4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617613;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5tN7GFdknWcNzl9y5RGXEwHsxYW94QXFZBadwDoqI5Y=;
-	b=3OsZxp+Q9m2UoC13exxU3n4j522kpSjFx+d/juIGiAx/ei9umq1eAdw8lSN/popngDC7
-	 iVF4LSd8yCARcGoO/pTL819OhvE/vPUkjt3JsZsOe98fdFrynx8skvD7oUJKRIfbzJrps
-	 iqnUQo883oOjspcSWvxSW0/s9riq1RQqHK5QwmDppb1lF7i33HybmL9zZsWW+l3bDc1j2
-	 Gc+j8eiBU3KfLMD2CbzNjKNupFBbYljjvsbpLymGHDgAyDk/bdHOXvUSM5UBfkxNLOvW1
-	 N2Wqmz7s7NPNEAob5+qT5sKDVc0iPJ/RYKkAK0fh9t+0TFT+jyWgVB3/GmRp3N0NshA==
+	bh=wmq+bsoqNn4tKJZ3dFjk6eU/f+yf9Pl2PWYsqUUIzsw=;
+	b=khxbPirM5jWlByb1zI5acOFRXJQ0rjnedAV/jfqNdL6cm0M1OBw8EE6Zr9shSHTvc0AT
+	 HpgsjpllRBPo1S/l/Bnmb7m/PdH1awRihbVc6tH+DfbBikCVnygEOmVMVHAJTr3VHQJ1J
+	 wiDCSDaJChgApmrYUovNbChcEVOKBaTnGKvn1XCxL/oeh1WnQ5tpMPIpU0X2YvXl9dbcr
+	 iUIcdMv+CDhdTo5YllAHFd8YzqaqUqucNeJJlyTcjlLGqGXLexDdYHfzoyjQJK7wnP0cw
+	 7bQ5AbVjNOvsknbJGi7ymvOR59P7pnLGUkWq98DFGu8Ode4zFY8+/7RlEpoOC8lv34g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="V/sVva7T";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=baBcJVjV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y8+FpV0w;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=rvbI8Z3H;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FF0606A68F;
-	Fri, 18 Dec 2026 18:13:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1FF0606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD4B606A339;
+	Fri, 18 Dec 2026 18:13:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD4B606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=V/sVva7T;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=baBcJVjV
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y8+FpV0w;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=rvbI8Z3H
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797617609;
+	s=2020; t=1797617610;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=5tN7GFdknWcNzl9y5RGXEwHsxYW94QXFZBadwDoqI5Y=;
-	b=V/sVva7TfS7T5PyYuXsuywiC9DzLMsM/MhHgjVUqnRsWQ7KZH/tvZWt5+EBokJR1+3TYku
-	Qx290f0iwiDtCGy2iSeXZoNEurQ36GZY9IHzhbEGgjmfZCwv0E231kjZ5NuK4B9jB9ukFZ
-	TAtyxcK27OrCSY7lSBBkSNslrB9sHL8WkyRcRUu5zGa0qWuzAARsWFJA/NsswLMeG+F7kD
-	75VAW3C1iv+ooVUKYPmm1G3G1NN37ES3m9+YcnYP1O/szMXL2yCeNVAKlnvF9+DrU5+moz
-	3vVSovevwrWl/6y2pqKcMeWfU675YycAoPQpuAdoghmiJqGEOpBHwY0aQmhn8A==
+	bh=wmq+bsoqNn4tKJZ3dFjk6eU/f+yf9Pl2PWYsqUUIzsw=;
+	b=Y8+FpV0wsBFZBhwtz6f2liL8BX2jCxCoXqPf03fzVumveAAnmbsdOuOShiSkDIY6/n9ZXu
+	1574hUl94+69/RV10HqponXfiAOFwa0l1WBKjoAMWFLOw52Wc2iMPywDU3om9l5gWbADWB
+	OFgjOrHIEbtLyVUiTwh6vf8Rgyk3/TPr0i/N2VQAbmgTJCVUrn9smcSXEKL9U0SYqvzZRN
+	FOT2pbnO6P/9oPrrv6UgGXsmThQ/60Yao+vBcdMLQ3LBXOHlcx9jHVvFCcGOfz1XlAefQ0
+	SxJPgOz/Hl0P8DuDvZ7xC7ILsm7cVxWdn7/5ZPpEOuH318KZNP9tVovhyQhPCw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797617609;
+	s=2020e; t=1797617610;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=5tN7GFdknWcNzl9y5RGXEwHsxYW94QXFZBadwDoqI5Y=;
-	b=baBcJVjVSwQyc2WEKTgJSZb9bA2ELj7W2ZlDfEFPmo8TbBYuB1tuFf8GjooUrhcrMqSx3L
-	8qUVZHM9sWq69oAA==
+	bh=wmq+bsoqNn4tKJZ3dFjk6eU/f+yf9Pl2PWYsqUUIzsw=;
+	b=rvbI8Z3H13uXvx6RhoRVMWOYfvwoKHx4zwpVh+7tS+Ry9p7CBSorxZjOiS1rolFdGKupud
+	RXehHteqqtrTqTBA==
 To: linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	rcu@vger.kernel.org,
@@ -95,9 +95,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>,
 	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v9 5/6] Documentation/sched: Update SCHED_DL admission control
-Date: Fri, 18 Dec 2026 19:13:16 +0100
-Message-ID: <20261218-sched_dl-v9-5-df55d88fc581@linutronix.de>
+Subject: [PATCH v9 6/6] Documentation/sched: Replace wrong reference to CPU affinity
+Date: Fri, 18 Dec 2026 19:13:17 +0100
+Message-ID: <20261218-sched_dl-v9-6-df55d88fc581@linutronix.de>
 In-Reply-To: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 References: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 X-Mailing-List: cgroups@vger.kernel.org
@@ -112,59 +112,39 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-SCHED_DL uses the sysctl sched_rt_{period|runtime}_us to configure its
-admission control. It is used to verify that it does not allocate more
-time globally to SCHED_DL tasks than it can theoretically handle.
+Sashiko complains that the reference to tasks_cpu_affinity in "System
+wide settings" is wrong and was stale before.
+The sentence says that it would be ideal to run -rt tasks from a
+deadline server. That are future plans as of Hierarchical Constant
+Bandwidth Server (HCBS).
 
-This sysctl used to control RT throttling. With the introduction of the
-DL server this knob controls RT throttling within a RT-cgroup if
-CONFIG_RT_GROUP_SCHED is enabled. In this case the knob is also stuck
-and can not be changed. So it can not be used for SCHED_DL control at
-all. Unless to disable it by writing -1.
-
-Update the documented "Default behavior".
+Drop the reference to tasks_cpu_affinity.
 
 Reviewed-by: Matteo Martelli <matteo.martelli@codethink.co.uk>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- Documentation/scheduler/sched-deadline.rst | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ Documentation/scheduler/sched-deadline.rst | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
 eduler/sched-deadline.rst
-index c0555453b179e..204daeb73021f 100644
+index 204daeb73021f..491f469186006 100644
 --- a/Documentation/scheduler/sched-deadline.rst
 +++ b/Documentation/scheduler/sched-deadline.rst
-@@ -664,12 +664,15 @@ Default behavior
- ----------------
+@@ -580,8 +580,8 @@ System wide settings
+  -rt runtime. With !CONFIG_RT_GROUP_SCHED the knob only serves for the -dl
+  admission control. We realize that this isn't entirely desirable; however=
+, it
+  is better to have a small interface for now, and be able to change it eas=
+ily
+- later. The ideal situation (see :ref:`tasks_cpu_affinity`) is to run -rt =
+tasks from a -deadline
+- server; in which case the -rt bandwidth is a direct subset of dl_bw.
++ later. The ideal situation is to run -rt tasks from a -deadline server; in
++ which case the -rt bandwidth is a direct subset of dl_bw.
 =20
-  The default value for SCHED_DEADLINE bandwidth is to have rt_runtime equa=
-l to
-- 950000. With rt_period equal to 1000000, by default, it means that -deadl=
-ine
-- tasks can use at most 95%, multiplied by the number of CPUs that compose =
-the
-+ 1000000. With rt_period equal to 1000000, by default, it means that -dead=
-line
-+ tasks can use at most 100%, multiplied by the number of CPUs that compose=
- the
-  root_domain, for each root_domain.
-- This means that non -deadline tasks will receive at least 5% of the CPU t=
-ime,
-- and that -deadline tasks will receive their runtime with a guaranteed
-- worst-case delay respect to the "deadline" parameter. If "deadline" =3D "=
-period"
-+ This means that non -deadline tasks would never run (0% CPU time reservat=
-ion) if
-+ the whole CPU bandwidth is taken by -deadline tasks. However, note that f=
-air
-+ servers are enabled by default and they reserve 5% of the CPU time for
-+ fair-class tasks (see :ref:`fair_server_settings`).
-+ -deadline tasks will receive their runtime with a guaranteed worst-case
-+ delay respect to the "deadline" parameter.  If "deadline" =3D "period"
-  and the cpuset mechanism is used to implement partitioned scheduling (see
-  :ref:`tasks_cpu_affinity`),
-  then this simple setting of the bandwidth management is able to
+  This means that, for a root_domain comprising M CPUs, -deadline tasks
+  can be created while the sum of their bandwidths stays below:
 
 --=20
 2.55.0
