@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608909;
-	b=vvCv5ZVD4ARHGRFPupfGBXjmLjljENjnAF9OuHQfExc+KYluxO7Y9rSLha3OQzvxMXFC
-	 kFNQDpADMMdPAS1DtvuxkaGPlJrX8gO+h5z/Rog2q4woFQYq4YBNExgKeE5O7PypjB+5+
-	 7CCzPmZmBtxxLEgzfUWra/Xz1h9aBqUQvcrh+tlwT/mpGexfQrraeLsC1JKcqchd1DpSA
-	 ptk7gJmnAq1vb7kx3MC4QWcscGtUh16bjXUTeODDZ34waUedmrtBZO70hP6B4yx+n477b
-	 vP8acQctEvRLCyNFzgEMrEswh+Pr40YPOIKg9ueCPvNy/ZhNvdEHbbqAIskAnC/IWew==
+	b=qLrJ4yAJ5ivj9wxJZ/t7RkS6v2IEVlByAzPj1z4hAu+5t0sNc59pdZvdfTkC+X9mrRKD
+	 04y+/yr1jlBI3AkaZsJTLXlQMJbuCy/gy0mAWg7j36723LDyOqX73T7+PXV4HJ4f3C92B
+	 58cmLnR2kqbJywElo59XGCD2ZwCWiBhKuxJkdteokQ0gaVhGkO/cynXvVGrSyvOJ2IJbU
+	 dSySTbu6MyfSM8VG6BxItd97q3uvMBtmkeRZ7AZXfVvv4hDCCan/zsVvXWhahUcfH5D0D
+	 BuXplcXZbk8rOJC9850nEsMbEJGgwYeUAphQsqpAG3maP/5htFxfQtNbhJVp9MzHohQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XT4EYEmaYfVFEfwBLRPd7gHJ4rTKVaHMelBtQN2xbeY=;
-	b=41VgX4CBoFbWfMcfH2/odOJrPy+FclV7iCvcnFRu9uFTnYIt9GwiIkZXOFzz9u+jeRZg
-	 HKsTYDvax0qtyuxBEKHWiHBngoiGEtzJ8jN+Bio0RJAn0Jcve/M6Qn+EWNMtc/eQopidB
-	 /uyc6gghXFgdIW1Oj7/J4JjQjj6XNvBRErzFA7EgaajGXAnLwnlPIqemPyWjDyB2g0PPZ
-	 TNDG+E6R1A81jfWt5WyfVFxRFgUo3atE+K6FBkoxj4E/15mYO57vYBuxL/O5aHx+o4RsF
-	 4Leelu9ktcahZFn/O+b91z9JLUonTBWAIbVGIVMv6R87M5E5wUN2gQ+766PW1e5bBDA==
+	bh=XNEZZFWWxhdO4KGGZmHfkW3zlVe4lqL/ijIvGoLB724=;
+	b=p3OV6UwMu9ibQwgtQPszvA0d4OT6EOaeynZGuMVCWy/5MvGHwvevvzM6j8YN2YoSiWf9
+	 m97nymIBBtc497zv2SHDFvHoK23zv0r2cEYiTgyXGRU5liI2hdoX2uAotxrW2/cr9d095
+	 5+wVHqyUv03KET1aolJcrxvFTF6rSu4Xnw9f6FAqJwKCTuM1qoWPkiqJgYS1AFLwKXzYx
+	 UgzA8/wIj36mLhS6wsq7qxcgtmSmGj8QE7jvY7ZZVXWAWn4APpNfLA6U2Nwju2wKTwaxZ
+	 gEtJbmhfiBuvYqbGw9GAKG1SVA1GlAL+/EYic1i/HSb+hs40naz/x3sWTJiftWTKqHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=r2c64MP+;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NE6uoT2B;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D95A606A6BA;
-	Fri, 18 Dec 2026 15:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D95A606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905F1606A682;
+	Fri, 18 Dec 2026 15:48:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905F1606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=r2c64MP+
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NE6uoT2B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608901;
-	bh=XT4EYEmaYfVFEfwBLRPd7gHJ4rTKVaHMelBtQN2xbeY=;
+	s=smtpout1; t=1797608900;
+	bh=XNEZZFWWxhdO4KGGZmHfkW3zlVe4lqL/ijIvGoLB724=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=r2c64MP+Z2EGI99l9s1+Da1WRBXxbNfBdOIwS2cyu5Yjtqm9mXwYhc1mLKyZDaM69
-	 v+JJu8UdDi2y4zQPHGlBhApOI0eY8It+SSPruUFqhBIs1HWJ2LhKwpQy9Jn+3jSGWC
-	 OOvIZU+8Pt7iU7KZqAilitv1L7UDnEIXTmQK+HXifyv0dQvuWhqFFx65FyezH+WFkm
-	 QQhRHbznP+OikGvQ1scJInADexTWnKRWJcbe0QX5ZCRrEqLYIe08T9bxaWHbgj2ObR
-	 Ib1mjZHZwhWug1zBlSo3DXErEl8aYo1tLOrm8lQNTGZo0n/jzjad1yiT1Zxir7+No1
-	 ZYjMd8KcOwHIA==
+	b=NE6uoT2BzEMaheCzFkNTFH+bY2aqc4nw6ih8Iw+PMBbqBDO+JW+BijhSw6jXNmpW/
+	 OsjiT9qK42CobK57PtTv6PBQy4rFBqTAaw42TcW+oHcemQr4Blf8ji3OZXjM1oM8xd
+	 DtzcZ8b1Yr4gIlXsGHWwVsSVdI2d0HqkjCQmn3OfptxTDOpjCuJVtcK2bTmonZDCUn
+	 jAM+26odgdQ1V4NwE2Ti6sDPiqrziqt6SPFbKtne+tDIAoUxa6fWowYcjfB4CqW7+u
+	 7hm0uac4FI66wIYCH5sopn+l+FMVzir5kzYLG9agjjG61032212sCJg8JBhu6Tr/ZG
+	 JCvdVRMTj8HPA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x0WTXzj59;
-	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9v73Pfzj6R;
+	Fri, 18 Dec 2026 10:48:19 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
+Cc: tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
 	will@kernel.org,
@@ -83,10 +82,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v1 08/17] sched/deadline: Clear dl_overrun under the rq lock
-Date: Fri, 18 Dec 2026 10:48:09 -0500
-Message-ID: <ecedeb9d9bff335485d80ffb2b1742baf7671180.1797608828.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 02/17] sched/deadline: Do not refill a boosted owner whose donor did not change
+Date: Fri, 18 Dec 2026 10:48:03 -0500
+Message-ID: <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,98 +101,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_dl_overrun() clears dl_overrun without the rq lock. dl_overrun is
-a bit field. It shares a word with other flags of the deadline entity,
-such as dl_throttled, dl_non_contending and dl_bw_oncpu. These change
-under the rq lock. The clear loads the whole word and stores it back.
-If another CPU changes one of these flags in between, the store undoes
-that change, and leaves the state of the task wrong.
+From: Juri Lelli <juri.lelli@redhat.com>
 
-check_dl_overrun() runs under the siglock. Without PREEMPT_RT, the
-siglock disables interrupts, so the window is a few instructions. With
-PREEMPT_RT, the siglock is a sleeping lock and interrupts stay on. The
-task can be preempted between the load and the store, so the window
-can be long. This was found by reading.
+All deadline tasks share one priority value. So rt_mutex_setprio()
+never returns early for a deadline task. It re-enqueues the task, with
+ENQUEUE_REPLENISH when the task takes the donor of its top waiter. A
+task with no deadline parameters of its own then gets the full runtime
+of its donor again. The comment of rt_mutex_setprio() says that
+callers only call it when the priority of the task changed.
 
-Fix this by clearing dl_overrun under task_rq_lock(), in a new helper,
-dl_task_clear_overrun(). The caller holds the siglock.
-signal_wake_up_state() takes the same lock order: the siglock, then
-pi_lock and the rq lock.
+The previous patch, "rtmutex: Do not stop the chain walk early at a
+deadline task", changed that. A walk through a deadline-boosted chain
+now calls rt_mutex_setprio() at every owner. So each walk refills the
+boosted owners, also when their donor did not change.
 
-Fixes: 34be39305a77 ("sched/deadline: Implement "runtime overrun signal" support")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
+Any FUTEX_LOCK_PI call on a lock of the chain starts such a walk, and
+needs no privilege. A SCHED_OTHER task that loops on timed locks can
+keep refilling the owners of the chain.
+
+Fix this by skipping the re-enqueue when the priority and the donor
+are both unchanged. dl_donor_unchanged() makes the same choice of
+donor as the boost code later in rt_mutex_setprio(), so a change of
+donor still takes effect. Update the comment of rt_mutex_setprio() to
+match.
+
+Tested on one CPU, with a SCHED_OTHER process taking a timed lock every
+50us on a lock of the chain. Without this patch, the owner at the end
+of the chain was re-enqueued about 45000 times in 2.5s. With it, the
+owner was re-enqueued only at boost and at release, as before the
+previous patch. No missed deadline was seen without this patch.
+
+A backport of the previous patch needs this patch too.
+
+Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- include/linux/sched/deadline.h |  2 ++
- kernel/sched/deadline.c        | 22 ++++++++++++++++++++++
- kernel/time/posix-cpu-timers.c |  4 +---
- 3 files changed, 25 insertions(+), 3 deletions(-)
+ kernel/sched/core.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index 273538200a44..47c8be0ca14a 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -43,6 +43,8 @@ extern void dl_clear_root_domain_cpu(int cpu);
- extern bool dl_task_needs_bw_move(struct task_struct *p,
- 				  const struct cpumask *new_mask);
- 
-+extern bool dl_task_clear_overrun(struct task_struct *p);
-+
- extern u64 dl_cookie;
- extern bool dl_bw_visited(int cpu, u64 cookie);
- 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index ddee79ada47e..11e62e5b10d6 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -4167,6 +4167,28 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
- #endif
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 4d6353082339..0a240b7e341a 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -7831,6 +7831,22 @@ void rt_mutex_futex_post_schedule(void)
+ 	lockdep_assert(fetch_and_set(current->sched_rt_mutex, 0));
  }
  
 +/*
-+ * Clear the runtime overrun flag of @p under the rq lock.
-+ *
-+ * dl_overrun shares a word with other flags, such as dl_throttled,
-+ * which change under the rq lock. Clear it under that lock too, or the
-+ * store could undo a change to another flag.
-+ *
-+ * The caller holds the siglock of @p. signal_wake_up_state() takes the
-+ * same lock order: siglock, then pi_lock and the rq lock.
-+ *
-+ * Return true if the flag was set.
++ * Would rt_mutex_setprio() leave the donor of the deadline task @p as it
++ * is? It picks the donor of @pi_task when @p has no deadline parameters
++ * of its own, or when @pi_task has the earlier deadline, and @p itself
++ * otherwise.
 + */
-+bool dl_task_clear_overrun(struct task_struct *p)
++static bool dl_donor_unchanged(struct task_struct *p, struct task_struct *pi_task)
 +{
-+	guard(task_rq_lock)(p);
++	if (!dl_prio(p->normal_prio) ||
++	    (pi_task && dl_prio(pi_task->prio) &&
++	     dl_entity_preempt(&pi_task->dl, &p->dl)))
++		return p->dl.pi_se == READ_ONCE(pi_task->dl.pi_se);
 +
-+	if (!p->dl.dl_overrun)
-+		return false;
-+	p->dl.dl_overrun = 0;
-+	return true;
++	return p->dl.pi_se == &p->dl;
 +}
 +
- bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr)
+ /*
+  * rt_mutex_setprio - set the current priority of a task
+  * @p: task to boost
+@@ -7840,7 +7856,8 @@ void rt_mutex_futex_post_schedule(void)
+  * not touch ->normal_prio like __setscheduler().
+  *
+  * Used by the rt_mutex code to implement priority inheritance
+- * logic. Call site only calls if the priority of the task changed.
++ * logic. When the priority of the task, and for a deadline task its
++ * donor, stay the same, it only records @pi_task as the top waiter.
+  */
+ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  {
- 	struct sched_dl_entity *dl_se = &p->dl;
-diff --git a/kernel/time/posix-cpu-timers.c b/kernel/time/posix-cpu-timers.c
-index 2f23d62ad446..b37a38041170 100644
---- a/kernel/time/posix-cpu-timers.c
-+++ b/kernel/time/posix-cpu-timers.c
-@@ -976,10 +976,8 @@ static void collect_posix_cputimers(struct posix_cputimers *pct, u64 *samples,
+@@ -7875,8 +7892,11 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  
- static inline void check_dl_overrun(struct task_struct *tsk)
- {
--	if (tsk->dl.dl_overrun) {
--		tsk->dl.dl_overrun = 0;
-+	if (tsk->dl.dl_overrun && dl_task_clear_overrun(tsk))
- 		send_signal_locked(SIGXCPU, SEND_SIG_PRIV, tsk, PIDTYPE_TGID);
--	}
- }
+ 	/*
+ 	 * For FIFO/RR we only need to set prio, if that matches we're done.
++	 * For DEADLINE the donor must match too. A chain walk calls in here
++	 * at every owner of a deadline-boosted chain, and the re-enqueue
++	 * below would replenish the owner for nothing.
+ 	 */
+-	if (prio == p->prio && !dl_prio(prio))
++	if (prio == p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_task)))
+ 		goto out_unlock;
  
- static bool check_rlimit(u64 time, u64 limit, int signo, bool rt, bool hard)
+ 	/*
 -- 
 2.47.3
 
