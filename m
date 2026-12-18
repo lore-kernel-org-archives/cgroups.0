@@ -1,105 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617610;
-	b=U9UqqrosbeS1JFAt6DQBoUYrOqh0Q5NCAN3vtNrtcG7qmLDmkvLCZGld4YbrMbZVjDkB
-	 xN9ekVbt9V6V4clZ4rTJxCvhY9C6FDq+p87AyVMNtB3yc37aYpGFI94N9I0r0SCe1ZOAp
-	 Ev08xlmGujwKCrFquODahsKmTimIZPj4GmBcEnjsPSyVRhRJJA6ijLJjIRGVlozA9pAhL
-	 Pzvy+UXmPCeD/+xZ3C2lFZcN2QD4/eOWff91MyrjyCRTktBT4gloq7NtwMcUwhZobVMOm
-	 9FenuiwervFagkJCFTpUjwYyBfkiyfXK+XPbASFD59R2b0QLf82eGsT18tNMGlZiZ1w==
+	t=1797619448;
+	b=u4gI+hdIb5BQo2s+ZaLhZ13y4ubVoGpUsuhR1gfdnGmjlwBR2VV41Lq7SmN9FmuWcyZq
+	 cHOV9jjjm6EnRNwWI9AF7HZ6B8tSJE9NVD/esMOCF4e3MaexSngNDn5+nEWojfVcelxWj
+	 TpKg/AkNdjPuenEZO35aCmrh5WwnS4wDpkFVElLTl+tz2PShl6kpSlwrFVYIGnPc9MvLH
+	 Q45gLCybr/erkB1rWsnovq6Ilw2+tX3V8mCKVY8eYQ7Ws/VuTuV3eTt8zp7boeYHh+aSV
+	 eS2XOf0/AqFkXHbW9E6QQ6Sg2m54OFUNsGEzyfh0Ym/3BSPc2aPQOgKfeJJLL2ptTzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617610;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
-	b=WqYSKR+tO1Sa0ru3NIZ6rEFw9aoBoB9IKWP6EycKZT44S6Mv9vng43M3yv64TJuNQ7qZ
-	 WmivhRIMlnsbCByqw9ecfdnUvHoavx3X08yXEpR2vh0pPvJov1j2dNRWCGQmYH2eVxt+g
-	 r0+7rxzXLZ2JhS8utuDZXojR8zTNzPnKo6BV0EEmvd7lkUDlMKxmFdHFLVhCTm9oqRHKZ
-	 NwpQvSyBfFaVRdMBtrzdXxKAdEG03lIBN4HS2MhMH0hYOSdawNM7phjjJC2iCyOlDH8+B
-	 PfElDvPm7hb3c2Wkf1CbfYsRr9bZDfisV7W6f8MhTw84VorbZGx6rVPCGlBOjPZEAcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619448;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=N10OUKEPNDQqOvWrpiirI6lnBvtoXA8fcAEsiCW6mew=;
+	b=wMPZGQMcfBLx3XzKKAel3ID4BLXxU/XU5M0qt21liVKoKD5TzJsL30Z8ZbbUziVwYxh0
+	 eUK7urWTkiQN3Y4GAvac/MLKIIOcTxZg7RRe9WnQGw3hyq9OtLoOvvLGPUmFHZ7K3/VrL
+	 YvZjlZTw5m6Vmi8Sjj1tmduNluMFo2oN59yy7ai64rxFufKyF8/uTV40vG4Barzh7D+O/
+	 2hEYXpsY/5j79q6nBXwzG1vNX7SZrx1+In0HEDa5AUpF+P+8LkV/ALPLHnwXOe9qMgZSa
+	 dEOvUlLiheWKEIf5fbAjr1VslPv8wuSP/tXyT1vz6WFQjyuPtbhJ0G68g4bmlXmfStg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZFBYvyMV;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pi7Nymb;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hjY+k7QF;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4302E606A692;
-	Fri, 18 Dec 2026 18:13:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4302E606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E249606A32E
+	for <cgroups@vger.kernel.org>; Fri, 18 Dec 2026 18:44:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E249606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZFBYvyMV;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pi7Nymb
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797617608;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hjY+k7QF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797619446;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
-	b=ZFBYvyMVHOE1HBGtww3kQO+cfO6aYHHcPwtYiUcSFO8GKzf/7XNA9KH3sgMhQWlbhcA2s0
-	Pr/FDo9MbLoAX8AjW+gD87c0etdWgpWxxH/7Z5a2DA9uDgbWynux+mms+Vp3E464oiYf7p
-	MPxdRjllYOiGsTSyxrPFFKRZKXXJWaZbFeKwsB3M5jWty4MKzkIuNoYrRWXvi9gAIMQxqf
-	nIO08qCzOMN6M+muGYke6HoOuBzHtJGQH2LVUcJVLOJf1fRG9MaiNUbX10E6sUPekyh9Cj
-	zFwuzw4VKhAgROlFtw/UJAr+vfeGTts9onBtFSWMe8TI040GXx4hAZ2Q+O99AQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797617608;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
-	b=+pi7NymbTScDYStBoSYLLdfXvwjMiIJW+nBYph55gt2XiosNJE8gGOf9jSj6/bKzxji6u2
-	SkkkC0aL27c4l1BA==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v9 4/6] Documentation/sched: Add fairserver to sched-deadline
-Date: Fri, 18 Dec 2026 19:13:15 +0100
-Message-ID: <20261218-sched_dl-v9-4-df55d88fc581@linutronix.de>
-In-Reply-To: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
-References: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
+	bh=N10OUKEPNDQqOvWrpiirI6lnBvtoXA8fcAEsiCW6mew=;
+	b=hjY+k7QFmCafjcSJu3Jj72LYbamObo6ozcGW45MEvGFvteMVyMFGrrOxbFFfxIEnKJtz+X
+	m+QiXVPo6DcFobtXapVJ0RWNgfsl6NXllYW/FfBkdvIC8FjUBUofhOu65vHsLAqG+ecJCJ
+	mPZv/BqP+q0SPqkEZC0J4gDYt2hDc8k=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-144-Y-Z5FMmfOt6CoalPG_G8NA-1; Fri,
+ 18 Dec 2026 18:44:00 +0000
+X-MC-Unique: Y-Z5FMmfOt6CoalPG_G8NA-1
+X-Mimecast-MFC-AGG-ID: Y-Z5FMmfOt6CoalPG_G8NA_1797619439
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BA01319560B4;
+	Fri, 18 Dec 2026 18:43:58 +0000 (UTC)
+Received: from [100.91.18.181] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7029B420;
+	Fri, 18 Dec 2026 18:43:57 +0000 (UTC)
+Message-ID: <0b05e3e2-475a-46d1-84c9-75cbe4938d54@redhat.com>
+Date: Fri, 18 Dec 2026 13:43:56 -0500
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -109,115 +71,62 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] cgroup/cpuset: Avoid allocating masks during
+ partition teardown
+From: Waiman Long <longman@redhat.com>
+To: Ridong Chen <ridong.chen@linux.dev>, gregory.herrero@oracle.com,
+ cgroups@vger.kernel.org
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, peterz@infradead.org
+References: <cover.1797322208.git.gregory.herrero@oracle.com>
+ <cover.1797540207.git.gregory.herrero@oracle.com>
+ <20261217204753.53696-1-gregory.herrero@oracle.com>
+ <3fad734d-16f0-43df-bdff-24b09859441f@linux.dev>
+ <5c0f0d04-08cc-44d9-b50a-fee279b4774d@redhat.com>
+Content-Language: en-US
+In-Reply-To: <5c0f0d04-08cc-44d9-b50a-fee279b4774d@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-The fair_server ensures the fair-class gets CPU run-time and throttles
-even the rt-class if needed. Add this bit of wisdom for the current
-debugfs knobs for configutiation.
 
-This patch was created with LLM assistance. Juri Lelli extended parts of
-the document.
+On 12/18/26 12:30 PM, Waiman Long wrote:
+>> Longman, this patch makes me wonder whether we should go further and
+>> avoid these allocations elsewhere too:
+>>
+>> 1. prstate_housekeeping_conflict() allocates full_hk_cpus with
+>>  alloc_cpumask_var() and returns PERR_HKEEPING on failure, which may
+>>  invalidate a valid partition. Sashiko reported it on my series [1].
+>>  All its callers hold cpuset_mutex, and it does not call any other
+>>  user of cpuset_scratch_mask, so it could use cpuset_scratch_mask
+>>  instead. The mask would need a more general name, as it is
+>>  described as being for task attachment and sched domain generation
+>>  only.
+>>
+>> 2. update_cpumask(), update_exclusive_cpumask() and the hotplug path
+>>  also allocate tmpmasks under cpuset_mutex. They could share the
+>>  masks preallocated here, so that none of them fails on memory
+>>  allocation. The hotplug path drops cpuset_mutex while walking the
+>>  descendants, so it needs a closer look, but each use of the masks
+>>  there is under the mutex.
+>>
+>> [1] 
+>> https://sashiko.dev/#/patchset/20261212102341.44275-1-ridong.chen@linux.dev?part=13 
+>>
+>>
+> I am thinking about that too. However, I don't want to burden Gregory 
+> to do additional cleanup work for us. We can build on top of his patch 
+> to eliminate temp masks allocation elsewhere as follow-on patches.
 
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-Reviewed-by: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- Documentation/scheduler/sched-deadline.rst | 51 ++++++++++++++++++++++++++=
-+---
- 1 file changed, 47 insertions(+), 4 deletions(-)
+Another point that I want to emphasize is the fact that update_prstate() 
+is called when a cgroup which is a partition root is removed. The 
+update_prstate() action is just a small part of the whole operation, but 
+its failing due to memory allocation error will not abort the remove 
+operation and will leave the system in an incorrect cpuset state. So it 
+makes sense to make sure that it will not fail due to memory shortage 
+problem. The other cases other than the hotplug path are less severe and 
+it will be nice to eliminate the memory allocation failure problem.
 
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
-eduler/sched-deadline.rst
-index 68de838db6a7f..c0555453b179e 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -559,10 +559,11 @@ Bandwidth management
-  level.
-=20
-  A main difference between deadline bandwidth management and RT-throttling
-- is that -deadline tasks have bandwidth on their own (while -rt ones don't=
-!),
-- and thus we don't need a higher level throttling mechanism to enforce the
-- desired bandwidth. In other words, this means that interface parameters a=
-re
-- only used at admission control time (i.e., when the user calls
-+ is that -deadline tasks have bandwidth on their own (while -rt tasks don'=
-t:
-+ they are throttled by RT group scheduling, if enabled, or by the fair ser=
-ver,
-+ see below), and thus we don't need a higher level throttling mechanism to
-+ enforce the desired bandwidth. In other words, this means that interface
-+ parameters are only used at admission control time (i.e., when the user c=
-alls
-  sched_setattr()). Scheduling is then performed considering actual tasks'
-  parameters, so that CPU bandwidth is allocated to SCHED_DEADLINE tasks
-  respecting their needs in terms of granularity. Therefore, using this sim=
-ple
-@@ -591,6 +592,39 @@ System wide settings
-  be thus free of oversubscribing the system up to any arbitrary level.
-  This is done by writing -1 in /proc/sys/kernel/sched_rt_runtime_us.
-=20
-+.. _fair_server_settings:
-+
-+Fair server settings
-+--------------------
-+
-+ The fair server ensures that fair-class tasks (SCHED_OTHER) are not starv=
-ed
-+ and can be scheduled even when tasks in the RT scheduling class
-+ (SCHED_FIFO and SCHED_RR) are consuming all CPU time. It replaces the
-+ legacy RT throttling mechanism, which was configured through the procfs
-+ interface.
-+
-+ The fair server executes fair-class tasks through a deadline-scheduling
-+ server with a runtime budget. It guarantees that the configured runtime
-+ is provided within the interval defined by period.
-+
-+ Both values are specified in nanoseconds and can be configured on a
-+ per-CPU basis through /sys/kernel/debug/sched/fair_server/cpuX/. Setting
-+ runtime to 0 disables the fair server on the corresponding CPU.
-+
-+ By default, the runtime is 50 ms and the period is 1000 ms. This reserves
-+ 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
-+ tasks can use up to the remaining 95%. The reserved runtime is shared by
-+ fair-class tasks on that CPU; it is not a 50 ms guarantee for each
-+ individual task. The fair server reservation is charged against the global
-+ SCHED_DEADLINE admission-control bandwidth pool.
-+
-+ The fair server runs in deferred mode: time that fair-class tasks get on =
-their
-+ own (and idle time) is counted against its runtime, and the server only r=
-uns
-+ when fair-class tasks have been starved long enough that the remaining ru=
-ntime
-+ barely fits before the end of the period. Until then, and whenever no
-+ fair-class task is runnable, real-time tasks run unthrottled; they can us=
-e the
-+ whole CPU if nothing else needs it.
-+
- Task interface
- --------------
-=20
-@@ -645,6 +679,15 @@ Default behavior
-  Finally, notice that in order not to jeopardize the admission control a
-  -deadline task cannot fork.
-=20
-+ In addition to SCHED_DEADLINE tasks, the system can run real-time tasks u=
-sing
-+ SCHED_FIFO or SCHED_RR, and normal tasks using SCHED_OTHER. SCHED_DEADLINE
-+ tasks have higher scheduling priority than real-time tasks, SCHED_FIFO and
-+ SCHED_RR tasks are scheduled according to their priorities, and SCHED_OTH=
-ER
-+ tasks have the lowest priority.
-+
-+ The fair server helps ensure that SCHED_OTHER tasks receive CPU time when
-+ real-time tasks are runnable. It enforces a per-CPU runtime for fair-class
-+ tasks and throttles real-time tasks when necessary.
-=20
- Behavior of sched_yield()
- -------------------------
-
---=20
-2.55.0
+Cheers,
+Longman
 
