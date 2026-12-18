@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608908;
-	b=dmF7WN9k0cFzCFh6SqyBVCpxCkqcIDRW/v/xM4akNWp60L2VXVAQ989AvgpvSiG13v/4
-	 eUix7R4UT9qlNygeduUakeUqlS27FneEUXw/LKbPoNfoSLCiJmGaGdEYZOVW/tDJF5osW
-	 KnYnKo4G4L841h8IZUvBfHfRw49oIzkJxHgPi2eLRjroGTxQNpeHHSddm1senIdjt83wh
-	 csgHN6WhmpZCalq7h1S67P15boxPrYvEeL5eMke5tXKmfP2jguEMRhlpbMIJdkIq6JQd8
-	 cPiwaucz0Nx5eWix+0cDXu9J0W7+vB3+MvVWjGcj9FPXpNnXabqRmcapra4aP3Oly7w==
+	t=1797608909;
+	b=2lnnqIb4rnQQ92PTTNQ1SgY3a8zo+snkNV5qkKTwJkns1NYb9nXxleY3HQHCfg4dydAY
+	 cWLKlYg5dwn6pJnNgGSuXS9q/GHRp+TvkWk/xI55qu2uZBzH8omOsF1AhhnzKXI+OfM9l
+	 jMu7CbUPGUuE5OjwdcHtcHUS/xc+H03Z9dcqRlEPB+cy7sci6np8JQ4fi6l5c3OvDycMG
+	 Ixu488hL/aIOx5FlvmtAoo1ad5LmMrflNLCyaxdoxvD6yXAy1No/J8eJiX/C50WFPc1T9
+	 GoPiyWb00AwD15KtcOwYR76Hr+R46IUuVO2+A+HEFF/mdgn6AFjnLIfdhZCMZKHraMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6nHvL45JvjX13OI7Xb8zavgXY8HLwjpzwqTJBe/LOnE=;
-	b=OGykkWEPsCNMtV4yMmTKhs27U1XOHc+3rOa8xgZhdgL25dcgblVhi+sRUaHNQjY536lB
-	 S25moB6N8MA2MsuKTdjWjw1BKldE/xgRIUz8qS2XJEueTvLfI2h16Kdgna5zm/fnx+pj+
-	 H8tRRTYX5KVcMFe5MCkZ5lVJnMSAShM5beIIp3yz+A1DphYtXytaBULQdJ4P/irId6/dX
-	 unbIeUQmy0fmQw9JfM06H+K776vooSfAO4t8zOEbIztFED2Hnu2t0ly1KuOeabkCwyFQZ
-	 Qurhy8nIIYe1BjI4k7/UDimMawsC1koX175ni9vO68iBWbaVoHu47pPfLE4ARoA4/AQ==
+	bh=2SlD7BYv5z8QQqoc5iiCINYALWg7LppeQxiJYwGqpco=;
+	b=1ZLUg2It841B/ELiLIWc8coud/V/+i7Q578V/okTH/7pCO7J1pJpjyFtbJyCS6NAZ8iS
+	 aa057ohEZ4CZCfFbdm7DTHiPrKILkd4t/x3geEDWNWxWtMLlX5JS1qQFcbUGuQDWHuplv
+	 7/HANq0WUgr0KaukaTRPXoAOidsYZgTMvGwmT2xaEtxNGvD+vaRsCVVpV2sxIdJzbAFA2
+	 sHZjPzrYhwq428RC1CxxHAqCRg2CbmOCApNyUIMR2qOo3ISBqFQr8cWCvN9hnSLvkS3y6
+	 VAxB/9v/i9MvImOWK9YjwVAhJGJulfq+b4AyZk9ecszPm6N1vAErQeuDaRiCCiPgmzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=vWqcKMvm;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kl0fAjIy;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8B7606A69C;
-	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD8B7606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF09E606A699;
+	Fri, 18 Dec 2026 15:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF09E606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=vWqcKMvm
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kl0fAjIy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797608902;
-	bh=6nHvL45JvjX13OI7Xb8zavgXY8HLwjpzwqTJBe/LOnE=;
+	bh=2SlD7BYv5z8QQqoc5iiCINYALWg7LppeQxiJYwGqpco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vWqcKMvmkS82FSvVciwKHhLcYzRgd7V1z+wxr5/v/+IPBSaZer0OH1RjlyUjUHV3o
-	 5MQRtn4TlUUHEqY/KOMewKD23w6aory9xpKdY1TAGw1LAO79Yl/ldUYcLlaoyhA4wm
-	 HpQDNLX15CannJSHtQVRp4gEzbofN2V+k9WMM01woWi+V9saJaaQYdGYVAx1Rcr8yV
-	 2WFsBbXj+GRmZIfAkWjuJce8y2wPSW3/acgfQEr3Ncjt1Fpp12VrrQlwUSOfYgDoHO
-	 pmD35v+X5Rl4G6g1kI+gzqq/mXBh94r9Tt99Sn0pkk/QwAASaYIohgyROF7/+FarB8
-	 WGvMSQqCaNV7Q==
+	b=kl0fAjIyEpY1G6MBvPCDPJbyrfk1wOt3kthc9uTMgqL+hblredEUNynEiDbWVHK8t
+	 Sx7aO1WLM3bMB87xFUJEMklva1hgtLlOYNNquzM8xJnGUWTFJpYCwq0MS6zt5oNaVg
+	 X2RG0hjmPVaXnbUuzXi6VyV5L0uC/EUtx81c1DjNkSAlimIqkhm1Y2JuZd0Z0ciUFs
+	 6cpltaWnpzhBqQziHY+H/VeRhnH9hHkDzC8wUQqogftHzRrkq2v9HHBxvzRi/Uq0oP
+	 p136/HATfnEwou/NHxarGTMDkTpByGftudyVlIoj9CKQmXEONrbG6AdIQdxQDm4akT
+	 Mp59APC5KQxSg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x6t1CzhH8;
-	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y3WJ1zjBW;
+	Fri, 18 Dec 2026 10:48:22 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
 	tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
@@ -83,10 +83,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v1 13/17] sched/deadline: Cap the runtime left of a constrained task at dl_runtime
-Date: Fri, 18 Dec 2026 10:48:14 -0500
-Message-ID: <7aea466d166320bfb6bc37750d918cd1133d2836.1797608828.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 16/17] sched/deadline: Do not register offline runqueues in cpupri/cpudl
+Date: Fri, 18 Dec 2026 10:48:17 -0500
+Message-ID: <6c79345f1125e24ba52219bf62cefabf39b61b58.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,82 +102,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After sched_setattr() shortens the dl_deadline of a constrained
-SCHED_DEADLINE task, its next wakeup can leave it more runtime than its
-new dl_runtime.
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 
-sched_setattr() keeps the runtime and the absolute deadline of the
-task: the new parameters take effect at the next period. At the next
-wakeup, update_dl_entity() checks the runtime left against the new
-parameters. For a constrained task, that check uses the density,
-dl_runtime / dl_deadline:
-- Commit 2317d5f1c349 ("sched/deadline: Use deadline instead of period
-  when calculating overflow") made dl_entity_overflow() compare with
-  it: "We care about if the runtime can make its deadline, not its
-  period."
-- Commit 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for
-  suspending constrained dl tasks") cut the runtime of a constrained
-  task that overflows to density * laxity.
+When a DL task is enqueued, cpupri of the CPU in the root domain is
+set to CPUPRI_HIGHER. When it is dequeued, cpupri is set to the highest
+priority among the remaining tasks.
 
-Both bound the runtime by dl_runtime only while the deadline is at
-most dl_deadline ahead. After a change to a shorter dl_deadline, the
-old deadline can be farther ahead. The check then keeps more runtime
-than the new dl_runtime, or computes more.
+When a CPU goes offline, set_rq_offline() sets its cpupri to
+CPUPRI_INVALID. However, DL tasks (e.g., the fair server) can still
+be enqueued and dequeued on the rq afterwards; inc_dl_deadline()
+and dec_dl_deadline() may overwrite CPUPRI_INVALID without checking
+rq->online. rq->online is cleared in sched_cpu_deactivate() while
+cpu_online() is still true. cpuhp/N, ksoftirqd and per-CPU kworkers
+keep running and may start the fair server. sched_cpu_dying() then
+stops it with the rq already offline.
 
-For example, take a task of 50ms every 100ms, with 49ms left and its
-deadline 99ms ahead. Changed to 8ms in 20ms every 100ms, it would wake
-with 0.4 * 99ms = 39.6ms. Admission control already counts the new,
-smaller bandwidth. So other deadline tasks could miss their deadlines.
+The stale value stays in the root domain after the rq moves to another
+one, because rq_attach_root() cleans up the old root domain only if the
+CPU was online there. Tasks in the old root domain may then be placed
+on the CPU. Consider the situation (isolcpus=1), where CPU 2 goes
+offline, a DL entity is enqueued and dequeued on it, and CPU 2 goes
+online ("def" is def_root_domain):
 
-An implicit task is not affected. Its check compares with its
-bandwidth, which keeps it within its reservation for any deadline.
+                     initially       CPU 2 offline     CPU 2 online
+                     def  other      def    other      def    other
+  CPUs               1    0,2,3      1,2    0,3        1      0,2,3
+  valid in cpupri    1    0,2,3      1,2    0,3        1,2    0,2,3
 
-Fix this by keeping no more than dl_runtime before the check, for a
-constrained task. A boosted task runs on the parameters of its donor,
-and is left alone. The runtime left is signed and can be negative, so
-compare it as signed.
+After CPU 2 goes online, cpupri of def_root_domain still has CPU 2. An
+RT task woken on CPU 1, with CPU 2 in its affinity, is then placed on
+CPU 2. A similar update runs on cpudl: if a DL entity is enqueued
+before sched_cpu_activate(), the CPU stays in cpudl, and find_later_rq()
+may place a DL task there.
 
-The wake_constrained_new_params case, added to deadline_bw_test at the
-end of this series, tests this with a sleeping task. It fails without
-this patch, and passes with it.
+To keep cpupri and cpudl consistent, update them only if rq->online, as
+inc_rt_prio_smp() and dec_rt_prio_smp() do on the RT side.
 
-The Sashiko AI review found this.
+This issue was found through random testing on QEMU. I used coding
+agents to help write this patch.
 
-Fixes: 2317d5f1c349 ("sched/deadline: Use deadline instead of period when calculating overflow")
-Fixes: 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for suspending constrained dl tasks")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Fixes: 6bfd6d72f51c ("sched/deadline: speed up SCHED_DEADLINE pushes with a push-heap")
+Fixes: b13772f81356 ("sched/cpupri: Add CPUPRI_HIGHER")
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+[ Mathieu: Add Cc: stable. ]
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ kernel/sched/deadline.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 42d9cacf7401..673d62daf727 100644
+index 77a5e2eaa60b..efd377f1b6fb 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -1146,6 +1146,22 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
- {
- 	struct rq *rq = rq_of_dl_se(dl_se);
+@@ -2409,11 +2409,12 @@ static void inc_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
  
-+	/*
-+	 * Cap the runtime of a constrained task at dl_runtime before the
-+	 * checks below. They let it keep up to its density times the time
-+	 * left to its deadline. After a change to a shorter dl_deadline, the
-+	 * deadline can be more than dl_deadline ahead, and that allows more
-+	 * than dl_runtime.
-+	 *
-+	 * An implicit task is checked against its bandwidth, which keeps it
-+	 * within its reservation for any deadline.
-+	 *
-+	 * A boosted task runs on the parameters of its donor.
-+	 */
-+	if (!dl_is_implicit(dl_se) && !is_dl_boosted(dl_se) &&
-+	    dl_se->runtime > (s64)dl_se->dl_runtime)
-+		dl_se->runtime = dl_se->dl_runtime;
-+
- 	if (dl_time_before(dl_se->deadline, rq_clock(rq)) ||
- 	    dl_entity_overflow(dl_se, rq_clock(rq))) {
+ 	if (dl_rq->earliest_dl.curr == 0 ||
+ 	    dl_time_before(deadline, dl_rq->earliest_dl.curr)) {
+-		if (dl_rq->earliest_dl.curr == 0)
++		if (rq->online && dl_rq->earliest_dl.curr == 0)
+ 			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
+ 				   CPUPRI_HIGHER);
+ 		dl_rq->earliest_dl.curr = deadline;
+-		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
++		if (rq->online)
++			cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
+ 	}
+ }
+ 
+@@ -2429,14 +2430,17 @@ static void dec_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
+ 		dl_rq->earliest_dl.curr = 0;
+ 		dl_rq->earliest_dl.next = 0;
+ 		cpudl_clear(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, rq->online);
+-		cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
+-			   rq->rt.highest_prio.curr);
++		if (rq->online)
++			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
++				   rq->rt.highest_prio.curr);
+ 	} else {
+ 		struct rb_node *leftmost = rb_first_cached(&dl_rq->root);
+ 		struct sched_dl_entity *entry = __node_2_dle(leftmost);
+ 
+ 		dl_rq->earliest_dl.curr = entry->deadline;
+-		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, entry->deadline);
++		if (rq->online)
++			cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu,
++				  entry->deadline);
+ 	}
+ }
  
 -- 
 2.47.3
