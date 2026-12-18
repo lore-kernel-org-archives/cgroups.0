@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608909;
-	b=4oGCfxpiGoQEfR4cBsI7bf/wEd7TLilWEISxljARV1yhq51DGnUCdSCFo3dBMa0XfQ9q
-	 eMW5ywYm1+owdrcqqtZSBoa8pM9TnCrGAugzr80csFTxiNh75LYyxAD++qr1lI8gLL+GK
-	 ohsSZEbgtz6915aBJXa3tI7hAYKqIE946KkSJXUOa6bxBI/IkmyXh/1kv23lyH1ALJ4zQ
-	 flsMzUODcSqft5tkuS8wM6WTmdA9MeVXzIWfURNo7z2jS5+3UD4tFDyizQ/FOx7t1Axj1
-	 Mb5VbJqcEXiwO9yk0J+pkvbI6jy163vpPzzsevWB4eZtW4+FwMPYzoxOFniDv/+2H1w==
+	b=vvCv5ZVD4ARHGRFPupfGBXjmLjljENjnAF9OuHQfExc+KYluxO7Y9rSLha3OQzvxMXFC
+	 kFNQDpADMMdPAS1DtvuxkaGPlJrX8gO+h5z/Rog2q4woFQYq4YBNExgKeE5O7PypjB+5+
+	 7CCzPmZmBtxxLEgzfUWra/Xz1h9aBqUQvcrh+tlwT/mpGexfQrraeLsC1JKcqchd1DpSA
+	 ptk7gJmnAq1vb7kx3MC4QWcscGtUh16bjXUTeODDZ34waUedmrtBZO70hP6B4yx+n477b
+	 vP8acQctEvRLCyNFzgEMrEswh+Pr40YPOIKg9ueCPvNy/ZhNvdEHbbqAIskAnC/IWew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GFyrupaOTl7XAmWNDsEdbDeuhPJUPxD+FlPk74b2gOw=;
-	b=czzQ+qGIfoG/x0AWDQn+Yzamu6fLS24is//4Y5oXPk+W2BuBrymG3ScmcRp1sA6hRQi6
-	 piS9ebJd1ekXl4qlx9cpZL1yAVUyNKGb8kbMLMX1smg2C4/blyCMSOwDaX0D/5GbsOX5h
-	 ZTHtcUe3/F6wH9QgdqHckajf8r7RzWnw1Dh++TmgBePFqP1Eyg5uIm4ISaelhDcCp8VuW
-	 jxgiCb/eRBKorcInD+XgnRYhWmZuK4NO3Kqh8RXMRTSG0O/8CCdtIkVOI6tuq8hn3SEB5
-	 +OTFi8efbvlKERAqCJwt6gcDZrkI9As9ZT23fHe1unHApYyc7RS4vIb9rDGARbSiwlw==
+	bh=XT4EYEmaYfVFEfwBLRPd7gHJ4rTKVaHMelBtQN2xbeY=;
+	b=41VgX4CBoFbWfMcfH2/odOJrPy+FclV7iCvcnFRu9uFTnYIt9GwiIkZXOFzz9u+jeRZg
+	 HKsTYDvax0qtyuxBEKHWiHBngoiGEtzJ8jN+Bio0RJAn0Jcve/M6Qn+EWNMtc/eQopidB
+	 /uyc6gghXFgdIW1Oj7/J4JjQjj6XNvBRErzFA7EgaajGXAnLwnlPIqemPyWjDyB2g0PPZ
+	 TNDG+E6R1A81jfWt5WyfVFxRFgUo3atE+K6FBkoxj4E/15mYO57vYBuxL/O5aHx+o4RsF
+	 4Leelu9ktcahZFn/O+b91z9JLUonTBWAIbVGIVMv6R87M5E5wUN2gQ+766PW1e5bBDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=QgbedNxG;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=r2c64MP+;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E0C606A6B7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D95A606A6BA;
 	Fri, 18 Dec 2026 15:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E0C606A6B7
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D95A606A6BA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=QgbedNxG
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=r2c64MP+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797608901;
-	bh=GFyrupaOTl7XAmWNDsEdbDeuhPJUPxD+FlPk74b2gOw=;
+	bh=XT4EYEmaYfVFEfwBLRPd7gHJ4rTKVaHMelBtQN2xbeY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=QgbedNxGPQ4hREJ+g8KGSyt3ne+DF3PU9LCRAkjS97dadEGYWaFPuyLUozxuPorHq
-	 WIQGXsDSJy9z719qECwNINdaVl6PHQKeEsmlu+tFKXiwkq2m2vzqpZ9w0hPloNBZv6
-	 b6KtkBDSIyWoi1gyZFeZ8pLcMijEQxHCg/mgl1FB9JzZmUJrvd8xpPnaka6Ox8R+VB
-	 0mBO+z/UniyiM9Hm7VhZObH/Gfnd9a3rsZJI5wiZNv6ymY0m43KwkzCPjsvPcg0ug2
-	 BVeZSahUxbq8lrNySGRkg/bh0SweUEZlpsDPhOh/bxMaNzTX9ZK2RIVDz4gcnQ6D5m
-	 FUikisAa1YITw==
+	b=r2c64MP+Z2EGI99l9s1+Da1WRBXxbNfBdOIwS2cyu5Yjtqm9mXwYhc1mLKyZDaM69
+	 v+JJu8UdDi2y4zQPHGlBhApOI0eY8It+SSPruUFqhBIs1HWJ2LhKwpQy9Jn+3jSGWC
+	 OOvIZU+8Pt7iU7KZqAilitv1L7UDnEIXTmQK+HXifyv0dQvuWhqFFx65FyezH+WFkm
+	 QQhRHbznP+OikGvQ1scJInADexTWnKRWJcbe0QX5ZCRrEqLYIe08T9bxaWHbgj2ObR
+	 Ib1mjZHZwhWug1zBlSo3DXErEl8aYo1tLOrm8lQNTGZo0n/jzjad1yiT1Zxir7+No1
+	 ZYjMd8KcOwHIA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x1kvtzj1r;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x0WTXzj59;
 	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v1 09/17] sched/deadline: Admit a returning task without the bandwidth it holds
-Date: Fri, 18 Dec 2026 10:48:10 -0500
-Message-ID: <90edd99c05eaa786d02caec9ddad8aacc91c5f20.1797608828.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 08/17] sched/deadline: Clear dl_overrun under the rq lock
+Date: Fri, 18 Dec 2026 10:48:09 -0500
+Message-ID: <ecedeb9d9bff335485d80ffb2b1742baf7671180.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,71 +101,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE keeps its bandwidth in total_bw until
-its 0-lag time. If it comes back before then, sched_dl_overflow()
-removes that old bandwidth and adds the new one. But its admission
-check passes 0 as the old bandwidth:
+check_dl_overrun() clears dl_overrun without the rq lock. dl_overrun is
+a bit field. It shares a word with other flags of the deadline entity,
+such as dl_throttled, dl_non_contending and dl_bw_oncpu. These change
+under the rq lock. The clear loads the whole word and stores it back.
+If another CPU changes one of these flags in between, the store undoes
+that change, and leaves the state of the task wrong.
 
-	if (dl_policy(policy) && !task_has_dl_policy(p) &&
-	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
+check_dl_overrun() runs under the siglock. Without PREEMPT_RT, the
+siglock disables interrupts, so the window is a few instructions. With
+PREEMPT_RT, the siglock is a sleeping lock and interrupts stay on. The
+task can be preempted between the load and the store, so the window
+can be long. This was found by reading.
 
-So the new bandwidth must fit on top of the old one. The check for a
-task that stays in the class does leave the old bandwidth out. When the
-root domain has no room for both, sched_setattr() returns EBUSY to a
-task that leaves and comes back with the same parameters.
+Fix this by clearing dl_overrun under task_rq_lock(), in a new helper,
+dl_task_clear_overrun(). The caller holds the siglock.
+signal_wake_up_state() takes the same lock order: the siglock, then
+pi_lock and the rq lock.
 
-Fix this by passing the old bandwidth to __dl_overflow() when the
-inactive timer is active. This is the same condition as the one for
-removing it.
-
-params_return_full tests this. "selftests/sched: Test returns and
-parameter changes in deadline_bw_test", at the end of this series, adds
-it.
-
-Fixes: 387e31300b57 ("sched/deadline: Fix the update of the total -deadline utilization")
+Fixes: 34be39305a77 ("sched/deadline: Implement "runtime overrun signal" support")
 Reported-by: Juri Lelli <juri.lelli@redhat.com>
 Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ include/linux/sched/deadline.h |  2 ++
+ kernel/sched/deadline.c        | 22 ++++++++++++++++++++++
+ kernel/time/posix-cpu-timers.c |  4 +---
+ 3 files changed, 25 insertions(+), 3 deletions(-)
 
+diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
+index 273538200a44..47c8be0ca14a 100644
+--- a/include/linux/sched/deadline.h
++++ b/include/linux/sched/deadline.h
+@@ -43,6 +43,8 @@ extern void dl_clear_root_domain_cpu(int cpu);
+ extern bool dl_task_needs_bw_move(struct task_struct *p,
+ 				  const struct cpumask *new_mask);
+ 
++extern bool dl_task_clear_overrun(struct task_struct *p);
++
+ extern u64 dl_cookie;
+ extern bool dl_bw_visited(int cpu, u64 cookie);
+ 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 11e62e5b10d6..deeafebdafd6 100644
+index ddee79ada47e..11e62e5b10d6 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3974,6 +3974,7 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	u64 period = attr->sched_period ?: attr->sched_deadline;
- 	u64 runtime = attr->sched_runtime;
- 	u64 new_bw = dl_policy(policy) ? to_ratio(period, runtime) : 0;
-+	u64 old_bw;
- 	int cpus, err = -1, cpu = task_cpu(p);
- 	struct dl_bw *dl_b = dl_bw_of(cpu);
- 	unsigned long cap;
-@@ -3994,10 +3995,18 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	cpus = dl_bw_cpus(cpu);
- 	cap = dl_bw_capacity(cpu);
+@@ -4167,6 +4167,28 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
+ #endif
+ }
  
-+	/*
-+	 * A task that comes back before its 0-lag time still holds the
-+	 * bandwidth it left with. The new bandwidth replaces it, so leave
-+	 * the old one out of the check, as for a task that stays in the
-+	 * class.
-+	 */
-+	old_bw = hrtimer_active(&p->dl.inactive_timer) ? p->dl.dl_bw : 0;
++/*
++ * Clear the runtime overrun flag of @p under the rq lock.
++ *
++ * dl_overrun shares a word with other flags, such as dl_throttled,
++ * which change under the rq lock. Clear it under that lock too, or the
++ * store could undo a change to another flag.
++ *
++ * The caller holds the siglock of @p. signal_wake_up_state() takes the
++ * same lock order: siglock, then pi_lock and the rq lock.
++ *
++ * Return true if the flag was set.
++ */
++bool dl_task_clear_overrun(struct task_struct *p)
++{
++	guard(task_rq_lock)(p);
 +
- 	if (dl_policy(policy) && !task_has_dl_policy(p) &&
--	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
--		if (hrtimer_active(&p->dl.inactive_timer))
--			__dl_sub(dl_b, p->dl.dl_bw, cpus);
-+	    !__dl_overflow(dl_b, cap, old_bw, new_bw)) {
-+		if (old_bw)
-+			__dl_sub(dl_b, old_bw, cpus);
- 		__dl_add(dl_b, new_bw, cpus);
- 		err = 0;
- 	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
++	if (!p->dl.dl_overrun)
++		return false;
++	p->dl.dl_overrun = 0;
++	return true;
++}
++
+ bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr)
+ {
+ 	struct sched_dl_entity *dl_se = &p->dl;
+diff --git a/kernel/time/posix-cpu-timers.c b/kernel/time/posix-cpu-timers.c
+index 2f23d62ad446..b37a38041170 100644
+--- a/kernel/time/posix-cpu-timers.c
++++ b/kernel/time/posix-cpu-timers.c
+@@ -976,10 +976,8 @@ static void collect_posix_cputimers(struct posix_cputimers *pct, u64 *samples,
+ 
+ static inline void check_dl_overrun(struct task_struct *tsk)
+ {
+-	if (tsk->dl.dl_overrun) {
+-		tsk->dl.dl_overrun = 0;
++	if (tsk->dl.dl_overrun && dl_task_clear_overrun(tsk))
+ 		send_signal_locked(SIGXCPU, SEND_SIG_PRIV, tsk, PIDTYPE_TGID);
+-	}
+ }
+ 
+ static bool check_rlimit(u64 time, u64 limit, int signo, bool rt, bool hard)
 -- 
 2.47.3
 
