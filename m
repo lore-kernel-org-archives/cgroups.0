@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797613424;
-	b=fTMWJs9GHswZqTcYWKBaXvwml4TknVqR7/aZ8D3KDeOZLPR/RYW1rmVqV8CnMkNfVODW
-	 smG2j02dM2IDVU2tfbkJO7avLQ6gz+BrkdJAtDQ2Cwape0gg5K2QYpODJRWrl6EvlnURh
-	 wYIr4Y/ENtAZVI3m8lMbGJijoc2LG/qjj61Kloq551zY3DX+RZDdm7P90ZhThzIM9x7pY
-	 3Rn/IwdsLPVgLxHuY28sVjAhMwqtB9OWHeoNuIHvu+0wQcgEwKnEflOe+L9RA2lFe7PKy
-	 5a76LWDeBEuuzkups+htZ+ZgLsllC7dlxCeT4sTrlUnuQq+TvafLe9skrs49p0sQXvg==
+	b=4vn5ihKKKmNkfHbBQVJK/9pRlJKp1UeTW3wI1lBS6voSpi7yEadQTQ66AqgqdmCU78o+
+	 n31U4qQmQjWgQbvWkKHvoACFCIU9Pho6qGbgkqJhk4I87RNJHBXshbdi+0xqnFtwLZGsB
+	 gI46YzKWYcR1MFK/QwXmw1eRcLPn09dYIfE8I5Yu/HPZ6mHdWIJvyEY10fGfXwArT+pm6
+	 +0wH91f3UHR/bf/uRIxpyPTsH4b7M/Z3RrqVZtiNEgKACBVQuNUR5YN9a71vRMdLLt5Fv
+	 xY3FCS7CQaZQE9Dmxv4UxWKF1k7CSMGBjukdcbC/ZaOp+hOhGJV8TKfl+XHs+vpZRMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797613424;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AhJ0Mm3tNYA2H+vZa5WVlGLOtZ7KlN8utUhcLThzwcw=;
-	b=nYkLSuD8NHwiAxs22lyarisvEc/ntET+ENydF9ytRfb2WWlmjqMQaqZIc0zhLYrWC7F2
-	 dFh28rqFN1H7u5H/QZWhMGm+HQoNjlgUZj0czQSQHFfluOsfAG5OnI7/SFG2Az5dsAT0V
-	 EQmvpn/JlnHDvGl/iq6EdKpAWtpXrzdLwvP5KUqgAFMIz5NOHjBpylPILw6wRT4d1oYU5
-	 EmOobt09jfozrN/epzpxxmnyWbApuSPHDgH3+5ktN8DmCbE8DDI+J3YXC1hZlYI01crLJ
-	 jciAw6N7nZAgeTPecG1aEcD41v/WQRPinDBRe2xLPjWBFKGE4McN+yG86pDAG6ZcYrQ==
+	bh=qOwqLCUYMHQH+uAQQJGKgLYyNM9pC1GR2KgE4Pbr1P0=;
+	b=umjoQ7Yo+wxaZHr8xhBcBbbmgmZFnK7n0Q3NUbeYUh/uIWm+Z7tl554XXOSEFMaXbAtt
+	 0rn8vhRmBgr+vtju+we+iNFH5Ci/CMJ7Gqq9I0tBHUXeWuQ8bnm1OC8Ngd68n6SPY/8f3
+	 zTpXZx31/5j4PtfHbCzp3vEUN/kzAGo/cSQ4FXq38AyIvfr3lNFyibvZ7XvouGtBArUbM
+	 06pNPLcyr7c6ygypKD4XfJDfWqo4Ow00ETsm/ZHzKpWX1a0kWmlmz0iawg1Xbmqs01FR5
+	 qJbLBrmPyltgTSwBnWVyKief7TcGIkYfZQMXtBZ4VWiLwmN8xeuS/0Pn6qQZg7qoAiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=xD6fDQK5;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Rg+AxX6Q;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF61606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D096606A332;
 	Fri, 18 Dec 2026 17:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF61606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D096606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=xD6fDQK5
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Rg+AxX6Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797613422;
-	bh=AhJ0Mm3tNYA2H+vZa5WVlGLOtZ7KlN8utUhcLThzwcw=;
+	bh=qOwqLCUYMHQH+uAQQJGKgLYyNM9pC1GR2KgE4Pbr1P0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=xD6fDQK594JFo2TQa1hnr9uXbF7+uVKGVRpxdS++UBUo3l0RsGZeI8m/yMtSugMJ6
-	 o/eNQGuwsX+K8RGlfqAvGN9xZolTalGUe73JF92ClP0J6z5gBKiLF8yUrnWAr7acJ3
-	 ywHQ112flyNKwDw53V+IIOqIB7hNeNDal/NYQQMuKF7MlroGJ/Feexj3K8FHBgG0+r
-	 uSXHcwIw1h6G+l4zo/MiCZ7plGDn06fB4VT6n66Z/ooyGuVo+sIGSdDM1eG6pZOtgh
-	 eV9T9muFCc09xnpbcqZJ3RQWve5JGi9uL3KiJxh1yR1VU/wsRBtmUC4OmiSLCCuLgV
-	 wHu6bnl5ftkBg==
+	b=Rg+AxX6Qm2TAG8N370JMmDwJpEI6mkEzF63tIiF0Xq/RbA9O9JLN4WLumMSTbGtCV
+	 1QUeSOovwo4U9evP/QhY5xw1edAfD0QFYNU3Y2nyJRUF8No7d3MJxsaNlPC8YtbaJg
+	 cgUHqT6S44k/pKm3aF8utj5LNOtJtjCkHqq5vYItLsNpGKsbED+AOB4Vpka6jC+CaV
+	 1EGr2Ntb1YtBFqmWKsWNLfos3lBG3q0VwQWER8Wg7XFaXHCx8TJCGpI2xf43sThKr+
+	 1jdH3XRjPYYBL8ALPGQa11Rc/TKauAnrwdbui2n2bylcpzAF9omvNWx4U1feXn/tMF
+	 4lbDAtoEDLujw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrt5qStzhgb;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrt4PdgzhgZ;
 	Fri, 18 Dec 2026 12:03:42 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -85,12 +85,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: Re: [PATCH v1 02/17] sched/deadline: Do not refill a boosted owner whose donor did not change
-Date: Fri, 18 Dec 2026 12:03:34 -0500
-Message-ID: <20261218170341.1008468-2-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
+Date: Fri, 18 Dec 2026 12:03:33 -0500
+Message-ID: <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-278137@kernel.org>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278137@kernel.org>
+In-Reply-To: <sashiko-outbox-278129@kernel.org>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278129@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -102,75 +102,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can dl_donor_unchanged() race with concurrent updates to pi_task on
-> another CPU?
+> Can the walk still stop early when a middle owner is deboosted from a
+> deadline priority to a non-deadline priority?
+[...]
+> Should dl_walk also check dl_prio(waiter->tree.prio)?
 
-Yes, by reading, but this is not new. On tip, rt_mutex_setprio() makes
-the same reads under the same locks. __rt_effective_prio() reads
-pi_task->prio before any rq lock is taken. Inside the sched_change
-guard, the boost test reads pi_task->prio and pi_task->dl.deadline in
-the same expression, and then pi_task->dl.pi_se. This patch copies that
-test into dl_donor_unchanged() and calls it earlier, under the same
-locks. It adds READ_ONCE() on pi_se. So the race and the 32-bit tear
-exist on tip in the same expression.
+Yes, by reading, when B is not a deadline task. M then loses its
+deadline priority, so dl_walk is false at M. The walk stops there at
+the top waiter check: A is no longer the top waiter of M. Tip stops at
+the same check in the same case, so this is not new. It is not specific
+to deadline tasks either. With SCHED_FIFO tasks, O keeps
+the old priority in the same way.
 
-> Does this early return compare pi_task->dl.deadline against a stale
-> p->dl.deadline?
+The rtmutex series posted on 2026-12-17 fixes it, in patch 4 [1]:
+"locking/rtmutex: Do not stop the chain walk at an owner whose top
+waiter changed". That patch removes this top waiter check. At M, the waiter
+of M on L2 still has a deadline priority, and M no longer has one. So
+the walk requeues that waiter and deboosts O. With that patch, dl_walk needs no check
+of waiter->tree.prio.
 
-Yes, by reading. Before this patch, a deadline task always entered the
-sched_change guard. There, dequeue_task_dl() calls update_curr_dl()
-before the boost test. dl_donor_unchanged() runs before that update.
+The cover letter of this series names the conflict between that patch
+and this one, and the fixup.
 
-The update moves the deadline of p in one case. p is running and has
-run out of runtime, and update_curr_dl() replenishes it at once. It
-does so when the next period of p has started, or when p is boosted.
-Then a waiter whose deadline lies between the old and the new deadline
-of p does not boost it. p stays unboosted until the next call of
-rt_mutex_setprio() on it: at release of the lock, or at a change of
-its top waiter. In the other cases the deadline of p stays, and the
-outcome is the same as on tip.
+[1] https://lore.kernel.org/all/20261217184253.949709-5-mathieu.desnoyers@efficios.com/
 
-The message of this patch says that dl_donor_unchanged() makes the same
-choice of donor as the boost code. It uses the same test, but the boost
-code runs it after the update.
+> Does skipping these early exits with !dl_walk break transient
+> ww_mutex cycle termination on CONFIG_PREEMPT_RT?
 
-Juri, a minimal fix is the one which the review suggests: update the
-runtime of p first when p is running. With it, the claim of the message
-holds. Something like this, on top of this patch:
+Yes, reproduced. The setup is a kernel module on a PREEMPT_RT kernel
+with CONFIG_DEBUG_RT_MUTEXES and CONFIG_PROVE_LOCKING, in a guest with
+4 vCPUs:
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 0a240b7e341a..e082b0b8090c 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7895,7 +7895,13 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 	 * For DEADLINE the donor must match too. A chain walk calls in here
- 	 * at every owner of a deadline-boosted chain, and the re-enqueue
- 	 * below would replenish the owner for nothing.
+- P1 holds mutex A and ww_A.
+- P2 holds ww_B and waits on ww_A.
+- P1 asks for ww_B, wounds P2 and waits.
+- A kthread spins with preemption disabled on the CPU of P2 for 300ms.
+  P2 cannot run and back off, so the cycle stays. The test forces this
+  stall to hold the window open.
+- A SCHED_DEADLINE kthread P3 then locks A.
+
+On tip af472be82873, P3 gets A once P2 backs off, about 300ms later.
+With this patch, the kernel prints three things in turn:
+
+- "Maximum lock depth 1024 reached task: wwc_p3";
+- "rtmutex deadlock detected";
+- a WARNING in __rt_mutex_slowlock_locked().
+
+P3 never gets A. It is still blocked in rt_mutex_schedule() 3s after
+the cycle resolved. Each kernel gave the
+same result on 3 boots.
+
+On tip, the walk stops on its second lap. P1 and P2 are blocked, so
+their deadline does not change, and the waiter priority check ends the
+walk. dl_walk skips that check. The deadlock check at step [6] of the
+chain walk does not fire, because A and P3 are outside the cycle. So the walk goes round the cycle until
+max_lock_depth. The message of this patch says that max_lock_depth
+still bounds the walk. That is true, but here reaching it is an error.
+
+Juri, one way to fix it: keep the early stops at a task which waits on
+a ww_mutex on PREEMPT_RT. The walk then ends the cycle as on tip. The
+cost: on PREEMPT_RT, a change of donor is not passed down past a task
+which waits on a ww_mutex. So the bug which this patch fixes stays for
+chains through such a task. Something like this, on top of this patch:
+
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 8f43b9d0b0da..fc8cd9ce76e8 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -808,8 +808,13 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+ 	 * the same, and the checks below cannot see it. Until deadline
+ 	 * inheritance is reworked, do not stop the walk early at a task
+ 	 * with a deadline priority: walk to the end of the chain.
 +	 *
-+	 * If @p is running, update its runtime first, as the dequeue below
-+	 * does: running out of runtime can move its deadline, and
-+	 * dl_donor_unchanged() compares that deadline.
++	 * On PREEMPT_RT, a walk through a transient ww_mutex cycle ends
++	 * only at these checks (see above). So keep them at a task which
++	 * waits on a ww_mutex, even if a change of donor then stops there.
  	 */
-+	if (prio == p->prio && dl_prio(prio) && task_current_donor(rq, p))
-+		p->sched_class->update_curr(rq);
- 	if (prio == p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_task)))
- 		goto out_unlock;
+-	dl_walk = dl_prio(task->prio);
++	dl_walk = dl_prio(task->prio) &&
++		  !(IS_ENABLED(CONFIG_PREEMPT_RT) && waiter->ww_ctx);
  
+ 	/*
+ 	 * Drop out, when the task has no waiters. Note,
 
-> Should the pre-lock early exit in rt_mutex_setprio() also handle
-> unchanged deadline donors?
-
-No. The pre-lock exit would only save the rq lock of each owner. A walk
-through a deadline-boosted chain now goes to its end. It calls
-rt_mutex_setprio() at every owner. The message of patch 1, "rtmutex: Do
-not stop the chain walk early at a deadline task", states this cost.
-Each step of the walk already takes the pi_lock of the owner and the
-wait_lock of the lock. The rq lock is one more lock per owner. On tip,
-a walk which reaches a deadline owner already takes its rq lock.
-
-The refill which this patch removes gave the owners runtime that
-admission control does not count. The rq lock costs time to the walk,
-as the other locks of each step do. It gives no task extra runtime.
+With this change, the same test passes in 3 of 3 boots: P3 gets A once
+P2 backs off, as on tip, with no warning.
 
 Thanks,
 
