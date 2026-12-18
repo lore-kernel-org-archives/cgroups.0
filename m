@@ -1,78 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588826;
-	b=aXlXAfoQasSPVjuXkFhKnt/aOYp10G/gruIB0XvSEiBAKjyS/CI8BOzSW5c98iZk3Z8w
-	 yKSk4Esnt8gzPDnGyC1M+9I2W+VOdRCBrJhn1iENeBrw7bwaHNgmhoqW7MHj1kDt+bd1i
-	 OoPQ+SqD+8yvTRahM5ga6oZ8+p5iL1l+F7eKw8bqt398ZzEmP0Ih9/NJEGnLfadWfYdAM
-	 8aSiexGI7sV2Dl7f0+bhhBLti+Kw+nq7KfFZzrUViIlMxa6mNMU8FCkERsFrURvKmGnVK
-	 sQ89nIqs5wMyWNSUgz+2g25lu5TFw+z7IGYBrpGZGA1P7CMJ/TMVAP/Sow8snnUakDg==
+	t=1797597294;
+	b=NClCzB3JFnA2gntJCSP7lKWnEbDLBt+nTF3PBk+BVnDW9uzGF2aJG6Nwj3BqRGTNnl8l
+	 +kvSgFRZ/2vtOgaEd6DmpO9r4qYvBGreelYlbxln2HqR4zFvd9JbBXEwIYgwQlhOeqR47
+	 ObXjO9R5MTOx2rxOdxYl3eO8HqEj+L+qZvtDjjCziCNl2437TStQA2ULQxd8zGU38OEBW
+	 P2Z+XaF6OWQSGGJzqAnMsMUORsaRejn33HjpxvxYQZm4ZIr1VLo8oxEkk0WajOuSaC7AD
+	 vxmr924kLpk39Gc3+/rC8k91UQKecJdnG/c/oYgxVD1h2kSE42ZEhPpcSYo+F7r11sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588826;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MgIkRwe12NK0qTNh5luwz53xiCYQkF86NbhrohcH2fg=;
-	b=Y1lyz9zEP09ekhrahpxSgrLpYiLqdMEacdPePb8naID+h89JCx4NQBaEHyY2E6z1yCHf
-	 z8leUTg3tdKNVOfbxgaMBTJJwB6PfwoHri7aOyRM4LVvgEXi461Kf3S7+9IudCmjyKUKN
-	 MEb9wk0p668va/AFWbxLgGg35Y6z2ay16ROaXa22eya9896umOo068dTMLhUrr1+Jio82
-	 BQ+jywBZwKMhCZz/shQLuDpYIuOfKY6/kqbpm7H8Wr9KsN6TcIS3BteDmWwxKFm9pqP0v
-	 +FUUtL5dG23It/rKVjH7V0bNn3lpfSiNZzH8M9loi77y61QCeSC1aA3wxofwvDRwD5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597294;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
+	b=Lf7Ls3/wtUQuZPA7HXrP2m+uqoNAvQLyuT6Of8+spXBBrbSKA8DUWzRtlV3dHOb4aP6y
+	 DBaNRRYCaDdKcsjoiFZm4dwyp77cgqWKq6yI1KVxQI9OGDjKEefPCfwG7W5UQBTlLwiZO
+	 6tYxvBwNwcqdC/9g9w7xU36yZfDn2YxKZ55uwxHaR+xRrz+M9HddUT0U4wmT3BSmuniMA
+	 AOZSa+e/tVHOPzG+4NvA+wDHI8EMv1DNzJs7jCoH9ehYrXUYaGL8rFOFiG93PkifHfBfj
+	 RsEIq+LI2yCjs328LISXRZ88UvsxPwUh6VVs5QE7UgKCkN2i5G7P9j2fv6UZnpVhjxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=VgUdlR4Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IAVQPE4e;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aZZ+RpmE;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=X334ub0x;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B289C606A6BF;
-	Fri, 18 Dec 2026 10:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B289C606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741B4606A33D
+	for <cgroups@vger.kernel.org>; Fri, 18 Dec 2026 12:34:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 741B4606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=VgUdlR4Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IAVQPE4e
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797588824;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aZZ+RpmE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=X334ub0x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797597292;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MgIkRwe12NK0qTNh5luwz53xiCYQkF86NbhrohcH2fg=;
-	b=VgUdlR4ZmnQ4+oGDnc24S4SnKyiZgdHQiX1vWJ/DCk9rNqaxo6DRP9rIWDlEh9c7IMo0PQ
-	gOxic1Wyc4IvyIrXhYy8dHGQuogtBv4pfBYSaJKssh4YmC5bTNpUCG9JOJdBsbnIUjxn4a
-	QqD1Z7eaOycIASnCI/my8CAtlLen1F/yKG6Ude5XLYyj3Wf3IfyJ8wYkphK5rIkXGswPhI
-	I/1b3UJRDsesors5KwiZEFtcrABQCLfwml4up5/Amq0Il72Wlfc4nYmBuKAjDGSFCZiYwZ
-	6zibGnyiTbd4WbykwZMOngW65q8f8osoVNVDwOIn5xNJI5gJ2tSsNXyCYCBkLQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797588824;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MgIkRwe12NK0qTNh5luwz53xiCYQkF86NbhrohcH2fg=;
-	b=IAVQPE4eW4G+SkhIa4P/R1y6KkoYjj0+tDtQZtOh4TQq6O2keSK3V3FrFjS8MhD7aX6tpx
-	UOOrskA3+v4ppXCw==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
+	b=aZZ+RpmEpx+6oxDU0aONW6lsZm7iAmJtH/wV6iQx8Dy89iLF3U0gMirjtjF6Q2rTL0UezB
+	EGfnL2gNuCR1yOUdh0EPjoAvpiVkCcPLvLkAuk305e3fb6UVM+ZQvtuZiALCbcgx5dZ+bR
+	J3WBvvpUiBJK4mZbZpoLwgpNHqEOCVA=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-537-8k1nZKBUPvq_sNeNQ0s4AQ-1; Fri, 18 Dec 2026 12:34:50 +0000
+X-MC-Unique: 8k1nZKBUPvq_sNeNQ0s4AQ-1
+X-Mimecast-MFC-AGG-ID: 8k1nZKBUPvq_sNeNQ0s4AQ_1797597290
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc2ca01c9dso14370105e9.2
+        for <cgroups@vger.kernel.org>; Fri, 18 Dec 2026 04:34:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797597289; x=1798202089; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
+        b=X334ub0xrOYK+GDgxYpxuUj/oo5PbYq/GPdSCAhaS0TUUaaFz4mUMVPuuLhlGXAIru
+         KK8n6VJScL9aHg40/qrji/ydvm16HatV7HUdkMmMhMeAkPwT1P7IuYRo5vNl/FcrgM4q
+         /z4XuuCjuyMaxhHu60Q5eCqs0pqEvqWLiHqDK+ZXPlYfsq8tjPJhaeq3H02SKwaipEeJ
+         BLsrFgutlYX9hZzQPDFTZ1kzJtuVpqjPYV3HOnLZaB88//wv8trnZMMCjTmU8tXpdQAe
+         UDa6TVR9rYSW3eLr00UprW5B/+r5ukE9RieTW9IZKlc7Cyy568tZzrxHrKU7ym6tzx2y
+         XmJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797597289; x=1798202089;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U1Ma+/l8fwBwP08tSwaHX+Kh73Fvn2oxRLONcfWKCvo=;
+        b=lPZRfqbpJY3CC4rMG/kEeGwPUDiHPjDwLEUIzoM4QGvXuM82GGIMSc4EmB4/P3RVjX
+         Q6REZC90UeS0/6auJwpNQtvUlu1EtWo0AlHPUS97orDAhakVyOa/poedFTi/cFN+NQJW
+         wF7OgVQnBVdog7b9778CqsNiS0Nkmpum09D847z13Czq9ahIk5QQIZTxCM/WgN09msCc
+         Ya4VVjUl27F8x8TY9G1mZKrcn0uGfEePoDkYGncLK7DA6XCnJN0abz+VqqV+GO4gLW7q
+         N7Y/pymDXNEoWb9fcwC1r3zgFdQUEBhRRdanlhH/o/+zkIZzphvybJZxxfhwsYUCOAoV
+         EFzw==
+X-Forwarded-Encrypted: i=1; AL+hErGI5t+keZdc+uTuVdyhYt08cZpPa4DIUw2mt5xueeEAZdWHnUkDaeuqour4k9YB3F71VR6oA4YQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhXPck1nlSYLntfdkap/zkzAFlMjjcz0zh0SBBXyjnJ4qwQFNd
+	4UouRFbrfeL9q+a6DQQU3mIGeBU9SHEPBJ7bh64YM4DJ2Px1QEgTwkULm5i3KWndwZy1oIOgxhM
+	2ClQYZtBQQ8CFjspvE04OFs4anb1ku5Edq0sT1CZhCzMTyoetuotBrlk6t5w=
+X-Gm-Gg: AZFdTZe1EPka9PsHxLNTJjgtThQA+ufM/9wCL9I1bShQ0Qi/G2lQtQFIndz+LYMIiFO
+	Hkm2I3E2NrKsMtNfHEG4b667cJg7hZmZwwfzhuxJn6k+jYFAiVrCbct6HCbT42EVMEz3ho8Bdt4
+	NAD9YrNoJmUvCRSrS+CtI/qhiUjGFVyW80Yhk78TjZKSPiiREIYdQeTieVm1oDB8G24+quMPeAb
+	Y4FlEllXWUFr6MrGahrlUw+8PH60lVUi045iKowdYcNmIQE8/UsBUzpeQKl0vOdhFYxNVtpxdjx
+	RdGDQ/xtBZPftKp8Q+TLXw1B/TLVVysEFWsXf+cwdtrD3vDMLCKdDfqR6kxi+pG4TKf/uZ98X/L
+	t/nX0A0kGHqtzX7oo+X7lmeMAN9iekmw9YbbfVF/HB8PRL6oNEngEUOYBudHOiuINXhbeq26oLE
+	ra5XFqVIKLTN8/1w==
+X-Received: by 2002:a05:600c:a117:b0:4bd:a28c:1fa5 with SMTP id 5b1f17b1804b1-4bda28c1ff1mr53576375e9.30.1797597289305;
+        Fri, 18 Dec 2026 04:34:49 -0800 (PST)
+X-Received: by 2002:a05:600c:a117:b0:4bd:a28c:1fa5 with SMTP id 5b1f17b1804b1-4bda28c1ff1mr53575735e9.30.1797597288830;
+        Fri, 18 Dec 2026 04:34:48 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm20131645f8f.35.2026.12.18.04.34.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 04:34:48 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:34:45 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Dietmar Eggemann <dietmar.eggemann@arm.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
 	Valentin Schneider <vschneid@redhat.com>,
 	K Prateek Nayak <kprateek.nayak@amd.com>,
 	luca abeni <luca.abeni@santannapisa.it>,
@@ -83,23 +122,19 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
 	Joel Fernandes <joelagnelf@nvidia.com>,
 	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>,
 	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v8 6/6] Documentation/sched: Replace wrong reference to CPU affinity
-Date: Fri, 18 Dec 2026 11:13:31 +0100
-Message-ID: <20261218-sched_dl-v8-6-f0eef46f2941@linutronix.de>
-In-Reply-To: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
+Message-ID: <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
 References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+ <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -109,44 +144,41 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
 
-Sashiko complains that the reference to tasks_cpu_affinity in "System
-wide settings" is wrong and was stale before.
-The sentence says that it would be ideal to run -rt tasks from a
-deadline server. This is the case since the introduction of the fair
-server.
+Hello,
 
-Replace the reference to tasks_cpu_affinity by mentioning the fair
-server.
+On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
 
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- Documentation/scheduler/sched-deadline.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+...
 
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
-eduler/sched-deadline.rst
-index 9ee844d370089..12fd4584f65e1 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -581,8 +581,8 @@ System wide settings
-  -rt runtime. With !CONFIG_RT_GROUP_SCHED the knob only serves for the -dl
-  admission control. We realize that this isn't entirely desirable; however=
-, it
-  is better to have a small interface for now, and be able to change it eas=
-ily
-- later. The ideal situation (see :ref:`tasks_cpu_affinity`) is to run -rt =
-tasks from a -deadline
-- server; in which case the -rt bandwidth is a direct subset of dl_bw.
-+ later. The ideal situation is to run -rt tasks from a -deadline server (t=
-he fair
-+ server); in which case the -rt bandwidth is a direct subset of dl_bw.
-=20
-  This means that, for a root_domain comprising M CPUs, -deadline tasks
-  can be created while the sum of their bandwidths stays below:
+>  The default values for sched_rt_period_us (1000000 or 1s) and
+> -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
+> +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
+>  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
+>  real-time tasks will not lock up the machine but leave a little time to recover
+>  it.  By setting runtime to -1 you'd get the old behaviour back.
 
---=20
-2.55.0
+Read on its own, this now says SCHED_OTHER gets nothing and nothing
+protects it from run-away RT tasks, which isn't the case. The fair
+server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
+get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
+root and child groups alike. So I believe I agree with Matteo's v7
+comment. can't we say something like the following?
 
+  The default values for sched_rt_period_us (1000000 or 1s) and
+  sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
+  group level. Starvation of SCHED_OTHER tasks is prevented by the fair
+  server, which reserves 5% of each CPU for them by default, see
+  Documentation/scheduler/sched-deadline.rst.
+
+Changelog typos: "can no be", "distors", "is stuck can only".
+
+With that:
+
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+
+Thanks,
+Juri
