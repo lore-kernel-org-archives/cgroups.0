@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.203.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606020;
-	b=EeBdXn9bU+FfEW5xuNK64ctac4eq/nH7kn+3Vo4o9wKHa3gRsrcbbCH5F5kyC+rQQmxz
-	 ioY3UUOC/LWLcsilXnh5fz85E0n4vmlRJb7jpPummyEe8zAXAYXfzJ8Z/fEZb0SI2Tszk
-	 lTwg88ZqPZk5Dgs4DKMre0PpkRZyIb/8RiVof0a3nhmvg+fXjJuGUwadMVLUClz8h1oIy
-	 xjdNw6ELby7gWZR7n1L9DEeCJ53hKl5uHeEFZzNi/XOprbqJZIMRXJii/Bw/tHI2aJ5Tk
-	 4QkjB+1Zhhx42skS1Fby1b10ZlAvCZjkiCqlVB8tGOjiQUie+bl/h6jo3B4RYZt0uKw==
+	t=1797606033;
+	b=yXDkNjQp5SzNE09tcGoF67AKihJXuCNGk5cI9HJu2kYsEF8RMH13Wa/N5oSGfTEsNF0z
+	 41b+/+cFuyZfUDiSOaOe3qvckA+0N4CG+FBvwgUnX8qFmwVpuetadygwMYG4/c1AZlcnc
+	 cNa9qqxlKUAQJO3IUWGy9CPFbGClr4L7FVAWEY4NOtBDVGoy5iqDbDpGCziDmBmTJCoiD
+	 q1Ey9W+/2cS1YzxWB/MZ1Wjlo46XlWRKO+80SjlX37EEG2Xc427I9JA0u1iPpMFPHOnHM
+	 07A0P1eQblvRMwhV4cxnpru+cki7RGKPvcn8iW5Y7ygCU2J2PcReSjWKIrTCJDE8pcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606033;
 	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 Sender;
-	bh=JwIC1K3p/g+5JnwCnwu+JovuuYYdacpd1Vbw9uVP9rc=;
-	b=aCs8kMWW4xeYGkmM/j5zfE9gAWkQ7Mws86/04IdZwVMcEoqzVtxCXFpmyp1X3j1vnwni
-	 o+RfMBaZVjIG6cfhMzGwpp6Ql+gPxrt3drR3a+YfEMA5W6wVmbOccjIH9ZQDMYEYbAZHp
-	 9FnJfHViLjwfWPzyr718NehBDSK07qB9+E2diSOVEhddHOK5ASfN36XVl5bPv2JPc0S6+
-	 dQqFJUHaK/3YwKzM/9920itGsT3w5L1lOTlQpLDX+tzY97omaeJ7iiHYwHwLkTvo+Eaal
-	 U9QDq+Bxpzh523fUPN47pz8nmkVTNV3yCTu9DCp/dRx+7P9MnMONE4yyONb/jV0pSxA==
+	bh=+azH0Kve7q3yJ0Ne77T/SnPs6FCbpV83YONo8gys6Qg=;
+	b=3Hl/upIWqaZk5ZbLEdIh/3Gz4TbCp9tsYFJLHNa54I67zmQC1aZ4HqVRnkjje7UsFEoV
+	 p4QXlpB0BOzTN05giSoDksCeWYSXN1WmP5pxDvLErph+aAw8nnkbR8U4ZpRNqLhpszmcZ
+	 keMAjOetMOY0i5vceIQsB3qKrlMfrwfyEnaLfbvbmmSB0z7BVZ5FwnpRGJlS6tlFL6T5Y
+	 7Z2R1bQdznvGhUdsZOlP9XdcsJdFTSDMp4OQf19o1PzAxy6rehm66zhPaJqfbagPv5bo5
+	 PVBLWVB6KWURLZRx9Jgsj8epViBkvo+Ey6MlSsV7ne4YjyUuwP2UEM7p3+B08++QAZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=codethink.co.uk;
 	spf=pass smtp.mailfrom=codethink.co.uk;
-	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=1J5JwsCf;
-	arc=none smtp.remote-ip=46.37.160.117
-Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
+	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap4-20230908 header.b=g7wCAI7M;
+	arc=none smtp.remote-ip=188.40.203.114
+Received: from imap4.hz.codethink.co.uk (imap4.hz.codethink.co.uk [188.40.203.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985E4606A32F;
-	Fri, 18 Dec 2026 15:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985E4606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0705E606A32D;
+	Fri, 18 Dec 2026 15:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0705E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=1J5JwsCf
+	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap4-20230908 header.b=g7wCAI7M
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=codethink.co.uk; s=imap6-20260915; h=Sender:Message-Id:Date:References:
+	d=codethink.co.uk; s=imap4-20230908; h=Sender:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Reply-To; bh=JwIC1K3p/g+5JnwCnwu+JovuuYYdacpd1Vbw9uVP9rc=; b=1J5JwsCfEnpoNNP8
-	dqYj9rgLc8jyAL8yUuiWXiTfrm6GITj7yiG3E55gbXU2+MoLtrI/Z0/5GLhkJHiZDBphUQnmf/Tfs
-	fq2pMrtjqG3o2nEadcYczC2P4iLZFQHYHs3Nf8Jtmt1vJ8mRtn79NxibkNFkyuZePPEovEBto137i
-	X/6doQk3xeqbEOK2qphhC5agUYWHnkHqNPecvdfsg/NHotoclPMSYsIrR2Vq8KRd6sQT8+Kr3NC+3
-	OgHuVcXy3t5w797kxINgfHKsmEBwgcbyz0eZV+uPoYkE4ptv5pr/zRUgq4ow75MH/51WjtdJEfFgu
-	d6No7y1bnIadqgnyEg==;
+	Reply-To; bh=+azH0Kve7q3yJ0Ne77T/SnPs6FCbpV83YONo8gys6Qg=; b=g7wCAI7MxoIIXNuq
+	r0sKECbTSGkua8WeVASiAYQkZXkJch7bYHExTsX4/sMj+N+XfPGwgjuGMphPDGGnSdY7e0rXR6jJg
+	HHBmNlaTiE+raa4W5O4w29Q+vfZYyy9+X6ELDZ0XumI3wbLV6jpPqHRgFoUvodBQaXv4bXvc9uxRM
+	lhzXTiMoQRv6g9F0r+GUPg3s4NZCRIcmXpnG0eH8NXOzcKF6dDnFebTfG4Jk8qrN+YbhjHqsZsZQd
+	RHjBQzXzDsi/INr/fsS8CP26JsZcoUMtMbNJbNsKpJkMQ21VD3kCMTH2Et+l0nlfVFDtCGXmnU5wL
+	Q4EFrzHXjb7yWcE0kg==;
 Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
-	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
-	id 1xeZRH-009suW-Kp; Fri, 18 Dec 2026 15:00:07 +0000
+	by imap4.hz.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
+	id 1xeZRI-001mv7-GS; Fri, 18 Dec 2026 15:00:09 +0000
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -57,8 +57,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v8 5/6] Documentation/sched: Add fairserver to
- sched-deadline
+Subject: Re: [PATCH v8 6/6] Documentation/sched: Replace wrong reference to
+ CPU affinity
 From: Matteo Martelli <matteo.martelli@codethink.co.uk>
 To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
@@ -87,35 +87,34 @@ Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
  =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
  Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>, 
  Matteo Martelli <matteo.martelli@codethink.co.uk>
-In-Reply-To: <20261218-sched_dl-v8-5-f0eef46f2941@linutronix.de>
+In-Reply-To: <20261218-sched_dl-v8-6-f0eef46f2941@linutronix.de>
 References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
- <20261218-sched_dl-v8-5-f0eef46f2941@linutronix.de>
+ <20261218-sched_dl-v8-6-f0eef46f2941@linutronix.de>
 Date: Fri, 18 Dec 2026 15:59:51 +0100
-Message-Id: <179760599191.301634.16617287395660196918.b4-review@b4>
+Message-Id: <179760599192.301634.10606704162483090902.b4-review@b4>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=777;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=589;
  i=matteo.martelli@codethink.co.uk; h=from:subject:message-id;
- bh=6B5Q8pgqSV7fD4AUL/KoXS3pEkN4pwNtjjpdzqDlixs=;
- b=owGbwMvMwCU2KXVls3N4QCzjabUkhmxVr7JP1utS5goXq6oLh//q+pX8v+PInoNu0fOnfMt5O
- Hkms3ZFRykLgxgXg6yYIotu7crGOnunSff9HXxh5rAygQxh4OIUgIk8n8nwzyrv1z6+lNCM/wcY
- nwSLPuDb/in1eP7/4iWKwaWaTHd3rWH4Z/xb6vS0CxMtZxx5JTt9Z/3ejMe68/+era94W+hzRH7
- uYT4A
+ bh=28y3XY+tpOFzO6Gao14+rS/6b5Fn11D/dH+7KL/hiZw=;
+ b=owGbwMvMwCU2KXVls3N4QCzjabUkhmxVr7Lm1q/vX8RXOFd3bF6YkR169Kq6iskej2Qe/fu77
+ shfdwjuKGVhEONikBVTZNGtXdlYZ+806b6/gy/MHFYmkCEMXJwCMJGVZxgZHjYklFT9CJg7axXb
+ lTsrZYqdE49kn2wxevbb4XNf6cs2EUaGJ8sS78bnh5qo2LNvq/3/O/hcz/WZ787KhPR+kDeeedu
+ TAQA=
 X-Developer-Key: i=matteo.martelli@codethink.co.uk; a=openpgp;
  fpr=2D7DA9817E3F4292DF4F404D9265A9834357505D
 Sender: matteo.martelli@codethink.co.uk
 
-On Fri, 18 Dec 2026 11:13:30 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> The fair_server ensures the fair-class gets CPU run-time and throttles
-> even the rt-class if needed. Add this bit of wisdom and the recently
-> added sysfs knobs for configutiation.
+On Fri, 18 Dec 2026 11:13:31 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> Sashiko complains that the reference to tasks_cpu_affinity in "System
+> wide settings" is wrong and was stale before.
+> The sentence says that it would be ideal to run -rt tasks from a
+> deadline server. This is the case since the introduction of the fair
+> server.
 > 
-> This patch was created with LLM assistance. Juri Lelli and Matteo
-> Martelli extended parts of the document.
-
-Thanks for mentioning me, but I haven't actually contributed to the text of this
-particular patch. Put like this it seems I'm also author of part of this text. I
-don't mind particularly, but if you have the chance it'd be better if you can
-clarify.
+> Replace the reference to tasks_cpu_affinity by mentioning the fair
+> server.
+> 
+> [...]
 
 Reviewed-by: Matteo Martelli <matteo.martelli@codethink.co.uk>
 
