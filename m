@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648502;
-	b=hW9/5PS5IHoubz7MVruEZvrlDg6hPjhC+K3Y0naHoyNqSPw0v0CCVj0psRpM0Qn7nGTx
-	 RpOGw3EAT8sUxAfpmqTLZrVQHAcXrngbhpwCMwdTo1MPoFpnrwxm0vZLU14FHZCC7/VEl
-	 kvQYfsekoMQRbXWvj51sgmwsvueCfjOk+4SMDfMC7COghNVfhmPf0t1Vhz6kWVFn2dj7O
-	 amMkvM1p/r+z3Qhak4bofWix+cb+i+9bYeq8reWF6ybP/GpuzQHqVV+LJzzmk6TmU8hLv
-	 Nyz/bLpS4LWYREH6zFeSotS0KZC6L2yuqJHlZyAcEA5iCCuhPwXU2HBiH7xxav9H1Rg==
+	t=1797649044;
+	b=xnRO43JWIG+2qfNFyYMBzqwS83oFBjSNAF7jwPU+/M4N4nFggGzyxd4+25bkXvCCctai
+	 5CDwWDMOWbRTdKyIwF74oANFEWHB/3P8JpDgUwOBjO7wJ5OVcKzUCOK5Os/kC8NL6MrGT
+	 rhsvg1ibidMimNJixm07Je23+i6yVTAa8sydk0E8wu9fCfCAak0fUD/CpwcfzsTuzgUdg
+	 VrcBdLJe86miAgdVOJ/ud+FgyijR4UZhR2u0kwBS34xHzgtRRND0WVfCG63ULujXjCmfU
+	 Mblgy9gOfWYKLctdgLGCvZxdM1PFdGzUbFgOSP1d+NwxS/mIfp/wDnCFUqhvtuLjj9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648502;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uCL/ZIVAc61AC4fr/3y13V4MZarMOMhlprOJhYuW4nw=;
-	b=sLauHGUqFHvodpTkQCqR3N3FTzNNl/D4I+ZNJRFor+9HbYA42nEkGD2+yRiKZgoUxsT9
-	 yT0z32+jhGSPquqcZOTbTPMIAFyXYj+uKiyG8lbRUq+rG7Mm+1WojH3pmGuLeY3hrh2S4
-	 LnyVK0Xq9RHjpz+fdNngDp7QwtfkPC7XM6Z76c51qgJ9pu+0J0EpgggNRFI5FHiP44wcJ
-	 fSLpRxmHjvP1VtUUOXOQqhJe/EHwKF0f5fGTFj3HWF2Xbnq6SbziHuwAXKEUJk8y/fksN
-	 NQ/VEJMXcAAl3cadKQnx1B5dA+/o219PjW6MoyxBgC8yCNjSRTYwHw9SwTlzb9sQ0UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797649044;
+	h=DMARC-Filter:DKIM-Signature:Cc:Content-Transfer-Encoding:In-Reply-To:
+	 To:Message-Id:Mime-Version:X-Mailer:References:From:Subject:Date:
+	 X-Original-From:X-Lms-Return-Path:Content-Type;
+	bh=fNvnxrPMCR2zae5dD7QXCbiuhGfScrdVn5lKSeIJ//o=;
+	b=cVexNqbueNbs3Q6zIodahJUmfHYcsgzDdZS9c6fuEAI67kN6/mhmnWWk3WhL/tk5HdcQ
+	 df+ArN0QpiaAdXDST75bwDX+KRU8PIQYWfM24NO3I1ucXk2MNYBgligNljvtDYyorRVra
+	 NPjs0M9awlvVsVpM2TPssqYEwX60mNd0IjqYi3r3Uiq92gZip7gqCPhA2AU+HpcoAXC+U
+	 SZY7Wq/I5/2OkwOFKoY13CXgh9mzs2VEA15DwGdKVWRzMT0vkpgrXJcqQWauhQR2HEtJ7
+	 G685mKhNV6c+U4Ai+OKnZDZrsJG8EkYk96Gz4A578CQsSoc08SXeth+xZQHdQPpPcWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4qxUkl0;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mWr2VU0P;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95252606A32D;
-	Sat, 19 Dec 2026 02:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95252606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0F5606A331
+	for <cgroups@vger.kernel.org>; Sat, 19 Dec 2026 02:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C0F5606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4qxUkl0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797648502; x=1829184502;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uCL/ZIVAc61AC4fr/3y13V4MZarMOMhlprOJhYuW4nw=;
-  b=k4qxUkl0ehTnNnoAvrGh7bjFlXTJbG7ReKVtsR53RbO2XVWkUdpHffzm
-   N9Pkg0nX6ngsD4eofnw9rGKIOUDfKhTrzDIHZqdoiAS+5+GCCrvuBW21H
-   DZ06pekwmz1UggNu3H+fMggrYk4z9n7m7jYxPgX+HzJNNMEjRsrA+4glV
-   auRikxCjtEOIbnF+oXldsbT2GLPLTgO1xPYze5JRxao/5xbsPSJHOGa9J
-   7Ygwd6bAaqyX0ZguRqq4r+L41kNfLgOQste3RQJ1xk2QePeUrCT2e959p
-   LaBbo5OJyGLc7SpPfOQ0YpV45BIJQ+Te0BOrzfTSWZL2yfYV6YT9Y19XA
-   g==;
-X-CSE-ConnectionGUID: Kh9XNnDNS0y62Hu8uM/i3Q==
-X-CSE-MsgGUID: Xrn6XMamQMSIYwZBNQCapA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6737627"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6737627"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 18:48:21 -0800
-X-CSE-ConnectionGUID: ygZWdfLxQKizOkn0MyQB4g==
-X-CSE-MsgGUID: V5JFXscRTO6NuO4DCsJmVQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="20147601"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 18:48:14 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xekUW-000000004oz-2q8R;
-	Sat, 19 Dec 2026 02:48:12 +0000
-Date: Sat, 19 Dec 2026 03:47:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v9 2/6] sched: Issue a warning for sysctl
- sched_rt_runtime_us on !RT_GROUP_SCHED
-Message-ID: <20261219034518.Z7yezPPw-lkp@intel.com>
-References: <20261218-sched_dl-v9-2-df55d88fc581@linutronix.de>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mWr2VU0P
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797649038; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=fNvnxrPMCR2zae5dD7QXCbiuhGfScrdVn5lKSeIJ//o=;
+ b=mWr2VU0PWmC8tc4jqbpc/gHIoPMD9GngeVgfreaxglOOcYgZf5Ph8Z8KdmEU8+N2j2St7I
+ H7A4ns/SxYOIIbKD00/F+nKgnEk5m8zOtujX7+yjUqzrysfhIyf7J8mrXgCUQ+0dA40CwH
+ c0L1WQCEk/HGjo10Jq2T/gwrPDVwWrr2Ey2keLuSJ2nB8HsQVWkNchC5sbWUtl64oJ2Kn7
+ liCZE3yA7CP2tvHJGyhtUVwlUePBQa39UDYf9qds7bshw4m9uK4r5O+XsW4w74XkcwSp7S
+ 9TS7LxLnfTBj3dzR/94KACHIp+ue9NIaApKurCozpqeyh7VATdupbVcwgJwkuw==
+Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
+	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
+	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
+	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Content-Transfer-Encoding: 7bit
+In-Reply-To: <99f9a5a5-6359-4705-92d1-2514a733a04d@paulmck-laptop>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Message-Id: <20261219025700.1474945-1-changfengnan@bytedance.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -107,66 +60,153 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-sched_dl-v9-2-df55d88fc581@linutronix.de>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5
+References: <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop> <20261215090414.1567292-1-changfengnan@bytedance.com> <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop> <20261216072454.2659889-1-changfengnan@bytedance.com> <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop> <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop> <20261218031459.1132752-1-changfengnan@bytedance.com> <99f9a5a5-6359-4705-92d1-2514a733a04d@paulmck-laptop>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+Date: Sat, 19 Dec 2026 02:57:00 +0000
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b25f28d+07ea10+vger.kernel.org+changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 
-Hi Sebastian,
+Hi Paul,
 
-kernel test robot noticed the following build errors:
+On Fri, Dec 18, 2026 at 10:50:45AM -0800, Paul E. McKenney wrote:
+> On Fri, Dec 18, 2026 at 03:14:59AM +0000, Fengnan Chang wrote:
+> > Thanks for putting this patch together so quickly!  [...]
+>
+> Thank you for the speedy testing!  (And if you didn't know better, you
+> might think that I wrote my first line of code back in 1973 or something.
+> Plus this was an easy change.)
 
-[auto build test ERROR on 225ee624ae3a8f070d51f99429a895faa3de765c]
+To be honest, the fast turnaround is mostly because I'm using AI tools
+to run the builds and tests, and I review and double-check the results
+afterward.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261218-191312
-base:   225ee624ae3a8f070d51f99429a895faa3de765c
-patch link:    https://lore.kernel.org/r/20261218-sched_dl-v9-2-df55d88fc581%40linutronix.de
-patch subject: [PATCH v9 2/6] sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SCHED
-config: loongarch-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219034518.Z7yezPPw-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219034518.Z7yezPPw-lkp@intel.com/reproduce)
+> > -- GCC 8.3.0 (same compiler as my earlier v7.4-rc4 email) --
+[...]
+> Is rcunp paying the price for the sub-word increment and decrement of the
+> preempt_count per-CPU variable?  Or is there some other rcunp penalty,
+> for example, the preempt_enable() macro's testing of scheduler state?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219034518.Z7yezPPw-lkp@intel.com/
+Neither on this x86_64 config (CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS=y):
+checking the rcunp disassembly, rcu_read_lock() compiles to a single
+full-width 64-bit "incq %gs:__preempt_count", and rcu_read_unlock() to
+"decq %gs:__preempt_count; jne ...; call preempt_schedule_thunk" (since
+PREEMPT_NEED_RESCHED is folded inverted into the MSB of __preempt_count,
+there is no separate read of scheduler state).
 
-All errors (new ones prefixed by >>):
+In fact, rcunp still retired fewer instructions/IO than rcuinline on 8/9
+cases with gcc 8.3 and 9/9 with gcc 12.2.  On gcc 8.3, rcuinline came out
+ahead on IOPS mostly because of code layout / L1i misses (rcunp happened
+to take more L1i misses there, whereas on gcc 12.2 it flipped the other
+way on raw/SMP).
 
-   In file included from kernel/sched/build_policy.c:52:
->> kernel/sched/rt.c:2864:2: error: expected expression
-    2864 |         pr_warn_once("%s", msg);
-         |         ^
-   include/linux/printk.h:669:2: note: expanded from macro 'pr_warn_once'
-     669 |         printk_once(KERN_WARNING pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^
-   include/linux/printk.h:650:2: note: expanded from macro 'printk_once'
-     650 |         DO_ONCE_LITE(printk, fmt, ##__VA_ARGS__)
-         |         ^
-   include/linux/once_lite.h:11:2: note: expanded from macro 'DO_ONCE_LITE'
-      11 |         DO_ONCE_LITE_IF(true, func, ##__VA_ARGS__)
-         |         ^
-   include/linux/once_lite.h:29:3: note: expanded from macro 'DO_ONCE_LITE_IF'
-      29 |         ({                                                              \
-         |          ^
-   1 error generated.
+> > *Per-drive numbers on raw-2c2d-irq-qd256 (nonroot, gcc 8.3):
+> >   ssd1 (CPU 30, CPU-bound):  1.519 -> 1.594 (+4.88%) -> 1.572 (+3.48%)
+> >   ssd3 (CPU 31, near cap):   1.717 -> 1.740 (+1.29%) -> 1.739 (+1.24%)
+>
+> Just to make sure that I understand this one, on each line, baseline
+> precedes the first "->", rcuinline is between the two instances of "->",
+> and rcunp is after the final "->", correct?  If so, the performance
+> increase is most notable when CPU is the bottleneck, as one would expect.
 
+Yes, exactly: baseline (c0) -> rcuinline -> rcunp.
 
-vim +2864 kernel/sched/rt.c
+> >    One more small thing: on gcc 12.2 x86_64, rcu_preempt_read_enter()
+> >    (WRITE_ONCE(..., READ_ONCE(...) + 1)) turns into 3 instructions /
+> >    17 bytes (mov; add; mov), while rcu_preempt_read_exit() folds into
+> >    one 8-byte "subl $1, 0x4fc(%reg)".  Tightening that up might also
+> >    shave off part of the ~160 KiB .text growth.
+>
+> Huh.  Saving the intermediate result for the return value results in
+> smaller code???  Not the strangest thing I have seen, but...
+>
+> Any specific suggestions for tightening this at the source-code level?
+> Or are you instead suggesting that the compilers more aggressively
+> optimize this case?
 
-  2856	
-  2857	#ifdef CONFIG_SYSCTL
-  2858	static void sched_rt_proc_warning(void)
-  2859	{
-  2860		const char *msg =
-  2861			"sched_rt_runtime_us=-1 only disables SCHED_DEADLINE admission control.\n"
-  2862			"RT throttling is done by the fair server, see /sys/kernel/debug/sched/fair_server/cpuX/{runtime,period}\n"
-  2863	
-> 2864		pr_warn_once("%s", msg);
-  2865	}
-  2866	
+I dug into gcc 12.2's RTL dumps (-fdump-rtl-all) to see what was going
+on.  It turns out saving the intermediate variable isn't what makes
+rcu_preempt_read_exit() fold -- without the "== 0" check, exit also
+emits 3 instructions (mov; sub; mov), and every pure-C READ_ONCE/
+WRITE_ONCE variant of enter (temp var, volatile ++, marking only one
+side) emits mov; add; mov.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+What actually happens in gcc 12.2:
+1. READ_ONCE()/WRITE_ONCE() lower to volatile mem/v, so gcc's combine
+   pass refuses to fold load+add/sub+store into a memory RMW for both
+   enter and exit.
+2. In __rcu_read_unlock(), the immediately following "== 0" test lets
+   the cmpelim pass attach a CCZ compare to the sub, and x86's
+   peephole2 pass then folds that CC-setting load+sub+store (even on
+   mem/v) into a single "subl $1, 0x4fc(%reg)".
+3. rcu_preempt_read_enter() has no compare on the result, so cmpelim
+   doesn't attach CC output and peephole2 never fires.  (Even on exit,
+   the fold is somewhat fragile: in vmlinux, ~314 of ~3,450 inlined
+   unlock sites still stayed as mov/sub/mov, mostly when gcc
+   rematerialized %gs:current_task into two different registers for the
+   load and store.)
+
+So at the source level, keeping the marked accesses from commit
+5fcb3a5f04ee ("rcu: Mark accesses to ->rcu_read_lock_nesting") rules out
+plain C "++" (or data_race(++)).  The only clean source-level way I
+found to fold enter on x86 without losing single-CPU atomicity /
+tearing protection is an optional arch override using inline asm, e.g.
+on x86 (falling back to READ_ONCE/WRITE_ONCE under KCSAN/KASAN/KMSAN):
+
+    asm_inline volatile("incl %0" : "+m" (current->rcu_read_lock_nesting));
+
+(similar to arch/x86/include/asm/atomic.h's arch_atomic_inc() without
+LOCK_PREFIX, and matching local_inc() / percpu_add_op() using inc).
+
+To see whether it is actually worth the arch glue, I tested it on the
+same v7.4-rc5 gcc 12.2 config (together with dropping
+__no_caller_saved_registers, which is 0 B on .text; 0 compiler/objtool
+warnings):
+
+  vmlinux (gcc 12.2)     .text (bytes)    delta vs c0        vmlinux Total
+  c0                     17,521,544       -                  32,144,589
+  rcuinline              17,685,512       +163,968 (+0.94%)  32,291,943
+  rcuinline + x86 incl   17,656,840       +135,296 (+0.77%)  32,263,103
+
+That saves 28,672 B (-28.0 KiB, ~17.5% of the inline .text growth;
+-28.2 KiB total), turning all 2,832 inlined rcu_preempt_read_enter()
+sites in vmlinux from 15-19 B (mov; add; mov, clobbering a scratch reg)
+into a single 6-8 B "incl 0x4fc(%reg)" (e.g., bio_associate_blkg drops
+from 462 B to 428 B vs 390 B baseline, and bio_associate_blkg_from_css
+from 1,261 B to 1,193 B).
+
+Interestingly, trying the same idea on rcu_preempt_read_exit() with
+"decl" + "=@cce" actually made code size worse on an 8-object test
+(-950 B vs -1,676 B for incl-only, with mm/memory.o growing +144 B):
+because the single asm_inline lowered the estimated cost of the unlock
+block in GIMPLE, gcc's jump-threading (threadfull1) duplicated a single
+unlock across incoming paths (e.g., 5 decl copies vs 3 subl copies in
+bio_associate_blkg), and on identical unlock tails the asm volatile also
+inhibits cross-jumping/tail-merging.  So leaving exit in C is better.
+
+Whether ~28 KiB on x86_64 is worth an optional arch hook vs keeping
+rcupdate.h 100% arch-independent (since RISC archs need load-add-store
+anyway) is up to you -- I'm fine either way.
+
+> > 3) static inline vs static __always_inline on __rcu_read_unlock():
+[...]
+> Very well, I am making both __rcu_read_lock() and __rcu_read_unlock()
+> __always_inline.
+
+One catch I noticed when testing this: the outer rcu_read_unlock()
+wrapper in include/linux/rcupdate.h is still plain "static inline"
+(unlike rcu_read_lock(), which is already "static __always_inline").
+With only __rcu_read_unlock() marked __always_inline, gcc 12.2 just
+moved the same 8 duplicate 47 B out-of-line copies up to
+rcu_read_unlock() (still leaving 64 out-of-line calls in vmlinux,
+including hot fault paths like do_wp_page / do_anonymous_page /
+do_swap_page).  So rcu_read_unlock() will need __always_inline too.
+
+Happy to test your updated patch whenever you're ready.  Enjoy your
+holidays, and no rush at all!
+
+Thanks,
+Fengnan
