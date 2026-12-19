@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797663563;
-	b=KQL+b1NP3M4/xogX6ffc6CR/tue4aGh0nCS7Av+2Fd6k5z5Zb/ANdtPYsEu+v7+AeV15
-	 iesUsYGkn8hiu1I+pIPMAv7I3zf5LcasBKiGFFtPLS+IONAvP6tshYNLI3EFkDLHApHCO
-	 loW5j1rcTNpr0bViD8GMHrPBHoGaY60tmdnAM5Hwh4qMsp0eCAJM/d50R7b8z1UFGiZNp
-	 NtvLKgkAzG53sUxKjZ/sUx89FAb9Y7om7MeTBzrJzJp/GSr6vwaevzspydahFMSdKhj5l
-	 CEJuorUPlJy8AvEUAAAIjToasgompcbfT6gE0PwbDtjesO+ZIlH09M3SW4Q40NwvpSA==
+	t=1797670524;
+	b=WBWPbPngy2l6b0cDi7yCKV+lU/S+5QWDvAuasx9hCK7hYA0oaZEJ/Wa6ZxFLpsCnIW9V
+	 7m7kCVu/xAGkKwOD74XLOVxKj2S427TrwpVUajOn6fkQsryITYosakonpkWHFGJqVj4U7
+	 BrNEq77z0NcztxGb05RuJHgGvprHFjK5UhdXcfZxWgTxgQcudHwXQZ4W8+OcTpJkAMMbj
+	 RiW4cgLuwnkOtlEqqupWmsCkDz/OMDh+T2KeNAlEDHD3s/V1OqXM8SNZsVOavV7Jkk4CZ
+	 4CcnMCMDqlTX1IJr0wBWozwhI6CcrL2KfMgNU8Hg4mJZ9wM4m2/VoFODdTkUzqhtFFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797663563;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670524;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
-	b=V3GsGGaKf7vyY1r2ixb7qhf7+Ynza+DmwKOxm6o9yKyP2lZJNRb96XiFYXDODechTJM5
-	 /mQgQVBxNqRG3AlboHsJasOq+ayCn14/Gsa1P4mlM2kFSmyK5xresnpHjPS7rH1uH8zGB
-	 FnMp6g+sKl+hKYea+lgOfKUQbOP+HVJdoQ8hnkBPiqPOq8wieEH+f6Hqw++oI5OQsmQJD
-	 TpO/1cu73I6nF7g7LqJ+VErQnaFcDU5WKR0jHpSuINZJuv5C6jWk0CsBmbvUolSBRsVY8
-	 h0hTfGglVnR+5vVYQeGkt1bqt1o0BxmI7/yJCerT9T5TXFDXak1YH0TBkYXmn3YG/NQ==
+	bh=ZoExm8gkEaAgZu9rJUMG6OP635TZf8K7DCXqdNtROI4=;
+	b=lSBSnsVGFYVWFbhHOoLmLIbc7DKV1bvgWqb9Tn5KLEW9+gOEqldiW8aROt8O23E9VFaP
+	 N7lbIHnHlREEoEUt8ovSi9BSzZzvAUIMio2V9SOGxqYglDtHSr31DG8C6purPx9iV2r13
+	 +MysevZBxGLTyx2JcBR3x0YFvJ+Szxcfz6OXXALfVvbyuJS7ptiGa2P3tGiOiEb3HGr8l
+	 Z31QqJ1gFVS+jXXgcx7ZheGKYGdwPCPHscylp1eWoImg1yH6t0N2O1uAbi76Bt8bO5fjA
+	 PmYQLlDSzMr3cXhYP1LFwZMJipNAxuFc133qUKQgtjt85ffvAWw5deQjEOWzQPepmAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JBpADtJn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DCFvRPGu;
+	arc=none smtp.remote-ip=91.218.175.212
+Received: from mta0.migadu.com (out-212.mta0.migadu.com [91.218.175.212])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4A5606A32D;
-	Sat, 19 Dec 2026 06:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0A7606A32F
+	for <cgroups@vger.kernel.org>; Sat, 19 Dec 2026 08:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0A7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JBpADtJn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42C61F000D9;
-	Sat, 19 Dec 2026 06:59:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797663562;
-	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JBpADtJnePk8YG6pCHf8EB6QwkjUgzY4G2aU5AC7owNQUx+M4VgB+swnQg2O+DaVh
-	 PUnfQ+xH6xgSHZs6FTgcKiVcqM1PlLJC2A84fcxK2TURC33n0bPDDgQze9uZhCjdLK
-	 M548I84RzHi2SD7sVlrdYZdK0PCHu6+nQ2P0r+xA=
-Date: Fri, 18 Dec 2026 22:59:21 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: daejun7.park@samsung.com
-Cc: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>,
- David Hildenbrand <david@kernel.org>, Matthew Wilcox <willy@infradead.org>,
- Zi Yan <ziy@nvidia.com>, Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner
- <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
- Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, Ryan
- Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song
- <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, Suren Baghdasaryan <surenb@google.com>, Brendan
- Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com,
- Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v4] mm: fix /proc/kpagecgroup oops during large folio
- allocation
-Message-Id: <20261218225921.a7c116a05875001ca395ddfd@linux-foundation.org>
-In-Reply-To: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
-References: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DCFvRPGu
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=P4TlfG25MMfaiujl1s0mRWyQFBnpTdHAwO8EXioMh1U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797670521; v=1; x=1798275321;
+ b=DCFvRPGuHR6WVfvTdn7bPY4ctxYsdaKjKjQpbW6aUu/uctYVHOJuSi3TaOtvhhPT1xttD5Hh
+ aNb25j5rLmwztOKTQhX3Xjb4P13obJPWz0QlKKYwT6tvqoz1cdyfCWIm+TjyPKsQJPP4vWrgtnp
+ BvYQ7yZnsGBBtUuoWglgPg4Q=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fd07376969a02c38;
+	Sat, 19 Dec 2026 08:55:20 +0000
+X-Mizu-Trace-ID: fd07376969a02c38
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <db05451f-3dbf-417b-9a71-03f66801a3ef@linux.dev>
+Date: Sat, 19 Dec 2026 16:55:12 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -69,83 +57,222 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] cgroup/cpuset: Avoid allocating masks during
+ partition teardown
+To: Waiman Long <longman@redhat.com>, gregory.herrero@oracle.com,
+ cgroups@vger.kernel.org
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, peterz@infradead.org
+References: <cover.1797322208.git.gregory.herrero@oracle.com>
+ <cover.1797540207.git.gregory.herrero@oracle.com>
+ <20261217204753.53696-1-gregory.herrero@oracle.com>
+ <3fad734d-16f0-43df-bdff-24b09859441f@linux.dev>
+ <5c0f0d04-08cc-44d9-b50a-fee279b4774d@redhat.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <5c0f0d04-08cc-44d9-b50a-fee279b4774d@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 18:47:21 +0900 Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org> wrote:
 
-> From: Daejun Park <daejun7.park@samsung.com>
+
+On 12/19/2026 1:30 AM, Waiman Long wrote:
+> On 12/17/26 10:01 PM, Ridong Chen wrote:
+>>
+>>
+>> On 12/18/2026 4:47 AM, gregory.herrero@oracle.com wrote:
+>>> From: Gregory Herrero <gregory.herrero@oracle.com>
+>>>
+>>> Commit ee8dde0cd2ce ("cpuset: Add new v2 cpuset.sched.partition flag")
+>>> added a partition reset to cpuset_css_offline() through
+>>> update_prstate(). If allocating its scratch cpumasks fails, the reset
+>>> returns without releasing the partition's exclusive CPUs. The offline
+>>> callback ignores the error.
+>>>
+>>> Commit a22b3d54de94 ("cgroup/cpuset: Fix race between newly created
+>>> partition and dying one") moved the reset to cpuset_css_killed(),
+>>> which also ignores the error. With failslab targeting the first
+>>> scratch allocation, rmdir() succeeds but the parent's effective CPU
+>>> mask still excludes the removed partition's CPU.
+>>>
+>>> Allocate the scratch masks once in cpuset_init() using alloc_tmpmasks().
+>>> Reuse them under cpuset_mutex and clear them before each use. With the
+>>> allocation out of the reset path, make update_prstate() return void.
+>>> Partition state errors are still reported through prs_err.
+>>>
+>>> OpenAI Codex assisted with the patch, changelog and failslab test.
+>>> Sashiko suggested using alloc_tmpmasks() at boot and returning void.
+>>>
+>>> Fixes: ee8dde0cd2ce ("cpuset: Add new v2 cpuset.sched.partition flag")
+>>> Signed-off-by: Gregory Herrero <gregory.herrero@oracle.com>
+>>> ---
+>>>   kernel/cgroup/cpuset.c | 42 ++++++++++++++++++++++++------------------
+>>>   1 file changed, 24 insertions(+), 18 deletions(-)
+>>>
+>>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>>> index 089f22e4a71a..3396aaba7e30 100644
+>>> --- a/kernel/cgroup/cpuset.c
+>>> +++ b/kernel/cgroup/cpuset.c
+>>> @@ -225,6 +225,9 @@ struct tmpmasks {
+>>>       cpumask_var_t new_cpus;        /* For update_cpumasks_hier() */
+>>>   };
+>>>   +/* Scratch masks for update_prstate(), protected by cpuset_mutex. */
+>>> +static struct tmpmasks partition_tmpmasks;
+>>> +
+>>>   void inc_dl_tasks_cs(struct task_struct *p)
+>>>   {
+>>>       struct cpuset *cs = task_cs(p);
+>>> @@ -2936,21 +2939,22 @@ bool current_cpuset_is_being_rebound(void)
+>>>    * update_prstate - update partition_root_state
+>>>    * @cs: the cpuset to update
+>>>    * @new_prs: new partition root state
+>>> - * Return: 0 if successful, != 0 if error
+>>>    *
+>>>    * Call with cpuset_mutex held.
+>>>    */
+>>> -static int update_prstate(struct cpuset *cs, int new_prs)
+>>> +static void update_prstate(struct cpuset *cs, int new_prs)
+>>>   {
+>>> +    struct tmpmasks *tmp = &partition_tmpmasks;
+>>>       int err = PERR_NONE, old_prs = cs->partition_root_state;
+>>>       struct cpuset *parent = parent_cs(cs);
+>>> -    struct tmpmasks tmpmask;
+>>>       int parent_prs = parent->partition_root_state;
+>>>       bool isolcpus_updated = false;
+>>>       bool disable_partition = false;
+>>>   +    lockdep_assert_held(&cpuset_mutex);
+>>> +
+>>
+>> Nit: lockdep_assert_cpuset_lock_held() is used elsewhere in this file.
+>>
+>>>       if (old_prs == new_prs)
+>>> -        return 0;
+>>> +        return;
+>>>         /*
+>>>        * Treat a previously invalid partition root as if it is a "member".
+>>> @@ -2958,8 +2962,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+>>>       if (new_prs && is_partition_invalid(cs))
+>>>           old_prs = PRS_MEMBER;
+>>>   -    if (alloc_tmpmasks(&tmpmask))
+>>> -        return -ENOMEM;
+>>> +    cpumask_clear(tmp->new_cpus);
+>>> +    cpumask_clear(tmp->addmask);
+>>> +    cpumask_clear(tmp->delmask);
+>>>         if (!old_prs) {
+>>>           /*
+>>> @@ -2999,9 +3004,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+>>>                   err = PERR_ISOPARENT;
+>>>                   goto out;
+>>>               }
+>>> -            err = update_parent_effective_cpumask(cs, cmd, NULL, &tmpmask);
+>>> +            err = update_parent_effective_cpumask(cs, cmd, NULL, tmp);
+>>>           } else {
+>>> -            err = remote_partition_enable(cs, new_prs, &tmpmask);
+>>> +            err = remote_partition_enable(cs, new_prs, tmp);
+>>>           }
+>>>       } else if (old_prs && new_prs) {
+>>>           int parent_prs = is_remote_partition(cs)
+>>> @@ -3031,12 +3036,12 @@ static int update_prstate(struct cpuset *cs, int 
+>>> new_prs)
+>>>                * invalidated in update_cpumasks_hier().
+>>>                */
+>>>               isolcpus_updated = true;
+>>> -            cpumask_copy(tmpmask.new_cpus, cs->effective_xcpus);
+>>> +            cpumask_copy(tmp->new_cpus, cs->effective_xcpus);
+>>>               rcu_read_lock();
+>>>               cpuset_for_each_child(child, css, cs) {
+>>>                   if (!is_partition_valid(child))
+>>>                       continue;
+>>> -                cpumask_andnot(tmpmask.new_cpus, tmpmask.new_cpus,
+>>> +                cpumask_andnot(tmp->new_cpus, tmp->new_cpus,
+>>>                              child->effective_xcpus);
+>>>               }
+>>>               rcu_read_unlock();
+>>> @@ -3051,10 +3056,10 @@ static int update_prstate(struct cpuset *cs, int 
+>>> new_prs)
+>>>         if (disable_partition) {
+>>>           if (is_remote_partition(cs))
+>>> -            remote_partition_disable(cs, &tmpmask);
+>>> +            remote_partition_disable(cs, tmp);
+>>>           else
+>>>               update_parent_effective_cpumask(cs, partcmd_disable,
+>>> -                            NULL, &tmpmask);
+>>> +                            NULL, tmp);
+>>>             /*
+>>>            * Invalidation of child partitions will be done in
+>>> @@ -3074,11 +3079,11 @@ static int update_prstate(struct cpuset *cs, int 
+>>> new_prs)
+>>>       if (!is_partition_valid(cs))
+>>>           reset_partition_data(cs);
+>>>       else if (isolcpus_updated)
+>>> -        isolated_cpus_update(new_prs, tmpmask.new_cpus);
+>>> +        isolated_cpus_update(new_prs, tmp->new_cpus);
+>>>       spin_unlock_irq(&callback_lock);
+>>>         /* Force update if partition is disabled & update effective_xcpus */
+>>> -    update_cpumasks_hier(cs, &tmpmask, disable_partition);
+>>> +    update_cpumasks_hier(cs, tmp, disable_partition);
+>>>         /* A newly created partition must have effective_xcpus set */
+>>>       WARN_ON_ONCE(!old_prs && (new_prs > 0)
+>>> @@ -3088,8 +3093,6 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+>>>       update_partition_sd_lb(cs, old_prs);
+>>>         notify_partition_change(cs, old_prs);
+>>> -    free_tmpmasks(&tmpmask);
+>>> -    return 0;
+>>>   }
+>>>     /*
+>>> @@ -3582,8 +3585,10 @@ static ssize_t cpuset_partition_write(struct 
+>>> kernfs_open_file *of, char *buf,
+>>>       cpus_read_lock();
+>>>       wait_attach_done_lock();
+>>>   -    if (is_cpuset_online(cs))
+>>> -        retval = update_prstate(cs, val);
+>>> +    if (is_cpuset_online(cs)) {
+>>> +        update_prstate(cs, val);
+>>> +        retval = 0;
+>>> +    }
+>>>       cpuset_update_sd_hk_unlock();
+>>>       return retval ?: nbytes;
+>>>   }
+>>> @@ -3923,6 +3928,7 @@ int __init cpuset_init(void)
+>>>       BUG_ON(!zalloc_cpumask_var(&subpartitions_cpus, GFP_KERNEL));
+>>>       BUG_ON(!zalloc_cpumask_var(&isolated_cpus, GFP_KERNEL));
+>>>       BUG_ON(!zalloc_cpumask_var(&isolated_hk_cpus, GFP_KERNEL));
+>>> +    BUG_ON(alloc_tmpmasks(&partition_tmpmasks));
+>>>         cpumask_setall(top_cpuset.cpus_allowed);
+>>>       nodes_setall(top_cpuset.mems_allowed);
+>>
+>>
+>> Longman, this patch makes me wonder whether we should go further and
+>> avoid these allocations elsewhere too:
+>>
+>> 1. prstate_housekeeping_conflict() allocates full_hk_cpus with
+>>  alloc_cpumask_var() and returns PERR_HKEEPING on failure, which may
+>>  invalidate a valid partition. Sashiko reported it on my series [1].
+>>  All its callers hold cpuset_mutex, and it does not call any other
+>>  user of cpuset_scratch_mask, so it could use cpuset_scratch_mask
+>>  instead. The mask would need a more general name, as it is
+>>  described as being for task attachment and sched domain generation
+>>  only.
+>>
+>> 2. update_cpumask(), update_exclusive_cpumask() and the hotplug path
+>>  also allocate tmpmasks under cpuset_mutex. They could share the
+>>  masks preallocated here, so that none of them fails on memory
+>>  allocation. The hotplug path drops cpuset_mutex while walking the
+>>  descendants, so it needs a closer look, but each use of the masks
+>>  there is under the mutex.
+>>
+>> [1] https://sashiko.dev/#/patchset/20261212102341.44275-1- 
+>> ridong.chen@linux.dev?part=13
+>>
+> I am thinking about that too. However, I don't want to burden Gregory to do 
+> additional cleanup work for us. We can build on top of his patch to eliminate 
+> temp masks allocation elsewhere as follow-on patches.
 > 
-> Reading /proc/kpagecgroup can oops when a large folio is allocated at
-> the same time. Reading the page_owner debugfs file can oops in the
-> same way. Both need root.
-> 
-> page_cgroup_ino() can see a free page as a folio and then load its
-> memcg_data after prep_compound_page() made it a first tail page. There
-> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-> objcg pointer.
-> 
-> A PageTail() recheck after the load misses a page that becomes a tail
-> and stops being one in between. Instead, decode the loaded value in both
-> readers with memcg_data_lockless_objcg(). It returns NULL for every
-> value _nr_pages can take. On 64-bit big endian it also returns NULL for
-> an objcg at a power of two from 2 << 32 to MAX_FOLIO_NR_PAGES << 32.
-> For example, s390 maps memory at address 0 by default, so with more
-> than 8 GiB an objcg can sit there. Non-kmem folios charged to that
-> objcg then read as uncharged, and the hwpoison memcg filter skips them.
 
-OK, a root-only thing.
+Alright. Let's do the remaining tmpmasks cleanup as follow-up patches once this 
+series lands.
 
-> Tested on x86_64 with KASAN (mm-new): six threads read
-> /proc/kpagecgroup at head + 1 of THPs that are faulted in and
-> unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
-> of 4. With a test-only udelay(200) before the load, base oopsed
-> after 0.23 s and this patch ran 300 s, rejecting _nr_pages at least
-> 120,480 times (0x200 in all 600 logged). Compile-tested on s390 and
-> i386, not run on big endian. The allocation race was run only
-> through /proc/kpagecgroup.
-
-Which is super-hard to hit.
-
->  include/linux/memcontrol.h | 45 +++++++++++++++++++++++++++++++++++++++++++++
->  include/linux/mm_types.h   | 10 ++++++++++
->  mm/huge_memory.c           |  3 ++-
->  mm/memcontrol.c            |  4 +++-
->  mm/page_owner.c            |  2 +-
->  5 files changed, 61 insertions(+), 3 deletions(-)
-
-And the fix makes changes all over core code.
-
-otoh, the conversion from open-coded reads into
-memcg_data_lockless_objcg() calls looks like an improvement even if
-the patch didn't fix a bug.
-
-you-know-what tells me that we can fix the oops with a couple of minor
-changes.  It comes down to whether maintainers think
-memcg_data_lockless_objcg() is desirable (I do!).
-
-(s/unit/ulong/ in the folio looks like a nope, but it doesn't actually
-grow the folio on 32-bit or 64)
-
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ struct folio
--			unsigned int _nr_pages;
-+			unsigned long _nr_pages;
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ folio_memcg_check()
--	if (memcg_data & MEMCG_DATA_OBJEXTS)
-+	/* A PFN walker can find the _nr_pages of a new large folio here */
-+	if ((memcg_data & MEMCG_DATA_OBJEXTS) ||
-+	    memcg_data <= MAX_FOLIO_NR_PAGES)
- 		return NULL;
---- a/mm/page_owner.c
-+++ b/mm/page_owner.c
-@@ print_page_owner_memcg()
--	if (!memcg_data || PageTail(page))
-+	if (memcg_data <= MAX_FOLIO_NR_PAGES || PageTail(page))
- 		goto out_unlock;
-
+-- 
+Best regards
+Ridong
 
