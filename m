@@ -1,129 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662490;
-	b=5fy00VTcyBhlRiONiJvPiCQ2FRxH+vf/l4fmfsCefmFUrGr6HGy/JEzM0TsDa3REzid0
-	 G+8vcjX7xqodAe9wWGrPUrIJkytEcqQMvQ/rXNe2AvwU47HrO38R2+sUZoARLrhdayHS0
-	 jC2a+rIhyjLZ9SWHm0JNEwMXfcSUWoCa7UAv2CrDVASQZL+pAowiTXcGFonj8tsCNC4PN
-	 w8mR+UPqAyXxJJtfuzOpl8KwLMfgRfh8f4jHkp49XFVdT6j6RlLmdbO0D97DX9MUD9DLA
-	 SzX3T/0UDbM0//BqR3uLSH4QG5peIglre5M5V75LC5vhDE5guGaan9xDZ4xz1IEq+iA==
+	t=1797663563;
+	b=KQL+b1NP3M4/xogX6ffc6CR/tue4aGh0nCS7Av+2Fd6k5z5Zb/ANdtPYsEu+v7+AeV15
+	 iesUsYGkn8hiu1I+pIPMAv7I3zf5LcasBKiGFFtPLS+IONAvP6tshYNLI3EFkDLHApHCO
+	 loW5j1rcTNpr0bViD8GMHrPBHoGaY60tmdnAM5Hwh4qMsp0eCAJM/d50R7b8z1UFGiZNp
+	 NtvLKgkAzG53sUxKjZ/sUx89FAb9Y7om7MeTBzrJzJp/GSr6vwaevzspydahFMSdKhj5l
+	 CEJuorUPlJy8AvEUAAAIjToasgompcbfT6gE0PwbDtjesO+ZIlH09M3SW4Q40NwvpSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-	b=eoDUE4ICpkSMM02mn3KLL6GDQiQv+IN3+SwB0YinPoaKJ84ng7jSmAUi0iI4JEvOE6Xl
-	 ZGjjyQCXgh6PPcguDfdcsIVwt3aaC0CzZXujgqjgTaeowPNYInYam5wMXtmsYccZPZdnH
-	 tCsAlz2mFyCx9yNOCocTuQlV9vuPWP8D0hj44tAoNLXX5T8t0soQr0QT5RBUhZ4d4G6xh
-	 1VRshOY2K75g5Cajpfid9hgBsgc6bxX19xC77USfM/cg5llI/TMMLUvIDiMf26L/VegQC
-	 Y1dTsJn83QKMxw9dlSJraqjXyeFGFvSN/W18PaIwzBJwu0UW/EP7a5ojNu8FD+IEf+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797663563;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
+	b=V3GsGGaKf7vyY1r2ixb7qhf7+Ynza+DmwKOxm6o9yKyP2lZJNRb96XiFYXDODechTJM5
+	 /mQgQVBxNqRG3AlboHsJasOq+ayCn14/Gsa1P4mlM2kFSmyK5xresnpHjPS7rH1uH8zGB
+	 FnMp6g+sKl+hKYea+lgOfKUQbOP+HVJdoQ8hnkBPiqPOq8wieEH+f6Hqw++oI5OQsmQJD
+	 TpO/1cu73I6nF7g7LqJ+VErQnaFcDU5WKR0jHpSuINZJuv5C6jWk0CsBmbvUolSBRsVY8
+	 h0hTfGglVnR+5vVYQeGkt1bqt1o0BxmI7/yJCerT9T5TXFDXak1YH0TBkYXmn3YG/NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHY65QWU;
-	arc=none smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JBpADtJn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E9F606A334
-	for <cgroups@vger.kernel.org>; Sat, 19 Dec 2026 06:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38E9F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4A5606A32D;
+	Sat, 19 Dec 2026 06:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHY65QWU
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f037541aefso934896e0c.1
-        for <cgroups@vger.kernel.org>; Fri, 18 Dec 2026 22:41:29 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JBpADtJn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42C61F000D9;
+	Sat, 19 Dec 2026 06:59:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797662489; x=1798267289; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-        b=sHY65QWUXRHM6rCigv0LNU2feXZ2M1Y8z91j16Sv/AdVGmc2CUDRy9kwMfluBpOag5
-         ypGLWMnwB7TBlMPNMIXSMKxjp8Z+qil0B/LbLa7/41pG1e3bvgeui8fYpT4RLsgGEFWU
-         EzezaQU0M2r6w2IrvRBGNks8Z12f73WbL40ydoC/upA+Sj7szGxPo2KgeqlmmcgTSuis
-         bHuXk+OROel7zfMNI9pHpPqGYpDlLo8pcYkCL03KqVgignyzBXgU4exOGmcO0UrSDodw
-         4QQzIFT/nTU/Q7ZF6LZqoFkA27+OGhM8td31VQ8fCZ1wBuuDX5zcNHz3KSEkcClt47cG
-         STmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797662489; x=1798267289;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-        b=yAOIRuIqeYVIxp1bxOj0RoXYij/dlSGiseqjLpmeUCga7kHE+6XKVUabzfhrfBoCsn
-         slyf3Be4qUNs4f+hqRLj46DuL0gunGHrxDCu1qamN7zVy9I9X3VG4mEvexwaPFL7Btxe
-         UL+lKwzZRA6buxt/VgahK4QpVVihNi/qFjk6IqI9cZpD04trxEvVaP3w4Fhzqp/FWi/Z
-         6+EWdjwa8XJfeHiod3jitTDVSFATSMyEbGeEGB7C119Ro06OoRG7qxXwih51s/HmjxIg
-         UcbP9nsE9TdRg3W82XCCZi8ZFrb1AVCieyGBORpBLaNPmveKs2NvSuvxHz7sijST6SGf
-         DJ4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHo7mTqc+Q2ACoR5aG2bJKUaFR+u764aysmMLBqqPTPUyZBFloVItx7Evyt4nhn6RT4HHhcHSbJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgf0QxBAhvo7EpZjqgp+tyJL/i5u+c5NZ4hJF4HHe5PD4z0Dr0
-	1QuxVt9ctq5oLyLIiWX0ZDcts401L6wKiq3NftMxj3HxmHI/KjEc3BuA
-X-Gm-Gg: AZFdTZfxbLhjDxGzHhiPh/7QWrRFC9q6XzD0k1iuvSaTRyRoV1wGuZIhd5RiBm1ftPF
-	FiGl6WrlEqq6jTAu6XFR7SPmXb5mxVnV06Z/xmfVQ3R8uvszMFgpDhnP9J5bg82GOhwNtudfShK
-	DsNwZnBJVeUbtuz6+12YOCHTCeQ1ItJmyK6pXBSxBK90WWj+DqSykj095QGTpVdBj01vBJATDRy
-	1j6/x/UeNmuU7PKQtj68TDg7XaTC9PKyEGNAbjQLJGeEIcAi4yKSTkce33zdJyxs3vY8ezqYmSP
-	Pf2Gcn8UR95vRgmh+UhTcZxloVD8MeLv2K70y/WOCmfmf6u/Pjcr/zdJnbhsMQdi7wAZ5+Hv6rk
-	VnTC7vSiV3JmvXi0stGNuizACIYqUhGkTK65MNw27ooTSPUkxAZPngm5NCu54Jy+lCVxWQ2Vsdp
-	T0pXPtDbCvT7EPtihUBNHHz/IKjeeeBJIOeA/tSPBp2hggYRfo0aVnW/VywsACMJOZpFSuCijWi
-	zNs89VP9aOeUZL3cmWrFTMm9GFiLFO7ULPqriGidel3Sc+nD7hwFIaTMky9kRITLsotaPBdUCzK
-	h2H6pnIeKFVRtp+M+k5RkMiiJKua6N+zdr4Lv36Lrhy8R6mkDpYVDzze0NKsZ5K1cNvivSb39RD
-	o6x5WBdBSbch3D+wHS+Ta7WmVJ7S1PfVo1L1jp117el/1n5ix5M54beQNdpVI3UV4c/pYccpAG2
-	mk
-X-Received: by 2002:a05:6122:3127:b0:5f1:ba8b:f4ec with SMTP id 71dfb90a1353d-5f1d89592e0mr256580e0c.5.1797662488928;
-        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm229083e0c.6.2026.12.18.22.41.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 22:41:26 -0800
-Message-Id: <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
-Subject: Re: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low
- protection requests
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Hui Zhu" <hui.zhu@linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "John Fastabend" <john.fastabend@gmail.com>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt"
- <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "JP
- Kobryn" <jp.kobryn@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>,
- "Shuah Khan" <shuah@kernel.org>, <davem@davemloft.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
- Fomichev" <sdf@fomichev.me>, "KP Singh" <kpsingh@kernel.org>, "Tao Chen"
- <chen.dylane@linux.dev>, "Mykyta Yatsenko" <yatsenko@meta.com>, "Leon
- Hwang" <leon.hwang@linux.dev>, "Anton Protopopov"
- <a.s.protopopov@gmail.com>, "Amery Hung" <ameryhung@gmail.com>, "Tobias
- Klauser" <tklauser@distanz.ch>, "Eyal Birger" <eyal.birger@gmail.com>,
- "Rong Tao" <rongtao@cestc.cn>, "Hao Luo" <haoluo@google.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>,
- "Nathan Chancellor" <nathan@kernel.org>, "Kees Cook" <kees@kernel.org>,
- "Tejun Heo" <tj@kernel.org>, "Jeff Xu" <jeffxu@chromium.org>,
- <mkoutny@suse.com>, "Jan Hendrik Farr" <kernel@jfarr.cc>, "Christian
- Brauner" <brauner@kernel.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Brian Gerst" <brgerst@gmail.com>, "Masahiro Yamada"
- <masahiroy@kernel.org>, "Willem de Bruijn" <willemb@google.com>, "Jason
- Xing" <kerneljasonxing@gmail.com>, "Paul Chaignon"
- <paul.chaignon@gmail.com>, "Lance Yang" <lance.yang@linux.dev>, "Jiayuan
- Chen" <jiayuan.chen@linux.dev>, "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry Song"
- <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>,
- <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>,
- <cgroups@vger.kernel.org>, <linux-mm@kvack.org>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Cc: "Hui Zhu" <zhuhui@kylinos.cn>
-In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
-References: <cover.1797488932.git.zhuhui@kylinos.cn>
-Content-Transfer-Encoding: 8bit
+	d=linux-foundation.org; s=korg; t=1797663562;
+	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JBpADtJnePk8YG6pCHf8EB6QwkjUgzY4G2aU5AC7owNQUx+M4VgB+swnQg2O+DaVh
+	 PUnfQ+xH6xgSHZs6FTgcKiVcqM1PlLJC2A84fcxK2TURC33n0bPDDgQze9uZhCjdLK
+	 M548I84RzHi2SD7sVlrdYZdK0PCHu6+nQ2P0r+xA=
+Date: Fri, 18 Dec 2026 22:59:21 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: daejun7.park@samsung.com
+Cc: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>,
+ David Hildenbrand <david@kernel.org>, Matthew Wilcox <willy@infradead.org>,
+ Zi Yan <ziy@nvidia.com>, Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner
+ <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
+ Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, Ryan
+ Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song
+ <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, Suren Baghdasaryan <surenb@google.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com,
+ Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v4] mm: fix /proc/kpagecgroup oops during large folio
+ allocation
+Message-Id: <20261218225921.a7c116a05875001ca395ddfd@linux-foundation.org>
+In-Reply-To: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
+References: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -132,38 +69,83 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 02:55 PM Hui Zhu <hui.zhu@linux.dev> wrote:
-> arm that claims something userspace cannot do.  The workload places a
-> victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
-> (112M of file cache rewritten continuously) and a one-shot 64M anon burst
-> C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
-> pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+On Fri, 18 Dec 2026 18:47:21 +0900 Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org> wrote:
 
-No. This workload doesn't need bpf or an agent. One write is enough:
+> From: Daejun Park <daejun7.park@samsung.com>
+> 
+> Reading /proc/kpagecgroup can oops when a large folio is allocated at
+> the same time. Reading the page_owner debugfs file can oops in the
+> same way. Both need root.
+> 
+> page_cgroup_ino() can see a free page as a folio and then load its
+> memcg_data after prep_compound_page() made it a first tail page. There
+> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> objcg pointer.
+> 
+> A PageTail() recheck after the load misses a page that becomes a tail
+> and stops being one in between. Instead, decode the loaded value in both
+> readers with memcg_data_lockless_objcg(). It returns NULL for every
+> value _nr_pages can take. On 64-bit big endian it also returns NULL for
+> an objcg at a power of two from 2 << 32 to MAX_FOLIO_NR_PAGES << 32.
+> For example, s390 maps memory at address 0 by default, so with more
+> than 8 GiB an objcg can sit there. Non-kmem folios charged to that
+> objcg then read as uncharged, and the hwpoison memcg filter skips them.
 
-  echo max > T/A/memory.low
+OK, a root-only thing.
 
-Then reclaim skips A as long as B has pages to reclaim:
+> Tested on x86_64 with KASAN (mm-new): six threads read
+> /proc/kpagecgroup at head + 1 of THPs that are faulted in and
+> unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
+> of 4. With a test-only udelay(200) before the load, base oopsed
+> after 0.23 s and this patch ran 300 s, rejecting _nr_pages at least
+> 120,480 times (0x200 in all 600 logged). Compile-tested on s390 and
+> i386, not run on big endian. The allocation race was run only
+> through /proc/kpagecgroup.
 
-  shrink_node_memcgs(T)
-    mem_cgroup_calculate_protection(T, A)   elow = max
-    mem_cgroup_below_low(T, A)              elow >= usage, skip A
+Which is super-hard to hit.
 
-The prog gets the same skip, but only after A loses pages.
-That wait can help only B and C. The cover shows no gain for them.
+>  include/linux/memcontrol.h | 45 +++++++++++++++++++++++++++++++++++++++++++++
+>  include/linux/mm_types.h   | 10 ++++++++++
+>  mm/huge_memory.c           |  3 ++-
+>  mm/memcontrol.c            |  4 +++-
+>  mm/page_owner.c            |  2 +-
+>  5 files changed, 61 insertions(+), 3 deletions(-)
 
-Tejun asked for a realistic case that user space can't handle:
-https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
-Pls don't respin without a workload where the prog beats a static
-memory.low.
+And the fix makes changes all over core code.
 
-> Patches 1-3 are Shakeel Butt's base [3], included so the series stands
-> alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+otoh, the conversion from open-coded reads into
+memcg_data_lockless_objcg() calls looks like an improvement even if
+the patch didn't fix a bug.
 
-Shakeel's newer RFC removes the call that high_policy() defers:
-https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/
-Then patch 2 has nothing to hook.
+you-know-what tells me that we can fix the oops with a couple of minor
+changes.  It comes down to whether maintainers think
+memcg_data_lockless_objcg() is desirable (I do!).
 
-pw-bot: cr
+(s/unit/ulong/ in the folio looks like a nope, but it doesn't actually
+grow the folio on 32-bit or 64)
+
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ struct folio
+-			unsigned int _nr_pages;
++			unsigned long _nr_pages;
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ folio_memcg_check()
+-	if (memcg_data & MEMCG_DATA_OBJEXTS)
++	/* A PFN walker can find the _nr_pages of a new large folio here */
++	if ((memcg_data & MEMCG_DATA_OBJEXTS) ||
++	    memcg_data <= MAX_FOLIO_NR_PAGES)
+ 		return NULL;
+--- a/mm/page_owner.c
++++ b/mm/page_owner.c
+@@ print_page_owner_memcg()
+-	if (!memcg_data || PageTail(page))
++	if (memcg_data <= MAX_FOLIO_NR_PAGES || PageTail(page))
+ 		goto out_unlock;
+
+
