@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797737587;
-	b=t84ns4H1VTDYAVOIKykVWGSvWZw/tXQ06OxqhcEfD4G8xHioS9ipdAfVyvONswxHkcRi
-	 ZxLWGsxQRv3BPc4+B6MdsTID5SS8AsJf6XrlUSvqrWFxc3w2bpBIdfFA64CMBJBa93VUP
-	 mEtNUVC66gtPt5VUsX+mpn5EqpzIXt+lQzX5oSjzjeWx8yIdue3vntCcqoAIIWxiTK/I2
-	 XDqECLfdAYVSZ6BsbGpX9n+3K+BrNsx75lj1gmrDNTlqxIe8eGk1OlBXPp7CiAfZ+PQ5p
-	 wt3a3lRHI2CJUIBy6+l8MzaWEQ91o/WgBcHF+5JRyUe/HPRI+ttRAD2rAjD8KdKaWFA==
+	t=1797767330;
+	b=wEelhMHyBR+xt6FuAW8xAjr5UZV+Z/Vgf21gg1vpoeQfmNxc0i4RZcQoz9W7pgws04k2
+	 WLOTviDWBqCM6Dv8bvTCwn60UK5sDVrF9fwfVqV/5+2dO5wjnB3bZdCCh59YUatMLr+mG
+	 zEXDljIAZczujmcTlhhGz/iPbRjKBWdawKBklEOuIpTjwULovPLbiIhOdm9AbSDWxTGjW
+	 mG3/8gfSPdvnIMmjub60C3Z4Tof6kT+VkoNqSbFK75cv5o1FzJTGoa1zLTFoqebuILLcX
+	 qY34dQt0tKQp9CKq0evzNPEC0cZ9IvFFegE0HZmsLhlYxipn5aHF3Tm3AjRN77NAtDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797737587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797767330;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aFTkjoAZ4Vz0v26oKncjxFnmIXiXqRj9XvOhnTXBcCc=;
-	b=bE1eDia1jI0K1AebbWpLe5JPiLZ8+duGpM9mjPmYILatkUVc7I9yyrB5M9Mp0XHRdyfE
-	 oYqGiUeQJcypXyi6esy1Ubcihptri+zE2d53HMARKFuug+UeVxs0mSv2IRocss8iZALBv
-	 9CXf0svp/8fuEOMNeYahfsxIB3a/xdnqMA3IryhH7zRj3lVyoR+lyZono1mu12tR9pwM8
-	 OrgfDtMw8p5m/r/j4YOSua1c/ONG/4SMX619QUEHYNtxM8W6LcyFRT1CUHuht9QF1Mn9O
-	 0tJ2XFSkypUOwbx47wrMqM2rzmztLjbAn3eCh44H0phdTQRhREkdYgKWR49IMcfCl1g==
+	bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
+	b=g9TQv5ZCCLWiYuv1soSiF5G46Jo3iW/unhN0iMi85sDmWINHWsThMuoQFvawr7mgV+E+
+	 Mx4TBgd+fezI3t0lE0uWbsNFW7zhskOenvlnH0ubu3ld3VN1MfcXEFWuhZ9qU8L7SHI/T
+	 uXN5SyEmytxWWfVjVgI1jfqczCZ7G0gOwygJ2gy/5bp7REeqB7xQtuzlJTnXMDJZd+Gfa
+	 XJ712TPe6abYmvSRpC519Ip09kRoYgzJoKxbMapYT5SFtWi89BY1PLo13JlOl40iohRcI
+	 U/cCN1Z6VY4eQQi05Zscl2XQYvpgDLipL3x9PcYLlGXYPoRCqEXu9OFMfsxOmXEJcnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNPM6LwE;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=CsU6dkgE;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ED0606A325
-	for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 03:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79ED0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADEE606A325
+	for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 11:48:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CADEE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNPM6LwE
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-3117f9b9e64so98710eec.0
-        for <cgroups@vger.kernel.org>; Sat, 19 Dec 2026 19:33:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=CsU6dkgE
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f557f9bbceso22077345ad.2
+        for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 03:48:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797737586; x=1798342386; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1797767329; x=1798372129; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aFTkjoAZ4Vz0v26oKncjxFnmIXiXqRj9XvOhnTXBcCc=;
-        b=yNPM6LwEN+U9RJvdSt1ZLVh/gegqAjC8l9VFI7tSO6dDTbODNhn4ANPzNXlQu+Dqii
-         EQ/YZhb0odvqKn/BU9bI+Ye29+rv2PCTixmjhaSd1u/wj9rU32UlOrt8n15G4UlrjEAh
-         Xfk54STUk27+oR2nGntQLfybwQrgsQ/gSOJ9eixzE+rdGmSw1ke+VlG2D72WnmnT+S9k
-         lzJv4zSJ0SZ821rEkKmW/KadULU/kLmgV+YaihaSQVGnYfXNmBNv2m7FBTtMEyqNJPXX
-         n9a3JJi04kZm5ejBoJ7AxQvwAifDxuo3+E36wNlBqe8/5F/aLhnl1vSkb5gFSc94DUjV
-         QE9A==
+        bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
+        b=CsU6dkgE8Dy/5h/EPNIhau3eOZGCAIaufCK2uq1ndlOP+5uW+enbtMzQexckhg+MnI
+         wDJWPLJnIoPQQkYwUgLW0iLyAbjYlFWRR52ofGhk06rLwurypkszsViQ+x0AlnGOWUvj
+         77bu9MHM10O/pHkbF3EN3Zt5Jw97+sxdIqGNVnTiJryQd6mKfFpe/cYgp3r5nq6L/VzH
+         Jleu3N1O2kOrHlKvP7R4EtQvUn0d/OPmYj/34tc9j+UfPKy+4igAEH4Ub4PEqU4YXINW
+         3IR4mzx7T8SL7zJeVJ9MPRU6SKrXMQOq3cE0t3HlVex0+kWSjQBnd0PYWGH8y5jWSfak
+         8sUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797737586; x=1798342386;
+        d=1e100.net; s=20260707; t=1797767329; x=1798372129;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aFTkjoAZ4Vz0v26oKncjxFnmIXiXqRj9XvOhnTXBcCc=;
-        b=I3dFDRe8GOCCgCKsQ/MA5ygMb/ZK6eCtF/6ivEnrdOM1bRNL9lOUry1iUYigH3jTdI
-         /r8iod7FLOMHeTaaCowbMNzVov+V1gprOnTNYaaW63Sj1vgx+0KXG6aEpav1VVZO1daR
-         eumDB8m4MCdwvfmHr4EDvIvrTrs1KQ2sloEzf9vj2mpTMEbyuwxjz8E07pDOGtkbPOSb
-         ip0Tn/2DF9rdNxkjb2cMiq76uUJSlWXuQAC0K++dW4QZmJHpcZ6rN/5WfUE0bDxtPnJr
-         ui3wDIdCea3N32w1SsH8INcgmzKKecG0BzuLlHDWl/J5mbi2zcphhlpXaZF+jkW9vk49
-         xNbw==
-X-Forwarded-Encrypted: i=1; AL+hErF2oeoSE33CQZ3acxeFOC/3Dn0EU5w0IyV6AoLQt8cP23DWm1BPZRIwpfV0qXAFEqekQSYnCf1q@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeuBEGefM4lzJiFsOTJOf7/Kwvfa1iKFi4e3hOAGWLwYhqvO2u
-	bIciEIDqatRMlGLwHQpagBgzMR5kjYTSbGDFgvS9iKY/UzGE06f7W7tp
-X-Gm-Gg: AZFdTZc0SLLrgL13l5RyqZa9nSOJOOHGVoLWBWCV7VqS5HsuiIsJiU5yKn879jKOg2P
-	2rSXcNRk+wgGsl1VpdJpPTIc8rYazNRvxWQ5KdU6TJArDCuBV1kss2NA/dgVyjityR4YLwZRoVR
-	/D5MqIOYHlfKhtfuKYykJ0Ap6aR+gq5mc8Ep17S/oJUs42vY9849gMzcLkGLZ0ccTqMvTP9xe/H
-	SsJpQ7C/ZJNvRKvSgQGgs6uPWOdZfPMaFC0pYhkA/H2A4Ga7tr7F8M/6U9xVzDcieWrEcDNSvUJ
-	ZJ9vsC/wcxg1D5YXYLkKr+DK5U1QY+I+JdwKUdVVG5kPBmLQokI5libMEAtdehFTzBjMLkU/3x9
-	UmfecxdF4ybXo6ezV7qpIyYOqXitoq8o4IhA4udOE9SACqABsAqKGjoOjckzorINf6xkDWpnDLQ
-	xWY0d2106aFb2rdC2ag+9P2mvIylwuRyJxPXB8tIZL25jocMU13XODFEpCcfNRYBiqlynFM0SIU
-	sf59kflJI5UVhsJxPejGHW+5DquaAq06G5fEmIEcrz4S0uxf6zu5TGDjN1zpFO9qHBhUWil3JzZ
-	Rk3+spqCp3T5xXwFQlALD6h74ktwrJ9RRRDmFrWH8k/H4Bu3sv1+mwzDF9xei5iOuW9zVleuw+6
-	mV2FHrH9GPib83Yi6TIpIC9hROib++mO+cQ==
-X-Received: by 2002:a05:701a:cbda:20b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1c14ecb3a41mr3564184c88.3.1797737586345;
-        Sat, 19 Dec 2026 19:33:06 -0800 (PST)
-Received: from mac (ec2-13-212-93-132.ap-southeast-1.compute.amazonaws.com. [13.212.93.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm11026171c88.9.2026.12.19.19.33.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 19:33:05 -0800 (PST)
-From: mahuixin <enjoyyourlife615@gmail.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dmitry Rokosov <ddrokosov@salutedevices.com>,
-	cgroups@vger.kernel.org,
+        bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
+        b=AlZoCbdKCvbj/nfqkw5mD9L0ud4oaG7yYSNq0g29hz6FJdm1BH9Qa2qAKOsYReNrrZ
+         QxB77TuZQdln09oh0dwE0l7NvTY5JWmO/rw78pU251HX595xMdUDx1dPE5dWTExYLTOU
+         IHHfj9M+Yb4EaxEpIQ/0Nh1a6l/5HMbQpe2Sb3Km04/QquoHR0sF+qu6z/YAaAKLUbC/
+         7+BGxePQlTlGacNx2i+j83a8rIcXgJ9bkEQrRgPvMCgzczEP8G1CQ7GSCIxFd1kq5we/
+         CVNUm/aQLChaF0eFMmLIrq+4KAjWAeFOVWWrYpD1I6dcAJkH66lAEprSJD0zbSfd0g6t
+         sXGA==
+X-Forwarded-Encrypted: i=1; AL+hErHk0wCmzzrgW8HnPSIqC2x1TwhaAMALSvq1qkh/oownsVAKJwhDKmOLXvSZlXe4w4mtZDlBxh49@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrGPlz9bak+Ul7BkzG+uydpeFqT8exu10g606MK+h+ZSvmc86s
+	yNB+NVVIwujUtLesCZrO2MgCUK9ClCMm7dlmm9KiEjqdgFih5fR+ZfkWee8TLVoMBwU=
+X-Gm-Gg: AZFdTZfNzxnJKfT+M/xAuWMF2RX8oPUDzNhxmATutHsIZHTkgvZ6m9WnpGZajBqYYEX
+	BwX1OatZjVrZgLEa7LHTq4gONcSW6ognI7IkuXNpqPZFo13ctvxzC8oBM7ti7BiaW74hqBFwYQn
+	OKSR9fbJLairJn3GSzA9ENagJ/8zy3zd0P53aVnvUbBkOmFEvYIpMun5cYyaVfgTdoupXAY42TN
+	dP0X6KnRM09Q/Qzf4plSM9zgkV8nDMo5y0Ha1FummN26buHHAQCHQyPG1Wsmob7aTLGaixRFMGb
+	9FZznj4XYcAfYFk9MJFm4fREMpxwy8Gb2daugCelwSA1hviJjmVrSHqEJ/1GUqS41xeGNTNuHSV
+	kETSupz/af9utCIQUZFTjtM99lnFeqyswcJu1eP8oeKPZPIU9s8pxI3cXSfU/uzvQHiClAsMqK1
+	IPFjqQKF1uexMjTYp318ByNLe+d0CQJd6+wvWcno5qw+iu2PfHaq8IDckIDjNx+vv947GwxWuLP
+	yXh35HCoPQUah4abFUw57XaLChCLPcb6PrzbobQzFjfu2sGbeKc9R8JzuIfwdtNiR2NnJcmRwgM
+	srnKv2XuKM2JZE3DZznBS/4/ATtjjOB+w5Rh1sEbGXoilkt+wqyaYXiFM+V7EYPTYxMyAw9HW/H
+	/
+X-Received: by 2002:a17:902:fc4f:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f590d50c16mr34509735ad.28.1797767328907;
+        Sun, 20 Dec 2026 03:48:48 -0800 (PST)
+Received: from localhost ([116.132.239.98])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72a544826sm2677455ad.29.2026.12.20.03.48.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 03:48:48 -0800 (PST)
+From: Julian Sun <sunjunchao@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Jens Axboe <axboe@kernel.dk>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
 	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	cgroups@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] samples/cgroup: report sock_throttled events in memcg_event_listener
-Date: Sun, 20 Dec 2026 11:32:51 +0800
-Message-ID: <20261220033251.37546-1-enjoyyourlife615@gmail.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH v2] backing-dev: convert cgwb_release_mutex to rw_semaphore
+Date: Sun, 20 Dec 2026 19:48:42 +0800
+Message-Id: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -105,89 +109,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel added sock_throttled to memory.events to count socket
-throttling under memcg memory pressure. The sample stops reading
-after oom_group_kill, so when only sock_throttled changes it gets
-a notification but reports no new events.
+Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
+bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
+concurrent cgwb_release_workfn() executions.
 
-Include sock_throttled in the initial output and report its deltas.
-Compare only the counters actually read so that an older kernel with
-no sock_throttled line neither exposes an uninitialized value nor
-prints a counter it does not support.
+Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
+CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
+writeback structures on the same bdi can execute concurrently across
+CPUs.  Using a mutex serializes all of them: if one worker stalls in
+wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
+cgwb_release_workfn() workers on that bdi block behind it, delaying
+memcg/blkcg teardown across the host.  We have observed this in
+production, with multiple cgwb_release_workfn() workers blocked in
+D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
 
-Tested on arm64 Linux with a live memory.events file and inotify
-replay of six- and seven-counter files, including isolated changes
-to sock_throttled and high and an extra unknown trailing counter.
-On an arm64 QEMU guest with zram swap and loopback TCP traffic, the
-listener reported the same final sock_throttled value as memory.events
-after lowering memory.max to 32 MiB.
+All operations performed by cgwb_release_workfn() under the lock act on
+per-wb state or are already synchronized internally (wb->work_lock is
+per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
+and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
+exclusive synchronization against in-flight cgwb_release_workfn()
+workers.
 
-AI assistance: OpenAI Codex identified the missing counter, prepared
-the change and changelog, and wrote and ran the tests.
+Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
+the read lock in cgwb_release_workfn() and the write lock in
+cgwb_bdi_unregister().
 
-Fixes: d929525c2e30 ("memcg: net: track network throttling due to memcg memory pressure")
-Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
+Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 ---
- samples/cgroup/memcg_event_listener.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Changes in v2:
+- Fix bogus From: header left over from a temporary git repo.
 
-diff --git a/samples/cgroup/memcg_event_listener.c b/samples/cgroup/memcg_event_listener.c
-index a74ad2d1f..5176ef8bb 100644
---- a/samples/cgroup/memcg_event_listener.c
-+++ b/samples/cgroup/memcg_event_listener.c
-@@ -37,6 +37,8 @@ struct memcg_counters {
- 	long oom;
- 	long oom_kill;
- 	long oom_group_kill;
-+	long sock_throttled;
-+	bool has_sock_throttled;
- };
+ include/linux/backing-dev-defs.h |  2 +-
+ mm/backing-dev.c                 | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
+index 4f1084937315..0fc4f15a3e14 100644
+--- a/include/linux/backing-dev-defs.h
++++ b/include/linux/backing-dev-defs.h
+@@ -197,7 +197,7 @@ struct backing_dev_info {
+ 	struct list_head wb_list; /* list of all wbs */
+ #ifdef CONFIG_CGROUP_WRITEBACK
+ 	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
+-	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
++	struct rw_semaphore cgwb_release_rwsem; /* protect shutdown of wb structs */
+ 	struct rw_semaphore wb_switch_rwsem; /* no cgwb switch while syncing */
+ #endif
+ 	wait_queue_head_t wb_waitq;
+diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+index fad1495d3b20..7e413483ff7c 100644
+--- a/mm/backing-dev.c
++++ b/mm/backing-dev.c
+@@ -614,7 +614,7 @@ static void cgwb_release_workfn(struct work_struct *work)
+ 						release_work);
+ 	struct backing_dev_info *bdi = wb->bdi;
  
- struct memcg_events {
-@@ -55,6 +57,8 @@ static void print_memcg_counters(const struct memcg_counters *counters)
- 	printf("\toom: %ld\n", counters->oom);
- 	printf("\toom_kill: %ld\n", counters->oom_kill);
- 	printf("\toom_group_kill: %ld\n", counters->oom_group_kill);
-+	if (counters->has_sock_throttled)
-+		printf("\tsock_throttled: %ld\n", counters->sock_throttled);
+-	mutex_lock(&wb->bdi->cgwb_release_mutex);
++	down_read(&wb->bdi->cgwb_release_rwsem);
+ 	wb_shutdown(wb);
+ 
+ 	css_put(wb->memcg_css);
+@@ -623,7 +623,7 @@ static void cgwb_release_workfn(struct work_struct *work)
+ 	blkcg_unpin_online(wb->blkcg_css);
+ 
+ 	css_put(wb->blkcg_css);
+-	mutex_unlock(&wb->bdi->cgwb_release_mutex);
++	up_read(&wb->bdi->cgwb_release_rwsem);
+ 
+ 	fprop_local_destroy_percpu(&wb->memcg_completions);
+ 
+@@ -836,7 +836,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
+ 	int ret;
+ 
+ 	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
+-	mutex_init(&bdi->cgwb_release_mutex);
++	init_rwsem(&bdi->cgwb_release_rwsem);
+ 	init_rwsem(&bdi->wb_switch_rwsem);
+ 
+ 	ret = wb_init(&bdi->wb, bdi, GFP_KERNEL);
+@@ -862,7 +862,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
+ 		cgwb_kill(*slot);
+ 	spin_unlock_irq(&cgwb_lock);
+ 
+-	mutex_lock(&bdi->cgwb_release_mutex);
++	down_write(&bdi->cgwb_release_rwsem);
+ 	spin_lock_irq(&cgwb_lock);
+ 	while (!list_empty(&bdi->wb_list)) {
+ 		wb = list_first_entry(&bdi->wb_list, struct bdi_writeback,
+@@ -872,7 +872,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
+ 		spin_lock_irq(&cgwb_lock);
+ 	}
+ 	spin_unlock_irq(&cgwb_lock);
+-	mutex_unlock(&bdi->cgwb_release_mutex);
++	up_write(&bdi->cgwb_release_rwsem);
  }
  
- static int get_memcg_counter(char *line, const char *name, long *counter)
-@@ -98,7 +102,7 @@ static int get_memcg_counter(char *line, const char *name, long *counter)
- static int read_memcg_events(struct memcg_events *events, bool show_diff)
- {
- 	FILE *fp = fopen(events->path, "re");
--	size_t i;
-+	size_t i, nr_read;
- 	int ret = 0;
- 	bool any_new_events = false;
- 	char *line = NULL;
-@@ -140,6 +144,11 @@ static int read_memcg_events(struct memcg_events *events, bool show_diff)
- 			.new = &new_counters.oom_group_kill,
- 			.old = &counters->oom_group_kill,
- 		},
-+		{
-+			.name = "sock_throttled",
-+			.new = &new_counters.sock_throttled,
-+			.old = &counters->sock_throttled,
-+		},
- 	};
- 
- 	if (!fp) {
-@@ -171,7 +180,10 @@ static int read_memcg_events(struct memcg_events *events, bool show_diff)
- 		}
- 	}
- 
--	for (i = 0; i < ARRAY_SIZE(map); ++i) {
-+	/* Older kernels may omit trailing counters. */
-+	nr_read = i;
-+	counters->has_sock_throttled = nr_read == ARRAY_SIZE(map);
-+	for (i = 0; i < nr_read; ++i) {
- 		long diff;
- 
- 		if (*map[i].new > *map[i].old) {
-
-base-commit: c7b0cdea4a9603ab15e096a16bb15e75fab692b1
+ /*
 -- 
-2.50.1 (Apple Git-155)
+2.39.5
 
