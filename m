@@ -1,76 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797732211;
-	b=LVeI0HsXuldoqRJ1QtwRPAcfnBCBvLr9IfqT5+MAhBa9hmknj8pujw5YGpe7q4aodnpg
-	 PxxbMPtUU+df+70onHRute4uMJ5ph0uM/dqKNw1eHrnoBc1XSUDuU5a0xxSlB/x1dIoWZ
-	 OH9YY1FA6rgdLN5VgjxNpP/t6+xtqVtiNvIGM+Rd0uoiA8LTqRJ3rF25w0ueqU1XhPm5N
-	 2vY/BADgfo9dXMTOXb6COvkDt87QpHO/yWu86MsFHHhBbtS9xeWCGzzvhpL0TPeMRKvVw
-	 pbcxyJxX5YqiZdrKZLSzQMvbRyjTo85KTYsV5LprNcQzYMJwhTLF0aaoNX7ctJ9GovA==
+	t=1797736276;
+	b=P4CMHy4J4rHeq+2SeLT7bZ80d2p0q2p9XTD2rPgDdlJchv+sKreNPPkHHauygQB3Fmbx
+	 THGfnpVhern86nu6bEl72eFd26wdDMdYT9QYLlqsCMXsqZ6lqhLExQGzCg1oXp2cFuyIV
+	 v8Mb7iU+XEy8B6opNbeAKqppTO2LmJK6mHLI0YwMju7MSuHBbis+/N9K4HxhRwo5jJRP+
+	 ejuAMdKwPbLO06wLz6BsB+YOOjkLs6iTcqvnSQhl+tK7Fqfho2/WlF3WwbfLIAuLI8wYU
+	 G46W5rYYSN8lS8OO53z4FeRQ/dFlvjCokp6JFfCbD/q9wSN41/F4zF2zunoDP3O3FdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797732211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797736276;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XkLI81A58+2iBhTjmrYJWZUwVXluiXJm47d2jPUoXd8=;
-	b=bVnPigpWgK7u9FsG8/SujKl2wtkIvSONmD/YGZLUwPkb4ogp6daktIVKywq7fduylzP0
-	 FJxZL9yDdxPQbdsPw2ogF/WcXjKExGE0cNt73Z8miDHhGtIrxFjJfxxB6D7DB3rBbYE91
-	 5vxTW71EY7T2LbfYmdgEx8Ofs1bYMzWAZqvvcHU9P+WjegQqOSe7P4tuOdXnMxOS5mknG
-	 Y/US6c3xrY+QHGHA7l+mD4C17FMyUy+W3ZuVpUlEpMaQnfr8bLBlS/FOriSQHp8UvpaIk
-	 Pgx2PXVfi8y1E+ina07bocW+zn40iNeHto3sJlsRZGU4JOLtUk1BaoPbMejA2dK7wBA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3XZM6R3DdVhLtUZBRO62h5LoTNVwSSFC5mXT3+nBKHc=;
+	b=1knzX+nEHq9nOCfNwWA8LdPQtvQB5Tw/dNHP4gcSmVzJznk11Zs2V3OpRP+g4ym60HA8
+	 XVByzqleWA8Nv/vcjeGdoBjBCXjgyaddVVczo47O98XIm0IrTddRhO8jwVPq/ogN3kqV7
+	 2RH53kNuNmrqfr/y5efEmMEbOp/T3tGTWZNORbbNhfLLj9ZI/0Rh3xFKiWgazK/wCr0lk
+	 fydghf1SM9gHeexFXm0QPgIAr5B9zY8M5B4gYAjb2Q2sQTwTxWXchFvWv8rQryrSjx1FG
+	 F65zxjBQEhDNptwA8Ww7KpKUUkZd3p4cbvh0C4v2G0/Cmp64M+hJtdaRt5U8z5H6WpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=D7r2oK88;
-	arc=none smtp.remote-ip=91.218.175.22
-Received: from mta0.migadu.com (out-22.mta0.migadu.com [91.218.175.22])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmYEUXrx;
+	arc=none smtp.remote-ip=91.218.175.156
+Received: from mta0.migadu.com (out-156.mta0.migadu.com [91.218.175.156])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D06606A334
-	for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 02:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D06606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09758606A325
+	for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 03:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09758606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=D7r2oK88
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmYEUXrx
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=756hYit+fcMvTXoQku32x/YI5Vv2Gb/RBbeZHt/QFMw=;
+DKIM-Signature: a=rsa-sha256; bh=hGONMcZEyyyS58RmjPk6+pQKqpBFCSIi2efgS9uMJK4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797732209; v=1; x=1798337009;
- b=D7r2oK886LQ8AB3S/bsPRM/nW3j20+Vb4xeUyqExoSm8v9iAP3Eu1W7BnIlLlb51svu0jUDD
- RlAc4tyLlMeIp6fYeCva7gof73e1Jv2N6L5fzqvUhOU4ip7K7h8BuzxauOTiU64rO6rfCTyNLZ3
- q6WLW4wmUNYD3FDlOYQIhPJ0=
+ t=1797736272; v=1; x=1798341072;
+ b=tmYEUXrxbJ6JkJg6vX/scdIKABSsYQq7qoqW0EEvOkW37FpsVSXJQRaH+jo+80S4s5WSrzn0
+ ri/YklcgUNdJT+W/IoPBqLRpaFfCyj9mol4D+NckIr993XhOUDXXIOS8pn4ZNLsLTk45WR3iSaz
+ dAvqLZuz3u4Ojuq7bJZGdgY4=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f1f38e01b07f9c63;
-	Sun, 20 Dec 2026 02:03:28 +0000
-X-Mizu-Trace-ID: f1f38e01b07f9c63
+Received: by smtp.migadu.com with ESMTPS id b95042713bb1672d;
+	Sun, 20 Dec 2026 03:11:12 +0000
+X-Mizu-Trace-ID: b95042713bb1672d
 X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Tejun Heo <tj@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Waiman Long <longman@redhat.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Zefan Li <lizefan@huawei.com>,
+	cgroups@vger.kernel.org (open list:CONTROL GROUP (CGROUP)),
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Chris Down <chris@chrisdown.name>
-Subject: [PATCH v5 8/8] cgroup/freezer: keep the freezer state in cgroup->freezer.flags
-Date: Sat, 19 Dec 2026 18:02:40 -0800
-Message-ID: <20261220020240.1706607-9-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261220020240.1706607-1-shakeel.butt@linux.dev>
-References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH v2 cgroup/for-7.5] cgroup/cpuset: Handle the mm of a thread group whose leader has exited
+Date: Sun, 20 Dec 2026 11:10:50 +0800
+Message-Id: <20261220031050.2078121-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -82,477 +75,257 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The freezer state was split between cgroup->freezer.freeze and e_freeze,
-and the CGRP_FREEZE and CGRP_FROZEN bits of cgroup->flags. All of it is
-protected by css_set_lock now, while the other bits of cgroup->flags
-follow other rules. Keep it in one cgroup->freezer.flags field, with the
-names of legacy_freezer.c:
+From: Ridong Chen <chenridong@xiaomi.com>
 
- - CGRP_FREEZING_SELF: cgroup.freeze of the cgroup is 1 (was freeze).
- - CGRP_FREEZING_PARENT: the parent is freezing.
- - CGRP_FROZEN: all own tasks and all descendants are frozen.
- - CGRP_FREEZING: either of the first two (was e_freeze and CGRP_FREEZE).
+The VMA mempolicies of a process are rebound and its pages are migrated
+only for the thread group leader, both on attach and on a cpuset.mems
+change. Once the leader calls pthread_exit(), it becomes a zombie with
+no mm, and the other threads are skipped as they are not the leader. So
+nothing handles the mm, and the pages stay on nodes that are no longer
+allowed.
 
-CGRP_FREEZING changes together with the freeze time, in the freeze_seq
-section. cgroup.freeze, cgroup.events and cgroup.stat.local read the flags
-without a lock, as before.
+This can be reproduced on a 2-node system with cgroup v2: a process
+touches an anonymous region and a region bound to node 0 in a cpuset
+with cpuset.mems 0, then its main thread calls pthread_exit(). After
+the process is moved to a cpuset with cpuset.mems 1, or cpuset.mems of
+its cpuset is changed to 1, all its pages stay on node 0 and the bound
+region is still bind:0. With the leader alive, they move to node 1.
 
-No functional change.
+Add task_handles_mm() to choose the thread that handles the mm: the
+leader if it is alive, or the first thread visited otherwise. The task
+that handled the mm last is recorded so that the other threads of its
+process skip it. Nothing changes when the leader is alive. mm->owner is
+not used as it only exists with CONFIG_MEMCG.
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+The leader is looked at under RCU as it may be released concurrently.
+The task is recorded only after get_task_mm() succeeds, and is pinned in
+cpuset_update_tasks_nodemask() so that its signal_struct can't be
+reused. If the threads of a process are not visited one after another,
+the mm is handled more than once, which is harmless as mpol_rebind_mm()
+is idempotent. A new thread from CLONE_INTO_CGROUP still doesn't handle
+the mm in cpuset_fork().
+
+Fixes: 3df9ca0a2b8b ("cpuset: migrate memory only for threadgroup leaders")
+Fixes: eda17a3a7084 ("cgroup/cpuset: Rebind/migrate mm only for threadgroup leader in cpuset_update_tasks_nodemask()")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 ---
- include/linux/cgroup-defs.h |  31 +++++-----
- kernel/cgroup/cgroup.c      |  52 +++++++++-------
- kernel/cgroup/freezer.c     | 114 ++++++++++++++++++++----------------
- 3 files changed, 112 insertions(+), 85 deletions(-)
+Changes in v2:
+- Rebase on cgroup/for-7.5.
+- Read the leader under RCU (Sashiko).
+- Don't walk the thread list, record the task that handled the mm
+  instead (Sashiko).
+- Rename task_is_mm_owner() to task_handles_mm().
+- Link to v1: https://lore.kernel.org/all/20261212130049.185644-1-ridong.chen@linux.dev/
 
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 5c2f9d22ef3d..42273cd219ca 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -71,12 +71,6 @@ enum {
- 	 * specified at mount time and thus is implemented here.
- 	 */
- 	CGRP_CPUSET_CLONE_CHILDREN,
--
--	/* Control group has to be frozen. */
--	CGRP_FREEZE,
--
--	/* Cgroup is frozen. */
--	CGRP_FROZEN,
- };
+ Documentation/admin-guide/cgroup-v2.rst | 12 ++---
+ kernel/cgroup/cpuset.c                  | 71 +++++++++++++++++++------
+ 2 files changed, 61 insertions(+), 22 deletions(-)
+
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 2f792ff294250..b65cd42c96294 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2633,12 +2633,12 @@ Cpuset Interface Files
+ 	a need to change "cpuset.mems" with active tasks, it shouldn't
+ 	be done frequently.
  
- /* cgroup_root->flags */
-@@ -460,18 +454,25 @@ struct cgroup_rstat_base_cpu {
- 	struct cgroup_base_stat last_subtree_bstat;
- };
+-	For a multithreaded process, the threadgroup leader is
+-	considered the owner of the group's memory. Memory policy
+-	rebinding and migration will only happen with respect to the
+-	threadgroup leader. To avoid unexpected results, non-leading
+-	threads shouldn't be put into another cgroup whose "cpuset.mems"
+-	doesn't fully overlap that of the threadgroup leader.
++	For a multithreaded process, memory policy rebinding and
++	migration will only happen with respect to the threadgroup
++	leader. If the threadgroup leader has exited, it may happen
++	with respect to any live thread. To avoid unexpected results,
++	the threads shouldn't be put into cgroups whose "cpuset.mems"
++	don't fully overlap each other.
  
-+/* cgroup->freezer.flags, protected by css_set_lock */
-+enum cgroup_freezer_flags {
-+	/* cgroup.freeze of this cgroup is 1 */
-+	CGRP_FREEZING_SELF	= (1 << 0),
-+	/* the parent is freezing */
-+	CGRP_FREEZING_PARENT	= (1 << 1),
-+	/* all own tasks and all descendants are frozen */
-+	CGRP_FROZEN		= (1 << 2),
+   cpuset.mems.effective
+ 	A read-only multiple values file which exists on all
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 60fb72efd8f3b..bd3688a5fbbab 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -2743,6 +2743,29 @@ static void cpuset_change_task_nodemask(struct task_struct *tsk,
+ 
+ static void *cpuset_being_rebound;
+ 
++/*
++ * Check if @task should handle the mm of its thread group: the leader if it
++ * is alive, or the first thread visited otherwise. @mm_done is the task whose
++ * mm was handled last.
++ */
++static bool task_handles_mm(struct task_struct *task,
++			    struct task_struct *mm_done)
++{
++	struct task_struct *leader;
 +
-+	/* the cgroup's tasks have to freeze */
-+	CGRP_FREEZING		= CGRP_FREEZING_SELF | CGRP_FREEZING_PARENT,
-+};
++	lockdep_assert_cpuset_lock_held();
 +
- struct cgroup_freezer_state {
- 	/*
--	 * freeze and e_freeze are protected by css_set_lock. cgroup_create()
--	 * sets e_freeze of a new cgroup in the css_set_lock section that links
--	 * it to its parent.
-+	 * See enum cgroup_freezer_flags. cgroup_create() sets them for a new
-+	 * cgroup in the css_set_lock section that links it to its parent.
- 	 */
--
--	/* Should the cgroup and its descendants be frozen. */
--	bool freeze;
--
--	/* Should the cgroup actually be frozen? */
--	bool e_freeze;
-+	unsigned int flags;
- 
- 	/* Fields below are protected by css_set_lock */
- 
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 1b7a1f1133e1..3474c57fe9da 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -4162,9 +4162,13 @@ static ssize_t cgroup_max_depth_write(struct kernfs_open_file *of,
- static int cgroup_events_show(struct seq_file *seq, void *v)
- {
- 	struct cgroup *cgrp = seq_css(seq)->cgroup;
-+	unsigned int flags;
-+
-+	/* a snapshot, the freezer flags change under css_set_lock */
-+	flags = data_race(cgrp->freezer.flags);
- 
- 	seq_printf(seq, "populated %d\n", cgroup_is_populated(cgrp));
--	seq_printf(seq, "frozen %d\n", test_bit(CGRP_FROZEN, &cgrp->flags));
-+	seq_printf(seq, "frozen %d\n", !!(flags & CGRP_FROZEN));
- 
- 	return 0;
- }
-@@ -4218,8 +4222,12 @@ static int cgroup_core_local_stat_show(struct seq_file *seq, void *v)
- 	do {
- 		sequence = read_seqcount_begin(&cgrp->freezer.freeze_seq);
- 		freeze_time = cgrp->freezer.frozen_nsec;
--		/* Add in current freezer interval if the cgroup is freezing. */
--		if (test_bit(CGRP_FREEZE, &cgrp->flags))
-+		/*
-+		 * Add in current freezer interval if the cgroup is freezing.
-+		 * CGRP_FREEZING changes inside freeze_seq, the other freezer
-+		 * flags don't.
-+		 */
-+		if (data_race(cgrp->freezer.flags) & CGRP_FREEZING)
- 			freeze_time += (ktime_get_ns() -
- 					cgrp->freezer.freeze_start_nsec);
- 	} while (read_seqcount_retry(&cgrp->freezer.freeze_seq, sequence));
-@@ -4520,8 +4528,12 @@ bool cgroup_psi_enabled(void)
- static int cgroup_freeze_show(struct seq_file *seq, void *v)
- {
- 	struct cgroup *cgrp = seq_css(seq)->cgroup;
-+	unsigned int flags;
-+
-+	/* a snapshot, the freezer flags change under css_set_lock */
-+	flags = data_race(cgrp->freezer.flags);
- 
--	seq_printf(seq, "%d\n", READ_ONCE(cgrp->freezer.freeze));
-+	seq_printf(seq, "%d\n", !!(flags & CGRP_FREEZING_SELF));
- 
- 	return 0;
- }
-@@ -6448,23 +6460,21 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
- 	spin_lock_irq(&css_set_lock);
- 
- 	/*
--	 * New cgroup inherits effective freeze counter, and if the parent has
--	 * to be frozen, the child has too. cgroup_freeze() doesn't hold
--	 * cgroup_mutex: inherit and become visible to its descendant walk in
--	 * the same css_set_lock section, so that the walk either sees the new
--	 * cgroup or the new cgroup sees the parent's new state.
-+	 * If the parent has to be frozen, the new cgroup has too.
-+	 * cgroup_freeze() doesn't hold cgroup_mutex: inherit and become
-+	 * visible to its descendant walk in the same css_set_lock section, so
-+	 * that the walk either sees the new cgroup or the new cgroup sees the
-+	 * parent's new state.
- 	 */
--	cgrp->freezer.e_freeze = parent->freezer.e_freeze;
--	if (cgrp->freezer.e_freeze) {
-+	if (parent->freezer.flags & CGRP_FREEZING) {
- 		/*
--		 * Set the CGRP_FREEZE flag, so when a process will be
-+		 * Set CGRP_FREEZING_PARENT, so when a process will be
- 		 * attached to the child cgroup, it will become frozen.
- 		 * At this point the new cgroup is unpopulated, so we can
- 		 * consider it frozen immediately.
- 		 */
--		set_bit(CGRP_FREEZE, &cgrp->flags);
-+		cgrp->freezer.flags = CGRP_FREEZING_PARENT | CGRP_FROZEN;
- 		cgrp->freezer.freeze_start_nsec = ktime_get_ns();
--		set_bit(CGRP_FROZEN, &cgrp->flags);
- 	}
- 
- 	for (i = 0; i < level; i++) {
-@@ -6476,7 +6486,7 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
- 		 * frozen descendant, but their state can't change because of
- 		 * this.
- 		 */
--		if (cgrp->freezer.e_freeze)
-+		if (cgrp->freezer.flags & CGRP_FROZEN)
- 			tcgrp->freezer.nr_frozen_descendants++;
- 	}
- 
-@@ -6785,7 +6795,7 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 		 * If the dying cgroup is frozen, decrease frozen descendants
- 		 * counters of ancestor cgroups.
- 		 */
--		if (test_bit(CGRP_FROZEN, &cgrp->flags))
-+		if (cgrp->freezer.flags & CGRP_FROZEN)
- 			tcgrp->freezer.nr_frozen_descendants--;
- 	}
- 
-@@ -7508,7 +7518,7 @@ void cgroup_post_fork(struct task_struct *child,
- 	__releases(&cgroup_threadgroup_rwsem) __releases(&cgroup_mutex)
- {
- 	bool kill_raced = false;
--	unsigned long cgrp_flags = 0;
-+	bool freezing = false;
- 	bool kill = false;
- 	struct cgroup_subsys *ss;
- 	struct css_set *cset;
-@@ -7524,11 +7534,11 @@ void cgroup_post_fork(struct task_struct *child,
- 		struct cgroup *parent_cgrp = task_dfl_cgroup(current);
- 
- 		if (kargs->cgrp) {
--			cgrp_flags = kargs->cgrp->flags;
-+			freezing = kargs->cgrp->freezer.flags & CGRP_FREEZING;
- 			/* a move from the parent's cgroup, see cgroup_kill() */
- 			cgroup_subtree_migrated(parent_cgrp, kargs->cgrp);
- 		} else {
--			cgrp_flags = cset->dfl_cgrp->flags;
-+			freezing = cset->dfl_cgrp->freezer.flags & CGRP_FREEZING;
- 		}
- 
- 		/*
-@@ -7549,7 +7559,7 @@ void cgroup_post_fork(struct task_struct *child,
- 	}
- 
- 	if (!(child->flags & PF_KTHREAD)) {
--		if (unlikely(test_bit(CGRP_FREEZE, &cgrp_flags))) {
-+		if (unlikely(freezing)) {
- 			/*
- 			 * If the cgroup has to be frozen, the new task has
- 			 * too. Let's set the JOBCTL_TRAP_FREEZE jobctl bit to
-@@ -7642,7 +7652,7 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
- 
- 	WARN_ON_ONCE(cgroup_task_frozen(tsk));
- 	if (unlikely(!(tsk->flags & PF_KTHREAD) &&
--		     test_bit(CGRP_FREEZE, &task_dfl_cgroup(tsk)->flags)))
-+		     (task_dfl_cgroup(tsk)->freezer.flags & CGRP_FREEZING)))
- 		cgroup_update_frozen(task_dfl_cgroup(tsk));
- 
- 	spin_unlock_irqrestore(&css_set_lock, flags);
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 18d16aa496aa..2addeff293c6 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -9,7 +9,7 @@
- #include <trace/events/cgroup.h>
- 
- /*
-- * Update CGRP_FROZEN of cgroup.flag
-+ * Update CGRP_FROZEN of cgroup->freezer.flags
-  * Return true if flags is updated; false if flags has no change
-  */
- static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
-@@ -17,10 +17,13 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
- 	lockdep_assert_held(&css_set_lock);
- 
- 	/* Already there? */
--	if (test_bit(CGRP_FROZEN, &cgrp->flags) == frozen)
-+	if (!!(cgrp->freezer.flags & CGRP_FROZEN) == frozen)
- 		return false;
- 
--	assign_bit(CGRP_FROZEN, &cgrp->flags, frozen);
-+	if (frozen)
-+		cgrp->freezer.flags |= CGRP_FROZEN;
-+	else
-+		cgrp->freezer.flags &= ~CGRP_FROZEN;
- 
- 	cgroup_file_notify(&cgrp->events_file);
- 	TRACE_CGROUP_PATH(notify_frozen, cgrp, frozen);
-@@ -28,7 +31,7 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
- }
- 
- /*
-- * A cgroup is frozen when it has to be frozen (CGRP_FREEZE bit set), all of
-+ * A cgroup is frozen when it has to be frozen (CGRP_FREEZING), all of
-  * its own tasks are frozen and/or stopped, and all of its descendants are
-  * frozen.  A non-leaf cgroup can have tasks of its own: threaded cgroups always
-  * can, and domain cgroups can while no domain controller is enabled in their
-@@ -36,7 +39,7 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
-  */
- static bool cgroup_frozen_state(struct cgroup *cgrp)
- {
--	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
-+	return (cgrp->freezer.flags & CGRP_FREEZING) &&
- 	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
- 	       cgrp->freezer.nr_frozen_tasks == cgrp->freezer.nr_tasks;
- }
-@@ -121,7 +124,7 @@ void cgroup_leave_frozen(bool always_leave)
- 
- 	spin_lock_irq(&css_set_lock);
- 	cgrp = task_dfl_cgroup(current);
--	if (always_leave || !test_bit(CGRP_FREEZE, &cgrp->flags)) {
-+	if (always_leave || !(cgrp->freezer.flags & CGRP_FREEZING)) {
- 		cgroup_dec_frozen_cnt(cgrp);
- 		cgroup_update_frozen(cgrp);
- 		WARN_ON_ONCE(!current->frozen);
-@@ -182,54 +185,60 @@ static void cgroup_freeze_task(struct task_struct *task, bool freeze)
- }
- 
- /*
-- * Set or clear CGRP_FREEZE on a cgroup whose effective freeze state changed.
-- * Read the clock here: a cgroup created during an unfreeze walk takes its
-- * freeze_start_nsec from the time it was created.
-+ * Set @flag, CGRP_FREEZING_SELF or CGRP_FREEZING_PARENT, of @cgrp to @set.
-+ * Return true if CGRP_FREEZING changed. Read the clock here: a cgroup created
-+ * during an unfreeze walk takes its freeze_start_nsec from the time it was
-+ * created.
-  */
--static void cgroup_set_freeze(struct cgroup *cgrp, bool freeze)
-+static bool cgroup_set_freezing(struct cgroup *cgrp, unsigned int flag,
-+				bool set)
- {
--	u64 now = ktime_get_ns();
-+	unsigned int old = cgrp->freezer.flags;
-+	unsigned int new = set ? old | flag : old & ~flag;
-+	bool freezing = new & CGRP_FREEZING;
-+	u64 now;
- 
- 	lockdep_assert_held(&css_set_lock);
- 
-+	if (freezing == !!(old & CGRP_FREEZING)) {
-+		cgrp->freezer.flags = new;
-+		return false;
++	/* @leader may be released concurrently */
++	scoped_guard(rcu) {
++		leader = READ_ONCE(task->group_leader);
++		if (!(READ_ONCE(leader->flags) & PF_EXITING) &&
++		    READ_ONCE(leader->mm))
++			return task == leader;
 +	}
 +
-+	now = ktime_get_ns();
- 	write_seqcount_begin(&cgrp->freezer.freeze_seq);
--	if (freeze) {
--		set_bit(CGRP_FREEZE, &cgrp->flags);
-+	cgrp->freezer.flags = new;
-+	if (freezing)
- 		cgrp->freezer.freeze_start_nsec = now;
--	} else {
--		clear_bit(CGRP_FREEZE, &cgrp->flags);
-+	else
- 		cgrp->freezer.frozen_nsec +=
- 			now - cgrp->freezer.freeze_start_nsec;
--	}
- 	write_seqcount_end(&cgrp->freezer.freeze_seq);
-+	return true;
- }
- 
- /*
-- * Update the state of @cgrp after a change of its freeze or of its parent's
-- * e_freeze. Return true if e_freeze changed.
-+ * Update the state of @cgrp after a change of its CGRP_FREEZING_SELF or of its
-+ * parent's CGRP_FREEZING, by setting @flag to @set. Return true if
-+ * CGRP_FREEZING changed.
-  */
--static bool cgroup_apply_freeze(struct cgroup *cgrp)
-+static bool cgroup_apply_freeze(struct cgroup *cgrp, unsigned int flag,
-+				bool set)
- {
--	bool e_freeze;
--
- 	lockdep_assert_held(&css_set_lock);
- 
--	e_freeze = cgrp->freezer.freeze ||
--		   cgroup_parent(cgrp)->freezer.e_freeze;
--	if (cgrp->freezer.e_freeze == e_freeze)
-+	if (!cgroup_set_freezing(cgrp, flag, set))
- 		return false;
- 
--	cgrp->freezer.e_freeze = e_freeze;
--	cgroup_set_freeze(cgrp, e_freeze);
--	if (e_freeze)
-+	if (cgrp->freezer.flags & CGRP_FREEZING)
- 		TRACE_CGROUP_PATH(freeze, cgrp);
- 	else
- 		TRACE_CGROUP_PATH(unfreeze, cgrp);
- 
- 	/*
--	 * Update the frozen state in the section that changes CGRP_FREEZE. A
-+	 * Update the frozen state in the section that changes CGRP_FREEZING. A
- 	 * fork or a migration that doesn't revisit the frozen state relies on a
--	 * cgroup without CGRP_FREEZE not being frozen. Tasks that freeze or
-+	 * cgroup that isn't freezing not being frozen. Tasks that freeze or
- 	 * thaw later update it again.
- 	 */
- 	cgroup_update_frozen(cgrp);
-@@ -237,7 +246,7 @@ static bool cgroup_apply_freeze(struct cgroup *cgrp)
- }
- 
- /*
-- * Freeze or unfreeze all tasks in the given cgroup after its CGRP_FREEZE
-+ * Freeze or unfreeze all tasks in the given cgroup after its CGRP_FREEZING
-  * changed.
-  */
- static void cgroup_do_freeze(struct cgroup *cgrp)
-@@ -271,7 +280,7 @@ static void cgroup_do_freeze(struct cgroup *cgrp)
- 			spin_unlock_irq(&css_set_lock);
- 			continue;
- 		}
--		freeze = test_bit(CGRP_FREEZE, &task_dfl_cgroup(task)->flags);
-+		freeze = task_dfl_cgroup(task)->freezer.flags & CGRP_FREEZING;
- 		cgroup_set_freeze_trap(task, freeze);
- 		spin_unlock(&css_set_lock);
- 
-@@ -300,11 +309,11 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
- 	/*
- 	 * It's not necessary to do changes if both of the src and dst cgroups
- 	 * are not freezing and task is not frozen, unless the task still has
--	 * the freeze trap set: an unfreeze clears CGRP_FREEZE before it gets
-+	 * the freeze trap set: an unfreeze clears CGRP_FREEZING before it gets
- 	 * to the tasks.
- 	 */
--	if (!test_bit(CGRP_FREEZE, &src->flags) &&
--	    !test_bit(CGRP_FREEZE, &dst->flags) &&
-+	if (!(src->freezer.flags & CGRP_FREEZING) &&
-+	    !(dst->freezer.flags & CGRP_FREEZING) &&
- 	    !task->frozen &&
- 	    /*
- 	     * The trap bit is set and cleared under css_set_lock, but other
-@@ -328,7 +337,7 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
- 	/*
- 	 * Force the task to the desired state.
- 	 */
--	cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &dst->flags));
-+	cgroup_freeze_task(task, dst->freezer.flags & CGRP_FREEZING);
- }
- 
- /*
-@@ -353,12 +362,11 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 	spin_lock_irq(&css_set_lock);
- 	if (cgroup_is_dead(cgrp))
- 		ret = -ENODEV;
--	if (ret || cgrp->freezer.freeze == freeze) {
-+	if (ret || !!(cgrp->freezer.flags & CGRP_FREEZING_SELF) == freeze) {
- 		spin_unlock_irq(&css_set_lock);
- 		return ret;
- 	}
--	WRITE_ONCE(cgrp->freezer.freeze, freeze);
--	applied = cgroup_apply_freeze(cgrp);
-+	applied = cgroup_apply_freeze(cgrp, CGRP_FREEZING_SELF, freeze);
- 	spin_unlock_irq(&css_set_lock);
- 
- 	/*
-@@ -366,8 +374,8 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 	 * cgroup, then of its tasks. A task that moves to a cgroup that the
- 	 * walk hasn't reached gets that cgroup's old state and keeps it until
- 	 * the walk gets there. That is a migration racing the freeze, and
--	 * either order is fine. New cgroups inherit e_freeze from their parent
--	 * under css_set_lock and become visible to this walk in the same
-+	 * either order is fine. New cgroups inherit CGRP_FREEZING from their
-+	 * parent under css_set_lock and become visible to this walk in the same
- 	 * critical section, see cgroup_create(). Removed cgroups are skipped.
- 	 * A cgroup removed during the walk only has exiting tasks, and
- 	 * cgroup_update_frozen() leaves it alone.
-@@ -396,18 +404,24 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 
- 		/* @cgrp changed above, in the section that tested it */
- 		spin_lock_irq(&css_set_lock);
--		if (cgroup_is_dead(dsct))
-+		if (cgroup_is_dead(dsct)) {
- 			changed = false;
--		else if (dsct == cgrp)
-+		} else if (dsct == cgrp) {
- 			changed = applied;
--		else
--			changed = cgroup_apply_freeze(dsct);
-+		} else {
-+			bool parent_freezing;
++	return !mm_done || !same_thread_group(task, mm_done);
++}
 +
-+			parent_freezing = cgroup_parent(dsct)->freezer.flags &
-+					  CGRP_FREEZING;
-+			changed = cgroup_apply_freeze(dsct, CGRP_FREEZING_PARENT,
-+						      parent_freezing);
-+		}
- 		spin_unlock_irq(&css_set_lock);
+ /**
+  * cpuset_update_tasks_nodemask - Update the nodemasks of tasks in the cpuset.
+  * @cs: the cpuset in which each task's mems_allowed mask needs to be changed
+@@ -2762,6 +2785,7 @@ static void *cpuset_being_rebound;
+ void cpuset_update_tasks_nodemask(struct cpuset *cs)
+ {
+ 	static nodemask_t newmems;	/* protected by cpuset_mutex */
++	struct task_struct *mm_done = NULL;
+ 	struct css_task_iter it;
+ 	struct task_struct *task;
+ 
+@@ -2785,14 +2809,19 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
+ 
+ 		cpuset_change_task_nodemask(task, &newmems);
+ 
+-		/* Rebind and migrate mm only for thread group leader */
+-		if (!thread_group_leader(task))
++		/* Rebind and migrate mm only for the task that handles it */
++		if (!task_handles_mm(task, mm_done))
+ 			continue;
+ 
+ 		mm = get_task_mm(task);
+ 		if (!mm)
+ 			continue;
+ 
++		/* Pin @mm_done so that its signal_struct can't be reused */
++		if (mm_done)
++			put_task_struct(mm_done);
++		mm_done = get_task_struct(task);
++
+ 		migrate = is_memory_migrate(cs);
  
  		/*
--		 * e_freeze is affected by parent's e_freeze and dst's freeze.
--		 * If old e_freeze eq new e_freeze, no change, its children
--		 * will not be affected. So do nothing and skip the subtree
-+		 * CGRP_FREEZING is affected by cgroup.freeze of @dsct and by its
-+		 * parent's CGRP_FREEZING. If it doesn't change, the children
-+		 * are not affected either, so skip the subtree.
- 		 */
- 		if (!changed) {
- 			css = css_rightmost_descendant(css);
-@@ -436,8 +450,10 @@ int cgroup_freeze(struct cgroup *cgrp, bool freeze)
- 	 * nothing to wait for.
+@@ -2807,6 +2836,8 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
+ 			mmput(mm);
+ 	}
+ 	css_task_iter_end(&it);
++	if (mm_done)
++		put_task_struct(mm_done);
+ 
+ 	/*
+ 	 * All the tasks' nodemasks have been updated, update
+@@ -3188,6 +3219,7 @@ static void clear_attach_data(struct llist_head *head, bool cancel)
+ /* Called by cgroups to determine if a cpuset is usable; cpuset_mutex held */
+ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ {
++	struct task_struct *mm_done = NULL;
+ 	struct cgroup_subsys_state *css;
+ 	struct cpuset *cs, *oldcs;
+ 	struct task_struct *task;
+@@ -3210,13 +3242,13 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 	 * 2) Disabling v2 cpuset controller will move all the tasks in child
+ 	 *    cpusets to the parent cpuset.
+ 	 *
+-	 * In the former case, it is the mm setting of the group leader that
+-	 * really matters. So attach_ctx.old_cs should track the oldcs of the
+-	 * group leader. It falls back to the oldcs of the first task if there
+-	 * is no group leader in the taskset. In the latter case, effective_mems
+-	 * of child cpusets must always be a subset of the parent. So no real
+-	 * page migration will be necessary no matter which child cpuset is
+-	 * selected as attach_ctx.old_cs.
++	 * In the former case, it is the mm setting of the task that handles
++	 * the mm that really matters. So attach_ctx.old_cs should track the
++	 * oldcs of that task. It falls back to the oldcs of the first task if
++	 * there is no such task in the taskset. In the latter case,
++	 * effective_mems of child cpusets must always be a subset of the
++	 * parent. So no real page migration will be necessary no matter which
++	 * child cpuset is selected as attach_ctx.old_cs.
+ 	 *
+ 	 * For a v2 threaded subtree where cpuset isn't enabled in some of the
+ 	 * cgroups, it is possible that oldcs == cs for some of the tasks.
+@@ -3248,9 +3280,11 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 		if (ret)
+ 			goto out_unlock;
+ 
+-		/* Update attach_ctx.old_cs to the latest group leader */
+-		if (task == task->group_leader)
++		/* Track the oldcs of the task that handles the mm */
++		if (task_handles_mm(task, mm_done) && READ_ONCE(task->mm)) {
+ 			attach_ctx.old_cs = task_cs(task);
++			mm_done = task;
++		}
+ 
+ 		if (setsched_check) {
+ 			ret = security_task_setscheduler(task);
+@@ -3310,7 +3344,8 @@ static void cpuset_cancel_attach(struct cgroup_taskset *tset)
+ 	mutex_unlock(&cpuset_mutex);
+ }
+ 
+-static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
++static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task,
++			       struct task_struct **mm_done)
+ {
+ 	struct mm_struct *mm;
+ 
+@@ -3333,17 +3368,18 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
+ 	cpuset_change_task_nodemask(task, &attach_ctx.nodemask_to);
+ 	cpuset1_update_task_spread_flags(cs, task);
+ 
+-	if ((task != task->group_leader) || !attach_ctx.mems_updated)
++	if (!attach_ctx.mems_updated || !task_handles_mm(task, *mm_done))
+ 		return;
+ 
+ 	/*
+-	 * Change mm for threadgroup leader. This is expensive and may
++	 * Change mm for the task that handles it. This is expensive and may
+ 	 * sleep and should be moved outside migration path proper.
  	 */
- 	if (!applied) {
--		TRACE_CGROUP_PATH(notify_frozen, cgrp,
--				  test_bit(CGRP_FROZEN, &cgrp->flags));
-+		/* a snapshot, CGRP_FROZEN changes under css_set_lock */
-+		bool frozen = data_race(cgrp->freezer.flags) & CGRP_FROZEN;
-+
-+		TRACE_CGROUP_PATH(notify_frozen, cgrp, frozen);
- 		cgroup_file_notify(&cgrp->events_file);
+ 	mm = get_task_mm(task);
+ 	if (mm) {
+ 		struct cpuset *oldcs = attach_ctx.old_cs;
+ 
++		*mm_done = task;
+ 		mpol_rebind_mm(mm, &cs->effective_mems);
+ 
+ 		/*
+@@ -3366,6 +3402,7 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
+ 
+ static void cpuset_attach(struct cgroup_taskset *tset)
+ {
++	struct task_struct *mm_done = NULL;
+ 	struct task_struct *task;
+ 	struct cgroup_subsys_state *css;
+ 	struct cpuset *cs;
+@@ -3400,7 +3437,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
  	}
  
+ 	cgroup_taskset_for_each(task, css, tset)
+-		cpuset_attach_task(cs, task);
++		cpuset_attach_task(cs, task, &mm_done);
+ 
+ 	if (attach_ctx.task_work_queued)
+ 		schedule_flush_migrate_mm();
+@@ -3827,6 +3864,8 @@ static void cpuset_cancel_fork(struct task_struct *task, struct css_set *cset)
+  */
+ static void cpuset_fork(struct task_struct *task)
+ {
++	/* Only a new process handles its mm, not a new thread */
++	struct task_struct *mm_done = task;
+ 	struct cpuset *cs, *oldcs;
+ 
+ 	rcu_read_lock();
+@@ -3865,7 +3904,7 @@ static void cpuset_fork(struct task_struct *task)
+ 	attach_ctx.cpus_updated = attach_ctx.mems_updated = true;
+ 	attach_ctx.task_work_queued = false;
+ 	attach_ctx.old_cs = oldcs;
+-	cpuset_attach_task(cs, task);
++	cpuset_attach_task(cs, task, &mm_done);
+ 	if (attach_ctx.task_work_queued)
+ 		schedule_flush_migrate_mm();
+ 
 -- 
-2.53.1-Meta
+2.34.1
 
