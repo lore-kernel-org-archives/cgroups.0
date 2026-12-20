@@ -1,103 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797767330;
-	b=wEelhMHyBR+xt6FuAW8xAjr5UZV+Z/Vgf21gg1vpoeQfmNxc0i4RZcQoz9W7pgws04k2
-	 WLOTviDWBqCM6Dv8bvTCwn60UK5sDVrF9fwfVqV/5+2dO5wjnB3bZdCCh59YUatMLr+mG
-	 zEXDljIAZczujmcTlhhGz/iPbRjKBWdawKBklEOuIpTjwULovPLbiIhOdm9AbSDWxTGjW
-	 mG3/8gfSPdvnIMmjub60C3Z4Tof6kT+VkoNqSbFK75cv5o1FzJTGoa1zLTFoqebuILLcX
-	 qY34dQt0tKQp9CKq0evzNPEC0cZ9IvFFegE0HZmsLhlYxipn5aHF3Tm3AjRN77NAtDQ==
+	t=1797783142;
+	b=dB741W+4fHtdHehx3jBGXK72NN8P1T9uFIF4480aSNNrZbsi9u2qAjMLjk0QCoDAe6e6
+	 q6mIj2c1lRZOOYNBqepr30wzBYh/eo2jPHHfiaKyfQh+WgzHvFywzSSchQPbvV5UVF4N/
+	 y2KI05gjC+eoK+BBpJ10hYP4kQTTOiXISjo54A0brjOnDmh7kVSJi3vAdCaz3AW3Sgypt
+	 zpWwp9o0yrSgtjiT5UNMOhoIgNxFqDCRlylTQtU1f/J9adY4ikUeR+1Q+mmpx4iHYbOGH
+	 howm6VJP3VTC52xMO7RJzyk6BltwiRlwHozRJG1aJeZeI6kwxW9iVf9ifoE4UO7919g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797767330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
-	b=g9TQv5ZCCLWiYuv1soSiF5G46Jo3iW/unhN0iMi85sDmWINHWsThMuoQFvawr7mgV+E+
-	 Mx4TBgd+fezI3t0lE0uWbsNFW7zhskOenvlnH0ubu3ld3VN1MfcXEFWuhZ9qU8L7SHI/T
-	 uXN5SyEmytxWWfVjVgI1jfqczCZ7G0gOwygJ2gy/5bp7REeqB7xQtuzlJTnXMDJZd+Gfa
-	 XJ712TPe6abYmvSRpC519Ip09kRoYgzJoKxbMapYT5SFtWi89BY1PLo13JlOl40iohRcI
-	 U/cCN1Z6VY4eQQi05Zscl2XQYvpgDLipL3x9PcYLlGXYPoRCqEXu9OFMfsxOmXEJcnQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=BuOlwMdpMXZOR2liWBR/GJG9EhAkAg48Qonaac9xjDs=;
+	b=0a20jCrlk7plCdtUZYCcDAT/M/UJcxsxH85RtPiczOXGr76jQbY21n8RAbAw4MP3Tozq
+	 O/a+QLwsqkRJcmXHVxM6SBXF6BDQWuGNb9dE369Eo/K5rFHuIFgv25lXu+tr6xMWgaSXU
+	 n8xBtMpInLLaixdE2dmvPw3uwgc2SZuHoyDGcoZYhNGgb/GhAcTTvLFW+e3a+hl3ruVyF
+	 d5HhAxo7gnNw+qF9UFWeAX5KPggZCMcrMpaeB28bIf+SkmiEeKI1syDZRcorszfWCXTLy
+	 mgtkKCG8KE5sectYQ/zjWV2x+l2wEZPTIPn34GkLi6YoyWz6lvyEEZ/dEuX6wQ5aYlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=CsU6dkgE;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=YDKaHJoQ;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADEE606A325
-	for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 11:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CADEE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBAE606A325
+	for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 16:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBAE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=CsU6dkgE
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f557f9bbceso22077345ad.2
-        for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 03:48:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=YDKaHJoQ
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efa69d4cc1so321370f8f.0
+        for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 08:12:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797767329; x=1798372129; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
-        b=CsU6dkgE8Dy/5h/EPNIhau3eOZGCAIaufCK2uq1ndlOP+5uW+enbtMzQexckhg+MnI
-         wDJWPLJnIoPQQkYwUgLW0iLyAbjYlFWRR52ofGhk06rLwurypkszsViQ+x0AlnGOWUvj
-         77bu9MHM10O/pHkbF3EN3Zt5Jw97+sxdIqGNVnTiJryQd6mKfFpe/cYgp3r5nq6L/VzH
-         Jleu3N1O2kOrHlKvP7R4EtQvUn0d/OPmYj/34tc9j+UfPKy+4igAEH4Ub4PEqU4YXINW
-         3IR4mzx7T8SL7zJeVJ9MPRU6SKrXMQOq3cE0t3HlVex0+kWSjQBnd0PYWGH8y5jWSfak
-         8sUw==
+        d=chrisdown.name; s=google; t=1797783141; x=1798387941; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BuOlwMdpMXZOR2liWBR/GJG9EhAkAg48Qonaac9xjDs=;
+        b=YDKaHJoQbOYPjRvb8nXajcPOJxvcIrJ3fdoxxVcZqbqFy/f22TUmYyqRCC1jlB47Dc
+         rWPlXcXk2LTZ7Krl7iX+FMVqxbbfv9Y8ZCFzjVjYI9ETvlUaZaOlbiK1F0jmQOHLWpQ9
+         i2hlVk9lwctq9pMfjK56H7Q0c1693aS3cJvJE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797767329; x=1798372129;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZTXYyEIXMaNkraeiX/FOG4Q+VpnusvdMC1opNbFy5yE=;
-        b=AlZoCbdKCvbj/nfqkw5mD9L0ud4oaG7yYSNq0g29hz6FJdm1BH9Qa2qAKOsYReNrrZ
-         QxB77TuZQdln09oh0dwE0l7NvTY5JWmO/rw78pU251HX595xMdUDx1dPE5dWTExYLTOU
-         IHHfj9M+Yb4EaxEpIQ/0Nh1a6l/5HMbQpe2Sb3Km04/QquoHR0sF+qu6z/YAaAKLUbC/
-         7+BGxePQlTlGacNx2i+j83a8rIcXgJ9bkEQrRgPvMCgzczEP8G1CQ7GSCIxFd1kq5we/
-         CVNUm/aQLChaF0eFMmLIrq+4KAjWAeFOVWWrYpD1I6dcAJkH66lAEprSJD0zbSfd0g6t
-         sXGA==
-X-Forwarded-Encrypted: i=1; AL+hErHk0wCmzzrgW8HnPSIqC2x1TwhaAMALSvq1qkh/oownsVAKJwhDKmOLXvSZlXe4w4mtZDlBxh49@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrGPlz9bak+Ul7BkzG+uydpeFqT8exu10g606MK+h+ZSvmc86s
-	yNB+NVVIwujUtLesCZrO2MgCUK9ClCMm7dlmm9KiEjqdgFih5fR+ZfkWee8TLVoMBwU=
-X-Gm-Gg: AZFdTZfNzxnJKfT+M/xAuWMF2RX8oPUDzNhxmATutHsIZHTkgvZ6m9WnpGZajBqYYEX
-	BwX1OatZjVrZgLEa7LHTq4gONcSW6ognI7IkuXNpqPZFo13ctvxzC8oBM7ti7BiaW74hqBFwYQn
-	OKSR9fbJLairJn3GSzA9ENagJ/8zy3zd0P53aVnvUbBkOmFEvYIpMun5cYyaVfgTdoupXAY42TN
-	dP0X6KnRM09Q/Qzf4plSM9zgkV8nDMo5y0Ha1FummN26buHHAQCHQyPG1Wsmob7aTLGaixRFMGb
-	9FZznj4XYcAfYFk9MJFm4fREMpxwy8Gb2daugCelwSA1hviJjmVrSHqEJ/1GUqS41xeGNTNuHSV
-	kETSupz/af9utCIQUZFTjtM99lnFeqyswcJu1eP8oeKPZPIU9s8pxI3cXSfU/uzvQHiClAsMqK1
-	IPFjqQKF1uexMjTYp318ByNLe+d0CQJd6+wvWcno5qw+iu2PfHaq8IDckIDjNx+vv947GwxWuLP
-	yXh35HCoPQUah4abFUw57XaLChCLPcb6PrzbobQzFjfu2sGbeKc9R8JzuIfwdtNiR2NnJcmRwgM
-	srnKv2XuKM2JZE3DZznBS/4/ATtjjOB+w5Rh1sEbGXoilkt+wqyaYXiFM+V7EYPTYxMyAw9HW/H
-	/
-X-Received: by 2002:a17:902:fc4f:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f590d50c16mr34509735ad.28.1797767328907;
-        Sun, 20 Dec 2026 03:48:48 -0800 (PST)
-Received: from localhost ([116.132.239.98])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72a544826sm2677455ad.29.2026.12.20.03.48.47
+        d=1e100.net; s=20260707; t=1797783141; x=1798387941;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BuOlwMdpMXZOR2liWBR/GJG9EhAkAg48Qonaac9xjDs=;
+        b=JtH4r3ZKv79Nsils7t4EWm8yXVqL7ws3QZvgSBQwdZmfGqALo98DoH9uflTPM/OQTI
+         g3Zu+eyz+QDUnrwCGsRpfInzMVJiAs/uVbA9TDZIoH3hSNnhQcvBf54/8tKGIntgtYT5
+         oGibFn2TE/k1gnKTeOumSe8c5IdzC2cA4Ldj/N17RJLq7r2MfwfqOr4Fi7NBL2pA6jLe
+         fwcKx56kHW+QJjFW1I39VoZYTGzMRUwVWFRcK9tbPwhVznTA3m1mYrYa4dbztyrrIkwK
+         B5TiPT4lyrZIIYlajxg1DhMOu9E3YmUNax3/IxHrmIVrkE1DDGuqwKfoL5phNGx+s+pi
+         svOg==
+X-Forwarded-Encrypted: i=1; AL+hErFITSwm3pEFu8dsPkBA64mq6sZ6kbmTWcNEsisF5SrfZNoZT1IOFQ0Gx1RRdMSTOwja38S/di/o@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXMLt3OtF9GLXlWt/JAsVBUtlsyZakmMNcODy95jZCo44DCYrK
+	bVTuVSuwhA34TLh5ZKyV9qdUjsVfOs5ekwHgzp2XG31YVPfiSVh0i3nvnM+vfdY7ERU=
+X-Gm-Gg: AZFdTZd/q1S8k2iHksAQcQoiRQ0YmLYUVWBnRlzyAPaOUbGbOxGY934a8mIlfmlKwDa
+	3Gocuwe/M9jNmoV+S3IuQHLf4HoXyNtgGHucG5bUWLzJTmQ58fmQWPpLZpyii3cwjLkaw0mWqss
+	wxsbOAZ9DA7QcGKH9T0fo2/IH05pJN8G7vS7q32NxJMacqsy5jCEH6mC0I0x0aWt3i2THxoG2q9
+	vlCe34OzoDEbxaJF//3BfZsSxoSsRRv3LgtKJZrAEgGr5FoH1DLBquSvIqB82OXfSvb5jE2liYD
+	wOwOYlbDkTQn5dTM70jWXxRnR8YWsDVU3fKTCWcFzu9JP0JOxGzndcPSpH6237E4SLx3DGoFH/t
+	W81ikwPqUFFGYpQc9p8+YMpvc9YlRr3Whd6kulc1kWG5OAJhPVDxPPYLiA460lNcZzrI/MpZtjj
+	orStGDRZm1E4JCyss7WhmI7cnD140JhpiyHypfkJPaTy7tPuyjXQe0c2K2ZQeG+JCjwkDbDvQij
+	tqrzvbg2NyYDYUl0WMRCkz4FM8RR1CUj8kFfGFSIY1a9sdpveB+UnFz9Sa+yAyxnR6dTx8b7U9f
+	E/xoPoR/8gxhpBsyWNdrhpkfXZmvqzM4Jr6Jds56X/XMueur7EqTZxQEBfrAuHcZxGHhBC0Bwzl
+	rAP1ttmjlEFE6AfST5jSYBdzwaLmFetvNmrPPB935tzFA25MwnFBavrX1uJriD0u7gaot9G9eTH
+	lGm/ord7epFKepHAYiabG5WayxGraHcspZYWcJmsquvYf1X511hX/WlpnGBCFcqO6gRPc+AefIR
+	Yb5JrX/YFDcMABlgxa1BIYqdVOvRIz64sqoPHzA3XPnTFGasHA0/0sN9o9uIX5A
+X-Received: by 2002:a05:6000:420f:b0:4d0:3569:6982 with SMTP id ffacd0b85a97d-4ee53180e98mr12135219f8f.21.1797783140722;
+        Sun, 20 Dec 2026 08:12:20 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efcbdb135asm2518623f8f.7.2026.12.20.08.12.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 03:48:48 -0800 (PST)
-From: Julian Sun <sunjunchao@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Jens Axboe <axboe@kernel.dk>,
+        Sun, 20 Dec 2026 08:12:20 -0800 (PST)
+Date: Sun, 20 Dec 2026 08:12:18 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Harry Yoo <harry@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
 	Shakeel Butt <shakeel.butt@linux.dev>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] backing-dev: convert cgwb_release_mutex to rw_semaphore
-Date: Sun, 20 Dec 2026 19:48:42 +0800
-Message-Id: <20261220114842.3175722-1-sunjunchao@bytedance.com>
-X-Mailer: git-send-email 2.39.5
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org,
+	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org
+Subject: Re: memcg: kmem pages freed with put_page() don't use the per-cpu
+ stock?
+Message-ID: <ayf-YkpDE6ri1vdV@chrisdown.name>
+References: <20261219-unstimmigkeiten-kuhhandel-revitalisieren-9c98f7e12a92@brauner>
+ <ayaC06NldhdRF9uh@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -107,104 +105,55 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayaC06NldhdRF9uh@kernel.org>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
-bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
-concurrent cgwb_release_workfn() executions.
+Hi Christian, Harry,
 
-Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
-CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
-writeback structures on the same bdi can execute concurrently across
-CPUs.  Using a mutex serializes all of them: if one worker stalls in
-wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
-cgwb_release_workfn() workers on that bdi block behind it, delaying
-memcg/blkcg teardown across the host.  We have observed this in
-production, with multiple cgwb_release_workfn() workers blocked in
-D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+Harry Yoo writes:
+>[+Cc Chris]
+>
+>I believe Chris Down is working on to improve this :-)
 
-All operations performed by cgwb_release_workfn() under the lock act on
-per-wb state or are already synchronized internally (wb->work_lock is
-per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
-and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
-exclusive synchronization against in-flight cgwb_release_workfn()
-workers.
+Thanks for the Cc, Harry.
 
-Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
-the read lock in cgwb_release_workfn() and the write lock in
-cgwb_bdi_unregister().
+So for some context patch 2 in the patchset I posted makes uncharge_folio()
+hand kmem folios to __memcg_kmem_uncharge_page(). Or that is, pipe pages go
+through the stock like other kmem pages. Patches 3 and 4 then let the objcg
+stock keep whole pages and then the next allocation on that CPU can reuse a
+freed page's charge.
 
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
----
-Changes in v2:
-- Fix bogus From: header left over from a temporary git repo.
+>> - Any reason why uncharging a single kmem page in
+>>   __mem_cgroup_uncharge() goes directly to the page counters and not
+>>   through the stock like obj_cgroup_uncharge_pages() does?
 
- include/linux/backing-dev-defs.h |  2 +-
- mm/backing-dev.c                 | 10 +++++-----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Not a good one as far as I can tell :-)
 
-diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
-index 4f1084937315..0fc4f15a3e14 100644
---- a/include/linux/backing-dev-defs.h
-+++ b/include/linux/backing-dev-defs.h
-@@ -197,7 +197,7 @@ struct backing_dev_info {
- 	struct list_head wb_list; /* list of all wbs */
- #ifdef CONFIG_CGROUP_WRITEBACK
- 	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
--	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
-+	struct rw_semaphore cgwb_release_rwsem; /* protect shutdown of wb structs */
- 	struct rw_semaphore wb_switch_rwsem; /* no cgwb switch while syncing */
- #endif
- 	wait_queue_head_t wb_waitq;
-diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-index fad1495d3b20..7e413483ff7c 100644
---- a/mm/backing-dev.c
-+++ b/mm/backing-dev.c
-@@ -614,7 +614,7 @@ static void cgwb_release_workfn(struct work_struct *work)
- 						release_work);
- 	struct backing_dev_info *bdi = wb->bdi;
- 
--	mutex_lock(&wb->bdi->cgwb_release_mutex);
-+	down_read(&wb->bdi->cgwb_release_rwsem);
- 	wb_shutdown(wb);
- 
- 	css_put(wb->memcg_css);
-@@ -623,7 +623,7 @@ static void cgwb_release_workfn(struct work_struct *work)
- 	blkcg_unpin_online(wb->blkcg_css);
- 
- 	css_put(wb->blkcg_css);
--	mutex_unlock(&wb->bdi->cgwb_release_mutex);
-+	up_read(&wb->bdi->cgwb_release_rwsem);
- 
- 	fprop_local_destroy_percpu(&wb->memcg_completions);
- 
-@@ -836,7 +836,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
- 	int ret;
- 
- 	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
--	mutex_init(&bdi->cgwb_release_mutex);
-+	init_rwsem(&bdi->cgwb_release_rwsem);
- 	init_rwsem(&bdi->wb_switch_rwsem);
- 
- 	ret = wb_init(&bdi->wb, bdi, GFP_KERNEL);
-@@ -862,7 +862,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
- 		cgwb_kill(*slot);
- 	spin_unlock_irq(&cgwb_lock);
- 
--	mutex_lock(&bdi->cgwb_release_mutex);
-+	down_write(&bdi->cgwb_release_rwsem);
- 	spin_lock_irq(&cgwb_lock);
- 	while (!list_empty(&bdi->wb_list)) {
- 		wb = list_first_entry(&bdi->wb_list, struct bdi_writeback,
-@@ -872,7 +872,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
- 		spin_lock_irq(&cgwb_lock);
- 	}
- 	spin_unlock_irq(&cgwb_lock);
--	mutex_unlock(&bdi->cgwb_release_mutex);
-+	up_write(&bdi->cgwb_release_rwsem);
- }
- 
- /*
--- 
-2.39.5
+That came in with 5e8d35f849b1 ("mm: memcontrol: teach uncharge_list to
+deal with kmem pages") when no kmem uncharge used the stock, and
+3de7d4f25a74 ("mm: memcg/slab: optimize objcg stock draining") later only
+converted the page allocator's side, so it's probably unintentional.
 
+>> - If that should change is that something for memcg or should callers
+>>   that free a single accounted page at a time stop using put_page() for
+>>   it?
+
+memcg, I think. After tee() or a splice() to a socket it can be another
+pipe or the network stack that frees the page, so the pipe can't fix it
+alone.
+
+I ran your pipe pair program (now that's a tongue twister) with one pair in
+a cgroup three levels down and counted calls to page_counter_uncharge() per
+million write()s:
+
+                                    mainline  with my series
+    writer and reader unpinned        320209            3648
+    writer and reader on one CPU      883026               6
+
+So hopefully the series I posted should help a lot.
+
+Thanks!
+
+Chris
