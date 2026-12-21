@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875050;
-	b=sKZbAKzpRSnuIFnXKUDXsp41vkIoCd1n1+O/wxjQKTG0/V12UlxaxgZKGnzF1kbUaBZu
-	 rJbSy/sDRnK9+wPd7h5M+u5VD1V+KBJp+z3zpmjVTtgASJZAz3po8aCyzi/WkY0VHnnNu
-	 1Y8R+FV26Dx3yb9lmVXU4mAmX1vvHl+c1zET6zYQ623veWkBslg5pJ4eZ2gmqwQoqvV+M
-	 +WzCnHCQhxrMeGUnQov3UjcRjvn4p/PSOoPPND+3FUYO2BGuVXdT2NcU+HVqUhVByjbXT
-	 3XO0mk6InX8S1jLa/q8r643Q861W90jXV7Undr2YmNJ3wQPMdUyGzmv1c6kp1kzO/Uw==
+	t=1797875322;
+	b=gQLHISCKjzT9jA2Q4K5qJSNasoDt4P2RV8YpLCjdRilLFFuealJBm2G3XuiqOdLLNFua
+	 WBS+WnyEBlM5l9rfmHFC3CENaodm9nHXGY4LsMxDYOnEjOFiApnJ1Se1GUQ8/ETR8N5R6
+	 fzLUAhxA3rk9ZHCcoBiHBDGMWAKPPzt7vmD4CuocmOkyEbbR+M0nOTJN4PpQV0TWq/9gm
+	 lu5AnCO/5c9MrlKadHdVZhZXa+TAtaf6wgZChCAplkD2Rkf7ZQynUrTJHiN/XSIaow6oD
+	 ejxFABdAUz+b/0Z4TJAYLte4z4YwMLx0E66DhfzSg6F0i61yeJaBlZpDK8C/DUiEIIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875322;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=moN77sNwRC+bD/mWlX24e1xszy4ZhQDnS7QMvmycSMA=;
-	b=WYwZf4w2TLptqOcBtj9f9MjmcacKMsavBx9HKgQBP4SDn7d0kW6H39p1P1zNAqePzuOw
-	 XE0ftyuXOyoa6YrIxsPBvaFeFfan8IGh35N7LRG0NrKX0SJVzHoKspHYyUtYdmaQSYKVc
-	 yOituXh24FspWN7zjEUoxLrOnKOalZMcJi1L7Ee+qPB4l59+oV9kLWRzBRDF567H0f3Ym
-	 ddGyVs6HqGf/h5Ec/I8OAnjDKBYzQJd1/v2fqeV8TgApou+GHOgSkU+tz7vZppC7B2LFC
-	 lXjb0enVzvXTV9E3cBDwEDe0dUiOZ7sGkUE26in2IX4x/KngKTmYGliR341heR2DwtA==
+	bh=o3G2FSMhn3GvZ85p94Tb3/U6BDIFKPvoUwguKbWz3rc=;
+	b=ZBpARMrJ+ObZNR1FJO2asIOiIKUKt6xDAliMSD6b14PyS/qZNP2m58GkJkhZgCuLMydZ
+	 PqNCauKMkIRC1UUClZyfKgQ7v1xQglw3JP593P0IbjV8McDY3cB8qQ5h+JnG8cnxIXpd4
+	 JZMTECZCBUa7iF3xvrM9o1k9pnysXIg2cDdZZvSPfy/32eyl9MlghHiyGtuC0Vdbd9KjC
+	 bajImPXjqN/dCwPwcsW73TD8Szk8F2RkH68FQXQNnfiS4XWL0lA+IhFdFk71NZYe8MBGb
+	 6hF2dtUK8o6nH4/GvkdleEqMwMmaEhW91Wf1q6ai4iNwT4JWekbtx2JUy0lz6fDW/lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHVDykWM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYLqM0Kx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FD260C9813;
-	Mon, 21 Dec 2026 17:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B416761A1ACC;
+	Mon, 21 Dec 2026 17:48:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHVDykWM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB1671F000DA;
-	Mon, 21 Dec 2026 17:44:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYLqM0Kx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264B41F000DA;
+	Mon, 21 Dec 2026 17:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875050;
-	bh=moN77sNwRC+bD/mWlX24e1xszy4ZhQDnS7QMvmycSMA=;
+	s=k20260515; t=1797875322;
+	bh=o3G2FSMhn3GvZ85p94Tb3/U6BDIFKPvoUwguKbWz3rc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dHVDykWMA7F9407bs2wdDycQaGrxUjkUWPM0tfPfdw3gsS05li6d6rON3oiz/+Jyz
-	 Am0Yjz0Gp7jXQhy6iCqqlI9RP1+/qWedFydR6ZI/Q4uSvGG8muidl4aeCyOKq2pNBq
-	 WXNS1kXm0SCdnS4fIP5QgaF8CX7XVhdN+My0QLxy2dvHwF3OHoudnYg+lQSVfaMHc9
-	 3B9xq5ATPhmkEkHQEVFnnwysa7NnnH2x2uH6/ENSUFjeY1l3lRDnQP1quagQ0HxgCs
-	 1oEhQq56AYItXYVkQ9d32yeZOfeQvGs14dcPw8LSfAJ6Womm3v1GgONRpyEYdEKLw3
-	 FXoAm3/Ijh3rQ==
+	b=DYLqM0Kx3Ahfme3924u7CaewgrDStHSd3ZXWc+SNJYCbmJ+EcAh0wGB3NTETtPYlf
+	 RAdOnk3h4o37XYfh1J5NBHBAkB/1EPHocYgGF/IVSjKYY8lVarwLLkE1qQ5IdvMdc9
+	 KB9ouGD9gjzr9oqUJOcdwQeljeOO4XJvnbcg+bakLUosE3qSB/JvU6Os2gsxAoDQF/
+	 YZKLid5gVxtiWg1FwAaLohWgixRwhNns+wSk+/NLns0T6fvMn+R4jx26qDxOvxNWTM
+	 c+Ak/sWCvGiK3YAi0Zfr4veeTpCGJaCMzB4OiQhSGFLfnsvb3Bhxw1IgBm6Ss2YwaP
+	 pQEdGNZZ3GOJA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kir Kolyshkin <kolyshkin@gmail.com>,
+Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	lizefan.x@bytedance.com,
@@ -52,9 +52,9 @@ Cc: Kir Kolyshkin <kolyshkin@gmail.com>,
 	cgroups@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/cgroup: test cgroup.kill with an exited thread group leader
-Date: Mon, 21 Dec 2026 12:05:27 -0500
-Message-ID: <20261221171316.1184659-1012-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/cgroup: don't crash on a truncated mount entry in cg_find_root()
+Date: Mon, 21 Dec 2026 12:07:51 -0500
+Message-ID: <20261221171316.1184659-1156-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,395 +73,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kir Kolyshkin <kolyshkin@gmail.com>
+From: Shaojie Sun <sunshaojie@kylinos.cn>
 
-[ Upstream commit 3cf2ab17d1ede9d143b7be115e0dd30545050eaf ]
+[ Upstream commit 94e32742e8199f650e9456c4a92dfe5cefb59ba5 ]
 
-Add two tests for cgroup.kill and a process whose thread group leader
-has exited while another thread is still running:
+cg_find_root() parses /proc/self/mounts with strtok() and assumes that
+every field group it walks over is a complete "device mountpoint type
+options freq passno" tuple.  That only holds while the buffer is big
+enough for the whole file: if the buffer is too small, the last tuple is
+cut short, strtok() returns NULL for the missing fields, and the
+strcmp(type, ...) and strstr(options, ...) calls that follow dereference
+it.
 
- - test_cgkill_exited_leader kills the cgroup the process is in;
- - test_cgkill_exited_leader_migrated moves the remaining thread to
-   another cgroup, where the process is not listed in cgroup.procs, and
-   kills that cgroup.
+The current buffer is 10 * BUF_SIZE, so reaching this needs a mount table
+over 40K, but the crash is easy to hit in a sandbox: with BUF_SIZE
+overridden to 6, which leaves a 60-byte buffer, cg_find_unified_root()
+segfaults instead of failing.
 
-Both check that the cgroup is no longer populated afterwards.
+Stop parsing as soon as a field is missing.  Nothing follows a truncated
+entry, so there is nothing to parse after it either.
 
-Signed-off-by: Kir Kolyshkin <kolyshkin@gmail.com>
+Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 3cf2ab17d1ede be backported to 7.3.y? Analysis of the
-cgroup.kill exited-leader selftest
+**Backport `94e32742e8199` to the checked-out v7.3.6 tree.** Its cgroup
+selftests contain the unchecked mount parser. The patch applies cleanly
+and prevents a userspace test process from segfaulting during root
+discovery. I tested the guard with v7.3.6’s own `read_text()`
+implementation, including valid cgroup v1 and v2 entries and reads that
+ended partway through an entry. [Local parser](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) · [Original su
+bmission](https://lore.kernel.org/all/20260921131556.444661-3-
+sunshaojie@kylinos.cn/)
 
-**Short answer: yes.** This tree is v7.3.6. The commit adds the
-regression tests for a cgroup.kill container-escape bug, and both kernel
-fixes for that bug are already in this tree. It is test-only code,
-applies cleanly, and compiled here without warnings. I did not run the
-two tests.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-
-- **1.1 Subject.** `selftests/cgroup:`, verb "test". It adds two
-  cgroup.kill tests for a process whose thread group leader has exited
-  while another thread keeps running.
-- **1.2 Tags.** `Signed-off-by: Kir Kolyshkin` (author) and `Signed-off-
-  by: Tejun Heo` (cgroup maintainer). There are no Fixes:, Reported-by:,
-  Tested-by: or Link: tags. In the thread, Tejun added `Cc: stable #
-  v5.14+` to patch 1 (the kernel fix) only, not to this patch.
-- **1.3 Body.** It describes two tests:
-  - `test_cgkill_exited_leader` kills the process's own cgroup.
-  - `test_cgkill_exited_leader_migrated` moves the surviving thread to a
-    cgroup where `cgroup.procs` is empty, then kills that cgroup.
-
-  Both tests check that the cgroup ends up with `populated 0`.
-- **1.4 Hidden fix?** No. This is test code only. It is patch 2/2 of a
-  series whose patch 1 is a security-relevant kernel fix.
-
-## Phase 2: Diff
-
-- **2.1 Scope.** One file, `tools/testing/selftests/cgroup/test_kill.c`,
-  +158/−0. It adds three includes, the helpers `sleep_forever()`,
-  `exit_leader_fn()` and `wait_for_zombie_leader()`, the two tests, and
-  two entries in the `tests[]` table.
-- **2.2 Flow.**
-  - `exit_leader_fn()` uses `clone(CLONE_THREAD…)` to start a thread,
-    then calls `SYS_exit`, which ends only the leader.
-  - The test waits until `/proc/<pid>/stat` shows `) Z `, writes
-    `cgroup.kill`, and waits for `populated 0`.
-  - The migrated variant moves the process with `cg_enter(dst, pid)`.
-    That moves only the live thread, because the exiting leader is
-    skipped. It then checks that `dst` has an empty `cgroup.procs`
-    before killing it.
-- **2.3 Bug category.** None in the kernel. This is regression coverage
-  for "cgroup.kill does not kill a process with an exited leader" (the
-  container-escape bug).
-- **2.4 Quality.** The code is self-contained and the cleanup paths are
-  correct (SIGKILL and wait on the pid, destroy the cgroups). It cannot
-  affect kernel runtime.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** `test_kill.c` came from 85e3b86ed0b7e ("tests/cgroup:
-  test cgroup.kill", v5.14). The previous test in the file,
-  3f4b7d1a49c5c (the clone3 test), is already in v7.3.
-- **3.2 Fixes: tag.** None. The kernel commits under test are:
-  - da13e0e72a732, "cgroup: fix cgroup.kill for exited thread group
-    leader". Its backport, **d148bc1f49ac7, is in v7.3.6**.
-  - 5f4a3f743acc9, "cgroup: don't kill migrated processes through their
-    exiting threads". Its backport, **91139c72c3e07, is in v7.3.6**.
-- **3.3 Related commits.** This commit is the newest change to
-  `test_kill.c` on `an/linus-next`, `all-next` and `fixes-next`, so
-  there are no follow-up fixes to the test. In this tree,
-  `HEAD..an/linus-next` for `test_kill.c` is exactly this +158 lines.
-- **3.4 Author.** Kir Kolyshkin is a runc/crun maintainer and also wrote
-  patch 1. Tejun Heo applied both patches.
-- **3.5 Dependencies.** The test uses `cg_run_nowait`,
-  `proc_read_strstr`, `cg_read_strcmp_wait`, `cg_enter` (all in
-  `lib/include/cgroup_util.h`) and `wait_for_pid` (in `pidfd/pidfd.h`).
-  All of them exist in this tree. `git apply --check` passes, and the
-  patched file compiled cleanly with the selftest CFLAGS (`-Wall
-  -pthread -D_GNU_SOURCE=`).
-
-## Phase 4: Mailing list
-
-- **4.1 Thread.** `b4 dig` finds `20261018-cgroup-kill-exited-
-  leader-v1-2-c71ad94c20cc@gmail.com`, which is v1 2/2 and the only
-  revision. The cover letter says the tests "fail without the fix" and
-  that they were run 30 times on v7.3-rc7.
-- **4.2 Reviewers.** The patch went to Tejun, Johannes, Michal Koutný,
-  Shakeel, Roman, Christian Brauner, Shuah, Eric Biederman, Oleg, and
-  the cgroups, LKML and kselftest lists. Oleg acked patch 1.
-- **4.3 Bug report.** The issue was found in crun. Per patch 1, a
-  process inside a container can survive the container being killed.
-- **4.4 Series.** 2/2. Patch 1 and the follow-up from Oct 23 are both
-  already in this tree. Tejun replied "Applied 1-2 to
-  cgroup/for-7.4-fixes", so the test went in through the fixes branch.
-- **4.5 Stable discussion.** Explicit `Cc: stable` exists only on patch
-  1. There were no objections to the test.
-
-## Phase 5: Code semantics
-
-- **5.1–5.3.** The new test functions are called only from the test
-  program's `main()` loop. In the kernel they exercise
-  `__cgroup_kill()`.
-- **5.4.** In this tree, `__cgroup_kill()` iterates with
-  `CSS_TASK_ITER_THREADED` and uses `send_sig()`, which is the final
-  mainline state. The live thread gets SIGKILL, which takes down the
-  whole group. `task_can_queue_signal()` exists in `kernel/signal.c` and
-  drops a signal sent to the exiting leader. Both scenarios should
-  therefore pass here.
-- **5.5.** Its sibling regression test, `test_cgkill_clone_into_killed`,
-  is already in this tree.
-
-## Phase 6: Local tree
-
-- **6.1.** The kernel bug was present from v5.14 and is fixed in v7.3.6.
-  The test file exists in this tree.
-- **6.2.** The patch applies cleanly.
-- **6.3.** Both kernel fixes are present. The tests are not.
-
-## Phase 7: Subsystem
-
-- **7.1.** cgroup selftests, which are a test peripheral, covering a
-  kernel interface that container runtimes depend on.
-- **7.2.** cgroup is actively developed.
-
-## Phase 8: Impact and risk
-
-- **8.1–8.3.** There is no runtime impact on users. The benefit is that
-  kselftest users and CI systems running 7.3.y can detect any regression
-  of a security-relevant fix that was already backported.
-- **8.4.** Risk is essentially zero (userspace test only). The benefit
-  is moderate: regression coverage for a container-escape fix shipped in
-  this stable series.
-
-## Phase 9: Synthesis
-
-**For:**
-- It accompanies two security-relevant fixes that are already in v7.3.6.
-- It applies cleanly and compiled without warnings.
-- It is userspace-only, so it carries no kernel risk.
-- The maintainer applied it through the fixes branch.
-- An earlier regression test in the same file is already present.
-
-**Against:**
-- It is not itself a bug fix.
-- It does not carry an explicit `Cc: stable` (only patch 1 does).
-
-**Stable rules:**
-
-| Criterion | Result |
+| Step | Record: |
 |---|---|
-| 1. Correct | PASS |
-| 2. Real bug | PASS, as coverage for a real bug |
-| 3. Important | PASS by association (container escape) |
-| 4. Small | PASS (+158, test only) |
-| 5. No new features | PASS (new tests, no kernel API) |
-| 6. Applies | PASS |
+| 1.1 Subject | Subsystem `selftests/cgroup`. The action is “don't
+crash” when `cg_find_root()` encounters a truncated mount entry. |
+| 1.2 Tags | `Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>` and
+`Signed-off-by: Tejun Heo <tj@kernel.org>`. These are the only trailers.
+|
+| 1.3 Body | The author reports that `cg_find_unified_root()` segfaulted
+with `BUF_SIZE=6`, which leaves a 60-byte buffer. The parser assumes
+each entry supplies the pointers it passes to `strcmp()` and `strstr()`.
+The message identifies no affected release. |
+| 1.4 Hidden fix | The fix is explicit. The subject names the crash, and
+the body identifies both the missing fields and the operations that
+consume them. |
 
-**Exception category:** selftest for a fix already backported to this
-tree, which stable routinely accepts.
+### Phase 2 — Diff
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`tools/testing/selftests/cgroup/lib/cgroup_util.c`. One hunk in
+`cg_find_root()`, 10 insertions and 0 deletions. Two added lines
+implement the guard. |
+| 2.2 Flow | Previously, after extracting tokens, the loop immediately
+compared `type`. It now breaks if `mount`, `type`, or `options` is
+missing and reaches the existing `return -1`. Earlier matching entries
+still return success. |
+| 2.3 Mechanism | A missing `type` reaches `strcmp()`. Missing `options`
+can reach `strstr()` during v1 controller matching or the v2
+`nsdelegate` check. The guard precedes both uses. |
+| 2.4 Quality | The fix is narrowly correct. It checks the pointers the
+parser consumes. A nonempty but shortened options token can still be
+accepted, as can an entry missing only the unused numeric fields. I
+verified both limits. |
 
-- [Phase 1] `git describe HEAD` gives v7.3.6. The Makefile says 7.3.6.
-- [Phase 3] `git log an/linus-next -- test_kill.c` shows the upstream
-  commit is 3cf2ab17d1ede, and it is the newest change to the file.
-- [Phase 3] `merge-base --is-ancestor`: da13e0e72a732 and 5f4a3f743acc9
-  are NOT ancestors, but their backports d148bc1f49ac7 and 91139c72c3e07
-  are in HEAD (confirmed by the `[ Upstream commit ]` lines from `git
-  show`).
-- [Phase 3] 3f4b7d1a49c5c and 0c893d170ff8e are already in the tree.
-- [Phase 3] `grep` confirmed the helpers are present in `cgroup_util.h`
-  and `pidfd.h`.
-- [Phase 3] `git apply --check` passes. gcc compiled the file with
-  `-Wall -pthread -D_GNU_SOURCE=` with no warnings or errors.
-- [Phase 4] `b4 dig -a`: v1 2/2, the only revision.
-- [Phase 4] Thread mbox: Tejun wrote "Applied 1-2 to
-  cgroup/for-7.4-fixes", with Cc: stable added to patch 1 only. The
-  cover letter says the tests fail without the fix.
-- [Phase 5] `__cgroup_kill()` in this tree uses `CSS_TASK_ITER_THREADED`
-  plus `send_sig()`, matching mainline. `task_can_queue_signal()` exists
-  in `kernel/signal.c`.
-- **UNVERIFIED:** I did not run the tests on a v7.3.6 kernel. The pass
-  expectation is inferred from the matching kernel code.
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `84092dbcf9017` introduced the unchecked token parsing in
+the v4.18 development cycle. The original comparison was conditional on
+the device name. `b59b1baab789e` later removed that condition.
+`4793cb599b1bd` added the options lookup, and `38e1dd578142b` introduced
+the shared controller-aware helper present here. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame, the
+introducing diff, and ancestry checks independently establish the
+history. |
+| 3.3 File history | The local history includes the move into `lib/`,
+the controller helper, and the `PAGE_SIZE` to `BUF_SIZE` rename.
+Upstream, the candidate immediately follows `47f4cdbc14247`, which
+changed `read_text()` to perform multiple reads. |
+| 3.4 Author | Shaojie Sun is a prior contributor to the cgroup
+selftests. The local history includes three earlier changes by Sun
+involving cgroup core, cpuset, and CPU tests. Tejun Heo is a listed
+cgroup maintainer and the candidate’s committer. |
+| 3.5 Prerequisites | `47f4cdbc14247` is absent from local `HEAD`. It
+changes a separate function. Clean application and tests with the local
+single-read implementation establish that the guard works independently.
+|
+
+### Phase 4 — Mailing-list research
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
+revision, v1. The four-message thread contains the cover letter, both
+patches, and Tejun Heo’s reply accepting the series upstream. It
+contains no objection, requested revision, or stable nomination.
+[Maintainer reply](https://lore.kernel.org/all/150a0e69f95d9271881d840ad
+309f944@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed inclusion of cgroup maintainers
+Tejun Heo, Johannes Weiner, and Michal Koutný, selftest maintainer Shuah
+Khan, and the cgroups, linux-kselftest, and linux-kernel lists. The
+record establishes inclusion and Tejun’s reply. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/09/21/1810) |
+| 4.3 Bug report | There is no separate reporter or bug link. The cover
+letter records the author’s before-and-after result with the reduced
+buffer: the old helper segfaulted and the patched helper returned `-1`.
+The number of affected users is unknown. [Author’s test
+results](https://lists.openwall.net/linux-kernel/2026/09/21/1837) |
+| 4.4 Series | This is patch 2/2. Patch 1 addresses false skips when a
+single read ends before the cgroup mount. Patch 2 addresses a missing
+field in the bytes actually returned. The report that `test_kill`
+started running again belongs to the series and is not evidence for that
+outcome from patch 2 alone. [Patch 1](https://lists.openwall.net/linux-
+kernel/2026/09/21/1749) |
+| 4.5 Stable history | Targeted stable-archive searches for the subject,
+function, and truncation wording returned no matches. A release-subject
+control query succeeded on the same archive. I found no stable-specific
+rationale in either direction. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `cg_find_root()` is the only changed function.
+|
+| 5.2 Callers | Its two direct callers are `cg_find_unified_root()` and
+`cg_find_controller_root()`. Ten cgroup test programs use the unified
+wrapper. KVM’s `access_tracking_perf_test` uses the controller wrapper
+to find the memory controller when its `lru_gen` path is active. |
+| 5.3 Callees | `read_text()` opens and reads `/proc/self/mounts`. The
+parser tokenizes it, compares the type and options, optionally checks
+`cgroup.controllers`, and copies a matching mountpoint into `root`.
+[Helper implementation](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) |
+| 5.4 Reachability | `test_kill` calls the unified wrapper from `main()`
+before setting its test plan. A lookup failure reaches
+`ksft_exit_skip()`. `test_core` instead attempts its named-v1 fallback.
+The guard lets each caller handle lookup failure as designed.
+[test_kill](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_kill.c:330) ·
+[test_core](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_core.c:922) |
+| 5.5 Similar code | The nearby `proc_mount_contains()` searches a
+terminated buffer directly. `cg_read_lc()` checks each token in its loop
+condition. Neither repeats the unchecked mount-tuple pattern. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Its parser passes `type` directly to `strcmp()` after
+tokenization. [Unchecked comparison](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:282) |
+| 6.2 Application | `git apply --check --verbose` succeeded at line 279
+with a 23-line offset. The exact patch then applied to a temporary copy
+of the local source and compiled without adjustment. |
+| 6.3 Equivalent fixes | Inspection of `HEAD` and path-limited history
+found no equivalent guard. The local reader makes one `read()` of at
+most `max_len - 1` bytes and NUL-terminates the result. [Local
+reader](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:25) |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL to kernel runtime.** The changed code
+is a userspace selftest library shared by cgroup and KVM tests. Its
+failure affects test execution. |
+| 7.2 Activity | The latest 20 path-limited commits show active
+maintenance, including cpuset, zswap, and cgroup test-harness fixes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users running the affected selftests, including
+stable-kernel test infrastructure. |
+| 8.2 Trigger | Root discovery must reach a final entry missing a
+required token before finding a match. A large mount table alone is
+insufficient. On this host, the default-size single read ended on a
+complete entry. The lookup itself ran as UID 1000. Field frequency with
+default builds is unverified. |
+| 8.3 Severity | **MEDIUM.** The documented failure is `SIGSEGV` in a
+test executable during setup. It aborts that executable’s test run. The
+traced path provides no evidence of a kernel oops or data loss. |
+| 8.4 Trade-off | The benefit is a reliable lookup result on a
+demonstrated crash path used by multiple tests. Regression risk is low:
+one local guard, an existing failure return, and successful checks of
+both valid and incomplete input. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the faulty code exists locally, the author
+demonstrated the crash, the exact patch applies, and local tests
+verified the guard without patch 1. **Limiting factors:** impact is
+confined to selftests, default-build incidence is unknown, and a mount
+beyond the read boundary can still be missed. |
+| 9.2 Stable criteria | **1 PASS** — code inspection, author testing,
+and local regression checks. **2 PASS** — demonstrated userspace crash.
+**3 PASS** — aborting an entire test executable during setup is a
+material failure under the local stable rules. **4 PASS** — one
+function, +10/−0. **5 PASS** — no feature or API addition. **6 PASS** —
+clean application and compilation against v7.3.6. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | No exception is needed. This is a directly tested bug
+fix. |
+| 9.4 Decision basis | The verified standalone fix prevents a selftest
+crash at low regression risk. Its value does not depend on crediting it
+with patch 1’s improvement in mount discovery. |
+
+### Verification
+
+- **Phase 1.** Checked the repository root, release, Makefile, and
+  `HEAD`. The matching project directory had no memory index. A path-
+  limited `origin/master` search located the exact commit, and `git
+  show` confirmed its subject, body, author, committer, and trailers.
+- **Phase 2.** Compared the supplied blob IDs, upstream diff,
+  `--numstat`, and local function body. Confirmed the single hunk, its
+  two executable lines, and the existing failure return.
+- **Phase 3.** Used line-limited `git blame`, path-limited file and
+  author histories, `git show`, `MAINTAINERS`, and `git merge-base --is-
+  ancestor`. Verified the original parser is absent from v4.17, present
+  in v4.18-rc1 and local `HEAD`, and that the companion reader change is
+  absent locally.
+- **Phase 4.** The initial `b4` lookup returned HTTP 503. A retry
+  matched by patch ID. Read the mailbox saved by `b4 dig -m`, checked
+  revisions with `-a` and recipients with `-w`, and cross-checked the
+  archived submission and cover letter. Direct web access to lore
+  failed. The archive’s mailbox search subsequently returned no matching
+  stable discussion and answered the control query.
+- **Phase 5.** No semcode tool was available. `git grep`, the cgroup
+  selftests Makefile, and inspection of the wrapper, caller, and sibling
+  function bodies confirmed the call paths and failure handling.
+- **Phase 6.** Verified the tracked source matched `HEAD` and ran the
+  clean-apply check. Built the patched local helper in a temporary
+  directory at both buffer sizes. An intermediate probe build lacked a
+  header for `useconds_t`; adding `<unistd.h>` to the temporary probe
+  resolved it. The checkout remained unchanged.
+- **Phase 7.** Checked subsystem ownership in `MAINTAINERS`, library
+  linkage in the selftests build files, and the latest 20 commits under
+  `tools/testing/selftests/cgroup`.
+- **Phase 8.** Ran the patched lookup unprivileged against live
+  `/proc/self/mounts`. The default build found `/sys/fs/cgroup`; the
+  reduced-buffer build returned `-1`. Thirteen fixture checks passed
+  across missing fields, valid v1/v2 matches, earlier matches, both read
+  boundaries, and the limits of the guard. The unpatched crash is
+  author-verified. Its frequency on default deployments remains
+  unverified.
+- **Phase 9.** Checked the local stable rules against the diff, clean
+  application, verified call paths, and test results. The verdict uses
+  only the checked-out v7.3.6 tree.
 
 **YES**
 
- tools/testing/selftests/cgroup/test_kill.c | 158 +++++++++++++++++++++
- 1 file changed, 158 insertions(+)
+ tools/testing/selftests/cgroup/lib/cgroup_util.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
-index bac1ddd8cb948..756bc7193d4b3 100644
---- a/tools/testing/selftests/cgroup/test_kill.c
-+++ b/tools/testing/selftests/cgroup/test_kill.c
-@@ -2,10 +2,13 @@
- 
- #include <errno.h>
- #include <linux/limits.h>
-+#include <sched.h>
-+#include <signal.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <sys/syscall.h>
- #include <sys/types.h>
- #include <sys/wait.h>
- #include <unistd.h>
-@@ -315,6 +318,159 @@ static int test_cgkill_clone_into_killed(const char *root)
- 	return ret;
- }
- 
-+static int sleep_forever(void *arg)
-+{
-+	for (;;)
-+		pause();
-+	return 0;
-+}
+diff --git a/tools/testing/selftests/cgroup/lib/cgroup_util.c b/tools/testing/selftests/cgroup/lib/cgroup_util.c
+index 65cd85c467bb5..cd73471e13d78 100644
+--- a/tools/testing/selftests/cgroup/lib/cgroup_util.c
++++ b/tools/testing/selftests/cgroup/lib/cgroup_util.c
+@@ -302,6 +302,16 @@ static int cg_find_root(char *root, size_t len, const char *controller,
+ 		options = strtok(NULL, delim);
+ 		strtok(NULL, delim);
+ 		strtok(NULL, delim);
 +
-+/*
-+ * Start a thread and exit the main thread only, leaving behind a zombie
-+ * thread group leader with a live thread.
-+ */
-+static int exit_leader_fn(const char *cgroup, void *arg)
-+{
-+	const size_t stack_size = 64 * 1024;
-+	char *stack = malloc(stack_size);
++		/*
++		 * A mount entry is "device mountpoint type options freq
++		 * passno".  A field can only be missing if the last entry was
++		 * cut short by the buffer being too small for the file, and
++		 * there is no complete entry left to look at.
++		 */
++		if (!mount || !type || !options)
++			break;
 +
-+	if (!stack)
-+		return EXIT_FAILURE;
-+
-+	if (clone(sleep_forever, stack + stack_size,
-+		  CLONE_VM | CLONE_FS | CLONE_FILES | CLONE_SIGHAND |
-+		  CLONE_THREAD | CLONE_SYSVSEM, NULL) < 0)
-+		return EXIT_FAILURE;
-+
-+	syscall(SYS_exit, 0);
-+	return EXIT_FAILURE;
-+}
-+
-+static int wait_for_zombie_leader(pid_t pid)
-+{
-+	int i;
-+
-+	for (i = 0; i < 100; i++) {
-+		if (!proc_read_strstr(pid, false, "stat", ") Z "))
-+			return 0;
-+		usleep(10000);
-+	}
-+
-+	return -1;
-+}
-+
-+/*
-+ * Test that cgroup.kill kills a process whose thread group leader has
-+ * already exited while its other threads are still running.
-+ */
-+static int test_cgkill_exited_leader(const char *root)
-+{
-+	int ret = KSFT_FAIL;
-+	char *cgroup = NULL;
-+	pid_t pid = -ESRCH;
-+
-+	cgroup = cg_name(root, "cg_test_exited_leader");
-+	if (!cgroup)
-+		goto cleanup;
-+
-+	if (cg_create(cgroup))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(cgroup, exit_leader_fn, NULL);
-+	if (pid < 0)
-+		goto cleanup;
-+
-+	if (wait_for_zombie_leader(pid))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp(cgroup, "cgroup.events", "populated 1\n"))
-+		goto cleanup;
-+
-+	if (cg_write(cgroup, "cgroup.kill", "1"))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp_wait(cgroup, "cgroup.events", "populated 0\n"))
-+		goto cleanup;
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
-+	}
-+	if (cgroup)
-+		cg_destroy(cgroup);
-+	free(cgroup);
-+	return ret;
-+}
-+
-+/*
-+ * Test that cgroup.kill kills the threads of a process that were migrated
-+ * to the cgroup after their thread group leader had exited, and so are
-+ * not listed in its cgroup.procs.
-+ */
-+static int test_cgkill_exited_leader_migrated(const char *root)
-+{
-+	char *parent = NULL, *src = NULL, *dst = NULL;
-+	int ret = KSFT_FAIL;
-+	pid_t pid = -ESRCH;
-+
-+	parent = cg_name(root, "cg_test_exited_leader_migrated");
-+	if (!parent)
-+		goto cleanup;
-+
-+	src = cg_name(parent, "src");
-+	if (!src)
-+		goto cleanup;
-+
-+	dst = cg_name(parent, "dst");
-+	if (!dst)
-+		goto cleanup;
-+
-+	if (cg_create(parent) || cg_create(src) || cg_create(dst))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(src, exit_leader_fn, NULL);
-+	if (pid < 0)
-+		goto cleanup;
-+
-+	if (wait_for_zombie_leader(pid))
-+		goto cleanup;
-+
-+	/* The exiting leader stays behind, only the live thread is moved. */
-+	if (cg_enter(dst, pid))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp(dst, "cgroup.events", "populated 1\n") ||
-+	    cg_read_strcmp(dst, "cgroup.procs", ""))
-+		goto cleanup;
-+
-+	if (cg_write(dst, "cgroup.kill", "1"))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp_wait(dst, "cgroup.events", "populated 0\n"))
-+		goto cleanup;
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
-+	}
-+	if (dst)
-+		cg_destroy(dst);
-+	if (src)
-+		cg_destroy(src);
-+	if (parent)
-+		cg_destroy(parent);
-+	free(dst);
-+	free(src);
-+	free(parent);
-+	return ret;
-+}
-+
- #define T(x) { x, #x }
- struct cgkill_test {
- 	int (*fn)(const char *root);
-@@ -324,6 +480,8 @@ struct cgkill_test {
- 	T(test_cgkill_tree),
- 	T(test_cgkill_forkbomb),
- 	T(test_cgkill_clone_into_killed),
-+	T(test_cgkill_exited_leader),
-+	T(test_cgkill_exited_leader_migrated),
- };
- #undef T
- 
+ 		if (strcmp(type, "cgroup") == 0) {
+ 			if (!controller || !strstr(options, controller))
+ 				continue;
 -- 
 2.53.0
 
