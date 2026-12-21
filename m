@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833554;
-	b=Px3kWGdDQDYFiVTq2MCF60gZC4HccRp0io6KY1kgCPMWsehhF7A2mPDbGohugH3xAZbV
-	 zny2bKpAIC2AnlQNO+3UnkvlDWYkWLmQkUuMEeHQ5k47zAe+C3QqW+LWh8ONpMjr1ZQVi
-	 oz0qo5v2y1fpKURom1hiWZaI+Gz6t+0RvjqBzr6CZ0FgDKto+11n8PLYWp7RdX+Ir+q+f
-	 zNUNFQG1hHokPyP+oS6jTN2bc9D8Z1GTfZxZ3p9QDq4gx+ApNTPF9LJQM9wErlilMIxw5
-	 DMEt+aV5t0rqxaiulfRcG4lnkBaLJltWhy8aqRwvZxBkaR2R3vlhhOWhjGs/AsIpVAA==
+	t=1797845145;
+	b=EJbpfMfjjHJDUG/X6f4k+OioJ+gonVsr5ZKhyjOoPUP+g3HY5glolZoeqJ+9z8LKiTmK
+	 J1PjdQgPgP/JaEil/bbcZx5jjfElVDFwzhR5t71yjYcas5RBQq/Ksi+Veo1L0E8+YHVHM
+	 f8d62UOxGaBtsUk+2zR1gxzVp0W8CsI4Mq+JED/YKFNmVKnEOsdYw/b6NoVy9D+g0ugI5
+	 hOL9sfpEibqhMaerKts2Od/p/SyUKc5UwcPmhaWsBlikqi8jgzUW3Lo/DGQ0RL0D29XvO
+	 3SQQQTpQRKV3xIWNsZ905IjuqCtGO6qXG7hM/xRfIvODlubm2ZoVcZwZvfLa1Ce1+2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833554;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FpfQ/DuIpU1G5thBJn69FfFVgijawuXzZth9TRaOQ3M=;
-	b=0jtLrsP9EoHeoldRAwiaBeiVIqRJw3DdxUghFMkfU1HePSt4BSUtTj/PGWE5cgtatdQC
-	 xp6J9HLXwmaSuOebAntbwxYV6KvMdCUkLH/4yih819n4RdRfRxNxAlqI9VqPoIhbMh6/N
-	 eiKHDMocT8mrj4r3H3vA3ohv7yJagvE6887vgnC2gj3hg5o1U5UqhAEakB7gvdP/RMHSI
-	 Px9PoiuW90tIpzDBJ/489payzOyk57Yixc8L9bCqanF1rMVOGB3rbmS5EjLlyfRd0gQ+r
-	 RjeY7JJTtrfzTUWNIrgotwc8yilV4W/uavlP3ZT7CzpuCpKNcWBOSRUMAThuRzD204w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845145;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=C2AppP9eIpc9PQhMtbOOF5nIP+nALtr0makDiVP9vWs=;
+	b=ic1MQksVUFNj6z/FdeiEyBf7aSTtxtTIebXqunLBiOA4ts8uwdqu9ahP5RKQ0fXyE/yn
+	 OxO9grrQPhIxRTrWNOUnZcWHLny0ZCG/4JTfXpSko1GvUMxjpLGtc68SMAzZkwWhe75+D
+	 zPw2xt7RXiPe1OvZ/DCFAx8xGyy7uy7XZjZKqC32t/h23THy0ZmP07CEupkDaEs6luO9W
+	 M4NSwDjV2P5ipeVY3sgAA+OIQJIvr2j1tupOmV+uJ48p9PcGaMG6wHGEMkLJr4wpqImJw
+	 qlgH2lrvy54k0JHHegNL1dO09iGmCvb+VPkfl5BET7tT4nR7F2Bl00PxJQu6SF9Ui0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=FWRnuPzi;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mhxFZkii;
+	arc=none smtp.remote-ip=95.215.58.229
+Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1D1606A333
-	for <cgroups@vger.kernel.org>; Mon, 21 Dec 2026 06:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1D1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B733E606A332
+	for <cgroups@vger.kernel.org>; Mon, 21 Dec 2026 09:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B733E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=FWRnuPzi
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so2729551b3a.3
-        for <cgroups@vger.kernel.org>; Sun, 20 Dec 2026 22:12:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797833553; x=1798438353; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FpfQ/DuIpU1G5thBJn69FfFVgijawuXzZth9TRaOQ3M=;
-        b=FWRnuPzii+lRLg28LmUkfWrPR7eFFKwKeLpxXtfD1kLtP588SGGyeoRnOvXxBH2mGB
-         PBIkF22eIZ/h740Yp73+dddPZ/nPT7Bhalz4LyrQzqiyEFj8TAWDKdRKXmbVmpmfR7St
-         3bP374Api0Re3awAfL30/PJWuI2HGWhizURD5JU1GOmaSUwNSOFbCKBgEYPXqcS3xCXx
-         oGSLLQh9Dhmomwf0xfFs0at04ZMB9HMNyoS8MRpbehR3ZENTaaOxFEE9Wbifg7Hq1bbU
-         gTF14xOcxAeqsnOnke1sQvP0DkecrqiK8qm0AC6nA2B9cOpnLQeHbPCtIPbHrbTfOB/J
-         5NGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797833553; x=1798438353;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FpfQ/DuIpU1G5thBJn69FfFVgijawuXzZth9TRaOQ3M=;
-        b=CDxwo8nVwOzlRcQn0uFzFbcwtU1xTUW6drQopIpSVFmPtCPrTeW6xhIs4e8jX1Innk
-         ksb6P/qEbjADxWIT5Us1uwsbHnSBTN5PNOa95174F9d59OT2+v37hkcn6l+VG/KImgZo
-         5qpHrQwWzL7Y5eh4kqC7aoV5DAtn86WZCtvWj7nd7xcu50JqYEdRgqfjCfAsxwIq4PxW
-         VhKhazRCpVkhtTOawhgg7z+qgYtaeunFvqdnqZ7mu/Htphwwe0M3mN/DnVHxqrIP0lRT
-         SvmT76I+CmrCHWZUSur7JOvOjLLxRTJXewmFI7WbsLJSIrZsoeHRDEtQ+mt9xt0+5Dz0
-         wkNg==
-X-Forwarded-Encrypted: i=1; AL+hErFGjq/DdmiHYqFB2ZhsJ3ekT25pDF4CQpXtlj0CnGNaSUPtW92USt/Lb5JvRnDBmZ0UfVFaWnL2@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNLhZeM8WoTJCVmNFO/IWCSz+QscJFLwJQg9WBq/gLx1e6e0uE
-	RXGKbRalExMupHUWmInwbWGSQsiM05CGTYokREej917kh76k/0dfVY57u2t4Iv8yLQ4=
-X-Gm-Gg: AZFdTZeDS3HDF3hwgKVAdeYdq7EmwFpv6x2wsiwVW8HZeLYujun5Mq4JGGiFv9EyF1w
-	S5SVeCmp5CbdCzwsm8R0v7rV1ukADW/1y8ciBWK03E0SCM03VRamIhC8dWXpNZA1AgeeFBr6LTV
-	9x8urwUzR0WjD8zpcxMVleYmR8R27xWTiqVLJr+KPGxhgZKgPNBw/O1xSKC5PSVIjS1ZQehvU2w
-	TultRGG8dx4dn2bilxXMov4OTM/EMn9E3RVeU4dlZXk18BwrlBf6AG/15cjmmIAsL/xljSlaTLR
-	AgAJiLs/GkM0IxovXCluZ5y/LRIjGIDxCp546lwva5h2cRdJGjuu/oiyUhzyVDY/V5+6ylvMnEw
-	AnbTbseTOXQF/+ILJNNEfLQw/8H/1gCmmt6be19naFuZ3o66ZXdbFRcEBO4NL98BvrCMpABS5Je
-	Fd77GKXP4RKEQaxcwOhbWrX6ATaeI1n032TBxxbZzT5/dPhJRcsvUii7Xr7h1i9t1k0vXpQYyby
-	32H0RAHmykjP8ph4+cz3qfLvXDss3N9L1nPTPKwYxLewiEukcqYCBiJg8Qdbn4gCsI8Cc5cqG3+
-	BSgeFyVMNdj85D3B1au153x2MV7axurXf7g8V5qWqbeWs9CK80/WNAu83yl2ToqA/aAvABs5w3T
-	qntEOWp68CLbbRdbQLg==
-X-Received: by 2002:a05:6a00:928d:b0:8f2:2633:5b58 with SMTP id d2e1a72fcca58-8f24608ead6mr4563150b3a.28.1797833552732;
-        Sun, 20 Dec 2026 22:12:32 -0800 (PST)
-Received: from [100.81.23.93] ([61.213.176.59])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm4485305b3a.16.2026.12.20.22.12.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 22:12:32 -0800 (PST)
-Message-ID: <e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
-Date: Mon, 21 Dec 2026 14:12:27 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mhxFZkii
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0bA+bu1MiRK3SIBU4JTYEvlpQBc/c1vOOHM5mjU6o6s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797845142; v=1; x=1798449942;
+ b=mhxFZkiiS0h3FDt7iKPABOkKpa39zZeGh7wW62HuB/DasKSgSC/vRanZKRvQG8n0i/JKzpOB
+ izyP3kYeF+edfzsVWk+wbhqpI54JhVxlCplB4DM63Psl+4a5LFdRpFB2XLUrlahKZRo4ogQjE/q
+ 866GXuxNbo0jf9O2vIn+etJY=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8b4375e97a990668;
+	Mon, 21 Dec 2026 09:25:41 +0000
+X-Mizu-Trace-ID: 8b4375e97a990668
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d0d78105-7e00-4901-ac42-c303de33403e@linux.dev>
+Date: Mon, 21 Dec 2026 17:25:16 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -91,85 +58,120 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
- rw_semaphore
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>,
- Jan Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>,
- Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
- <20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
-From: Julian Sun <sunjunchao@bytedance.com>
-In-Reply-To: <20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Betterbird (macOS/Intel)
+Subject: Re: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low
+ protection requests
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ JP Kobryn <jp.kobryn@linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <shuah@kernel.org>, davem@davemloft.net,
+ Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>, KP Singh <kpsingh@kernel.org>,
+ Tao Chen <chen.dylane@linux.dev>, Mykyta Yatsenko <yatsenko@meta.com>,
+ Leon Hwang <leon.hwang@linux.dev>,
+ Anton Protopopov <a.s.protopopov@gmail.com>, Amery Hung
+ <ameryhung@gmail.com>, Tobias Klauser <tklauser@distanz.ch>,
+ Eyal Birger <eyal.birger@gmail.com>, Rong Tao <rongtao@cestc.cn>,
+ Hao Luo <haoluo@google.com>, Peter Zijlstra <peterz@infradead.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Kees Cook <kees@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Jeff Xu <jeffxu@chromium.org>, mkoutny@suse.com,
+ Jan Hendrik Farr <kernel@jfarr.cc>, Christian Brauner <brauner@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Brian Gerst <brgerst@gmail.com>,
+ Masahiro Yamada <masahiroy@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, Jason Xing <kerneljasonxing@gmail.com>,
+ Paul Chaignon <paul.chaignon@gmail.com>, Lance Yang <lance.yang@linux.dev>,
+ Jiayuan Chen <jiayuan.chen@linux.dev>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Barry Song <baohua@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+References: <cover.1797488932.git.zhuhui@kylinos.cn>
+ <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
+Content-Language: en-US
+From: Hui Zhu <hui.zhu@linux.dev>
+In-Reply-To: <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/21/26 1:44 PM, Andrew Morton wrote:
-> On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
-> 
->> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
->> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
->> concurrent cgwb_release_workfn() executions.
->>
->> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
->> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
->> writeback structures on the same bdi can execute concurrently across
->> CPUs.  Using a mutex serializes all of them: if one worker stalls in
->> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
->> cgwb_release_workfn() workers on that bdi block behind it, delaying
->> memcg/blkcg teardown across the host.  We have observed this in
->> production, with multiple cgwb_release_workfn() workers blocked in
->> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
->>
->> All operations performed by cgwb_release_workfn() under the lock act on
->> per-wb state or are already synchronized internally (wb->work_lock is
->> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
->> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
->> exclusive synchronization against in-flight cgwb_release_workfn()
->> workers.
-> 
-> Looks like a decent change just for more-concurrency reasons, but what
-> is causing workers to get stuck like this?
 
-Inside cgwb_release_workfn(), wb_shutdown(wb) calls 
-flush_delayed_work(&wb->dwork), waiting for any in-flight wb_workfn()
-on that dying cgroup to finish.  On multi-tenant hosts, a single dying
-cgroup can stall in wb_workfn() for minutes (e.g. draining a large dirty
-backlog under tight blk-throttle/iocost limits or slow/degraded storage).
+2026/12/19 14:41, Alexei Starovoitov:
+> On Thu, Dec 17, 2026 at 02:55 PM Hui Zhu <hui.zhu@linux.dev> wrote:
+>> arm that claims something userspace cannot do.  The workload places a
+>> victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
+>> (112M of file cache rewritten continuously) and a one-shot 64M anon burst
+>> C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
+>> pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+> No. This workload doesn't need bpf or an agent. One write is enough:
+>
+>    echo max > T/A/memory.low
+>
+> Then reclaim skips A as long as B has pages to reclaim:
+>
+>    shrink_node_memcgs(T)
+>      mem_cgroup_calculate_protection(T, A)   elow = max
+>      mem_cgroup_below_low(T, A)              elow >= usage, skip A
+>
+> The prog gets the same skip, but only after A loses pages.
+> That wait can help only B and C. The cover shows no gain for them.
+>
+> Tejun asked for a realistic case that user space can't handle:
+> https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
+> Pls don't respin without a workload where the prog beats a static
+> memory.low.
+>
+>> Patches 1-3 are Shakeel Butt's base [3], included so the series stands
+>> alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+> Shakeel's newer RFC removes the call that high_policy() defers:
+> https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/
+> Then patch 2 has nothing to hook.
+>
+> pw-bot: cr
+Hi Alexei,
 
-Meanwhile, other unrelated dying cgroups on the same bdi—often with no
-dirty pages left to flush—also queue cgwb_release_workfn() on other CPUs.
-With a mutex, all of them serialize behind that one slow cgroup's
-wb_shutdown(), stalling memcg/blkcg teardown across the host.
- 
->> Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
->> the read lock in cgwb_release_workfn() and the write lock in
->> cgwb_bdi_unregister().
-> 
-> Oh.  If a worker is stuck while holding the read_lock, doesn't everyone else
-> continue to get stuck in cgwb_bdi_unregister()'s write_lock?
+You are right about the workload. Let me say what the measurement was
+trying to answer, and where it falls short.
 
-cgwb_bdi_unregister() is only called on whole-bdi teardown (disk removal
-or filesystem unmount), not on individual cgroup teardown.
+It answered the question Tejun narrowed to in [1]: "what's left is how
+quickly and how often the protection gets adjusted." The three arms - U
+(a userspace agent writing memory.low), B1 (a bpf_wq poller), B2 (the
+in-hook decision) - run the same policy on the same evidence and differ
+only in where the decision runs, to isolate deciding at the collection
+point from merely running in the kernel. On that narrow question the data
+holds: B2 decides within the pass that steals the working set, the
+out-of-band arms decide after it.
 
-During normal operation on a running host, cgwb_bdi_unregister() is not
-invoked at all—only cgwb_release_workfn() runs as containers/cgroups are
-destroyed.  Taking down_read() lets all other dying cgroups complete
-their cgwb_release_workfn() concurrently without waiting on the one slow
-wb.
+But that is only one point, and I leaned on it too hard. The measurement
+assumed dynamic adjustment is needed and never showed it in the workload.
+A's working set is constant, so one static write to memory.low protects it
+with zero loss - better than any arm. Beating a dynamic agent does not
+justify the hook when a static knob beats them all.
 
-If cgwb_bdi_unregister() is actually called (disk removal/unmount),
-waiting for in-flight cgwb_release_workfn() workers to finish is still
-required to avoid the UAF fixed by 3ee7e8697d58, just as with the
-mutex.
+The next version will cover both points in a workload whose protection
+need changes over time (idle/active phases):
+   - the program beats a static memory.low: a fixed value over-protects the
+     idle phase and starves the siblings, or under-protects the active one;
+   - the program beats a userspace agent: the collection-point decision
+     tracks the changing need faster than out-of-band polling.
+Only the second was measured here; the first is the premise I skipped. I
+will not respin until that workload is in place.
 
+Thanks for the pointer to Shakeel's newer series [2]; I will rebase onto
+it.
 
-Thanks,
--- 
-Julian Sun <sunjunchao@bytedance.com>
+Best,
+Hui
+
+[1] https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
+[2] 
+https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/ 
+
