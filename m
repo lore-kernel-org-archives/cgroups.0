@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874561;
-	b=m+uYNkNWZOswxVgh1j4w3hCbwYwNiEIIlTNquUzVqNyVsR1QzCNJCbGEfUz5cmwQAfH+
-	 askBu2K+w0mXroBaVUtaVgrkN1QtDYtO5SmFsOrb8h6NJjjJw06ONuNhZ95ZL1uGQoprB
-	 VyJ8Z9H6/LXGSSKqxi0g2BfFr5iCEtO8T3JR+BkyhG8aYsM0sJMhlH7oPyDg7J/ySQWbK
-	 cOx73QHpjnkxWScvHB1PZYOOykUclsuxC80Yuwdwz+1BEzcYdU8TQtr1Tmia6TBkEzElt
-	 UMle73pJ2O9DJrGfpkcyfQj9Ofx4qLeie8pZ8F33wH7PgyPJH0xmiKGqEtfuX9b1UZw==
+	t=1797874687;
+	b=YWTnAxhFeKNhChCbowRhnSxexW5PuWCpcflCTk/DXXiJnRONuSq5LkmmwkfZ0A+1SS9P
+	 ik9kpFcx7x5dlih7zpGm8wnT6nqT/NYb2thhniMiQ6dUKjRnGQ/pxpLsYkPH7Je1SKCuu
+	 Dkjrsqg0KocItvzpjEFdOVsnvElcOpGpNS+3YahJqTBvmIwVSNaw6zxBTxyRLxe4yKoiA
+	 dCe0V9U8C+jgLqIKH/7pI7cab4kslWXcBjPCS0Z5B2omgrljZu/vPcK9GyBkZ854MPOsI
+	 AjM/8MsuOOOTdw8mNST44u2g69+WHFt7oEd5PhSTePBYMnbmtlADiL1Rw/B+YgMbzVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h2PJD9qpmU3tWudwNYhibAW0DmRA51cso/VPn+6MUl0=;
-	b=Gu5slHcBz5bdiPY9yrHhbWhVv7mJybPtFDNYOhHeAwuP4X0ul6XwcloH7CjTGMB5D4EO
-	 xbyqurL2LSgxluxvD5rTIY20dpgvDfKwpCLRBuiYIodGlUOuTN8ktOqxznBNQ5MNSiiyi
-	 DURM2M619HYwrkG2CVo+qotLxNZSgLERXKbpgRbSWzjKGXpLKCAtCvkLICkq9GpcjDp46
-	 2AqXuhSdW/H4ArN0S37dOhkLtSRpr3NXwVFSy6qO/ecexMD9NqOpuls7AbXvrhoAuO+Zy
-	 oPzBfvQnCnHrWY2vGquqj9A5xiSqVVAnHGcbFsQIxMAiRWgbCnNwq/k3NR9b6fbsAQw==
+	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
+	b=qUJoKZIcy+hLZWIKNZ8F/EumwhyxKTlN/OeEFFqRqVrdRhlE+ApRHBfU1XKgGuJ0ePJ/
+	 WYVRw4nw3vAPHae3QS1Eyn4H5EjqlMeLSXJlwIOnsqTeksaVGtg9UPPTNdbZs4UyajjXp
+	 R1KQWEHZV1ZXlzbKL3D9cmWZHwNxtdebQ/WduZFctExgyUMFxa5MIOeL2pvXsPONb9o6y
+	 hOiDTpiNyL61m1NHSRpjM8FodIxtGNR97SzK7M2Vetu+dbeR2TSS6lkpWrtXXVWpp4jem
+	 kODmefndoeaTxvSgoi7MuWA+k9aCNc+gBT2rocYkPoV/OO2FkZjzjYU9G7QLyGylNVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jS8Iy/cT";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHWqcnJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C08612A716;
-	Mon, 21 Dec 2026 17:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A65606F9FC;
+	Mon, 21 Dec 2026 17:38:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jS8Iy/cT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C558E1F00AE8;
-	Mon, 21 Dec 2026 17:35:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHWqcnJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA3711F000E7;
+	Mon, 21 Dec 2026 17:38:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874561;
-	bh=h2PJD9qpmU3tWudwNYhibAW0DmRA51cso/VPn+6MUl0=;
+	s=k20260515; t=1797874687;
+	bh=L4F80McIoXuvbzqDQf/W1viofFeMx/EBB6kceBrMayo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jS8Iy/cTxYHmJmyXIPZJeXXh9837e5dcziZ0ATW3SAktQbRpZEU9Y9QSIbiJ5+mUU
-	 +6eeGV3rHBfK0KPRQ4dnbs4dxBteZ6+eGW94zh5QnoFPvi7hMpZU3qYrcD4UtyJOCz
-	 3I4mbNPjUoBswonh5TLXwqsVLy2KVdMkmC3OBFIjFt4iYAsapyO9aNafeu+Bl1xmh1
-	 0pldYqREnA3/4ZlVAEm6CH3W+QdvmSbsLZVuzNzxSj7nSoxnRIKgScx4E3PN3iX038
-	 qF4leu8X/SIUNA5j21oSTx5YnnDw1VGnvYSx2kj6AFxpCG2//IADDDmOqbWa6ts/Qj
-	 G4gtMnoy62o1A==
+	b=FHHWqcnJUkHtBTZ/ktH3BY4TOYOoUJZo5oEDLXtwo1MfYm/+CcWv7YrvRMdoUJbPw
+	 lTBUDd5YOPZbdd28B9oFIlG+SHTTCjwK5UG58q6GWgrnIYHzHzUIMbI4gkZZXvI7Cm
+	 g/qUe6DvhBWGE7eOmHiS43XRoxdeJn2tC9HOapr+uasItaqY79NRudD3+sJsMuePvk
+	 KlISzzps/0YrGbdzw7ZOt+8Wut/mJE8N/GoaQXG/bXZfjkR/ErJH/zSPvqRA91OERJ
+	 quo7INqxM/4k/ePJV9OsrsEP5hxf4FZUJnN1eRE8DGfl5pZ0PVEl5/c7cLNW+uw4D6
+	 0H3V8L9hiBftg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
+Cc: Konstantin Khorenko <khorenko@virtuozzo.com>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	lizefan.x@bytedance.com,
 	hannes@cmpxchg.org,
 	shuah@kernel.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeelb@google.com,
 	cgroups@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/cgroup: read the entire file in read_text()
-Date: Mon, 21 Dec 2026 12:00:51 -0500
-Message-ID: <20261221171316.1184659-736-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH AUTOSEL 7.3] selftests: cgroup: make test_memcg_sock check flushed sock stats
+Date: Mon, 21 Dec 2026 12:02:01 -0500
+Message-ID: <20261221171316.1184659-806-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,354 +77,420 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaojie Sun <sunshaojie@kylinos.cn>
+From: Konstantin Khorenko <khorenko@virtuozzo.com>
 
-[ Upstream commit 47f4cdbc14247502479bdde4511022c16d91eed4 ]
+[ Upstream commit eb69e955de7bdea6aa932fc4cce413ca439a4a5d ]
 
-read_text() issues a single read(2) and returns whatever it got, so a
-caller that asks for a whole file silently gets a prefix of it instead.
-For a seq_file larger than one page it never gets more than that prefix:
-seq_read_iter() copies out at most one internal PAGE_SIZE buffer per call
-and leaves the rest for the next read(2), no matter how much room the
-caller's buffer has.
+test_memcg_sock compares memory.current with the "sock " entry of
+memory.stat. memory.current changes at charge time, "sock " only when
+the memcg stats are flushed: by a memory.stat read once enough updates
+are pending (MEMCG_CHARGE_BATCH per online CPU), or by a periodic,
+deferrable worker. Nothing in the test makes sure a flush happens:
 
-/proc/self/mounts is one of those files, so cg_find_root() only ever sees
-the first 4K of the mount table.  On a machine with ~80 mounts the cgroup2
-entry already sits past that limit: the file is 7177 bytes, the single
-read(2) into the 40K buffer in cg_find_root() returns 4035 bytes, and the
-cgroup2 line starts at offset 4953.  cg_find_root() then fails, and every
-test that calls cg_find_unified_root() -- test_core, test_cpu, test_cpuset,
-test_freezer, test_hugetlb_memcg, test_kill, test_kmem, test_memcontrol,
-test_pids and test_zswap -- exits with SKIP "cgroup v2 isn't mounted"
-without running a single test.
+- tcp_client() takes 16 readings right after connect(). If no flush
+  lands among them, "sock " reads 0, and the test either passes on
+  0 == 0 without checking anything or, once memory.current shows the
+  first charge, cannot pass any more and fails:
 
-proc_mount_contains() searches only that same prefix, so a mount option
-listed later in /proc/mounts is reported as absent, which is what the
-probes in test_memcontrol and test_hugetlb_memcg are based on.
+    not ok 11 test_memcg_sock
 
-Read until the buffer is full or EOF instead.  A partial read is still
-possible when max_len is too small, so callers that deliberately read a
-prefix, such as cg_read_strcmp(), keep working.
+- The final check waits 3 seconds for "sock " to drop to 0, counting on
+  the deferrable worker, which can run later than that on an idle
+  machine.
 
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
+Make the test cause the flushes instead of waiting for them. Every page
+of socket or anonymous memory that comes and goes in the cgroup counts
+towards the flush threshold, and MEMCG_FLUSH_BYTES (twice the vmstat error
+test_kmem allows for) is enough to cross it. After that much, either
+another flush has reset the count or the next memory.stat read flushes.
+
+- tcp_client() sets a small receive buffer before it connects. Only
+  the server's socket is charged to the test cgroup, and with a large
+  receive window its data moves straight on to the client; with few
+  CPUs the client then drains it between reads and "sock " stays near 0.
+  A small window keeps the data queued in the server's socket.
+- tcp_client() then keeps reading, comparing after every read, until
+  "sock " is nonzero and matches memory.current, for up to four times
+  MEMCG_FLUSH_BYTES. A comparison can still miss after a flush: one
+  that came midway leaves "sock " behind, and memory.current also holds
+  the per-CPU charge stock. The budget leaves room for several flushes.
+- After the server has exited, the test allocates and frees
+  MEMCG_FLUSH_BYTES of anonymous memory in the cgroup and reads "sock ",
+  for up to three rounds until it reads 0. The socket memory is
+  uncharged before the first round, so any flush that has gone through
+  all CPUs since sees "sock " at 0. A flush still running in parallel
+  can reset the count before it reaches the CPU that did the uncharge,
+  and the read then misses the uncharge. That flush only has to finish
+  its walk over the CPUs for the next read to see it, and each round
+  gives it the time of another allocation. Three rounds are a margin for
+  a flusher that gets rescheduled midway, not a guarantee: nothing
+  bounds how long it can be held up.
+
+MEMCG_CHARGE_BATCH goes to cgroup_util.h, and test_kmem's
+MAX_VMSTAT_ERROR uses it too.
+
+Assisted-by: LLM
+Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `47f4cdbc14247` to the checked-out v7.3.6 tree.** I
-reproduced the false mount lookup with the local selftest code. Given a
-5,580-byte mount table with cgroup2 at offset 5,510, the original helper
-missed both the mount and its `memory_recursiveprot` option. The
-candidate found both. It applies cleanly, and all ten local cgroup test
-binaries built against it.
+## Summary
 
-I also recommend taking companion commit `94e32742e8199` immediately
-afterward. The reader fix works independently, but it can now reach the
-caller’s 40 KiB limit and stop partway through a mount entry. The
-companion makes the local parser handle that case and applies cleanly
-after this candidate.
+I'd backport this to 7.3.y. It only touches the cgroup selftests, so it
+can't break the kernel. It fixes a test in this tree that fails now and
+then and often passes without checking anything. The author measured
+that on a kernel from just before v7.3 (v7.3-rc7~11). The case against:
+it fixes no kernel bug, it went to for-7.4 with no stable Cc, and an
+earlier fix for the same flakiness (6360d444ae32) never reached 6.18.y.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `selftests/cgroup`. The action is “read.”
-  The intent is to keep reading after a successful short read until EOF
-  or the caller’s buffer limit.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shaojie Sun
-  <sunshaojie@kylinos.cn>` and `Signed-off-by: Tejun Heo
-  <tj@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** The author measured 4,035 bytes on the first read of a
-  7,177-byte mount table, with cgroup2 at offset 4,953. The reported
-  symptoms were false cgroup-v2 skips and missed mount options. The
-  message gives no affected kernel version. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/21/1749)
-- **1.4 Record:** This is an explicit correctness fix. The short read
-  succeeds, so callers receive a valid-looking string and have no
-  indication that more records were available.
+- **1.1 Subject:** Record: `selftests: cgroup:`, verb "make … check". It
+  makes test_memcg_sock compare memory.current with memory.stat "sock "
+  only after the stats have been flushed.
+- **1.2 Tags:** Record: `Assisted-by: LLM`, SoB from Konstantin Khorenko
+  (author), SoB from Tejun Heo (cgroup maintainer). There is no
+  Reported-by, Tested-by, Reviewed-by, Link, Fixes or stable Cc.
+- **1.3 Body:** Record:
+  - memory.current changes when memory is charged, but "sock " only
+    changes when memcg stats are flushed. The test never makes a flush
+    happen.
+  - `tcp_client()` takes 16 readings right after connect(). It either
+    passes vacuously on 0 == 0, or fails with `not ok 11
+    test_memcg_sock` once memory.current shows the charge.
+  - The final 3-second poll relies on a deferrable worker that can run
+    later than that on an idle machine.
+  - The fix makes the test cause the flushes itself: a small SO_RCVBUF,
+    reading up to 4×MEMCG_FLUSH_BYTES, and up to three rounds of anon
+    alloc/free before the final read.
+- **1.4 Hidden fix?** Record: it plainly fixes the test. It does not fix
+  the kernel.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** One hunk in one function, `read_text()`, in
-  `tools/testing/selftests/cgroup/lib/cgroup_util.c`. The diff adds 29
-  lines and removes six.
-- **2.2 Record:** Previously, the helper opened the file, read once,
-  terminated the returned prefix, and closed the descriptor. The new
-  loop appends each successful read, retries `EINTR`, stops at EOF or
-  `max_len - 1`, and NUL-terminates on success. A hard read error is
-  saved before `close()` and returned as negative errno.
-- **2.3 Record:** The bug is treating a short read as EOF. The local
-  proc mounts implementation uses `seq_read_iter()`. One qualification
-  to the commit message matters: its internal buffer starts at
-  `PAGE_SIZE` and can grow for a large record. The fix relies only on
-  the verified fact that a read can return before EOF. [Proc mounts
-  operations](/home/sasha/linux-cve/fs/proc_namespace.c:313) · [Sequence
-  reader](/home/sasha/linux-cve/fs/seq_file.c:209)
-- **2.4 Record:** The loop preserves bounded prefix reads, including the
-  one-character zswap reads. Focused tests passed for EOF, small
-  buffers, interruption, and hard errors. The remaining regression risk
-  is in the mount parser when the destination fills mid-entry.
+- **2.1 Changes:** Record:
+  - `cgroup_util.h`: adds `MEMCG_CHARGE_BATCH 64` (+3 lines).
+  - `test_kmem.c`: `MAX_VMSTAT_ERROR` uses the new macro instead of a
+    literal 64 (1 line changed).
+  - `test_memcontrol.c`: `tcp_client()` and `test_memcg_sock()` change
+    (about +30/−20).
+  - It is selftests only, about 60 lines in total.
+- **2.2 Flow change:** Record:
+  - Reads are now limited by a byte budget instead of a fixed 16
+    retries, and a pass needs `sock > 0`.
+  - The client socket gets SO_RCVBUF = 64K before connect().
+  - The final poll (`cg_read_key_long_poll`, 30×100 ms) becomes up to
+    three rounds of `alloc_anon(MEMCG_FLUSH_BYTES)` followed by a read
+    of "sock ".
+- **2.3 Mechanism:** Record: the test was flaky because of timing. The
+  new code crosses `memcg_vmstats_needs_flush()`'s threshold on purpose,
+  so a memory.stat read flushes. It also stops vacuous 0 == 0 passes.
+- **2.4 Quality:** Record:
+  - The kernel side is untouched, so no kernel regression is possible.
+  - The test itself could still fail in a new way. The author says three
+    rounds is "a margin, not a guarantee".
+  - On machines with many CPUs and 64K pages, MEMCG_FLUSH_BYTES gets
+    large. Mainline has the same behaviour.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the single `read()` to Roman
-  Gushchin’s `84092dbcf9017`, which also used the helper to locate the
-  unified root. Ancestry checks place it in v4.18-rc1 and v4.18, after
-  v4.17. It is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. I inspected the
-  introducing commit identified by blame directly.
-- **3.3 Record:** Relevant local history includes `6c26df84e1f2f` for
-  negative errno returns, `2c754a84ff16a` for the library move, and
-  `e32e6f02168f2` for empty-string comparison. The single-read
-  implementation survived those changes. The candidate was submitted as
-  patch 1 of 2.
-- **3.4 Record:** Shaojie Sun previously contributed local selftest
-  changes `2d19207f3fc8e`, `44f57a2b1b9fa`, and `77bc7e952f660`.
-  `MAINTAINERS` lists the committer, Tejun Heo, as a cgroup maintainer.
-  [Cgroup maintainers](/home/sasha/linux-cve/MAINTAINERS:6646)
-- **3.5 Record:** The reader needs no earlier prerequisite. Its upstream
-  parent and local `HEAD` have the identical file blob, `2596c12cd8645`.
-  The parser fix is a subsequent commit whose parent is this candidate.
+- **3.1 Blame:** Record:
+  - The tcp_client/test_memcg_sock base comes from 5f8f019380b8 (v4.18).
+  - The `sock_post` poll comes from 6360d444ae32 ("make test_memcg_sock
+    robust against delayed sock stats", v6.19). Both are in this tree.
+- **3.2 Fixes tag:** Record: there is none.
+- **3.3 Related changes:** Record: this is patch 2/2. Patch 1/2 is
+  216a983640bce ("skip test_memcg_sock under cgroup.memory=nosocket"),
+  which is not in 7.3.6. Patch 2/2's context includes the
+  `memcg_sockets_disabled()` call that 1/2 adds.
+- **3.4 Author:** Record: Konstantin Khorenko (Virtuozzo) is a
+  contributor, not a maintainer. Tejun applied the patch.
+- **3.5 Dependencies:** Record:
+  - The patch fails a plain `git apply --check` (context mismatch at the
+    nosocket hunk).
+  - `git apply --check -3` applies all three files cleanly.
+  - It has no functional dependency on 1/2. `alloc_anon()`,
+    `cg_read_key_long()` and `cg_run()` all exist in this tree.
 
-### Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched patch 1/2 by exact patch ID. `b4 dig
-  -a` found v1, dated September 21, 2026. The retrieved four-message
-  thread contains the cover letter, both patches, and Tejun Heo’s
-  acceptance of both. It contains no objection, requested revision, or
-  stable nomination. [Original thread](https://lore.kernel.org/all/20260
-  921131556.444661-2-sunshaojie@kylinos.cn/) · [Maintainer reply](https:
-  //lore.kernel.org/all/150a0e69f95d9271881d840ad309f944@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that Tejun Heo, Johannes Weiner,
-  Michal Koutný, Shuah Khan, and the cgroups, linux-kselftest, and
-  linux-kernel lists were included. Tejun’s reply establishes maintainer
-  acceptance. The thread supplies no independent `Tested-by`.
-- **4.3 Record:** The author’s cover letter provides the machine
-  measurements and reports that `test_kill` went from skipping to
-  announcing a four-test plan. That establishes restored test execution
-  on the reported setup. The number of other affected users is unknown.
-  [Author’s test report](https://lists.openwall.net/linux-
-  kernel/2026/09/21/1837)
-- **4.4 Record:** Patch 2/2, `94e32742e8199`, checks for missing mount
-  fields before the parser uses them. This covers a table that exceeds
-  the destination even after short reads are handled. [Companion
-  patch](https://lists.openwall.net/linux-kernel/2026/09/21/1810)
-- **4.5 Record:** I found no stable-specific discussion in the retrieved
-  thread or indexed search results. Direct stable-archive queries
-  returned HTTP 403/404, so the wider stable-list history remains
-  unverified and carries no weight in the decision.
+- **4.1 Thread:** Record:
+  - b4 dig found the v1 series "[PATCH 0/2] selftests: cgroup: fix the
+    flaky and vacuous test_memcg_sock" (2026-10-12). There was only one
+    revision.
+  - Tejun replied "Applied 1-2 to cgroup/for-7.4." Nobody objected and
+    nobody asked for stable.
+  - Cover letter data, on a5ebb76233b79 (v7.3-rc7~11), 30 runs each:
 
-### Phase 5 — Code semantics
+    | Kernel | Unpatched passes (vacuous) | Patched passes (vacuous) |
+    |---|---|---|
+    | debug | 23/30 (19) | 30/30 (0) |
+    | release | 30/30 (12) | 30/30 (0) |
 
-- **5.1 Record:** `read_text()` is the only modified function.
-- **5.2 Record:** Its direct local callers are `cg_read()`,
-  `cg_find_root()`, `proc_mount_contains()`, `cgroup_feature()`,
-  `proc_read_text()`, `is_swap_enabled()`, `zswap_shrinker_enabled()`,
-  and `check_zswap_enabled()`. These run in userspace test processes.
-  [Shared helper](/home/sasha/linux-
-  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:25)
-- **5.3 Record:** The helper calls `open()`, `read()`, and `close()`.
-  The change adds no allocation, locking, or kernel interface.
-- **5.4 Record:** Ten cgroup binaries call `cg_find_unified_root()`,
-  which calls `cg_find_root()`, which reads `/proc/self/mounts`. Nine
-  have a direct skip at that check. **`test_core` is the local
-  exception**: it first attempts a named v1 hierarchy, so loss of v2
-  coverage need not skip the whole binary. `test_memcontrol` and
-  `test_hugetlb_memcg` also inspect mount options. KVM’s access-tracking
-  test reaches the same parser through `cg_find_controller_root()` on
-  its LRU-generation path. [Core fallback](/home/sasha/linux-
-  cve/tools/testing/selftests/cgroup/test_core.c:922) · [Memory option
-  probes](/home/sasha/linux-
-  cve/tools/testing/selftests/cgroup/test_memcontrol.c:1815) · [KVM
-  caller](/home/sasha/linux-
-  cve/tools/testing/selftests/kvm/access_tracking_perf_test.c:573)
-- **5.5 Record:** `test_core` already loops over short reads in
-  `touch_anon()`. The sched_ext selftests have a separate single-read
-  helper used by `file_read_long()` with a 128-byte buffer. I found no
-  corresponding mount-table lookup in that helper. [Cgroup read
-  loop](/home/sasha/linux-
-  cve/tools/testing/selftests/cgroup/test_core.c:28) · [sched_ext
-  helper](/home/sasha/linux-
-  cve/tools/testing/selftests/sched_ext/util.c:14)
+    It also passed 30/30 with only 2 CPUs online.
+- **4.2 Recipients:** Record: To Tejun, Michal Koutný, Shakeel Butt and
+  Johannes Weiner. Cc linux-mm, cgroups and linux-kselftest. No
+  Reviewed-by tags were given.
+- **4.3 Bug report:** Record: there is no separate report. The failure
+  data is in the cover letter.
+- **4.4 Related patches:** Record: the series' 1/2 is 216a983640bce. An
+  unrelated, unmerged series ("memcg: Batch mod_memcg_state() for
+  MEMCG_SOCK") has its own test_memcg_sock deflake. That series is not
+  in mainline.
+- **4.5 Stable discussion:** Record: a lore search found nothing about
+  this commit on stable.
 
-### Phase 6 — Local applicability
+## Phase 5: Semantic analysis
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
-  reports `7.3.6`, and `HEAD` is `1a0388846138e`. The checkout still
-  contains the single read at line 34. [Local
-  implementation](/home/sasha/linux-
-  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:34)
-- **6.2 Record:** `git apply --check --verbose` passed against the
-  checkout. No path or content adjustment is required. The companion
-  also passed a zero-fuzz dry run after the candidate.
-- **6.3 Record:** Path-limited history and direct source inspection
-  found no equivalent reader fix. The local parser also lacks the
-  companion’s field checks. Neither upstream commit is an ancestor of
-  this `HEAD`.
+- **5.1 Functions:** Record: `tcp_client()` and `test_memcg_sock()`,
+  plus the `MAX_VMSTAT_ERROR` macro.
+- **5.2 Callers:** Record: only the test harness calls them
+  (`test_memcontrol`).
+- **5.3 Kernel behaviour the test relies on:** Record:
+  - `memcg_vmstats_needs_flush()` flushes when `stats_updates >
+    MEMCG_CHARGE_BATCH * num_online_cpus()`. `MEMCG_CHARGE_BATCH` is
+    64U, and `memcg_stat_format()` calls `mem_cgroup_flush_stats()`.
+  - This logic is the same in 7.3.6 and origin/master, so the test's
+    assumptions hold here.
+- **5.4 Reachability:** Record: userspace selftest only.
+- **5.5 Similar patterns:** Record: test_kmem's `MAX_VMSTAT_ERROR` uses
+  the same batch reasoning. That is why it is updated here.
 
-### Phase 7 — Subsystem context
+## Phase 6: Local tree (v7.3.6)
 
-- **7.1 Record:** **IMPORTANT for cgroup validation.** The changed
-  source builds into userspace selftests. Its shared use gives one
-  failed discovery check a broad effect across the suite.
-- **7.2 Record:** The latest 20 local commits touching the cgroup
-  selftest directory include cpuset and zswap fixes. The subsystem is
-  active, while blame dates this particular defect to 2018.
+- **6.1 Code present?** Record: yes. The 16-retry loop,
+  `MEMCG_SOCKSTAT_WAIT_RETRIES` and `cg_read_key_long_poll` are all at
+  the lines the patch changes.
+- **6.2 Backport difficulty:** Record: context-only conflict. A 3-way
+  apply is clean, and taking 216a983640bce first makes a direct apply
+  clean.
+- **6.3 Related fixes here?** Record: only 6360d444ae32, the earlier
+  partial fix.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** Affected users are people and CI systems running these
-  selftests, particularly on mount namespaces where the relevant record
-  appears late.
-- **8.2 Record:** The trigger is a successful short read ending before
-  the needed mount or option. It depends on mount-table layout. I
-  exercised the lookup as UID 1000. On the host’s real
-  `/proc/self/mounts`, the original helper read 4,044 of 4,974 bytes.
-  The host’s cgroup2 entry was inside that first chunk, so I used a
-  controlled late-entry table to verify the false lookup separately.
-- **8.3 Record:** **MEDIUM severity.** A mounted hierarchy can be
-  reported absent, entire test binaries can skip, and memory tests can
-  use incorrect option information. The demonstrated impact is lost or
-  misleading validation coverage.
-- **8.4 Record:** **High benefit for affected test runs, low
-  implementation risk.** The candidate recovered both the root and the
-  option in the controlled test. The root and option buffers still hold
-  at most 40,959 and 16,383 data bytes respectively. The companion
-  addresses incomplete fields at the root buffer boundary. [Root buffer
-  and parser](/home/sasha/linux-
-  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) · [Option
-  buffer](/home/sasha/linux-
-  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:553)
+- **7.1 Subsystem:** Record: tools/testing/selftests/cgroup, PERIPHERAL
+  (test code).
+- **7.2 Activity:** Record: active. No later fix to test_memcontrol.c
+  appears in mainline up to 7.4-rc5.
 
-### Phase 9 — Stable decision
+## Phase 8: Impact
 
-- **9.1 Record:** Evidence for backporting includes a measured failure,
-  independent before-and-after verification, ten successful binary
-  builds, an exact preimage match, and maintainer acceptance. The main
-  concern is the fixed-capacity parser boundary. Wider deployment
-  frequency and independent full-suite runtime results remain unknown.
-- **9.2 Record:** The local rules admit a demonstrated user-bothering
-  bug, including failures outside the named crash and corruption
-  examples. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **8.1 Who is affected:** Record: anyone running cgroup selftests on
+  7.3.y, such as stable CI and distro validation.
+- **8.2 Trigger:** Record: normal test runs, more often on debug kernels
+  and idle machines.
+- **8.3 Failure mode:** Record: false failures and vacuous passes. The
+  test does not do its job. Severity is LOW–MEDIUM, and it does not
+  affect kernel users.
+- **8.4 Benefit vs. risk:** Record: modest benefit (a reliable test
+  result on stable) against essentially zero kernel risk.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The bounded loop passed live-
-file and controlled short-read tests. The author also tested
-`test_kill`. |
-| Fixes a real bug affecting users | PASS | The same root and option
-queries failed before the patch and succeeded afterward. |
-| Important issue | PASS | Medium-severity loss of cgroup validation,
-including whole-binary false skips. |
-| Small and contained | PASS | One function, one file, 29 additions and
-six deletions. |
-| No new features or APIs | PASS | The existing helper signature and
-caller-supplied bounds are preserved. |
-| Applies to the local tree | PASS | Identical preimage, successful
-apply check, and successful selftest builds. |
+## Phase 9: Synthesis
 
-- **9.3 Record:** No device-ID, quirk, DT, build, or documentation
-  exception is needed. This is a functional selftest fix.
-- **9.4 Record:** Include the candidate in v7.3.6’s stable series. Its
-  independent benefit is demonstrated, and the follow-up for the
-  remaining parser boundary is available and directly applicable.
+- **For:**
+  - It only touches selftests.
+  - The test is in this tree and was shown to fail (and pass vacuously)
+    on a v7.3-rc7-based kernel.
+  - The author measured the fix on that same base.
+  - The kernel flush logic it relies on is the same as mainline.
+  - It applies cleanly with `-3`.
+- **Against:**
+  - It fixes no kernel bug.
+  - It went to for-7.4 rather than the fixes branch.
+  - The earlier similar deflake, 6360d444ae32, is absent from 6.18.y.
+  - About 60 lines of test logic change.
+- **Stable rules:**
+  1. Correct and tested: PASS (author data on a 7.3-rc7 base).
+  2. Real bug: PASS (the test is broken), though it is not a kernel bug.
+  3. Important: FAIL in the strict sense. Selftest fixes are routinely
+     accepted anyway.
+  4. Small: PASS.
+  5. No new features: PASS.
+  6. Applies: PASS with `-3`, or with 216a983640bce.
+- **Exception category:** test fix. It is not formally an exception
+  category, but such fixes are taken regularly.
 
-### Verification
+**Backport note:** take 216a983640bce first so the patch applies without
+fuzz, or let `git am -3` resolve the context.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject on a named upstream ref. Read the full commit
-body, author, committer, and both trailers with `git show`. |
-| 2 | Inspected the patch, `--numstat`, `git diff --check`, the local
-proc mounts operations, and `seq_read_iter()` allocation and fill paths.
-Confirmed the single hunk and the short-read mechanism. |
-| 3 | Ran line-limited blame, inspected the original file, checked
-release ancestry, and searched path-limited file and author history.
-Compared blob IDs and checked the companion’s parent. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read all
-four archived messages and cross-checked the original submission and
-cover letter against a second archive. An additional newer-revision
-lookup returned HTTP 503. The stable-archive failures are recorded in
-4.5. |
-| 5 | Searched call sites and read the helper bodies, ten test startup
-paths, KVM caller, option probes, and sibling read patterns. Confirmed
-the `test_core` fallback. |
-| 6 | Checked the tag, Makefile, `HEAD`, local file history, ancestry,
-and apply results. The companion dry run passed after correcting the
-path-strip level for the temporary source layout. |
-| 7 | Checked `MAINTAINERS`, the selftest Makefiles, and the latest 20
-path-limited subsystem commits. |
-| 8 | Compiled both helper versions. Compared their live procfs output
-with a read-to-EOF reference, then tested a controlled late mount and
-option. Verified prefix reads, NUL termination, empty input, open
-failure, `EINTR` retry, and a hard error after partial progress. All
-focused checks passed. |
-| 9 | Built all ten local cgroup test binaries with the candidate and
-checked the local stable rules. Full runtime execution of all ten
-binaries was **unverified**. The focused tests used userspace code from
-this checkout on the host kernel. |
+## Verification
+
+- [Phase 1] Read the full commit eb69e955de7bd on origin/master: SoBs
+  from Khorenko and Tejun, `Assisted-by: LLM`, no other tags.
+- [Phase 2] Read the diff: changes are limited to the three selftest
+  files.
+- [Phase 3] `git blame`: the base is from 5f8f019380b8 (v4.18) and the
+  poll from 6360d444ae32 (next-20251219, v6.19). Both are in this tree.
+- [Phase 3] `merge-base --is-ancestor`: eb69e955de7bd and 216a983640bce
+  are both missing from HEAD.
+- [Phase 3] `git apply --check` fails at the `memcg_sockets_disabled()`
+  context. `git apply --check -3` applies cleanly.
+- [Phase 3] `git log eb69e955de7bd..origin/master` shows no follow-up to
+  test_memcontrol.c.
+- [Phase 4] `b4 dig -a`: one v1 series, 2 patches. Thread mbox: cover
+  letter with the 30-run data, and Tejun's "Applied 1-2 to
+  cgroup/for-7.4" with no stable request.
+- [Phase 4] `git describe --contains a5ebb76233b79` gives v7.3-rc7~11,
+  the base the author tested on.
+- [Phase 4] lei search for test_memcg_sock since 2026-10-01: no stable
+  thread, only this series and the unmerged MEMCG_SOCK batching series.
+- [Phase 5] 7.3.6 `mm/memcontrol.c`: `memcg_vmstats_needs_flush()`
+  threshold is `MEMCG_CHARGE_BATCH * num_online_cpus()`, and
+  `memcg_stat_format()` flushes. The same function exists in
+  origin/master.
+- [Phase 5] `include/linux/memcontrol.h:336` has `MEMCG_CHARGE_BATCH
+  64U`, which matches the userspace copy.
+- [Phase 6] `git describe HEAD` is v7.3.6. The code being changed is at
+  test_memcontrol.c:25, :1336, :1369 and :1462, and test_kmem.c:27.
+- [Phase 6] presence.sh 6360d444ae32 on 6.18: ABSENT, so the earlier
+  deflake was not taken there.
+- UNVERIFIED: I did not run the patched test on 7.3.6 myself; the only
+  evidence it works here is the author's runs on v7.3-rc7~11.
 
 **YES**
 
- .../selftests/cgroup/lib/cgroup_util.c        | 35 +++++++++++++++----
- 1 file changed, 29 insertions(+), 6 deletions(-)
+ .../cgroup/lib/include/cgroup_util.h          |  3 ++
+ tools/testing/selftests/cgroup/test_kmem.c    |  2 +-
+ .../selftests/cgroup/test_memcontrol.c        | 47 +++++++++++--------
+ 3 files changed, 31 insertions(+), 21 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/lib/cgroup_util.c b/tools/testing/selftests/cgroup/lib/cgroup_util.c
-index 2596c12cd8645..65cd85c467bb5 100644
---- a/tools/testing/selftests/cgroup/lib/cgroup_util.c
-+++ b/tools/testing/selftests/cgroup/lib/cgroup_util.c
-@@ -24,20 +24,43 @@ bool cg_test_v1_named;
- /* Returns read len on success, or -errno on failure. */
- ssize_t read_text(const char *path, char *buf, size_t max_len)
- {
--	ssize_t len;
-+	size_t total = 0;
-+	ssize_t len, ret;
- 	int fd;
+diff --git a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
+index 5d39c709ac7a4..5307f3bf32a09 100644
+--- a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
++++ b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
+@@ -21,6 +21,9 @@
  
- 	fd = open(path, O_RDONLY);
- 	if (fd < 0)
- 		return -errno;
+ #define DEFAULT_WAIT_INTERVAL_US (100 * 1000) /* 100 ms */
  
--	len = read(fd, buf, max_len - 1);
--
--	if (len >= 0)
--		buf[len] = 0;
-+	/*
-+	 * A single read() is not enough.  procfs and sysfs are backed by
-+	 * seq_file, and seq_read_iter() copies out at most one internal
-+	 * buffer (PAGE_SIZE) per call, leaving the rest for the next read().
-+	 * Reading only once therefore silently drops everything past the
-+	 * first page, no matter how big the caller's buffer is.
-+	 *
-+	 * Loop until the buffer is full or EOF.  A full buffer still means
-+	 * the file may be longer than max_len, but that is now limited by
-+	 * the caller's buffer rather than by a page of seq_file output.
-+	 */
-+	while (total < max_len - 1) {
-+		len = read(fd, buf + total, max_len - 1 - total);
-+		if (len < 0) {
-+			if (errno == EINTR)
-+				continue;
-+			ret = -errno;
-+			goto out;
-+		}
-+		if (!len)
++/* from include/linux/memcontrol.h, which userspace cannot include */
++#define MEMCG_CHARGE_BATCH	64
++
+ /*
+  * Checks if two given values differ by less than err% of their sum.
+  */
+diff --git a/tools/testing/selftests/cgroup/test_kmem.c b/tools/testing/selftests/cgroup/test_kmem.c
+index 437f2d35f205e..30af47ad69793 100644
+--- a/tools/testing/selftests/cgroup/test_kmem.c
++++ b/tools/testing/selftests/cgroup/test_kmem.c
+@@ -24,7 +24,7 @@
+  * the maximum discrepancy between charge and vmstat entries is number
+  * of cpus multiplied by 64 pages.
+  */
+-#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * 64 * get_nprocs())
++#define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
+ 
+ #define KMEM_DEAD_WAIT_RETRIES        80
+ 
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index 6a969b4366478..eae511655195c 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -18,11 +18,14 @@
+ #include <netdb.h>
+ #include <errno.h>
+ #include <sys/mman.h>
++#include <sys/sysinfo.h>
+ 
+ #include "kselftest.h"
+ #include "cgroup_util.h"
+ 
+-#define MEMCG_SOCKSTAT_WAIT_RETRIES        30
++/* enough page updates for a memory.stat read to flush, see MAX_VMSTAT_ERROR in test_kmem.c */
++#define MEMCG_FLUSH_BYTES	\
++	(2 * sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
+ 
+ static bool has_localevents;
+ static bool has_recursiveprot;
+@@ -1333,7 +1336,8 @@ static int tcp_client(const char *cgroup, unsigned short port)
+ 	const char server[] = "localhost";
+ 	struct addrinfo *ai;
+ 	char servport[6];
+-	int retries = 0x10; /* nice round number */
++	long budget = 4 * MEMCG_FLUSH_BYTES;
++	int rcvbuf = 64 * 1024;
+ 	int sk, ret;
+ 	long allocated;
+ 
+@@ -1347,17 +1351,25 @@ static int tcp_client(const char *cgroup, unsigned short port)
+ 	if (sk < 0)
+ 		goto free_ainfo;
+ 
++	/* keep the data in the server's socket, the one charged to the cgroup */
++	ret = setsockopt(sk, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof(rcvbuf));
++	if (ret < 0)
++		goto close_sk;
++
+ 	ret = connect(sk, ai->ai_addr, ai->ai_addrlen);
+ 	if (ret < 0)
+ 		goto close_sk;
+ 
+ 	ret = KSFT_FAIL;
+-	while (retries--) {
++	while (budget > 0) {
+ 		uint8_t buf[0x100000];
+ 		long current, sock;
++		ssize_t len;
+ 
+-		if (read(sk, buf, sizeof(buf)) <= 0)
++		len = read(sk, buf, sizeof(buf));
++		if (len <= 0)
+ 			goto close_sk;
++		budget -= len;
+ 
+ 		current = cg_read_long(cgroup, "memory.current");
+ 		sock = cg_read_key_long(cgroup, "memory.stat", "sock ");
+@@ -1366,7 +1378,7 @@ static int tcp_client(const char *cgroup, unsigned short port)
+ 			goto close_sk;
+ 
+ 		/* exclude the memory not related to socket connection */
+-		if (values_close(current - allocated, sock, 10)) {
++		if (sock > 0 && values_close(current - allocated, sock, 10)) {
+ 			ret = KSFT_PASS;
+ 			break;
+ 		}
+@@ -1411,6 +1423,7 @@ static int test_memcg_sock(const char *root)
+ 	unsigned short port;
+ 	char *memcg;
+ 	long sock_post = -1;
++	int flush_rounds = 3;
+ 
+ 	if (memcg_sockets_disabled())
+ 		return KSFT_SKIP;
+@@ -1468,21 +1481,15 @@ static int test_memcg_sock(const char *root)
+ 	if (cg_read_long(memcg, "memory.current") < 0)
+ 		goto cleanup;
+ 
+-	/*
+-	 * memory.stat is updated asynchronously via the memcg rstat
+-	 * flushing worker, which runs periodically (every 2 seconds,
+-	 * see FLUSH_TIME). On a busy system, the "sock " counter may
+-	 * stay non-zero for a short period of time after the TCP
+-	 * connection is closed and all socket memory has been
+-	 * uncharged.
+-	 *
+-	 * Poll memory.stat for up to 3 seconds (~FLUSH_TIME plus some
+-	 * scheduling slack) and require that the "sock " counter
+-	 * eventually drops to zero.
+-	 */
+-	sock_post = cg_read_key_long_poll(memcg, "memory.stat", "sock ", 0,
+-					 MEMCG_SOCKSTAT_WAIT_RETRIES,
+-					 DEFAULT_WAIT_INTERVAL_US);
++	/* the uncharge is done, but a flush still walking the CPUs can hide it from a read */
++	while (flush_rounds--) {
++		if (cg_run(memcg, alloc_anon, (void *)MEMCG_FLUSH_BYTES))
++			goto cleanup;
++
++		sock_post = cg_read_key_long(memcg, "memory.stat", "sock ");
++		if (!sock_post)
 +			break;
-+		total += len;
 +	}
+ 	if (sock_post)
+ 		goto cleanup;
  
-+	buf[total] = 0;
-+	ret = total;
-+out:
- 	close(fd);
--	return len < 0 ? -errno : len;
-+	return ret;
- }
- 
- /* Returns written len on success, or -errno on failure. */
 -- 
 2.53.0
 
