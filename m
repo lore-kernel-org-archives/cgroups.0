@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846413;
-	b=eA0nXmMMXI+Xd0znI3SbFWrnFW18DVEBbTgFWrog5OxsoB4R5Apt1RmToJ6xoXOliuhA
-	 ZvZeGrADdaqiyO8gCw/QRQ8PiTXMo8CP/mPSDZ0cwZIAgDEcGf6iFEW2PWqYJ/vzQ5nAu
-	 /wV+ot7e3CVKENx5WIk3hF+JJnoB2h+vEB8wERByr9INfq+QHVNTP1NW/1VA+/KSbBvXI
-	 DaBVm9SkYhZR1yYh2bK/yNyiKNe3k3uzu0XHZecHTPJRvEliDSOg7w936EI2uXFeoJmVx
-	 mh2zL838ru+fudgghbGesI2VOfrJ54Mi6uN28H8SGzj/ML6Elxoh6BboqXFPIjq5b/A==
+	t=1797846423;
+	b=EvB+6owgSktK8LPBIcMJli9BijeUYrq2Dt2Is35YqDlySGpgHxLDJANiC3zjIN38jKM/
+	 Gd8r65k89vSc5ggRccgq7KlcKks+GYm2RsznjlnfeHj0xsqCvbuQH32qMfPeppggeVwjj
+	 Wzr3SEAViSmJyJmUwMhPncgt6/4dmTEdRARvYteGSZpc5Ak5XCkGaniMa9Wz7+s7wxFUq
+	 BKrQPko5F4eNL0Z9p2F+ZopMUtjHGvthRxu1zey7BleZZD9VeT8AEEwfTKgPfUvCS7EDG
+	 eKs97JpKptDAYwqQ13dmXoxyyKmiCl4ZWCc3Jx/vHbxQ4Q3pbGJypXXVbx43uDRlsog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846413;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:Cc:From:Date:
-	 Message-Id:Content-Transfer-Encoding:Content-Type:To:X-Original-From:
-	 X-Mailer:Subject:Mime-Version;
-	bh=6GnHmeTmsDh3m78w1lAIvZp10edR2DHP6GG78F/ROH4=;
-	b=4hLxQzh23/BPtQbCWpDhj/RaL2s+/NUILI9QN8Pam9Tqf7zPdM54B2nNFDsFyn78BWOi
-	 y3n537T55U6bzvctjFIkYAQY3sQX+8ZuzK3vaV372vA7jSgANedC5Sk0De3O1zn7g7j0y
-	 gXaHAXb95+HAEtL8YjM+LbAEPw5R4/951q942YDPLvYOO0/NKRNvrU3JAvEvJjuHsKfmn
-	 98eaFv/ftEiWiZN6Zr65uHwNWstfsJHBqw9U7je1pGcfMUiP9ivWvAs25nL3liywCZjwK
-	 GT1e11nNsiHZs4wP1yYiZYb/32W3Z4qyUyIbGJBJgn4llFQJNcCJ5IQfme4v1ZgXTmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846423;
+	h=DMARC-Filter:DKIM-Signature:To:Message-Id:X-Lms-Return-Path:
+	 Content-Type:Cc:From:Date:X-Original-From:References:Subject:
+	 Mime-Version:Content-Transfer-Encoding:X-Mailer:In-Reply-To;
+	bh=kLYv2o6SPCItcpD2JcgjcbG8kOxoeEZKNvAgAMQb1dc=;
+	b=Jdk701G6CVTtFt3tvOj3+ILhNVofROznR7u2QbhXTMz3oEVqfPpPST/8j2PSdzfBsuKX
+	 ErUnzDMrMYKZQ7zMrDqnKZEUDGLKELyjl0rOZvmOqVCXPRAPsD8jMwwd9aIeFC6dVJCQ/
+	 7cTvLQnNPiYd3M2jhBc/MlWDWi6+PcSgMZoxBqN2iUwxvv03lKyzCEH3yvcMPpcS++xAW
+	 2F5HODcGWueo37AE5sHf/JuvufVEgM42ZAlV3jniyWdDRKZIJwoiDj44TEkopzmWTy0hu
+	 3xY7AL9gcKHaGmmxSxAr+vWq6EP0NO2NoLEIsEmQXrnR9kjs8yPhlhxa5+wVsfMdajQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="RwEQB/8p";
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="HgJtE/J6";
 	arc=none smtp.remote-ip=209.127.230.112
 Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23863606A332
-	for <cgroups@vger.kernel.org>; Mon, 21 Dec 2026 09:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23863606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD218606A31A
+	for <cgroups@vger.kernel.org>; Mon, 21 Dec 2026 09:47:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD218606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=RwEQB/8p
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=HgJtE/J6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797846407; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797846418; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=6GnHmeTmsDh3m78w1lAIvZp10edR2DHP6GG78F/ROH4=;
- b=RwEQB/8pveQGSRcmeKyUYgr9HR/AwQ4oimkIxdoZzGycMJoxnh/E4l921XwymbTWPwXca8
- 0l9Yw5ZO/e7vc5TcgHxDeHALgPi2A4B18C7AUr6v+BjEWXnbyrdVA8ib24dMzhBHiGA313
- N2+Lh+Tiy5Y9GWv1XRteMStLeDOqrCmBV34RGgsC1QSf7dhK7DYzfgktf/82MpcvG0+DAy
- JNQeo1IlSu1a3mmRZXw/uMhP5S9EoWP9Jh/oYEfK9Aaz6s2OVVBjBXl1+BS+wFVQDSR3sM
- HDv34jpTOyZsiTqrL+yzzgsTXMer7BMPTVXIpHm+rhqAELq49BhStYvPKy8VJg==
-X-Lms-Return-Path: <lba+26b28f585+f7c1ff+vger.kernel.org+zhouchuyi@bytedance.com>
+ bh=kLYv2o6SPCItcpD2JcgjcbG8kOxoeEZKNvAgAMQb1dc=;
+ b=HgJtE/J6DXsNT72g+ymRr1gFuJGg9/G0IO03tySAgi+XbPEktWkczctLWbjStuGs/k8aWJ
+ XMeXddoVGJH/sOxpE39cYY9cXn2bIIrj+2BQaVoxOL/o/J+1DX+z3lH/0VgBTo51WdUaPx
+ uvhNUbG4SbMZXmO9p3L2cFCf6swDmPjP84oAA8pYAf1sU5becWXWjpg7o5BXBs8qYj5bxc
+ 7uL5YeEaqqAe4n2uIcWNz9aV6n3GFd3K7hyizYvcsHRY9ch4Dp+CIcReElNHLueWe8BQNi
+ yC/a07pyRjANMYPbAi+lTHhkUK38xVzv6ztFspgM9YZ+q0XKfDuGhj3vXd8VbA==
+To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+Message-Id: <5fc71abbaadc8b6ce55d28d444d7b486d80856c4.1797845576.git.zhouchuyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b28f590+2c9f4b+vger.kernel.org+zhouchuyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
 	<ast@kernel.org>, <cgroups@vger.kernel.org>, <bpf@vger.kernel.org>, 
 	"Chuyi Zhou" <zhouchuyi@bytedance.com>
 From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Date: Mon, 21 Dec 2026 17:46:03 +0800
-Message-Id: <cover.1797845576.git.zhouchuyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+Date: Mon, 21 Dec 2026 17:46:04 +0800
 X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-Subject: [RFC PATCH v2 0/4] cgroup/rstat: Reduce lock contention in css_rstat_flush()
+References: <cover.1797845576.git.zhouchuyi@bytedance.com>
+Subject: [RFC PATCH v2 1/4] cgroup/rstat: Skip CPUs with no pending updates in css_rstat_flush()
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -65,150 +64,223 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <cover.1797845576.git.zhouchuyi@bytedance.com>
 
-Changes in v2:
- - Move the per-CPU locking from v1 [1] into the common rstat path
-   for base statistics, blkcg and memcg. Limit parallelism to draining
-   backlogs, building update trees and collecting flush lists. Keep
-   the subsystem lock for counter updates and callbacks. This
-   preserves cgrp->bstat, which the BPF collector in the "below"
-   monitoring tool reads directly. Calling bpf_rstat_flush() under
-   rstat_base_lock removes the need for a separate BPF lock and
-   static key.
- - Skip CPUs with no pending work before taking a lock in
-   [RFC PATCH v2 1/4] (suggested by Alexei Starovoitov [2]).
-   This also avoids the single-reader regressions in both cpu.stat
-   tests from v1.
+Base statistics, blkcg and memcg each have a separate rstat lock.
+css_rstat_flush() takes the corresponding lock once per possible CPU
+to drain that CPU's backlog and flush the target subtree.
 
-[1]: https://lore.kernel.org/bpf/cover.1797406441.git.zhouchuyi@bytedance.com/
-[2]: https://lore.kernel.org/bpf/DNMOMYGOUFS9.3I0HV4F3EFTHJ@gmail.com/
+On a system with 240 possible CPUs, reading cpu.stat for a non-root
+cgroup takes rstat_base_lock 240 times for the flush alone, even if
+only four CPUs have pending updates. Readers of unrelated cgroups
+contend on the same lock just to find out that there is no work.
 
-Introduction
-============
+A concurrent flusher can leave the backlog empty and the target
+css off the update tree while counter updates are still pending.
 
-For each possible CPU, css_rstat_flush() takes the subsystem's
-rstat lock before checking for pending updates. Consider a leaf
-cgroup whose tasks are confined to four CPUs by a cpuset. On a
-system with 240 possible CPUs, reading its cpu.stat still takes
-rstat_base_lock 240 times in the flush loop, even if the other
-236 CPUs have no updates to flush.
+Add a sequence counter to each per-CPU backlog to detect concurrent
+flushes. Cover backlog processing and subtree flushing with a single
+seqcount write section under the existing lock. Leave producers
+lockless. Skip the lock if the backlog is empty, the target css is
+off the update tree and no concurrent flush overlaps the checks.
 
-The same lock limits scalability when workers can run on any CPU.
-Readers of different cgroups contend on rstat_base_lock even when
-flushing different CPUs. As more readers spin on the lock, they
-can spend more CPU time in the kernel and complete fewer reads
-per second.
+The cpu.stat tests ran on a two-socket system with 240 logical CPUs.
+Readers ran on fixed CPUs. Workers could run on four CPUs per cgroup
+(bound) or on all 240 CPUs (unbound). No BPF program was attached to
+bpf_rstat_flush(). Each entry is the median of three runs.
 
-The cost of a full scan grows with the number of cgroups on the
-host. On the 240-CPU system, a monitoring agent scanning 1024
-cpu.stat files takes the lock 245,760 times in the flush loop
-alone. With 16 readers splitting the files and the workers free
-to run on any CPU, the median wall time per scan was 81.57 ms.
-The readers ran in parallel and spent an average of 81.39 ms each
-in kernel mode per scan, for a total of 1.30 CPU seconds.
+Each of 48 cgroups ran four busy tasks. The bound groups had disjoint
+CPU sets. Readers split the 48 files evenly and scanned them about
+every 100 ms. Each run measured the median time to read all 48 files
+over 20 scans.
 
-Per-CPU rstat backlog locks
-===========================
+    Time per scan (ms)
+                     Bound                  Unbound
+    Readers     Before     After        Before     After
+          1      0.987     0.274         1.116     0.334
+          2      2.511     0.394         2.569     0.409
+          4      4.162     0.524         4.173     0.548
+          8      3.650     0.882         3.717     0.906
+         16      3.461     2.454         3.539     2.795
 
-Each CPU already has its own backlog and tree of updated cgroups.
-The first patch lets readers skip CPUs with no pending work. The
-next two let readers build flush lists for different CPUs in
-parallel. The last patch staggers the scans.
+In a second test, each of 1024 cgroups had a two-CPU quota and two
+threads. Each thread ran for about 500 us every 20 ms. The four CPUs
+for each bound group were chosen at random. Readers either split the
+files evenly or each scanned all 1024 files in the same order. The two
+cases are identical with one reader.
 
-  1. An empty backlog can mean that another reader has already
-     moved the updates to the tree. Skip a CPU only if its backlog
-     is empty and the target css is off the tree. Use a sequence
-     counter to detect a concurrent flush across both checks.
-     Producers remain lockless.
+    Total reads/s over three seconds
+                               Bound                  Unbound
+    Scan      Readers     Before     After        Before     After
+    Split           1     32,173    63,154        31,922    60,656
+                    2     15,397    31,390        14,767    30,362
+                    4     11,270    33,407        11,059    31,565
+                    8     12,419    30,788        12,092    29,273
+                   16     12,832    24,072        12,422    23,170
 
-     All cgroups in a subsystem share a backlog per CPU. An update
-     to one cgroup can still force readers of unrelated cgroups to
-     take the subsystem lock. With patch 1 alone, 16 readers splitting
-     1024 cpu.stat files reached only 38% of the single-reader rate
-     in the continuous read test.
+    Full            2     15,694    33,770        15,166    30,870
+                    4     11,480    35,848        11,343    34,605
+                    8     12,823    34,496        12,601    33,218
+                   16     13,239    26,437        13,005    26,287
 
-  2. Each css has a single flush list link shared by all CPUs.
-     Building flush lists for different CPUs in parallel would let
-     one flusher overwrite another's links. Move the link to
-     struct css_rstat_cpu so that each CPU has its own copy.
+With 16 readers scheduled to scan once a second, each reader read 64
+files in the split case and 1024 in the full case. Each run measured
+the median time for all readers to finish over ten scans.
 
-     With 64-bit pointers, 240 possible CPUs and blkcg and memcg
-     enabled, the extra links cost 5.625 MiB for 1024 cgroups, or
-     0.54% of all per-CPU memory requested at cgroup creation.
-     Each css loses one pointer.
+    Time per scan (ms)
+                     Bound                  Unbound
+    Scan        Before     After        Before     After
+    Split        79.23     44.39         81.57     46.91
+    Full       1273.22    621.55       1299.14    628.41
 
-  3. Use a separate lock for each CPU's backlog. Hold it while
-     draining the backlog, building the update tree and collecting
-     the target subtree into a flush list. Take the subsystem lock
-     only if the list is non-empty. Hold both locks while updating
-     shared counters and invoking the flush callbacks.
+With 1024 cgroups, single-reader throughput nearly doubles in both
+layouts. When 16 readers split the files, their combined throughput
+increases by 87-88% but reaches only 38% of single-reader throughput.
+Since all cgroups in a subsystem share a backlog per CPU, an
+update to one cgroup can still force readers of unrelated cgroups
+to take the lock.
 
-  4. Readers starting together can still queue on the same sequence
-     of backlog locks. Start each scan at the reader's current CPU
-     and wrap around to visit every possible CPU once.
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/bpf/DNMOMYGOUFS9.3I0HV4F3EFTHJ@gmail.com/
+Link: https://lore.kernel.org/bpf/e4061512-f4f1-4c7f-a249-16a17c221e80@bytedance.com/
+Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+---
+ include/linux/cgroup-defs.h |  2 +-
+ kernel/cgroup/rstat.c       | 54 +++++++++++++++++++++++++++++++------
+ 2 files changed, 47 insertions(+), 9 deletions(-)
 
-Effect
-======
-
-On a two-socket machine with 240 logical CPUs, each of 1024 leaf
-cgroups had a two-CPU quota and two worker threads. Readers ran on
-fixed CPUs and split the files evenly. Workers could run on any CPU.
-No BPF program was attached to bpf_rstat_flush().
-
-Each worker used about 500 us of CPU time every 20 ms. In the
-cpu.stat test, workers ran a compute loop. In the io.stat test,
-each worker issued a 4 KiB direct read per interval. In the
-memory.stat test, it discarded and faulted in 96 anonymous pages
-per interval.
-
-Sixteen readers each scanned 64 files once a second for ten rounds.
-Each run reports the median wall time over the ten rounds.
-
-Total reader sys is the combined CPU time all 16 readers spent in
-kernel mode per scan. For each run, we summed the changes in ru_stime
-from getrusage(RUSAGE_THREAD) across all readers and averaged the
-total over the ten rounds. Since readers can run on different CPUs
-at the same time, this sum can exceed the elapsed wall time.
-
-Both tables show the median of three runs.
-
-Time per scan (ms)       Wall time          Total reader sys
-                      Before     After       Before     After
-                     -------   -------      -------   -------
-cpu.stat               81.57      4.02      1302.23     62.73
-io.stat                92.17      4.16      1469.16     64.64
-memory.stat           103.28      5.30      1150.42     75.85
-
-Wall time and total reader sys fell by 93% to 96% across the three
-files. To measure throughput, each reader then cycled through its
-files for three seconds.
-
-Total reads/s
-Readers                      1         2         4         8        16
-                     --------- --------- --------- --------- ---------
-cpu.stat     Before     31,345    14,882    11,075    12,161    12,496
-             After      63,458    93,400   164,934   277,023   408,004
-io.stat      Before     46,311    15,419     9,592    10,595    11,136
-             After     226,413   416,135   813,187 1,547,956 3,216,360
-memory.stat  Before    137,696   260,936   537,603 1,107,242 2,178,313
-             After     159,127   333,757   698,155 1,422,670 2,920,246
-
-With 16 readers, cpu.stat throughput went from 0.40 to 6.43 times
-the single-reader rate. The single-reader regression seen in v1 [1]
-did not recur. Skipping CPUs with no pending work, as Alexei
-suggested [2], increased single-reader throughput by 90% with
-patch 1 alone.
-
-Chuyi Zhou (4):
-  cgroup/rstat: Skip CPUs with no pending updates in css_rstat_flush()
-  cgroup/rstat: Make the flush list per-CPU
-  cgroup/rstat: Use per-CPU locks to build flush lists
-  cgroup/rstat: Stagger concurrent scans of per-CPU backlogs
-
- include/linux/cgroup-defs.h |  22 +++---
- kernel/cgroup/rstat.c       | 139 ++++++++++++++++++++++++++----------
- 2 files changed, 111 insertions(+), 50 deletions(-)
-
-base-commit: c7b0cdea4a9603ab15e096a16bb15e75fab692b1
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+index 01b7b6ae1a07..51091ceccbb0 100644
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
+@@ -892,7 +892,7 @@ struct cgroup_subsys {
+ 	unsigned int depends_on;
+ 
+ 	spinlock_t rstat_ss_lock;
+-	struct llist_head __percpu *lhead; /* lockless update list head */
++	struct rstat_backlog __percpu *rstat_backlog;
+ };
+ 
+ extern struct percpu_rw_semaphore cgroup_threadgroup_rwsem;
+diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
+index d72fe721cea0..b6b08c7da3cc 100644
+--- a/kernel/cgroup/rstat.c
++++ b/kernel/cgroup/rstat.c
+@@ -3,6 +3,7 @@
+ 
+ #include <linux/cpumask.h>
+ #include <linux/sched/cputime.h>
++#include <linux/seqlock.h>
+ 
+ #include <linux/bpf.h>
+ #include <linux/btf.h>
+@@ -10,8 +11,13 @@
+ 
+ #include <trace/events/cgroup.h>
+ 
++struct rstat_backlog {
++	struct llist_head lhead;	/* lockless update list head */
++	seqcount_spinlock_t seq;	/* odd while this cpu is being flushed */
++};
++
+ static DEFINE_SPINLOCK(rstat_base_lock);
+-static DEFINE_PER_CPU(struct llist_head, rstat_backlog_list);
++static DEFINE_PER_CPU(struct rstat_backlog, rstat_base_backlog);
+ 
+ static void cgroup_base_stat_flush(struct cgroup *cgrp, int cpu);
+ 
+@@ -46,11 +52,17 @@ static spinlock_t *ss_rstat_lock(struct cgroup_subsys *ss)
+ 	return &rstat_base_lock;
+ }
+ 
+-static inline struct llist_head *ss_lhead_cpu(struct cgroup_subsys *ss, int cpu)
++static struct rstat_backlog *ss_backlog_cpu(struct cgroup_subsys *ss, int cpu)
+ {
+ 	if (ss)
+-		return per_cpu_ptr(ss->lhead, cpu);
+-	return per_cpu_ptr(&rstat_backlog_list, cpu);
++		return per_cpu_ptr(ss->rstat_backlog, cpu);
++
++	return per_cpu_ptr(&rstat_base_backlog, cpu);
++}
++
++static inline struct llist_head *ss_lhead_cpu(struct cgroup_subsys *ss, int cpu)
++{
++	return &ss_backlog_cpu(ss, cpu)->lhead;
+ }
+ 
+ /**
+@@ -394,6 +406,22 @@ static inline void __css_rstat_unlock(struct cgroup_subsys_state *css,
+ 	spin_unlock_irq(lock);
+ }
+ 
++/*
++ * Skip this CPU if it has nothing to flush. Use the sequence counter
++ * to detect a concurrent flush even when the backlog is empty and
++ * the target css is off the update tree.
++ */
++static bool css_rstat_can_skip_cpu(struct rstat_backlog *backlog,
++				   struct css_rstat_cpu *rstatc)
++{
++	unsigned int seq;
++
++	return raw_seqcount_try_begin(&backlog->seq, seq) &&
++	       llist_empty(&backlog->lhead) &&
++	       !READ_ONCE(rstatc->updated_next) &&
++	       !read_seqcount_retry(&backlog->seq, seq);
++}
++
+ /**
+  * css_rstat_flush - flush stats in @css's rstat subtree
+  * @css: target cgroup subsystem state
+@@ -421,10 +449,15 @@ __bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
+ 
+ 	might_sleep();
+ 	for_each_possible_cpu(cpu) {
++		struct rstat_backlog *backlog = ss_backlog_cpu(css->ss, cpu);
+ 		struct cgroup_subsys_state *pos;
+ 
++		if (css_rstat_can_skip_cpu(backlog, css_rstat_cpu(css, cpu)))
++			continue;
++
+ 		/* Reacquire for each CPU to avoid disabling IRQs too long */
+ 		__css_rstat_lock(css, cpu);
++		write_seqcount_begin(&backlog->seq);
+ 		pos = css_rstat_updated_list(css, cpu);
+ 		for (; pos; pos = pos->rstat_flush_next) {
+ 			if (is_self) {
+@@ -434,6 +467,7 @@ __bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
+ 			} else
+ 				pos->ss->css_rstat_flush(pos, cpu);
+ 		}
++		write_seqcount_end(&backlog->seq);
+ 		__css_rstat_unlock(css, cpu);
+ 		if (!cond_resched())
+ 			cpu_relax();
+@@ -530,14 +564,18 @@ int __init ss_rstat_init(struct cgroup_subsys *ss)
+ 	int cpu;
+ 
+ 	if (ss) {
+-		ss->lhead = alloc_percpu(struct llist_head);
+-		if (!ss->lhead)
++		ss->rstat_backlog = alloc_percpu(struct rstat_backlog);
++		if (!ss->rstat_backlog)
+ 			return -ENOMEM;
+ 	}
+ 
+ 	spin_lock_init(ss_rstat_lock(ss));
+-	for_each_possible_cpu(cpu)
+-		init_llist_head(ss_lhead_cpu(ss, cpu));
++	for_each_possible_cpu(cpu) {
++		struct rstat_backlog *backlog = ss_backlog_cpu(ss, cpu);
++
++		init_llist_head(&backlog->lhead);
++		seqcount_spinlock_init(&backlog->seq, ss_rstat_lock(ss));
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.20.1
