@@ -1,53 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959056;
-	b=KMFP2uEYSxSA8gH5giu39zR32dTy39DtIjeVYxw6KcKWYQTyCjL3937kztF0Fvnrtaob
-	 OgN0Gr8wQiKoA5UGmQQLpAJp9+5Nf0BPEL3TWQeNe6otTpuQw3IcaNUgvd9dq1jDpWixX
-	 OrHXRLlOKNkZDzmyUxnQ5eVfV8kBcbTAfOoxO/rFhDTDKx+UFu/4QiWNCieQqEqltMGtu
-	 Di8203StXLvGrVxLo40EvaYW39c8pksGCnkaqU8T9eGPeSghljgTrP1OhKgVdn7WKgaV4
-	 IY5w5n8NNDaZPEGVfRDcv6fm5S+t4lTdji9BGbQsC8VMoYuUZ+Kt9MpXBK/3RhC1nwg==
+	t=1797960070;
+	b=2gFcKVOlSbA7hduMZ1WBxwa8Rgae8R2wV/xlEDRHPKHdfmj/rDjj4feSkyZXlVW8xJmy
+	 ChIcs48SFVitdVLycrlmO7NctMsA5lBJdSaenHPN/nAdJwB7zNFiTm6P1QocWc7Yw/Xff
+	 qliUFGLs/ZtCZfVgtq6IcYZv2XtVaJnpnIxpLbKPtb1QXG6R/qBYCb15VbldqP0vg9xfG
+	 wo3RgONytBsoC1DWeT0TMsY4BFWqRu4AaWdn41YDJMwm4xelFahkeq2gXH6EK4ssqRrTv
+	 wMhucRLDIHqkW13XyELksdVaGcxbS4jGREoeAU0CP8X9thJR/Js+2FZ/O/mNG+Fbe9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959056;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qJZ1eLQZ2VgW7c/5vStMw8HLQHNvRTXKb+sbhs55bZE=;
-	b=sohsUxGsRsk6bLE8NqiTdyuRhQCOYZ3D1V14eJRoXNI11lJKhgYTXlL7AT047movAOVT
-	 So8NS+q0J3CEbJ250SzUFI9hUOWfHCl5TbAHUVerj2g4yW6zLLa9wQjKU2F+qWUbTV235
-	 z1g2yxKDk9UJABAJF2VCufdgGODH6Sg6VTimlREPcb8ky3H3gbuqBjpE6wI3iGdrsCGc0
-	 E3rIE2kcKu6uk9MX7y9DBO94PxqVbrD8D5+JiuVe5q3XgRTGaRdFlAU0RfrTVF/pUNyCL
-	 TSMjcy5MPXjxkbnTr+J1iyGQY2gRbT6qK+SkOQ6ZMuDMa+gcMWjj3kSuzDz7G2Z72pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960070;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
+	b=w84lNoVTt9hzwmRx+MQlY/rVBLEorUkpiNBQc5IDM3EcOmHYcUloWwkMIwXQMh0aXRWz
+	 g60A75VGCJIzJq05AUVnwwBYyTPCTx5f2TdrFO4Y3BhjRipGBPI7naFMt3uGSYbvqAgGZ
+	 5qzpNFHJl9xj7vwHNmL6wq70ZmiXGlu3mmET+gG56KD3o9S+EjcOeLibtI0TeGChPq+m5
+	 oKL/WnHriwa1fOUCKEOsVtb73Hy1CGnUaUsIIyZtWM/6J/jnaokgROWLzWRKoqdT0yTJX
+	 BOCw5OMMDnTvAn3ph0EVjvw7+CsfpC8sIBs/zwRt5tP0j3cHCAFXFE1lZFE+uS/zgfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JULUa6kU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8E9606A31A;
-	Tue, 22 Dec 2026 17:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F070606A33B;
+	Tue, 22 Dec 2026 17:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F070606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JULUa6kU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F310E1F000D9;
-	Tue, 22 Dec 2026 17:04:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797959056;
-	bh=qJZ1eLQZ2VgW7c/5vStMw8HLQHNvRTXKb+sbhs55bZE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JULUa6kUqs4fAx/vFZ/mv05Q9iPTZccrbATEoS/tULZleTK0vXw3K+Z7/L39r5TXD
-	 rHxLktU/f7BnRHXCTe6+/zyFx6FIj5XIxzGabbCFc/B9Wz+cg+Af6GyIkh+7TwE/TT
-	 fBVldwzpW5N6TzvFGbwORF39FvOxwTptDhBthiF5iPvtKwOYjrn6JJvgioN2+3dmqf
-	 ph951INSsITjzsvojpF/eZKITx3k7xI01I8qBSaUQkH4fL4iT6NmbXu8mc8hMPG1va
-	 OSUOk74TDHuszoLgfmXoHywsaDlOV1XRAHzETjlM8gOOQ0JHA2h2aXT8Bb0qaNqle3
-	 bQnBQEvOpb9yg==
-Date: Tue, 22 Dec 2026 07:04:15 -1000
-Message-ID: <eb89cacf9176ce222face4a6edf2a04c@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Xing Ma <maxing.lan@bytedance.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@kernel.org>, Jan Kara <jack@suse.cz>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] memcg, writeback: decouple foreign writeback from mem_cgroup_css_free()
-In-Reply-To: <20261222111737.1276827-1-maxing.lan@bytedance.com>
-References: <20261222111737.1276827-1-maxing.lan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk
+Date: Tue, 22 Dec 2026 18:21:05 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797960067;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
+	b=038IJpm4NhQtOERXx3yjCQR7xN1dvFhaEPUklNrBUO5mX3F1K0FborYUQw+O0mJW9x3gF5
+	oNQVsn/JU7MDlXf3R1WoCpY/V/hYoWqvRZwRm4MAW/1b/8+7njWZHMmP3Ou7+iIZ2eLGmx
+	3xocdCstqtpx35GkVDhymH8up274oWyAKzPavI+jpqH1KYffIS8FUaaVtSSme3BbhgeYbJ
+	DczldpIz+1bHlyzm6yx9X2n69Grmfd1ki3wExgbkmC5iIhXYNcbpiL/ItatjrRGt5Oo0x2
+	aUZHzbkAjxLLmq40eMWISwvFT26lIq5LavGjaEnmp9xvX6ajrw8BIdQQ6MeWig==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797960067;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
+	b=BM8earwkdQXHnaob6T1FHaxVXg3jaCNo8cKjn+QScn+lPTHX9P4aECenNMoykhROtGUA/6
+	c79Hh97rNm/WZuCw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Matteo Martelli <matteo.martelli@codethink.co.uk>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v10 0/6] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <20261222172105.hy4ZOg7-@linutronix.de>
+References: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
+ <179795776061.295849.75148836471834947.b4-review@b4>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -57,24 +101,29 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179795776061.295849.75148836471834947.b4-review@b4>
 
-Hello, Xing.
+On 2026-12-22 17:42:40 [+0100], Matteo Martelli wrote:
+> On Tue, 22 Dec 2026 16:38:22 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> > [...]
+> > 
+> > ---
+> > Changes in v10:
+> > - EDITME: describe what is new in this series revision.
+> > - EDITME: use bulletpoints and terse descriptions.
+> > - Link to v9: https://patch.msgid.link/20261218-sched_dl-v9-0-df55d88fc581@linutronix.de
+> 
+> It seems this version only fixes patch 2 (sched: Issue a warning for sysctl
+> sched_rt_runtime_us on !RT_GROUP_SCHED) by adding a semicolon at the end of the
+> msg declaration. Can you confirm Sebastian?
 
-On Tue, Dec 22, 2026 at 11:17:37AM +0800, Xing Ma wrote:
-> mem_cgroup_css_free() runs on cgroup_free_wq (WQ_PERCPU, max_active=1),
-> where it waits in wb_wait_for_completion(&memcg->cgwb_frn[i].done, NULL)
-> solely so in-flight foreign wb_writeback_work items will not dereference
-> memcg->cgwb_frn[i].done after mem_cgroup_free().  When the target block
-> device is slow, throttled, or stalled, this head-of-line blocks that
-> CPU's cgroup_free queue (and across CPUs under multi-cgroup churn,
-> stalls multiple per-CPU queues simultaneously), delaying teardown for
-> unrelated cgroups.
+Oh shoot. Yes, the missing semicolon got added and 6/6 subject line
+contains Drop instead Replace. But this is it. There were no other
+complains.
 
-Why does this matter in the first place?
+> Thanks,
+> Matteo
 
-Thanks.
-
---
-tejun
+Sebastian
