@@ -1,70 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972074;
-	b=5U2FPkrDYpgD9gJRiP9K7XRJMcu4Eo8P+ouCYFdVuO0mnrL+cvSCrVn9ekKXHylPZF1z
-	 TdcGQE4s6FxnmM1WWa1A47ajBScc89Nz4LAXTQvbK73M3cNe0vUeJyZY6P+YSpx+x3lIq
-	 36j4OLk2OCbWMSBV630LyeidL97KO8zg/mvTmu/JZKSEhFG+a0uk/p7Bczfnj2yK2sZzx
-	 KxY+sCEbl1Nr+S/n0hXiMIvbI3HjnI0aHzGdXzzCwa/w5RGh3s8H0gT1blaznW5JSJ3Gv
-	 9Teuy58atKY6iwdYd1WHgFnyiWWdHiMJnrCIh8n80F4dvtKsS7PHu8DRIlty2z6+f1w==
+	t=1797972644;
+	b=t8i4UdkU1YI/nx3JBkn/1j9XRCLVGYlr5eHsaPIIeYP6P5AGkViEKzPL/aItVlXUBbwZ
+	 pBdMqOdVdtIa5B4yy6FifcAo5vTiXIpcKBjZ3sAVAYzJesMLr0INDXA2hl9rE2sF3nZC2
+	 KVIRyUGCuTaYwOXaNkn9/XndNioijNnPG6Z+ETuyGeVfRc+YfgyogpRkEPdhLuekyPudM
+	 CYYzBNol2a6elnJbXj/mn5RKrOp2GWWMwVIudajxNee/sSC6HWcUq7sxnNMoh4x5ZSYuW
+	 70A4abXzM5sq/+DPrV1W908MYk/Jq7oCfdmjEI2gC3rW4vxLppvIkQbegP52SbguxAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972074;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KKLzuD26wZbkj+ivU1nmpUWegfBrlQoCuE0iadI76i8=;
-	b=hZbuZZdE8rG+i7gCLoesqsJqgUzWNmwthrUMsNAKacNIIQ4JMO+/eJqIN/WHMfmBU0Uf
-	 ED7eAloV6mNCYpjRO5mT7VXO8PRGgDIotxJcbUR6P/kkvCkAEXMHW1MR0j8cHEEtJ3cgl
-	 F+tDSB0RPjzBnD6aMYN1m6fOFPSeENgaspYc2pfFLxk4KrmmUqu2crwW//Fx3iwWNOJIs
-	 RqoNUoTwaQh4iYafYZK6GGQo8UTdAc+1RmFi1OCtRo256grOg4nuRGCYSH02QGBK2XLzR
-	 1SAktGvzwPSsEKA6aY6nRad4FijCmXJS4YxpLVtbAbg9eI+SDg8LImke0XPgItsp5bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972644;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3CSMJNjg4KZR1dhd17QOMF6HAXI2d34NqqpcsOMRo7U=;
+	b=knZ9w0rmvnXid8fYLnjBsOeLtez0NIxVUHp1yQdwkNnqUfAU5/uMklMc7hlTY64pWvfW
+	 wFQopWwZ0amo8Xc03VhDsPP/fi0Mmpj0u2w88AKuwV16PMxfYdkw8tclQJrRljZ+Mmmwa
+	 inxlKi9jynRjdTul6zDvJUwO0hrUchlZTknQ5ITzy14UjuWnTHPXecgXOHv/f9T6S8yi3
+	 YXWZUDz6nqYYxgThDRAfPXSkWD/89cEdBdISU31S4avdw7h7xbVu4cPN9aCnGJHJ9qC3k
+	 vwVmN38KGnjE29SvA3Ph32/s2bYgbSlV4UO3S3SO+3zSywqVcvA+/+Om4a/3byurtaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JZFbg3KA;
-	arc=none smtp.remote-ip=95.215.58.187
-Received: from mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RePAIdCj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41722606A339
-	for <cgroups@vger.kernel.org>; Tue, 22 Dec 2026 20:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41722606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC90606A33F;
+	Tue, 22 Dec 2026 20:50:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JZFbg3KA
-X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CGusTMcWL6nIY12rthAriChYC1PMCH6e2p3d7sTHvc4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797972072; v=1; x=1798576872;
- b=JZFbg3KAolrBCwXHld4+jNgAgSs0tinz2MQasmdcFY1jZQUc6c1YFIHWVbtwT880LM9KR83E
- n/cPn1GlFaqdK32IEEMi0azjdFKG2KFI1mdGgBw9/pdyS5+L4XnmienqoPCISY9bui9wlkirF/5
- v0sSbhbnCsM7U7q595Y7HQk4=
-X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ea0ad56b1f96031f;
-	Tue, 22 Dec 2026 20:41:12 +0000
-X-Mizu-Trace-ID: ea0ad56b1f96031f
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 22 Dec 2026 12:41:06 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Christian Brauner <brauner@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Jan Kara <jack@suse.cz>, 
-	Matthew Wilcox <willy@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/7] memcg: effective high limit that avoids
- isolation issues
-Message-ID: <ayrgIugb_TiOEfjc@linux.dev>
-References: <20261122024737.2741569-1-shakeel.butt@linux.dev>
- <e151448509b02bacf3661be14d6539cf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RePAIdCj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2440C1F008B3;
+	Tue, 22 Dec 2026 20:50:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797972644;
+	bh=3CSMJNjg4KZR1dhd17QOMF6HAXI2d34NqqpcsOMRo7U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=RePAIdCjCPZFjWJhhcM+ZPij8U6022lb5ORI4YpBLNCt7DfXD5mSOELJpY5pjn/6r
+	 ZFUFJbmYBGSBrw/pT3+iRtcIJ9puie2H/wN23uYlvkxDdxjDszJBgHiiiKvD7j01ZP
+	 HKuFy+ZWymQipp+pm5gZDyh29qNwXix8/SuF/zsZPf6QctP0IIWUEivrg8jWbsEF9e
+	 HoYSSShmCEIzMB5tySZ5TFRW+knJCUj7zjROZUC1rzfWQX4oXgoHXJRqaqSTmYr5K5
+	 nCHAl5dD/fVfXW+6USQUiyeyXDMMnX/89lHR3x9JlhUKF0LLZ8HLQwSOyR9rYidSU6
+	 0XFF9zkuqquSQ==
+Date: Tue, 22 Dec 2026 10:50:43 -1000
+Message-ID: <fe1a839c7f05f52a9112cf6a85d3376f@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>
+Subject: Re: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter in OOM scans
+In-Reply-To: <ayWr04dDn-If5FWL@linux.dev>
+References: <20261215205342.1042564-1-tj@kernel.org> <20261215205342.1042564-12-tj@kernel.org> <ayWr04dDn-If5FWL@linux.dev>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -75,27 +58,22 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e151448509b02bacf3661be14d6539cf@kernel.org>
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 10:31:59AM -1000, Tejun Heo wrote:
-> Hello, Shakeel.
-> 
-> On Sat, Nov 21, 2026 at 06:47:30PM -0800, Shakeel Butt wrote:
-> > This series is a first step in rethinking the memcg high limit around
-> > isolation. It makes memory.high enforcement asynchronous (to
-> > allocation and charging) again and keeps it effective for large calls.
-> > The task handles the overage on return to userspace, and also inside
-> > the operations that can charge a lot in one call, where it holds no
-> > locks or only the locks of the file it works on:
-> 
-> I generally agree with the design. I'm not too familiar with the mm and fs
-> code that the hooks go into, so please read this with that in mind. Note
-> that sashiko found an issue in the filemap_read() hook in 3/7, which looks
-> valid AFAICS.
-> 
+Hello, Shakeel.
 
-Thanks a lot Tejun for taking a look. I will resolve the sashiko report before
-sending the non-RFC version after 7.5-rc1 is tagged.
+On Fri, Dec 18, 2026 at 01:59:31PM -0800, Shakeel Butt wrote:
+> > -	memcg = mem_cgroup_from_task(victim);
+> > +	/* @victim's own cgroup is not its process's if it's an exited leader */
+> > +	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
+>
+> Any reason we are not changing mem_cgroup_from_task() to do this?
 
-Shakeel
+The charge paths use mem_cgroup_from_task() too. On cgroup1, the threads of a
+process can be in different memcgs and each is charged to its own, which
+going through the process's css_set would change.
+
+Thanks.
+
+--
+tejun
