@@ -1,53 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972791;
-	b=Hhsznl0bq+/xuaj56P/ADyGQdLtyjGAWQCDV4MMtDnaemq3UUsUjMnI3io1WLXW1PDxo
-	 l1p3Fq/lzpsiRuhhYBfGfa1xkfULxpdTF8XnLbbjap2F4/KJWkkGDuuAj+Jzl3swDXIYG
-	 /GIjqIBhWOSHGlAEk4OhoFE+3aLEudout7S2igyrWBD3eBA6RCuvbTMhiJPB2Z6P+njyk
-	 qO5d0sSoLXSNttg05sMgCfiUyTRWn3VSWQF/Vg4k0DN/KIpM3OsIvmtxVYT5Tg4ca/hcK
-	 pTWiLCZuSyb6nI0xnHZ3zTF4kpH2YOjaFGdDOojazOVF1ATDQyvPZ4wZDOohucZ/8mw==
+	t=1797974966;
+	b=DBlswOq6axtUWEdtI3iRCRFLtm4vxio8BENL+tnUmXnQhByGnGKpn4UbCmOl0nnu+dW6
+	 H9XjJtl+ZyJ6Hi1SWFQWitOiXwy0tYVWPGUDaH1wFZJ8fYz5D3+kYmDYH6TMhOUkewNmy
+	 cinq86e3miq0ABHBGIXLcj56vpcgamXGc6IDn1ayHYg2muSlP9wEEj8SNq8Bn3meah7lr
+	 ewLiPp3+/J4giDh1UewvwgQz8zo7aXRzEsRxz86Y2hpE1JEvYuUXV92A8bleVQmkZ2lSI
+	 dELOfkAAmi3+n3RPpoNFXh/yWLjJfjiSKvYg6fGhP5XFDQZuIu1nu4QX4hSkuamrVEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972791;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ihu1Jw2oKv32Nup7zqjOpGzOT7LXFZdZry3clXgn57g=;
-	b=bjKFnbcFRMODafnkbwFcBCz5ml8G3L6LRf98GsiR0284awJYh8P46RwWhSAHyzPpxip8
-	 nX4GZ0cHtr9Gml45VpqW/H+5o4edXBx7DMoBu3P+0ZwWyuolldPGryRz6ZNduZOc/O7dk
-	 q1tyxgI9mjrEffOhT+q8aXucJdLVSxKzHoPPi6/a/g0lC825Q53m9+d8RYqXGmAwbwCMT
-	 LX8QLEJp9wbb3/NdACyDbd69xSl9DzQbTHFBJswNIgPBTpEWzckENO+xLJ4rCyuk7z4MD
-	 knaLbK1FbXxhfMWldBxeyNkaTaw4CwBo96K/aVX++qHUfAWqejQWJi4pHVyxjIU7aAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974966;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=utZAznVHN/Kd96AcdbrntYn6Au684gHaNDgSZcVfY7Q=;
+	b=gnuQl9KFzTUO//q9wUCu1DYajO5K73g9Fqxv6vxIqXUwCnLKOUGH9m6KmYsWSuSrv7qe
+	 +m8YT7Yd5GWK2BiqfPf8hfLAfoqQ985JMrEDPIeBWZ9i+ACUWK+R4oLuYP9ZEE/XVQ+Wi
+	 BK5WPcyE5Y4yL7iXBLVXweC/wyne4h+6Bm2w3VYvInUMqIFxYuXfs+8lN3TcZQptGAbyf
+	 Mbj+mN5FWU40H5hlVJcz85fVihM4lZiHwD9hLKHXhz8tVrWOh2XGIyiv6DmlQSxJHmJNi
+	 8XDqQkEeN/jOGqVR5stXvhuruRJ8Kr9U1PgH6Ee30KDquumILXV0hVopFeAOhS4Dxiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B16hNDKA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAGGORLa;
+	arc=none smtp.remote-ip=91.218.175.66
+Received: from mta0.migadu.com (out-66.mta0.migadu.com [91.218.175.66])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C72606A31A;
-	Tue, 22 Dec 2026 20:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209B7606A333
+	for <cgroups@vger.kernel.org>; Tue, 22 Dec 2026 21:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 209B7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B16hNDKA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698EF1F000D9;
-	Tue, 22 Dec 2026 20:53:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972790;
-	bh=Ihu1Jw2oKv32Nup7zqjOpGzOT7LXFZdZry3clXgn57g=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=B16hNDKAeYAK15drQJgzliP7MuqkS1dijhbyipoO4/0gAJrPXYp40rr7dFFoArKL3
-	 ksau8/80ZZkvrOAnjoNYtecnRBUrFRyYg1h73B0PQ8rVGG0MMzHrLEr7ai4wiwYK43
-	 7QMU9aGcnv6frlE4wuxJSzNZqwtI/z91BL19Lo/dzv8af0Kqb2PTRnhA7u6VfLLzik
-	 jgRfVLSHInlx0qOV4yhdox4v4B7bqSWYNY5NLJrhukcfh0WOjpNj7qQky6i094PpYo
-	 oLfIN7i1SiBr/vsFH8xwCbNWq+B/AiiZYh/xaUUuTRum2EOoxoSMufUo+OC2NC8Oh9
-	 Jdeozl8voU7bQ==
-Date: Tue, 22 Dec 2026 10:53:09 -1000
-Message-ID: <fb5cce0d8e3aa81c848cf6646acb6322@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Christian Brauner <brauner@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Ridong Chen <ridong.chen@linux.dev>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
-Subject: Re: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own cgroup membership
-In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
-References: <20261215205342.1042564-1-tj@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAGGORLa
+X-Envelope-To: cgroups@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=y41PJnCh6avkLtcL8ISIKIxIV1s9TOYQNS1fvPngFWk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797974963; v=1; x=1798579763;
+ b=EAGGORLa4YqSi4KNjiwo13M9DwDqMHj82OP4JZuL1FA/pXov7ZjUTlycp/2cVYz4R+PF5sZH
+ EZOEHGdupfEpV11dSc0rq64ZY1G0ls8KrjLb59ZMsrB7GqEvqEOfbVtnANmgkBihJKwP0SxqbFb
+ 0huf5w3umSLPfXORSh689EOY=
+X-Envelope-To: cgroups@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 46a4fbd00eedf3ea;
+	Tue, 22 Dec 2026 21:29:23 +0000
+X-Mizu-Trace-ID: 46a4fbd00eedf3ea
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 13:29:21 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
+	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill
+ and cgroup.freeze
+Message-ID: <ayrrKHpU4Ujs0zcN@linux.dev>
+References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
+ <50e92efa2fbec41802a865ceec2c0a61@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -58,26 +72,59 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <50e92efa2fbec41802a865ceec2c0a61@kernel.org>
 
-Hello,
+On Tue, Dec 22, 2026 at 08:48:31AM -1000, Tejun Heo wrote:
+> Hello, Shakeel.
+> 
+> On Sat, Dec 19, 2026 at 06:02:32PM -0800, Shakeel Butt wrote:
+> > cgroup.freeze (patch 7) doesn't serialize its writers. New cgroups
+> > inherit the freeze state under css_set_lock. For each cgroup, the walk
+> > sets the freeze state from the cgroup's own cgroup.freeze and its
+> > parent's current state, and updates the frozen state, in one css_set_lock
+> > section, then sets each of its tasks to the state of the cgroup the task
+> > is in at that moment, and wakes the task up after dropping css_set_lock.
+> 
+> Two problems show up without cgroup_freeze_mutex. Both reproduce with a
+> sleep added before the walk:
+> 
+> - 7/8: A second write of the same value returns while the first writer is
+>   still walking. A second "echo 0 > A/cgroup.freeze" comes back right away
+>   with A/B still frozen and its tasks stopped.
+> 
+> - 8/8: P has no tasks of its own and its child C has cgroup.freeze set
+>   with a frozen task. On "echo 1 > P/cgroup.freeze", P reports frozen 1 at
+>   once. If "echo 0 > C/cgroup.freeze" comes in before P's walk reaches C,
+>   C's CGRP_FREEZING_PARENT isn't set yet, so C thaws, P goes back to
+>   frozen 0 and the task runs until P's walk gets to C. This doesn't happen
+>   at 7/8, which reads the parent's state under css_set_lock.
 
-v3 will have the following changes:
+Yeah, I missed these. I will fix in next version.
 
-- Rebase onto cgroup/for-7.6, which has ff056011e9f7 ("mm: memcontrol:
-  don't lose track of exiting OOM victims"), and pass
-  CSS_PROC_ITER_WITH_DEAD in mem_cgroup_scan_tasks() so that the scan keeps
-  seeing exiting OOM victims (#11).
-- Load the pid under RCU in signal_get_leader() (#1).
-- Check that the flags argument is a scalar before marking it precise in
-  the verifier (#12, Kumar).
-- Move cgroup_signal_free() into cgroup.c so that put_css_set_locked() and
-  css_set_skip_iters() don't have to be in include/linux/cgroup.h (#8,
-  Ridong). The two iterators in cgroup_file_ctx stay separate as the union
-  wouldn't save anything material.
-- Collect the review tags.
+> 
+> So, the mutex is needed after all. Can you bring it back with a comment
+> which explains why it's needed? The above should make that more obvious.
+> 
+> >  - Moves inside the tree: a migration, or a CLONE_INTO_CGROUP fork, bumps
+> >    a counter in every cgroup whose subtree holds both its source and its
+> >    destination. The kill walks again if its cgroup's counter changed
+> >    during a walk, until the writer has a fatal signal pending.
+> 
+> A writer inside the tree gets SIGKILL from its own first walk and doesn't
+> walk again, so a task which moves inside the tree during that walk
+> survives. With a sleep added after each cgroup's task walk, a task moved
+> from a cgroup which hasn't been walked yet to one which has is killed when
+> the writer is outside the tree and survives when the writer is inside.
+> 
+> Patching this up in the loop becomes nasty. Kill and freeze are doing the
+> same thing here: push a state down the subtree, apply it to the tasks and
+> catch the tasks which get in while it's in effect. How about unifying the
+> two instead of having kill piggyback on the freezer? ie. the cgroups get
+> marked as being killed the same way they get marked as freezing, a task
+> which gets into a cgroup which is being killed is killed on the spot, and
+> both go through the same walk under the same mutex. Then,
+> subtree_migrate_seq, the re-walk and the fatal signal test can go away.
+> 
 
-Thanks.
-
---
-tejun
+Makes sense. Will follow this in next version.
