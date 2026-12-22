@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960070;
-	b=2gFcKVOlSbA7hduMZ1WBxwa8Rgae8R2wV/xlEDRHPKHdfmj/rDjj4feSkyZXlVW8xJmy
-	 ChIcs48SFVitdVLycrlmO7NctMsA5lBJdSaenHPN/nAdJwB7zNFiTm6P1QocWc7Yw/Xff
-	 qliUFGLs/ZtCZfVgtq6IcYZv2XtVaJnpnIxpLbKPtb1QXG6R/qBYCb15VbldqP0vg9xfG
-	 wo3RgONytBsoC1DWeT0TMsY4BFWqRu4AaWdn41YDJMwm4xelFahkeq2gXH6EK4ssqRrTv
-	 wMhucRLDIHqkW13XyELksdVaGcxbS4jGREoeAU0CP8X9thJR/Js+2FZ/O/mNG+Fbe9A==
+	t=1797964226;
+	b=gUOwD7Llg+ZqyBDmc0Qdd0Nz9HSeQ2foQJkoC4mk6mPlnDQcKISk/JTZa/DmuH0d/mgx
+	 +7aLpFQpPiG/da47I2HJ56MIgRvZNz4CABL22QabCKxeIF7M9OSU9WeiNRt7SOuZPAva4
+	 q+t1h+ob3WL0d44+zImWmhmTnN/UYjbn+R1wxshHU1es6PplesQXubn98kQyKpBsmcD+4
+	 8KddoVl4Aa3FEx0yHR6M+mjRKltN8+JK4iwfTDmJq5Fg1GD3TyIo0XbtTe9RtsJLvB+oV
+	 ykO2E0civdyUxafGvIHK5iT45UQrw3URpypOiZznHsA1WVp+B/kqGe9pFYltfPBPDzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960070;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
-	b=w84lNoVTt9hzwmRx+MQlY/rVBLEorUkpiNBQc5IDM3EcOmHYcUloWwkMIwXQMh0aXRWz
-	 g60A75VGCJIzJq05AUVnwwBYyTPCTx5f2TdrFO4Y3BhjRipGBPI7naFMt3uGSYbvqAgGZ
-	 5qzpNFHJl9xj7vwHNmL6wq70ZmiXGlu3mmET+gG56KD3o9S+EjcOeLibtI0TeGChPq+m5
-	 oKL/WnHriwa1fOUCKEOsVtb73Hy1CGnUaUsIIyZtWM/6J/jnaokgROWLzWRKoqdT0yTJX
-	 BOCw5OMMDnTvAn3ph0EVjvw7+CsfpC8sIBs/zwRt5tP0j3cHCAFXFE1lZFE+uS/zgfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797964226;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uQtWY9zpk4ST9kPv73muwiQY3faZVLyT6SAdoHz9bKo=;
+	b=A6dxn/Dqi6/XCQlXyoBdAqXm21sCPaytG0c+KIA9aQFNifeuRkxJ4b/nkHKH62eZs7Q+
+	 pOE9jmZxDoV/kA2MSVyUn7db+kJABz1MpcTu2bBD3I1BRgN1RI/gawf8dTjmi6Oio/Q70
+	 iRW2Cx5OpLwPFnZNIE/csZ16rQQg4jX1y5cHFOfcqAOj9qNgH6me9ZWo56kEe6LoXpE81
+	 n6uff70Rr6VlG6GubGLxZfYtqTvfDlyCi/1KcEPtgThO3rR5X1b6Dpye9LGwp93DayJlf
+	 oUarsZ5gvQElj7p4p/Fm05n4SFjMZvE+q3lng10gdEPi2UeVrP4RKOWA8CMJngUHdoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AdLq/eYc";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F070606A33B;
-	Tue, 22 Dec 2026 17:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F070606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF982606A333;
+	Tue, 22 Dec 2026 18:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk
-Date: Tue, 22 Dec 2026 18:21:05 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797960067;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
-	b=038IJpm4NhQtOERXx3yjCQR7xN1dvFhaEPUklNrBUO5mX3F1K0FborYUQw+O0mJW9x3gF5
-	oNQVsn/JU7MDlXf3R1WoCpY/V/hYoWqvRZwRm4MAW/1b/8+7njWZHMmP3Ou7+iIZ2eLGmx
-	3xocdCstqtpx35GkVDhymH8up274oWyAKzPavI+jpqH1KYffIS8FUaaVtSSme3BbhgeYbJ
-	DczldpIz+1bHlyzm6yx9X2n69Grmfd1ki3wExgbkmC5iIhXYNcbpiL/ItatjrRGt5Oo0x2
-	aUZHzbkAjxLLmq40eMWISwvFT26lIq5LavGjaEnmp9xvX6ajrw8BIdQQ6MeWig==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797960067;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
-	b=BM8earwkdQXHnaob6T1FHaxVXg3jaCNo8cKjn+QScn+lPTHX9P4aECenNMoykhROtGUA/6
-	c79Hh97rNm/WZuCw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v10 0/6] sched: RT throttling cleanup and a bit of
- documentation
-Message-ID: <20261222172105.hy4ZOg7-@linutronix.de>
-References: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
- <179795776061.295849.75148836471834947.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdLq/eYc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906411F000D9;
+	Tue, 22 Dec 2026 18:30:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797964225;
+	bh=uQtWY9zpk4ST9kPv73muwiQY3faZVLyT6SAdoHz9bKo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=AdLq/eYcEgeMpJmucWlxq/8axclUy8t55qfrWvzixwDaO5IoH2413MB4kdCElrdpj
+	 jOdhXPVgu9wGxkX8VsYUUKV22YDq0gJyH44scGBYGgkBen3ZQ4W+ThIiNs4+ziNWdr
+	 fc2WQ/Ly9W8FAR3Y369geMDRqki5hj2/9B9SvA/LyIbnfiHtK6mDm7qwqj3j/ZL0q7
+	 VlQWi3AKM5F8qYVzoI2GZwx+8uKujTmnV91/bUXfDZmcNK60/bgQCFPefwkYUmnC9e
+	 cIBXAoEhI8useJ0v63Y0c5x3lyH86Y+XB864zu/OEOwyNX68wuZ1Mx6jTNE1o274O1
+	 Exhd6BsRg29oQ==
+Date: Tue, 22 Dec 2026 08:30:24 -1000
+Message-ID: <492f1121c514b813bee596c1c3b40949@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, luca abeni <luca.abeni@santannapisa.it>, Yuri Andriaccio <yurand2000@gmail.com>, bsegall@google.com, cgroups@vger.kernel.org, dietmar.eggemann@arm.com, hannes@cmpxchg.org, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, mgorman@suse.de, mingo@redhat.com, mkoutny@suse.com, rostedt@goodmis.org, vincent.guittot@linaro.org, vschneid@redhat.com, yuri.andriaccio@santannapisa.it, Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [RFC PATCH v7 00/29] Hierarchical Constant Bandwidth Server
+In-Reply-To: <ayJgEA5IxvxB0KM5@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261120120659.2e902463@linux.fritz.box>
+ <6fef47e08a37079c08806b3c57994778@kernel.org>
+ <20261120212418.10221f2e@linux.fritz.box>
+ <06f4c157677f99fc5386dba4c9d68cd2@kernel.org>
+ <20261123084345.4e24e3ca@luca64>
+ <awQTy09VbrDn9RpA@jlelli-thinkpadt14gen4.remote.csb>
+ <20261127114828.GS49833@noisy.programming.kicks-ass.net>
+ <awmVSkc4T0AuFntw@jlelli-thinkpadt14gen4.remote.csb>
+ <4f3afbc84c522f9477d62a35ad01d5a5@kernel.org>
+ <20261130133822.GE2668564@noisy.programming.kicks-ass.net>
+ <ayJgEA5IxvxB0KM5@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -101,29 +67,60 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179795776061.295849.75148836471834947.b4-review@b4>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-22 17:42:40 [+0100], Matteo Martelli wrote:
-> On Tue, 22 Dec 2026 16:38:22 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> > [...]
-> > 
-> > ---
-> > Changes in v10:
-> > - EDITME: describe what is new in this series revision.
-> > - EDITME: use bulletpoints and terse descriptions.
-> > - Link to v9: https://patch.msgid.link/20261218-sched_dl-v9-0-df55d88fc581@linutronix.de
-> 
-> It seems this version only fixes patch 2 (sched: Issue a warning for sysctl
-> sched_rt_runtime_us on !RT_GROUP_SCHED) by adding a semicolon at the end of the
-> msg declaration. Can you confirm Sebastian?
+Hello, Juri.
 
-Oh shoot. Yes, the missing semicolon got added and 6/6 subject line
-contains Drop instead Replace. But this is it. There were no other
-complains.
+On Wed, Dec 16, 2026 at 10:55:28AM +0100, Juri Lelli wrote:
+> Yuri and Luca are waiting to know what to implement for v8, and I'll
+> have forgotten all of this after the Xmas break :), so let me try to sum
+> up where I think we are. Please correct me where I got you wrong.
 
-> Thanks,
-> Matteo
+The summary matches my understanding. I'm not familiar with the
+scheduling side and am only looking at this from the interface side,
+where I'd like to avoid ending up with the kind of problems the cgroup1
+interface had, so please read the following with that in mind.
 
-Sebastian
+>  - per-CPU admission. Cgroup servers are added to total_bw like the
+>    fair/ext servers, with a check on each CPU that what is pinned there
+>    fits, i.e. Peter's "give each CPU 100%, subtract the per-cpu demands
+>    and hand out the rest to the global pool";
+
+I'm not familiar with the admission test. Whatever works for you is
+fine with me.
+
+>    Tejun, could you live with a cgroup being either "max" on all CPUs
+>    or carrying an entry (possibly zero) for every CPU?
+
+Yeah, that sounds fine to me. Maybe it can be expressed with a "default"
+key like the one io.weight has?
+
+  # cat cpu.rt.max
+  default max
+  # echo "default runtime=0 period=1000000" > cpu.rt.max
+  # echo "4-10 runtime=400000" > cpu.rt.max
+  # cat cpu.rt.max
+  default runtime=0 period=1000000
+  4-10 runtime=400000 period=1000000
+
+A CPU without its own line follows the default, and cpulist lines are
+rejected while the default is "max". It's close to the default and
+overrides that v7 had, with zero as a regular value.
+
+> 2. Does the bandwidth follow cpuset, or only cpu.rt.max?
+
+My preference would still be keeping the two independent, if that can
+work. With the entries naming the CPUs, the bandwidth is admitted when
+cpu.rt.max is written, so I think the write which would put 1.6 on
+CPU 2 in Peter's example would be refused there.
+
+AFAICS, not every change to a cgroup's effective CPUs can be refused,
+e.g. the cpuset controller being disabled in the parent or a CPU coming
+online. If the bandwidth follows cpuset, those can leave what's in
+effect different from what's configured.
+
+Thanks.
+
+--
+tejun
