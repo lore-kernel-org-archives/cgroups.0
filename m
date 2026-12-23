@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798036615;
-	b=Cb0UR0uzQ6mK/L6dUV/L0B85fVs/mA4MB2y6u4eBurJraYKl/wB0qVn3xlI0biX++KLL
-	 0KJoNJRIc0L2kgANkeL0UWi3YOG9ZdIRoqeR6x+ogYeZ35fqTh4OemejLzXWh2ryCGAAn
-	 uPZcedhTWxlUzgRmAa0rD+r4QDNx0Kqn4nGexXW1o0Lb6LA1ltYP1fdawRTZoE6q1n6Cs
-	 K8qC5YDmaCSd7dUF/fuz5q8l0HjaqGPnWGpZNB8mqBfVdfvtWep20/eOlP5dqj7lUfUKw
-	 mPEuNrNftDHd+jplO+keaKbhBFPSkGaKuO1xpB4MPV4XBqVNQrZR916/FZIBf3AT0GQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036615;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Cni7CBXPTjCVtACDkjLHqGaM64L7vfWuw8zWjbVqBxs=;
-	b=dP+daFtzLFOYWYycCfd5jXcCqUTGeMeEdiJgch+1GUQzN+koHUCgSrE5t0huJTfaQFoP
-	 VMqxLVHJdI/o/ogrXxQbjsfbQ8QU9pUvXfhpBJPs6laQ56eOLH8e8Tw4xFHclZp0s2q+J
-	 DdfocnSZa9hJdZr/ToxlnrOPByaddKNEuB6h1y0oaSkGFr6iz0NCtahTRPKzlfkHoGrso
-	 6+AQAb3p7dULyw4iwbtnw2k9kgDwikjzR0uBS7HgiJbgLvDu3s/7J6/KPF/I8LSk50J0O
-	 cTxGKjal/Xlch1d0jBb0PQeMOTEFPWaiveZh0U0rNi517dC/fpBvIunQawcZqEcU57A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD5wZH59;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF977606A33F;
-	Wed, 23 Dec 2026 14:36:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD5wZH59
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798036615;
-	b=YcX1ulMamlD7UcXFNmOASRvorSliz8dylkfvV2rPwZhXDplUn8iwmHrWvbTYG+CqzI7b
-	 Oi7+StNKW4iCCIf0nxMdL93676qBtP/Yup9IPjPGoW+ibLnxgZoGqH4pWLXPAfMqyKO1j
-	 /2suHJCUKiaekJnX7jY2XaeKo+mRYv5HXlBZjHp3FQ1W5KSXIfPh4oLzX8TfECnIQa0wp
-	 ArLV7kqjdzZjaXeCK+XeLQwDdSYD0DOSoVsjwYkiNid+qdVjunUARxVVjmGHUhpVUZzPj
-	 QW5BfNEUTgI7N9BBvjLhnVcjmH9JfqkVYuFbW3R/b1V2hK0g2NvmMRor3K5I5Fgj1jQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798036615;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Cni7CBXPTjCVtACDkjLHqGaM64L7vfWuw8zWjbVqBxs=;
-	b=M6RodivUaClfJViHWtdJ7lWh6GUukXXtT+kSIG2VuBwogyeSvLXI0Z/v9ZATCtKRbrWW
-	 zgR6BBw8ves1P2PxeRZ3ZIPmfxYd9HAlIHRUG1wUirmHYRzR4FuWiAZhDlxFl+21OKgop
-	 j2Ph9/GZfLuzNsnqc9Ma7s3O8f4U7k50BCGk3VduQ5bhVHVv2k9LFah1uqvzaadL3ttiI
-	 jmMBMNggAoiFYYSWMwUK14YysuHQF9GLC/nVgk8cyLm5lbtuQp+EYaZDRWuuO0YM/02FX
-	 peJqZNJIc6glzUGY/3C3oBncpWR1t9MrcJ9MDVNSwX7xVD+Vc9iR51UPSEH48940nTQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798044677;
+	b=ECyeZ7Jp4UIzxfJwk/zOTTb2jmMy+cqs8VUM4hkzBkgyTeWRY6K9Bbn8cDMWUXdP4Lec
+	 IKaCRulgc0LVkdulC3SGm/s55iv44764yJ6jg5yDrQDu7fgxPzJLVMxVicdpXciscSUVk
+	 mne8ZTSVMeAAAcmb2uDVgW5tA6UrqhPl1nm1+SHNTEcethC8zVzWLXMaMXvdd636IGCvf
+	 25fjRb0DGSYhJYJ7ca1Phn/Ff3IMH780h+FOE7xVj8mBrpAl5yvJyX+T4X2+kDqouCx79
+	 ibOcso1+iFqtjxRm2mmr/DCjOw9J4lQPhQwNU8K0+DHaOD+Yzud4tnfpzq8PWW2YIPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044677;
+	h=DMARC-Filter:DKIM-Signature:X-Original-From:Cc:Subject:Message-Id:
+	 Content-Transfer-Encoding:To:Date:X-Mailer:Content-Type:From:
+	 Mime-Version:X-Lms-Return-Path;
+	bh=06GoYsMXfwJu3+KCMPKUqcGzOrdaAGlJbNbR2DPZR4Q=;
+	b=PE93mS0BeOrtywwB1JUGVp3ylu3vd3vk0L/DzPgCLiuyGPm/3dGQOXElteeHgQh5RJMI
+	 T0tLLH+nShsUoISwGkZogsKdp2qxy3Esp3su8/8NphL14YJZq0O2B+PPlioWKbK92EnrN
+	 vVBhgzlswlC7kFPrCW1/S2+rG54qpYGdt46BbcL3cvIjYahei3MyGzf9FgEWrJb6zg/lP
+	 lYnG9EY8sF3tztnG2lQX4SVGGFRbSsO2dEPVjr6e5rgeQnOrmMqzpwP5zioBtnpv9PyP2
+	 TWQ3Q2B9rOBTx7XsqHcc80XVuMTy11wPBsoeuIvpa1lx9nm4UcZvN4fTn8Z+Egopryg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qDjPkYlQ;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A73E21F000DA;
-	Wed, 23 Dec 2026 14:36:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036615;
-	bh=Cni7CBXPTjCVtACDkjLHqGaM64L7vfWuw8zWjbVqBxs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AD5wZH59Fa+t81F5qh6+X7m799j4hojPqlZHxH2TXtv2OKjBx5loR3r+pxRy0xu3z
-	 4Yzmmu4njBmVR/Ny47ZLDAVYDMnQyFGZbRLwDeA4B7fsX2IphbHC83yCucUEd1v780
-	 FJyqvKB3eaqyQBbhPkTokRCdz0j8laA2xWM/P2luqA9AlOm2GjhrMrodxgnfATrz12
-	 uGY5Oc8a5GP31UvL++ClH1tBoPPVoVAS85ZKlM5zurrzQos+a+F8Ff9vMwqxD9hAzn
-	 JesTWYvLZbuYKvlMOFRiojig3JoIBPNSkd6ERW22pr17usrUMwFDKP825H4W9CAKzg
-	 y8c9aNUDV6LmQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 31AD456FFC;
-	Wed, 23 Dec 2026 14:36:54 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Wed, 23 Dec 2026 23:36:54 +0900
-Subject: [PATCH 1/2] mm: zswap: check memory.zswap.max again after
- writeback
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB370606A31A
+	for <cgroups@vger.kernel.org>; Wed, 23 Dec 2026 16:51:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB370606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qDjPkYlQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798044671; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=06GoYsMXfwJu3+KCMPKUqcGzOrdaAGlJbNbR2DPZR4Q=;
+ b=qDjPkYlQRiN/3SNbaegtKXI7sYyvC5yLaPGdzddIH8yKG3b9phwej2jG0J1GHK6CaEnouQ
+ cTL8EV2eQlI5OPNXLlhHeRyYAf7+hbHJjSGqVm7dr9rl3ySaAk3DDvlGQltoiqGt5ncknW
+ 8ZURIAPYM9yfWwfGtzDHXeg2A17HQ7s8NExqdwmUf3HzKGo5gfmvmhrocLYkpzBtqWIHIN
+ 7BkbxeeL3lQmMnQXJjdaqVIzXKvfw54/bYvDd+bR+UA9vjCVSr8BvMtv5xppi6/m1+HUQy
+ oh3qEbrj9fFUT0pMAwI0dU6FKJWAdTcZe2fKfLS4HHdacDCZMfVnGcJZAD5QHA==
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
+	<ast@kernel.org>, <cgroups@vger.kernel.org>, <bpf@vger.kernel.org>, 
+	"Chuyi Zhou" <zhouchuyi@bytedance.com>
+Subject: [PATCH v3 0/5] cgroup/rstat: Reduce lock contention in css_rstat_flush()
+Message-Id: <20261223165031.435143-1-zhouchuyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+Date: Thu, 24 Dec 2026 00:50:26 +0800
+X-Mailer: git-send-email 2.20.1
+Content-Type: text/plain; charset=UTF-8
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -82,120 +63,180 @@ List-Subscribe: <mailto:cgroups+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
-References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
-In-Reply-To: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
-To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
- Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-mm@kvack.org, cgroups@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Joanne Koong <joannelkoong@gmail.com>, 
- =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
- Hao Jia <jiahao.kernel@gmail.com>, 
- "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798036613; l=3821;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=gqKAN3FXtZFC+BpVqGL5uvRvaiueTmNEDPFfp/hwohQ=;
- b=j3HJ74FJLi++7hiVqJXZ5o+a/sUiSuDUpLGi6C1Fvhwlr7a51J4Hi16PjrZ7eoi/P0pV0ryty
- 4cE88sADTGLAEt11SJpcmdVDdef+JEGm1gQ2cSdNH3c4y3Lq45YhLqQ
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b2bfbfd+f8aae7+vger.kernel.org+zhouchuyi@bytedance.com>
 
-From: Daejun Park <daejun7.park@samsung.com>
+Changes in v3:
+ - Drop the RFC tag.
+ - Split the first patch into a refactoring of css_rstat_flush()
+   (patch 1) and the check for pending updates (patch 2).
+ - In patch 2, make css_rstat_exit() take the lock for every possible
+   CPU, as requested by Tejun [3]. Sashiko pointed out [4] that
+   a flusher can still read the per-CPU state after unlinking the css.
+   The write barrier in write_seqcount_end() does not order those
+   reads before the final sequence update. Taking the lock ensures
+   the flusher has finished before the state is freed.
+ - Add a forward declaration of struct rstat_backlog to
+   include/linux/cgroup-defs.h (patch 2, Tejun).
+ - Rebase onto cgroup/for-next. In patch 3, put ->updated_pprev and
+   ->flush_next in a union to avoid growing struct css_rstat_cpu.
+ - Rerun the benchmarks and update the results.
 
-memory.zswap.max is documented as a hard limit. But when a cgroup is at
-the limit, zswap_store() stores the folio if shrink_memcg() wrote back
-at least one entry. With single pages the number of entries then does
-not grow. A large folio adds one entry per page, so usage can keep
-growing: with a limit of 16M, reclaiming 2G of 2M folios took it to
-260M.
+v2: https://lore.kernel.org/bpf/cover.1797845576.git.zhouchuyi@bytedance.com/
+[3]: https://lore.kernel.org/cgroups/b8f545a958a03f5527d5d096c01beec0@kernel.org/
+[4]: https://lore.kernel.org/bpf/sashiko-outbox-281408@kernel.org/
 
-Check the limit again after the writeback. Do it for all sizes, because
-single pages can exceed the limit too, when they compress worse than the
-entries they replace. That case is older than large folio support.
+Changes in v2:
+ - Move the per-CPU locking from v1 [1] into the common rstat path
+   for base statistics, blkcg and memcg. Limit parallelism to draining
+   backlogs, building update trees and collecting flush lists. Keep
+   the subsystem lock for counter updates and callbacks. This
+   preserves cgrp->bstat, which the BPF collector in the "below"
+   monitoring tool reads directly. Calling bpf_rstat_flush() under
+   rstat_base_lock removes the need for a separate BPF lock and
+   static key.
+ - Skip CPUs with no pending work before taking a lock in
+   [RFC PATCH v2 1/4] (suggested by Alexei Starovoitov [2]).
+   This also avoids the single-reader regressions in both cpu.stat
+   tests from v1.
 
-More folios now skip zswap at the limit: 96% of those 2M folios instead
-of 75%, and single pages while a 2M folio keeps usage above the limit.
+[1]: https://lore.kernel.org/bpf/cover.1797406441.git.zhouchuyi@bytedance.com/
+[2]: https://lore.kernel.org/bpf/DNMOMYGOUFS9.3I0HV4F3EFTHJ@gmail.com/
 
-Fixes: b7c0ccdfbafd ("mm: zswap: support large folios in zswap_store()")
-Suggested-by: Yosry Ahmed <yosry@kernel.org>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-Limit 16M, one node, lzo, zswap shrinker off. In all rows but the third,
-half of each page is random and 2G are reclaimed.
+Introduction
+============
 
-                                                    base   patched
-  2M folios, peak usage                             260M     17.1M
-  128K folios, peak usage                           186M     16.1M
-  4K pages, later ones compress worse, peak          34M     16.0M
-  2M folios stored in zswap                          25%        4%
-  256K folios stored in zswap                        46%       26%
-  4K pages stored, 32 next to each 2M folio          66%       34%
-  4K pages stored, 8 next to each 2M folio           40%        8%
+For each possible CPU, css_rstat_flush() takes the subsystem's
+rstat lock before checking for pending updates. Consider a leaf
+cgroup whose tasks are confined to four CPUs by a cpuset. On a
+system with 240 possible CPUs, reading its cpu.stat still takes
+rstat_base_lock 240 times in the flush loop, even if the other
+236 CPUs have no updates to flush.
 
-In the thread about a zero limit, Nhat expected the excess to be bounded
-and self-correcting, because the number of entries does not grow. That
-does not hold for large folios. It does for 4K pages: in the third row
-the base is back at the limit within the next 64M of swapout. There this
-patch is stricter than what Nhat described. Checking only large folios
-again would leave that peak as it is and give 66% and 52% in the last
-two rows. I can send that instead.
+The same lock limits scalability when workers can run on any CPU.
+Readers of different cgroups contend on rstat_base_lock even when
+flushing different CPUs. As more readers spin on the lock, they
+can spend more CPU time in the kernel and complete fewer reads
+per second.
 
-Yosry named this second check as the simple way in that thread, but was
-not sure it is worth fixing there.
-https://lore.kernel.org/CAO9r8zOeR-t6PC2DutwuciVn5S4DYppEEo4Vquqt8gR4SaJ=xg@mail.gmail.com
+The cost of a full scan grows with the number of cgroups on the
+host. On the 240-CPU system, a monitoring agent scanning 1024
+cpu.stat files takes the lock 245,760 times in the flush loop
+alone.
 
-At the limit, the second check flushes the stats again for 3 to 7% of
-the 4K stores and for about half of the 128K, 256K and 2M stores. With
-one reclaimer, swapping out 1.5G of 4K pages took no longer (5 runs per
-kernel). I have not measured many CPUs. For the flush that is already
-there, Joanne saw 0.6 ms of CPU time per store with 20 processes on 80
-CPUs.
+On a 240-CPU Xeon 8582C system with 1024 leaf cgroups, a single reader
+continuously reading cpu.stat achieved 31,363 reads/s. With 16
+readers splitting the same files evenly, aggregate throughput
+dropped to 12,808 reads/s.
 
-Scanning one entry per page of the folio instead of 32 would keep half
-of the 2M folios in zswap. But with a limit of 64M, swapping out 1.5G of
-them then takes 504 ms instead of 121 ms. That can be a separate patch.
+Per-CPU rstat backlog locks
+===========================
 
-Not changed: each concurrent store can still exceed the limit by one
-folio. And after lowering the limit from 256M to 64M, usage was still
-256M when another 484M of 2M folios had been swapped out.
+Each CPU already has its own backlog and tree of updated cgroups.
+The first patch factors out the flush loop. The second lets readers
+skip CPUs with no pending work. The next two let readers build flush
+lists for different CPUs in parallel. The last patch staggers the
+scans.
 
-No Cc: stable. Before commit 6f34b4126b8b ("mm/zswap: support batch
-writeback in shrink_memcg()") in v7.3, one call wrote back a single
-entry per node, so this check would reject most large folios at the
-limit there.
----
- mm/zswap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  1. Factor the flush loop out of css_rstat_flush() so that
+     css_rstat_exit() can call __css_rstat_flush() directly after
+     validating the css. Keep the BPF kfunc's interface unchanged.
 
-diff --git a/mm/zswap.c b/mm/zswap.c
-index cbaf928f869a..033f72840879 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1636,7 +1636,7 @@ bool zswap_store(struct folio *folio)
- 	objcg = get_obj_cgroup_from_folio(folio);
- 	if (objcg && !obj_cgroup_may_zswap(objcg)) {
- 		memcg = get_mem_cgroup_from_objcg(objcg);
--		if (shrink_memcg(memcg)) {
-+		if (shrink_memcg(memcg) || !obj_cgroup_may_zswap(objcg)) {
- 			mem_cgroup_put(memcg);
- 			goto put_objcg;
- 		}
+  2. An empty backlog can mean that another reader has already
+     moved the updates to the tree. Skip a CPU only if its backlog
+     is empty and the target css is off the tree. Use a sequence
+     counter to detect a concurrent flush across both checks.
+     Producers remain lockless. css_rstat_exit() always takes the
+     lock for every possible CPU.
 
--- 
-2.43.0
+     Skipping CPUs with no pending work nearly doubled single-reader
+     cpu.stat throughput for 1024 cgroups.
 
+     All cgroups in a subsystem share a backlog per CPU. An update
+     to one cgroup can still force readers of unrelated cgroups to
+     take the subsystem lock. With patches 1 and 2 alone, 16 readers
+     splitting 1024 cpu.stat files reached only 43% of the single-reader
+     rate in the continuous read test.
 
+  3. Each css has a single flush list link shared by all CPUs.
+     Building flush lists for different CPUs in parallel would let
+     one flusher overwrite another's links. Move the link to
+     struct css_rstat_cpu so that each CPU has its own copy.
+
+     Once a subtree is detached, the flusher no longer needs its
+     back links. Reuse them for the flush list. This saves one
+     pointer per css without increasing per-CPU memory usage.
+
+  4. Use a separate lock for each CPU's backlog. Hold it while
+     draining the backlog, building the update tree and collecting
+     the target subtree into a flush list. Take the subsystem lock
+     only if the list is non-empty. Hold both locks while updating
+     shared counters and invoking the flush callbacks.
+
+  5. Readers starting together can still queue on the same sequence
+     of backlog locks. Start each scan at the reader's current CPU
+     and wrap around to visit every possible CPU once.
+
+Effect
+======
+
+On a two-socket Xeon 8582C machine with 240 logical CPUs, each of 1024 leaf
+cgroups had a two-CPU quota and two worker threads. Readers ran on
+fixed CPUs and split the files evenly. Workers could run on any CPU.
+No BPF program was attached to bpf_rstat_flush().
+
+Each worker used about 500 us of CPU time every 20 ms. In the
+cpu.stat test, workers ran a compute loop. In the io.stat test,
+each worker issued a 4 KiB direct read per interval. In the
+memory.stat test, it discarded and faulted in 96 anonymous pages
+per interval.
+
+Sixteen readers each scanned 64 files once a second for ten rounds.
+Each run reports the median wall time over the ten rounds.
+
+Total reader sys is the combined CPU time all 16 readers spent in
+kernel mode per scan. For each run, we summed the changes in ru_stime
+from getrusage(RUSAGE_THREAD) across all readers and averaged the
+total over the ten rounds. Since readers can run on different CPUs
+at the same time, this sum can exceed the elapsed wall time.
+
+Both tables show the median of three runs.
+
+Time per scan (ms)       Wall time          Total reader sys
+                      Before     After       Before     After
+                     -------   -------      -------   -------
+cpu.stat               78.60      4.08      1256.84     63.72
+io.stat                77.32      4.11      1236.53     64.41
+memory.stat           110.12      3.58      1762.00     49.59
+
+Wall time and total reader sys fell by 95% to 97% across the three
+files. To measure throughput, each reader then cycled through its
+files for three seconds.
+
+Total reads/s
+Readers                      1         2         4         8        16
+                     --------- --------- --------- --------- ---------
+cpu.stat     Before     31,363    14,643    11,594    12,421    12,808
+             After      61,889    83,766   156,044   262,459   382,106
+io.stat      Before     44,887    17,238    11,262    12,370    13,161
+             After     227,118   406,518   780,794 1,412,971 3,115,644
+memory.stat  Before    155,307   288,478   574,565 1,149,588 2,239,371
+             After     178,357   358,159   734,962 1,526,977 3,082,869
+
+With 16 readers, cpu.stat throughput went from 0.41 to 6.17 times
+the single-reader rate. Skipping CPUs with no pending work, as Alexei
+suggested [2], increased single-reader throughput by 87% with
+patches 1 and 2 alone.
+
+Chuyi Zhou (5):
+  cgroup/rstat: Factor out __css_rstat_flush()
+  cgroup/rstat: Skip CPUs with no pending updates in css_rstat_flush()
+  cgroup/rstat: Make the flush list per-CPU
+  cgroup/rstat: Use per-CPU locks to build flush lists
+  cgroup/rstat: Stagger concurrent scans of per-CPU backlogs
+
+ include/linux/cgroup-defs.h |  29 ++++---
+ kernel/cgroup/rstat.c       | 169 ++++++++++++++++++++++++++----------
+ 2 files changed, 138 insertions(+), 60 deletions(-)
+
+base-commit: 9fabb76e333cde72b4b6de9ec15369399e1e3b1f
