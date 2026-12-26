@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.248
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798280791;
-	b=Wxc83pNvv6CuC93jTq6OkKDt+SfMUJaKXIe/XCHQAYuEfCQ5LgD9GnGWps6+JL4KdovD
-	 3fVJcD0GtJiduXLIN1qQWQyLrgiytEqVKE2CUgazZ1084+B5byx8wIGq1RhmzL+xDOnzJ
-	 okIE87mAM+oJWPeJPbL6FUEp96Cld/eYFPGFRFFJ64yZ5qrcPpF1uqHi7yRJBLQjukcHY
-	 kHoeCiN0JK01f8Z68ZTDCyrDRAMtMTIjywnHZYLEcSu4zZHjf3fu0Zjf7gZ0MqikdNhZ7
-	 2K6z5Tt1ZACMeYeB+8Lqcsemzku5OLLSZr7z5pJ6qzuAhXgVEmnEkgYOZ2ifK5P4kLw==
+	t=1798280798;
+	b=eRcyeoFb7ipgfm115wFQ+UxNwPUbDd3THhvKgVl5H0M5mWGdXyxBoR1hfBTkBJmnGWa1
+	 ESHl7cZJL/INki9xahK8CJWR/oNArUuHpKV+ISrqai60fwN2+pNrMcMeLnMlo+zb3kpq6
+	 f92DyCyFzPqWkmkWVZ6xICoVRQzW8hU50hMeCoNygahAhpoBdp+Dy7GlZXKDHrXgL9mO4
+	 RwYAecgslcdZMfqVVMi2+t1Tl+x5up/XOfXyiL67ozkzR8mubSAH7+U030qase1JjziJj
+	 2JNOEFIW0RCHT6Ezv9uskXtVPA4gT/QenvIUPRaGsQEkmlwv2lHq43OhBMFuuS05wKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798280791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798280798;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VsFTkmRzqMeOYWZDs9agwaYPkkjLKotvBwrvNesXat8=;
-	b=PATTTB9Hija+j87n20qElhKjgPlE7kXfmI1QxfUcsB0IwgmDLAMsafa7/zETxjrUmrJO
-	 nXJDKy13SvCzHIio8BlOikNo4uVH3SfjQXgl6k65byzH9izrBJ6YJTrKAR2eoAgomjqzk
-	 iPAtMx66uC58oM8hYCBWhlHP87TP/RetvWGM2C2r+H94d2xxjbpCq1y1kPMAvMQwBhasz
-	 Pb20MtIzuaOLjWkLoo+uTHSMVcqO405QfPdFu70528R2cw8dhBPuCFt10HRGTt2MV6h1E
-	 P3ZcEYCUUR8nZM+W2+2SSDcRm3rZlJKh/+/AlR8zo0M1hOY6X6BAuz/mfTCAhs8jbgQ==
+	bh=guPlVLRmDuHO28pIPfbuWRILFXz9JrenZFTkEGzihF4=;
+	b=a89GzMqyheNQjt+HE9v26vtkIxyu9uhTmL50/BqOZ2eAzRvke6CuUSbDd8OIK41QkLJ+
+	 IkQ0RGOT4Yh8hDURJbfqNYB1/oZ3qDHpU7P8R9LPcE4sKFdvkWpibYJ6INHuQUYarh4Kl
+	 XNnIiG8Q7yk6HhLyAXVWUwjN16NvbEsfnV4Huf+9lj0EDLZoPD0v80qz16PCLHEx5ZYuh
+	 o1WMUkZl1Q98gP90Up9ofNFCWhYcsnHIzlnEMdIwKjnT5rV8kz7DX6RyIqWfPvOTXdoaD
+	 NmXySIf3XhFMmkXuUlgl6uSWhqlV/QeMc1CLZIWc8gUSH04Tx9cPai4x2Gl1/zQvbQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GMzBEW2S;
-	arc=none smtp.remote-ip=95.215.58.248
-Received: from out-248.mta1.migadu.com (out-248.mta1.migadu.com [95.215.58.248])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oJz2rEB8;
+	arc=none smtp.remote-ip=95.215.58.251
+Received: from out-251.mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FAB606A31A
-	for <cgroups@vger.kernel.org>; Sat, 26 Dec 2026 10:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5FAB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CFA5606A31A
+	for <cgroups@vger.kernel.org>; Sat, 26 Dec 2026 10:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CFA5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GMzBEW2S
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oJz2rEB8
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=itqi44hEI+0l25LjJoXwiYRpEYNWGuUKCtZn2Y3TG1A=;
+DKIM-Signature: a=rsa-sha256; bh=XZv+focwyeDTRaQUKe1nGt2QG/yG62jUlDr1wQORpYc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798280788; v=1; x=1798885588;
- b=GMzBEW2SWoZvTGgshAZu8OfuV69MZE57yQruUsUzdas8Rb0iwRX26i4egw41QRhUE8z01Sg/
- 5thIlb5aKlp7Dli7oeoW3fPpxiR0hphpXXTc9Wb0wZeyVAYxcWGnqzJ6Dekv6oDfh21t3KyChKp
- LfjyJQhUmiJ5c8//6UBpge+8=
+ t=1798280795; v=1; x=1798885595;
+ b=oJz2rEB8+KtClpmDDbEl4a35sk/P7KPSq5zKNkvFgl1/InAWjLoHDPiDTX6iChyPJCMNvMD2
+ 7AkL/vnJe4jIXUhmk7cyeSpyw7bJlDaQzLSmX8giillnVj7qCtvWpAfiE1a9GL1u9zLTvSFuvLd
+ CXPXy4AbVvg+9XcP/RD/4LTk=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5e030a028318865e;
-	Sat, 26 Dec 2026 10:26:28 +0000
-X-Mizu-Trace-ID: 5e030a028318865e
+Received: by smtp.migadu.com with ESMTPS id 1bc5ba2c9d170e44;
+	Sat, 26 Dec 2026 10:26:35 +0000
+X-Mizu-Trace-ID: 1bc5ba2c9d170e44
 X-Migadu-Flow: FLOW_OUT
 From: Ridong Chen <ridong.chen@linux.dev>
 To: Waiman Long <longman@redhat.com>,
@@ -56,9 +56,9 @@ Cc: Ridong Chen <ridong.chen@linux.dev>,
 	Guopeng Zhang <zhangguopeng@kylinos.cn>,
 	cgroups@vger.kernel.org,
 	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH 4/6] cgroup/cpuset: use static scratch masks in hotplug path
-Date: Sat, 26 Dec 2026 18:25:42 +0800
-Message-Id: <20261226102544.2971509-5-ridong.chen@linux.dev>
+Subject: [PATCH 5/6] cgroup/cpuset: reuse cpuset_scratch_mask in housekeeping check
+Date: Sat, 26 Dec 2026 18:25:43 +0800
+Message-Id: <20261226102544.2971509-6-ridong.chen@linux.dev>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261226102544.2971509-1-ridong.chen@linux.dev>
 References: <20261226102544.2971509-1-ridong.chen@linux.dev>
@@ -75,113 +75,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Ridong Chen <chenridong@xiaomi.com>
 
-cpuset_handle_hotplug() allocates its own tmpmasks for the default
-hierarchy and silently skips partition updates if the allocation fails.
-Use the shared partition tmpmasks instead, getting them in
-cpuset_hotplug_update_tasks() after cpuset_mutex is acquired since the
-lock is dropped between descendants.
-
-free_tmpmasks() now has no callers, remove it.
+prstate_housekeeping_conflict() allocates and frees a cpumask on every
+call. Reuse the existing static cpuset_scratch_mask instead, which is
+protected by the same cpuset_mutex and is not used by any nested path.
+An allocation failure no longer turns into PERR_HKEEPING.
 
 Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 ---
- kernel/cgroup/cpuset.c | 29 ++++++-----------------------
- 1 file changed, 6 insertions(+), 23 deletions(-)
+ kernel/cgroup/cpuset.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 51231f0d595c..3d0a3c518ac3 100644
+index 3d0a3c518ac3..d7077be909f9 100644
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -606,20 +606,6 @@ static inline int alloc_tmpmasks(struct tmpmasks *tmp)
+@@ -121,8 +121,9 @@ static DEFINE_MUTEX(cpuset_top_mutex);
+ static DEFINE_MUTEX(cpuset_mutex);
+ 
+ /*
+- * Scratch mask for task attachment and sched domain generation. Each user
+- * must initialize the mask and hold cpuset_mutex for its entire use.
++ * Scratch mask for task attachment, sched domain generation and partition
++ * housekeeping checks. Each user must initialize the mask and hold
++ * cpuset_mutex for its entire use.
+  */
+ static cpumask_var_t cpuset_scratch_mask;
+ 
+@@ -606,6 +607,12 @@ static inline int alloc_tmpmasks(struct tmpmasks *tmp)
  	return alloc_cpumasks(pmask, ARRAY_SIZE(pmask));
  }
  
--/**
-- * free_tmpmasks - free cpumasks in a tmpmasks structure
-- * @tmp: the tmpmasks structure pointer
-- */
--static inline void free_tmpmasks(struct tmpmasks *tmp)
--{
--	if (!tmp)
--		return;
--
--	free_cpumask_var(tmp->new_cpus);
--	free_cpumask_var(tmp->addmask);
--	free_cpumask_var(tmp->delmask);
--}
--
++static struct cpumask *get_cpuset_scratch_mask(void)
++{
++	lockdep_assert_cpuset_lock_held();
++	return cpuset_scratch_mask;
++}
++
  static struct tmpmasks *get_partition_tmpmasks(void)
  {
  	struct tmpmasks *tmp = &partition_tmpmasks;
-@@ -3970,13 +3956,12 @@ void cpuset_force_rebuild(void)
- /**
-  * cpuset_hotplug_update_tasks - update tasks in a cpuset for hotunplug
-  * @cs: cpuset in interest
-- * @tmp: the tmpmasks structure pointer
-  *
-  * Compare @cs's cpu and mem masks against top_cpuset and if some have gone
-  * offline, update @cs accordingly.  If @cs ends up with no CPU or memory,
-  * all its tasks are moved to the nearest ancestor with both resources.
-  */
--static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
-+static void cpuset_hotplug_update_tasks(struct cpuset *cs)
+@@ -1330,7 +1337,7 @@ static void partition_xcpus_del(int old_prs, struct cpuset *parent,
+ static enum prs_errcode prstate_housekeeping_conflict(int new_prs, int parent_prs,
+ 				struct cpumask *new_cpus, struct cpumask *del_cpus)
  {
- 	static cpumask_t new_cpus;
- 	static nodemask_t new_mems;
-@@ -3984,6 +3969,7 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
- 	bool mems_updated;
- 	int partcmd = -1;
- 	struct cpuset *parent;
-+	struct tmpmasks *tmp;
+-	cpumask_var_t full_hk_cpus;
++	struct cpumask *full_hk_cpus = get_cpuset_scratch_mask();
+ 	int prs_err = PERR_NONE;
  
- 	wait_attach_done_lock();
- 	if (!is_cpuset_online(cs))
-@@ -3993,9 +3979,11 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
- 	compute_effective_cpumask(&new_cpus, cs, parent);
- 	compute_effective_nodemask(&new_mems, cs, parent);
+ 	WARN_ON_ONCE(parent_prs <= 0);
+@@ -1380,9 +1387,6 @@ static enum prs_errcode prstate_housekeeping_conflict(int new_prs, int parent_pr
+ 	if (parent_prs == PRS_ISOLATED)
+ 		swap(new_cpus, del_cpus);
  
--	if (!tmp || !cs->partition_root_state)
-+	if (!cs->partition_root_state)
- 		goto update_tasks;
- 
-+	tmp = get_partition_tmpmasks();
-+
- 	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
- 				       (cpumask_empty(&new_cpus) &&
- 					partition_is_populated(cs, NULL)))) {
-@@ -4078,14 +4066,11 @@ static void cpuset_handle_hotplug(void)
- 	static nodemask_t new_mems;
- 	bool cpus_updated, mems_updated;
- 	bool on_dfl;
--	struct tmpmasks tmp, *ptmp = NULL;
- 
- 	lockdep_assert_cpus_held();
- 	mutex_lock(&cpuset_mutex);
- 
- 	on_dfl = is_in_v2_mode();
--	if (on_dfl && !alloc_tmpmasks(&tmp))
--		ptmp = &tmp;
- 
- 	/* fetch the available cpus/mems and find out which changed how */
- 	cpumask_copy(&new_cpus, cpu_active_mask);
-@@ -4148,7 +4133,7 @@ static void cpuset_handle_hotplug(void)
- 				continue;
- 			rcu_read_unlock();
- 
--			cpuset_hotplug_update_tasks(cs, ptmp);
-+			cpuset_hotplug_update_tasks(cs);
- 
- 			rcu_read_lock();
- 			css_put(&cs->css);
-@@ -4175,8 +4160,6 @@ static void cpuset_handle_hotplug(void)
- 		rebuild_sched_domains_cpuslocked();
- 	if (update_housekeeping)
- 		queue_work(system_dfl_wq, &hk_sd_work);
+-	if (!alloc_cpumask_var(&full_hk_cpus, GFP_KERNEL))
+-		return PERR_HKEEPING;
 -
--	free_tmpmasks(ptmp);
+ 	/*
+ 	 * Check if del_cpus may contain a CPU that can become an active
+ 	 * housekeeping CPU again.
+@@ -1406,7 +1410,6 @@ static enum prs_errcode prstate_housekeeping_conflict(int new_prs, int parent_pr
+ 	if (!cpumask_weight_andnot(full_hk_cpus, new_cpus))
+ 		prs_err = PERR_HKEEPING;
+ out:
+-	free_cpumask_var(full_hk_cpus);
+ 	return prs_err;
  }
  
- void cpuset_update_active_cpus(void)
 -- 
 2.34.1
 
