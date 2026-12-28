@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798493688;
-	b=B4BAHi9H9FL0WaUd6AsHp9hsf0sE+8bbJn9hoEhU5Sj7PBTDp2nUgkCTMJ/fGpKhhS1z
-	 XXvnwnhnilscx9kFi+jtW1sFPLSNf/TwjfpR6QLPpxm3uOX9vnAvEveyqLyglI77yHyYy
-	 jrupV95ruxX7FtprDFud1GAxpPk1wkAs/qBQb7GADhR/vCfNwy96ELsvpImegCFPXrt6X
-	 35qt2eodNssGw5mu11FFo1OvnbZ/7qiRQfKn0aYyqr48qrCHUa4rF9XZO1n8JOI80QGHT
-	 WdIOu3BTEVrEt5As4LUcTgoJ+hr0l0sCPiyMHErqU/1DsFgcfy0Qd+pL5UdaBVy5tvw==
+	t=1798500719;
+	b=hy3UstlVIHyrRQnsI+23n1Fats/IFNEcK+p/ktItoDJ/KDT4X/g0EauQGPzPJlUIja0m
+	 aytRVKqRwNNKesCUFMcXkTVk47rvXBEV0r8oPmG7no6jqslHg8RJ0VojZQuZUvZ457CzQ
+	 YsTpck2VPOkUnCfR1fX66/MMAfs2+0C2JqIYV0tTEMCDpsz0M1livNnWiib+CE6EIslHc
+	 iP05sNO42Vy8cbszACYepFouOTFQ4WeW2rP/KjDePca/7N/PzZZBfoNmZ2EWZwKc9lBLD
+	 QtwUZhDlWHhLjIdOsDsR5k18kEf3pQ3La4GPkEzYHU8WXIAmuIWp/LvGzc3ZOtp7Aiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798493688;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=16K2xGU0KV9cuPlmIpvOnkMZXHmjFU+sFYJL2SCj+3Q=;
-	b=2SwWgmdPlotDYEFdCBeuR0iraUjFHdrgu0tX0foGCoXPxrakimDY4uQSqbnnwth6xxj/
-	 QVpAsYwRjO3E+Tkh5Rtbe0gQm5s0w1KCmhp+M7syMK+7QZo+YKjzjh1pPLY2QAbmat+MM
-	 l1XWAT27lILETkXTDRGYex34HuM9vhbpITK3LNFB2HqklhjGG9I35L2TVJE9fhkGVmIGr
-	 Z/JSdO/1MpYgQKxKLMLOZWDPoA4XTcsqguGUoV80SsYZGhSpgsZEpj+C8qXGgTtTFQr76
-	 d6iyKP4QVNbL229RmUU/yLx2LpAHNWKFjbEm2o9Gge1RG5ouNpyFf13dPJQrpcGKPEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500719;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
+	b=iWyQtyGRWFwGtKdSYekVdv+Ap/PfAUzn6K8D6G+534fP4hlzyR8IiF4Fl+KPdKYXYFys
+	 ui8jYLcabguUaLJko48BviCu/gM2vemoDLNxkKOIUPJO1OYaVpJzHDquWb/9+BNawrSKr
+	 cb22wy7YnL30Ieu3rfudCeVSpj8w/YWK3YmZNqdoc7o1t21xlRLSWvLwOTltwXdWy8dU5
+	 ISe02c7pYJ7w8rR+cKlZ7H5UaTOkfcZRip4NP+iQBjGv5AOBZ3oSR3LiIWxhMWDTo/pAg
+	 /lZoI428QpCOP13632bmYkKxeyO5LVdwSxyx+qsSw7x3BAzn4MkWmqU98Ih5Xq7DlPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaqRxB6j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPrMCFNh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B9D606A31F;
-	Mon, 28 Dec 2026 21:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576CB606A31F;
+	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaqRxB6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 814301F000D9;
-	Mon, 28 Dec 2026 21:34:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPrMCFNh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F04C1F000DB;
+	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798493687;
-	bh=16K2xGU0KV9cuPlmIpvOnkMZXHmjFU+sFYJL2SCj+3Q=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=gaqRxB6jazpBQBQX3ssLl2To/I3/5Yw5S7qQIGuJaowWzQNt88C9fVwwiV9QbO2H7
-	 WbaPXI3eIKJq7MsueWOlOkQw9eiho6mKDdjWG4DyFz8sFt2OvwcczabotF6REksyDH
-	 6sV4dArni9KtaHQQyGL4B+vcJ0lVCtB7OCZs3iE+d1tHyfjPGSODKUocwbPpGFAqNY
-	 3o41xd08iax8eWT8QdER6gkQvn5IFXPGTyttr0jfmmpkly3+qz4CSLFVqOEeCdgSLN
-	 0qTSyPmebbvpt1qTvwHLEkM9UybN2tktDYEmPrgcjmZYA3J2V0gYm0wwjQCjG78Io/
-	 Wmx44phsH4RAg==
+	s=k20260515; t=1798500718;
+	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
+	h=From:To:Cc:Subject:Date;
+	b=WPrMCFNhr575zmMKhUzwC+bCKI89WmWSGluc08IB1kfzuYKMxgReqNhdgqIGTIndZ
+	 VhcUDhY0AvcZ9e6m4jEJME9YakmWtdBV5QkXGcRZZHaty9X2qrRmVutfSQ6s+o+DzN
+	 /hUKR9i/MDx8wnd3KfryHEH3mUf02UoQLwAf+AqPhZS2lSROHgAaSx/ZhQqo+1FVSK
+	 Ieu0gfR6FcugXQ75AcBf+N1WN/7+YUhfMdeinmRQBMyAyYItw/DQaS8zxn84Wi3p6V
+	 TRvyOMzTP8AFSMeN7NVWlYKdNQ+LevTt3HpRhCrrr8qKALBskYVsJPWTlTamw8tKp8
+	 K4NdTrWYP2qIA==
 From: Roman Gushchin <roman@kernel.org>
-To: Robert Kolchmeyer <rkolchmeyer@google.com>
-Cc: linux-mm@kvack.org,  cgroups@vger.kernel.org,  Shakeel Butt
- <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
-  Johannes Weiner <hannes@cmpxchg.org>,  Michal Hocko <mhocko@kernel.org>,
-  Roman Gushchin <roman.gushchin@linux.dev>,  Muchun Song
- <muchun.song@linux.dev>,  regressions@lists.linux.dev
-Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on
- 64K kernels after f735eebe55f8
-In-Reply-To: <20261228175443.1531068-1-rkolchmeyer@google.com> (Robert
-	Kolchmeyer's message of "Mon, 28 Dec 2026 09:54:40 -0800")
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Mon, 28 Dec 2026 21:34:47 +0000
-Message-ID: <7ia4ecb13x8o.fsf@castle.c.googlers.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Roman Gushchin <roman@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH] mm/memcontrol: cap mem_cgroup_get_max() and fix v1 underflow
+Date: Mon, 28 Dec 2026 23:31:49 +0000
+Message-ID: <20261228233155.4193992-1-roman@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -63,61 +65,57 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Robert Kolchmeyer <rkolchmeyer@google.com> writes:
+A concurrent memory_max_write() setting memory.max to "max" without
+oom_lock lets mem_cgroup_get_max() return PAGE_COUNTER_MAX plus swap.
+On 32-bit, PAGE_COUNTER_MAX is LONG_MAX, so totalpages exceeds
+LONG_MAX and oom_badness() can overflow signed long or wrap negative.
+On cgroup v1, READ_ONCE(memcg->memsw.max) - max can also underflow if
+memory.max and memsw.max are concurrently lowered.
 
-> Hi all,
->
-> We hit a regression after upgrading high-CPU 64K page systems from 6.12 to
-> 6.18 (also observed on 7.0), pointing to commit f735eebe55f8 ("memcg:
-> multi-memcg percpu charge cache").
->
-> Environment & workload
-> ----------------------
-> - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
-> - Standard Kubernetes containers under cgroup v2 with small memory limits
->
-> Before / after observations (6.12 vs. 6.18)
-> -------------------------------------------
-> 1. Higher memory.current without a matching change in memory.stat:
->    On identical hardware and workloads, system containers reported a mean
->    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
->    memory.stat remained unchanged.
->
-> 2. OOM kills on small-limit containers:
->    - In production, a container with memory.max=50M was OOM-killed on ~96% of
->      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
->    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
->      container with memory.max=50M was OOM-killed while actual memory usage
->      was ~29 MiB.
->
-> Reproducer
-> ----------
-> On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
-> memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
-> lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
-> memory.stat stays near actual usage.
->
-> Workaround
-> ----------
-> Setting NR_MEMCG_STOCK back to 1 on 64K page kernels (restoring pre-6.16
-> behavior) eliminated the production OOM kills and brought memory.current
-> reporting back in line with 6.12. We're currently carrying this change in our
-> kernels to avoid this regression.
+Clamp memory.max to totalram_pages() upfront and use
+min(memsw.max, max + total_swap_pages) for memsw accounting, matching
+constrained_alloc() without counting unusable host swap.
 
-Thank you for the report!
+Fixes: 8d387a5f172f ("mm/memcg: simplify mem_cgroup_get_max()")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-290723@kernel.org
+Signed-off-by: Roman Gushchin <roman@kernel.org>
+---
+ mm/memcontrol.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-It's not completely unexpected, a larger NR_MEMCG_STOCK leads to
-a potentially larger charge sitting idle in stocks. And the flushing
-mechanism on the oom path is fully async and best effort.
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index d2f747b0c561..def1a3e93376 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1930,17 +1930,13 @@ void mem_cgroup_print_oom_meminfo(struct mem_cgroup *memcg)
+  */
+ unsigned long mem_cgroup_get_max(const struct mem_cgroup *memcg)
+ {
+-	unsigned long max = READ_ONCE(memcg->memory.max);
++	unsigned long max = min(READ_ONCE(memcg->memory.max), totalram_pages());
+ 
+-	if (do_memsw_account()) {
+-		if (mem_cgroup_swappiness(memcg)) {
+-			/* Calculate swap excess capacity from memsw limit */
+-			unsigned long swap = READ_ONCE(memcg->memsw.max) - max;
+-
+-			max += min(swap, (unsigned long)total_swap_pages);
+-		}
+-	} else {
+-		if (mem_cgroup_swappiness(memcg))
++	if (mem_cgroup_swappiness(memcg)) {
++		if (do_memsw_account())
++			max = min(READ_ONCE(memcg->memsw.max),
++				  max + (unsigned long)total_swap_pages);
++		else
+ 			max += min(READ_ONCE(memcg->swap.max),
+ 				   (unsigned long)total_swap_pages);
+ 	}
 
-But reverting it back to 1 upstream is not a good option either - it
-will regress scenarios with multiple cgroups.
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-What I'd try instead on ARM64 is to reduce MEMCG_CHARGE_BATCH, which is
-64x4k pages on x86-64.
-
-I have some longer-term ideas here, but likely too invasive to backport.
-
-Thanks!
