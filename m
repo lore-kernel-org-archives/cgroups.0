@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562745;
-	b=tIddawsJToP+rh1wGhjFqIQ9i1d2shLvPsOqjIZYjVtJzClT2/cmgchZw5ECAK9CFjGf
-	 yCJZL/0JsKKDrKSiC0Rttho2TPHcdIUOmlKR51SjIx8trqWDLY8jjlGQxlGwBUHJrGBfP
-	 SOF8PfVwcaJS30Td9QyN3fDe+H+61i8H/xk3cccuHRATh9qcZEoSfauTYT5krkQuciFLB
-	 hAko8kuu5m5jNM/Dp8M2xk3xM3DxeI+4bETLnVu9CqEzXxA0SOuA2F0860lQQ1N0zM2Ki
-	 988FalR5gwxXN23GCdH7f9o/TS7yIhLvqayVJcD45tWGGXPLaObDm4390mhxQLRgUNw==
+	t=1798565688;
+	b=2zAwGOx038ix9K30DLQ+ywAHirfaMXGAJggmALijnxG72JS9vTFKIreLdyhB4hgNZiWa
+	 Am7zOOc39AjkuLTrAjkkCBRb0wokmrfJ+O6wtokQF7JP299f4MWtEP1/fWJmtIpP05Tpe
+	 /LSYnTrJUz7UI856G5wN0j0vM8hwaSaFlgCUTGob/qESQRYkFHGwqbTp5R69XixMhxhq+
+	 TpqVQ8SsOVWmtBAC0AGOAi0qtIO2Uq8nGKGOLycoHhOLgUn9TBMuS6xDbQX2Bc9abgaz6
+	 XTh7tNXSQejarieuZKs1YE2YShxEMb5efniMi2Sb7uJfccQVYBgkisBobJE/TNGLohg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562745;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
-	b=CoKB9HAm2QwujynU7GsPs5sD7lMImzjffQSzoEKPQlAOc+VqoAebVI6Q1s/41vQohuUq
-	 K+AhCAC/xzcUSuI/csckYYE9/c3p8tVc7OrnD7YnUJITRwCG6CxcvZwPyCzNhIgG4lXr5
-	 a62xKTmW8t1cajjTrqbszGPPlPjhFO8Iu9Ur9Gg0wiHQYXgMz5/fokgG7NcbCA36wCBOk
-	 7yCwXDkLDnCC9FKgxsQRg08qz/ULd8iTuPH2mpCXP4IugB2EpZAmPd26KbhkZyxXAwRAv
-	 /S3aYtzdLimfrz54xor8aypC3rVt4JpTAT1Uo3kKZkPNkE6cIwm8O7wx2DnpGRgKuKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565688;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/bx0g64TAh2+nCkNZpG7L2MAlPt7VJsbMtN7GSofrH8=;
+	b=qTEv5GAPWfw3pTUJuvRScIB8qwdeS+lzWa+4LZIx4BGBbYXjJhTezir84T+8byYVqPQW
+	 mB0FgNdcLna+vDAKFLumROtljnCaIiZSDFMdVvokS1MLsKHyu5AY5f1sbumHuSDLNlzoE
+	 dQ2PzO2+0f0+3UMWpkvwVR3hBYFiAjhWi0dxtdo6QuTD20TjRZTJDa3+u1NJHER0HGCL7
+	 GGNl8LUs4eoA/ROEoqADDURibG73DNg133UqvWiXwD1cr150UYtiZaRGiiCgfVpWW655b
+	 VrDLCAM/S7roWuOMoMQ346Yh3CpZjGW/rP6j/3qYoR6HIMbHCSgFHSsrVYdnQ6YQcYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ini1vH0B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxmivCeF;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC636606A31F
-	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22966606A682
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 17:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22966606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ini1vH0B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A57F1F00AED
-	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562745;
-	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Ini1vH0B7ThZperK3rYWmM6QpxoSFLEMv3YImj6sU3ELi/Y9Jxfc28V+7LF/T6+VY
-	 S7IaFAhn8/zLjgksUYPHdNRd4B0iJ6devv4VHAoJe+vNmbfmrQ6swOwVnIcs6OKHGc
-	 wUK42yaxV/JK8SQSVL3nRdIVBaKHjc70OjSHNq0oHAqe3wHwgAz3pB9sTbgbQRtpJe
-	 /S6E6iFelbEe7vPSKW+TnOCMBHNUKM9eFKr1cxHYDrzc0ApkgHcA27Obp01u1yhAAA
-	 JMfNKBPEyTewjdPZVZDrBbcD+WkpphgZukwtJuiwcxIkRwoSdbtXG5F9YDXoG2/3qM
-	 qYSzY6IM3+gKg==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5235be7be9so738829866b.2
-        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 08:45:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFVW4vJIMbuCcS3wDBnjV1liS7INVd+11Ccmmja8h2yZijxNSSYikE3Mv5S5+q03Fkyjft9eftL@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYl3OmN00KIF5es8K53nxsg+tJn4WXa4DA5kxPseBA/0QYt/si
-	XK0iJ8OxPJvMleqrTHMLd4epIM6tWTKUY9m2IGLKTMKK9pJuHr3yUOWJEhg0YwhOVk8RjWH/CRP
-	lN2v/6G0Kpsg2KgTnty3PpIGGDLzXQ6I=
-X-Received: by 2002:a17:907:60ce:b0:c56:4e60:6165 with SMTP id
- a640c23a62f3a-c59ea5fd53bmr1161534366b.1.1798562744351; Tue, 29 Dec 2026
- 08:45:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxmivCeF
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a3a7cb097so12106495eec.0
+        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 09:34:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798565687; x=1799170487; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/bx0g64TAh2+nCkNZpG7L2MAlPt7VJsbMtN7GSofrH8=;
+        b=HxmivCeFxXDCocVNitLFnYTLvtKwWwCShRmLQJBMxYL6KQ+J43+3TadFTt717u4jzy
+         mfMEPV7jzJDSjpwmkKC/QqeLwXOUc3mLd4b65mG61EOrjJVbbJ2YBwbmLUY0uf1HxdKG
+         Voppk8uY5b+OoVWTJqHRKEDQwnqNrBasn2hxr1HMLxiEwcmQE+9TstBej71I0SY4B8fQ
+         T5bYd5ERdfJJW61RGN7JzdHN9Q/Ois7bf60YdL9sb69S/iq3/TCcUy32UGDhUyEEEs+W
+         Kg3j74XB8pWVaILFMUV7j1Yxa7cNcfxYUdIDr36r6GwANPDEgd2fVLiGBHt+o0t/1Gor
+         +XjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798565687; x=1799170487;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/bx0g64TAh2+nCkNZpG7L2MAlPt7VJsbMtN7GSofrH8=;
+        b=sM8FN0sWaWOyHZM3T4hlmRnS0BikRHZsS707ImgI5EDvtQgz04PZucvAV34lXRgiE6
+         r6ph01GbECx2cs3vhUhXtlk4o9XdfF/wM4ih3bvnteCj+xDsMzrb6Cp84LOQ1d4qlllx
+         GhD3Vukd/DhDC7oyb5AUr/sQcRMKNY4+Hi7kSVG98e85EherDZvp/f+xXYA8TRLvrwoj
+         R2vdGdeBE+vjbFUNCfQJPMzCVTDmSKrg/UroNs6uvE+VgjiK+y2+jiijI+Z8JySH06Rx
+         fp1wZpUZkPgIR3zxZoOzXsAqfzxsM6+5X/H6+Sg2dcvXyRrtpG7R4zWExSxojRlfQsoD
+         1d4w==
+X-Gm-Message-State: AB4q+uEOJK+MLnwbfPVnC41rjuKo17Vtyqh+Ul2v5ivDXxb5Dnu2JKAo
+	gEgKo0gIhA/PiXodpJOI1m2j5F9Q4Z9dI1vpawcd+xL0254BaCEu0xpa
+X-Gm-Gg: AZFdTZevsQXIpW4ht++L2+IATc+PGu/l7XSe1HUNpXCvPXYVEsNsWLddNIxunWpSuZE
+	G0acSt3Nsz/739IhHqhXxUPB7QkrJrKMpO6F2NycFwLUNJkyCWz1+d6zR9s48qxtIMv3hvpoCto
+	+FM23sK6qQ9Nm7RXqEFwj7DbhOLCOHx2hyBdZCt/sWhwOW+XoothD3Sc0Mrsi/Cl+eLMdst4/3u
+	qXRY9Tn3eyNNolXUM6m12OvluCAsl9Kecb8WJPu084RrxncvDroPS7NkpWAp0BXiUhJMKBlkt+C
+	S+LObm+fXHdMQ8IMpp0v+FbeRnGsTYdOeToBFQp3pX+/fqn2SDCMzf9tEA8Us8at5moqE065+qD
+	7n39zQ/2u9DaWKSs21D7ZdfmShtQvbEUXYMHD/6PKbiSH86xxZqVcEMEY1k22VdH5O+Sx9eAxPi
+	QwmZlqDS3d5Rk5cb7UnkbpFgsnFRrwjGokiiWezpJQcaHgNawL7apNA+0cMJ8rhprFN2AVxE2xg
+	/RgHU7qVRJedXy7QTA7KPBNWqvSdYiuQjdPsTlXFWwMLLI/e+dCrHSNTMjXnLMVgXl9Ec9LTfxW
+	iAzi6Nv5iDb4WpgZOr4NeI4DMWCDb0BacgJWkBtChSwFtsIXAK/78g6+s7AFcVGJCJT4jfc6+ii
+	lpIOaahGPIIHCIpz0GbwShII=
+X-Received: by 2002:a05:7300:6da4:b0:386:959c:11ac with SMTP id 5a478bee46e88-38b2787c0edmr32870383eec.6.1798565687106;
+        Tue, 29 Dec 2026 09:34:47 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm54467541eec.27.2026.12.29.09.34.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 09:34:46 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Josef Bacik <josef@bacik.io>,
+	Jens Axboe <axboe@kernel.dk>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org,
+	co+810e8f3d667f9bed@bugs.sh
+Subject: [PATCH] block, bfq: unlink bfqq from old group position tree on move
+Date: Tue, 29 Dec 2026 09:34:24 -0800
+Message-ID: <20261229173423.997527-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,94 +100,66 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
- <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
- <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com> <20261229033633.1515190-1-pdaejun@gmail.com>
-In-Reply-To: <20261229033633.1515190-1-pdaejun@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 29 Dec 2026 08:45:30 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
-X-Gm-Features: Aa3M54r788XhRIDcr88ZOXADmvwizIbcVmWQt6T0I-Gcy_zcf4lCSzjO4D0sU90
-Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
-To: Daejun Park <pdaejun@gmail.com>
-Cc: daejun7.park@samsung.com, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
-	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
-	Hao Jia <jiahao.kernel@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 7:36=E2=80=AFPM Daejun Park <pdaejun@gmail.com> wro=
-te:
->
-> On Wed, Dec 23, 2026 at 09:34:11AM -0800, Yosry Ahmed wrote:
-> > What if shrink_memcg() just returned the number of freed entries? We
-> > can compare that to the number of pages in the folio to that, and only
-> > proceed if shrink_memcg() >=3D nr_pages. This should be much cheaper
-> > than checking the limit again. WDYT?
->
-> Thanks, that is simpler. v2 will do that. It avoids the second flush,
-> and single pages behave as they do today.
->
-> I had measured the same rule on this base before v1. With a limit of 16M
-> and pages that all compress about the same, the peaks match v1: 17.1M
-> for 2M folios and 16.1M for 128K folios.
->
-> > It is possible that the written back pages were more compressible than
-> > the incoming folio, but that was also the case with order-0 folios
-> > before. We can revisit if large folios exacerbate that problem. We can
-> > also try to shrink more than what shrink_memcg() does by default, but
-> > that would add synchronous work to this path which I am also skeptical
-> > about. So let's just do the simple thing for now.
->
-> Large folios do make that worse, mainly at 128K. With one node, one call
-> writes back at most 32 entries, which is what a 128K folio adds. So
-> storing one never lowers the number of entries, and usage grows when the
-> new pages compress worse.
->
-> I swapped out 2G with a limit of 16M. The first 1G has 128 random bytes
-> per page, the second 1G is all random. Peak usage, where "entry count"
-> is your suggestion:
->
->                  base   entry count      v1
->   128K folios    379M          379M   16.1M
->   64K folios     190M          189M   16.1M
->   4K pages      16.0M         16.0M   16.0M
->
-> The 64K case comes back to the limit. The 128K case is still at 379M at
-> the end. Usage also stays high after the limit is lowered from 256M to
-> 64M, even when all pages compress about the same. After another 1G of
-> reclaim with 128K folios it is still 256M, as on base, while v1 brings
-> it down to 64M.
->
-> These are single runs of synthetic tests. I will do the simple thing in
-> v2 as you suggest and mention both cases there.
+bfq_bfqq_move() only unlinks bfqq->pos_node via bfq_pos_tree_add_move(),
+which is skipped when bfqd->nonrot_with_queueing is true. Because
+bfq_update_hw_tag() can flip nonrot_with_queueing from false to true at
+runtime, a queue inserted into old_parent->rq_pos_tree before the flip
+keeps a dangling bfqq->pos_root after bfqg_and_blkg_put(old_parent)
+frees old_parent, and bfq_remove_request() later calls rb_erase() on it:
 
-Yeah I hope/assume we can get away with the simple thing because
-realistic workloads shouldn't run into these scenarios, at least not
-consistently.
+  BUG: KASAN: slab-use-after-free in rb_erase (lib/rbtree.c:443)
+  Write of size 8 at addr ffff88800f87e5b0 by task kworker/0:1H/129
+  Workqueue: kblockd blk_mq_run_work_fn
+  Call Trace:
+   rb_erase (lib/rbtree.c:443)
+   bfq_remove_request (block/bfq-iosched.c:2433)
+   bfq_dispatch_request (block/bfq-iosched.c:5310)
+   __blk_mq_sched_dispatch_requests (block/blk-mq-sched.c:307)
+   blk_mq_sched_dispatch_requests (block/blk-mq-sched.c:329)
+   blk_mq_run_work_fn (block/blk-mq.c:2612)
 
-One thing we can do, that should still be simple(ish), is to have the
-synchronous shrinking reclaim the full uncompressed size, or until the
-memcg usage reaches the acceptance threshold (similar to the global
-limit handling). We'd need to keep track of the total compressed size
-of written back pages and keep it going until we reclaim enough. This
-will reclaim more than needed, but that's probably fine as we'll
-likely hit the limit again. I am hesitant to introduce the complexity
-and extra work though unless it's needed in practice.
+  Allocated by task 132:
+   ...
+   bfq_pd_alloc (block/bfq-cgroup.c:517)
+   blkg_alloc (block/blk-cgroup.c:372)
+   blkg_create (block/blk-cgroup.c:419)
 
-This still won't close the race completely. Even with reclaiming the
-full uncompressed size, it is possible for multiple threads to then
-concurrently observe obj_cgroup_may_zswap() =3D=3D true and store beyond
-the limit. The same race is possible with your flushing change. So we
-can tighten the race window/conditions, but we can't fully close it
-unless we introduce heavy locking/synchronization which will probably
-make things even worse.
+  Freed by task 0:
+   ...
+   kfree (mm/slub.c:7014)
+   rcu_core (kernel/rcu/tree.c:2920)
 
-So let's keep it simple (and hope for the best).
+Unlink bfqq->pos_node and clear bfqq->pos_root before dropping
+old_parent's reference in bfq_bfqq_move().
+
+Fixes: 8cacc5ab3eac ("block, bfq: do not merge queues on flash storage with queueing")
+Cc: stable@vger.kernel.org
+Reported-by: <co+810e8f3d667f9bed@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+ block/bfq-cgroup.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
+index 6039c6394689..a2d3d3d0e522 100644
+--- a/block/bfq-cgroup.c
++++ b/block/bfq-cgroup.c
+@@ -685,6 +685,11 @@ void bfq_bfqq_move(struct bfq_data *bfqd, struct bfq_queue *bfqq,
+ 		bfq_deactivate_bfqq(bfqd, bfqq, false, false);
+ 	else if (entity->on_st_or_in_serv)
+ 		bfq_put_idle_entity(bfq_entity_service_tree(entity), entity);
++
++	if (bfqq->pos_root) {
++		rb_erase(&bfqq->pos_node, bfqq->pos_root);
++		bfqq->pos_root = NULL;
++	}
+ 	bfqg_and_blkg_put(old_parent);
+ 
+ 	bfq_reassign_last_bfqq(bfqq, NULL);
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
+
