@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549673;
-	b=dNLAnucCZr2ZjJRPl8+DEkqxbdX7aH1euXGyil8CN8ayoJvFRzBL5EaUhx8md7DEbF1U
-	 09HoJj5Zmitfb4P0KrODz6r8Gv2qrn0XfAdiuURXXzX/BMk5baxkhD5JMtjQzTPJjzKdI
-	 2gfTxXb7UDUq3F/bzdsCJqHkKDJYRhQSjxXUOJDJ4SNQ7HKtXMYoFqOHkS/ussJF+im3j
-	 P9cl7yCor8/NIpzLHvnG31ciXWRdPaAyUSDQQ8hsqk0GPROnIaUGgnOHjNw9rm8LUlY+k
-	 Zlw8l/0FODCpTdxBFweegk/XM/qn3tiJDAHawInAGQ3dUd5Wnjcg1ikIPLSmlxbcHaQ==
+	t=1798550194;
+	b=tLXTRXknJL/TC+JG8QU9EPIpbxsDZcnsbpjGCAOIEF8yaAWXZDp6dtneFnNVKNFc7HWR
+	 ZOSpdhPLT8Wyu6541NzqPoopq2VpDVldJ1lL242G2ZVePXHqLVJJ57w4kd0LQ+Kn/EP2o
+	 Eo3b9eYToL4gQnu/J2rSQchwIp4wAI4eka6xdVaSo/RBRZWVLDZ81F59+FypL34pTwgub
+	 3OQzR4als3k7IOdKZCk5e1uIzlxNn5a3qtlRVTFQlCIPeSnVVCfCcWvwnNG65Su2ND99Z
+	 EYcgDhS2vUlq1O48ZrGT7Um1gAO2winHCVX+BVnXCDHi5mXYTQtHJUsieARWNU7Hz5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550194;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ESF606wnc9yXRTQQ+FDE1D6VX1Ad6suZg6pYmlZAHFw=;
-	b=UQrC+hy7uZcSiLIhyd0gKQSiMO6G5m9YCt258DUocfLxQjnbDF+U80osIOEcQ6TwZxXs
-	 KTC1cyWxaZtyaJ7uCJ4t1vc3LjouKVvTZchlr8hItqICGeKX1559Dp6r8q7x+pKJCEPXh
-	 mZzcuMYimgxrAl6Yo7hCz5egEzXmM9dQRmT2VnPIIhygmiXhiPfbQoMQEsoVR5tGfA8vi
-	 Qz5h/UibEaUcxFNcnKD8zEJGvh6dfDsLB66Zd/aCWZJ2maM30+nqVNo3czwmmsLlxgNW8
-	 KJRpvYQVryBNHnslJQ/p/gQasA0P6sgboI15z4mEYsocbywQfbA2Foy8fThJE5N2YJw==
+	bh=N5oZEvOBTZSGaeVyPkydvZlEiZhrhQuMgKM0vnnZbUk=;
+	b=g99zKjqZ2X9cIoOuXWM+PzxkoVYAjJ4Ne/cAh1onK5HQ9Q9oWXaaakkWGvysFEyT6CeS
+	 mvoRxOzfOvFtbQFabzb0B6q6/8CD16L3FGPtBU9r3dfOVu63Y8+ut8AJoyMnhwi21ch7d
+	 ZjJZDqn6VViPInVItBNAhOVMq/VJ/NK31eMkpxh+3LLzhkXhjVVAZYzLmUGwCo0hA2SK6
+	 cxNaDvKmwNWFnt72snqt7dUragKp9A5TqNl9rjjLzwHGvis/e77WnyWZvfpezke/HFSlz
+	 OaX6DU+b3RcUfP2nY/FnlnWvHmIlIO/x0G/WTy1xqy6Pc4KmEodaBUB+22c2mPtNPtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ly7dDEZ1;
-	arc=none smtp.remote-ip=95.215.58.199
-Received: from out-199.mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="lw/rItuy";
+	arc=none smtp.remote-ip=91.218.175.99
+Received: from out-99.mta0.migadu.com (out-99.mta0.migadu.com [91.218.175.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF6B606A31F
-	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 13:07:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBF6B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432AB606A31F
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 13:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432AB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ly7dDEZ1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lw/rItuy
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=i8PrIgElj8WhAemGj/ZwPl0aOvtiRPrGgRaOjBkvR1o=;
+DKIM-Signature: a=rsa-sha256; bh=GARq4cXe3tdlCC1sCXXgV2PteG8Vov87vNmwGZM/vq8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798549670; v=1; x=1799154470;
- b=Ly7dDEZ1oLHDXcmSPagiPB6C/5UzTvj0dw8ypSBEhYy1evWmzlVWl9GzMlhtEat5NsrXHI/1
- OQ9cbT4dEAiM7fMyoJdlR1e7QQpO6qdv/dmdpRaRXKsw2r8VPCuD7yO4Qwh2tCo3muqGMO4zKou
- otle/vrwgRBcvEdBTwCbGu4M=
+ t=1798550191; v=1; x=1799154991;
+ b=lw/rItuyX0KY0hqE7ljNicIk890maCAx4oRRWnNtej8KIhmeQ9XsqLmLJPJZEurzOFBRRhZd
+ o6BjLY0+y1FTttLa0x4ou9aG1UX0TAgilv2tutL12OWt4o2VkHXsrjVGaNJ3mLlysYX4jypk7M6
+ 68RKv/AVAydAiycGSWeRzuys=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 177e095507ec284d;
-	Tue, 29 Dec 2026 13:07:50 +0000
-X-Mizu-Trace-ID: 177e095507ec284d
+Received: by smtp.migadu.com with ESMTPS id 58e75931216dc4c0;
+	Tue, 29 Dec 2026 13:16:30 +0000
+X-Mizu-Trace-ID: 58e75931216dc4c0
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <6be7b0c3-9b36-46f2-8995-a3694e7ef9e2@linux.dev>
-Date: Tue, 29 Dec 2026 21:07:39 +0800
+Message-ID: <e41583a1-00a4-43af-9ebc-10072a95b265@linux.dev>
+Date: Tue, 29 Dec 2026 21:16:19 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,17 +59,18 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] cgroup/cpuset: add get_partition_tmpmasks() helper
+Subject: Re: [PATCH 2/6] cgroup/cpuset: use static scratch masks in
+ update_cpumask()
 To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
  Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
  =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
 Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>, cgroups@vger.kernel.org,
  Ridong Chen <chenridong@xiaomi.com>
 References: <20261226102544.2971509-1-ridong.chen@linux.dev>
- <20261226102544.2971509-2-ridong.chen@linux.dev>
+ <20261226102544.2971509-3-ridong.chen@linux.dev>
 Content-Language: en-US
 From: Guopeng Zhang <guopeng.zhang@linux.dev>
-In-Reply-To: <20261226102544.2971509-2-ridong.chen@linux.dev>
+In-Reply-To: <20261226102544.2971509-3-ridong.chen@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
@@ -78,75 +79,62 @@ Content-Transfer-Encoding: 8bit
 在 2026/12/26 18:25, Ridong Chen 写道:
 > From: Ridong Chen <chenridong@xiaomi.com>
 > 
-> Factor the clearing of the static partition tmpmasks and the
-> cpuset_mutex lockdep assertion into a helper so that other cpuset
-> operation paths can reuse the shared scratch masks.
+> update_cpumask() allocates and frees its own tmpmasks on every write to
+> cpuset.cpus. Use the shared partition tmpmasks instead, avoiding the
+> runtime allocation and the -ENOMEM path.
 > 
 > Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > ---
->  kernel/cgroup/cpuset.c | 21 ++++++++++++++-------
->  1 file changed, 14 insertions(+), 7 deletions(-)
+>  kernel/cgroup/cpuset.c | 10 ++++------
+>  1 file changed, 4 insertions(+), 6 deletions(-)
 > 
 > diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 99c607898abc..e32f4bee62b0 100644
+> index e32f4bee62b0..ae3b92baf9dd 100644
 > --- a/kernel/cgroup/cpuset.c
 > +++ b/kernel/cgroup/cpuset.c
-> @@ -232,7 +232,7 @@ struct tmpmasks {
->  	cpumask_var_t new_cpus;		/* For update_cpumasks_hier() */
->  };
->  
-> -/* Scratch masks for update_prstate(), protected by cpuset_mutex. */
-> +/* Scratch masks for partition operations, protected by cpuset_mutex. */
->  static struct tmpmasks partition_tmpmasks;
->  
->  void inc_dl_tasks_cs(struct task_struct *p)
-> @@ -620,6 +620,17 @@ static inline void free_tmpmasks(struct tmpmasks *tmp)
->  	free_cpumask_var(tmp->delmask);
->  }
->  
-> +static struct tmpmasks *get_partition_tmpmasks(void)
-> +{
-> +	struct tmpmasks *tmp = &partition_tmpmasks;
-> +
-> +	lockdep_assert_cpuset_lock_held();
-> +	cpumask_clear(tmp->new_cpus);
-> +	cpumask_clear(tmp->addmask);
-> +	cpumask_clear(tmp->delmask);
-> +	return tmp;
-> +}
-> +
->  /**
->   * dup_or_alloc_cpuset - Duplicate or allocate a new cpuset
->   * @cs: Source cpuset to duplicate (NULL for a fresh allocation)
-> @@ -2938,15 +2949,13 @@ bool current_cpuset_is_being_rebound(void)
->   */
->  static void update_prstate(struct cpuset *cs, int new_prs)
+> @@ -2535,7 +2535,7 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+>  			  const char *buf)
 >  {
-> -	struct tmpmasks *tmp = &partition_tmpmasks;
+>  	int retval;
+> -	struct tmpmasks tmp;
 > +	struct tmpmasks *tmp;
->  	int err = PERR_NONE, old_prs = cs->partition_root_state;
->  	struct cpuset *parent = parent_cs(cs);
->  	int parent_prs = parent->partition_root_state;
->  	bool isolcpus_updated = false;
->  	bool disable_partition = false;
+>  	bool force = false;
+>  	int old_prs = cs->partition_root_state;
 >  
-> -	lockdep_assert_cpuset_lock_held();
-> -
->  	if (old_prs == new_prs)
->  		return;
+> @@ -2554,8 +2554,7 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+>  	if (retval < 0)
+>  		return retval;
 >  
-> @@ -2956,9 +2965,7 @@ static void update_prstate(struct cpuset *cs, int new_prs)
->  	if (new_prs && is_partition_invalid(cs))
->  		old_prs = PRS_MEMBER;
->  
-> -	cpumask_clear(tmp->new_cpus);
-> -	cpumask_clear(tmp->addmask);
-> -	cpumask_clear(tmp->delmask);
+> -	if (alloc_tmpmasks(&tmp))
+> -		return -ENOMEM;
 > +	tmp = get_partition_tmpmasks();
 >  
->  	if (!old_prs) {
->  		/*
-
+>  	/*
+>  	 * Check all the descendants in update_cpumasks_hier() if
+> @@ -2563,7 +2562,7 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+>  	 */
+>  	force = !cpumask_equal(cs->effective_xcpus, trialcs->effective_xcpus);
+>  
+> -	partition_cpus_change(cs, trialcs, &tmp);
+> +	partition_cpus_change(cs, trialcs, tmp);
+>  
+>  	spin_lock_irq(&callback_lock);
+>  	cpumask_copy(cs->cpus_allowed, trialcs->cpus_allowed);
+> @@ -2576,13 +2575,12 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+>  	spin_unlock_irq(&callback_lock);
+>  
+>  	/* effective_cpus/effective_xcpus will be updated here */
+> -	update_cpumasks_hier(cs, &tmp, force);
+> +	update_cpumasks_hier(cs, tmp, force);
+>  
+>  	/* Update CS_SCHED_LOAD_BALANCE and/or sched_domains, if necessary */
+>  	if (cs->partition_root_state)
+>  		update_partition_sd_lb(cs, old_prs);
+>  
+> -	free_tmpmasks(&tmp);
+>  	return retval;
+>  }
+>  
 Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
 
 Thanks,
