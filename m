@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549619;
-	b=ikp/468C6htxgulLb10AuZmsQHxDvnvR9GUFee27y5qu5slWvFYw6pFy1n3j1BCtnhPZ
-	 1pD/EBZ+eGBAdv/gaT7K/r9lyzzRyBZIaJvNuhHmEV5iDQzZx+roIZ2wSbGlNTerEi6VH
-	 5DGxaE0hfWql5ioYxxF9aF7STXmYSr+mqL89rSITqhhWFdBSL2YQG80i1AbPe8CWXIjPV
-	 3QnuVSVpGNGCX6aCBRmCzME5aDm6+Qm5J8LfETfSAYBYnTmQzD3RpRKux0HXoRMhnXV25
-	 aYrQ4JCD9TXJM1Q2lWZxPBdoJJgzcYaThtEfMYJncYB95YzTTrU+A6N6m+eKPaXC2Pw==
+	t=1798549673;
+	b=dNLAnucCZr2ZjJRPl8+DEkqxbdX7aH1euXGyil8CN8ayoJvFRzBL5EaUhx8md7DEbF1U
+	 09HoJj5Zmitfb4P0KrODz6r8Gv2qrn0XfAdiuURXXzX/BMk5baxkhD5JMtjQzTPJjzKdI
+	 2gfTxXb7UDUq3F/bzdsCJqHkKDJYRhQSjxXUOJDJ4SNQ7HKtXMYoFqOHkS/ussJF+im3j
+	 P9cl7yCor8/NIpzLHvnG31ciXWRdPaAyUSDQQ8hsqk0GPROnIaUGgnOHjNw9rm8LUlY+k
+	 Zlw8l/0FODCpTdxBFweegk/XM/qn3tiJDAHawInAGQ3dUd5Wnjcg1ikIPLSmlxbcHaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549673;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Ut3YW+i8mSCWt3MLizAEoC0jrYhBHnjK3w/MAlZGsnc=;
-	b=z383TMGldD6w8nJLOsP5o+DFhIqodlMAHUbyqNOK5zy/3nqo91JQDRbm/pPNjYguJ5l8
-	 4y2rOk2n4+BB8JVbvFIt0+jrUOXpWkubJ7tfu3ce3S0VlnA8m9GhvKxXtE5MjFbhDb1lc
-	 wTAX1/Tg7GKNS+to12/PIy6+pabpBW5D0Mi1cbRaudEE9ey1uMWsqVaGx0IU/62OObBxP
-	 G5lt9WhzaKmKw+fNwgg9jO0ZmeQ5L2Qy9ZhBiRnXh4ctDw0/tZfSjzLkTCSsKVwCAxoCV
-	 P/9glaJDiMznuRML5pIDlpfvH0T7naKzGzP0jlwtXrj82er11l4PpiS7KQx9YfimOMA==
+	bh=ESF606wnc9yXRTQQ+FDE1D6VX1Ad6suZg6pYmlZAHFw=;
+	b=UQrC+hy7uZcSiLIhyd0gKQSiMO6G5m9YCt258DUocfLxQjnbDF+U80osIOEcQ6TwZxXs
+	 KTC1cyWxaZtyaJ7uCJ4t1vc3LjouKVvTZchlr8hItqICGeKX1559Dp6r8q7x+pKJCEPXh
+	 mZzcuMYimgxrAl6Yo7hCz5egEzXmM9dQRmT2VnPIIhygmiXhiPfbQoMQEsoVR5tGfA8vi
+	 Qz5h/UibEaUcxFNcnKD8zEJGvh6dfDsLB66Zd/aCWZJ2maM30+nqVNo3czwmmsLlxgNW8
+	 KJRpvYQVryBNHnslJQ/p/gQasA0P6sgboI15z4mEYsocbywQfbA2Foy8fThJE5N2YJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wAbTP7sq;
-	arc=none smtp.remote-ip=95.215.58.190
-Received: from out-190.mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ly7dDEZ1;
+	arc=none smtp.remote-ip=95.215.58.199
+Received: from out-199.mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC7C606A330
-	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 13:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC7C606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF6B606A31F
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 13:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBF6B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wAbTP7sq
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ly7dDEZ1
 X-Envelope-To: cgroups@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LJAisw0icPcRHZBluAA+nUhda/Zd/udCJFgOGtWuL0w=;
+DKIM-Signature: a=rsa-sha256; bh=i8PrIgElj8WhAemGj/ZwPl0aOvtiRPrGgRaOjBkvR1o=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798549616; v=1; x=1799154416;
- b=wAbTP7sqDLy278IFNC12F41mONhKwXpWnGWrT4DsB6VHiq/4T12k9itFV8bliI8l1vZZg0CX
- t1syJLWmXYe4vAmUc5qHdae/jObWtpt5eTmz16QxwORmH8RpXBndXt2Tv+pconMDFgd7xnpv3Jq
- nPM9XaIc+lup8ZEEgQsrqZtI=
+ t=1798549670; v=1; x=1799154470;
+ b=Ly7dDEZ1oLHDXcmSPagiPB6C/5UzTvj0dw8ypSBEhYy1evWmzlVWl9GzMlhtEat5NsrXHI/1
+ OQ9cbT4dEAiM7fMyoJdlR1e7QQpO6qdv/dmdpRaRXKsw2r8VPCuD7yO4Qwh2tCo3muqGMO4zKou
+ otle/vrwgRBcvEdBTwCbGu4M=
 X-Envelope-To: cgroups@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ec7e4c0b350b8186;
-	Tue, 29 Dec 2026 13:06:56 +0000
-X-Mizu-Trace-ID: ec7e4c0b350b8186
+Received: by smtp.migadu.com with ESMTPS id 177e095507ec284d;
+	Tue, 29 Dec 2026 13:07:50 +0000
+X-Mizu-Trace-ID: 177e095507ec284d
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <6b21a8c5-6bd0-491c-a40c-e21ce40ea105@linux.dev>
-Date: Tue, 29 Dec 2026 21:06:47 +0800
+Message-ID: <6be7b0c3-9b36-46f2-8995-a3694e7ef9e2@linux.dev>
+Date: Tue, 29 Dec 2026 21:07:39 +0800
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,99 +59,94 @@ List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] cgroup/cpuset: Serialize partition reset against
- writers
-To: gregory.herrero@oracle.com, cgroups@vger.kernel.org
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, longman@redhat.com,
- ridong.chen@linux.dev, peterz@infradead.org
-References: <cover.1797540207.git.gregory.herrero@oracle.com>
- <cover.1797622375.git.gregory.herrero@oracle.com>
- <20261218194531.43814-2-gregory.herrero@oracle.com>
+Subject: Re: [PATCH 1/6] cgroup/cpuset: add get_partition_tmpmasks() helper
+To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>, cgroups@vger.kernel.org,
+ Ridong Chen <chenridong@xiaomi.com>
+References: <20261226102544.2971509-1-ridong.chen@linux.dev>
+ <20261226102544.2971509-2-ridong.chen@linux.dev>
 Content-Language: en-US
 From: Guopeng Zhang <guopeng.zhang@linux.dev>
-In-Reply-To: <20261218194531.43814-2-gregory.herrero@oracle.com>
+In-Reply-To: <20261226102544.2971509-2-ridong.chen@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/19 03:45, gregory.herrero@oracle.com 写道:
-> From: Gregory Herrero <gregory.herrero@oracle.com>
+在 2026/12/26 18:25, Ridong Chen 写道:
+> From: Ridong Chen <chenridong@xiaomi.com>
 > 
-> Commit a22b3d54de94 ("cgroup/cpuset: Fix race between newly created
-> partition and dying one") moved partition cleanup to css_killed().
-> cpuset_css_killed() resets the partition and releases cpuset_mutex
-> before cgroup core sets CSS_DYING.
+> Factor the clearing of the static partition tmpmasks and the
+> cpuset_mutex lockdep assertion into a helper so that other cpuset
+> operation paths can reuse the shared scratch masks.
 > 
-> A write to cpuset.cpus.partition can acquire cpuset_mutex in that
-> window and promote the dying cpuset back to a partition root. The
-> offline callback no longer resets the partition, so its CPUs can
-> remain reserved after rmdir() returns.
-> 
-> Set a cpuset-private CS_DYING bit after the reset and before releasing
-> cpuset_mutex. Writers check it under the same mutex through
-> is_cpuset_online(). Recheck it under cpuset_mutex during hotplug, as
-> the traversal can select a cpuset before teardown and acquire the
-> mutex afterward.
-> 
-> OpenAI Codex assisted with the patch, changelog and race test.
-> Sashiko suggested tracking the dying state in cpuset's own flags.
-> 
-> Fixes: a22b3d54de94 ("cgroup/cpuset: Fix race between newly created partition and dying one")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Waiman Long <longman@redhat.com>
-> Signed-off-by: Gregory Herrero <gregory.herrero@oracle.com>
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > ---
->  kernel/cgroup/cpuset-internal.h | 5 ++++-
->  kernel/cgroup/cpuset.c          | 5 +++++
->  2 files changed, 9 insertions(+), 1 deletion(-)
+>  kernel/cgroup/cpuset.c | 21 ++++++++++++++-------
+>  1 file changed, 14 insertions(+), 7 deletions(-)
 > 
-> diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
-> index 1ba94ffaff9d..7038c2d01ef5 100644
-> --- a/kernel/cgroup/cpuset-internal.h
-> +++ b/kernel/cgroup/cpuset-internal.h
-> @@ -47,6 +47,9 @@ typedef enum {
->  	CS_SCHED_LOAD_BALANCE,
->  	CS_SPREAD_PAGE,
->  	CS_SPREAD_SLAB,
-> +
-> +	/* Internal state set under cpuset_mutex before CSS_DYING. */
-> +	CS_DYING,
->  } cpuset_flagbits_t;
->  
->  /* The various types of files and directories in a cpuset file system */
-> @@ -218,7 +221,7 @@ static inline struct cpuset *parent_cs(struct cpuset *cs)
->  /* convenient tests for these bits */
->  static inline bool is_cpuset_online(struct cpuset *cs)
->  {
-> -	return css_is_online(&cs->css) && !css_is_dying(&cs->css);
-> +	return !test_bit(CS_DYING, &cs->flags) && css_is_online(&cs->css);
->  }
->  
->  static inline int is_cpu_exclusive(const struct cpuset *cs)
 > diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 3fb2f267af00..2fd1a8da63c9 100644
+> index 99c607898abc..e32f4bee62b0 100644
 > --- a/kernel/cgroup/cpuset.c
 > +++ b/kernel/cgroup/cpuset.c
-> @@ -3754,6 +3754,8 @@ static void cpuset_css_killed(struct cgroup_subsys_state *css)
->  	/* Reset valid partition back to member */
->  	if (is_partition_valid(cs))
->  		update_prstate(cs, PRS_MEMBER);
-> +
-> +	set_bit(CS_DYING, &cs->flags);
->  	cpuset_update_sd_hk_unlock();
+> @@ -232,7 +232,7 @@ struct tmpmasks {
+>  	cpumask_var_t new_cpus;		/* For update_cpumasks_hier() */
+>  };
+>  
+> -/* Scratch masks for update_prstate(), protected by cpuset_mutex. */
+> +/* Scratch masks for partition operations, protected by cpuset_mutex. */
+>  static struct tmpmasks partition_tmpmasks;
+>  
+>  void inc_dl_tasks_cs(struct task_struct *p)
+> @@ -620,6 +620,17 @@ static inline void free_tmpmasks(struct tmpmasks *tmp)
+>  	free_cpumask_var(tmp->delmask);
 >  }
 >  
-> @@ -3995,6 +3997,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
->  	struct cpuset *parent;
->  
->  	wait_attach_done_lock();
-> +	if (!is_cpuset_online(cs))
-> +		goto unlock;
+> +static struct tmpmasks *get_partition_tmpmasks(void)
+> +{
+> +	struct tmpmasks *tmp = &partition_tmpmasks;
 > +
->  	parent = parent_cs(cs);
->  	compute_effective_cpumask(&new_cpus, cs, parent);
->  	compute_effective_nodemask(&new_mems, cs, parent);
+> +	lockdep_assert_cpuset_lock_held();
+> +	cpumask_clear(tmp->new_cpus);
+> +	cpumask_clear(tmp->addmask);
+> +	cpumask_clear(tmp->delmask);
+> +	return tmp;
+> +}
+> +
+>  /**
+>   * dup_or_alloc_cpuset - Duplicate or allocate a new cpuset
+>   * @cs: Source cpuset to duplicate (NULL for a fresh allocation)
+> @@ -2938,15 +2949,13 @@ bool current_cpuset_is_being_rebound(void)
+>   */
+>  static void update_prstate(struct cpuset *cs, int new_prs)
+>  {
+> -	struct tmpmasks *tmp = &partition_tmpmasks;
+> +	struct tmpmasks *tmp;
+>  	int err = PERR_NONE, old_prs = cs->partition_root_state;
+>  	struct cpuset *parent = parent_cs(cs);
+>  	int parent_prs = parent->partition_root_state;
+>  	bool isolcpus_updated = false;
+>  	bool disable_partition = false;
+>  
+> -	lockdep_assert_cpuset_lock_held();
+> -
+>  	if (old_prs == new_prs)
+>  		return;
+>  
+> @@ -2956,9 +2965,7 @@ static void update_prstate(struct cpuset *cs, int new_prs)
+>  	if (new_prs && is_partition_invalid(cs))
+>  		old_prs = PRS_MEMBER;
+>  
+> -	cpumask_clear(tmp->new_cpus);
+> -	cpumask_clear(tmp->addmask);
+> -	cpumask_clear(tmp->delmask);
+> +	tmp = get_partition_tmpmasks();
+>  
+>  	if (!old_prs) {
+>  		/*
+
 Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
 
 Thanks,
