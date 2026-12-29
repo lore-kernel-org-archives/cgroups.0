@@ -1,107 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559419;
-	b=VK48dZmG852xqA6EGOrVyZD/nmFFNyJfHNT7WS8uRu4IVgSbjUMTPBnyoUQlJW9P0XD1
-	 avqFXAX4Gbq3DSfIbPzTYARjVbOLU91NAiFZHXz/otolF6QFHWz99LygqE7SOYolIqMH3
-	 HqHi/CFUKD25krNqQBhb//YfISFWjEttzhucaPWB7+00Njc4eXw2ETTw+VwA8hklQrWM7
-	 fegY77PlIK1xb6owAzY3R/7bM8Se0AE7E7S7PFKnnV2vnPP6G7/aIjb0juPNfvegewXYq
-	 Xtr7Fw6CG8K7lH1tp6ExaMjBmWleB1ybrBnAUOwCdkJMfoCu9y55HcPW91zee8c2Oew==
+	t=1798562745;
+	b=tIddawsJToP+rh1wGhjFqIQ9i1d2shLvPsOqjIZYjVtJzClT2/cmgchZw5ECAK9CFjGf
+	 yCJZL/0JsKKDrKSiC0Rttho2TPHcdIUOmlKR51SjIx8trqWDLY8jjlGQxlGwBUHJrGBfP
+	 SOF8PfVwcaJS30Td9QyN3fDe+H+61i8H/xk3cccuHRATh9qcZEoSfauTYT5krkQuciFLB
+	 hAko8kuu5m5jNM/Dp8M2xk3xM3DxeI+4bETLnVu9CqEzXxA0SOuA2F0860lQQ1N0zM2Ki
+	 988FalR5gwxXN23GCdH7f9o/TS7yIhLvqayVJcD45tWGGXPLaObDm4390mhxQLRgUNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559419;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=o6Mb7vKz9DLsSHmlvbuMvn1bp7MjRECyKzGQrYxKZZo=;
-	b=tKZKRQI4WprizftKYD7B3JwvbRstelGoBfgAIZADuzfCAW6t2FL2np/hO0dnZ17Vy5GC
-	 NeFZ4DwR0aKOi6C9mKAJTMUsdN2Oc8bobGFW5N64JCt5i+gEEKcrP0ZIkJY7sEpWH/lfT
-	 CiWeuJu3JXbAr9h9GdwJqpCiSEEmYo0IT4qW63Qg5E9QuDtNX5HmrL0UDLoQ326czrDPn
-	 DEVSHS4UBO5/tMSBCZ8VXDUX6a0u+RZWbUg+gFIp4N5OQ7oorBaFkFyyc9Gdnb0YucpXg
-	 Thn5oCyQIRHFqNo4W42TFOHtaDs4BvJaP6kVynKJby40AF5VmcuHixppI4WxBlM80sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562745;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
+	b=CoKB9HAm2QwujynU7GsPs5sD7lMImzjffQSzoEKPQlAOc+VqoAebVI6Q1s/41vQohuUq
+	 K+AhCAC/xzcUSuI/csckYYE9/c3p8tVc7OrnD7YnUJITRwCG6CxcvZwPyCzNhIgG4lXr5
+	 a62xKTmW8t1cajjTrqbszGPPlPjhFO8Iu9Ur9Gg0wiHQYXgMz5/fokgG7NcbCA36wCBOk
+	 7yCwXDkLDnCC9FKgxsQRg08qz/ULd8iTuPH2mpCXP4IugB2EpZAmPd26KbhkZyxXAwRAv
+	 /S3aYtzdLimfrz54xor8aypC3rVt4JpTAT1Uo3kKZkPNkE6cIwm8O7wx2DnpGRgKuKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YRyXL1cX;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ini1vH0B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28915606A68B
-	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 15:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28915606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC636606A31F
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YRyXL1cX
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c559e9bf774so801936766b.2
-        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 07:50:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798559417; x=1799164217; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o6Mb7vKz9DLsSHmlvbuMvn1bp7MjRECyKzGQrYxKZZo=;
-        b=YRyXL1cXJqsoi8NtehsSwcMbgHlgl8rDhjiT+Rkhro3q1c8CTYmXAR8Qae8IRNohzP
-         d1ch+LiPf3drapzOspXo06iytLanMKZwDXpiLh2znr8xVyOOeDO4q6V8bTcOmfaTBM0J
-         o2dvlDxzgymfW2OEvYSiVBDDI64e6Cjb/110LXPsUCJc0UOic2lynmJ2EPwHAfrHBrgp
-         4N443R/L1WVEoLAqJ2FAn9R9yoCMSU2KXprRw8Bs0/87C25frUhMpr6Dd3+rlB4QcjuM
-         Lw4UZXC4wqmv1xoOnOlUZLsbNwCAfdJWwpPbip50kR0Ho/L7EdwnO9y+0TOjsZ1PYKQG
-         esWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559417; x=1799164217;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o6Mb7vKz9DLsSHmlvbuMvn1bp7MjRECyKzGQrYxKZZo=;
-        b=TuV9V1ohckrOYnMRaDLUx8IvDpHGEQ+8Al/kS0PP+WNV/zt+Ct1Hx3/Tqo2CbOEAgU
-         U3gFciRRg/Y5HOpPqRS85583SzK2qm1HUY9PhEE2tMSstVvM2I7zKmkEpNoZcegeKtNy
-         1RDS6X1RypbcQa6kaxKzgkjZsU5GevbaAq8Jc9W1jdB2dcDLoq8te348wh/Mgl9oOX/F
-         tfe4iJUqLU6viC0f49UmIlXQYsPYyS4wHPoVj1rope2Ev6uitMy5O/BwJKIAmMgMutKY
-         vyfBMPMFxZfHv5jjBgz7hGe5JvjE1WS9bJSZvQftbecX9E1XSFguaXr/Qb//zUlRjzUC
-         euTg==
-X-Forwarded-Encrypted: i=1; AL+hErGgMHlETGpCa7O/13oP4HlTARyt0lTwnKr57BQ+CssUkMav4RNIcNDLtdI87lTj9TytGiMz0EeF@vger.kernel.org
-X-Gm-Message-State: AB4q+uGy64SLIenGE1n5EPW/UAQTiOe5PB6voKRmm5vtq0T5s++BeDjY
-	ztMVS9EfnwbsqbRgI5HfjkaTih2OzvX8xgbVHxnKV5o1hQrDNVGevTEa
-X-Gm-Gg: AZFdTZd0i4zi6GXaR8W5yCnq+g2FEmDzN2qXvQZu0pfoqqAmCOPvXvh7zpmF/pZLYol
-	zB6gH2euuUPaZzXEdKfpQdL7ronmbstnOrpxwXiee1DpVhm4SCd9BqRAVzooo8PMOL2kp5xdW2h
-	6CWfFfCJg1duIwkDudeRZpoq8IHf3Y+0OzBqApaJtpip+UVeVp+13OsmXt6sA5U8/LgHhJZnL9w
-	b6O+5MJd7k5ynT9GLCL5kzXqbGxHevj1NUIgFHpe/m0eGzdBY5cCIb+yPbIMV2tRH6kMaEKQGXv
-	8T6lU1eqifQKmUW5950qPT6hdUpx/rwKmZTaARluH1Wxum2M0E+1+Mo7bsIzg9DZukrNyAAdqHq
-	plQMBkIrnkLbivfufhJwh8uP+39ro0239tMARfyJj96FayI3mtoTvh9ar8g6idHP4XFP9hwMugL
-	L6Tpba4ANIVg8IsLvsueXcxvBJbPyGYsoH39lrYkM1ikX3Osvy2WEcxH6peDgyy3kgReTNWMY63
-	qw2zEoqtL8EoMHV+IHUPPgB7TNLp0z1v7XGdg8f+1p52H1Aax2BOg4pK7fdj5WjezD3CDOj/P0G
-	xBYaZDX6FZhEEUKnPG7Er1BhlHCqTvdKp3ImFLazmwAhKE3IzXG0qY8cydmtuqN7AQewUeefEZ3
-	COBrltjaC9/Ff97gRMP0e0ApxikBNty4vt0A=
-X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c59ea4a0363mr1401769866b.0.1798559417268;
-        Tue, 29 Dec 2026 07:50:17 -0800 (PST)
-Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43eb7dsm889786766b.9.2026.12.29.07.50.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:50:16 -0800 (PST)
-From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/1] mm: memcg: do not drop stock references from kmalloc_nolock()
-Date: Tue, 29 Dec 2026 16:49:55 +0100
-Message-ID: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ini1vH0B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A57F1F00AED
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798562745;
+	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Ini1vH0B7ThZperK3rYWmM6QpxoSFLEMv3YImj6sU3ELi/Y9Jxfc28V+7LF/T6+VY
+	 S7IaFAhn8/zLjgksUYPHdNRd4B0iJ6devv4VHAoJe+vNmbfmrQ6swOwVnIcs6OKHGc
+	 wUK42yaxV/JK8SQSVL3nRdIVBaKHjc70OjSHNq0oHAqe3wHwgAz3pB9sTbgbQRtpJe
+	 /S6E6iFelbEe7vPSKW+TnOCMBHNUKM9eFKr1cxHYDrzc0ApkgHcA27Obp01u1yhAAA
+	 JMfNKBPEyTewjdPZVZDrBbcD+WkpphgZukwtJuiwcxIkRwoSdbtXG5F9YDXoG2/3qM
+	 qYSzY6IM3+gKg==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5235be7be9so738829866b.2
+        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 08:45:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFVW4vJIMbuCcS3wDBnjV1liS7INVd+11Ccmmja8h2yZijxNSSYikE3Mv5S5+q03Fkyjft9eftL@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYl3OmN00KIF5es8K53nxsg+tJn4WXa4DA5kxPseBA/0QYt/si
+	XK0iJ8OxPJvMleqrTHMLd4epIM6tWTKUY9m2IGLKTMKK9pJuHr3yUOWJEhg0YwhOVk8RjWH/CRP
+	lN2v/6G0Kpsg2KgTnty3PpIGGDLzXQ6I=
+X-Received: by 2002:a17:907:60ce:b0:c56:4e60:6165 with SMTP id
+ a640c23a62f3a-c59ea5fd53bmr1161534366b.1.1798562744351; Tue, 29 Dec 2026
+ 08:45:44 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -111,357 +59,94 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
+ <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+ <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com> <20261229033633.1515190-1-pdaejun@gmail.com>
+In-Reply-To: <20261229033633.1515190-1-pdaejun@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 29 Dec 2026 08:45:30 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
+X-Gm-Features: Aa3M54r788XhRIDcr88ZOXADmvwizIbcVmWQt6T0I-Gcy_zcf4lCSzjO4D0sU90
+Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
+To: Daejun Park <pdaejun@gmail.com>
+Cc: daejun7.park@samsung.com, Johannes Weiner <hannes@cmpxchg.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
+	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
+	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
+	Hao Jia <jiahao.kernel@gmail.com>, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-kmalloc_nolock() is meant to be callable from any context, including
-with a raw spinlock held. BPF uses it for local storage, so it runs from
-sched_ext callbacks and from tracepoints with a runqueue lock held, and
-charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
+On Mon, Dec 28, 2026 at 7:36=E2=80=AFPM Daejun Park <pdaejun@gmail.com> wro=
+te:
+>
+> On Wed, Dec 23, 2026 at 09:34:11AM -0800, Yosry Ahmed wrote:
+> > What if shrink_memcg() just returned the number of freed entries? We
+> > can compare that to the number of pages in the folio to that, and only
+> > proceed if shrink_memcg() >=3D nr_pages. This should be much cheaper
+> > than checking the limit again. WDYT?
+>
+> Thanks, that is simpler. v2 will do that. It avoids the second flush,
+> and single pages behave as they do today.
+>
+> I had measured the same rule on this base before v1. With a limit of 16M
+> and pages that all compress about the same, the peaks match v1: 17.1M
+> for 2M folios and 16.1M for 128K folios.
+>
+> > It is possible that the written back pages were more compressible than
+> > the incoming folio, but that was also the case with order-0 folios
+> > before. We can revisit if large folios exacerbate that problem. We can
+> > also try to shrink more than what shrink_memcg() does by default, but
+> > that would add synchronous work to this path which I am also skeptical
+> > about. So let's just do the simple thing for now.
+>
+> Large folios do make that worse, mainly at 128K. With one node, one call
+> writes back at most 32 entries, which is what a 128K folio adds. So
+> storing one never lowers the number of entries, and usage grows when the
+> new pages compress worse.
+>
+> I swapped out 2G with a limit of 16M. The first 1G has 128 random bytes
+> per page, the second 1G is all random. Peak usage, where "entry count"
+> is your suggestion:
+>
+>                  base   entry count      v1
+>   128K folios    379M          379M   16.1M
+>   64K folios     190M          189M   16.1M
+>   4K pages      16.0M         16.0M   16.0M
+>
+> The 64K case comes back to the limit. The 128K case is still at 379M at
+> the end. Usage also stays high after the limit is lowered from 256M to
+> 64M, even when all pages compress about the same. After another 1G of
+> reclaim with 128K folios it is still 256M, as on base, while v1 brings
+> it down to 64M.
+>
+> These are single runs of synthetic tests. I will do the simple thing in
+> v2 as you suggest and mention both cases there.
 
-That charge can end up dropping a css reference that is the last one of
-an offline memcg. When the per-CPU objcg stock gets a new slot,
-__refill_obj_stock() may uncharge whole pages, and
-obj_cgroup_uncharge_pages() hands them to refill_stock(). If the memcg
-is not cached in the per-CPU memcg stock and there is no free slot,
-refill_stock() evicts another memcg from its slot and drops the stock's
-css reference to it. A memcg that went offline while it still had live
-sockets (a container that exits) can be pinned only by that stock slot,
-since its socket memory is charged and uncharged through the stock after
-rmdir. The css_put() then releases it, and css_release() queues
-css->destroy_work, which wakes up a worker: try_to_wake_up() takes the
-runqueue lock of another CPU while this CPU holds its own.
+Yeah I hope/assume we can get away with the simple thing because
+realistic workloads shouldn't run into these scenarios, at least not
+consistently.
 
-This deadlocked a 24-CPU host (v7.3.7, where the eviction goes through
-drain_stock()) running a sched_ext scheduler whose ops.running() creates
-task local storage, with Docker containers being started and stopped.
-CPU 16 holds its rq lock:
+One thing we can do, that should still be simple(ish), is to have the
+synchronous shrinking reclaim the full uncompressed size, or until the
+memcg usage reaches the acceptance threshold (similar to the global
+limit handling). We'd need to keep track of the total compressed size
+of written back pages and keep it going until we reclaim enough. This
+will reclaim more than needed, but that's probably fine as we'll
+likely hit the limit again. I am hesitant to introduce the complexity
+and extra work though unless it's needed in practice.
 
-  raw_spin_rq_lock_nested+0x27/0xb0
-  try_to_wake_up+0x261/0x860
-  __queue_work+0x191/0x5c0
-  queue_work_on+0x91/0xb0
-  drain_stock+0xaa/0xb0
-  refill_stock+0xb3/0x1d0
-  obj_cgroup_uncharge_pages+0x47/0xe0
-  __memcg_slab_post_alloc_hook+0x405/0x540
-  __kmalloc_nolock_noprof+0x473/0x4c0
-  _kmalloc_nolock_noprof+0x4b/0x70
-  bpf_map_kmalloc_nolock+0x46/0x80
-  bpf_selem_alloc+0x6e/0x250
-  bpf_local_storage_update+0x3d0/0x6a0
-  bpf_task_storage_get+0xb8/0xd0
-  bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
-  bpf__sched_ext_ops_running+0x4c/0xac
-  scx_start_task_running+0x10a/0x130
-  set_next_task_scx+0x189/0x230
-  __pick_next_task+0x1b1/0x230
-  __schedule+0x155/0x17c0
+This still won't close the race completely. Even with reclaiming the
+full uncompressed size, it is possible for multiple threads to then
+concurrently observe obj_cgroup_may_zswap() =3D=3D true and store beyond
+the limit. The same race is possible with your flushing change. So we
+can tighten the race window/conditions, but we can't fully close it
+unless we introduce heavy locking/synchronization which will probably
+make things even worse.
 
-while CPU 15, holding its own rq lock, waits for CPU 16's in
-ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
-other CPUs pile up behind both.
-
-The same path can be hit without sched_ext: a tp_btf/sched_switch
-program that creates task storage, with offline memcgs pinned by
-sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM running
-mainline, this gives on the first trigger:
-
-  WARNING: possible circular locking dependency detected
-  memcg_nolock/119 is trying to acquire lock:
-   (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x10e/0x800
-  but task is already holding lock:
-   (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
-  [...]
-   __queue_work+0x10e/0x800
-   queue_work_on+0x61/0xc0
-   css_put+0x11d/0x130
-   __refill_obj_stock+0xec/0x3e0
-   __memcg_slab_post_alloc_hook+0x4a8/0x6f0
-   __kmalloc_nolock_noprof+0x5bc/0x660
-   [...]
-   bpf_task_storage_get+0xaf/0xc0
-   bpf_prog_2d1adad092bd89be_mnl_switch+0x81/0xa8
-   bpf_trace_run4+0x205/0x4d0
-   __schedule+0x921/0x1d60
-
-(refill_stock() is inlined into __refill_obj_stock() and tail-calls
-css_put() on the evicted memcg), and the CPU then hangs in
-try_to_wake_up() (RCU stall).
-
-try_charge_memcg() already avoids refilling the memcg stock when
-spinning is not allowed. Do the same on the uncharge side:
-
-- obj_cgroup_uncharge_pages() gets an allow_spinning argument. When
-  spinning is not allowed, it does not touch the memcg stock and
-  uncharges the page counters directly, and it looks up the memcg under
-  RCU instead of taking and dropping a css reference.
-
-- __refill_obj_stock() does not evict another objcg from the objcg stock
-  when spinning is not allowed, because drain_obj_stock_slot() drops an
-  objcg reference and a css reference of its own. It falls back to
-  objcg->nr_charged_bytes, as when the stock lock cannot be taken.
-
-- The flag comes from the slab allocation flags in
-  __memcg_slab_post_alloc_hook() and from kfree_nolock() through
-  memcg_slab_free_hook().
-
-The deadlock was found while developing a sched_ext scheduler, and the
-analysis, the reproducer and this patch were prepared with the help of
-Claude (Anthropic's AI coding assistant). I reviewed the change and the
-test results myself.
-
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
----
- mm/memcontrol.c | 67 +++++++++++++++++++++++++++++++++++++------------
- mm/slab.h       |  3 ++-
- mm/slub.c       | 16 ++++++------
- 3 files changed, 61 insertions(+), 25 deletions(-)
-
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index d2f747b..8497675 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -3267,12 +3267,34 @@ static inline void account_kmem_nmi_safe(struct mem_cgroup *memcg, int val)
-  * obj_cgroup_uncharge_pages: uncharge a number of kernel pages from a objcg
-  * @objcg: object cgroup to uncharge
-  * @nr_pages: number of pages to uncharge
-+ * @allow_spinning: false when called from kmalloc_nolock() or kfree_nolock()
-  */
- static void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
--				      unsigned int nr_pages)
-+				      unsigned int nr_pages,
-+				      bool allow_spinning)
- {
- 	struct mem_cgroup *memcg;
- 
-+	if (!allow_spinning) {
-+		/*
-+		 * The caller may hold a raw spinlock such as a runqueue lock
-+		 * (e.g. a BPF program in a scheduler callback). Refilling the
-+		 * memcg stock can evict another cached memcg and drop what may
-+		 * be the last reference of an offline memcg, and css_release()
-+		 * then queues a work item, which may wake up a worker. Neither
-+		 * the css reference nor the stock are needed here: uncharge the
-+		 * page counters directly, under RCU.
-+		 */
-+		rcu_read_lock();
-+		memcg = obj_cgroup_memcg(objcg);
-+		account_kmem_nmi_safe(memcg, -nr_pages);
-+		memcg1_account_kmem(memcg, -nr_pages);
-+		if (!mem_cgroup_is_root(memcg))
-+			memcg_uncharge(memcg, nr_pages);
-+		rcu_read_unlock();
-+		return;
-+	}
-+
- 	memcg = get_mem_cgroup_from_objcg(objcg);
- 
- 	account_kmem_nmi_safe(memcg, -nr_pages);
-@@ -3366,7 +3388,7 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
- 	if (!objcg)
- 		return;
- 
--	obj_cgroup_uncharge_pages(objcg, nr_pages);
-+	obj_cgroup_uncharge_pages(objcg, nr_pages, true);
- 	page->memcg_data = 0;
- 	obj_cgroup_put(objcg);
- }
-@@ -3596,20 +3618,15 @@ static bool obj_stock_flush_required(struct obj_stock_pcp *stock,
- static void __refill_obj_stock(struct obj_cgroup *objcg,
- 			       struct obj_stock_pcp *stock,
- 			       unsigned int nr_bytes,
--			       bool allow_uncharge)
-+			       bool allow_uncharge,
-+			       bool allow_spinning)
- {
- 	unsigned int nr_pages = 0;
- 	unsigned int stock_nr_bytes;
- 	int i, slot = -1, empty_slot = -1;
- 
--	if (!stock) {
--		nr_bytes += atomic_read(&objcg->nr_charged_bytes)
--			? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
--		nr_pages = nr_bytes >> PAGE_SHIFT;
--		nr_bytes = nr_bytes & (PAGE_SIZE - 1);
--		atomic_add(nr_bytes, &objcg->nr_charged_bytes);
--		goto out;
--	}
-+	if (!stock)
-+		goto direct;
- 
- 	for (i = 0; i < NR_OBJ_STOCK; ++i) {
- 		struct obj_cgroup *cached = READ_ONCE(stock->cached[i]);
-@@ -3628,6 +3645,13 @@ static void __refill_obj_stock(struct obj_cgroup *objcg,
- 	if (slot == -1) {
- 		slot = empty_slot;
- 		if (slot == -1) {
-+			/*
-+			 * Draining a slot may drop the last reference of the
-+			 * cached objcg or memcg, which cannot be done from a
-+			 * context that cannot spin.
-+			 */
-+			if (!allow_spinning)
-+				goto direct;
- 			slot = stock->drain_idx++;
- 			if (stock->drain_idx == NR_OBJ_STOCK)
- 				stock->drain_idx = 0;
-@@ -3657,10 +3681,17 @@ static void __refill_obj_stock(struct obj_cgroup *objcg,
- 		stock_nr_bytes &= (PAGE_SIZE - 1);
- 	}
- 	stock->nr_bytes[slot] = stock_nr_bytes;
-+	goto out;
- 
-+direct:
-+	nr_bytes += atomic_read(&objcg->nr_charged_bytes)
-+		? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
-+	nr_pages = nr_bytes >> PAGE_SHIFT;
-+	nr_bytes = nr_bytes & (PAGE_SIZE - 1);
-+	atomic_add(nr_bytes, &objcg->nr_charged_bytes);
- out:
- 	if (nr_pages)
--		obj_cgroup_uncharge_pages(objcg, nr_pages);
-+		obj_cgroup_uncharge_pages(objcg, nr_pages, allow_spinning);
- }
- 
- static void refill_obj_stock(struct obj_cgroup *objcg,
-@@ -3668,7 +3699,7 @@ static void refill_obj_stock(struct obj_cgroup *objcg,
- 			     bool allow_uncharge)
- {
- 	struct obj_stock_pcp *stock = trylock_stock();
--	__refill_obj_stock(objcg, stock, nr_bytes, allow_uncharge);
-+	__refill_obj_stock(objcg, stock, nr_bytes, allow_uncharge, true);
- 	unlock_stock(stock);
- }
- 
-@@ -3742,6 +3773,7 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
- 				  gfp_t flags, unsigned int slab_alloc_flags,
- 				  size_t size, void **p)
- {
-+	bool allow_spinning = alloc_flags_allow_spinning(slab_alloc_flags);
- 	size_t obj_size = obj_full_size(s);
- 	struct obj_cgroup *objcg;
- 	struct slab *slab;
-@@ -3813,7 +3845,8 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
- 				return false;
- 			stock = trylock_stock();
- 			if (remainder)
--				__refill_obj_stock(objcg, stock, remainder, false);
-+				__refill_obj_stock(objcg, stock, remainder, false,
-+						   allow_spinning);
- 		}
- 		__account_obj_stock(objcg, stock, obj_size,
- 				    slab_pgdat(slab), cache_vmstat_idx(s));
-@@ -3833,7 +3866,8 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
- }
- 
- void __memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
--			    void **p, int objects, unsigned long obj_exts)
-+			    void **p, int objects, unsigned long obj_exts,
-+			    bool allow_spinning)
- {
- 	size_t obj_size = obj_full_size(s);
- 
-@@ -3850,7 +3884,8 @@ void __memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
- 		slab_obj_ext_set_objcg(slab, obj_ext, NULL);
- 
- 		stock = trylock_stock();
--		__refill_obj_stock(objcg, stock, obj_size, true);
-+		__refill_obj_stock(objcg, stock, obj_size, true,
-+				   allow_spinning);
- 		__account_obj_stock(objcg, stock, -obj_size,
- 				    slab_pgdat(slab), cache_vmstat_idx(s));
- 		unlock_stock(stock);
-diff --git a/mm/slab.h b/mm/slab.h
-index 47a6cc8..5a69aea 100644
---- a/mm/slab.h
-+++ b/mm/slab.h
-@@ -853,7 +853,8 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
- 				  gfp_t flags, unsigned int slab_alloc_flags,
- 				  size_t size, void **p);
- void __memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
--			    void **p, int objects, unsigned long obj_exts);
-+			    void **p, int objects, unsigned long obj_exts,
-+			    bool allow_spinning);
- #endif
- 
- void kvfree_rcu_cb(struct rcu_head *head);
-diff --git a/mm/slub.c b/mm/slub.c
-index b7ed6a8..add87b7 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -2571,7 +2571,7 @@ bool memcg_slab_post_alloc_hook(struct kmem_cache *s, gfp_t flags,
- 
- static __fastpath_inline
- void memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab, void **p,
--			  int objects)
-+			  int objects, bool allow_spin)
- {
- 	unsigned long obj_exts;
- 
-@@ -2586,7 +2586,7 @@ void memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab, void **p,
- 		return;
- 
- 	get_slab_obj_exts(obj_exts);
--	__memcg_slab_free_hook(s, slab, p, objects, obj_exts);
-+	__memcg_slab_free_hook(s, slab, p, objects, obj_exts, allow_spin);
- 	put_slab_obj_exts(obj_exts);
- }
- 
-@@ -2659,7 +2659,7 @@ static inline bool memcg_slab_post_alloc_hook(struct kmem_cache *s,
- }
- 
- static inline void memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
--					void **p, int objects)
-+					void **p, int objects, bool allow_spin)
- {
- }
- 
-@@ -3083,7 +3083,7 @@ static bool __rcu_free_sheaf_prepare(struct kmem_cache *s,
- 	while (i < sheaf->size) {
- 		struct slab *slab = virt_to_slab(p[i]);
- 
--		memcg_slab_free_hook(s, slab, p + i, 1);
-+		memcg_slab_free_hook(s, slab, p + i, 1, true);
- 		alloc_tagging_slab_free_hook(s, slab, p + i, 1);
- 
- 		if (unlikely(!slab_free_hook(s, p[i], free_flags))) {
-@@ -6562,7 +6562,7 @@ static void free_to_pcs_bulk(struct kmem_cache *s, size_t size, void **p)
- 	for (unsigned int i = 0; i < size;) {
- 		struct slab *slab = virt_to_slab(p[i]);
- 
--		memcg_slab_free_hook(s, slab, p + i, 1);
-+		memcg_slab_free_hook(s, slab, p + i, 1, true);
- 		alloc_tagging_slab_free_hook(s, slab, p + i, 1);
- 
- 		if (unlikely(!slab_free_hook(s, p[i], free_flags))) {
-@@ -6698,7 +6698,7 @@ void slab_free(struct kmem_cache *s, struct slab *slab, void *object,
- 	if (slab_want_init_on_free(s))
- 		free_flags |= SLAB_FREE_INIT;
- 
--	memcg_slab_free_hook(s, slab, &object, 1);
-+	memcg_slab_free_hook(s, slab, &object, 1, true);
- 	alloc_tagging_slab_free_hook(s, slab, &object, 1);
- 
- 	if (unlikely(!slab_free_hook(s, object, free_flags)))
-@@ -6742,7 +6742,7 @@ static __fastpath_inline
- void slab_free_bulk(struct kmem_cache *s, struct slab *slab, void *head,
- 		    void *tail, void **p, int cnt, unsigned long addr)
- {
--	memcg_slab_free_hook(s, slab, p, cnt);
-+	memcg_slab_free_hook(s, slab, p, cnt, true);
- 	alloc_tagging_slab_free_hook(s, slab, p, cnt);
- 	/*
- 	 * With KASAN enabled slab_free_freelist_hook modifies the freelist
-@@ -7042,7 +7042,7 @@ void kfree_nolock(const void *object)
- 
- 	s = slab->slab_cache;
- 
--	memcg_slab_free_hook(s, slab, &x, 1);
-+	memcg_slab_free_hook(s, slab, &x, 1, false);
- 	alloc_tagging_slab_free_hook(s, slab, &x, 1);
- 
- 	if (slab_want_init_on_free(s))
--- 
-2.56.1
-
+So let's keep it simple (and hope for the best).
