@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533759;
-	b=v7ZDfk6J1Ive2Uf2TOcdS9MtMtncIYbM/jw0cGPNlnW7wYC/0ETvix+xEcFQKg4ihW0K
-	 3afH28gwNq+ixgGxsDAOG2bct8RCwgDNDUUxLp28U28oKKFbD2smT5cAwCVCeXsK4DsJu
-	 2D77dntUom59ua4fl4ZLzCwEXkybUin4Kv3m1vsCnmTI1PvsiMOB00JXPB3HuRhvumcg1
-	 A5rzb3UPyOvu2JKafB+nD1MgRxX6fohdnafp+xLiDLQwGJ39EOyB8BANKr/06eVxJCaGI
-	 HCXDw5DSjazXYpD2xNqeqjaCwiaRel92opX/CLWSk1S9Uf0yypNndIRaiD4og7FjCKQ==
+	t=1798537288;
+	b=psGO1iITdHI5zgHRYdUR6tC185N3LAvEAubqeR+GNyxWcKqy3kPY38ej2Vd8q15eF5wW
+	 Jay3onYyQuu+ByKNN/DV8o4D+hPEVmMEEep+AbM+BzETHseIXz4kJPQPo/28EgvCPVhKD
+	 /did3BrXgmhEh5Guxq0Omnu8puDyly/JPMI7UL0KRO+Qc+es6NcqRXn9mxc/XElkczPXp
+	 h6rnHUSd5iHYsZ14PzWPT9wL9NosZf5xfoqBgC4JOmLOrxH4AZhRsyQ62dTIt1ploIKtW
+	 gUxjuVoRHzAZLw36NnYqs4nRziFm3AJSxacgtIc6acI+gj7G4nMlTHo9kh4gTqdiSJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=H3x2DKv2LM0MRMSrVGStqt2GmcBvzo4j6OPgXiJRAUU=;
-	b=m3xZFV3kd5UH1J7OV6G6ewdqCFHnWM8zEv16MTwVKq85dL++y4wUrCc4b4KB9MOK8hub
-	 O2mlkiR24pXyS+jyS+jRt5sF2e9zw4VgKFmLXlS4GzLrSNUfjA4TwldlOLBBIS9x/xA5L
-	 VbFbr6GdHfqXKcKZ0rA59tULoNgLZ7+q/zD9T41dLQX8z8pTPgnYQKqJnOa3bAt9fYrau
-	 BPlcJ7nKZgaEUz/qbpDpCyO1c5wfY3dasN8twCL3yOGB4/svU2Dc/kT3UJeyzPPJlhj1t
-	 SEF3OCQu7sGOlrSlBbKTTZwuHpDOdW1stD93Qwy9frZyM3Dgm+qw1nAANK8qINKJtWg==
+	bh=Ub1wccMQ02FNLpzmleEayd2dmVJaToUgZvdPPVM3Ko4=;
+	b=yRTrSoB1NhDMUbySdw8yddy3yvmxdbAWGqaNOFNPYweOQZytrQxRESN2Me/TiXEiwPv5
+	 4UftS8e2gIUZAL147V+QGu41wkXbfT03N4LrhcWxx4GP8DHKutczQXzjs9bnCObXwQJwR
+	 iMrMy+snEhxM5lIMDnW5lb8JNn2PNMLbkMyh6t9qvpnxdhmlBawLIvUxX6RO4HbBBodRX
+	 7hEj+neYAjRKmDRvJiCHhHv0z8tGBHqJVgLYkJm7rY44t818Li2qSGUGG9grR/SzUtekG
+	 LjHYRLmxtIxwtifF3c7oiFEKytPV0F/+n4KjYIryKgqyw+okjXqOeMuZeNiIRL2c1Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="H/QL6qB2";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LNPcLGKi;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE19606A31F
-	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 08:42:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE19606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1AE606A31F
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 09:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF1AE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=H/QL6qB2
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso11023705e9.3
-        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 00:42:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LNPcLGKi
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f16c8604f0so826276f8f.2
+        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 01:41:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798533757; x=1799138557; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1798537286; x=1799142086; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=H3x2DKv2LM0MRMSrVGStqt2GmcBvzo4j6OPgXiJRAUU=;
-        b=H/QL6qB2rxDqogwUaRykIshPIOBsiB2F1oLJVVhaYyp/i7ns5JSAll91NDHHmfGlhc
-         xqzdV1XLRdGTHgMjmeXzyj6olT3hklbVVty+A6XCXrp2DlfaaK/mlZ//tnb73JAnSsHT
-         652TW9FCPBzNQxE4rXF4nJxjEOMzJpyXBUhPsxJGIEm6ZrQzSnuG5OlAr+rpeBk78pKu
-         Q77UTu2iHrsmQ7ozfk6bXdAsRvI5LbUfH18blo0iac1B3hUMdHhy3+EGjTrhLGPPMwBw
-         xBcnrTf+igAN8059kE+hMb85TLlScFIQM89CPh4Td5sDpt++qJyUdbls3ri6Zh6CjjXo
-         XRAQ==
+        bh=Ub1wccMQ02FNLpzmleEayd2dmVJaToUgZvdPPVM3Ko4=;
+        b=LNPcLGKi17JO9v/UfQRuzADQsrLIN73xntjxMYvMOcEDZbXyyFA9sRkAyd0DrqxKrC
+         kfP1gmFZxyaJuQsE8XBqCATwPYMJw6EVLWbYe7R43BtXKZv3i4KTRwBci/uXIAgCXMro
+         9vqTkgJJ2Ar+eop8oGgPuRomMXDsP9bz4K2j3BLa9ayouvDCmALYMP4DoPfu+CiPMuDv
+         upL6JPs49ozRioUAQt6EHGII2qsX1fIReGkJ7p+BgCsOG1MrIngqo6v3KvQEWuHtZ+Wb
+         8l6FGrbJIi4RFkyDKAeQk0SjAv2DRVFyp5DKfpFtW9UghdtdM5Zj5tad0hmwnKZ/l9WY
+         h3Ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798533757; x=1799138557;
+        d=1e100.net; s=20260707; t=1798537286; x=1799142086;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H3x2DKv2LM0MRMSrVGStqt2GmcBvzo4j6OPgXiJRAUU=;
-        b=P4tdfrZESqseihpOG3fontubaEUV6Gkp6q1+hBaa7WrkDtj+oha9TIZvtFv7KtyvuO
-         Iif3p3/v5Bz3iWdrB6M+MkljYG6pQVv60eNJQf+7lbppWg4VLjnjS8tY5DwyLGE3npRf
-         5fQErvmboB6CkenTSPfeUG59iU3RVl30JJe2HmgiBxloEkvDWNOAgmLmKfgbBrTdnRDP
-         Sv5/PjtDe/2UdePQpHcRjQ0Z4CUO/JGS/+LqghPRGU9Ct2+edNtD0joFHveZaEBcc1AZ
-         uX3sZDKTE27uYEhKMBCK3C99sLRLXugk2Jstdva5R4ldsblLDpfkeajZxGnKleCUuKU8
-         LCIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHz2qEQGiC1GYsLMQ8cmgzmijXAXmhqMtSZ+s1HF/DuDSkOCOaogpYfp+GGD0ckPu7/aAq8vy0E@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk+Yq24c0hdI1+qj7XcS+mHhfl9sy+XysLOgL1pOigeoQa4Dor
-	r1uORz1YwTxcT9dSpOCyvqJtNfgGv/oG/LUi4Nt3SK8u/c/az4hFmYGnhcBCFiIb5Zg=
-X-Gm-Gg: AZFdTZdmsMeBNYVAx/zSJ/SSEC/f+8Mh3iCKoc0W3twqBupUpXf/khnQ98uKWW5mNJX
-	FJQCXwchyHWl9crOp59lhtgblJ0enijYRSBkc6RN3TWh9zlNQ5YsCXuf5SiVJ3hlDkm0PjoK3LE
-	gQDkuR+6ogSkAKwJY7MM84HF6dHvG9jJZ6Y+tis3YrxZoEtOVSEf7O3Y3J9tbR9hsGRI3Y+ogvY
-	vjLNsED7KC9Et0hBixTSiNiB693JkbIpMQ8MOJDcLcvtDj4ojftFzAVuixzTtWAFYUK2USvud0J
-	i/ENrpROKhTaPeszIFqqDS2zXXptz+RA7Kj5iJd+ZYlO5Uuozz6Ar7t8F46OJZn2xv6UFitlYoY
-	8HhDu3OocvV5FPTPertdcNTne6pMCH64R8jj4HBsmdnLVNWWMBPBynWP8MxvKysYuCDKzM1TsFV
-	nrwRkh8m9yDuZpmsJM3h1GzwuU7bsdFJ8VAgcTErZ3yNqtcQMdB2hqBftBYdZaR9lrZXxVpZeju
-	UgazspJsZbG52bBlf9B6L6m46A80xKSC7fkW2qzc9bmnT3HjY4b1VcZdME43avUS2XVzJbT3j3A
-	ctO/o0GnjTx0iq2NgZyfg2Z6quOq6VisWAwTbTC2gtfhP5PzrtdLMW590lGtYw==
-X-Received: by 2002:a05:600c:3507:b0:4bd:93a4:5101 with SMTP id 5b1f17b1804b1-4bdcf8b9125mr359305455e9.28.1798533756928;
-        Tue, 29 Dec 2026 00:42:36 -0800 (PST)
+        bh=Ub1wccMQ02FNLpzmleEayd2dmVJaToUgZvdPPVM3Ko4=;
+        b=G3LIXwb9eWhnevXv93XzqaJF44Kth21Ovt80ZjxplM6RWMF8RDNZBSq7ZznAFP6KaE
+         RHw81qwptJKVDmRikmO2ouRNw7Z1TxvP5sMeb7LGEzwTNgrlk4MiRaVZto77Ns8oo/ab
+         k3T+hMGcpdF+YAURb5E6nOWqbwD+lQCtGSV/CXAt+RUB2EaVRMZUx4pshumm0u0meC2q
+         Bf9cH4UkEjkEWLARA9WVi15khMGVuT3fmjxDIrt1XuYkrAAw8lDlIkGPuJ6KmKk5qlHq
+         MSbWO2onnaJwbFESULn/t57Jy/t/TvRUrV5rkbZoNGToUFOvX6SLHQsNhPzQ0AdWP+ig
+         peOA==
+X-Forwarded-Encrypted: i=1; AL+hErHP3df22xXdZ8qbLm9NTH29rmqWZvJzNlLaaDEumYAcKrbTIQbNB69tBGUuG/7oqn+tU+LhdgOK@vger.kernel.org
+X-Gm-Message-State: AB4q+uG78qD1NNO1EQe0QpOZWxZh42RmuB+89/PBzPxUJhOm9pp14GSL
+	F7Plem6UNYrTPHGvI21L3QzHkX2FgZCsszqgrwyrBELYwknbojlwAL4tIuCt9n81WtIaU8JKJui
+	M3HPy/mA=
+X-Gm-Gg: AZFdTZfmiVWUpGA6JRKzhwlrkCtW+mdzd3ze2fe2buRXgKM7By67vVLe44iQyF1rBrU
+	RkoKVc4z89O2AqEcihM5XiMh6DqN0JDfDUZHw8WzGYL8vNSXP2Yn8ES0+1QO4a+Z5bK+hMdK8vy
+	glxuzhrBj+k5L5df4+VVes+iDQFQWbGqOOHgLilYmgVah8dXHhgzH1xceFkGozb7aQ090t496Dj
+	GbCHxR0b1eygz0+/WVVvaYovaU0EMj46EGOwDyZ2pQhcG2229WTbZDd1JscphFCuUtbq3tGsyo7
+	mPnqba1ReMhjXUF7ZSbIEP0J9BN/U3MHc7MJVqnVlLUrSq/BbNn1Jks/OgkBrn+R46yEoIBjIlc
+	cQKexO9xo97O+e+CLRs1/3qGvn/gV9S6qZblAFakleQW6RXf0xmOml4NU8EZ+5z/RIJLRZFcEF3
+	pVbc83Jqo4IGD6x6NAIwe52RSOwCJn53hMuN+AMBO/M+8Y7q9n26T/ZB2XrzzkB4GCmA3GP9I6r
+	/qGgJQfJQFmqMle6kaPZttrz4dueAJEsyR2ZTM9926g6f98ktuow8tFcrc3ZnkfP0U8NFlcW5l7
+	kdECzxwxl6zMc/a9qLJ2evNd7+GFup6F+TFh3pwbwEkRnCMyEZIao3FnVD8ph2EcnXg0ACofkey
+	HFTeP6Hw=
+X-Received: by 2002:a05:6000:24ca:b0:4a8:647c:f965 with SMTP id ffacd0b85a97d-4effe7bd1edmr33677635f8f.41.1798537286112;
+        Tue, 29 Dec 2026 01:41:26 -0800 (PST)
 Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm409627575e9.3.2026.12.29.00.42.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm43963747f8f.15.2026.12.29.01.41.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 00:42:36 -0800 (PST)
-Date: Tue, 29 Dec 2026 09:42:35 +0100
+        Tue, 29 Dec 2026 01:41:25 -0800 (PST)
+Date: Tue, 29 Dec 2026 10:41:24 +0100
 From: Michal Hocko <mhocko@suse.com>
-To: Roman Gushchin <roman@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+To: Robert Kolchmeyer <rkolchmeyer@google.com>
+Cc: linux-mm@kvack.org, cgroups@vger.kernel.org,
 	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	David Rientjes <rientjes@google.com>, cgroups@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] mm/memcontrol: cap mem_cgroup_get_max() and fix v1
- underflow
-Message-ID: <azNye9WykvCsSPzI@tiehlicka>
-References: <20261228233155.4193992-1-roman@kernel.org>
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on 64K
+ kernels after f735eebe55f8
+Message-ID: <azOARAprF9M7BUnp@tiehlicka>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -105,67 +105,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228233155.4193992-1-roman@kernel.org>
+In-Reply-To: <20261228175443.1531068-1-rkolchmeyer@google.com>
 
-On Mon 28-12-26 23:31:49, Roman Gushchin wrote:
-> A concurrent memory_max_write() setting memory.max to "max" without
-> oom_lock lets mem_cgroup_get_max() return PAGE_COUNTER_MAX plus swap.
-> On 32-bit, PAGE_COUNTER_MAX is LONG_MAX, so totalpages exceeds
-> LONG_MAX and oom_badness() can overflow signed long or wrap negative.
-> On cgroup v1, READ_ONCE(memcg->memsw.max) - max can also underflow if
-> memory.max and memsw.max are concurrently lowered.
+On Mon 28-12-26 09:54:40, Robert Kolchmeyer wrote:
+> Hi all,
 > 
-> Clamp memory.max to totalram_pages() upfront and use
-> min(memsw.max, max + total_swap_pages) for memsw accounting, matching
-> constrained_alloc() without counting unusable host swap.
+> We hit a regression after upgrading high-CPU 64K page systems from 6.12 to
+> 6.18 (also observed on 7.0), pointing to commit f735eebe55f8 ("memcg:
+> multi-memcg percpu charge cache").
 > 
-> Fixes: 8d387a5f172f ("mm/memcg: simplify mem_cgroup_get_max()")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/r/sashiko-outbox-290723@kernel.org
-> Signed-off-by: Roman Gushchin <roman@kernel.org>
+> Environment & workload
+> ----------------------
+> - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
+> - Standard Kubernetes containers under cgroup v2 with small memory limits
+> 
+> Before / after observations (6.12 vs. 6.18)
+> -------------------------------------------
+> 1. Higher memory.current without a matching change in memory.stat:
+>    On identical hardware and workloads, system containers reported a mean
+>    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
+>    memory.stat remained unchanged.
+> 
+> 2. OOM kills on small-limit containers:
+>    - In production, a container with memory.max=50M was OOM-killed on ~96% of
+>      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
+>    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
+>      container with memory.max=50M was OOM-killed while actual memory usage
+>      was ~29 MiB.
+> 
+> Reproducer
+> ----------
+> On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
+> memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
+> lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
+> memory.stat stays near actual usage.
+> 
+> Workaround
+> ----------
+> Setting NR_MEMCG_STOCK back to 1 on 64K page kernels (restoring pre-6.16
+> behavior) eliminated the production OOM kills and brought memory.current
+> reporting back in line with 6.12. We're currently carrying this change in our
+> kernels to avoid this regression.
 
-LGTM
-Acked-by: Michal Hocko <mhocko@suse.com>
+This is an interesting side effect of the change. Pcp charges live
+longer because multiple cgroups can cache at the same time which is
+obviously good for performance but more caching also means more
+consumption. As Roman said in his reply we do call async drain_all_stock
+when we see a memcg over the limit. I believe the right thing to do here
+is to wait for those flushes to finish before we are getting too close
+to OOM.
 
-I will push it to the memcg tree in comming days.
-Thanks!
+Something like the following should help. We need to think deeper when
+exactly to wait for those syncs. I have chosen to do that before retry
+logic. But we can certainly conclude making it sooner. Or maybe even do
+that synchronously for the try_charge path. Waiting for all cpus might
+take quite some time so I would prefer to do this in a real slow path.
+---
 
-> ---
->  mm/memcontrol.c | 16 ++++++----------
->  1 file changed, 6 insertions(+), 10 deletions(-)
-> 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index d2f747b0c561..def1a3e93376 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -1930,17 +1930,13 @@ void mem_cgroup_print_oom_meminfo(struct mem_cgroup *memcg)
->   */
->  unsigned long mem_cgroup_get_max(const struct mem_cgroup *memcg)
->  {
-> -	unsigned long max = READ_ONCE(memcg->memory.max);
-> +	unsigned long max = min(READ_ONCE(memcg->memory.max), totalram_pages());
->  
-> -	if (do_memsw_account()) {
-> -		if (mem_cgroup_swappiness(memcg)) {
-> -			/* Calculate swap excess capacity from memsw limit */
-> -			unsigned long swap = READ_ONCE(memcg->memsw.max) - max;
-> -
-> -			max += min(swap, (unsigned long)total_swap_pages);
-> -		}
-> -	} else {
-> -		if (mem_cgroup_swappiness(memcg))
-> +	if (mem_cgroup_swappiness(memcg)) {
-> +		if (do_memsw_account())
-> +			max = min(READ_ONCE(memcg->memsw.max),
-> +				  max + (unsigned long)total_swap_pages);
-> +		else
->  			max += min(READ_ONCE(memcg->swap.max),
->  				   (unsigned long)total_swap_pages);
->  	}
-> 
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-> -- 
-> 2.98.0.rc2.307.g244b56dba8-goog
+From 1dcdd000ae8867c59ce90f80117f3baccf9caca7 Mon Sep 17 00:00:00 2001
+From: Michal Hocko <mhocko@suse.com>
+Date: Tue, 29 Dec 2026 10:16:53 +0100
+Subject: [PATCH] memcg: wait for stock draining before retrying the reclaim
+ loop
+
+Robert has noticed that their workload with many small memcgs (~50MB
+limit) on a large CPU machines and 64kB pages has regressed after
+f735eebe55f8 ("memcg: multi-memcg percpu charge cache") and resulted in
+way more memcg OOMs.
+: Environment & workload
+: ----------------------
+: - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
+: - Standard Kubernetes containers under cgroup v2 with small memory limits
+:
+: Before / after observations (6.12 vs. 6.18)
+: -------------------------------------------
+: 1. Higher memory.current without a matching change in memory.stat:
+:    On identical hardware and workloads, system containers reported a mean
+:    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
+:    memory.stat remained unchanged.
+:
+: 2. OOM kills on small-limit containers:
+:    - In production, a container with memory.max=50M was OOM-killed on ~96% of
+:      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
+:    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
+:      container with memory.max=50M was OOM-killed while actual memory usage
+:      was ~29 MiB.
+:
+: Reproducer
+: ----------
+: On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
+: memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
+: lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
+: memory.stat stays near actual usage.
+
+Setting NR_MEMCG_STOCK back to 1 eliminates the problem. The underlying
+reason is that we cache more as more independent memcgs are allowed to
+cache at the same time. Even though we drain pcp charges, this is an
+async operation and it might take some time and the oom might hit much
+faster. Together with the page size and the cpu count this is clearly
+visible with the above setup.
+
+Fix this by waiting for draining if the reclaim path hasn't made a
+sufficient progress.
+
+Fixes: f735eebe55f8 ("memcg: multi-memcg percpu charge cache")
+Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+ mm/memcontrol.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 7e6406805f3b..2ae0c2508d5e 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2454,6 +2454,24 @@ void drain_all_stock(struct mem_cgroup *root_memcg)
+ 	mutex_unlock(&percpu_charge_mutex);
+ }
+ 
++static bool wait_for_stock_drain(struct mem_cgroup *root_memcg)
++{
++	bool ret = false;
++	int cpu;
++
++	for_each_online_cpu(cpu) {
++		struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
++		struct obj_stock_pcp *obj_st = &per_cpu(obj_stock, cpu);
++
++		if (is_memcg_drain_needed(memcg_st, root_memcg) && flush_work(&memcg_st->work))
++			ret = true;
++		if (obj_stock_flush_required(obj_st, root_memcg) && flush_work(&obj_st->work))
++			ret = true;
++	}
++
++	return ret;
++}
++
+ static int memcg_hotplug_cpu_dead(unsigned int cpu)
+ {
+ 	struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
+@@ -2926,6 +2944,14 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+ 	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
+ 		goto retry;
+ 
++	/*
++	 * pcp stock draining is async. We are failing to make a sufficient
++	 * progress through memory reclaim so wait for those workers to
++	 * flush their cached charges and retry.
++	 */
++	if (wait_for_stock_drain(mem_over_limit))
++		goto retry;
++
+ 	if (nr_retries--)
+ 		goto retry;
+ 
+-- 
+2.98.0
 
 -- 
 Michal Hocko
