@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559416;
-	b=KH2hX6uNGeB6uzJsaKieFHSPyhpwuQYp0OeudTw0Qv9aMSIXTFoXpMSVuJqLoo0gYefb
-	 R8nQXIM9RDcBxDQXcQI1gv37by0kF5fw1KAGYlW4cELgwV+ctGyuL851HmXS3/frVf2Bc
-	 tHilIAILIAJwBMTBUt9wobgg7jFKn6NqXh5DawFV3fjjEZnJSf/iNfgJPw+zZcUYWCY28
-	 m3UHmszDnTlIlqPp5O5VvYWBVs276LIEZGkQ8JwCU2YRcSj7KnGVATc8E4vb9QnC7Uurt
-	 6su0ZDpFaQU/h95voDCsEjnkbx+JTatp2niMVOU0L/3qMMdwzA7SqvjFR0ECY3ESjPA==
+	t=1798559419;
+	b=VK48dZmG852xqA6EGOrVyZD/nmFFNyJfHNT7WS8uRu4IVgSbjUMTPBnyoUQlJW9P0XD1
+	 avqFXAX4Gbq3DSfIbPzTYARjVbOLU91NAiFZHXz/otolF6QFHWz99LygqE7SOYolIqMH3
+	 HqHi/CFUKD25krNqQBhb//YfISFWjEttzhucaPWB7+00Njc4eXw2ETTw+VwA8hklQrWM7
+	 fegY77PlIK1xb6owAzY3R/7bM8Se0AE7E7S7PFKnnV2vnPP6G7/aIjb0juPNfvegewXYq
+	 Xtr7Fw6CG8K7lH1tp6ExaMjBmWleB1ybrBnAUOwCdkJMfoCu9y55HcPW91zee8c2Oew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559419;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P9JeUTq5dSoHOD5LLo9U2a22vCW++RDSuwVAzRwaTn8=;
-	b=pbSmNRgB+eqwNifkwI5xFfvAPK4TNTUxs7EV9K+orDpl/Slf2I873eMZTMj81hYlb/Yf
-	 WQWIQ16cvzalAyCSkGNdkDWNPbO6P2lStEI8ujvyFBahamRv1ZBlswpjGPPogfTN2pVhO
-	 dqr2xmoIpU7c3SSIoGdsoGrufw2YY7WRYtpsGzjHS7HtvJKbKEHTdYI7dTNvS/m10yNz3
-	 zzdRd8N08UVK3MuiDzJ21lMf6oLbwPZRS/kAielQAP4wtO2apiBig3Io2E8D8ZzV6XvYE
-	 it5yKwLl3wzrRq6ZDELnB9vmJP2mhHaAPXIqNJOhAF84wnUvnoh2tCfOievx2EDvC7Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o6Mb7vKz9DLsSHmlvbuMvn1bp7MjRECyKzGQrYxKZZo=;
+	b=tKZKRQI4WprizftKYD7B3JwvbRstelGoBfgAIZADuzfCAW6t2FL2np/hO0dnZ17Vy5GC
+	 NeFZ4DwR0aKOi6C9mKAJTMUsdN2Oc8bobGFW5N64JCt5i+gEEKcrP0ZIkJY7sEpWH/lfT
+	 CiWeuJu3JXbAr9h9GdwJqpCiSEEmYo0IT4qW63Qg5E9QuDtNX5HmrL0UDLoQ326czrDPn
+	 DEVSHS4UBO5/tMSBCZ8VXDUX6a0u+RZWbUg+gFIp4N5OQ7oorBaFkFyyc9Gdnb0YucpXg
+	 Thn5oCyQIRHFqNo4W42TFOHtaDs4BvJaP6kVynKJby40AF5VmcuHixppI4WxBlM80sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5iW+DgD;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YRyXL1cX;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D9C606A68C
-	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 15:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D9C606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28915606A68B
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 15:50:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28915606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5iW+DgD
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c56b64846dbso1153427966b.1
-        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 07:50:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YRyXL1cX
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c559e9bf774so801936766b.2
+        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 07:50:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798559413; x=1799164213; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P9JeUTq5dSoHOD5LLo9U2a22vCW++RDSuwVAzRwaTn8=;
-        b=Q5iW+DgD3vH+f+GkTiMSjE1VigJcno0pByjsmmvsVPrvz3b2yzJkh1En5a7hS58OwZ
-         AE8MJYgq/LxpfqTJChGCI0Xz5KMAQOgpl8h1/U65i4XC58dKTFTxOtUy4OnBTaJjkQ6X
-         pHabdUmWBketLS/yuwB+00UIvR86fKJV9XPRMjHlVWY4o/K3+oBfZI/As6sbfdCmHPeV
-         8xOv2Z4y91qR4v5apk4WBO4EB08+1dT0jidB1mHTAOECdhCaoyw8Sx4tuKSrob4fwVNF
-         XV6L/dcKpJqn1KAD4XrDQcxNfv1kEAebr99Sre19L55ubb5BGqXoK9klzWkOISwnRbbP
-         cokA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559413; x=1799164213;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798559417; x=1799164217; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P9JeUTq5dSoHOD5LLo9U2a22vCW++RDSuwVAzRwaTn8=;
-        b=ycJOa4nR3P+UylhIxZJV7BQBGPpljfH9raUFiTdtZACds1xg5hlzaG36Y/wdbuPMqr
-         Wj9e+7MltozAPf1lJElH00x8o/lIXWtF6SmlUzIs2c/wEi7h4gqWw8IouT4sXWUV016n
-         ark7DKaSjlRS+92PdAnXv7Q1dnedHKhpx3g9OC64lEDTtm7EAjq2pn4/zS6KOX9Ikqw5
-         O8bqOMJKCApKg5Hau+krH4HNcuLwsILdU+iMyyqD4OnrVOr2tfXM2oE+BRFdLMmd4ojs
-         RPThBzzn9np1kRzGCb/MRxtCaCWz7PDNbZAsxdUIhCazCP6Sdy2s7yTcnPWnF26a6wYQ
-         sHrA==
-X-Forwarded-Encrypted: i=1; AL+hErGob7ev9+yp1xRlpxneJTQsowmxbSydHD9+8LThjNpeIhn06JoIkjuQqCpICUR6TyU3iTpuFK0w@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCj+R8t8oMPDGvpCgaZr9idkeQVqcejfEmIQ4FARSfmdgBSYMU
-	El+9ywc0IEURI7I0jSFz2Ip9U3WNy5DsPhqDS3CyJS2KQS69JEWXeDLB
-X-Gm-Gg: AZFdTZdtx31H6JLCBGEkMX89/rUUNPN9/DUL4Shzz4JKmR2LWLqArUo/iykTJTFGRkY
-	QS9xROYaQhFLI9NGZ1KoWifSZELSa0Evlj7t4HI1b1R1kwUgoH8WwWWJDmX5NDVI5sze0cM03hr
-	IsT7sjyqrnXazKOvQnYm+FamE5Pv+YGGbwPiE/gQIxPu8Ir1WZGvs+9h7EOlZFeP8NJaVJDpLSk
-	KCI7z4KR0kERJDHZyxp6KXl+i5DDfGwI4Bzco6Ggg/hsdV25l0CFFBrqB6ibTFf7cWjIrcjVTfO
-	GM4yuRDP/mkis5/jLnynJgrwhaB27Xeb46Cfu3+R91ml0Ot800WZytBD0IXt4gAVQ/ZNA+ClIx6
-	XLgZfu6oyMCT4RCWl+G27uUO8M6fsYLPv0mxZ+6MRg7XVxt2/28iGKNTwk5iXHI5BtbIPVNYNb0
-	d1GDvgvUC7+jj15wCE0z7h0EZEPDzSc/uh2ccLNpSIvF4LLKb76dq3mMi/h5f21tWlddtH8hbbt
-	q7hVPWVKKoTYvWnFELocZIRCVL2uXsugWZixJeSTv5A+Tt6ktp0jElf05VutMZhLEweNIwxD16X
-	qI6Yzm8gpvow8GG8U57KJFdmyv18KE2IV9m2aQUb7dsjRks8GYnsB9wL7kTYpPEsihST/EWVYcU
-	8zwCcloBlLQ1vrPPn8PX+zWucO1eLaxLxXg==
-X-Received: by 2002:a17:907:ea6:b0:c59:b492:fe78 with SMTP id a640c23a62f3a-c59ea7f8778mr1420592366b.13.1798559412950;
-        Tue, 29 Dec 2026 07:50:12 -0800 (PST)
+        bh=o6Mb7vKz9DLsSHmlvbuMvn1bp7MjRECyKzGQrYxKZZo=;
+        b=YRyXL1cXJqsoi8NtehsSwcMbgHlgl8rDhjiT+Rkhro3q1c8CTYmXAR8Qae8IRNohzP
+         d1ch+LiPf3drapzOspXo06iytLanMKZwDXpiLh2znr8xVyOOeDO4q6V8bTcOmfaTBM0J
+         o2dvlDxzgymfW2OEvYSiVBDDI64e6Cjb/110LXPsUCJc0UOic2lynmJ2EPwHAfrHBrgp
+         4N443R/L1WVEoLAqJ2FAn9R9yoCMSU2KXprRw8Bs0/87C25frUhMpr6Dd3+rlB4QcjuM
+         Lw4UZXC4wqmv1xoOnOlUZLsbNwCAfdJWwpPbip50kR0Ho/L7EdwnO9y+0TOjsZ1PYKQG
+         esWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798559417; x=1799164217;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o6Mb7vKz9DLsSHmlvbuMvn1bp7MjRECyKzGQrYxKZZo=;
+        b=TuV9V1ohckrOYnMRaDLUx8IvDpHGEQ+8Al/kS0PP+WNV/zt+Ct1Hx3/Tqo2CbOEAgU
+         U3gFciRRg/Y5HOpPqRS85583SzK2qm1HUY9PhEE2tMSstVvM2I7zKmkEpNoZcegeKtNy
+         1RDS6X1RypbcQa6kaxKzgkjZsU5GevbaAq8Jc9W1jdB2dcDLoq8te348wh/Mgl9oOX/F
+         tfe4iJUqLU6viC0f49UmIlXQYsPYyS4wHPoVj1rope2Ev6uitMy5O/BwJKIAmMgMutKY
+         vyfBMPMFxZfHv5jjBgz7hGe5JvjE1WS9bJSZvQftbecX9E1XSFguaXr/Qb//zUlRjzUC
+         euTg==
+X-Forwarded-Encrypted: i=1; AL+hErGgMHlETGpCa7O/13oP4HlTARyt0lTwnKr57BQ+CssUkMav4RNIcNDLtdI87lTj9TytGiMz0EeF@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy64SLIenGE1n5EPW/UAQTiOe5PB6voKRmm5vtq0T5s++BeDjY
+	ztMVS9EfnwbsqbRgI5HfjkaTih2OzvX8xgbVHxnKV5o1hQrDNVGevTEa
+X-Gm-Gg: AZFdTZd0i4zi6GXaR8W5yCnq+g2FEmDzN2qXvQZu0pfoqqAmCOPvXvh7zpmF/pZLYol
+	zB6gH2euuUPaZzXEdKfpQdL7ronmbstnOrpxwXiee1DpVhm4SCd9BqRAVzooo8PMOL2kp5xdW2h
+	6CWfFfCJg1duIwkDudeRZpoq8IHf3Y+0OzBqApaJtpip+UVeVp+13OsmXt6sA5U8/LgHhJZnL9w
+	b6O+5MJd7k5ynT9GLCL5kzXqbGxHevj1NUIgFHpe/m0eGzdBY5cCIb+yPbIMV2tRH6kMaEKQGXv
+	8T6lU1eqifQKmUW5950qPT6hdUpx/rwKmZTaARluH1Wxum2M0E+1+Mo7bsIzg9DZukrNyAAdqHq
+	plQMBkIrnkLbivfufhJwh8uP+39ro0239tMARfyJj96FayI3mtoTvh9ar8g6idHP4XFP9hwMugL
+	L6Tpba4ANIVg8IsLvsueXcxvBJbPyGYsoH39lrYkM1ikX3Osvy2WEcxH6peDgyy3kgReTNWMY63
+	qw2zEoqtL8EoMHV+IHUPPgB7TNLp0z1v7XGdg8f+1p52H1Aax2BOg4pK7fdj5WjezD3CDOj/P0G
+	xBYaZDX6FZhEEUKnPG7Er1BhlHCqTvdKp3ImFLazmwAhKE3IzXG0qY8cydmtuqN7AQewUeefEZ3
+	COBrltjaC9/Ff97gRMP0e0ApxikBNty4vt0A=
+X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c59ea4a0363mr1401769866b.0.1798559417268;
+        Tue, 29 Dec 2026 07:50:17 -0800 (PST)
 Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43eb7dsm889786766b.9.2026.12.29.07.50.11
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43eb7dsm889786766b.9.2026.12.29.07.50.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:50:12 -0800 (PST)
+        Tue, 29 Dec 2026 07:50:16 -0800 (PST)
 From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	Michal Hocko <mhocko@kernel.org>,
@@ -95,10 +96,12 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	bpf@vger.kernel.org,
 	sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/1] mm: memcg: kmalloc_nolock() can release a dying memcg under a runqueue lock
-Date: Tue, 29 Dec 2026 16:49:54 +0100
-Message-ID: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+Subject: [PATCH 1/1] mm: memcg: do not drop stock references from kmalloc_nolock()
+Date: Tue, 29 Dec 2026 16:49:55 +0100
+Message-ID: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -110,476 +113,355 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+kmalloc_nolock() is meant to be callable from any context, including
+with a raw spinlock held. BPF uses it for local storage, so it runs from
+sched_ext callbacks and from tracepoints with a runqueue lock held, and
+charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
 
-A sched_ext scheduler whose ops.running() creates BPF task local storage
-deadlocked a 24-CPU machine (v7.3.7) while Docker containers were being
-started and stopped. The BPF allocation goes through kmalloc_nolock()
-with the runqueue lock held and charges the map's memcg. The objcg stock
-refill then uncharges a page into the memcg stock. refill_stock() evicts
-another memcg there, and the css_put() of that slot is the last
-reference of an offline memcg (a container that exited with live
-sockets: its socket memory is charged and uncharged through the stock
-after rmdir). css_release() then queues a work item and try_to_wake_up()
-spins on another CPU's runqueue lock. Meanwhile that CPU waits for ours
-in sched_ext's switch_rq_lock():
+That charge can end up dropping a css reference that is the last one of
+an offline memcg. When the per-CPU objcg stock gets a new slot,
+__refill_obj_stock() may uncharge whole pages, and
+obj_cgroup_uncharge_pages() hands them to refill_stock(). If the memcg
+is not cached in the per-CPU memcg stock and there is no free slot,
+refill_stock() evicts another memcg from its slot and drops the stock's
+css reference to it. A memcg that went offline while it still had live
+sockets (a container that exits) can be pinned only by that stock slot,
+since its socket memory is charged and uncharged through the stock after
+rmdir. The css_put() then releases it, and css_release() queues
+css->destroy_work, which wakes up a worker: try_to_wake_up() takes the
+runqueue lock of another CPU while this CPU holds its own.
 
-  CPU 16 (rq lock held)                  CPU 15 (rq lock held)
-  __schedule                             __schedule
-   set_next_task_scx                      ops.dispatch
-    ops.running -> bpf_task_storage_get    scx_bpf_dsq_move_to_local
-     kmalloc_nolock                         switch_rq_lock
-      __memcg_slab_post_alloc_hook           raw_spin_rq_lock_nested (rq 16)
-       obj_cgroup_uncharge_pages
-        refill_stock -> drain_stock (v7.3.7)
-         css_put -> css_release -> queue_work
-          try_to_wake_up
-           raw_spin_rq_lock_nested (rq 15)
+This deadlocked a 24-CPU host (v7.3.7, where the eviction goes through
+drain_stock()) running a sched_ext scheduler whose ops.running() creates
+task local storage, with Docker containers being started and stopped.
+CPU 16 holds its rq lock:
 
-This does not need sched_ext. The reproducer below, a
-tp_btf/sched_switch program that creates task storage, hangs a 4-vCPU
-lockdep VM within the first few rounds (6/6 boots on v7.3.7, 3/3 on
-mainline) once offline memcgs pinned by sockets sit in the CPU's memcg
-stock. The first lockdep report is either the circular dependency
-rq->__lock -> pool->lock (refill_stock's css_put() -> queue_work) or
-"Invalid wait context" on objcg_lock (drain_obj_stock_slot ->
-obj_cgroup_release). The CPU then hangs in try_to_wake_up() under that
-css_put().
+  raw_spin_rq_lock_nested+0x27/0xb0
+  try_to_wake_up+0x261/0x860
+  __queue_work+0x191/0x5c0
+  queue_work_on+0x91/0xb0
+  drain_stock+0xaa/0xb0
+  refill_stock+0xb3/0x1d0
+  obj_cgroup_uncharge_pages+0x47/0xe0
+  __memcg_slab_post_alloc_hook+0x405/0x540
+  __kmalloc_nolock_noprof+0x473/0x4c0
+  _kmalloc_nolock_noprof+0x4b/0x70
+  bpf_map_kmalloc_nolock+0x46/0x80
+  bpf_selem_alloc+0x6e/0x250
+  bpf_local_storage_update+0x3d0/0x6a0
+  bpf_task_storage_get+0xb8/0xd0
+  bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
+  bpf__sched_ext_ops_running+0x4c/0xac
+  scx_start_task_running+0x10a/0x130
+  set_next_task_scx+0x189/0x230
+  __pick_next_task+0x1b1/0x230
+  __schedule+0x155/0x17c0
 
-The objcg part overlaps with bug 1 of Harry's RFC "[PATCH RFC 0/4]
-memcg,slab: kmalloc_nolock() fixes" (June 2026), and the
-__refill_obj_stock() hunk here follows the same idea as its patch 1/4.
-The memcg stock path (refill_stock() evicting a slot -> css_put() ->
-css_release() -> queue_work()) is not covered by the RFC, and it is the
-one that deadlocked the machine. This is also the realistic scenario
-asked for in that thread: an ordinary BPF user and an ordinary workload.
+while CPU 15, holding its own rq lock, waits for CPU 16's in
+ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
+other CPUs pile up behind both.
 
-The patch makes the nolock uncharge bypass the memcg stock: it uncharges
-the page counters directly, under RCU instead of a css reference, and it
-does not evict another objcg from the objcg stock. That mirrors
-try_charge_memcg(), which already skips the stock refill when spinning
-is not allowed.
+The same path can be hit without sched_ext: a tp_btf/sched_switch
+program that creates task storage, with offline memcgs pinned by
+sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM running
+mainline, this gives on the first trigger:
 
-Testing (KVM guest, 4 vCPUs, x86_64_defconfig + kvm_guest.config +
-MEMCG + PROVE_LOCKING + DEBUG_SPINLOCK):
-- v7.3.7 without the patch: 6/6 boots hang (RCU stall, lockdep report
-  as above).
-- v7.3.7 with the patch: 0/15 boots report anything (2830 trigger
-  rounds, debug_locks still 1 at the end). After the map is destroyed
-  and memory.max is set to 0, memory.current matches
-  anon+file+kernel+sock exactly (0 pages off, 2/2 boots), so the direct
-  uncharge neither leaks nor over-uncharges.
-- cgroup selftests (test_memcontrol, test_kmem): the same results with
-  and without the patch. test_kmem_memcg_deletion is flaky on both
-  kernels in this guest (per-CPU precharge above its 256-page margin).
-- mainline a79543c10b20 (the base of this patch), same guest: without
-  the patch 3/3 boots hang (the same circular dependency, then RCU
-  stall in try_to_wake_up() under refill_stock()'s css_put()); with the
-  patch 0/5 boots report anything (1000 trigger rounds). Selftests:
-  test_memcontrol 13 ok / 6 not ok and test_kmem 5 or 6 of 6 on both
-  kernels (again only test_kmem_memcg_deletion fails, on both).
+  WARNING: possible circular locking dependency detected
+  memcg_nolock/119 is trying to acquire lock:
+   (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x10e/0x800
+  but task is already holding lock:
+   (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
+  [...]
+   __queue_work+0x10e/0x800
+   queue_work_on+0x61/0xc0
+   css_put+0x11d/0x130
+   __refill_obj_stock+0xec/0x3e0
+   __memcg_slab_post_alloc_hook+0x4a8/0x6f0
+   __kmalloc_nolock_noprof+0x5bc/0x660
+   [...]
+   bpf_task_storage_get+0xaf/0xc0
+   bpf_prog_2d1adad092bd89be_mnl_switch+0x81/0xa8
+   bpf_trace_run4+0x205/0x4d0
+   __schedule+0x921/0x1d60
 
-Not covered by this patch: the obj_cgroup_put() at the end of
-__memcg_slab_free_hook() under kfree_nolock() (bug 1 of the RFC),
-free_pages_nolock() of an accounted page (the flag would have to cross
-the page allocator API), and the memory.high schedule_work() for
-!in_task() nolock charges. The kfree_nolock() path through
-__refill_obj_stock() is patched but my reproducer does not exercise it.
+(refill_stock() is inlined into __refill_obj_stock() and tail-calls
+css_put() on the evicted memcg), and the CPU then hangs in
+try_to_wake_up() (RCU stall).
 
-About the Fixes: tag: af92793e52c3 is where kmalloc_nolock() started to
-charge memcg. Tell me if you prefer the commit that added the
-multi-memcg percpu charge cache, or the one that moved BPF local
-storage to kmalloc_nolock().
+try_charge_memcg() already avoids refilling the memcg stock when
+spinning is not allowed. Do the same on the uncharge side:
 
-This work was prepared with the help of Claude (Anthropic's AI coding
-assistant): the analysis of the host lockup, the reproducer, the patch and
-the test runs. I reviewed them and ran the tests described above.
+- obj_cgroup_uncharge_pages() gets an allow_spinning argument. When
+  spinning is not allowed, it does not touch the memcg stock and
+  uncharges the page counters directly, and it looks up the memcg under
+  RCU instead of taking and dropping a css reference.
 
-Reproducer (run as root on cgroup v2; build: bpftool btf dump file
-/sys/kernel/btf/vmlinux format c > vmlinux.h, clang -O2 -g -target bpf
--c memcg_nolock.bpf.c, bpftool gen skeleton memcg_nolock.bpf.o name memcg_nolock_bpf >
-memcg_nolock.bpf.skel.h, cc memcg_nolock.c -lbpf;
-usage: ./memcg_nolock [rounds] [cpu]):
+- __refill_obj_stock() does not evict another objcg from the objcg stock
+  when spinning is not allowed, because drain_obj_stock_slot() drops an
+  objcg reference and a css reference of its own. It falls back to
+  objcg->nr_charged_bytes, as when the stock lock cannot be taken.
 
----8<--- memcg_nolock.bpf.c
-// SPDX-License-Identifier: GPL-2.0
-/*
- * MEMCG-NOLOCK reproducer, BPF side.
- *
- * tp_btf/sched_switch runs inside __schedule() with the runqueue lock held
- * and interrupts off. Creating a task local storage element there allocates
- * with kmalloc_nolock() and charges the map's memory cgroup
- * (bpf_map_kmalloc_nolock()), the same path as a sched_ext ops.running()
- * callback calling bpf_task_storage_get(BPF_LOCAL_STORAGE_GET_F_CREATE).
- *
- * The value is sized so that the element lands in kmalloc-4k: every charge
- * then needs two pages and leaves a remainder of almost a page in the per-CPU
- * objcg stock, which makes the objcg stock refill uncharge a page (and hence
- * refill the memcg stock) whenever the map's objcg is not cached on the CPU.
- */
-#include "vmlinux.h"
-#include <bpf/bpf_helpers.h>
-#include <bpf/bpf_tracing.h>
+- The flag comes from the slab allocation flags in
+  __memcg_slab_post_alloc_hook() and from kfree_nolock() through
+  memcg_slab_free_hook().
 
-char _license[] SEC("license") = "GPL";
+The deadlock was found while developing a sched_ext scheduler, and the
+analysis, the reproducer and this patch were prepared with the help of
+Claude (Anthropic's AI coding assistant). I reviewed the change and the
+test results myself.
 
-#define VALUE_SIZE 3900
-
-struct value {
-	char data[VALUE_SIZE];
-};
-
-struct {
-	__uint(type, BPF_MAP_TYPE_TASK_STORAGE);
-	__uint(map_flags, BPF_F_NO_PREALLOC);
-	__type(key, int);
-	__type(value, struct value);
-} tstore SEC(".maps");
-
-/* set by user space before attach */
-const volatile int target_cpu = 1;
-const volatile int target_tgid = 0;	/* trigger children have this parent tgid */
-
-__u64 nr_created;
-__u64 nr_failed;
-
-SEC("tp_btf/sched_switch")
-int BPF_PROG(mnl_switch, bool preempt, struct task_struct *prev,
-	     struct task_struct *next, unsigned int prev_state)
-{
-	struct value *v;
-
-	if (bpf_get_smp_processor_id() != target_cpu)
-		return 0;
-	/* only the trigger tasks forked by the driver */
-	if (!next->real_parent || next->real_parent->tgid != target_tgid ||
-	    next->tgid == target_tgid)
-		return 0;
-
-	v = bpf_task_storage_get(&tstore, next, NULL,
-				 BPF_LOCAL_STORAGE_GET_F_CREATE);
-	if (v)
-		__sync_fetch_and_add(&nr_created, 1);
-	else
-		__sync_fetch_and_add(&nr_failed, 1);
-	return 0;
-}
----8<--- memcg_nolock.c
-// SPDX-License-Identifier: GPL-2.0
-/*
- * MEMCG-NOLOCK reproducer, user space driver (run as root, cgroup v2 mounted
- * at /sys/fs/cgroup, at least 2 CPUs).
- *
- * Goal: make a kmalloc_nolock() charge, issued with a runqueue lock held,
- * evict a per-CPU memcg stock slot whose css reference is the last reference
- * of an offline memcg. On an unpatched kernel css_release() then queues a
- * work item from under the runqueue lock: lockdep reports the inversion
- * (rq->__lock -> pool->lock -> p->pi_lock -> rq->__lock) on the first hit.
- *
- * Everything runs pinned to one CPU (TARGET_CPU):
- *  1. The BPF map is created from a non-root cgroup "mnl/map", so the BPF
- *     allocations charge that memcg (the map memcg, M).
- *  2. Each round fills the CPU's memcg stock (NR_MEMCG_STOCK = 7 slots) with
- *     offline memcgs: open a TCP socket from inside each of 7 fresh cgroups
- *     (sk->sk_memcg pins it), leave and rmdir the cgroups, then send data
- *     and abort the connections. The socket memory charges and
- *     uncharges after rmdir go through the memcg stock of this CPU
- *     (try_charge_memcg() refill, mem_cgroup_uncharge_skmem()), and closing
- *     the socket drops its css reference: the stock slot then holds the last
- *     reference of a dying memcg, exactly as when a container exits with
- *     live sockets. The 7 socket allocations also cycle the objcg stock
- *     (NR_OBJ_STOCK = 5), so M's objcg is evicted and leaves its sub-page
- *     remainder in objcg->nr_charged_bytes.
- *  3. A trigger child is forked on the CPU. When it is switched in, the BPF
- *     program creates its task storage: kmalloc_nolock() charges M, the objcg
- *     stock refill (new slot, nr_charged_bytes + remainder > PAGE_SIZE)
- *     uncharges a page, obj_cgroup_uncharge_pages() -> refill_stock(M)
- *     evicts a slot -> drain_stock() -> css_put() of a dying memcg.
- *
- * The driver prints, per round, the number of dying memory cgroups below
- * mnl/ before and after the trigger: a drop after the trigger means a dying
- * memcg was released from the BPF program's context.
- */
-#define _GNU_SOURCE
-#include <arpa/inet.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <netinet/in.h>
-#include <sched.h>
-#include <signal.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/socket.h>
-#include <sys/stat.h>
-#include <sys/wait.h>
-#include <unistd.h>
-#include <bpf/libbpf.h>
-#include "memcg_nolock.bpf.skel.h"
-
-#define CG "/sys/fs/cgroup"
-#define NR_SLOTS 7	/* NR_MEMCG_STOCK in mm/memcontrol.c */
-
-static int target_cpu = 1;
-
-static void die(const char *what)
-{
-	fprintf(stderr, "memcg_nolock: %s: %s\n", what, strerror(errno));
-	exit(2);
-}
-
-static void write_file(const char *path, const char *val)
-{
-	int fd = open(path, O_WRONLY);
-
-	if (fd < 0 || write(fd, val, strlen(val)) < 0)
-		die(path);
-	close(fd);
-}
-
-static void enter_cgroup(const char *cg)
-{
-	char path[256], pid[32];
-
-	snprintf(path, sizeof(path), CG "/%s/cgroup.procs", cg);
-	snprintf(pid, sizeof(pid), "%d", getpid());
-	write_file(path, pid);
-}
-
-static long cg_stat(const char *cg, const char *key)
-{
-	char path[256], line[256];
-	long v = -1;
-	FILE *f;
-
-	snprintf(path, sizeof(path), CG "/%s/cgroup.stat", cg);
-	f = fopen(path, "r");
-	if (!f)
-		return -1;
-	while (fgets(line, sizeof(line), f)) {
-		size_t n = strlen(key);
-
-		if (!strncmp(line, key, n) && line[n] == ' ')
-			v = atol(line + n + 1);
-	}
-	fclose(f);
-	return v;
-}
-
-static long cg_long(const char *cg, const char *file)
-{
-	char path[256];
-	long v = -1;
-	FILE *f;
-
-	snprintf(path, sizeof(path), CG "/%s/%s", cg, file);
-	f = fopen(path, "r");
-	if (f) {
-		if (fscanf(f, "%ld", &v) != 1)
-			v = -1;
-		fclose(f);
-	}
-	return v;
-}
-
-static long cg_stat_file(const char *cg, const char *file, const char *key)
-{
-	char path[256], line[256];
-	size_t n = strlen(key);
-	long v = -1;
-	FILE *f;
-
-	snprintf(path, sizeof(path), CG "/%s/%s", cg, file);
-	f = fopen(path, "r");
-	if (!f)
-		return -1;
-	while (fgets(line, sizeof(line), f))
-		if (!strncmp(line, key, n) && line[n] == ' ')
-			v = atol(line + n + 1);
-	fclose(f);
-	return v;
-}
-
-/* memory.current against what memory.stat explains (as test_kmem does) */
-static void print_map_cgroup(const char *when)
-{
-	long cur = cg_long("mnl/map", "memory.current");
-	long anon = cg_stat_file("mnl/map", "memory.stat", "anon");
-	long file = cg_stat_file("mnl/map", "memory.stat", "file");
-	long kernel = cg_stat_file("mnl/map", "memory.stat", "kernel");
-	long sock = cg_stat_file("mnl/map", "memory.stat", "sock");
-
-	printf("map_cgroup %s: memory.current=%ld anon=%ld file=%ld kernel=%ld sock=%ld unexplained_pages=%ld nr_cpus=%ld\n",
-	       when, cur, anon, file, kernel, sock,
-	       (cur - anon - file - kernel - sock) / sysconf(_SC_PAGESIZE),
-	       sysconf(_SC_NPROCESSORS_ONLN));
-}
-
-static void pin(int cpu)
-{
-	cpu_set_t set;
-
-	CPU_ZERO(&set);
-	CPU_SET(cpu, &set);
-	if (sched_setaffinity(0, sizeof(set), &set))
-		die("sched_setaffinity");
-}
-
-static int listen_sock(int *port)
-{
-	struct sockaddr_in a = { .sin_family = AF_INET };
-	socklen_t len = sizeof(a);
-	int s = socket(AF_INET, SOCK_STREAM, 0);
-
-	a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-	if (s < 0 || bind(s, (void *)&a, sizeof(a)) || listen(s, 64) ||
-	    getsockname(s, (void *)&a, &len))
-		die("listen");
-	*port = ntohs(a.sin_port);
-	return s;
-}
-
-/*
- * Fill this CPU's memcg stock with NR_SLOTS offline memcgs whose last css
- * reference is the stock's. All cgroups are removed before any of them is
- * charged again, because the drain_all_stock() of each rmdir empties the
- * whole local stock.
- */
-static void make_dying_memcgs(int lsock, int port, int round)
-{
-	static char buf[64 * 1024];
-	struct sockaddr_in a = { .sin_family = AF_INET };
-	struct linger lg = { .l_onoff = 1, .l_linger = 0 };
-	int c[NR_SLOTS], srv[NR_SLOTS], k;
-	char name[64], path[128];
-
-	a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-	a.sin_port = htons(port);
-	for (k = 0; k < NR_SLOTS; k++) {
-		snprintf(name, sizeof(name), "mnl/r%dc%d", round, k);
-		snprintf(path, sizeof(path), CG "/%s", name);
-		if (mkdir(path, 0755))
-			die("mkdir");
-		enter_cgroup(name);
-		c[k] = socket(AF_INET, SOCK_STREAM, 0); /* sk_memcg = this cgroup */
-		enter_cgroup("");
-		if (c[k] < 0)
-			die("socket");
-		if (connect(c[k], (void *)&a, sizeof(a)))
-			die("connect");
-		srv[k] = accept(lsock, NULL, NULL);
-		if (srv[k] < 0)
-			die("accept");
-	}
-	for (k = 0; k < NR_SLOTS; k++) {
-		snprintf(path, sizeof(path), CG "/mnl/r%dc%d", round, k);
-		if (rmdir(path))		/* offline, drain_all_stock() */
-			die("rmdir");
-	}
-	usleep(20000);
-	for (k = 0; k < NR_SLOTS; k++) {
-		/* charge after offline: the stock caches the dying memcg */
-		if (send(c[k], buf, sizeof(buf), MSG_DONTWAIT) < 0 &&
-		    errno != EAGAIN)
-			die("send");
-		setsockopt(c[k], SOL_SOCKET, SO_LINGER, &lg, sizeof(lg));
-		close(c[k]);			/* abort: uncharge, css_put */
-		close(srv[k]);
-	}
-}
-
-int main(int argc, char **argv)
-{
-	int rounds = argc > 1 ? atoi(argv[1]) : 200;
-	struct memcg_nolock_bpf *skel;
-	int lsock, port, r, hits = 0;
-
-	if (argc > 2)
-		target_cpu = atoi(argv[2]);
-	setvbuf(stdout, NULL, _IOLBF, 0);
-
-	write_file(CG "/cgroup.subtree_control", "+memory");
-	mkdir(CG "/mnl", 0755);
-	write_file(CG "/mnl/cgroup.subtree_control", "+memory");
-	mkdir(CG "/mnl/map", 0755);
-
-	/* the map (and every element) is charged to mnl/map */
-	enter_cgroup("mnl/map");
-	skel = memcg_nolock_bpf__open();
-	if (!skel)
-		die("open skeleton");
-	skel->rodata->target_cpu = target_cpu;
-	skel->rodata->target_tgid = getpid();
-	if (memcg_nolock_bpf__load(skel) || memcg_nolock_bpf__attach(skel))
-		die("load/attach BPF");
-	/*
-	 * The driver itself runs in the root cgroup (root charges bypass the
-	 * stocks) and never faults in new memory inside the dying cgroups.
-	 */
-	enter_cgroup("");
-	if (mlockall(MCL_CURRENT | MCL_FUTURE))
-		perror("mlockall");
-	pin(target_cpu);
-	lsock = listen_sock(&port);
-
-	printf("memcg_nolock: rounds=%d cpu=%d\n", rounds, target_cpu);
-	for (r = 0; r < rounds; r++) {
-		long before, after;
-		pid_t pid;
-
-		make_dying_memcgs(lsock, port, r);
-		usleep(20000);	/* percpu_ref kill confirmed after a grace period */
-		before = cg_stat("mnl", "nr_dying_descendants");
-
-		pid = fork();
-		if (pid < 0)
-			die("fork");
-		if (!pid)
-			_exit(0);	/* switched in on target_cpu: BPF creates storage */
-		waitpid(pid, NULL, 0);
-		usleep(20000);
-		after = cg_stat("mnl", "nr_dying_descendants");
-		if (after < before)
-			hits++;
-		printf("round %d dying_before=%ld dying_after=%ld created=%llu failed=%llu hits=%d\n",
-		       r, before, after,
-		       (unsigned long long)skel->bss->nr_created,
-		       (unsigned long long)skel->bss->nr_failed, hits);
-	}
-	printf("memcg_nolock: done rounds=%d hits=%d created=%llu\n", rounds, hits,
-	       (unsigned long long)skel->bss->nr_created);
-	memcg_nolock_bpf__destroy(skel);
-	/*
-	 * Accounting check of the nolock uncharge path: once the map and its
-	 * elements are gone, what mnl/map still has charged beyond what
-	 * memory.stat explains (anon/file pages faulted in by the loader, kernel
-	 * memory) is the per-CPU stock precharge, up to MEMCG_CHARGE_BATCH pages
-	 * per CPU.
-	 */
-	sleep(3);
-	print_map_cgroup("before drain");
-	/*
-	 * memory.max = 0 makes the kernel drain every CPU's stocks for this
-	 * memcg (drain_all_stock()) before it tries to reclaim. With no task
-	 * inside, the write then gives up. What is left charged is the real
-	 * residue: kernel memory still accounted, plus objcg->nr_charged_bytes
-	 * (less than a page). A page_counter underflow would WARN instead.
-	 */
-	write_file(CG "/mnl/map/memory.max", "0");
-	sleep(1);	/* remote stock drains run from a workqueue */
-	print_map_cgroup("after drain");
-	return 0;
-}
----8<---
-
-Mohamed Bekheira (1):
-  mm: memcg: do not drop stock references from kmalloc_nolock()
-
+Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+---
  mm/memcontrol.c | 67 +++++++++++++++++++++++++++++++++++++------------
  mm/slab.h       |  3 ++-
  mm/slub.c       | 16 ++++++------
  3 files changed, 61 insertions(+), 25 deletions(-)
 
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index d2f747b..8497675 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -3267,12 +3267,34 @@ static inline void account_kmem_nmi_safe(struct mem_cgroup *memcg, int val)
+  * obj_cgroup_uncharge_pages: uncharge a number of kernel pages from a objcg
+  * @objcg: object cgroup to uncharge
+  * @nr_pages: number of pages to uncharge
++ * @allow_spinning: false when called from kmalloc_nolock() or kfree_nolock()
+  */
+ static void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
+-				      unsigned int nr_pages)
++				      unsigned int nr_pages,
++				      bool allow_spinning)
+ {
+ 	struct mem_cgroup *memcg;
+ 
++	if (!allow_spinning) {
++		/*
++		 * The caller may hold a raw spinlock such as a runqueue lock
++		 * (e.g. a BPF program in a scheduler callback). Refilling the
++		 * memcg stock can evict another cached memcg and drop what may
++		 * be the last reference of an offline memcg, and css_release()
++		 * then queues a work item, which may wake up a worker. Neither
++		 * the css reference nor the stock are needed here: uncharge the
++		 * page counters directly, under RCU.
++		 */
++		rcu_read_lock();
++		memcg = obj_cgroup_memcg(objcg);
++		account_kmem_nmi_safe(memcg, -nr_pages);
++		memcg1_account_kmem(memcg, -nr_pages);
++		if (!mem_cgroup_is_root(memcg))
++			memcg_uncharge(memcg, nr_pages);
++		rcu_read_unlock();
++		return;
++	}
++
+ 	memcg = get_mem_cgroup_from_objcg(objcg);
+ 
+ 	account_kmem_nmi_safe(memcg, -nr_pages);
+@@ -3366,7 +3388,7 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
+ 	if (!objcg)
+ 		return;
+ 
+-	obj_cgroup_uncharge_pages(objcg, nr_pages);
++	obj_cgroup_uncharge_pages(objcg, nr_pages, true);
+ 	page->memcg_data = 0;
+ 	obj_cgroup_put(objcg);
+ }
+@@ -3596,20 +3618,15 @@ static bool obj_stock_flush_required(struct obj_stock_pcp *stock,
+ static void __refill_obj_stock(struct obj_cgroup *objcg,
+ 			       struct obj_stock_pcp *stock,
+ 			       unsigned int nr_bytes,
+-			       bool allow_uncharge)
++			       bool allow_uncharge,
++			       bool allow_spinning)
+ {
+ 	unsigned int nr_pages = 0;
+ 	unsigned int stock_nr_bytes;
+ 	int i, slot = -1, empty_slot = -1;
+ 
+-	if (!stock) {
+-		nr_bytes += atomic_read(&objcg->nr_charged_bytes)
+-			? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
+-		nr_pages = nr_bytes >> PAGE_SHIFT;
+-		nr_bytes = nr_bytes & (PAGE_SIZE - 1);
+-		atomic_add(nr_bytes, &objcg->nr_charged_bytes);
+-		goto out;
+-	}
++	if (!stock)
++		goto direct;
+ 
+ 	for (i = 0; i < NR_OBJ_STOCK; ++i) {
+ 		struct obj_cgroup *cached = READ_ONCE(stock->cached[i]);
+@@ -3628,6 +3645,13 @@ static void __refill_obj_stock(struct obj_cgroup *objcg,
+ 	if (slot == -1) {
+ 		slot = empty_slot;
+ 		if (slot == -1) {
++			/*
++			 * Draining a slot may drop the last reference of the
++			 * cached objcg or memcg, which cannot be done from a
++			 * context that cannot spin.
++			 */
++			if (!allow_spinning)
++				goto direct;
+ 			slot = stock->drain_idx++;
+ 			if (stock->drain_idx == NR_OBJ_STOCK)
+ 				stock->drain_idx = 0;
+@@ -3657,10 +3681,17 @@ static void __refill_obj_stock(struct obj_cgroup *objcg,
+ 		stock_nr_bytes &= (PAGE_SIZE - 1);
+ 	}
+ 	stock->nr_bytes[slot] = stock_nr_bytes;
++	goto out;
+ 
++direct:
++	nr_bytes += atomic_read(&objcg->nr_charged_bytes)
++		? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
++	nr_pages = nr_bytes >> PAGE_SHIFT;
++	nr_bytes = nr_bytes & (PAGE_SIZE - 1);
++	atomic_add(nr_bytes, &objcg->nr_charged_bytes);
+ out:
+ 	if (nr_pages)
+-		obj_cgroup_uncharge_pages(objcg, nr_pages);
++		obj_cgroup_uncharge_pages(objcg, nr_pages, allow_spinning);
+ }
+ 
+ static void refill_obj_stock(struct obj_cgroup *objcg,
+@@ -3668,7 +3699,7 @@ static void refill_obj_stock(struct obj_cgroup *objcg,
+ 			     bool allow_uncharge)
+ {
+ 	struct obj_stock_pcp *stock = trylock_stock();
+-	__refill_obj_stock(objcg, stock, nr_bytes, allow_uncharge);
++	__refill_obj_stock(objcg, stock, nr_bytes, allow_uncharge, true);
+ 	unlock_stock(stock);
+ }
+ 
+@@ -3742,6 +3773,7 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
+ 				  gfp_t flags, unsigned int slab_alloc_flags,
+ 				  size_t size, void **p)
+ {
++	bool allow_spinning = alloc_flags_allow_spinning(slab_alloc_flags);
+ 	size_t obj_size = obj_full_size(s);
+ 	struct obj_cgroup *objcg;
+ 	struct slab *slab;
+@@ -3813,7 +3845,8 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
+ 				return false;
+ 			stock = trylock_stock();
+ 			if (remainder)
+-				__refill_obj_stock(objcg, stock, remainder, false);
++				__refill_obj_stock(objcg, stock, remainder, false,
++						   allow_spinning);
+ 		}
+ 		__account_obj_stock(objcg, stock, obj_size,
+ 				    slab_pgdat(slab), cache_vmstat_idx(s));
+@@ -3833,7 +3866,8 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
+ }
+ 
+ void __memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
+-			    void **p, int objects, unsigned long obj_exts)
++			    void **p, int objects, unsigned long obj_exts,
++			    bool allow_spinning)
+ {
+ 	size_t obj_size = obj_full_size(s);
+ 
+@@ -3850,7 +3884,8 @@ void __memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
+ 		slab_obj_ext_set_objcg(slab, obj_ext, NULL);
+ 
+ 		stock = trylock_stock();
+-		__refill_obj_stock(objcg, stock, obj_size, true);
++		__refill_obj_stock(objcg, stock, obj_size, true,
++				   allow_spinning);
+ 		__account_obj_stock(objcg, stock, -obj_size,
+ 				    slab_pgdat(slab), cache_vmstat_idx(s));
+ 		unlock_stock(stock);
+diff --git a/mm/slab.h b/mm/slab.h
+index 47a6cc8..5a69aea 100644
+--- a/mm/slab.h
++++ b/mm/slab.h
+@@ -853,7 +853,8 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
+ 				  gfp_t flags, unsigned int slab_alloc_flags,
+ 				  size_t size, void **p);
+ void __memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
+-			    void **p, int objects, unsigned long obj_exts);
++			    void **p, int objects, unsigned long obj_exts,
++			    bool allow_spinning);
+ #endif
+ 
+ void kvfree_rcu_cb(struct rcu_head *head);
+diff --git a/mm/slub.c b/mm/slub.c
+index b7ed6a8..add87b7 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -2571,7 +2571,7 @@ bool memcg_slab_post_alloc_hook(struct kmem_cache *s, gfp_t flags,
+ 
+ static __fastpath_inline
+ void memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab, void **p,
+-			  int objects)
++			  int objects, bool allow_spin)
+ {
+ 	unsigned long obj_exts;
+ 
+@@ -2586,7 +2586,7 @@ void memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab, void **p,
+ 		return;
+ 
+ 	get_slab_obj_exts(obj_exts);
+-	__memcg_slab_free_hook(s, slab, p, objects, obj_exts);
++	__memcg_slab_free_hook(s, slab, p, objects, obj_exts, allow_spin);
+ 	put_slab_obj_exts(obj_exts);
+ }
+ 
+@@ -2659,7 +2659,7 @@ static inline bool memcg_slab_post_alloc_hook(struct kmem_cache *s,
+ }
+ 
+ static inline void memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
+-					void **p, int objects)
++					void **p, int objects, bool allow_spin)
+ {
+ }
+ 
+@@ -3083,7 +3083,7 @@ static bool __rcu_free_sheaf_prepare(struct kmem_cache *s,
+ 	while (i < sheaf->size) {
+ 		struct slab *slab = virt_to_slab(p[i]);
+ 
+-		memcg_slab_free_hook(s, slab, p + i, 1);
++		memcg_slab_free_hook(s, slab, p + i, 1, true);
+ 		alloc_tagging_slab_free_hook(s, slab, p + i, 1);
+ 
+ 		if (unlikely(!slab_free_hook(s, p[i], free_flags))) {
+@@ -6562,7 +6562,7 @@ static void free_to_pcs_bulk(struct kmem_cache *s, size_t size, void **p)
+ 	for (unsigned int i = 0; i < size;) {
+ 		struct slab *slab = virt_to_slab(p[i]);
+ 
+-		memcg_slab_free_hook(s, slab, p + i, 1);
++		memcg_slab_free_hook(s, slab, p + i, 1, true);
+ 		alloc_tagging_slab_free_hook(s, slab, p + i, 1);
+ 
+ 		if (unlikely(!slab_free_hook(s, p[i], free_flags))) {
+@@ -6698,7 +6698,7 @@ void slab_free(struct kmem_cache *s, struct slab *slab, void *object,
+ 	if (slab_want_init_on_free(s))
+ 		free_flags |= SLAB_FREE_INIT;
+ 
+-	memcg_slab_free_hook(s, slab, &object, 1);
++	memcg_slab_free_hook(s, slab, &object, 1, true);
+ 	alloc_tagging_slab_free_hook(s, slab, &object, 1);
+ 
+ 	if (unlikely(!slab_free_hook(s, object, free_flags)))
+@@ -6742,7 +6742,7 @@ static __fastpath_inline
+ void slab_free_bulk(struct kmem_cache *s, struct slab *slab, void *head,
+ 		    void *tail, void **p, int cnt, unsigned long addr)
+ {
+-	memcg_slab_free_hook(s, slab, p, cnt);
++	memcg_slab_free_hook(s, slab, p, cnt, true);
+ 	alloc_tagging_slab_free_hook(s, slab, p, cnt);
+ 	/*
+ 	 * With KASAN enabled slab_free_freelist_hook modifies the freelist
+@@ -7042,7 +7042,7 @@ void kfree_nolock(const void *object)
+ 
+ 	s = slab->slab_cache;
+ 
+-	memcg_slab_free_hook(s, slab, &x, 1);
++	memcg_slab_free_hook(s, slab, &x, 1, false);
+ 	alloc_tagging_slab_free_hook(s, slab, &x, 1);
+ 
+ 	if (slab_want_init_on_free(s))
 -- 
 2.56.1
+
