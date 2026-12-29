@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518468;
-	b=SZxpEQUVlEeW6vXL4pPmpv3YgYVL6rLE0OYDbuW/jwXtGOJXido/GP3qx6Unv6myMY/0
-	 0KL0U579neKCVgrAMBvJj35QmHt5Q8SlERI6x0p9X17oeKEWrpIgeDBw8x7Su7G1e7eT3
-	 tiZe74hmh1mQJYGEhwkPe50EEhBLYOKRIKhIIG/nsvJcTjItFm+wArrP3cSzTT6LJ8IlN
-	 uOpr0lZQkrlNn0fW2b9FBb4XtxeSWk1KBNds0mErPHtfolQ7hVCzmR/zEvoM6KGUpk8fd
-	 K9OgxRr0ZHxoVsX25AdWxYlBwNGWp2gLLDFrz9YYpEA5gmdbeARs4yA6MBcZ2YuDNQw==
+	t=1798533759;
+	b=v7ZDfk6J1Ive2Uf2TOcdS9MtMtncIYbM/jw0cGPNlnW7wYC/0ETvix+xEcFQKg4ihW0K
+	 3afH28gwNq+ixgGxsDAOG2bct8RCwgDNDUUxLp28U28oKKFbD2smT5cAwCVCeXsK4DsJu
+	 2D77dntUom59ua4fl4ZLzCwEXkybUin4Kv3m1vsCnmTI1PvsiMOB00JXPB3HuRhvumcg1
+	 A5rzb3UPyOvu2JKafB+nD1MgRxX6fohdnafp+xLiDLQwGJ39EOyB8BANKr/06eVxJCaGI
+	 HCXDw5DSjazXYpD2xNqeqjaCwiaRel92opX/CLWSk1S9Uf0yypNndIRaiD4og7FjCKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518468;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MozgqJKJZMgaN5Lp6NoHUKYVnQ3AOgC5g4EM0d6smL8=;
-	b=NLkNBQGtlq8yBxWmCotEEOeUQNeOnGtyi/pWtooGLoZHnX9nF6RDiFr73U6/j6JDH0uD
-	 LcOxZMwcHjnfhES8rcVn64JqLCx/tbxOqLvuznl3KFaoXVQCbY2N0UyrSl77fghzYKvbX
-	 BmAe0sGTSSFQXk2WU7+MJqU7q5nI8zUazRpuu4Q6rvw9kKKzsRFMkaq+xkuWqCL1GaDLi
-	 41h7ZNJIl1HL9n+8mlmHupvzU2abo8hmdbdBzgK4QhIdHeRd+wMfFc6yMi7xQK4ypo9pp
-	 QXjhQZPRoD41fPOZMeEcxwQ0Ff9L0dWxjZ+liARZitzKOUOJXcUWJVc2TKM/DHhmAcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533759;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=H3x2DKv2LM0MRMSrVGStqt2GmcBvzo4j6OPgXiJRAUU=;
+	b=m3xZFV3kd5UH1J7OV6G6ewdqCFHnWM8zEv16MTwVKq85dL++y4wUrCc4b4KB9MOK8hub
+	 O2mlkiR24pXyS+jyS+jRt5sF2e9zw4VgKFmLXlS4GzLrSNUfjA4TwldlOLBBIS9x/xA5L
+	 VbFbr6GdHfqXKcKZ0rA59tULoNgLZ7+q/zD9T41dLQX8z8pTPgnYQKqJnOa3bAt9fYrau
+	 BPlcJ7nKZgaEUz/qbpDpCyO1c5wfY3dasN8twCL3yOGB4/svU2Dc/kT3UJeyzPPJlhj1t
+	 SEF3OCQu7sGOlrSlBbKTTZwuHpDOdW1stD93Qwy9frZyM3Dgm+qw1nAANK8qINKJtWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=oDr6TWDQ;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="H/QL6qB2";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163C9606A330;
-	Tue, 29 Dec 2026 04:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163C9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE19606A31F
+	for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 08:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE19606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=oDr6TWDQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=MozgqJKJZMgaN5Lp6NoHUKYVnQ3AOgC5g4EM0d6smL8=; b=oDr6TWDQb/bT
-	rlL+bL+IQ2XuSYkdlMA34zcytQc+BbGbGBfqAXZIF/U+Lt9zOwtRUbIM6Zu+f6j72nbqp47Y0YuD4
-	X7EeT5o+I1FhF7y34Ze7qYCAu0dypxtuuRiB/MyOECFq/vUbO69u4dLZ9aLHRdz/mIIJIPtL1xzpn
-	8ugpMu6afDKBUzH/OAE//VGeIdvdFJiGjItS0BjpCyZLmeYxlixAYT+S3cS07VHo3Rxhq9GgsbKFm
-	tql7Z+BdnHvFJU2h/HPAxPewcbRuyB8jCUXiI9ALBJQIYplHfVyF6xZeJ31epFZarTgAx6pz+e5Pj
-	HmlCCoFnWkqjW/GbZcm+2A==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiOo0-00FSCi-2P;
-	Tue, 29 Dec 2026 05:27:35 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Tejun Heo <tj@kernel.org>,
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=H/QL6qB2
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso11023705e9.3
+        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 00:42:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798533757; x=1799138557; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=H3x2DKv2LM0MRMSrVGStqt2GmcBvzo4j6OPgXiJRAUU=;
+        b=H/QL6qB2rxDqogwUaRykIshPIOBsiB2F1oLJVVhaYyp/i7ns5JSAll91NDHHmfGlhc
+         xqzdV1XLRdGTHgMjmeXzyj6olT3hklbVVty+A6XCXrp2DlfaaK/mlZ//tnb73JAnSsHT
+         652TW9FCPBzNQxE4rXF4nJxjEOMzJpyXBUhPsxJGIEm6ZrQzSnuG5OlAr+rpeBk78pKu
+         Q77UTu2iHrsmQ7ozfk6bXdAsRvI5LbUfH18blo0iac1B3hUMdHhy3+EGjTrhLGPPMwBw
+         xBcnrTf+igAN8059kE+hMb85TLlScFIQM89CPh4Td5sDpt++qJyUdbls3ri6Zh6CjjXo
+         XRAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798533757; x=1799138557;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H3x2DKv2LM0MRMSrVGStqt2GmcBvzo4j6OPgXiJRAUU=;
+        b=P4tdfrZESqseihpOG3fontubaEUV6Gkp6q1+hBaa7WrkDtj+oha9TIZvtFv7KtyvuO
+         Iif3p3/v5Bz3iWdrB6M+MkljYG6pQVv60eNJQf+7lbppWg4VLjnjS8tY5DwyLGE3npRf
+         5fQErvmboB6CkenTSPfeUG59iU3RVl30JJe2HmgiBxloEkvDWNOAgmLmKfgbBrTdnRDP
+         Sv5/PjtDe/2UdePQpHcRjQ0Z4CUO/JGS/+LqghPRGU9Ct2+edNtD0joFHveZaEBcc1AZ
+         uX3sZDKTE27uYEhKMBCK3C99sLRLXugk2Jstdva5R4ldsblLDpfkeajZxGnKleCUuKU8
+         LCIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHz2qEQGiC1GYsLMQ8cmgzmijXAXmhqMtSZ+s1HF/DuDSkOCOaogpYfp+GGD0ckPu7/aAq8vy0E@vger.kernel.org
+X-Gm-Message-State: AB4q+uEk+Yq24c0hdI1+qj7XcS+mHhfl9sy+XysLOgL1pOigeoQa4Dor
+	r1uORz1YwTxcT9dSpOCyvqJtNfgGv/oG/LUi4Nt3SK8u/c/az4hFmYGnhcBCFiIb5Zg=
+X-Gm-Gg: AZFdTZdmsMeBNYVAx/zSJ/SSEC/f+8Mh3iCKoc0W3twqBupUpXf/khnQ98uKWW5mNJX
+	FJQCXwchyHWl9crOp59lhtgblJ0enijYRSBkc6RN3TWh9zlNQ5YsCXuf5SiVJ3hlDkm0PjoK3LE
+	gQDkuR+6ogSkAKwJY7MM84HF6dHvG9jJZ6Y+tis3YrxZoEtOVSEf7O3Y3J9tbR9hsGRI3Y+ogvY
+	vjLNsED7KC9Et0hBixTSiNiB693JkbIpMQ8MOJDcLcvtDj4ojftFzAVuixzTtWAFYUK2USvud0J
+	i/ENrpROKhTaPeszIFqqDS2zXXptz+RA7Kj5iJd+ZYlO5Uuozz6Ar7t8F46OJZn2xv6UFitlYoY
+	8HhDu3OocvV5FPTPertdcNTne6pMCH64R8jj4HBsmdnLVNWWMBPBynWP8MxvKysYuCDKzM1TsFV
+	nrwRkh8m9yDuZpmsJM3h1GzwuU7bsdFJ8VAgcTErZ3yNqtcQMdB2hqBftBYdZaR9lrZXxVpZeju
+	UgazspJsZbG52bBlf9B6L6m46A80xKSC7fkW2qzc9bmnT3HjY4b1VcZdME43avUS2XVzJbT3j3A
+	ctO/o0GnjTx0iq2NgZyfg2Z6quOq6VisWAwTbTC2gtfhP5PzrtdLMW590lGtYw==
+X-Received: by 2002:a05:600c:3507:b0:4bd:93a4:5101 with SMTP id 5b1f17b1804b1-4bdcf8b9125mr359305455e9.28.1798533756928;
+        Tue, 29 Dec 2026 00:42:36 -0800 (PST)
+Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm409627575e9.3.2026.12.29.00.42.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:42:36 -0800 (PST)
+Date: Tue, 29 Dec 2026 09:42:35 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Roman Gushchin <roman@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	David Vernet <void@manifault.com>
-Cc: linux-kernel@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] selftests/cgroup: Pin the hogs of test_cpucg_weight_overprovisioned
-Date: Tue, 29 Dec 2026 06:27:18 +0200
-Message-ID: <20261229042737.4185443-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.98.0
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	David Rientjes <rientjes@google.com>, cgroups@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH] mm/memcontrol: cap mem_cgroup_get_max() and fix v1
+ underflow
+Message-ID: <azNye9WykvCsSPzI@tiehlicka>
+References: <20261228233155.4193992-1-roman@kernel.org>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -68,113 +103,70 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228233155.4193992-1-roman@kernel.org>
 
-The test runs one hog thread per CPU in each of three cgroups weighted
-1:2:3 and expects their CPU time in the same ratio. That holds when
-each CPU runs one hog of every cgroup. On a NUMA machine the load
-balancer leaves them less evenly spread, and the heaviest cgroup can
-fall short of the tolerance.
+On Mon 28-12-26 23:31:49, Roman Gushchin wrote:
+> A concurrent memory_max_write() setting memory.max to "max" without
+> oom_lock lets mem_cgroup_get_max() return PAGE_COUNTER_MAX plus swap.
+> On 32-bit, PAGE_COUNTER_MAX is LONG_MAX, so totalpages exceeds
+> LONG_MAX and oom_badness() can overflow signed long or wrap negative.
+> On cgroup v1, READ_ONCE(memcg->memsw.max) - max can also underflow if
+> memory.max and memsw.max are concurrently lowered.
+> 
+> Clamp memory.max to totalram_pages() upfront and use
+> min(memsw.max, max + total_swap_pages) for memsw accounting, matching
+> constrained_alloc() without counting unusable host swap.
+> 
+> Fixes: 8d387a5f172f ("mm/memcg: simplify mem_cgroup_get_max()")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/r/sashiko-outbox-290723@kernel.org
+> Signed-off-by: Roman Gushchin <roman@kernel.org>
 
-Pin the hogs of each cgroup one per CPU: the test checks the weights,
-not the load balancer.
+LGTM
+Acked-by: Michal Hocko <mhocko@suse.com>
 
-Fixes: 6376b22cd0a3 ("cgroup: Add test_cpucg_weight_overprovisioned() testcase")
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
----
- tools/testing/selftests/cgroup/test_cpu.c | 31 +++++++++++++++++++----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+I will push it to the memcg tree in comming days.
+Thanks!
 
-diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
-index 3456e3e988c6..7f8367baf02b 100644
---- a/tools/testing/selftests/cgroup/test_cpu.c
-+++ b/tools/testing/selftests/cgroup/test_cpu.c
-@@ -7,6 +7,7 @@
- #include <sys/wait.h>
- #include <errno.h>
- #include <pthread.h>
-+#include <sched.h>
- #include <stdio.h>
- #include <time.h>
- #include <unistd.h>
-@@ -31,6 +32,7 @@ struct cpu_hog_func_param {
- 	int nprocs;
- 	struct timespec ts;
- 	enum hog_clock_type clock_type;
-+	bool pin;
- };
- 
- /*
-@@ -137,7 +139,13 @@ static int hog_cpus_timed(const char *cgroup, void *arg)
- 	struct timespec ts_run = param->ts;
- 	struct timespec ts_remaining = ts_run;
- 	struct timespec ts_start;
--	int i, ret;
-+	pthread_attr_t attr;
-+	cpu_set_t cpus, one;
-+	int i, ret, cpu = -1;
-+	/* Unpinned, as before, where the mask does not fit in a cpu_set_t */
-+	bool pin = param->pin && !sched_getaffinity(0, sizeof(cpus), &cpus);
-+
-+	pthread_attr_init(&attr);
- 
- 	ret = clock_gettime(CLOCK_MONOTONIC, &ts_start);
- 	if (ret != 0)
-@@ -146,7 +154,18 @@ static int hog_cpus_timed(const char *cgroup, void *arg)
- 	for (i = 0; i < param->nprocs; i++) {
- 		pthread_t tid;
- 
--		ret = pthread_create(&tid, NULL, &hog_cpu_thread_func, NULL);
-+		/* One hog per allowed CPU, in turn */
-+		if (pin) {
-+			do
-+				cpu = (cpu + 1) % CPU_SETSIZE;
-+			while (!CPU_ISSET(cpu, &cpus));
-+			CPU_ZERO(&one);
-+			CPU_SET(cpu, &one);
-+			ret = pthread_attr_setaffinity_np(&attr, sizeof(one), &one);
-+			if (ret != 0)
-+				return ret;
-+		}
-+		ret = pthread_create(&tid, &attr, &hog_cpu_thread_func, NULL);
- 		if (ret != 0)
- 			return ret;
- 	}
-@@ -375,7 +394,8 @@ run_cpucg_weight_test(
- 	return ret;
- }
- 
--static pid_t weight_hog_ncpus(const struct cpu_hogger *child, int ncpus)
-+static pid_t weight_hog_ncpus(const struct cpu_hogger *child, int ncpus,
-+			      bool pin)
- {
- 	long usage_seconds = 10;
- 	struct cpu_hog_func_param param = {
-@@ -385,13 +405,14 @@ static pid_t weight_hog_ncpus(const struct cpu_hogger *child, int ncpus)
- 			.tv_nsec = 0,
- 		},
- 		.clock_type = CPU_HOG_CLOCK_WALL,
-+		.pin = pin,
- 	};
- 	return cg_run_nowait(child->cgroup, hog_cpus_timed, (void *)&param);
- }
- 
- static pid_t weight_hog_all_cpus(const struct cpu_hogger *child)
- {
--	return weight_hog_ncpus(child, get_nprocs());
-+	return weight_hog_ncpus(child, get_nprocs(), true);
- }
- 
- static int
-@@ -437,7 +458,7 @@ static int test_cpucg_weight_overprovisioned(const char *root)
- 
- static pid_t weight_hog_one_cpu(const struct cpu_hogger *child)
- {
--	return weight_hog_ncpus(child, 1);
-+	return weight_hog_ncpus(child, 1, false);
- }
- 
- static int
+> ---
+>  mm/memcontrol.c | 16 ++++++----------
+>  1 file changed, 6 insertions(+), 10 deletions(-)
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index d2f747b0c561..def1a3e93376 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -1930,17 +1930,13 @@ void mem_cgroup_print_oom_meminfo(struct mem_cgroup *memcg)
+>   */
+>  unsigned long mem_cgroup_get_max(const struct mem_cgroup *memcg)
+>  {
+> -	unsigned long max = READ_ONCE(memcg->memory.max);
+> +	unsigned long max = min(READ_ONCE(memcg->memory.max), totalram_pages());
+>  
+> -	if (do_memsw_account()) {
+> -		if (mem_cgroup_swappiness(memcg)) {
+> -			/* Calculate swap excess capacity from memsw limit */
+> -			unsigned long swap = READ_ONCE(memcg->memsw.max) - max;
+> -
+> -			max += min(swap, (unsigned long)total_swap_pages);
+> -		}
+> -	} else {
+> -		if (mem_cgroup_swappiness(memcg))
+> +	if (mem_cgroup_swappiness(memcg)) {
+> +		if (do_memsw_account())
+> +			max = min(READ_ONCE(memcg->memsw.max),
+> +				  max + (unsigned long)total_swap_pages);
+> +		else
+>  			max += min(READ_ONCE(memcg->swap.max),
+>  				   (unsigned long)total_swap_pages);
+>  	}
+> 
+> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+> -- 
+> 2.98.0.rc2.307.g244b56dba8-goog
+
 -- 
-2.56.1
-
+Michal Hocko
+SUSE Labs
