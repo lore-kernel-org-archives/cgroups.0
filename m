@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619002;
-	b=tp9G6s3AmZMRtVNrGfL+aKGpR01FZbR5ppK3abGvV292cvuw5HDvVmRNiKSWaPI7t8JH
-	 wK87somomi2vdSnagorGxcznzMDM2NwIizyztygbHMay+yGepJKlcW4pQx7gP7uJ9dW7F
-	 tKvIoOF+dm97TOSsWDWk+otLJlsxkMTAHrwoQc94Pfk9P3uuE0c4qWZH1VBJVBRLbsWp8
-	 DX6FJ/akEWTWlJ0bOEfuRw85BpJszu+KwE4cPdu5DAmt+ydzkZHWC9N/T/zFRqIfusl66
-	 uT0UMq9zquAHIV8HvlSCHtaUCfo+gwEGMVfGHRwelW08BtB05EAYf46+8ngyo97zywQ==
+	t=1798620483;
+	b=BaWJhOUXo3wKxYdNMX3oVz2I9dsw1UUOJI7fkrm3AZ9iA61iz9qByqwzAfrG5NRzoQIr
+	 mLVf5aqtySsOnzf9QtKIMvYsgJ2CfbFbzPFiqtdu6ICJY4yY6eMfVcwHKvTFCs8Yq6tob
+	 gwb4bHUcXCJ9o9q5hrL1qAXbGTLCrWPcqqLL2lAsiOZqLku36/zSC16evX9waeaAO9zc/
+	 jyyiKkrFaLx1cXLmyArGap+Qf/COHHwOoCX+ZmH6aXjggI4Cnj5XCQtzJZz6ThJyrZx6z
+	 mz58D+oCr4LG/oz2FiOA86TXjNN3FaPULzQkUgmK3hb+zzp676N4MQFINtasc94JdUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620483;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/xYAjQLkLM65aSAhzG6/7MyPCKa7UbNR2hduxIbvjhU=;
-	b=rhPx1v8lmyD2C5byaWOZ2MmUhnZr9rzIt0Jd07ad+AHxFE/ZPNAttHQmGCXt5DG5rlev
-	 dBU2c0K/01D3sYeUSq0wDgcOHEDXyXYDohmnQ9ViVdUaF6FzZv1f+mTE/BUKzWbUmhSTx
-	 C6a1pa2lVuHKmvirHqhwhlaS0ysr5Tg6p1yMIZph7KnWV7sDzLN2nU+i5YBcEcNG/wXwz
-	 T6+QfYbkgzsv+VeSN380yibjX5wuPk66ua2goHNwlx0y67ZfujNBA1W6BYcjQMAs8EveU
-	 HiF+EFvAhPx02zHb73niR8f0Jbs7sqITR9+hTfFN3j6oiFBYZ8yiVCozfpbLZiwi4Og==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ka5e5Sqs3lWLcNN6Ib67+uCiLbMGPZjAzLur+60MNhc=;
+	b=bfHTxGuvGFm8+ouBKvYA6fWBvRR9vjwzAHE1t0dM43uzsQlcPA2r65d2Om5kzQaxAH88
+	 FFD6O0Z8V+eFzSZqZkUDv6fsH2Xjo3RwGOdc2ITLMF0VG0fRhHd7F8OnxHf0Q1JJa6IF9
+	 VGC9DtHbSRI5uXTIfogcJthrtcpRgY8+kfMTqk9QpXNrhz5IQuW4SE+MCqf49zdeosz/F
+	 fLPujAyyHRH9AWX03YIh44/jmEXMG2V5gO7vR7osVCQ655rm9FQ5lz/cfmV5Cf7yiTZtA
+	 8ZZ+KGyTTm/FCaK8g3xwVOIB/d5sVw7uLYISI1wWB1925wVfv3VVuMUen/nzsMaityw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fwp0ukZa;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IOsrNz6+;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8A9606A31F
-	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 08:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B8A9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28998606A687
+	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 08:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28998606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fwp0ukZa
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so49737395e9.0
-        for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 00:23:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IOsrNz6+
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso4236098f8f.2
+        for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 00:48:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619000; x=1799223800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/xYAjQLkLM65aSAhzG6/7MyPCKa7UbNR2hduxIbvjhU=;
-        b=Fwp0ukZaE4pz+lZY71lT+djMgMLfooeKNu+oBh2xLai2ABj+pGPHFr5NBPT/Al/Mob
-         ByScAhgQre+SlkYMB3skDwL3wrd/ggWZUaXEHJ7Sn4J7WVmS0AczKCkkgCkwJGSz/X/T
-         Q/a77k5zM3pvy7plUV37+T+5UrpXRfCkQ7vveAh7rKucwyiuMWiIdqYzBU65ar8j6PAL
-         uFodFSRT+EnIxElHdbWLVR9spR21wMCuvR8MlyaZ7iTAM2iS3cHKOUpJ/cVCmTQXJM8+
-         WdANn5TKeqR+0xiIR/6W1N5LbS3xe/fqdIo7A/6DzopHd6IFF0+iDGJaOwFb9tfbz2SE
-         FH/w==
+        d=suse.com; s=google; t=1798620481; x=1799225281; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ka5e5Sqs3lWLcNN6Ib67+uCiLbMGPZjAzLur+60MNhc=;
+        b=IOsrNz6+B4eVqUOWv8cof1hf9fLUICWnxERi4nS8AQ7jnHB0/m4KK0qeKdXnZdl/gS
+         NBGJIjPcswvE1PCfgJ/O+8ei5QveYx1MNjPEyxuAmrAdbHTPswq0jsqrlIhxYCrc0z9a
+         lzK8okZ5BLQpwzdEqWZXKcrsrJ/8+AguYfDSdGxnuse5LFWWdmuIjGuwHhAlxV94ERCe
+         VUEFNr/Z08A5jxDL5DccsxeyidqfS/Pru24l4K5/Yes4mptLg2i/lEziVT5C6HVIblNQ
+         Fk8Hq0YVBqd1Rjo3mDKdrrGmE150M7fKUrp/on5IDBLewlQ4+cD2culqjEW3E6V4+4SS
+         6ndw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619000; x=1799223800;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/xYAjQLkLM65aSAhzG6/7MyPCKa7UbNR2hduxIbvjhU=;
-        b=a6WX/auZhprO/P+gAxjmOwyCGPeQJ+9XDeYd4ER7MUL30CcQnCl0TQBx8RMbTyrthE
-         cg28qUQU8mheqy9l4qKkPavsmzeuHUt3b2X1wmDWyHYnNMDdB1PetoS/z2zUVZBq3Bik
-         cUSS1kwBcKXExpCUVkRl2H4UNiRj+HfTjOhkeWfKeH1OaQXfZFpDm7BiABpMk5RqyPgK
-         KLaqq9pnfSuoQgFOXG130DdDKR05s6WmOwqOmEKywvbprDL9iZPd66PnblmBu1sBh8yP
-         jvfoo6oy5JMKqHZ9/OMrzXmf8YO6PShgkaGLmr60Pw50fme/8kC32ytr3X8cXUVFlCgW
-         xfGg==
-X-Forwarded-Encrypted: i=1; AL+hErHk2V9PzNAq2F+FnJ+6vLUnvGkBvDGTKoNf9NkY0gr6FPbULnmBay1vGDZSfp6PrLJhnEBPzsP4@vger.kernel.org
-X-Gm-Message-State: AB4q+uH44tB8RgTFkdFnEmcd59BWzzkZJL9de4U2xBTieE4zMPnxou5f
-	YIx4orBekL6kzjUzfP6tCLw2dxhRdyh9x5qHiPqyzno6eXlsE1suCr7VGMhbICZl
-X-Gm-Gg: AZFdTZdRhg28fCHoBbRKOct8vLt72st241/UHjuSNxGo/nD2F4GthbJrFR2LrF3cMPA
-	uokVFO9Yd5mNUkplMjDl9EpzbPlmH1q0hJ0ZdPz4ZGYxDrbbTXLLx+mECvbcG2Ymr7Av6h+e7Mk
-	pTpf7jZjLgN7JNlGyYU/p+GImo3mNIZJZojtQln2YSawBpexF3WvSd71DFZnAJZTv/rV+ghh853
-	o8kI3+q4uwQvIPFpVRubwIztVcngbLakYiWCLEyMgGBaErwLRm+YEGYSDJJ8TAfxQ25zgl8MsLR
-	DjL/evzXyvIj+07GFZVUCCLWEoiK1Trolp5BiM1lXAvhXwmnmcRtR8ZrYXe/Pam+vu9pwT9wcRD
-	HoiVJRDKH2eC4a3RBZEqsqod+wLsMVvKuULRqYBM9Ls2qkoVGIkdZJG8l7xWTVAbMFsWJMNWGCX
-	qPF2d9ZzCgHp+TkzsNwizU9XZKIDVAymC+VN4ox9arl5WnjTbj4vySmsbCe/MxBWRNHLOebXDsN
-	BiBtUzsPNcM/tuDJEILVuRLVcVBpUehVmyVTDYQfko9MauR0SlarkT2HhcNhEN7ATMLB9HqmDJ9
-	btDIv9xmR8w0LbdtY8+R53bj50lQFu/eQtxVKGqd58Edi9UgYyZems1oweMS2n3iJO4nJP8=
-X-Received: by 2002:a05:600c:4c29:b0:4bd:5d98:ad68 with SMTP id 5b1f17b1804b1-4bdccf5d1e3mr308991915e9.14.1798619000306;
-        Wed, 30 Dec 2026 00:23:20 -0800 (PST)
-Received: from 192.168.1.242 ([41.82.70.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm68697005f8f.58.2026.12.30.00.23.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 00:23:19 -0800 (PST)
-From: Alassane Ndoye <aloutndoye.an@gmail.com>
-To: akpm@linux-foundation.org,
-	mhocko@suse.com
-Cc: rientjes@google.com,
-	shakeel.butt@linux.dev,
-	hannes@cmpxchg.org,
-	roman.gushchin@linux.dev,
-	muchun.song@linux.dev,
-	vvs@virtuozzo.com,
-	linux-mm@kvack.org,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alassane Ndoye <aloutndoye.an@gmail.com>
-Subject: [RFC PATCH] mm, oom: throttle page fault retries after a failed charge
-Date: Wed, 30 Dec 2026 08:23:09 +0000
-Message-ID: <20261230082309.51723-1-aloutndoye.an@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1798620481; x=1799225281;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ka5e5Sqs3lWLcNN6Ib67+uCiLbMGPZjAzLur+60MNhc=;
+        b=u1v6miiNPxdOIUZKrY/j3bXzH8+impG/0dEjew9qtmgH0mGV1wGcrafV18zWafLWtN
+         u7rO3vI34X00RrF9JWku7DD0RS3IJF2cOE3Yav18/MY81jBHuY8C3LjJ2BJkojUlYJs9
+         c0i99X9Gt9s4qXWTI5QCDYe0+H/BevLNcsRD5y88a5YaRX9ds9LbjlQR9Ga5nhi7rZAb
+         0uw5wseZ242HnqkF94AYZdDzDwTzaZsg9HvbaRcfl0cNWSY9YZNYjXQ8RDTB09tFosL3
+         N2p5xiiN+FDPN1dvw1ge1pJyIKogsIUQMLOadTt58phNkP5SqkXVnCPhj7OraGzhUVol
+         VZDQ==
+X-Forwarded-Encrypted: i=1; AL+hErFd+PS3br2OOk7HM6xKjQfByigfHCNcI09GONfQBu8oBQqp055oQ1wYGM8cvterEl2FigLaMHlJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwdO+HeUzrpCS17zq7GuyHxUdKjGfNahNKx+pVBHF+4KBU13DT
+	S13tj1ywD7/xkzY1vAFHoAt0UTBEkpspOTglXPeDGnaCkKfW7MQU1w7PdOMoodlG03Y=
+X-Gm-Gg: AZFdTZeYH+Cv+FPTn3t9ZH+BCMHI/+dw6itDbtdicZsQtXk9ysm+qkNIvzYbPq4cFkQ
+	YgGMsNAKJg8foX1pE1fvpcRHcr6BBGWDOOYCN97FES1oFczQPJOtIxKX2363xZ+DH4fOXSVppFU
+	7H6J9MWgxvOb9ce/pzmxKaSVJQQoKL1wGYXNgCLs72MLawHPYQGay7ylkrm2oi2x141PTPXHU9R
+	91kHFbYFhY15CiZIt5JNjOQ5KL2byxuJ+MXGFPoNQpdy+rGxYp+Jh47ISET2/bLOF5vgB8nHtwg
+	MXVsXqlWb/9ys5g87nawsdQx/Urv90yDCwoLEJZ4DvEI+DQ0ZahHU9vS17Fn2JnKDm2xbzutbZd
+	5WduQrDbl4RZCwqfmPiwJLJCmqstxmjRSlLq2YbsMRkUKO9TUEZd0bnuA6Imy3XZyl/Srakwy/c
+	SFZJNOTsuu9mCO5Bca2V7SrD67uhWDWB/tmowJJGt3g0ZObWwY6qtGptXkOaD/rwgRzhvfIPbQL
+	buDCUExavqbHNGG2y6OvYtjgOKov34m505aN7F1CclbfKx//Dt/iF4pO90pSOoepPPFH9VT9aEM
+	SkZow2Kg1u/FPvQ/Li7ZN2vXnbnZBcTkMRehoJGMkhElw42C1iXmEadL4p/Nqg==
+X-Received: by 2002:a5d:618c:0:b0:4ef:f93c:85dc with SMTP id ffacd0b85a97d-4f00def13fbmr35484037f8f.38.1798620481448;
+        Wed, 30 Dec 2026 00:48:01 -0800 (PST)
+Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm52293372f8f.8.2026.12.30.00.48.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:48:01 -0800 (PST)
+Date: Wed, 30 Dec 2026 09:48:00 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Robert Kolchmeyer <rkolchmeyer@google.com>
+Cc: linux-mm@kvack.org, cgroups@vger.kernel.org,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on 64K
+ kernels after f735eebe55f8
+Message-ID: <azTFQIUd7w98h04r@tiehlicka>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+ <azOARAprF9M7BUnp@tiehlicka>
+ <CAJc0_fxvOBRFtiLqKoe-+6-OVnE9_Fd6TuTaDSAfCFHjoF2pWQ@mail.gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -103,153 +103,26 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJc0_fxvOBRFtiLqKoe-+6-OVnE9_Fd6TuTaDSAfCFHjoF2pWQ@mail.gmail.com>
 
-A task that the OOM killer may not kill, for example one with
-oom_score_adj set to -1000, can spin when its memory cgroup reaches
-memory.max. The charge finds no eligible victim and fails, the fault
-returns VM_FAULT_OOM, and pagefault_out_of_memory() returns to
-userspace, which takes the same fault again. The task uses a full CPU
-and fills the log with
+On Tue 29-12-26 15:10:42, Robert Kolchmeyer wrote:
+[...]
+> Thank you for looking into it! This patch helps a lot (reduced
+> OOM-kills by ~80% in my local testing), but the significant disparity
+> between memory.current and memory.stat remains (this can have impact
+> on Kubernetes pod eviction).
 
-  python3 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=-1000
-  ...
-  Out of memory and no killable processes...
+Thanks for testing! I think we want something like this even if it
+doesn't resolve the problem completely. It makes what happens to be
+timing sensitive misbehaving more predictable.
 
-until the limit is raised or something else frees memory.
+> Setting MEMCG_CHARGE_BATCH to ((256U * 1024U) >> PAGE_SHIFT) fully
+> resolved the OOM-kills in my local testing and also pretty much
+> resolved the disparity between memory.current and memory.stat.
 
-Before commit a4ebf1b6ca1e ("memcg: prohibit unconditional exceeding the
-limit of dying tasks"), such a charge was forced over the limit when the
-OOM killer found no victim. That commit made it fail instead. Failing the
-charge respects the limit, but nothing slows down the retry.
-
-A task gets to the end of pagefault_out_of_memory() when an allocation
-failed, it is not waiting for a cgroup v1 OOM and it has no fatal signal
-pending. No locks are held there, and an immediate retry is unlikely to
-do better. Sleep for 100 ms first, so that other tasks can free memory or
-raise the limit. Account the sleep as a memory stall, as
-__mem_cgroup_handle_over_high() does, to keep the task visible in
-memory.pressure.
-
-With one such task on a 2 CPU arm64 VM (medians of 5 runs):
-
-                                     before      after
-  CPU usage of the task              100.0%       0.5%
-  oom events per second                8566         10
-  raised limit to task exit           11 ms     116 ms
-
-and with 8 such tasks:
-
-  CPU usage of all tasks             102.1%       2.6%
-  oom events per second                7553         80
-  raised limit to last task exit      85 ms     157 ms
-
-The cost is that a task can notice about 100 ms late that memory has
-become available. Shorter sleeps scale poorly with the number of tasks:
-with 8 tasks, a 10 ms sleep still used 23% of a CPU. Fatal signals end
-the sleep early.
-
-Fixes: a4ebf1b6ca1e ("memcg: prohibit unconditional exceeding the limit of dying tasks")
-Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2086198
-Signed-off-by: Alassane Ndoye <aloutndoye.an@gmail.com>
----
-
-Notes:
-    This is my first kernel patch, so please point out anything I got wrong
-    in the process as well as in the code.
-    
-    I am sending it as an RFC because of these questions:
-    
-     - Is pagefault_out_of_memory() the right place to throttle? It needs no
-       new state and also covers cgroup v1. I first tried a flag in
-       task_struct that was set only when the OOM scan found no victim. It
-       touched six files, and that version slept outside psi_memstall, which
-       hid the stuck task from memory.pressure.
-    
-     - Is HZ / 10 acceptable? Medians of 5 runs, CPU of all tasks:
-    
-         sleep       1 task    8 tasks
-         none        100.0%     102.1%
-         1 jiffy       4.5%      40.0%   (HZ=250)
-         10 ms         2.5%      23.2%
-         100 ms        0.5%       2.6%
-    
-     - The "Huh VM_FAULT_OOM leaked out" warning also fires in this case. I
-       left it alone. Should it stay for a memcg with no eligible victim?
-    
-     - Should this go to stable? The commit in the Fixes tag was backported,
-       for example to 5.10.80 and 5.15.3.
-    
-    I checked the Fixes tag by running the reproducer with a fixed limit of
-    10M on v5.15 plus the first two patches of that series, with and without
-    a4ebf1b6ca1e. Without it, the task finished in 3 of 3 runs and peaked at
-    28-29M. With it, the task was still stuck after 5 seconds in 3 of 3 runs.
-    
-    To reproduce in a throwaway VM with cgroup v2, as root:
-    
-      cd /sys/fs/cgroup
-      echo +memory > cgroup.subtree_control
-      mkdir test && echo 10M > test/memory.max
-      sh -c 'echo -1000 > /proc/self/oom_score_adj
-             echo 0 > /sys/fs/cgroup/test/cgroup.procs
-             exec python3 -c "b = b\"x\" * (40 << 20)"' &
-      top    # python3 spins until test/memory.max is raised
-    
-    Testing, all in QEMU guests with small custom configs:
-    
-     - arm64: test_memcontrol passes 19/19 with and without the patch.
-     - arm64 with lockdep, DEBUG_ATOMIC_SLEEP, PROVE_RCU and similar: no
-       warnings. test_memcg_swap_max_peak always fails and test_memcg_low
-       sometimes fails with that config, with and without the patch.
-     - x86-64 under emulation: the reproducer drops from 99% to 3% CPU.
-     - SIGKILL and an unhandled SIGTERM still end the task in about 2 ms or
-       less.
-    
-    Not tested: real hardware, distribution configs and cgroup v1 at run time.
-    The patch also applies to today's mm-unstable, mm-new and linux-next.
-
- mm/oom_kill.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index e025efb35..80630fbe6 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -45,6 +45,7 @@
- #include <linux/mmu_notifier.h>
- #include <linux/cred.h>
- #include <linux/nmi.h>
-+#include <linux/psi.h>
- 
- #include <asm/tlb.h>
- #include "internal.h"
-@@ -1218,6 +1219,7 @@ void pagefault_out_of_memory(void)
- {
- 	static DEFINE_RATELIMIT_STATE(pfoom_rs, DEFAULT_RATELIMIT_INTERVAL,
- 				      DEFAULT_RATELIMIT_BURST);
-+	unsigned long pflags;
- 
- 	if (mem_cgroup_oom_synchronize(true))
- 		return;
-@@ -1227,6 +1229,16 @@ void pagefault_out_of_memory(void)
- 
- 	if (__ratelimit(&pfoom_rs))
- 		pr_warn("Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF\n");
-+
-+	/*
-+	 * Returning retries the fault. If the OOM killer found no eligible
-+	 * victim in a memcg at its limit, nothing has freed any memory and
-+	 * the retry fails the same way. No locks are held here, so give other
-+	 * tasks some time to free memory or to raise the limit.
-+	 */
-+	psi_memstall_enter(&pflags);
-+	schedule_timeout_killable(HZ / 10);
-+	psi_memstall_leave(&pflags);
- }
- 
- #ifdef CONFIG_MMU
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+Was this on top of the patch to wait for flushes or without?
 -- 
-2.54.0 (Apple Git-157)
-
+Michal Hocko
+SUSE Labs
