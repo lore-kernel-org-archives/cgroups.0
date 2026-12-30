@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660049;
-	b=dPyuIYBQPX77t3bkfmBj/HYwii4jUJYsfs/2VCkCtRmty2p+cmNF8LQYSKJsxlrB0ZPb
-	 lsQqw+YizCR3tLNl38yTMJQrShwxQbgw0CLd6Ta/lpAFh0OvJVs8RANWop91fmPX2/XSg
-	 uf7JUSQhWOV6SvCd6vtKUG3iLC1xnWia5yhsoVhGC1zzGxA5P2+5LCPCTTkPFaLbpDvr2
-	 pwRxNps58axlj5hK1d8ASrT8Gxth3w5dsmwHiOx7aNayKzcD3nKJCiPElrgxDBPH2Tt8f
-	 3SbpNtCwazsNWzHOoKLV3YYGFU1Z/ndxhlvoSwY8bThCtuJygPWqsUdpCtim5rLcvng==
+	t=1798660057;
+	b=seb1jcbgAKYXAjoqdqevtc5XagoIbRHhIi+U6GHIh+5sESPEabgCn9gbkERa16SuCkrp
+	 x+/LV0aZ2Br5KIlYwszFU13pXCpyc0S3It2QAj3X75leUWTIfi2baUcGnalEP+EHWKikM
+	 wbytOxVwIgSYCPMigvuXtPe6QQ6781mi4SDd7cemb1IEFaqVoVUyfhjwSQItXp15OVEV/
+	 +zgZkI31ePtI1YjdioN06QLDlOJP3vvdwxVpDHpGLjyHQEwFfG5wLKlu0B+yNdm0/pssv
+	 L6otdPF896Sf1TZ97I3MSzBefb8Ud8tkMXPIuw8mLPlr4vgCVfmwRVC1ZQNo1Xaq9Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660057;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=XKEot27FuwF0rhesOcOQSRkUkRjUHlDZSy7IE7QVYas=;
-	b=l7PRWCKSAkzCc7ifsWJDiYREsh2N3JbJb3iqX++faO58PaN2W7waMCFpWlpqqGUhIVA/
-	 iREeENoVj0gEyQEBEKlzAJOSLZtskhDufTD7wSkmYslHilZBLLZp2Jf8ZyFmpSpvxv56j
-	 n3sG1aA7YOK2V1v29KTLzpmoHBaDAgDO3iGcJBJNjR4BI/msO9O7lORChqFxKrx1b9ir7
-	 DftKgqWR/+w+NI9WDH8U35UmDCDSQ9MyrL4pSwyrjaerIt4p3vTS69au6D4779tfOELNK
-	 fd+6y4ttwYXdqkunlgkNmuFLaRJu1Se0MgFlBc+t8svVf4xb56XIDgT4x6Ft3PkUKqg==
+	bh=Ezu5CO4huVG0ZC4fEADYKoeU/uG0DVLFzMyx73InfXE=;
+	b=JyHg14udsrbFhAHA7s59ORgYGsbmSnnNIZ294gstAXZiNjfIX7TE+QQrcj/eHiV8+fNL
+	 fxyiEQwoW/FM/5A3Btdr7VnjK0sQlO3u8UIp3BkIQphFjLH3eUHNW0KIc/adc4KroKI4N
+	 Ta/nHK5UenazO7BhAmrfvxPG1Mf5iFHURJ2hoa3YN2eXpm6C0VtewifqAX6jlHy4hiAc9
+	 TF2FJS8/N/px/qw77PzwVIxN2etinQ8/N24oU+yfGK6XEBvTNnT1LN0AZYQW3qlOhEVm/
+	 Gc7aUXJNE5v3Jr++tlEFLMrKwbUeOaNTA+HTSC4JVbuzQiCwo88DIqJcIFTnTamExoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSShdN1l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0s8Dhtt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA65606A31F;
-	Wed, 30 Dec 2026 19:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A27A606A31F;
+	Wed, 30 Dec 2026 19:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSShdN1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9B01F000DA;
-	Wed, 30 Dec 2026 19:47:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0s8Dhtt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EB61F000DA;
+	Wed, 30 Dec 2026 19:47:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660048;
-	bh=XKEot27FuwF0rhesOcOQSRkUkRjUHlDZSy7IE7QVYas=;
+	s=k20260515; t=1798660056;
+	bh=Ezu5CO4huVG0ZC4fEADYKoeU/uG0DVLFzMyx73InfXE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=oSShdN1l8Cl34EokO6ScXVW0iMYS5z1M9lg5CSquJUpkQaf4usLgEtw8QhQ2n5xQa
-	 1thQjciaJtEknAnwfVTTMifRXU3dLvvSG7gGbsp48kDpXAanQ3VCy2T8fnpgRpbwbG
-	 2ceXobtr9cRendR50iNoUTFtkbvdR9D3MIe0xYZePQhdfUnoUSMZNICsW0c1PLW0fm
-	 wnS5y6knWtratx3JCfunRQm5K6EbfmOQ3+31gxw74fKVIP2jGDRySx1H+nLcefgJTX
-	 w7le5C5CPNFBjkzoxpI+ofdhD1u6eq9wRuZlgoQunv0xt9vWsyy1BaxGJ55xN1ojeW
-	 iw7G2z1H4hNOQ==
+	b=n0s8DhttQRbqXImORj/w0d05j8SWJqZxdPsZHxsbGpxcuisBkE8Ea95xgX/nWeNC/
+	 y6pkIeQe/0+3BvvYsEOfzUaw87RBHWguoYrcypX2+SbhmbzqtJHTVrVOjVRNDQynWH
+	 r3lbX+dlR0eCOyebPbVs3AwfDR7zCF969uDyl+IWO9VUCenkfPdRL5pxC0ezaqROwS
+	 m8vEL1TQ4h/8+N6+QzIqQL+eqPvnTkKHhcy2bErw2Wm9hg+4YMzStjiRZZHVogovhn
+	 r8SZNNJ5IX5+6C7A3c8GsiRImHIFvL5lFnhFiLAFDjn4xgPOKulAvmv4ev6kwREVOR
+	 8OQA6dmS8VeIw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:43 +0200
-Subject: [PATCH 29/39] mempool: don't export mempool_free_bulk() to modules
+Date: Wed, 30 Dec 2026 21:43:44 +0200
+Subject: [PATCH 30/39] mm/memremap: don't export get_dev_pagemap() to
+ modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-29-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-30-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,27 +83,29 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used mempool_free_bulk().
+DAX was the last modular caller of get_dev_pagemap(). The calls were
+removed in commit 586f61682816f ("dax: remove the pgmap sanity checks in
+generic_fsdax_supported").
 
-Remove EXPORT_SYMBOL_GPL(mempool_free_bulk).
+Remove EXPORT_SYMBOL_GPL(get_dev_pagemap).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/mempool.c | 1 -
+ mm/memremap.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/mempool.c b/mm/mempool.c
-index 6c9f89c3f48ed..0709bb227a91f 100644
---- a/mm/mempool.c
-+++ b/mm/mempool.c
-@@ -702,7 +702,6 @@ unsigned int mempool_free_bulk(struct mempool *pool, void **elems,
+diff --git a/mm/memremap.c b/mm/memremap.c
+index 11d1746077c5a..f705b604d7cbb 100644
+--- a/mm/memremap.c
++++ b/mm/memremap.c
+@@ -411,7 +411,6 @@ struct dev_pagemap *get_dev_pagemap(unsigned long pfn)
  
- 	return freed;
+ 	return pgmap;
  }
--EXPORT_SYMBOL_GPL(mempool_free_bulk);
+-EXPORT_SYMBOL_GPL(get_dev_pagemap);
  
  /**
-  * mempool_free - return an element to the pool.
+  * pfn_has_dev_pagemap() - does @pfn belong to a dev_pagemap, dead or alive
 
 -- 
 2.53.0
