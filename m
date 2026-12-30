@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657603;
-	b=xRfA9mXrZRUEIp+Bj8KJ21i2Q+DmuGg+EhQmVgcm7+1we9unSk35TBBM1F/fxiwhXO5O
-	 BWHLt3VnwoqgSsmOR4DcynUIiXfSADJxrXvMgGN8cFL5UUNxbKL6vvjAYB+mr6KeMnhlq
-	 0OPsyAkbZkYXCkEY/K3Jwh4ylPCK9jQ94LhwlwHpu/qLelT/Ts97tS2kvw2V1B87KyKK2
-	 SuYfaYw4L8QExkgoL0eDgCYcB2y0cfdRi4aW4ogTxwiHkNZm5F4e4CMC6QL3FFO4kyb5h
-	 t5QEQ7vPCx8XzPo3dmscEgvDPSb5jHtkWHorlg0s2HWZhq09X9VtTRr/Z2/ofbdHC9w==
+	t=1798658313;
+	b=vIDTeityYu5sD7JBrMyn3oDFyROAoN2nVi38TtSvBR61BU57ONg00VoN77i8OFNbd4NV
+	 e9l1U4wu1Rt3uG+vQc4x9vkcN3515RAOmfohGyG04AvJYGkGxeDeesoZa7nJseU6/b9xD
+	 7Rtv5kq/sfrJ7xVHke5qN2Wx4G6zfJLM//8C9uF78/chYI+ViqW12kwmEWjt/rXVACJ6S
+	 M6XK3Xv6Yeq/EEyZgS/UiMqJ6dZElTWYhaJm37MKwsBva9mZLZGAdaQGHuoanJhYwtU1x
+	 wRHP3Z/ylxi5tpL/B3Htur80Odhwy9HnVDQyNPHdbMJtrFMFa1DW9IxrxICKuDCIdng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
-	b=ltxWNr/4vx5qXs8h4v9K47/uxQkL8FMIWnAJSI+BWXZm+iIPuDs3eaZqCBtIXXNc/vfI
-	 8L9PWHWZht2QyzvNN5V2uH8BLrgsSffKivcooH/3th+9HDobsicSdiBlQkdtmveh2AMZi
-	 cwV50Hjrl71wZcvLHHDSiGjCiJzDZHtW4QDORi2mavD4o9Qc5i1RephBUc7QWB4J+jX/G
-	 oHtJqCwuVVsAIz19NxRzi6HtSRpVlarkIYqVuN7SR3Ward5pjq6G91qJ61YoqGsJQqGkN
-	 NMemQ0lWG2Fqg5nD14syDYxbEIsShf6AIiYvKiEmgexDFuzP5YMjP+tuxxyJTbLx6iQ==
+	bh=I6Y8jRuRWy8CVMwIDzoor8/PtlFS31lMd5JH9xBVLYc=;
+	b=w7QoEhIgXshIyE9EALGQlXZLMN64f5Wn30L4KHFGw07Q56LSe5U0tgapMFwPAHQVY5nL
+	 t+Hs6ENZ6sW5hx+Pci/Aw1xSJ1LYW9YyoLOUKOXk2SZLaLHpTe8oo5aaPQlSCo76sgMNw
+	 KVnb4jAXd2uJrqFhrSDKyMvUNv3N1bgqnxAQ5To/iJedjPkGX62waUhueKJuuZ/D/EGiF
+	 sXRQlt25hPRAppPV3Ub4gAYvrbShKsnJf8K9c02x0rM7upt/imde5YaE4EXwAXzUjlZTE
+	 uetliU9eskkJO6d6o+ubguh9c48LKX0NhrD4Jfti0MwAG/y1/88cq4BeZHthnpbQDAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieF8Wh4H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+2OflrK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37B6606A684;
-	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95AF606A31F
+	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 19:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieF8Wh4H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 891A01F000DE;
-	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+2OflrK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0351F000DA;
+	Wed, 30 Dec 2026 19:18:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657602;
-	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
+	s=k20260515; t=1798658313;
+	bh=I6Y8jRuRWy8CVMwIDzoor8/PtlFS31lMd5JH9xBVLYc=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ieF8Wh4HDvskaTkroyctZXNVY3EEtcU1PWJgfdegisVXOUyaIG6TPNMZ3gh19e9Zb
-	 z5aLAJ3k8vYBHByABAPhh8EM6amA6f8fto8Ay/cHmQqsfD0yg6hlObHIMchcxfASy7
-	 6wSJgGIv/qFa9WteURCEsO9eL9GOsHvA4AvM87c8XiUYNBNZJsE/J1i+KgeIpoF0oH
-	 aNj3pYtqEYL8q/aIcZcX915YIK6NpkCGBAz0PYbz+zRImEy/v58Fh3cXvViMsXa7Id
-	 xOTd3DoN1QGktzsHgMH60ArB0Cc/jyweEnNLc7OMWGajeGZc5YpLvsmHeNvq8Iaafp
-	 tawCVLeThuHRA==
+	b=i+2OflrKCIrSeq0/74nCQZTnbJluGzx63DFqdIyMSQZzMSRk/cdAuXueVPzLBsvLB
+	 tr1UI49AoSMHP35gUgcERFubttcErOlyOhdJQBYiKTdqu+A5fvYxF+Z4EwZXUG7qhL
+	 hR07BHAJ2sAahbtyVGskMhxoi/2cxVhHNsk+93fph5JkcrWVp+qwe8/WAoR2uhR6Ta
+	 guoTsEHxrmEH54LgGSfiysHCG40AOwUhDBJyJl6AYMSpim0tIQoN3ycBkk0ap4x/yG
+	 n9mVBwhG7qs2UwwgManDhGkYwbWLV2Gbll5QvLhbxpSMhjsOBpA38lVN5g2eicVvvv
+	 Iiz8VOGfuJukg==
 From: Roman Gushchin <roman@kernel.org>
-To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-Cc: Tejun Heo <tj@kernel.org>,  Johannes Weiner <hannes@cmpxchg.org>,
-  Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,  Roman Gushchin
- <roman.gushchin@linux.dev>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
- Butt <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
-  Muchun Song <muchun.song@linux.dev>,  Vlastimil Babka
- <vbabka@kernel.org>,  Harry Yoo <harry@kernel.org>,  Hao Li
- <hao.li@linux.dev>,  Alexei Starovoitov <ast@kernel.org>,
-  cgroups@vger.kernel.org,  linux-mm@kvack.org,  bpf@vger.kernel.org,
-  sched-ext@lists.linux.dev,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
-In-Reply-To: <20261230135934.77825-1-moha.bekh.pro@gmail.com> (Mohamed
-	Bekheira's message of "Wed, 30 Dec 2026 14:59:34 +0100")
-References: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
-	<20261230135934.77825-1-moha.bekh.pro@gmail.com>
+To: Vernon Yang <vernon2gm@gmail.com>
+Cc: akpm@linux-foundation.org,  kasong@tencent.com,  baohua@kernel.org,
+  qi.zheng@linux.dev,  axelrasmussen@google.com,  baoquan.he@linux.dev,
+  hannes@cmpxchg.org,  mhocko@kernel.org,  roman.gushchin@linux.dev,
+  shakeel.butt@linux.dev,  muchun.song@linux.dev,  harry@kernel.org,
+  linux-mm@kvack.org,  cgroups@vger.kernel.org,  Vernon Yang
+ <yanglincheng@kylinos.cn>
+Subject: Re: [RFC PATCH] mm: mglru: make reset_batch_size() lockless
+In-Reply-To: <20261230103725.3728042-1-vernon2gm@gmail.com> (Vernon Yang's
+	message of "Wed, 30 Dec 2026 18:37:25 +0800")
+References: <20261230103725.3728042-1-vernon2gm@gmail.com>
 User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Wed, 30 Dec 2026 19:06:42 +0000
-Message-ID: <7ia48q1637wd.fsf@castle.c.googlers.com>
+Date: Wed, 30 Dec 2026 19:18:32 +0000
+Message-ID: <7ia4zetm1ss7.fsf@castle.c.googlers.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -69,63 +65,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
+Vernon Yang <vernon2gm@gmail.com> writes:
 
-> kmalloc_nolock() can be called with a raw spinlock held. BPF local
-> storage uses it, so it runs from sched_ext callbacks and tracepoints
-> with a runqueue lock held, and charges the map's memcg there.
+> From: Vernon Yang <yanglincheng@kylinos.cn>
 >
-> That charge can drop the last reference of an offline memcg: when the
-> per-CPU memcg stock is full, refill_stock() evicts another memcg with
-> drain_stock(), which calls css_put(). An offline memcg can be pinned
-> only by that stock, for example after a container exits with live
-> sockets. css_release() then queues css->destroy_work, and waking the
-> worker takes another CPU's runqueue lock while this CPU holds its own.
+> Since commit 89f1c798647f ("mm/mglru: make generation page counters
+> atomic") converted lrugen->nr_pages to atomic_long_t and
+> commit 2f024fd54c2c ("mm/memcontrol: allow update of LRU statistic
+> without holding LRU lock") introduced __update_lru_size_lockless(),
+> updating generation page counters and active/inactive LRU size counters
+> no longer requires lruvec->lru_lock.
 >
-> This deadlocked a 24-CPU host running a sched_ext scheduler that creates
-> task local storage in ops.running(), while Docker containers were
-> started and stopped. CPU 16 holds its rq lock:
+> However, reset_batch_size() still acquires lruvec->lru_lock via
+> lruvec_live_lock_irq() even though every counter it updates is safe
+> without the spinlock. This causes unnecessary lru_lock contention
+> after each batch in walk_mm() and after lru_gen_look_around() in
+> evict_folios().
 >
->   raw_spin_rq_lock_nested+0x27/0xb0
->   try_to_wake_up+0x261/0x860
->   __queue_work+0x191/0x5c0
->   queue_work_on+0x91/0xb0
->   drain_stock+0xaa/0xb0
->   refill_stock+0xb3/0x1d0
->   obj_cgroup_uncharge_pages+0x47/0xe0
->   __memcg_slab_post_alloc_hook+0x405/0x540
->   __kmalloc_nolock_noprof+0x473/0x4c0
->   [...]
->   bpf_task_storage_get+0xb8/0xd0
->   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
->   [...]
->   __schedule+0x155/0x17c0
+> Convert reset_batch_size() to run locklessly under rcu_read_lock()
+> using __lruvec_get_live() and __update_lru_size_lockless().
 >
-> and CPU 15, holding its own rq lock, waits for CPU 16's in
-> ops.dispatch().
->
-> sched_ext is not needed: a tp_btf/sched_switch program that creates
-> task storage gives, in a 4-CPU lockdep VM, on the first trigger:
->
->   WARNING: possible circular locking dependency detected
->   memcg_nolock/114 is trying to acquire lock:
->    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
->   but task is already holding lock:
->    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
->
-> followed by an RCU stall in try_to_wake_up().
->
-> Any css_put() from such a context can hit this, not only the memcg
-> stocks. Do what obj_cgroup_release() does: css_release() adds the css to
-> a lockless list and queues an irq_work, which queues css->destroy_work
-> on cgroup_release_wq as before. llist_add() and irq_work_queue() are
-> safe in any context. release_node shares storage with destroy_work,
-> which is only set up after the css has been taken off the list.
->
-> Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Acked-by: Harry Yoo (Meta) <harry@kernel.org>
-> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+> Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
 
 Acked-by: Roman Gushchin <roman@kernel.org>
 
