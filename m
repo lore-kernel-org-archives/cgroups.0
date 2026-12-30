@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798600516;
-	b=mpEA91Btg/vz01ErcAUt0CNJ9tA9vs0a6ukmXFflA/OioUdluT6KIcuecOwIOydgEFQT
-	 fZKJ16AFWO8/4xkRoFLnTEdawO5mgK2oTl1eVZNkLsOm/KwHSKFRwBJ6yawaLeWrSyJp1
-	 Nb0EMUFchPp/d5HWrx7Up8C53WOvPHFjuq1Cooa4qZzgHapQM6md1Qbgg7TGycA+2fVmJ
-	 lZScx4kjloBkZix8asmpTixjRXJKCAgIKFdj1xUAHLG9YFB9QI5TGZGsomi6eKZ7pmaIU
-	 s5h3iMRmL39qWk9HORmpkxQTB3dNOGkytn02OGa0e/uDVVkD/sQxD1AbhqXPsxPqsRQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600516;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zxt0X2FusEaianUustVqkz4R5MCoJpDqGcdgYdgFJus=;
-	b=GXePy1nNhJYMbhdNV7mATfd9Z9SJ7b6Bt6BH31euyyZPWFmXdnRhJZq09kDPA8Fl9AHV
-	 bd9y/tCE/Jk4wsQFdOKEwyRFcfUiTYaa4P2lzmmuKeFJjR4FyedyfVw9b9QfxqmcUirHi
-	 H5X5MJW06r/SlWMuRvYkG2e80YnNLK9C93dd+TsjEj/QBbBlWmszp4yKJ8b+LIGa0ByDx
-	 GoTA6VZvQEkZEZTFjEDvjd3vscDHs0oQX+W6CkHils+fzuehVJTrk/t3t1kxPbEwHg/e+
-	 1N4pNNq+wAUDwyBrbXkVJen9ZNgnA3QJkGvO9tzxfBuKCqGiVZuStS9Ge1xqIMNvKEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUaBV6aA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4F9606A31F;
-	Wed, 30 Dec 2026 03:15:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUaBV6aA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798600516;
-	b=vzmhxfIePGpORVo5lIwrnOd41spHuPAXKUqWW4X6DNKOfMLfSM31lDcWmpiFQD47WGbD
-	 B+/N/YSACIkc8UnE3Q2zTziisV6UfijsYV4LFw79YL0z6nc2UlQBkbFJOagsx+j9cSDRl
-	 /9uPYJoRbT7NhyW1DKWXWDxvlzHxfCTm8eXa842lYsI3XzMmoSJFQSYkF17j7BVUh/6We
-	 uj455tXZWiWoLoErU6er6vPgOmaCDdqh733ibFVa9dTZKRaoTcYjs2Ak/gJjKry8Ti3Xu
-	 VdQf9I7dHp+5J8s22uG0rlg4FiPzAyAAOxqu+RPaQYhULYBEHQK/4p/WdJ2C3P/89DQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798600516;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=zxt0X2FusEaianUustVqkz4R5MCoJpDqGcdgYdgFJus=;
-	b=Efo0SgtXv6jLEbPRHFrgf9VdFZUVII/JEt1Q9gh6FfTKnAsfgkhGq7QlmY7659nCV8yU
-	 Ka+4YZ714YlOVcjsKnNe6wVH7QvYpf1Qg5hwvLKQqe6dOOHWD0+jkPTgeJO9XG8pBeDOu
-	 QbXjofOADRjtoFMq+J6lfHRd2SQDCh+XswiQPxwKQMo0aqGw2yJDhQR8vcnqwy5fYEKOf
-	 cM2u4wmb70ELO0bV2PJL9XiHF+45W2rpVDDbgLNpJa5sH8z/8y06W2VKNrWmGVDUlFOtu
-	 HOTREHrxSlJAiKe4AcApBL1pP3qI1Tr0auT5cOVp7f2JwS2d1qLs98pTYJBOpE6N8jw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798613221;
+	b=Vi6b+p1BTKGiQaOBVQuPXMTe4u7n/3VqWyA+sLEMk+tErBb9ns/+3Ew5FuEDyMcDCf8U
+	 gKW3Xkw8jimJjET7k+KGKjSAFnYnjKk6rdJpoidt+6/v2O3BD2rsh//kJ+zQw4JKlTB0C
+	 NVNMD7FLpxcl9YeqGxH0Ewh5+1fnnFSyjdbk5IpTzq2H7l7BoLa03PB3pAJin4bPVvjfv
+	 xQLSQVddw6RVfff2xwan83vZFISGhEIhyro0hWDuZ5Bfpx/tHVQAIO9Fe0l54CyICKitF
+	 eTesaGB1wFW3Ii+fSh8qYAl0gWtAb2GbLWbZaJTIvqTvNsueO56WegNVyw4tly8iP9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613221;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
+	 Content-Type;
+	bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
+	b=dbuRDeRZlvVXJGDjMvzjTvRPneWX+csbtRnAB1LE45ACJuCDNW9PAaYEyqEQO4SqZecG
+	 +1CEsh//twA2qsLpxdvyN6YmHwzrTTegbqIZSL/XgPVA2Ll+L8oGdMBhVGWXIvnF0FhAa
+	 D4mTLZZU94yAf+tqWFkEsyMs+LGr7Jrg9iIC8zHtUbiF2aDkBTfrEiV8MUUKruZHBxTaC
+	 +Yjpba/poS4CEeE48BBWtLBw/HwADcxRneNyhc17DM7KlE89O6Vmfs0hY0b3mgzxzlEcZ
+	 bA4jEl1MlfmfX9biy3CftCRme83MRUkPDm+lplWw35iCLA31zqCJGj6rnhaQSTNltMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 64D1E1F000DA;
-	Wed, 30 Dec 2026 03:15:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798600515;
-	bh=zxt0X2FusEaianUustVqkz4R5MCoJpDqGcdgYdgFJus=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EUaBV6aAgO0DgX9XCwXH/93gTPe+4GD7gCy7hzOoBFAT7wSZbSWPksSXHkBg9EAR9
-	 TMI17AJ+HMgdc1lKf+6HKEn23/rxsnMLdji5HHelZhr8WqNpxPEX7oVW3gSo1mbR1T
-	 KDlj2Fk5CW9dyDo7nE+hCb7CDDesgFb/3qbjAN3MQeOMHNeKMn/OI080cginjFATnm
-	 c/oAnwQAFuszK7xtjHif2swaFoS8eXEJju9/e/NuU2dBY8dxTeY3D/8QUyfbpVdDzk
-	 +ugcx4BF+7GJlS/NDPQXT16GkZ9YEnz3IAvzCOSO9WljenorXMw/eXQqD9g8KwiVpQ
-	 fjky9YaiVix0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B48755898F;
-	Wed, 30 Dec 2026 03:15:14 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Wed, 30 Dec 2026 12:15:15 +0900
-Subject: [PATCH v2] mm: zswap: don't add more entries than were written
- back at the limit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F1C6606A683
+	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 06:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F1C6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8687237fdbdso1172549a34.0
+        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 22:47:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798613220; x=1799218020;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
+        b=z8GwNMJZ1uTgAxAxP3WozDLDEerRoH12wl1D6evA+iDQoj38/26dsbRJnZMtxNTneP
+         w5Z2yFB7P5kTjBWImqadFShSSCq3g8SbYW+k59aHFXZZrfwyKNTEVV9jUjwROYaoInQU
+         d4TmxgdUR20hci4OY52HCVsmK4f4e+O/10s1yjCHUL/mTeibfYXSqaI67udBRN4IBB+m
+         1EDT0nr5J3iqEA3O478p2R85pi4ZCXYg9MDR9fI+VOCncZo8dgj+3IEp9TYkUYP8WXXh
+         c7ibmA0VfWOQcQfGysQAdq3dkizPNxyzgqZN4RdWBoa3QNHdY0vx5LZN1nSpCGzbx1pI
+         nuHA==
+X-Gm-Message-State: AB4q+uGr5DqDnWTkbhssxNP/Yp3u4jtiIlhlrA0LJom/NhyAiIhmON4w
+	onyQWM1LL43ww3to4DB9WDx7MX/VSlMqDjEiTCLTCFp+aZwbRhgmvVPzGBljp8KHdyBO8KLtDco
+	rnE6L5sVk16fJSFu8NZwbC5udeS/P4/8O0+8Ft+v+5itnaTzXiGnfQOfF3pM=
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -83,165 +57,325 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-zswap-max-recheck-v2-1-de8b4ce86f06@samsung.com>
-X-B4-Tracking: v=1; b=H4sIAEJ3NGsC/32NTQ6CMBBGr0Jm7Zj+ICSuvAdhUesAjaElHa0o6
- d2tHMDle8n3vg2YoiOGc7VBpOTYBV9AHSqwk/EjobsVBiVUI5XS+OGXWXA2K0ayE9k7tkMtr1I
- qrRsLZbdEGty6N7u+8OT4EeJ7v0jyZ//VkkSBtRaaqBa6PTUXNjM//Xi0YYY+5/wF5JZ10bQAA
- AA=
-To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
- Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, cgroups@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
- Joanne Koong <joannelkoong@gmail.com>, 
- =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
- Hao Jia <jiahao.kernel@gmail.com>, 
- "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, 
- Cai Xinchen <caixinchen1@huawei.com>, pdaejun@gmail.com, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798600514; l=5184;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=77c/krHBZmkylKzBxIAlhnQXFy/vIVvp/YmQDW1d2Bk=;
- b=tQquB6zWu1MRSAu0H9TRa17uQzARZIUE0nBewSfQMaCKoV8MHdufY5ImaTK/JFP4vEwX5yDh2
- nDmwSAq/7kDBopEGNbCQQH4pT1SljpgJclM91kPcpMPmFLz4ueLNYGI
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:bce:b0:588:e381:548c with SMTP id
+ 5614622812f47-5899d5b775cmr22091545b6e.61.1798613220159; Tue, 29 Dec 2026
+ 22:47:00 -0800 (PST)
+Date: Tue, 29 Dec 2026 22:47:00 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b34a8e4.c414113d.21e78.1367.GAE@google.com>
+Subject: [syzbot] [ext4?] [block?] possible deadlock in mpol_rebind_mm
+From: syzbot <syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com>
+To: cgroups@vger.kernel.org, hannes@cmpxchg.org, linux-block@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, longman@redhat.com, 
+	mkoutny@suse.com, ridong.chen@linux.dev, syzkaller-bugs@googlegroups.com, 
+	tj@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Daejun Park <daejun7.park@samsung.com>
+Hello,
 
-When a cgroup is at memory.zswap.max, zswap_store() stores the folio if
-shrink_memcg() wrote back at least one entry. A large folio adds one
-entry per page, so the number of entries can keep growing. With a limit
-of 16M, reclaiming 2G of 2M folios took usage to 260M.
+syzbot found the following issue on:
 
-Store the folio only if at least one entry per page was written back. A
-negative value from shrink_memcg() means that nothing can be written
-back.
+HEAD commit:    f69035c81d74 Merge tag 'kgdb-7.5-rc1' of git://git.kernel...
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=146294ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=12af03aecade4f19
+dashboard link: https://syzkaller.appspot.com/bug?extid=c623550646f9be657bbb
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137da4a7580000
 
-One call writes back up to 32 entries per node, even if the folio is then
-rejected. With one node, folios of more than 32 pages now skip zswap
-until usage is below the limit.
+AI-generated root cause summary:
+Lockdep reports an 8-lock circular dependency linking cpuset_mutex ->
+&mm->mmap_lock -> mapping.invalidate_lock -> &sbi->s_writepages_rwsem ->
+&mk->mk_sem -> tfms_init_lock -> bio_slab_lock -> cpu_hotplug_lock ->
+cpuset_mutex. The cycle is formed because (1) ext4_ext_migrate() holds
+sbi->s_writepages_rwsem for write (and an active journal transaction with
+memalloc_nofs_save()) while calling ext4_new_inode(), which invokes
+fscrypt_prepare_new_inode() and acquires mk->mk_sem; (2)
+blk_crypto_fallback_start_using_mode() lazily calls blk_crypto_fallback_init()
+-> bioset_init() -> bio_find_or_create_slab() (acquiring bio_slab_lock) under
+tfms_init_lock from filesystem/fscrypt contexts; and (3) bio_put_slab() calls
+kmem_cache_destroy() while holding bio_slab_lock, pulling cpu_hotplug_lock
+(cpus_read_lock()) underneath bio_slab_lock. On the cpuset side,
+cpu_hotplug_lock -> cpuset_mutex -> &mm->mmap_lock already exists in
+cpuset_attach() and cpuset_update_tasks_nodemask(), while cpuset_fork()
+(CLONE_INTO_CGROUP) additionally acquires cpuset_mutex -> &mm->mmap_lock without
+holding cpus_read_lock().
 
-The check ignores the size of the entries. Usage can still grow when
-later pages compress worse than the ones they replace.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c623550646f9be657bbb
 
-Fixes: b7c0ccdfbafd ("mm: zswap: support large folios in zswap_store()")
-Suggested-by: Yosry Ahmed <yosry@kernel.org>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com
+
+fscrypt: AES-256-XTS using blk-crypto-fallback
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz-executor178/6079 is trying to acquire lock:
+ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mmap_write_lock include/linux/mmap_lock.h:572 [inline]
+ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
+
+but task is already holding lock:
+ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #8 (cpuset_mutex){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       cpuset_full_lock kernel/cgroup/cpuset.c:330 [inline]
+       cpuset_css_online+0x69/0x1c0 kernel/cgroup/cpuset.c:3694
+       online_css+0xbf/0x310 kernel/cgroup/cgroup.c:6130
+       css_create kernel/cgroup/cgroup.c:6210 [inline]
+       cgroup_apply_control_enable+0x9ed/0xda0 kernel/cgroup/cgroup.c:3686
+       cgroup_apply_control+0x9b/0x730 kernel/cgroup/cgroup.c:3770
+       cgroup_subtree_control_write+0xa65/0x1090 kernel/cgroup/cgroup.c:3924
+       cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4638
+       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
+       new_sync_write fs/read_write.c:580 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:672
+       ksys_write+0x150/0x270 fs/read_write.c:724
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #7 (cpu_hotplug_lock){++++}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
+       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
+       kvfree_rcu_barrier_on_cache mm/slab_common.c:2219 [inline]
+       kmem_cache_destroy+0x39/0x180 mm/slab_common.c:573
+       bio_put_slab block/bio.c:163 [inline]
+       bioset_exit+0x3c3/0x4d0 block/bio.c:2031
+       mddev_destroy+0x31/0x50 drivers/md/md.c:842
+       raid_set_free+0x49f/0x4e0 drivers/md/dm-raid.c:806
+       raid_ctr+0xdf0/0x2af0 drivers/md/dm-raid.c:3330
+       dm_table_add_target+0x58d/0xc70 drivers/md/dm-table.c:736
+       populate_table drivers/md/dm-ioctl.c:1602 [inline]
+       table_load+0x325/0x8a0 drivers/md/dm-ioctl.c:1645
+       ctl_ioctl drivers/md/dm-ioctl.c:2212 [inline]
+       dm_ctl_ioctl+0x9ec/0xe10 drivers/md/dm-ioctl.c:2234
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #6 (bio_slab_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       bio_find_or_create_slab block/bio.c:130 [inline]
+       bioset_init+0x244/0x7e0 block/bio.c:2072
+       blk_crypto_fallback_init+0xb7/0x440 block/blk-crypto-fallback.c:549
+       blk_crypto_fallback_start_using_mode+0xf8/0x5f0 block/blk-crypto-fallback.c:645
+       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
+       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
+       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
+       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
+       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
+       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
+       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
+       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
+       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
+       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #5 (tfms_init_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       blk_crypto_fallback_start_using_mode+0xb3/0x5f0 block/blk-crypto-fallback.c:641
+       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
+       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
+       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
+       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
+       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
+       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
+       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
+       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
+       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
+       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #4 (&mk->mk_sem){.+.+}-{4:4}:
+       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
+       setup_file_encryption_key fs/crypto/keysetup.c:512 [inline]
+       fscrypt_setup_encryption_info+0x5a4/0x1460 fs/crypto/keysetup.c:621
+       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
+       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
+       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
+       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
+       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #3 (&sbi->s_writepages_rwsem){++++}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
+       ext4_writepages_down_read+0x72/0x230 fs/ext4/ext4.h:1906
+       ext4_writepages+0x1f1/0x4e0 fs/ext4/inode.c:3246
+       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
+       filemap_writeback mm/filemap.c:391 [inline]
+       filemap_fdatawrite_range mm/filemap.c:416 [inline]
+       filemap_write_and_wait_range+0x335/0x3f0 mm/filemap.c:688
+       ext4_zero_range+0x83a/0xf50 fs/ext4/extents.c:4946
+       ext4_fallocate+0x36b/0x400 fs/ext4/extents.c:5101
+       vfs_fallocate+0x714/0x890 fs/open.c:342
+       ksys_fallocate fs/open.c:366 [inline]
+       __do_sys_fallocate fs/open.c:371 [inline]
+       __se_sys_fallocate fs/open.c:369 [inline]
+       __x64_sys_fallocate+0xbf/0x110 fs/open.c:369
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (mapping.invalidate_lock#2){++++}-{4:4}:
+       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
+       filemap_invalidate_lock_shared include/linux/fs.h:1096 [inline]
+       filemap_fault+0x6ab/0x12f0 mm/filemap.c:3632
+       __do_fault+0x139/0x410 mm/memory.c:5733
+       do_shared_fault mm/memory.c:6283 [inline]
+       do_fault mm/memory.c:6357 [inline]
+       do_pte_missing+0x612/0x3540 mm/memory.c:4812
+       handle_pte_fault mm/memory.c:6772 [inline]
+       __handle_mm_fault mm/memory.c:6924 [inline]
+       handle_mm_fault+0x186e/0x3120 mm/memory.c:7091
+       do_user_addr_fault+0xb35/0x1480 arch/x86/mm/fault.c:1343
+       handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+       exc_page_fault+0x6a/0xc0 arch/x86/mm/fault.c:1536
+       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
+
+-> #1 (vm_lock){++++}-{0:0}:
+       __vma_start_exclude_readers+0x283/0x9b0 mm/mmap_lock.c:124
+       __vma_start_write+0xdc/0x290 mm/mmap_lock.c:147
+       vma_start_write include/linux/mmap_lock.h:326 [inline]
+       mprotect_fixup+0x57e/0xe20 mm/mprotect.c:804
+       setup_arg_pages+0x5a3/0xb30 fs/exec.c:675
+       load_elf_binary+0xd2f/0x2980 fs/binfmt_elf.c:1041
+       search_binary_handler fs/exec.c:1792 [inline]
+       exec_binprm fs/exec.c:1824 [inline]
+       bprm_execve+0x8d2/0x1500 fs/exec.c:1879
+       kernel_execve+0x8af/0x9a0 fs/exec.c:2021
+       try_to_run_init_process+0x13/0x60 init/main.c:1551
+       kernel_init+0xb2/0x1d0 init/main.c:1684
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #0 (&mm->mmap_lock){++++}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+       down_write+0x91/0x200 kernel/locking/rwsem.c:1641
+       mmap_write_lock include/linux/mmap_lock.h:572 [inline]
+       mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
+       cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
+       cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
+       cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
+       copy_process+0x3fc0/0x4380 kernel/fork.c:2620
+       kernel_clone+0x2d7/0x940 kernel/fork.c:2837
+       __do_sys_clone3 kernel/fork.c:3140 [inline]
+       __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &mm->mmap_lock --> cpu_hotplug_lock --> cpuset_mutex
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(cpuset_mutex);
+                               lock(cpu_hotplug_lock);
+                               lock(cpuset_mutex);
+  lock(&mm->mmap_lock);
+
+ *** DEADLOCK ***
+
+locks held by syz-executor178/6079: 3, on CPU#0:
+ #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_lock include/linux/cgroup.h:490 [inline]
+ #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_css_set_fork kernel/cgroup/cgroup.c:7159 [inline]
+ #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_can_fork+0x7c/0xf90 kernel/cgroup/cgroup.c:7289
+ #1: ffffffff9039ad90 (cgroup_threadgroup_rwsem){++++}-{0:0}, at: copy_process+0x27d5/0x4380 kernel/fork.c:2456
+ #2: ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 6079 Comm: syz-executor178 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+ down_write+0x91/0x200 kernel/locking/rwsem.c:1641
+ mmap_write_lock include/linux/mmap_lock.h:572 [inline]
+ mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
+ cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
+ cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
+ cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
+ copy_process+0x3fc0/0x4380 kernel/fork.c:2620
+ kernel_clone+0x2d7/0x940 kernel/fork.c:2837
+ __do_sys_clone3 kernel/fork.c:3140 [inline]
+ __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f80a4d5fa29
+Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd7a6acdc8 EFLAGS: 00000246 ORIG_RAX: 00000000000001b3
+RAX: ffffffffffffffda RBX: 00007ffd7a6ace38 RCX: 00007f80a4d5fa29
+RDX: 0000000000000000 RSI: 0000000000000058 RDI: 00007ffd7a6ace30
+RBP: 0000000000000000 R08: 0000000000000000 R09: 00007ffd7a6ace30
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007f80a4db8173
+R13: 0000000200000100 R14: 00007f80a4de9ad0 R15: 0000000000000003
+ </TASK>
+
+
 ---
-Changes in v2:
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-- Compare the number of entries written back with the folio size instead
-  of checking the limit again (Yosry). Single pages are checked as
-  before this patch.
-- Drop the selftest, which Yosry found a bit arbitrary. Nhat, I can send
-  a new version separately if you want one.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-Limit 16M, one node, lzo, zswap shrinker off, 2G reclaimed, half of each
-page is random. Usage is the highest value read after every 64M:
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-                                                    base   patched
-  2M folios, usage                                  260M     17.1M
-  256K folios, usage                                262M     16.1M
-  128K folios, usage                                186M     16.1M
-  2M folios stored in zswap                          25%        4%
-  256K folios stored in zswap                        46%       21%
-  128K folios stored in zswap                        62%       51%
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-Usage can still exceed the limit in three cases, as before:
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-- A store that starts below the limit can exceed it by one folio, for
-  each concurrent reclaimer. That is the 17.1M above.
-- Later pages compress worse. When the first 1G has 128 random bytes per
-  page and the second 1G is all random, 128K folios reach 379M and stay
-  there. 64K folios reach 189M and return to the limit.
-- The limit is lowered. After going from 256M to 64M, usage with 128K
-  folios is still 256M when another 1G has been reclaimed. One call
-  writes back at most 32 entries, which is what a 128K folio adds.
-  With 2M folios it is still 256M after another 480M, because the calls
-  first only clear referenced bits.
-
-The check for a negative value is for "[PATCH v9 03/10] mm: zswap: Store
-large folios in batches", which makes nr_pages unsigned. Without it,
--ENOENT passes and the folio is stored: with patches 1-3 of that series
-on top, test_zswap_writeback_disabled then fails.
-
-No Cc: stable. v7.3 and later could take this patch, but I have seen the
-problem only in synthetic tests. Before commit 6f34b4126b8b ("mm/zswap:
-support batch writeback in shrink_memcg()") in v7.3, one call wrote back
-a single entry per node, so with one node this would reject every large
-folio at the limit there.
----
- mm/zswap.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/mm/zswap.c b/mm/zswap.c
-index cbaf928f869a..0518441b1eb1 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1403,8 +1403,7 @@ static struct shrinker *zswap_alloc_shrinker(void)
-  * Scan up to SWAP_CLUSTER_MAX pages on each per-node zswap LRU of @memcg
-  * and write back the reclaimable ones.
-  *
-- * Return: 0 if at least one entry was written back, -EAGAIN if entries
-- * were scanned but none could be written back, or -ENOENT if @memcg has
-+ * Return: the number of entries written back, or -ENOENT if @memcg has
-  * writeback disabled, is a zombie cgroup, or has empty zswap LRUs.
-  */
- static int shrink_memcg(struct mem_cgroup *memcg)
-@@ -1439,7 +1438,7 @@ static int shrink_memcg(struct mem_cgroup *memcg)
- 	if (!scanned)
- 		return -ENOENT;
- 
--	return shrunk ? 0 : -EAGAIN;
-+	return shrunk;
- }
- 
- static void shrink_worker(struct work_struct *w)
-@@ -1522,7 +1521,7 @@ static void shrink_worker(struct work_struct *w)
- 			goto resched;
- 		++attempts;
- 
--		if (ret && ++failures == MAX_RECLAIM_RETRIES)
-+		if (!ret && ++failures == MAX_RECLAIM_RETRIES)
- 			break;
- resched:
- 		cond_resched();
-@@ -1635,12 +1634,17 @@ bool zswap_store(struct folio *folio)
- 
- 	objcg = get_obj_cgroup_from_folio(folio);
- 	if (objcg && !obj_cgroup_may_zswap(objcg)) {
-+		int nr_written;
-+
- 		memcg = get_mem_cgroup_from_objcg(objcg);
--		if (shrink_memcg(memcg)) {
--			mem_cgroup_put(memcg);
--			goto put_objcg;
--		}
-+		nr_written = shrink_memcg(memcg);
- 		mem_cgroup_put(memcg);
-+		/*
-+		 * Each page adds an entry. Store the folio only if at least
-+		 * as many were written back, or the number can keep growing.
-+		 */
-+		if (nr_written < 0 || nr_written < nr_pages)
-+			goto put_objcg;
- 	}
- 
- 	if (zswap_check_limits())
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-zswap-max-recheck-7f41b112336c
-
-Best regards,
--- 
-Daejun Park <daejun7.park@samsung.com>
-
-
+If you want to undo deduplication, reply with:
+#syz undup
