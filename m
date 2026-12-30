@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659991;
-	b=zO5CURIQ14WOx0ghDlgLfR0etmXAVyqk2d7vdtS7eW73HJ8lSCXQ9M9Fh8E+Otjl0Bet
-	 O938YCqNODEI5g/C+5zUoqrMJbjLBjPUpxlvAUhr99gnBFFUMY1rq1NCgV/DBbwysjoDR
-	 S9siVDCD53ZcxKcREQPdzIJyUeEmWvoXzQdDyqBuzZLhEjMz6Xa7OE/ThewW+a0+qYAlh
-	 KanJcWbQhtaV6YVVj3aIBD6SvyKwlJhlgZYspA5V/wQawWVzNylROSLpTqMhiDWYcEX5y
-	 cGGx5MY4kiqWFjks7Agm7x8CYK6Lpd34f2j+GVkluAkLqb+i3BHX/K+cj8yjYtx0aHw==
+	t=1798659999;
+	b=lrc3yOeWDMq0LtGnlhsHiE7VugdS6T49ZSAPTU4zakhKYPHD40Xvp2akHZLHJQQQxHdt
+	 kFu5/2KPq1Wgh3rZGT5M6mhXoGDR1TY5weMyj9wNWw2r0RMDUjfmdJMLltWIijSULAvm3
+	 L42ZgZdQMeQC9jvJGcnpkZ9rGh3I1lTyUWg/CPPhJLl7Aq4aJM1qey8rqpLEuDYYXKLYB
+	 ZQSlv3qhB3i6GBBTCsBKlOUhwwkeB8hoBzGBhj4hdLDmG6rePuBkZfwNqa/gZtuESKcm+
+	 OhjtrcdiTiNQ/2s2jC4uYMP442doNnJUdm47jPS36iUWHlrz45mQuBubdzzTZRKBhYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659999;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=phktM2jQ/vzLn5lokyUobhxTs+7Vv/KzNjroFoB+wdw=;
-	b=Acu+2llSwBie9BhONGfGZ66JQFSGtKFOgyMuJKHfp5JoZ+3ajs/Fw6ZVV/b9nVaBu8h+
-	 X2lwlocmd/TfeDlSYWnuxZ8D9DlCOtbBqOrBv+4TDfGAbSdT2cpRthUGNeAx9bWyiuO/1
-	 YJNEzWQk2sQernjDKBviOz4fNin4/xZF5WFTjd+LGUnTZRpQyPzLG27w59hVshbuJCJZm
-	 OiHDfPX1DoWlMvIHFKAVkuWUoDt1Uq4CX+fNLULWHYv0KlNLpwOHkJaITct/xMztDzKR+
-	 yYE1tQIpT0wj8k7V2hDTRfWQSbWbwCPpMXwelpsc5kTA8hIDISjV8uTRi4zFfsHe4FQ==
+	bh=Zo1Q1cB6ivG+IpISKogpF39cZX8+neW4ZcgEnM2Ar/I=;
+	b=yFRFdrtshBiFpGjsc5QJ39ZhNy+9Z5Mu897BkCo/edkicr0SBUYZ2GBhLqYGa+Cf2Zzv
+	 PfOzrWXGoEkqTfwvbW3Pa3fEhorYglS7oEks6cNs3594JpuMFT9y03ODx/EYZ7ACcdOhH
+	 JLlxFfz6BzyE2x0QTDxX1d90mrRJbBxB5bgerr/+QlKWyrJbclG4XZ9LGwDXYKzjVUrS3
+	 KsY0MuAKqPgLhF+XFKDiiBaKhCwse0UCMVvMkWsSuhhUt8bV6K8Xw85GuY7i9TAXfvUJC
+	 pE9ZxhwP5asU1SnhgGGQ4gLZcL87ZFNM1YC6OvgbC0Kk8b2UseLdw+WS8hPda6JAM5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpYeU7of;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2IqnnBn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37149606A693;
-	Wed, 30 Dec 2026 19:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E58606A684;
+	Wed, 30 Dec 2026 19:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpYeU7of
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526871F000DB;
-	Wed, 30 Dec 2026 19:46:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2IqnnBn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3F61F000E4;
+	Wed, 30 Dec 2026 19:46:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659991;
-	bh=phktM2jQ/vzLn5lokyUobhxTs+7Vv/KzNjroFoB+wdw=;
+	s=k20260515; t=1798659999;
+	bh=Zo1Q1cB6ivG+IpISKogpF39cZX8+neW4ZcgEnM2Ar/I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=bpYeU7of4XmN28QMb4yXZ9cAJVTB8il8lJbuC2WH0bXXGqhr+Y38peQinf9cfQN40
-	 0mbtWUF/RENpt+5yd3UjLCKzap1MHQhj/4fB5qqQgkIbFvG+jQZ69QUeGvXV0xXx/G
-	 FT1rnlL5umOEVcfNvxP+lNieGnSn1pK+7fE67Mls4rfoC2I8EO8ReVDHX9ZoEVjP9p
-	 T8Ln0exWVaPdHW5spfhuhbnJzfh8D2PHkn68QtkgG/WQAs+UIWvYI70eZjF0IvmHtS
-	 6IloATPBOWDYyGwy+9HOPlvFw6VMldjEraGHb3FBAWR7fPYT07RgsdU0Bp+s/8Iol2
-	 gRzQFN0RUCenw==
+	b=W2IqnnBnnhfYOvYG+nF55oOzCcar23WQwYGjf/M62LOkpiXZ+bMIsyBeEel69EX+S
+	 7NVcmSefpsXopcQHiN4kEkSweZgABDoq/7C5nRXV3RHG+w14+JvEJ93QLyf/hF/iuc
+	 87F4dN8BvoxEEqqHJfEas4sQhdKANdklqcUsgt5g1uCfkTElJLHVgIF9RVCmrhN4Z9
+	 sEBS751IBuFv0PCxYNHsIWds/yhhIdQjN1LobpeXIYBfe6UW+KswShR9tjzYkgodVE
+	 B1uywrVc1EQjjS2DofYfodkDCF7GCmvJ66Nu+Uidan326bFWiFX6l2uIZzhboMbTJA
+	 EkFLDncaTrNhw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:36 +0200
-Subject: [PATCH 22/39] mm/memcontrol: don't export get_mem_cgroup_from_mm()
- to modules
+Date: Wed, 30 Dec 2026 21:43:37 +0200
+Subject: [PATCH 23/39] mm/memory: don't export vm_insert_pages() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-22-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-23-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,27 +82,44 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used get_mem_cgroup_from_mm().
+The AMD XDNA driver was the last modular user of vm_insert_pages(). It
+switched to remapping buffer-object pages in commit e32e83a6c5ec0
+("accel/amdxdna: Remap BO pages instead of using vm_insert_pages").
 
-Remove EXPORT_SYMBOL(get_mem_cgroup_from_mm).
+Drop the export from both the MMU and NOMMU implementations.
+
+Remove EXPORT_SYMBOL(vm_insert_pages).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/memcontrol.c | 1 -
- 1 file changed, 1 deletion(-)
+ mm/memory.c | 1 -
+ mm/nommu.c  | 1 -
+ 2 files changed, 2 deletions(-)
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index d2f747b0c5614..f03941b67e7d3 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -1243,7 +1243,6 @@ struct mem_cgroup *get_mem_cgroup_from_mm(struct mm_struct *mm)
- 	rcu_read_unlock();
- 	return memcg;
+diff --git a/mm/memory.c b/mm/memory.c
+index 642cc61cc496d..6ed03dc7428c3 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -2673,7 +2673,6 @@ int vm_insert_pages(struct vm_area_struct *vma, unsigned long addr,
+ 	/* Defer page refcount checking till we're about to map that page. */
+ 	return insert_pages(vma, addr, pages, num, vma->vm_page_prot);
  }
--EXPORT_SYMBOL(get_mem_cgroup_from_mm);
+-EXPORT_SYMBOL(vm_insert_pages);
  
- /**
-  * get_mem_cgroup_from_current - Obtain a reference on current task's memcg.
+ static void __map_kernel_pages_prepare(struct vm_area_desc *desc)
+ {
+diff --git a/mm/nommu.c b/mm/nommu.c
+index a971c12f27321..0b4de2c93a529 100644
+--- a/mm/nommu.c
++++ b/mm/nommu.c
+@@ -353,7 +353,6 @@ int vm_insert_pages(struct vm_area_struct *vma, unsigned long addr,
+ {
+ 	return -EINVAL;
+ }
+-EXPORT_SYMBOL(vm_insert_pages);
+ 
+ int vm_map_pages(struct vm_area_struct *vma, struct page **pages,
+ 			unsigned long num)
 
 -- 
 2.53.0
