@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659966;
-	b=Zo8MAsoraGdNlhMnGmsX9wCRgeekNXcesUAcKxGqhBH3RF2EFR8By6lAmONRbS+nzrFw
-	 xtPdZBoo/kHQZlvgpoeLZGfjGk7XIglm24H5J0x4g0NtqVvLUEnXmquaDBW2BxNDuRaJz
-	 s+Bn4Lm/6HRzGrBMSIwLmbflQmqM0CfZ5vTzD/uwRgjYF1MAkmoxCxRHvadPqMg7IJVL1
-	 sEooEBc5XbdgaropVe+enjjdzizrXlRuHqppp91n1JAw4tTp+C32CIj6WwgNDOpatrKjT
-	 wrXmIvGF1wRw1DBqvZGKj3VQvmVRUlJMGdF3XZouLjOJUxR+VzdjMHL3Ys9mknNb0yw==
+	t=1798659983;
+	b=uS1UsPicgsVcPm5nliM1wE/ryHlDq2UDqocK9cFFYOjQMJdUkmMFoAzgHg0IqLvgVk7z
+	 z+UCHL4kSsV2x+m7j9w0eGpPBuFZTzQ1zkHTaxsCHiYlhXytTgYaN4R5OEl9kcIr2L4bY
+	 RIsFy953P8wHtlbg9kYhVLDmSEBBSJ2OYgcWQ4fimCKxMFm5c34wJk2tq0Xtr1/jfszQb
+	 +0Q0G8tgSlS82lfnBYPsw2f4IaH7METw8TReZx8kJEeqIKaLyX9tD9vNjW8wDTgQDA7Bx
+	 cEuA+k8QCJ63wvyut8Xdy9t3qshiJ439cDhZbHlHJssyM2/udLe2Ai527ciHSgrm4Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659983;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=wouxF8R3zEXpGFcOopq302xwk9PD0I3+rohwPpPVtfY=;
-	b=vh+EgKo+QOAq2/MOxfpStN8yixECPGS53aSOKj2i/WekSTh1SYJ3rw6OfO+ID9e9IgPH
-	 E8geT430hAYGS02DIBQFe7jknQiWbxywvxj4bo+o3KJSfbhpMkFV/F8ZNxds2vmk95SdX
-	 rA9xn7PJTmSJKChjeN/Ky/PXgwq5rFPimB+meZaT+AHrGbEwTD6X9fBdWqxUe3jPm8CTR
-	 s5d5z2sGLIyhe+lCuDTWYuOJ8mlwoqhaRoUUuFOTzNJjnf2aS3HTLVYwtlcsV1ykcKiu+
-	 oNNuZPZUs0GO/0bpDAM0egjR7Sth3hV94dB+cUrPzOLRv7STd1XxT6Ir4ecR864/BnA==
+	bh=1Wx69+EIQ2F/IIIyygkNQWUkpvYa5X6eDhSPCLTzwus=;
+	b=ntSZg+0O0I7tXaj0kF3fQ4an3z+JynJLzTTTqOUE2oBgRhHKZKtLWo/7iElmauwe56Q2
+	 5Selqbh+QK7LXtwzwNjOUSHFIVF+YMjx88o4J5bPljbDYFf4sw1NOIVL99vRXNyyEOAIW
+	 Yx7sGK26fVToXErFD+XTWs01n8WnRdUFno3eZS/vIVbgPi7F6kue5kzvbIYrEjSPNupyL
+	 ilAWP8fjwrKkiaXRpQpKB7lD0NoFWda2chTZ/jjCgei79MEkqLQRArDQbO2gpCdZ0tmGj
+	 hJBgd3k5eorKk19HNI2OQmf238BrEM16qNgTk1vKOETiRxyzl3MySoq1N3Pfj+8yTqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P7loY7bl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibaZDMmc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC0F606A31F;
-	Wed, 30 Dec 2026 19:46:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00030606A31F;
+	Wed, 30 Dec 2026 19:46:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P7loY7bl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BA1A1F000DA;
-	Wed, 30 Dec 2026 19:45:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibaZDMmc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18F991F000DA;
+	Wed, 30 Dec 2026 19:46:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659966;
-	bh=wouxF8R3zEXpGFcOopq302xwk9PD0I3+rohwPpPVtfY=;
+	s=k20260515; t=1798659982;
+	bh=1Wx69+EIQ2F/IIIyygkNQWUkpvYa5X6eDhSPCLTzwus=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=P7loY7bllQvflFhUWJs/Gc7L2rhmzRWsG7QxUO2tVzxMinbcauEu96grl5Jvkho8P
-	 Qi/UOitHdfvQKD4X/dzMrP7g2Buyqclthby6bw8uZRHFQDVSZspOJhdX4Vn6oGfzjQ
-	 doaqMkntsMAjoOI9JA+jmLVc2P5h+i8S9cxNDzZKav1506ryRaEIu/8mPFh8bp8Zog
-	 XOQzBtJNcCcQv9UC1EJz7ccd3xsPx+nkn/pNecLsttsAPhYfnqRNFb7rIIBbnN3k48
-	 C/DCPdF+h69FvaZHa4fILHHg+zj2OagN2AtVrFOvSLY+uHa1lVN/gIYA8tcWrmu8mb
-	 x4w5eaMPyzo6Q==
+	b=ibaZDMmczdOrzbVK6NermcZbYwWd9zmWaM3kBdSlqlOocjcpRJqmnK9NsONOwwMME
+	 1U+cmWAor6/zYVLodxfReVYzn0L7HfUaMRpIFcvedOMzcG6kwfve4x4g2qKNBmiVNn
+	 7YWMh+uHpigz/sPvPgfpaHDM4yp8Hni3nSRPm5zr7OSSJZ4Ar3lWbO/v4zUMHUm7Kw
+	 hugF6WzwtTLGnSgwegQIYiV25vsOf0m/CYRsmwsq7nGNC6eYNoQyIg0A1Hcy/od87X
+	 Q4tMwjCa5AJxkSM8QyGyAfsS3Oivk0393A/mqoBshw0Dhh1nHfxfjDI2jsM94WdoLJ
+	 2tWdXp5uFNbiw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:33 +0200
-Subject: [PATCH 19/39] mm/debug: don't export dump_vmg() to modules
+Date: Wed, 30 Dec 2026 21:43:35 +0200
+Subject: [PATCH 21/39] mm/lru: don't export folio_add_lru() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-19-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-21-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,27 +82,29 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used dump_vmg().
+FUSE was the last modular user of folio_add_lru(). It stopped calling the
+helper in commit 80beb226de50b ("fuse: don't move pipe buffers into the
+page cache").
 
-Remove EXPORT_SYMBOL(dump_vmg).
+Remove EXPORT_SYMBOL(folio_add_lru).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/debug.c | 1 -
+ mm/folio.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/debug.c b/mm/debug.c
-index e021af9c2487c..75d6bb2edeac6 100644
---- a/mm/debug.c
-+++ b/mm/debug.c
-@@ -302,7 +302,6 @@ void dump_vmg(const struct vma_merge_struct *vmg, const char *reason)
- 	}
- #endif
+diff --git a/mm/folio.c b/mm/folio.c
+index 9a995c209012b..76ca20fc7685a 100644
+--- a/mm/folio.c
++++ b/mm/folio.c
+@@ -503,7 +503,6 @@ void folio_add_lru(struct folio *folio)
+ 
+ 	folio_batch_add_and_move(folio, lru_add);
  }
--EXPORT_SYMBOL(dump_vmg);
+-EXPORT_SYMBOL(folio_add_lru);
  
- static bool page_init_poisoning __read_mostly = true;
- 
+ /**
+  * folio_add_lru_vma() - Add a folio to the appropriate LRU list for this VMA.
 
 -- 
 2.53.0
