@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660065;
-	b=kdsLfLI6V0XY52djxu5MsTnF4wmR+vTc55JXN1T45ztQHsty54PM/xnylODvbT506dQq
-	 fJlcBrRMXYObPWGImNyZJ3CSn5tXQMwE71kp89y+NIgc1423YMVW4rzb7/2aCpBR9YR1i
-	 LNnYLm8kPsjzKupCZbMWEeEP/wtZfSDDo0CO3UDdR6+XO44OkgHIxUWPV6N2IIEPW3rEp
-	 bsCkWOGag1zkdtVuQsOCj171rXTW8Su4B+ScglGIeM9ij77oasWdwO3qBhhV1CAUNpZVz
-	 9CxC8fbNBY/7M/1f/MsdkpV+nuS00fTR4meQL4GtxQ990vMqkXhHRPzrjJ2i4m5+tkA==
+	t=1798660073;
+	b=Hxmi4VZeOjtj8yLMuUQzAenhsKrBDpSILPgxdDdhTy8/ICuKuq6UaiLHJt9mkpA62gq0
+	 0VpEllKQZlIayNwQyCbKKQH4Tvhna7Y2b3KK0wvvO33KlRHfKSzMD7Eay0T6ZgBGqBf/Z
+	 C9zYqMwdnT5vXFhCCmL68PtmK0A3DMn+uINZLHuTXLWYl0k+1EPWlIROTE4/ZmQngr0gy
+	 3VPD0u/BxjjwkkR37gUg5VDAeH5N06uqZaQmk/N6tbs6jFDbL6PK3YoEDFLVYh+yrQQzY
+	 Nw09SHlq2J5RDfnqovxhSzS/MZU9yiXHmvMEfxpQlTZ9al33D6IL8yGObH1mTcS0jAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660073;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=PT/wbfVWhlbQbl5mIflAneArbSLF3EWdNFTa51Wvxio=;
-	b=JGVoiSNAS6nJBsQup6AarCrJOmW3hq4U5RkOLfCgytVoPHRq598hwXUg0FPliqCCSNfQ
-	 bXqmaQ9q5BEBiQBcaaY3+wpxKPe8sUZRlHryqU2vIaB0zoyRkoWU470fG0A+WvTwKon57
-	 wxIz4DQzr6zbmvxBUS7H70SyJuBRwBYsR5BUb9qlbdv5jsLu0ofTPQyC3cs/vzTkyoPZW
-	 /+geQiy+nrmgB1Xe7qEpOqAlrbXoKEQHVLBO2EcB1tqblf25rq8Z3nY9f9SucgfdPoKsK
-	 yh+xbzB7cq8aphaJlGaGL2Y2itwXANMaN8w2rlAncrWwYruD1D7vucx/tGLh9oIuHTw==
+	bh=RVpDjDOZEIxX9py5aVacP4ZNGamUMUXyOhA0ijJ+GUQ=;
+	b=XOaDHQ5AS9kTlg6eN+srEby1Tv5Fyi5QsHmVOUytIMTBQ+xHuAX0ToblIs1mXIFw/+pb
+	 ATL7F8SAfE3v1WPI5uNmMQoTDdtJ8IvPf9lZJktytRriAcHOqUB74+t2fe+E282JEsuyL
+	 hjvljpEm5Zgvp/iZj8IocG4b0Tkx1pFzoCGQN/WaFvM6k0L75djkxI9bxFepREAHGfiIn
+	 iQe5mElETifAuOl274NJuePrqkhcVXIHRJGQ3q/X2qdGlYzBtQsxI6Is+FVW1zPd3ItJ9
+	 3GYEDA/i6guflTRox6jtQkiLHmhMJ2ZlOw7Lyz1Lqyi2KZxV3KbNqO1WAFVQ8m9orEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9kPSTcX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nuCQyD/4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9153B606A31F;
-	Wed, 30 Dec 2026 19:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DF6606A31F;
+	Wed, 30 Dec 2026 19:47:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9kPSTcX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC701F000DC;
-	Wed, 30 Dec 2026 19:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuCQyD/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A397D1F000DA;
+	Wed, 30 Dec 2026 19:47:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660065;
-	bh=PT/wbfVWhlbQbl5mIflAneArbSLF3EWdNFTa51Wvxio=;
+	s=k20260515; t=1798660073;
+	bh=RVpDjDOZEIxX9py5aVacP4ZNGamUMUXyOhA0ijJ+GUQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=h9kPSTcXmkR+y+b0uhCx2scdMbhjt/mvwQZB3W4D6mlNHvOmtg0OYdlx1gyeOX9ts
-	 fCh/TLX0jo5DUYH5mw35y10lNmDDqJyXqYlUdsPq8q/mb7P3OShBTcYgrWhXx9oolw
-	 pZ+GHfI608sEweuaba86ldUKbpVGMLJmoy+cDOquW0n3i8HKj9xdYnUh/mCEHvSceI
-	 c4Sa1Eyidfq/nJo3DeyzG/k087KnprbL6Ekd5gHUXpWbBX/YB5QFufVo6y6rvA8O6F
-	 vP4nAVh/Y/SggLJ4wjglwiOs03hxNVaNXO6yP9LhfBgOHvQkrEq65WZq4oQRn3WIHd
-	 lsrwHo8ztVIWg==
+	b=nuCQyD/4xALMg/NuoE78Gmm+4VvyCP4p0vW4K/YdhNVzdrQwBAhbInF272iS/ZnwL
+	 qR1PyHDaR6Ta+YIxj5Du8AW0N0rolQsaK2QlFOaNfS8G8ch2Dn/xABc6CEn0Mk3igs
+	 rlFOna20qN3+5FhV9wJ1dUBHCHZEEMXpzq7ZwuSZDqr2CKivDuqx6chTIk+/G7xiNy
+	 yfDwUHSzbGP1nz/1Vj4ikQnGKmPlqdbhgPB+vbbXcnUxhcsz0JzR6YGQ8dTFPQXG52
+	 ipUUUEL9JqfoYd6vzx2r5diY0ZxDnEGbzQTzN3MVV6i4tTesC1llZ5xLHMw6RwmBtL
+	 9w7S5cqLcinyg==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:45 +0200
-Subject: [PATCH 31/39] mm/migrate: don't export folio_mc_copy() to modules
+Date: Wed, 30 Dec 2026 21:43:46 +0200
+Subject: [PATCH 32/39] mm/migrate: don't export folio_migrate_flags() to
+ modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-31-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-32-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,27 +83,27 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used folio_mc_copy().
+No in-tree module has ever used folio_migrate_flags().
 
-Remove EXPORT_SYMBOL(folio_mc_copy).
+Remove EXPORT_SYMBOL(folio_migrate_flags).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/util.c | 1 -
+ mm/migrate.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/util.c b/mm/util.c
-index 8073af6708fbc..5e40f83966c69 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -789,7 +789,6 @@ int folio_mc_copy(struct folio *dst, struct folio *src)
+diff --git a/mm/migrate.c b/mm/migrate.c
+index da41c092b19ae..f4d0742a721f3 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -915,7 +915,6 @@ void folio_migrate_flags(struct folio *newfolio, struct folio *folio)
  
- 	return 0;
+ 	mem_cgroup_migrate(folio, newfolio);
  }
--EXPORT_SYMBOL(folio_mc_copy);
+-EXPORT_SYMBOL(folio_migrate_flags);
  
- int sysctl_overcommit_memory __read_mostly = OVERCOMMIT_GUESS;
- static int sysctl_overcommit_ratio __read_mostly = 50;
+ /************************************************************
+  *                    Migration functions
 
 -- 
 2.53.0
