@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659826;
-	b=bfVgVm0geq5GQYeNHNbocVl2yy4B86v3FwpS7WOxZcgu4sMHi9sWVhFGi4isUPvfn6XE
-	 hOerWhsBjZ9FeyFKUMfshcsr5PECnG6o88FIWm7ejMxxI4ZNZTyG2MNqm1aWwhHBnXkR0
-	 B+sWPQKP7MpSSdEuj9Ue2u3EugeDc4rvSWtSj5nSVcdzluP01KoBAaQHzUeh+jXNHxlZC
-	 Xz+TB+oQmqAnHBkKuZD8nu+fho495OKuFAdAVXSJ5jkZ6q8r2/hhJt6OWRduZPF/mab8b
-	 bUf60DRiMXvynF4SyDhgr1QVM85PXUuFjP5jZpKcQY9gFz68I8UXDkKbERM5ILZ8z5g==
+	t=1798659834;
+	b=pDKWyi27xK3TMa5xyyzhz418+JhlzJAOze4jJf2wE5OeXVuCX9vgutuqXA8T0JPdE0bZ
+	 pBAt1+ng7TUk8sVyDnJvgu+v6zaIDj+nik9tR/TRpqcj525xJPF0jIITgz1w3V++ElReT
+	 Y46RsxEHqMU9yjqgtbOfGuK4upa+xW7V8tsTTwXjc5D7pPxE7i7lP/g0aMeWbyr07AHAC
+	 bo1JuADbCCuTjmC7C/1esFQOgd/DGGAhdulkLDph7DESGmGErQlAGyex5BNuYTwd8Pw1Q
+	 hlgNjw6sTsWjePGi7AlJD069dCvGNjgtWlmeofg9id9B8dQD/G2/bdD+zndVXF08XMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659834;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=FRXRA2N5uJsyrJsQ1IxaCqMDlb6TuFb2P9dT+EIg9BM=;
-	b=u8+MbHQ9AxZqeCrsmeOGFP+vMA/9oGv/fAe/1BT/1ceoj+Al64WazUikGBW9TSSq/GOe
-	 /MmyOnSCIkt6qSwTtoEGkHLYJkNrOO7ho4XPiaPgi7JxzjLcqmf0C1AFDNl9aVno3CMWH
-	 lCbWTK3A2qbodLo+lU3/8uUp3qYccGL6RwZAhgxPn4MTUUdfTu4LAoxxdvTO9ljsShqwE
-	 0aTApMeCtiVjMZei9egfMzia/FiS6xDVf2xvrVcjGYaS0AutxDLhJYY2H18kql+bw9Sgv
-	 /tvnH76UH+vcga4yttk4YzKBXiWHs0CNTZKUzpb+h0cjDzpkmas7BpefK8nt6r4tdOA==
+	bh=OForhDC0uezubNUNWj7UA3pPhgMZPGPbSVjKiSQ8QJk=;
+	b=zkvLpF2WQLnG3OcyM8JJyAyE53zMM2l/ogqvOBKvokkgAxMxLWNfy5j32ONQRXlibaD+
+	 W/HCcYAJEcUn58qj1ZcWjIB/0AFBHN2/n8omJZAX/VlpfFRD2FibxU00nyBci+NGO5Hlb
+	 7H/vva9xWlgum0ff+0xHRd9ORTGh37Aw6yldJ/BW+9rHifPTMfLgGAWdvahMRklH6Ids0
+	 eobUSHak5vruPJlxmPjMkGEogXLtvcU1WeeRiSkaZtEbF2HeKf7HogbDdPWrdIdwcC4xW
+	 aUI0+DXA//uLZ1G3CZYgWHkddEW+uTAgTyFYh3OPyP2aW0aFg/QvwcjY2I2817XHFEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCkbnE5g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+DzSChm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0631606A31F;
-	Wed, 30 Dec 2026 19:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9BF606A31F;
+	Wed, 30 Dec 2026 19:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCkbnE5g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12D61F000DA;
-	Wed, 30 Dec 2026 19:43:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+DzSChm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA23A1F000DB;
+	Wed, 30 Dec 2026 19:43:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659826;
-	bh=FRXRA2N5uJsyrJsQ1IxaCqMDlb6TuFb2P9dT+EIg9BM=;
+	s=k20260515; t=1798659834;
+	bh=OForhDC0uezubNUNWj7UA3pPhgMZPGPbSVjKiSQ8QJk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hCkbnE5g1CpssB2tfBRqla8FOz6R8S1milGX0FqlOQtsfPK8s/MaH7Non+9U0r1r1
-	 s39sZOaYSpWG0S2buPIg0xQ2sNBfXxJM1dkLOr22uEdpKMQ+OjwvUk7Z+orzclVPH/
-	 7FDcsmieqQJ5WMtMMwu76PB4ZX8ejdZy/Hw/h94y8vNHLDKf/V679wLg229aTZMQ6B
-	 wcNDvu0NEpXURGu+OGFbj4W/IsfjZNpfqCM6lupat2fQzLxCVGE0qFWihYtFAhU4sP
-	 QHz0/g94zrkyaEw4njLkWIXhJuvwVRpJ1V5v3bw5rCH5o+En13g/xgegKntjsXuNzs
-	 +MyT0Ta88AIcg==
+	b=g+DzSChmltwJTDVB3UlQNW1AC9cDgJmkA+9AAdINFOYQAWrv2sn1a3bWXJdTmWlQ5
+	 NoK+QXiFziTGDtCwU8M23a5reEXZUJ1yDTaE9iKNMRXCmsM5yKsxFf4eYF5kyv80/6
+	 eUaDdDmRV1GNYXcsLQzyG7ijSpkoStZ5AXaARIBQOu1KvBFBuJqQoVBC4hQEKHqW+Y
+	 lodFuS+/7K0a0YPOFzg+TLKXYFVX1gbd6yB7B5IBSokzDSIlLnwE5jVppDgvs73qO9
+	 2LUdq60BDCJrFmO9voixoufBB3jG1N+6nFUMeD9fwGpQfzBkg4e44VGbtIZWo+ouzz
+	 wvd2Zza0d8ToQ==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:16 +0200
-Subject: [PATCH 02/39] mm/page_alloc: make alloc_contig_frozen_pages()
- private to mm
+Date: Wed, 30 Dec 2026 21:43:17 +0200
+Subject: [PATCH 03/39] mm/page_alloc: don't export
+ alloc_contig_frozen_pages_noprof() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-2-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-3-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,54 +83,27 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-Only the page allocator and hugetlb use alloc_contig_frozen_pages().
+No in-tree module has ever used alloc_contig_frozen_pages_noprof().
 
-Move the declaration and its allocation-profiling wrapper to
-mm/page_alloc.h.
-
-Keep the declaration under CONFIG_CONTIG_ALLOC, like the implementation.
+Remove EXPORT_SYMBOL(alloc_contig_frozen_pages_noprof).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- include/linux/gfp.h | 5 -----
- mm/page_alloc.h     | 8 ++++++++
- 2 files changed, 8 insertions(+), 5 deletions(-)
+ mm/page_alloc.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/include/linux/gfp.h b/include/linux/gfp.h
-index 63a7654c725fc..4d49bb2603224 100644
---- a/include/linux/gfp.h
-+++ b/include/linux/gfp.h
-@@ -398,11 +398,6 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
- #define alloc_contig_range(...)	\
- 	alloc_hooks(alloc_contig_range_noprof(__VA_ARGS__))
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 12f668e4bb23e..4d2ba75020551 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -7773,7 +7773,6 @@ struct page *alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
+ 	}
+ 	return NULL;
+ }
+-EXPORT_SYMBOL(alloc_contig_frozen_pages_noprof);
  
--struct page *alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
--		gfp_t gfp_mask, int nid, nodemask_t *nodemask);
--#define alloc_contig_frozen_pages(...) \
--	alloc_hooks(alloc_contig_frozen_pages_noprof(__VA_ARGS__))
--
- struct page *alloc_contig_pages_noprof(unsigned long nr_pages, gfp_t gfp_mask,
- 		int nid, nodemask_t *nodemask);
- #define alloc_contig_pages(...)	\
-diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-index 5a5a90907ec18..622385eb341f0 100644
---- a/mm/page_alloc.h
-+++ b/mm/page_alloc.h
-@@ -262,6 +262,14 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order, int nid,
- void free_frozen_pages(struct page *page, unsigned int order);
- void free_unref_folios(struct folio_batch *fbatch);
- 
-+#ifdef CONFIG_CONTIG_ALLOC
-+struct page *alloc_contig_frozen_pages_noprof(unsigned long nr_pages,
-+					      gfp_t gfp_mask, int nid,
-+					      nodemask_t *nodemask);
-+#define alloc_contig_frozen_pages(...) \
-+	alloc_hooks(alloc_contig_frozen_pages_noprof(__VA_ARGS__))
-+#endif
-+
- #ifdef CONFIG_NUMA
- struct page *alloc_frozen_pages_noprof(gfp_t, unsigned int order);
- #else
+ /**
+  * alloc_contig_pages() -- tries to find and allocate contiguous range of pages
 
 -- 
 2.53.0
