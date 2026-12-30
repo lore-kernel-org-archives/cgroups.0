@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659917;
-	b=vd0vmFZR2pmrUXUKUAQOg2tCYMo8UkgliFwbP6asG/PKrArFfa7Z7LTMcZ5lG6x5+tU5
-	 zMSbb/CIspmqkM360neXc4+iz+zUJbuFKRRuswy/1EKHHLtnkFnyA1jR5cL/fInp7QdnZ
-	 4wj8o1p/EfyIuS+KEE40uWTXx93/zHFmfB0U82y9FOPe+UwSvEi98MKj5Pft32NccnVnB
-	 b+sfLIfg8db4e/d0xWGux7vfgaryLRHB3QRqzcDY9FftItjfnmyI8x3VGgtHfwsn7YF/1
-	 j6lkADUl1YuGfhG1XHr7EzWdAqUKtjFxSj7FA6PMkjb1tU9LulyHFhURncgo4XQqfaw==
+	t=1798659925;
+	b=BkvkFQXGTb9+dsVYEwTr0zzfhgxh5+ZmH2G36XJePV9hGphA8Iih76xVJAy+qedaXsxi
+	 idGkAhj2PziCbRYXRbY/Xc8W2xDKjzmgTgJp2b9QFIu2eKjzmCVjOvTTYhifVNVJ8oAbQ
+	 BNEFPQ2UJclB9UNv0r4teZ4uGJVQyO9KIqGFv49JWu7FH2fJVbCEO6wq9VMM/IjBKm8lx
+	 YlMlaQUo2xIOvonznPxE3sZ8s97D/UuneTYOsLC+PsnmlT4GUqXg59i0SFsPoYLWl1RTy
+	 w2KLR/19uXZ7kPxwoim0qEwt7rEuOdnhxFDERuIcQz/igz1Kq2F9HdUJr1cuKbZD6jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659925;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=S+8/OLj6i9723/81ZCJbicofHoVz19Rsz3XjPFcMTKg=;
-	b=KWCp2scjwdTSkhyjWZd6/bc10Q3BfDwzuSg9w4p894WxeUFMpkwKrYigKns2Ncz6ruGv
-	 D/9FP9+jUjWWYGd3jmXFl/ms6fGnnrlIfDFZ/77siRm3EiWH7sksaxm8+Pc43ludcbPl+
-	 OSIqRNWnvjo7EgJTODpYVi/tXNYqwVF61n7LPsVvf1QFpbBL9uIm65i+oKH2vO2LJtCQC
-	 aeYonz10PYsi3/qIFNf/TFSyGQN5uAg49zdrhje5xxJ4N4M6cMSRhdXN2J0wqXjiBVk3z
-	 xWiUcn7tYC7LdaLk6QmVQNV8H/mnQ7EGqmtJEhavdPM9gq3BdqCfjqmeIPA11EGGNOg==
+	bh=9gKv+5JuGAUQjaMblYxXF5xlFraF24joTJf8BxgSoMU=;
+	b=eINzjsFp4YL1OJZXkYWlenh3ii8IVaVKQA2rOLFmToKFISKdbTLyxBP5AA69wByHWBK6
+	 1jWMw/Y0M41Movo6sHw1SAKRPYTe/6EZrOv+M6QKEVcnU2G4b6kRpan40tScd8sdXNcAg
+	 hGZyJanWebelKJ80CPFCCMYXchgFwIamUZ8zPBFiIpBu+xaHdjRPNuEeSNjt4RowFx8oK
+	 REUPczoAmHR7QekkN+nS7q/hu5prZ1837L96JMvQAeCLkyv1k6pAvT1ky2lWgTM1EnB9I
+	 bhA/GomUj7ACeOKfkwq1XnO/803CSZYpVrBc7zrpNCoDF89/gPQcw7fcBSV6FRYvBzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hENegfHs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCTvh50f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB8E606A683;
-	Wed, 30 Dec 2026 19:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587F7606A31F;
+	Wed, 30 Dec 2026 19:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hENegfHs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394121F000DA;
-	Wed, 30 Dec 2026 19:45:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCTvh50f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 732981F000DA;
+	Wed, 30 Dec 2026 19:45:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659917;
-	bh=S+8/OLj6i9723/81ZCJbicofHoVz19Rsz3XjPFcMTKg=;
+	s=k20260515; t=1798659925;
+	bh=9gKv+5JuGAUQjaMblYxXF5xlFraF24joTJf8BxgSoMU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hENegfHsBu+9GiE+LlmEAma9GrYZR4XNTn7m0Qi8ooTf8GU0388T3ucxC1reb0wus
-	 HGTWKi57NDArKXrkCmnAr3ieQvORhc3VhAdh1kFm6RqNb0ybn+GHIaWb7WPisSNMrP
-	 uUcwuPplWPf0eDgiP1CiC3fpOUZ0SCtJrxx8P2s+lU6wmqRXzv+617VzMFtMzxMnJ+
-	 gldVfcVV/4MZ90+ibFWLVndakqZp6/lbPETpIdZTc/P+QzuVYak2Vi/IOOBpDwqdgU
-	 54zwPSXZAxJqvgZRmBqOIKSMtGCtLlMTeiLyJ5pKwzNV3uVofHrdM4Jafw66dsRJdF
-	 JeDVk6xEaSvTQ==
+	b=eCTvh50f/TtkJPpEG9b2dFlyb2fVzIlsDgiP+QtyWlXcqMrk7qFU5AR3n7ygzt/ws
+	 dKmHYxpeUCjUz/TEoKgYH8kQH7dD2cDJApxltF0riItwHOxIK8oeHz+k5rlhnMJojA
+	 EFmMmpg+4HwNkJBx6hgGAxCwOi7S5NbAY+jN8ifjtGrUvMB9hEaYQJ0pt2+IZRd08q
+	 nocWiUeGwJjszKadAXWNV6W+94cMdDOogJNXbf/C2k03bw7/T1rZmzBHo8HsIgTqkS
+	 3o6NZTBZkcvlWDgTZW+vbBTF7Ujytz+X7L4tJvZ6f2sMU6GZ4WArZHzTZt7U9RVFuk
+	 EtZUhHERe6KSQ==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:27 +0200
-Subject: [PATCH 13/39] mm/filemap: don't export kiocb_invalidate_pages() to
+Date: Wed, 30 Dec 2026 21:43:28 +0200
+Subject: [PATCH 14/39] mm/filemap: don't export page_cache_prev_miss() to
  modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-13-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-14-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,14 +83,9 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-Netfs was the last modular caller of kiocb_invalidate_pages(). It stopped
-calling the helper in commit 74e797d79cf13 ("mm: Provide a means of
-invalidation without using launder_folio").
+No in-tree module has ever used page_cache_prev_miss().
 
-The OCFS2 reference is a comment about the failure path in built-in iomap,
-not a call from the OCFS2 module.
-
-Remove EXPORT_SYMBOL_GPL(kiocb_invalidate_pages).
+Remove EXPORT_SYMBOL(page_cache_prev_miss).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
@@ -98,17 +93,17 @@ Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
  1 file changed, 1 deletion(-)
 
 diff --git a/mm/filemap.c b/mm/filemap.c
-index e23d36b6145ba..f1b083d825ce6 100644
+index f1b083d825ce6..2606f61b6c330 100644
 --- a/mm/filemap.c
 +++ b/mm/filemap.c
-@@ -2998,7 +2998,6 @@ int kiocb_invalidate_pages(struct kiocb *iocb, size_t count)
- 					iocb->ki_pos + count - 1,
- 					iocb->ki_flags & IOCB_NOWAIT);
+@@ -1912,7 +1912,6 @@ pgoff_t page_cache_prev_miss(struct address_space *mapping,
+ 	/* Return start of the range - 1 when no hole is found */
+ 	return xas.xa_index - 1;
  }
--EXPORT_SYMBOL_GPL(kiocb_invalidate_pages);
+-EXPORT_SYMBOL(page_cache_prev_miss);
  
- /**
-  * generic_file_read_iter - generic filesystem read routine
+ /*
+  * Lockless page cache protocol:
 
 -- 
 2.53.0
