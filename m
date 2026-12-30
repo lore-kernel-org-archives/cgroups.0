@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636394;
-	b=EZlLY4wv7ofW2G2pIs0GECngXybchfck8fDwWni7wx3pH3m1Yfbh87gkiWfWzXuPDJ53
-	 2pGN74T55mvedO8+yK/9MVh0y5NmsLaJsxxL5UJqlpwjkfdHxLqArjVX+b4ZdR56lWr8r
-	 Y2gEBGuTOQ3m7XNmwC/8czwTn75dEirLZ81dCQwa6CnCW8Qgu8tPZaGgLq+nn+zFwt0nL
-	 NfS9PcB11awfTqYEV6K/MkDg1KiA4mev84jLXj8tyl6wOdnHsvgpC6D35rgfMo8xftcb4
-	 nn8zEw/AJX0OqljggXfiv9hSj6tauEP3G/hupDfYXUKuaIJd14fhB1pWfkAssK/99Sw==
+	t=1798636742;
+	b=B9eh7vVq6xJLAX0IW5dCO5ie4esvFGOAKHdpxaR24H2Nqb0LU91p1KhAAhT2Dt3zE+QR
+	 7DwbZBoRKYvchOWceqLw38RII1v4rz/oFlMsiPwsh11RfklNEtfMX0lLz+BMKw2Wu07Nd
+	 7dy6sN5XYK40fBD0EVkvOuotA377FFRs175hkR7cDN0yweBy9nyT5QGq0kDaI3T4tLZ1J
+	 V9gZnP8/ggcr9jz740NN74Rum0u5G1H5Lul7TZMvsklIFUh12K5u2xfjYIyo+phQYFzig
+	 9Gl2Yu5r/qJfRL/0UKfPzBtv2GDjM5Vs/9ulOHwOnyVTIVGJQzTSXxoohBHjQ2Qc+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636394;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oXHqeB5dyA2pMc2iit9wihVSZ++9+pOC5HaI/3VF6Q4=;
-	b=qMfYOnMQ9sD37qbA+E7iQbB7lIRzEQLgyUIRiGwdcZeFThZn+xqFAbKwljlO6ipGYmFU
-	 h/BiA6Z3LiBSc2jYu5YRPHPl/HdD1z6OfTB8GHmPrTr2f5hTjNj332oG0FUy+6bwHgH4K
-	 74Xdkw4djCsuzdaHuAH7rlb0nbyzIkQHx9hZfLLDArzAlMdCsUE3Y7Wk9CaFM7SI87OY/
-	 N6MAn6raV7E4fU+iLwyN0jAC3MWX+GCmdsDOO6PopQL44sVWUWURyxNrhV6ofkwUW3JUg
-	 T0hzoy6vYJ/arq6f9G/P/5uTYXjFaTtg8VZFE6eA7Kju7JmfkfgTOKy3BlK9dL3UIpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+555gAHwE4ANPG4T7MjGkY+eH9yB1s+m7lIoM1NYRkE=;
+	b=DROMvPZIu1uPP/kf9I+5SswnAy2DKoX6hF9bEpjpMXCMPZ9QnsqTZcK6JgLZlZ9GgTc5
+	 mIGc6LvjD5uj5Cfc4d7rAmeU0ZPDdUy3jAaB/Y3k7hUDxVbhCi+ytW5degt7tOw8E6U2I
+	 hSpdvf+ZUmnc4MJTLqpflKrpTsJbQk5z9J8aNaVuqj0xj3MY3+zxZO/3wWgviKSyTPFiS
+	 Tl4u1Q3/KU0Mbrkbj9hXaTTnfrx8f/YgPtglP+cAkGpUOlFcm2V9ceXjvH17DIIwEXaTB
+	 YrKNZEJDYe2aGUGCGxe+m+kTIAHgqCHGo+9oAZGc4Lc6DY0kUbAm+YwI1zeNmD6ml0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5udSjC6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Iz07Z7IN;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E508606A31F;
-	Wed, 30 Dec 2026 13:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FD4606A335
+	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 13:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FD4606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5udSjC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94981F000DA;
-	Wed, 30 Dec 2026 13:13:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798636394;
-	bh=oXHqeB5dyA2pMc2iit9wihVSZ++9+pOC5HaI/3VF6Q4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I5udSjC6iOItWrbhwWYNOaBGTaPtYYEhu8/44NC22V9Ydic2fDvLkWij5MsocQ1Ut
-	 IGNFmI0osE1+19wQ106LL+Mp8hcfkijCyKxjhzDDseGd/nNFzlnk/woV6p0o6IutzM
-	 W0JnGUUXTW95d1nzFmpcvJOrcLEHHAYQHUaqqAQ4H+qJPZaO2b64FW10psm8aj5cjo
-	 Or8Zfm4BsGi8TZFjc0qeDWNpKHv4Xm3YDUshDL+WZgICOZpFANLLeqfH/NI12yTcfu
-	 AekrrMrKHTaowfN/57hEjQUdcJBooPApXeX1P1o9ZhHz1IRpP15hnrwoxoZF2BIrEo
-	 qJk39PYiUFK2g==
-Date: Wed, 30 Dec 2026 13:13:12 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] cgroup: queue css release work from irq_work
-Message-ID: <azT8-6jaTkoRqTIr@kernel.org>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
- <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Iz07Z7IN
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so47013985e9.1
+        for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 05:19:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798636741; x=1799241541; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+555gAHwE4ANPG4T7MjGkY+eH9yB1s+m7lIoM1NYRkE=;
+        b=Iz07Z7INFmfyLSvC7WTnuwl2p7Sko0b+DqmNbYWRXJp1j7701EVjmh4/amanR3Rame
+         wLzbDsDb7EFdTzivqq3A6mB2VfrcoDb8hHxPKBRcCwiBar9sxZNhYkJQOC/ob/a2BTFq
+         0zkA/TFOuuhBkBeZ8PmoLIIwmIBKnPtgvM75emGDmvCYlojWHKa+rIghaCFLEHEL3FXY
+         UBYYwSTvig+gF6ueEgzTRLsWx7OrFpR9FXp3rqe8ZziqQm/KZtmWKow96aBCjRmzQPPd
+         0+hlHs8Nf5k+bdKOKC85U8n5AbtOvAonO7j7AmXnJzh6kYOKQJCw4oo/xqqkwbcCJ0w0
+         OJyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798636741; x=1799241541;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+555gAHwE4ANPG4T7MjGkY+eH9yB1s+m7lIoM1NYRkE=;
+        b=GbW6FHAaqobUNoQPZz49vcOaZKtNdDrIupJpzRzXEoB6yrT0NCuNDcKaiOC6h176ND
+         YKxAyqqDLcpV81mjp1Iu/odshLsXQhA8t/LCR6YzNqSiVNtzfqmXECl3EQDiwYoRyFLn
+         GhOHgcdVdRMuLV3Ve1L5ztETrFwZ7s3WPCpxct4H4TOHPI6r52TItE8SKQEkBN2SrIlD
+         3eUbWkgSQM2cePb4lN+pz6hZPpaP3Bx7DdLLQaEiiHa1BNyaUTm1vzXoP0gMalRlaSLG
+         bwfNIOScc8sPBHFBp6OCQCjPUDI31dWl5Ak7ljdsh1TuUS2Ah4uMTLvJvVcpYPi8XYNz
+         S5tA==
+X-Forwarded-Encrypted: i=1; AL+hErEh+6pX2S3dm/ZGdD4UIy9um9br34RFql8dqlWRdcDpuGoPQwOZm/dwy6DcUTo7QoxGj1Wyn7iv@vger.kernel.org
+X-Gm-Message-State: AB4q+uHG3tTEjsewkn23dKZsYI5k0KR/0DwrtpedTD32EpU6KkehVJg/
+	Jus8oX+vhfAncnv0JMfTlB/aVObJSh7suo+XAqTgfalUugOhLaHWgqDXrGsS0pX7pKI=
+X-Gm-Gg: AZFdTZc2sGSf2zVXA1iMurLrar/Z/T7LTHalFtsqadv+bbECpnGIb8hm4ttSLPL0h3G
+	Jt8cYWe9E8vmRYTYZe2nPPOTisSAO0lIcZQV09bl8xI2U36oXM+rtaXsg4kGHk6eFVJq9/LEcYy
+	+qZPMRvUr1fjx4qtbq4crdV4PDt5gr7dR8fMqMbpbdm3yl9uYNYsVOFk9Cy6uip3vBL1YMryNqN
+	3VLVZxJqmWJ4fT0aER1vtpBdrQSadj91ALYYnumnqxO+t7BoQn/rGC+jKWtFbqKegBDfLk+2qcf
+	moRK7Zl7ycVxmjvBd6STHekVV0R1XurEdvLmzIROFFpMoWJThxoMXE/+S/xIihgdvZKeUetEj0j
+	KPv9tRqqASKHl3HWmeAb7gUHBLjWGqp0OZriTLMDYs6fRfV5eDS4Je5eHFDuxXeGPQxiG8sEloV
+	/a3UMlltKX01I8m+3B05jr4IY3hcHKT/zz4s9OpulmnrL5Bx0qn2JnBRcHXqV4j+DMZf4o33gCc
+	qsWTRnNjF7PIZoXAXWQmomJ8YCpi0O1tgTpETfxsQAtt/oIPSbh4K5R4qHgW6zJ1jsojujV5atC
+	o69+K28TiFmjO8qpT1PpqT6GH9DxNGgiWAuxlv4e3d7jLrVm4nqRO31oECXxDA==
+X-Received: by 2002:a05:600c:468f:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bdcf8af11dmr432898125e9.19.1798636740858;
+        Wed, 30 Dec 2026 05:19:00 -0800 (PST)
+Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm838260235e9.3.2026.12.30.05.19.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:19:00 -0800 (PST)
+Date: Wed, 30 Dec 2026 14:18:59 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Alassane Ndoye <aloutndoye.an@gmail.com>
+Cc: akpm@linux-foundation.org, rientjes@google.com, shakeel.butt@linux.dev,
+	hannes@cmpxchg.org, roman.gushchin@linux.dev, muchun.song@linux.dev,
+	linux-mm@kvack.org, cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] mm, oom: throttle page fault retries after a failed
+ charge
+Message-ID: <azUEw5NZhLbVx9t8@tiehlicka>
+References: <azTn6LM9GN9YkXrs@tiehlicka>
+ <20261230113115.90043-1-aloutndoye.an@gmail.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -64,113 +102,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+In-Reply-To: <20261230113115.90043-1-aloutndoye.an@gmail.com>
 
-On Tue, Dec 29, 2026 at 10:42:05PM +0100, Mohamed Bekheira wrote:
-> kmalloc_nolock() is meant to be callable from any context, including
-> with a raw spinlock held. BPF uses it for local storage, so it runs from
-> sched_ext callbacks and from tracepoints with a runqueue lock held, and
-> charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
+On Wed 30-12-26 11:31:15, Alassane Ndoye wrote:
+> On Wed 30-12-26 12:15:52, Michal Hocko wrote:
+> > There is https://lore.kernel.org/all/20261202095450.296675-5-mhocko@kernel.org/
+> > currently waiting to be merged later this release cycle.
 > 
-> That charge can drop the last css reference of an offline memcg: when
-> the per-CPU memcg stock has no free slot, refill_stock() evicts another
-> memcg with drain_stock(), which does css_put(). A memcg that went
-> offline while it still had live sockets (a container that exits) can be
-> pinned only by that stock slot. css_release() then queues
-> css->destroy_work, which takes the workqueue pool lock and wakes up a
-> worker: try_to_wake_up() takes the runqueue lock of another CPU while
-> this CPU holds its own.
->
-> This deadlocked a 24-CPU host running a sched_ext scheduler whose
-> ops.running() creates task local storage, with Docker containers being
-> started and stopped. CPU 16 holds its rq lock:
+> Thanks, I missed that one.
 > 
->   raw_spin_rq_lock_nested+0x27/0xb0
->   try_to_wake_up+0x261/0x860
->   __queue_work+0x191/0x5c0
->   queue_work_on+0x91/0xb0
->   drain_stock+0xaa/0xb0
->   refill_stock+0xb3/0x1d0
->   obj_cgroup_uncharge_pages+0x47/0xe0
->   __memcg_slab_post_alloc_hook+0x405/0x540
->   __kmalloc_nolock_noprof+0x473/0x4c0
->   _kmalloc_nolock_noprof+0x4b/0x70
->   bpf_map_kmalloc_nolock+0x46/0x80
->   bpf_selem_alloc+0x6e/0x250
->   bpf_local_storage_update+0x3d0/0x6a0
->   bpf_task_storage_get+0xb8/0xd0
->   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
->   bpf__sched_ext_ops_running+0x4c/0xac
->   scx_start_task_running+0x10a/0x130
->   set_next_task_scx+0x189/0x230
->   __pick_next_task+0x1b1/0x230
->   __schedule+0x155/0x17c0
+> > The real question is whether this represents any
+> > sensible workload and thus whether this is really worth fixing.
 > 
-> while CPU 15, holding its own rq lock, waits for CPU 16's in
-> ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
-> other CPUs pile up behind both.
->
-> The same path can be hit without sched_ext: a tp_btf/sched_switch
-> program that creates task storage, with offline memcgs pinned by
-> sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM, this gives
-> on the first trigger:
+> Not that I know of. The Launchpad report is a manual setup. The closest
+> I found is an old OpenShift bug [1], with conmon and runc both
+> unkillable in a tiny pod. It was closed as NOTABUG.
+
+OK, this is a useful information and leans towards wontfix here as well.
+
+> The spinning does hurt other cgroups though. Time for a killable task in
+> a different memcg to hit its 10M limit and get killed (median of 25,
+> 2 CPU arm64 VM):
 > 
->   WARNING: possible circular locking dependency detected
->   memcg_nolock/114 is trying to acquire lock:
->    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
->   but task is already holding lock:
->    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
->   [...]
->    __queue_work+0x110/0x780
->    queue_work_on+0x61/0xc0
->    drain_stock+0x179/0x180
->    refill_stock+0x1f0/0x360
->    __refill_obj_stock+0xcf/0x340
->    __memcg_slab_post_alloc_hook+0x4bc/0x720
->    __kmalloc_nolock_noprof+0x5bc/0x650
->    [...]
->    bpf_task_storage_get+0xaf/0xc0
->    bpf_prog_2d1adad092bd89be_mnl_switch+0x8f/0xb7
->    bpf_trace_run4+0x1ce/0x480
->    __schedule+0x952/0x1d10
+>   no stuck tasks             7.5 ms
+>   8 stuck tasks             52.2 ms
+>   8 stuck tasks, patched    10.4 ms
 > 
-> and the CPU then hangs in try_to_wake_up() (RCU stall).
+> Probably oom_lock contention, I haven't profiled it.
 > 
-> Any css_put() from such a context can hit this, not only the memcg
-> stocks. Do what obj_cgroup_release() already does for objcgs: have
-> css_release() add the css to a lockless list and queue an irq_work,
-> which queues css->destroy_work on cgroup_release_wq as before.
-> llist_add() and irq_work_queue() are safe in any context, including NMI.
-> The release work runs one interrupt later; nothing else changes.
->
-> The deadlock was found while developing a sched_ext scheduler
+> > All that being said I would rather move the sleep to out_of_memory to
+> > catch all callers.
+> 
+> That would sleep under oom_lock. I gave it a try and the test above goes
+> to 1107 ms, because OOM handling in every other memcg waits behind the
+> sleeper. 9bfe5ded054b ("mm, oom: remove sleep from under oom_lock")
+> removed something similar.
+> 
+> Sleeping in mem_cgroup_out_of_memory() after the unlock avoids that
+> (8.3 ms), but the caller can still hold other locks, e.g. the inode lock
+> for a shmem write.
 
-This is useful, but
+You are right. That would have been a better option.
 
-> and the
-> analysis, the reproducer and this patch were prepared with the help of
-> Claude (Anthropic's AI coding assistant). I reviewed the change and the
-> test results myself.
+> I am also not sure the other callers need it. A tmpfs write() gets
+> ENOMEM and a read() into an unpopulated buffer gets EFAULT, one oom event
+> each, and that's it. Only the user #PF keeps retrying. So I would keep
+> it in pagefault_out_of_memory(), unless I am missing a caller.
 
-I think this part should not be part of the changelog (better to put
-it under --- line).
+Valid point.
 
-> Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-> ---
+> > The warning is not particularly useful here. I think we should drop it
+> 
+> I can send a patch for that. It probably makes sense with or without the
+> sleep?
 
-Personally I don't really enjoy reading AI written changelog
-as it tends to be unnecessarily verbose and less readable.
+Yes it does. Let's go with removal.
 
-But this is not too bad.
+> > As already said I would leave this alone unless this is
+> > a practical problem to solve.
+> 
+> Fair enough. If the impact on other cgroups doesn't justify it, I'll drop
+> the throttling and only send the warning removal.
+> 
+> [1] https://bugzilla.redhat.com/show_bug.cgi?id=2002873
+> 
+> Thanks!
+> Alassane
 
-FWIW, the approach and code looks correct to me, so feel free to add:
-Acked-by: Harry Yoo (Meta) <harry@kernel.org>
-
-Sashiko's comment on v2 (to avoid making the struct larger)
-seems worth addressing, though.
+Thanks!
 
 -- 
-Cheers,
-Harry / Hyeonggon
+Michal Hocko
+SUSE Labs
