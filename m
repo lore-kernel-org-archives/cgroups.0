@@ -1,53 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613221;
-	b=Vi6b+p1BTKGiQaOBVQuPXMTe4u7n/3VqWyA+sLEMk+tErBb9ns/+3Ew5FuEDyMcDCf8U
-	 gKW3Xkw8jimJjET7k+KGKjSAFnYnjKk6rdJpoidt+6/v2O3BD2rsh//kJ+zQw4JKlTB0C
-	 NVNMD7FLpxcl9YeqGxH0Ewh5+1fnnFSyjdbk5IpTzq2H7l7BoLa03PB3pAJin4bPVvjfv
-	 xQLSQVddw6RVfff2xwan83vZFISGhEIhyro0hWDuZ5Bfpx/tHVQAIO9Fe0l54CyICKitF
-	 eTesaGB1wFW3Ii+fSh8qYAl0gWtAb2GbLWbZaJTIvqTvNsueO56WegNVyw4tly8iP9w==
+	t=1798619002;
+	b=tp9G6s3AmZMRtVNrGfL+aKGpR01FZbR5ppK3abGvV292cvuw5HDvVmRNiKSWaPI7t8JH
+	 wK87somomi2vdSnagorGxcznzMDM2NwIizyztygbHMay+yGepJKlcW4pQx7gP7uJ9dW7F
+	 tKvIoOF+dm97TOSsWDWk+otLJlsxkMTAHrwoQc94Pfk9P3uuE0c4qWZH1VBJVBRLbsWp8
+	 DX6FJ/akEWTWlJ0bOEfuRw85BpJszu+KwE4cPdu5DAmt+ydzkZHWC9N/T/zFRqIfusl66
+	 uT0UMq9zquAHIV8HvlSCHtaUCfo+gwEGMVfGHRwelW08BtB05EAYf46+8ngyo97zywQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613221;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
-	b=dbuRDeRZlvVXJGDjMvzjTvRPneWX+csbtRnAB1LE45ACJuCDNW9PAaYEyqEQO4SqZecG
-	 +1CEsh//twA2qsLpxdvyN6YmHwzrTTegbqIZSL/XgPVA2Ll+L8oGdMBhVGWXIvnF0FhAa
-	 D4mTLZZU94yAf+tqWFkEsyMs+LGr7Jrg9iIC8zHtUbiF2aDkBTfrEiV8MUUKruZHBxTaC
-	 +Yjpba/poS4CEeE48BBWtLBw/HwADcxRneNyhc17DM7KlE89O6Vmfs0hY0b3mgzxzlEcZ
-	 bA4jEl1MlfmfX9biy3CftCRme83MRUkPDm+lplWw35iCLA31zqCJGj6rnhaQSTNltMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/xYAjQLkLM65aSAhzG6/7MyPCKa7UbNR2hduxIbvjhU=;
+	b=rhPx1v8lmyD2C5byaWOZ2MmUhnZr9rzIt0Jd07ad+AHxFE/ZPNAttHQmGCXt5DG5rlev
+	 dBU2c0K/01D3sYeUSq0wDgcOHEDXyXYDohmnQ9ViVdUaF6FzZv1f+mTE/BUKzWbUmhSTx
+	 C6a1pa2lVuHKmvirHqhwhlaS0ysr5Tg6p1yMIZph7KnWV7sDzLN2nU+i5YBcEcNG/wXwz
+	 T6+QfYbkgzsv+VeSN380yibjX5wuPk66ua2goHNwlx0y67ZfujNBA1W6BYcjQMAs8EveU
+	 HiF+EFvAhPx02zHb73niR8f0Jbs7sqITR9+hTfFN3j6oiFBYZ8yiVCozfpbLZiwi4Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fwp0ukZa;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F1C6606A683
-	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 06:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F1C6606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8687237fdbdso1172549a34.0
-        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 22:47:00 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8A9606A31F
+	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 08:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B8A9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fwp0ukZa
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so49737395e9.0
+        for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 00:23:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798619000; x=1799223800; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/xYAjQLkLM65aSAhzG6/7MyPCKa7UbNR2hduxIbvjhU=;
+        b=Fwp0ukZaE4pz+lZY71lT+djMgMLfooeKNu+oBh2xLai2ABj+pGPHFr5NBPT/Al/Mob
+         ByScAhgQre+SlkYMB3skDwL3wrd/ggWZUaXEHJ7Sn4J7WVmS0AczKCkkgCkwJGSz/X/T
+         Q/a77k5zM3pvy7plUV37+T+5UrpXRfCkQ7vveAh7rKucwyiuMWiIdqYzBU65ar8j6PAL
+         uFodFSRT+EnIxElHdbWLVR9spR21wMCuvR8MlyaZ7iTAM2iS3cHKOUpJ/cVCmTQXJM8+
+         WdANn5TKeqR+0xiIR/6W1N5LbS3xe/fqdIo7A/6DzopHd6IFF0+iDGJaOwFb9tfbz2SE
+         FH/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613220; x=1799218020;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
-        b=z8GwNMJZ1uTgAxAxP3WozDLDEerRoH12wl1D6evA+iDQoj38/26dsbRJnZMtxNTneP
-         w5Z2yFB7P5kTjBWImqadFShSSCq3g8SbYW+k59aHFXZZrfwyKNTEVV9jUjwROYaoInQU
-         d4TmxgdUR20hci4OY52HCVsmK4f4e+O/10s1yjCHUL/mTeibfYXSqaI67udBRN4IBB+m
-         1EDT0nr5J3iqEA3O478p2R85pi4ZCXYg9MDR9fI+VOCncZo8dgj+3IEp9TYkUYP8WXXh
-         c7ibmA0VfWOQcQfGysQAdq3dkizPNxyzgqZN4RdWBoa3QNHdY0vx5LZN1nSpCGzbx1pI
-         nuHA==
-X-Gm-Message-State: AB4q+uGr5DqDnWTkbhssxNP/Yp3u4jtiIlhlrA0LJom/NhyAiIhmON4w
-	onyQWM1LL43ww3to4DB9WDx7MX/VSlMqDjEiTCLTCFp+aZwbRhgmvVPzGBljp8KHdyBO8KLtDco
-	rnE6L5sVk16fJSFu8NZwbC5udeS/P4/8O0+8Ft+v+5itnaTzXiGnfQOfF3pM=
+        d=1e100.net; s=20260707; t=1798619000; x=1799223800;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/xYAjQLkLM65aSAhzG6/7MyPCKa7UbNR2hduxIbvjhU=;
+        b=a6WX/auZhprO/P+gAxjmOwyCGPeQJ+9XDeYd4ER7MUL30CcQnCl0TQBx8RMbTyrthE
+         cg28qUQU8mheqy9l4qKkPavsmzeuHUt3b2X1wmDWyHYnNMDdB1PetoS/z2zUVZBq3Bik
+         cUSS1kwBcKXExpCUVkRl2H4UNiRj+HfTjOhkeWfKeH1OaQXfZFpDm7BiABpMk5RqyPgK
+         KLaqq9pnfSuoQgFOXG130DdDKR05s6WmOwqOmEKywvbprDL9iZPd66PnblmBu1sBh8yP
+         jvfoo6oy5JMKqHZ9/OMrzXmf8YO6PShgkaGLmr60Pw50fme/8kC32ytr3X8cXUVFlCgW
+         xfGg==
+X-Forwarded-Encrypted: i=1; AL+hErHk2V9PzNAq2F+FnJ+6vLUnvGkBvDGTKoNf9NkY0gr6FPbULnmBay1vGDZSfp6PrLJhnEBPzsP4@vger.kernel.org
+X-Gm-Message-State: AB4q+uH44tB8RgTFkdFnEmcd59BWzzkZJL9de4U2xBTieE4zMPnxou5f
+	YIx4orBekL6kzjUzfP6tCLw2dxhRdyh9x5qHiPqyzno6eXlsE1suCr7VGMhbICZl
+X-Gm-Gg: AZFdTZdRhg28fCHoBbRKOct8vLt72st241/UHjuSNxGo/nD2F4GthbJrFR2LrF3cMPA
+	uokVFO9Yd5mNUkplMjDl9EpzbPlmH1q0hJ0ZdPz4ZGYxDrbbTXLLx+mECvbcG2Ymr7Av6h+e7Mk
+	pTpf7jZjLgN7JNlGyYU/p+GImo3mNIZJZojtQln2YSawBpexF3WvSd71DFZnAJZTv/rV+ghh853
+	o8kI3+q4uwQvIPFpVRubwIztVcngbLakYiWCLEyMgGBaErwLRm+YEGYSDJJ8TAfxQ25zgl8MsLR
+	DjL/evzXyvIj+07GFZVUCCLWEoiK1Trolp5BiM1lXAvhXwmnmcRtR8ZrYXe/Pam+vu9pwT9wcRD
+	HoiVJRDKH2eC4a3RBZEqsqod+wLsMVvKuULRqYBM9Ls2qkoVGIkdZJG8l7xWTVAbMFsWJMNWGCX
+	qPF2d9ZzCgHp+TkzsNwizU9XZKIDVAymC+VN4ox9arl5WnjTbj4vySmsbCe/MxBWRNHLOebXDsN
+	BiBtUzsPNcM/tuDJEILVuRLVcVBpUehVmyVTDYQfko9MauR0SlarkT2HhcNhEN7ATMLB9HqmDJ9
+	btDIv9xmR8w0LbdtY8+R53bj50lQFu/eQtxVKGqd58Edi9UgYyZems1oweMS2n3iJO4nJP8=
+X-Received: by 2002:a05:600c:4c29:b0:4bd:5d98:ad68 with SMTP id 5b1f17b1804b1-4bdccf5d1e3mr308991915e9.14.1798619000306;
+        Wed, 30 Dec 2026 00:23:20 -0800 (PST)
+Received: from 192.168.1.242 ([41.82.70.235])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm68697005f8f.58.2026.12.30.00.23.18
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:23:19 -0800 (PST)
+From: Alassane Ndoye <aloutndoye.an@gmail.com>
+To: akpm@linux-foundation.org,
+	mhocko@suse.com
+Cc: rientjes@google.com,
+	shakeel.butt@linux.dev,
+	hannes@cmpxchg.org,
+	roman.gushchin@linux.dev,
+	muchun.song@linux.dev,
+	vvs@virtuozzo.com,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alassane Ndoye <aloutndoye.an@gmail.com>
+Subject: [RFC PATCH] mm, oom: throttle page fault retries after a failed charge
+Date: Wed, 30 Dec 2026 08:23:09 +0000
+Message-ID: <20261230082309.51723-1-aloutndoye.an@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -57,325 +103,153 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:bce:b0:588:e381:548c with SMTP id
- 5614622812f47-5899d5b775cmr22091545b6e.61.1798613220159; Tue, 29 Dec 2026
- 22:47:00 -0800 (PST)
-Date: Tue, 29 Dec 2026 22:47:00 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b34a8e4.c414113d.21e78.1367.GAE@google.com>
-Subject: [syzbot] [ext4?] [block?] possible deadlock in mpol_rebind_mm
-From: syzbot <syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com>
-To: cgroups@vger.kernel.org, hannes@cmpxchg.org, linux-block@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, longman@redhat.com, 
-	mkoutny@suse.com, ridong.chen@linux.dev, syzkaller-bugs@googlegroups.com, 
-	tj@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+A task that the OOM killer may not kill, for example one with
+oom_score_adj set to -1000, can spin when its memory cgroup reaches
+memory.max. The charge finds no eligible victim and fails, the fault
+returns VM_FAULT_OOM, and pagefault_out_of_memory() returns to
+userspace, which takes the same fault again. The task uses a full CPU
+and fills the log with
 
-syzbot found the following issue on:
+  python3 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=-1000
+  ...
+  Out of memory and no killable processes...
 
-HEAD commit:    f69035c81d74 Merge tag 'kgdb-7.5-rc1' of git://git.kernel...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=146294ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=12af03aecade4f19
-dashboard link: https://syzkaller.appspot.com/bug?extid=c623550646f9be657bbb
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137da4a7580000
+until the limit is raised or something else frees memory.
 
-AI-generated root cause summary:
-Lockdep reports an 8-lock circular dependency linking cpuset_mutex ->
-&mm->mmap_lock -> mapping.invalidate_lock -> &sbi->s_writepages_rwsem ->
-&mk->mk_sem -> tfms_init_lock -> bio_slab_lock -> cpu_hotplug_lock ->
-cpuset_mutex. The cycle is formed because (1) ext4_ext_migrate() holds
-sbi->s_writepages_rwsem for write (and an active journal transaction with
-memalloc_nofs_save()) while calling ext4_new_inode(), which invokes
-fscrypt_prepare_new_inode() and acquires mk->mk_sem; (2)
-blk_crypto_fallback_start_using_mode() lazily calls blk_crypto_fallback_init()
--> bioset_init() -> bio_find_or_create_slab() (acquiring bio_slab_lock) under
-tfms_init_lock from filesystem/fscrypt contexts; and (3) bio_put_slab() calls
-kmem_cache_destroy() while holding bio_slab_lock, pulling cpu_hotplug_lock
-(cpus_read_lock()) underneath bio_slab_lock. On the cpuset side,
-cpu_hotplug_lock -> cpuset_mutex -> &mm->mmap_lock already exists in
-cpuset_attach() and cpuset_update_tasks_nodemask(), while cpuset_fork()
-(CLONE_INTO_CGROUP) additionally acquires cpuset_mutex -> &mm->mmap_lock without
-holding cpus_read_lock().
+Before commit a4ebf1b6ca1e ("memcg: prohibit unconditional exceeding the
+limit of dying tasks"), such a charge was forced over the limit when the
+OOM killer found no victim. That commit made it fail instead. Failing the
+charge respects the limit, but nothing slows down the retry.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c623550646f9be657bbb
+A task gets to the end of pagefault_out_of_memory() when an allocation
+failed, it is not waiting for a cgroup v1 OOM and it has no fatal signal
+pending. No locks are held there, and an immediate retry is unlikely to
+do better. Sleep for 100 ms first, so that other tasks can free memory or
+raise the limit. Account the sleep as a memory stall, as
+__mem_cgroup_handle_over_high() does, to keep the task visible in
+memory.pressure.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com
+With one such task on a 2 CPU arm64 VM (medians of 5 runs):
 
-fscrypt: AES-256-XTS using blk-crypto-fallback
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor178/6079 is trying to acquire lock:
-ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mmap_write_lock include/linux/mmap_lock.h:572 [inline]
-ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
+                                     before      after
+  CPU usage of the task              100.0%       0.5%
+  oom events per second                8566         10
+  raised limit to task exit           11 ms     116 ms
 
-but task is already holding lock:
-ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
+and with 8 such tasks:
 
-which lock already depends on the new lock.
+  CPU usage of all tasks             102.1%       2.6%
+  oom events per second                7553         80
+  raised limit to last task exit      85 ms     157 ms
 
+The cost is that a task can notice about 100 ms late that memory has
+become available. Shorter sleeps scale poorly with the number of tasks:
+with 8 tasks, a 10 ms sleep still used 23% of a CPU. Fatal signals end
+the sleep early.
 
-the existing dependency chain (in reverse order) is:
-
--> #8 (cpuset_mutex){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       cpuset_full_lock kernel/cgroup/cpuset.c:330 [inline]
-       cpuset_css_online+0x69/0x1c0 kernel/cgroup/cpuset.c:3694
-       online_css+0xbf/0x310 kernel/cgroup/cgroup.c:6130
-       css_create kernel/cgroup/cgroup.c:6210 [inline]
-       cgroup_apply_control_enable+0x9ed/0xda0 kernel/cgroup/cgroup.c:3686
-       cgroup_apply_control+0x9b/0x730 kernel/cgroup/cgroup.c:3770
-       cgroup_subtree_control_write+0xa65/0x1090 kernel/cgroup/cgroup.c:3924
-       cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4638
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #7 (cpu_hotplug_lock){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
-       kvfree_rcu_barrier_on_cache mm/slab_common.c:2219 [inline]
-       kmem_cache_destroy+0x39/0x180 mm/slab_common.c:573
-       bio_put_slab block/bio.c:163 [inline]
-       bioset_exit+0x3c3/0x4d0 block/bio.c:2031
-       mddev_destroy+0x31/0x50 drivers/md/md.c:842
-       raid_set_free+0x49f/0x4e0 drivers/md/dm-raid.c:806
-       raid_ctr+0xdf0/0x2af0 drivers/md/dm-raid.c:3330
-       dm_table_add_target+0x58d/0xc70 drivers/md/dm-table.c:736
-       populate_table drivers/md/dm-ioctl.c:1602 [inline]
-       table_load+0x325/0x8a0 drivers/md/dm-ioctl.c:1645
-       ctl_ioctl drivers/md/dm-ioctl.c:2212 [inline]
-       dm_ctl_ioctl+0x9ec/0xe10 drivers/md/dm-ioctl.c:2234
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #6 (bio_slab_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       bio_find_or_create_slab block/bio.c:130 [inline]
-       bioset_init+0x244/0x7e0 block/bio.c:2072
-       blk_crypto_fallback_init+0xb7/0x440 block/blk-crypto-fallback.c:549
-       blk_crypto_fallback_start_using_mode+0xf8/0x5f0 block/blk-crypto-fallback.c:645
-       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
-       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
-       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
-       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
-       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
-       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
-       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #5 (tfms_init_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       blk_crypto_fallback_start_using_mode+0xb3/0x5f0 block/blk-crypto-fallback.c:641
-       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
-       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
-       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
-       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
-       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
-       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
-       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #4 (&mk->mk_sem){.+.+}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       setup_file_encryption_key fs/crypto/keysetup.c:512 [inline]
-       fscrypt_setup_encryption_info+0x5a4/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
-       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
-       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #3 (&sbi->s_writepages_rwsem){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       ext4_writepages_down_read+0x72/0x230 fs/ext4/ext4.h:1906
-       ext4_writepages+0x1f1/0x4e0 fs/ext4/inode.c:3246
-       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
-       filemap_writeback mm/filemap.c:391 [inline]
-       filemap_fdatawrite_range mm/filemap.c:416 [inline]
-       filemap_write_and_wait_range+0x335/0x3f0 mm/filemap.c:688
-       ext4_zero_range+0x83a/0xf50 fs/ext4/extents.c:4946
-       ext4_fallocate+0x36b/0x400 fs/ext4/extents.c:5101
-       vfs_fallocate+0x714/0x890 fs/open.c:342
-       ksys_fallocate fs/open.c:366 [inline]
-       __do_sys_fallocate fs/open.c:371 [inline]
-       __se_sys_fallocate fs/open.c:369 [inline]
-       __x64_sys_fallocate+0xbf/0x110 fs/open.c:369
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #2 (mapping.invalidate_lock#2){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       filemap_invalidate_lock_shared include/linux/fs.h:1096 [inline]
-       filemap_fault+0x6ab/0x12f0 mm/filemap.c:3632
-       __do_fault+0x139/0x410 mm/memory.c:5733
-       do_shared_fault mm/memory.c:6283 [inline]
-       do_fault mm/memory.c:6357 [inline]
-       do_pte_missing+0x612/0x3540 mm/memory.c:4812
-       handle_pte_fault mm/memory.c:6772 [inline]
-       __handle_mm_fault mm/memory.c:6924 [inline]
-       handle_mm_fault+0x186e/0x3120 mm/memory.c:7091
-       do_user_addr_fault+0xb35/0x1480 arch/x86/mm/fault.c:1343
-       handle_page_fault arch/x86/mm/fault.c:1483 [inline]
-       exc_page_fault+0x6a/0xc0 arch/x86/mm/fault.c:1536
-       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
-
--> #1 (vm_lock){++++}-{0:0}:
-       __vma_start_exclude_readers+0x283/0x9b0 mm/mmap_lock.c:124
-       __vma_start_write+0xdc/0x290 mm/mmap_lock.c:147
-       vma_start_write include/linux/mmap_lock.h:326 [inline]
-       mprotect_fixup+0x57e/0xe20 mm/mprotect.c:804
-       setup_arg_pages+0x5a3/0xb30 fs/exec.c:675
-       load_elf_binary+0xd2f/0x2980 fs/binfmt_elf.c:1041
-       search_binary_handler fs/exec.c:1792 [inline]
-       exec_binprm fs/exec.c:1824 [inline]
-       bprm_execve+0x8d2/0x1500 fs/exec.c:1879
-       kernel_execve+0x8af/0x9a0 fs/exec.c:2021
-       try_to_run_init_process+0x13/0x60 init/main.c:1551
-       kernel_init+0xb2/0x1d0 init/main.c:1684
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #0 (&mm->mmap_lock){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       down_write+0x91/0x200 kernel/locking/rwsem.c:1641
-       mmap_write_lock include/linux/mmap_lock.h:572 [inline]
-       mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
-       cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
-       cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
-       cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
-       copy_process+0x3fc0/0x4380 kernel/fork.c:2620
-       kernel_clone+0x2d7/0x940 kernel/fork.c:2837
-       __do_sys_clone3 kernel/fork.c:3140 [inline]
-       __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  &mm->mmap_lock --> cpu_hotplug_lock --> cpuset_mutex
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(cpuset_mutex);
-                               lock(cpu_hotplug_lock);
-                               lock(cpuset_mutex);
-  lock(&mm->mmap_lock);
-
- *** DEADLOCK ***
-
-locks held by syz-executor178/6079: 3, on CPU#0:
- #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_lock include/linux/cgroup.h:490 [inline]
- #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_css_set_fork kernel/cgroup/cgroup.c:7159 [inline]
- #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_can_fork+0x7c/0xf90 kernel/cgroup/cgroup.c:7289
- #1: ffffffff9039ad90 (cgroup_threadgroup_rwsem){++++}-{0:0}, at: copy_process+0x27d5/0x4380 kernel/fork.c:2456
- #2: ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 6079 Comm: syz-executor178 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- down_write+0x91/0x200 kernel/locking/rwsem.c:1641
- mmap_write_lock include/linux/mmap_lock.h:572 [inline]
- mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
- cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
- cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
- cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
- copy_process+0x3fc0/0x4380 kernel/fork.c:2620
- kernel_clone+0x2d7/0x940 kernel/fork.c:2837
- __do_sys_clone3 kernel/fork.c:3140 [inline]
- __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f80a4d5fa29
-Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffd7a6acdc8 EFLAGS: 00000246 ORIG_RAX: 00000000000001b3
-RAX: ffffffffffffffda RBX: 00007ffd7a6ace38 RCX: 00007f80a4d5fa29
-RDX: 0000000000000000 RSI: 0000000000000058 RDI: 00007ffd7a6ace30
-RBP: 0000000000000000 R08: 0000000000000000 R09: 00007ffd7a6ace30
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007f80a4db8173
-R13: 0000000200000100 R14: 00007f80a4de9ad0 R15: 0000000000000003
- </TASK>
-
-
+Fixes: a4ebf1b6ca1e ("memcg: prohibit unconditional exceeding the limit of dying tasks")
+Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2086198
+Signed-off-by: Alassane Ndoye <aloutndoye.an@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+Notes:
+    This is my first kernel patch, so please point out anything I got wrong
+    in the process as well as in the code.
+    
+    I am sending it as an RFC because of these questions:
+    
+     - Is pagefault_out_of_memory() the right place to throttle? It needs no
+       new state and also covers cgroup v1. I first tried a flag in
+       task_struct that was set only when the OOM scan found no victim. It
+       touched six files, and that version slept outside psi_memstall, which
+       hid the stuck task from memory.pressure.
+    
+     - Is HZ / 10 acceptable? Medians of 5 runs, CPU of all tasks:
+    
+         sleep       1 task    8 tasks
+         none        100.0%     102.1%
+         1 jiffy       4.5%      40.0%   (HZ=250)
+         10 ms         2.5%      23.2%
+         100 ms        0.5%       2.6%
+    
+     - The "Huh VM_FAULT_OOM leaked out" warning also fires in this case. I
+       left it alone. Should it stay for a memcg with no eligible victim?
+    
+     - Should this go to stable? The commit in the Fixes tag was backported,
+       for example to 5.10.80 and 5.15.3.
+    
+    I checked the Fixes tag by running the reproducer with a fixed limit of
+    10M on v5.15 plus the first two patches of that series, with and without
+    a4ebf1b6ca1e. Without it, the task finished in 3 of 3 runs and peaked at
+    28-29M. With it, the task was still stuck after 5 seconds in 3 of 3 runs.
+    
+    To reproduce in a throwaway VM with cgroup v2, as root:
+    
+      cd /sys/fs/cgroup
+      echo +memory > cgroup.subtree_control
+      mkdir test && echo 10M > test/memory.max
+      sh -c 'echo -1000 > /proc/self/oom_score_adj
+             echo 0 > /sys/fs/cgroup/test/cgroup.procs
+             exec python3 -c "b = b\"x\" * (40 << 20)"' &
+      top    # python3 spins until test/memory.max is raised
+    
+    Testing, all in QEMU guests with small custom configs:
+    
+     - arm64: test_memcontrol passes 19/19 with and without the patch.
+     - arm64 with lockdep, DEBUG_ATOMIC_SLEEP, PROVE_RCU and similar: no
+       warnings. test_memcg_swap_max_peak always fails and test_memcg_low
+       sometimes fails with that config, with and without the patch.
+     - x86-64 under emulation: the reproducer drops from 99% to 3% CPU.
+     - SIGKILL and an unhandled SIGTERM still end the task in about 2 ms or
+       less.
+    
+    Not tested: real hardware, distribution configs and cgroup v1 at run time.
+    The patch also applies to today's mm-unstable, mm-new and linux-next.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+ mm/oom_kill.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+index e025efb35..80630fbe6 100644
+--- a/mm/oom_kill.c
++++ b/mm/oom_kill.c
+@@ -45,6 +45,7 @@
+ #include <linux/mmu_notifier.h>
+ #include <linux/cred.h>
+ #include <linux/nmi.h>
++#include <linux/psi.h>
+ 
+ #include <asm/tlb.h>
+ #include "internal.h"
+@@ -1218,6 +1219,7 @@ void pagefault_out_of_memory(void)
+ {
+ 	static DEFINE_RATELIMIT_STATE(pfoom_rs, DEFAULT_RATELIMIT_INTERVAL,
+ 				      DEFAULT_RATELIMIT_BURST);
++	unsigned long pflags;
+ 
+ 	if (mem_cgroup_oom_synchronize(true))
+ 		return;
+@@ -1227,6 +1229,16 @@ void pagefault_out_of_memory(void)
+ 
+ 	if (__ratelimit(&pfoom_rs))
+ 		pr_warn("Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF\n");
++
++	/*
++	 * Returning retries the fault. If the OOM killer found no eligible
++	 * victim in a memcg at its limit, nothing has freed any memory and
++	 * the retry fails the same way. No locks are held here, so give other
++	 * tasks some time to free memory or to raise the limit.
++	 */
++	psi_memstall_enter(&pflags);
++	schedule_timeout_killable(HZ / 10);
++	psi_memstall_leave(&pflags);
+ }
+ 
+ #ifdef CONFIG_MMU
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.54.0 (Apple Git-157)
 
-If you want to undo deduplication, reply with:
-#syz undup
