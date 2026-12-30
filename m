@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659908;
-	b=i/kZWRVUOcSmVzaNi3pozVyp3t2e9PMTyH/zlcL56GNduUo/Invma+R10H0Oc5bWcFM9
-	 omMhCR78TwVIyc0x1aphQf7KNcew6YKBhZpr5RMvpvHVcrHFRY0lfUwLdttbATojl8yeZ
-	 c6EqPjY3NDz572K9PCtT723WhcxGjLnk/2vVoksY91Sn9XSE4VGezvggblY+30VUx62NL
-	 iJEAonJuM20ZVpcN4kVcREdP2835zA1u6jexlk7pqMSwisQBjGmIWVuYWLzZr5aUTd6J4
-	 52DXr38/+r29Wc3RtOrB05DEBIjCIXP1Jb3MRlyluV7J0hfxx+8amMnL2rz6VuSKCbA==
+	t=1798659917;
+	b=vd0vmFZR2pmrUXUKUAQOg2tCYMo8UkgliFwbP6asG/PKrArFfa7Z7LTMcZ5lG6x5+tU5
+	 zMSbb/CIspmqkM360neXc4+iz+zUJbuFKRRuswy/1EKHHLtnkFnyA1jR5cL/fInp7QdnZ
+	 4wj8o1p/EfyIuS+KEE40uWTXx93/zHFmfB0U82y9FOPe+UwSvEi98MKj5Pft32NccnVnB
+	 b+sfLIfg8db4e/d0xWGux7vfgaryLRHB3QRqzcDY9FftItjfnmyI8x3VGgtHfwsn7YF/1
+	 j6lkADUl1YuGfhG1XHr7EzWdAqUKtjFxSj7FA6PMkjb1tU9LulyHFhURncgo4XQqfaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659917;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=CjE1ZUSiYyy2SpT0C0C2E/D8FjjpT1H+CxXk3ncFyYo=;
-	b=ulOeBqOKoyGSv1Asnp62ONIhYGGmeItxXMVRF0ZY/LfuBNEpOX8cMM0i+dW7xuzl6g/e
-	 8hgNBVZ5XcLZoveXC4N0aDI5DUJ1b+6u+pCPjj49r0J+Uf8mcUnsm2zlYQTZJJdcP2Eob
-	 rU/PYm9vBw/1yLb9yHneE9NhStQ4+D7v7K0pKdpjCevPv0IN0S1wV27PjIUHlyvPkVB07
-	 RyXbeuWwCFHZbp14YjVqdAYWUmz/k22jPH4Fb8rM7LZifnCgnBAZqpRQhl1W6oHV7XXJ2
-	 QmwEInQ735AVCesL+E5fzS/CtV0GycqOMdYdrVe8s26FQfH5lLOEkfXiHt85iec+F6g==
+	bh=S+8/OLj6i9723/81ZCJbicofHoVz19Rsz3XjPFcMTKg=;
+	b=KWCp2scjwdTSkhyjWZd6/bc10Q3BfDwzuSg9w4p894WxeUFMpkwKrYigKns2Ncz6ruGv
+	 D/9FP9+jUjWWYGd3jmXFl/ms6fGnnrlIfDFZ/77siRm3EiWH7sksaxm8+Pc43ludcbPl+
+	 OSIqRNWnvjo7EgJTODpYVi/tXNYqwVF61n7LPsVvf1QFpbBL9uIm65i+oKH2vO2LJtCQC
+	 aeYonz10PYsi3/qIFNf/TFSyGQN5uAg49zdrhje5xxJ4N4M6cMSRhdXN2J0wqXjiBVk3z
+	 xWiUcn7tYC7LdaLk6QmVQNV8H/mnQ7EGqmtJEhavdPM9gq3BdqCfjqmeIPA11EGGNOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hz0lnC8T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hENegfHs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6BC606A683;
-	Wed, 30 Dec 2026 19:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB8E606A683;
+	Wed, 30 Dec 2026 19:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hz0lnC8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F40711F000DA;
-	Wed, 30 Dec 2026 19:45:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hENegfHs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394121F000DA;
+	Wed, 30 Dec 2026 19:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659908;
-	bh=CjE1ZUSiYyy2SpT0C0C2E/D8FjjpT1H+CxXk3ncFyYo=;
+	s=k20260515; t=1798659917;
+	bh=S+8/OLj6i9723/81ZCJbicofHoVz19Rsz3XjPFcMTKg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Hz0lnC8TQKAMuTduFNH4sX7PvtiiTh3LQgnT4boxoKwTm7cnAe8ggvqNPRpN0HxRr
-	 JzP/uXQVut3SHiY4ScV99AJWJeEQgNmhyJ0LEXm8tYdFxpDM24YgllTjkOeof2jf0e
-	 znfgn/L+wl3ASV0c+Kk+/gXN6b0ww52diirsaI5SUtX5PcK5ok2pGexVt0lVP06+vO
-	 A/G4nX3cG2nOx+w5opSYi9GIVc9kfiCjPp2mby0PCf1yl8P6QDn9BOv3z1h516xINb
-	 C5k3Y+vA5w8DnQDaCz7Z52m5/wCYruk9n5yx7efBLgkjqXwIHwPS5UClYtOIeI9S5v
-	 l58SXoC3zuAbA==
+	b=hENegfHsBu+9GiE+LlmEAma9GrYZR4XNTn7m0Qi8ooTf8GU0388T3ucxC1reb0wus
+	 HGTWKi57NDArKXrkCmnAr3ieQvORhc3VhAdh1kFm6RqNb0ybn+GHIaWb7WPisSNMrP
+	 uUcwuPplWPf0eDgiP1CiC3fpOUZ0SCtJrxx8P2s+lU6wmqRXzv+617VzMFtMzxMnJ+
+	 gldVfcVV/4MZ90+ibFWLVndakqZp6/lbPETpIdZTc/P+QzuVYak2Vi/IOOBpDwqdgU
+	 54zwPSXZAxJqvgZRmBqOIKSMtGCtLlMTeiLyJ5pKwzNV3uVofHrdM4Jafw66dsRJdF
+	 JeDVk6xEaSvTQ==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:26 +0200
-Subject: [PATCH 12/39] mm/filemap: don't export add_to_page_cache_lru() to
+Date: Wed, 30 Dec 2026 21:43:27 +0200
+Subject: [PATCH 13/39] mm/filemap: don't export kiocb_invalidate_pages() to
  modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-12-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-13-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,31 +83,32 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-SquashFS was the last modular user of add_to_page_cache_lru(). It switched
-to filemap_add_folio() in commit c9e3fb050e9cb ("squashfs: use folios in
-squashfs_bio_read_cached()").
+Netfs was the last modular caller of kiocb_invalidate_pages(). It stopped
+calling the helper in commit 74e797d79cf13 ("mm: Provide a means of
+invalidation without using launder_folio").
 
-The remaining caller is NOMMU ramfs, which is always built in.
+The OCFS2 reference is a comment about the failure path in built-in iomap,
+not a call from the OCFS2 module.
 
-Remove EXPORT_SYMBOL(add_to_page_cache_lru).
+Remove EXPORT_SYMBOL_GPL(kiocb_invalidate_pages).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/folio-compat.c | 1 -
+ mm/filemap.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/folio-compat.c b/mm/folio-compat.c
-index 13d4d39e18961..90c4e5681f651 100644
---- a/mm/folio-compat.c
-+++ b/mm/folio-compat.c
-@@ -54,7 +54,6 @@ int add_to_page_cache_lru(struct page *page, struct address_space *mapping,
- {
- 	return filemap_add_folio(mapping, page_folio(page), index, gfp);
+diff --git a/mm/filemap.c b/mm/filemap.c
+index e23d36b6145ba..f1b083d825ce6 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -2998,7 +2998,6 @@ int kiocb_invalidate_pages(struct kiocb *iocb, size_t count)
+ 					iocb->ki_pos + count - 1,
+ 					iocb->ki_flags & IOCB_NOWAIT);
  }
--EXPORT_SYMBOL(add_to_page_cache_lru);
+-EXPORT_SYMBOL_GPL(kiocb_invalidate_pages);
  
- noinline
- struct page *pagecache_get_page(struct address_space *mapping, pgoff_t index,
+ /**
+  * generic_file_read_iter - generic filesystem read routine
 
 -- 
 2.53.0
