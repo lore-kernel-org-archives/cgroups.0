@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645852;
-	b=FFCI7BlzzIDTPG1jPEmfE+Oe0IGfg3mSu5pKzkwwasx1zO0vWKssvXG0bsJPMOGCqb6N
-	 NrI0NZ2bna1/zbJ/yUo3dZA6BcJXVLLfLK52cf7wBJPBzZKsRPYvRj1jYUCXW6ndWvGtR
-	 2Jakdn8ZaBrjEpMhKzgqJcZulW3rwhWmQo41z7Vv4eqHgd/R5EGMxKL18+ph1r6mtiz30
-	 +ktWmRab2712Z8AKxWLVl+ENgFLi8l8EJ4EeVJNodkiFv33AdxfFvMU9Y5LWZbEm04eoo
-	 AnOZEr1PUeQuMBxxN6BEK35gXQcthbjtTJL2JRycz5T9NhNCpu/QM6dFpPI8/PMylUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645852;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=R4Gdf3/drkUpOW0ErtGpBUMxi8XruYk84iKXpIuZeJg=;
-	b=G7RNuF9mkpsP8SvYDBqpEhDfisDg3drOrPAT68rB6YHPyGXsWoYRu/9ZANHhRYw5VhZz
-	 MuG87o/+LVz1X7N5M32z6G5J+nT2isndnVOXgl5UkV+BiwEdagbyjSx2mOWqGOKRZHZJt
-	 7TkjEJAyI574I2xRmY9N2qq4iR9iDQNQMNVzZRgO+kUjJow/HkEmMIJ+RAf0rdhuLxDuW
-	 J6It10hMeZDP/6vVvj4stJXpuvPrrETonhFbungXX4V8VUt0jBOVGzbAzWPEOtu8LeOSG
-	 y6rFLlGPwLnNOWGrgl7V9vxtkBHTwNoZeGxgHkvugwVvULrSIgAcTLHzSwL9jh2kQOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf3E7C2T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798646664;
+	b=Xj0doPMUYJg/SA/pBLcy1M5l6An4cNxQb0dCRcBK36XLTN5dWKH0S/rxzi8lEDcZcQHX
+	 KO70l6PpXzBfDEgWQIOin1AGaM1jD+PfTQlmnR83kmQEXy3S8ahFsLNM3zqHlOcva95yn
+	 S09cuycFBmGtDTivlUjVfPntr3QLNQvxN2ZSBDrpaUBsJ5FRo7zQ2Cl2AymNbIYnLbWPu
+	 SASbc5e65IAXHcALwz02uipd/8KHUO0GeLIkjoeaSqCaOxvEa9Z4CS5GhEqOmLE/kGqMA
+	 lnkYB5JKpeZFaVMoSsuRFM3LsgJcoyrW7vUGcHrPJuMuy/mb5WmrElbImAtURtVdQjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
+	b=vuAZMgOK0DpKgNgtayr6gCU7kIKNLdtFLhy24QwUBIeuaTh2dXPp+QNJLS0rVM5GawDV
+	 5z2uIpp4GrLvEGO/lIfR3MdS+JQvH6fAYIBYWP9HDgx8V7TJzSJ/un9uGOtLtOJJmvQA8
+	 EfjMnaO7kgui2kaLwZof7uzqkqbZPFDmIUxaQmYj6vOVZY+uiEqc7wiB0LFAXyLN6WnUb
+	 5y315oHUJZlDC4nfc+f3vXxy874ul17SwEpXMMH0Q5KaiwhgiOjZgQgp4EBYtXjXg/je3
+	 5TqJF8QnIg7Oof34/Owlem5Y8skayROQ32gb7YQEpFXsmYQYbiaJv39GNIYD8vaNCkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfMivmbl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06821606A683
-	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 15:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EE0606A31F
+	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 16:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf3E7C2T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B35B11F000D9
-	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 15:50:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645851;
-	bh=R4Gdf3/drkUpOW0ErtGpBUMxi8XruYk84iKXpIuZeJg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hf3E7C2Tz/egOG0n/gEfrzIk6yEp+ff1CDc6XTDbRw+nVP1Mwkm6zi8ETRe4kNBtQ
-	 t1F995PCC96qYj14owC2K5bm1klGIfhs1f1MHR5ZXHxFJ75kPX7/29zQtwvZlnlFdQ
-	 wYM4GJLu4Sk9FEorbEh2tw1QyN6Gz0HNT34lHI+7lC1XzG7tm6CUbeY/TN5/56Y8vn
-	 xO8y+6W7HC3H2dKTCA7C5fq1lfm1ooeG0iYtrFRFrFgU3wP6BToqsy+atJd1KQPsWp
-	 +gC6u4TQjjD/XEv2nP+mSdnSd51gvvdXR5FEf+JqGYHqUU+RTCvsXARpZTpPdOAQpi
-	 XbufCZ8lW7ciQ==
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso11858574a12.1
-        for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 07:50:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFWITFaH9IXrspivUPyCIOZaEY1KMZN3Ek/QwAWoSY6DWKYai2V9HHsFs5AZO9+gJMa7t4ygPc3@vger.kernel.org
-X-Gm-Message-State: AB4q+uFW5o0l6dkGqXEGxP0Za/if6MBKEt2XyCKh3S4QoFvldHZfxUw3
-	1yN8Z9/ts4mFWL3OtXy1joI48Owm0KGitQ17s2DlDd5Fk30xuvdu30DhbdgowUrhTap9NUjtLix
-	BrqVc60nAv6h2Szie0pXu2Cq4Xhx3qNM=
-X-Received: by 2002:a17:907:a287:b0:c51:3b7a:f0b6 with SMTP id
- a640c23a62f3a-c59ea5d5928mr1698387366b.3.1798645850514; Wed, 30 Dec 2026
- 07:50:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfMivmbl
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-513bdb69fa2so4977951fac.3
+        for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 08:04:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798646662; cv=none;
+        d=google.com; s=arc-20260327;
+        b=j3wDOYFmLPf9YbjmhlreHvVC97ZOk4IabI0WbfiOFgyq1HOh0ykHHGCArPYWXiewS+
+         nrS3YX/uPRqB5U6nOkmVFy9OFeCZ8EOoy8dhopi6/PDHcjlrGBvxiLqLpcemiholjhhO
+         N0G8zfNxjxBVTyxEf9Xj6Pcl274c5ZcFFA/xv5YzoH54VaOM3nr9H+JuDjtk0c5JsLAj
+         lykrNBBlu2yvdRuUMzorR5Raqt0H8zzW/nhIzS8BttQd4hlXQFUTr98w+ws/4E3whz8b
+         rI1a5e/fZ1BNz8TSsoKmNSM9snuiM6TFE9r1S5eYJTZ1hZlJxN9cb1l+1/jG5GW9Ih1X
+         0VQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
+        fh=1cXwNtgOUgdUBv/D0hOwyi66okVgR1hG9xWAapsRvDg=;
+        b=TLZV4AMOCdNeejtAO79byQR7nBebOIFSrR1+bu+vwRNU0szRfzZ8nxWD1QhUBjMRYx
+         2fZjZbx9NqXF/ckzMZ+YI0qcCjo6Arbu6Z8qWl1xCGEOCmBLyco5nWKtHOHhbB4LZcP1
+         l8P/aeMyKYGuZWjODxDJJd0krhjUJ/A76sYnn6bXLwYDfZALSDLezM05o02CgTXbrj+8
+         9FuCfOMHY/03DZAjjvIkdACk+VxDLGwluozcX0GYk7LpAe25+yrswUxOWyIFS27CSZkU
+         9XrTbQJT3n+U9SQ/cSJXvnB56WPC9Lj+YdqD8P9ULASprHINLNwEGzGoL31fCDxLYJwJ
+         OgEQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798646662; x=1799251462; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
+        b=FfMivmbluWYncIyHXoZxhvOxftClVfQ4m9RZujzYWYQKzCotii0cALLongMlXZcZal
+         robEReFlnFK1izpajeIcp+fPaecZP9kw+wu+AY+bj4K7NRzmz28rQ2R5hH3toEPu8jRY
+         ir4MXPnNZbpdKzwg04zqg+3v0Biq82EZUR1KdqQNGWrDtgNacL1S2t3JkClo2wOSJBUm
+         3mowfwlLogmB+w4kt1UjTmTYTS/K97y+e5p9+LkzenToqjzeAB+w7kTyW9SIw4VvlBG7
+         z7+qevXBnvl2+ow3b7pSjtqfMopLm1xO1mbWidfY9PSUHGyF7JCdF2oockjzoUVBgz26
+         SIdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798646662; x=1799251462;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
+        b=ERgNDVPiLduEO9TuiBWpS9QAYlEYCBWGcZA5ZXq0GhU2dBztrX2WpuisDEnIIrfiL8
+         AyOj5smaJP4Md5NXt5i3ZYBwFZ6FUQ7h4rr2crXvQZyh6RJg0+ut19UYL6JcpwTwoqxH
+         hz3DOzJI+evZhOJ3WG5DIKHx4UfV6x4F33An6Ou1xzf+qb0+Z8DXjsApVQEbHnSVZPan
+         6ZpqEaGsIUSWLF9uiftNtg2VaKTZn1WilmXuXL5q0vfYOLijSVnq1ZtbjdXxbnfxJpvr
+         b7h2+Qz3LF3x5bk7fTA9DN16qcU6LoYbsKYI45gZqX8YrVfjk5oRuqHMlqmoa0ZZhJpz
+         afjw==
+X-Forwarded-Encrypted: i=1; AL+hErEkJuLiKCOzEow356iVjmdvp9qrrwbIjepTB9RsSVNesbxEkjvqWu68K7bBjfd2Pp9ntP89Z92B@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3Tri66/dgUjgALKFoZX1x86nZ1NRk7l0ao96gl0+gI7tlvLNf
+	iHMXWMApY62oF993Um7Kgt8ePL3OFrSQe4j58ysXMqeCQ/MyC9eSgDB/1GLHgptrasgCWilIks0
+	EtBemsHhf3OprPOo1L4msDo+IB4tFhSQ=
+X-Gm-Gg: AZFdTZfacidZzzR9p7xCXLudzOpt23sZBiCeL3SU1oc/+hxk9j+/LPTfCQXTN/Xqpx4
+	LM5YrQFIFA76Xw8m5UELwzcdLMO4DP1TqbOWFLeAAvXWr6i1RCWZ3yZ2yR5poODAek0Tjjb26fD
+	E11yzqouXgeHJj9Hd2H92a+CWe9T3G2k9/K/MGPxFpxsqNcvMYnGp83QHLHn22W1fjMU0jk9hvs
+	+H97m+oWSx9pMQolFA/n1FqEn6kPHXMDhwoTUN+yIl/3NO08FFrDey1ept4iCxpvBAVnZ2wAGv2
+	XOsB5TPTTsvKTADnMcax7IUxFmmnYhTEFS821TkkwFPaJXlQCavt9bky8cWmEAXHRbBA1cxjqTj
+	H4jBgb915mNvIcrrCE9ReUIDqhCHvS5/NJbDcq5wb3E2FunDFwpCL7iBx0Ookzk62g35aByV9d+
+	O5kbY+T09MxOwc
+X-Received: by 2002:a05:6808:c236:b0:581:4c78:2927 with SMTP id
+ 5614622812f47-5899cabccb5mr21861368b6e.36.1798646662659; Wed, 30 Dec 2026
+ 08:04:22 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -59,106 +104,34 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230-zswap-max-recheck-v2-1-de8b4ce86f06@samsung.com> <CAEmasaVHoVMJHtO2dp2Q4HJ3b+YbB+AF_+5x535z5WgvAuhVJg@mail.gmail.com>
-In-Reply-To: <CAEmasaVHoVMJHtO2dp2Q4HJ3b+YbB+AF_+5x535z5WgvAuhVJg@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 30 Dec 2026 07:50:38 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPqxHz7mrt-WaPZBWc+wwk2ip+aG1oGh_j=5HnjZuot3g@mail.gmail.com>
-X-Gm-Features: Aa3M54rzaUq25FtgzuhmqFnB0VBMaUp1zPzY0nSXd8JZgMsmK-rbt56rgpg9980
-Message-ID: <CAO9r8zPqxHz7mrt-WaPZBWc+wwk2ip+aG1oGh_j=5HnjZuot3g@mail.gmail.com>
-Subject: Re: [PATCH v2] mm: zswap: don't add more entries than were written
- back at the limit
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: daejun7.park@samsung.com, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
-	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
-	Hao Jia <jiahao.kernel@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, Cai Xinchen <caixinchen1@huawei.com>, 
-	pdaejun@gmail.com
+References: <20261230135934.77825-1-moha.bekh.pro@gmail.com> <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
+In-Reply-To: <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
+From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Date: Wed, 30 Dec 2026 17:04:10 +0100
+X-Gm-Features: Aa3M54oj_gG1LHDw5ylbeUIaHcS_efI9NWe3rAuwIYWMD8KcSz_LU3lKFmCwTxg
+Message-ID: <CA+TGQ+obgV8ez2MXT6J_mHMc=vyfz8zb_xGP+TN2d-k8mE1ZkQ@mail.gmail.com>
+Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
+To: bot+bpf-ci@kernel.org
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, 
+	roman.gushchin@linux.dev, mhocko@kernel.org, shakeel.butt@linux.dev, 
+	akpm@linux-foundation.org, muchun.song@linux.dev, vbabka@kernel.org, 
+	harry@kernel.org, hao.li@linux.dev, ast@kernel.org, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, andrii@kernel.org, daniel@iogearbox.net, 
+	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev, 
+	mason@kernel.org, ihor.solodrai@linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
->   I'm wondering if synchronous writeback in the store path is the
-> right thing to do:
->
->   - it adds latency in the reclaim path
->   - it cannot guarantee the number of entries being written back which
-> leads to a lot of rejected stores (LRU inversion)
->   - it only makes room for the current store, so usage stays at the
-> limit and every following store pays again
->
->   In addition, global limit handling is not synchronous: it starts a
-> worker when the pool is full which writes back until the pool
->   reaches 90% usage.
->
->   I tried a solution that triggers an asynchronous worker in
-> zswap_store() either at global limit thresholds (global-like) or at
-> 90%
->   usage down to 75% (early start), here are the results on some
-> synthetic workload:
->
->   0% THP                     v2     global-like   early start
->     stores at limit         226k         695k           562
->     rejected stores         100k         695k           562
->     time at limit          26.3s           0s            0s
->     alloc mean            10.0ms        5.6ms         5.9ms
->     reads/s                 2956         3550          3474
->     pages bypassing zswap   2.7%          16%            0%
->     zswap peak              128M         128M          119M
->
->   30% THP                    v2     global-like   early start
->     stores at limit         171k         482k             0
->     rejected stores        82.4k         482k             0
->     time at limit          20.6s           0s            0s
->     alloc mean             7.9ms        4.2ms         4.4ms
->     reads/s                 2935         3233          3202
->     pages bypassing zswap   4.0%          17%            0%
->     zswap peak              129M         129M          117M
->
->   100% THP                   v2     global-like   early start
->     stores at limit        30.4k        19.5k           105
->     rejected stores        27.2k        19.5k           105
->     time at limit           1.1s           0s            0s
->     alloc mean             1.5ms        1.6ms         2.1ms
->     reads/s                 4124         4007          4056
->     pages bypassing zswap    79%          53%            1%
->     zswap peak              129M         129M          128M
->
->   Both worker versions have better allocation latency (except with
-> 100% THP) and better or similar throughput, but only the early start
-> has almost no LRU inversion.
->
->   What do you think?
+On Wed, Dec 30, 2026 at 16:17, bot+bpf-ci@kernel.org wrote:
+> Does that match the tree this patch applies to?
 
-I thought about unifying writeback due to the limit a few times, but I
-wasn't quite sure this is what we want to do, mainly for two reasons:
+No, both traces are from v7.3.7. Since ce857f202923, refill_stock()
+calls css_put() itself; same deadlock. On a79543c10b20:
 
-1. The global limit requires a single global work for writeback, how
-do you handle that for the memcg limit? Do you spawn a worker for
-every store that hits the limit? or for every memcg? It seems like we
-can end up queuing a lot of async work and I am not sure what the
-ramifications are. Maybe it's fine, maybe we'll need a dedicated
-workqueue, I didn't look into it.
+  queue_work_on+0x61/0xc0
+  css_put+0x11d/0x130
+  __refill_obj_stock+0xec/0x3e0
+  __memcg_slab_post_alloc_hook+0x4a8/0x6f0
+  __kmalloc_nolock_noprof+0x5bc/0x660
 
-One idea I had is to keep the single global work, and have it handle
-both global and memcg limits. It will need to either iterate all
-memcgs to find the ones that need writeback, or we'd add a list of
-memcgs that hit their limits?
-
-2. Synchronous writeback is the right thing to do for the store that
-hits the limit, right? If we fully rely on background writeback, then
-any store hitting the limit gets rejected, which also causes an LRU
-inversion.
-
-Aside from that, I don't mind the early start part, I actually also
-thought about using the same acceptance threshold mechanism for the
-memcg limit. But the overlap with what the shrinker does is getting
-larger, isn't the shrinker more-or-less doing proactive (or "early
-start" writeback)?  Maybe we should improve the shrinker and turn it
-on by default instead of relying on handling the limit in the store
-path?
-
-(I haven't played around with the shrinker myself, but some numbers I
-have seen on the list make me wonder if it always does the right
-thing)
+I will fix the changelog if a v4 is needed.
