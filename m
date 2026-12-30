@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659974;
-	b=vC6QrjXBoJUfGMkWcptrkAVX3V5YFflf8gSuhc7DDEDC+/OauviT1erjEDeI/ypYfTSZ
-	 BeXaDzodvSbh3cjIQDLcWfEZiF87AkLKzmM04+LccVjnB9JBJNbq17gS1lRsft+dwWHu5
-	 cljK01DA2ix8T3vxC59rs/5+vqG4E/1btXyUqiwcU4awZiiGJCPjqLQCk0hXUNV3pwkqt
-	 m8RXgZMS/B3XhZ/CuA8HCsjtkQiiuh36P/RTXcatei0BwI0lPXKYs852tlP56WQUgacWY
-	 9KRF7ez4ACzOPWunky2zvRouE3W0rE60RIRtcKiajQgCQgrc9TcB/R8qmQ6n9lVSZlg==
+	t=1798659966;
+	b=Zo8MAsoraGdNlhMnGmsX9wCRgeekNXcesUAcKxGqhBH3RF2EFR8By6lAmONRbS+nzrFw
+	 xtPdZBoo/kHQZlvgpoeLZGfjGk7XIglm24H5J0x4g0NtqVvLUEnXmquaDBW2BxNDuRaJz
+	 s+Bn4Lm/6HRzGrBMSIwLmbflQmqM0CfZ5vTzD/uwRgjYF1MAkmoxCxRHvadPqMg7IJVL1
+	 sEooEBc5XbdgaropVe+enjjdzizrXlRuHqppp91n1JAw4tTp+C32CIj6WwgNDOpatrKjT
+	 wrXmIvGF1wRw1DBqvZGKj3VQvmVRUlJMGdF3XZouLjOJUxR+VzdjMHL3Ys9mknNb0yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659966;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=jjBjFZXgClyWbb6x5X0hbv0Ow3P+vSuRRpUoBxPnZyU=;
-	b=iU5a+6+WP30Xre3Dne5VAKVRD1n35LBtHIPWwTedTBHnYCcvC25JBwk4KEQR9qNhGWoB
-	 Kng3cOD7uhi6JICwzWKLuWLggU2xMSWtNwhfF1E+/0fmFXlIeVUgnUFF5KNEixmyRCe0c
-	 YY1ExMe/5tpOjiS3WELE6JuXLHIU4gZ0F1Jc1Jecq9U8YnRecny0Vs8KTmsXkbTDE2O0e
-	 Z9UgbubIhPe8m9rh/lV8zq217+m3OhrPrw0OnF71OGHwdxcL2YCEDc0Ixqm4y1rxpBtdF
-	 mL2GEqUm9iReDerng/RwksIvkwxPRHJozOWLAdewkQxPBbq2P1vrA3XxLg2Bki9m9vg==
+	bh=wouxF8R3zEXpGFcOopq302xwk9PD0I3+rohwPpPVtfY=;
+	b=vh+EgKo+QOAq2/MOxfpStN8yixECPGS53aSOKj2i/WekSTh1SYJ3rw6OfO+ID9e9IgPH
+	 E8geT430hAYGS02DIBQFe7jknQiWbxywvxj4bo+o3KJSfbhpMkFV/F8ZNxds2vmk95SdX
+	 rA9xn7PJTmSJKChjeN/Ky/PXgwq5rFPimB+meZaT+AHrGbEwTD6X9fBdWqxUe3jPm8CTR
+	 s5d5z2sGLIyhe+lCuDTWYuOJ8mlwoqhaRoUUuFOTzNJjnf2aS3HTLVYwtlcsV1ykcKiu+
+	 oNNuZPZUs0GO/0bpDAM0egjR7Sth3hV94dB+cUrPzOLRv7STd1XxT6Ir4ecR864/BnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ce9JVMhO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P7loY7bl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D5B606A683;
-	Wed, 30 Dec 2026 19:46:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ce9JVMhO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49881F008B3;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC0F606A31F;
 	Wed, 30 Dec 2026 19:46:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P7loY7bl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BA1A1F000DA;
+	Wed, 30 Dec 2026 19:45:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659974;
-	bh=jjBjFZXgClyWbb6x5X0hbv0Ow3P+vSuRRpUoBxPnZyU=;
+	s=k20260515; t=1798659966;
+	bh=wouxF8R3zEXpGFcOopq302xwk9PD0I3+rohwPpPVtfY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ce9JVMhOLr22aklvPnObdVn3A8Eb9Wgh0Z1CSwa90wXzd0I6pbv+TYpSKlyzRZnGu
-	 8zjOwOF+sSv9jANiD1wY3hZt6yGPPS04jYwTOJ37l+0OPQz7zvNeUzOX7t3xD6fZYI
-	 41XNE5tZV1BuhYXechefKk+pJPYxRRXhSMmmuIAfD78Q8PqgxtqbanvXf9HtBZO8Kl
-	 jqvusI6KdYmW0lAjbnaxET0AAYbGHfWVsUzj131v3K8MIQzjLXNpO8tKE8kL+SEdZk
-	 79m5KX9wy06qose2xYN+xWmx7hCWrA0/pZFtxXfrjeH408ithcyYUDNzxB/7np5xCs
-	 ryA5YmKlnHEQg==
+	b=P7loY7bllQvflFhUWJs/Gc7L2rhmzRWsG7QxUO2tVzxMinbcauEu96grl5Jvkho8P
+	 Qi/UOitHdfvQKD4X/dzMrP7g2Buyqclthby6bw8uZRHFQDVSZspOJhdX4Vn6oGfzjQ
+	 doaqMkntsMAjoOI9JA+jmLVc2P5h+i8S9cxNDzZKav1506ryRaEIu/8mPFh8bp8Zog
+	 XOQzBtJNcCcQv9UC1EJz7ccd3xsPx+nkn/pNecLsttsAPhYfnqRNFb7rIIBbnN3k48
+	 C/DCPdF+h69FvaZHa4fILHHg+zj2OagN2AtVrFOvSLY+uHa1lVN/gIYA8tcWrmu8mb
+	 x4w5eaMPyzo6Q==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:34 +0200
-Subject: [PATCH 20/39] kmsan: remove unused kmsan_poison_memory()
+Date: Wed, 30 Dec 2026 21:43:33 +0200
+Subject: [PATCH 19/39] mm/debug: don't export dump_vmg() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-20-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-19-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,84 +82,27 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-kmsan_poison_memory() has had no in-tree callers since it was introduced
-in commit f80be4571b19b ("kmsan: add KMSAN runtime core").
+No in-tree module has ever used dump_vmg().
 
-KMSAN uses kmsan_internal_poison_memory() directly. Remove the unused
-wrapper, export, declaration and !KMSAN stub.
+Remove EXPORT_SYMBOL(dump_vmg).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- include/linux/kmsan-checks.h | 16 ----------------
- mm/kmsan/hooks.c             | 21 ++-------------------
- 2 files changed, 2 insertions(+), 35 deletions(-)
+ mm/debug.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/include/linux/kmsan-checks.h b/include/linux/kmsan-checks.h
-index e1082dc40abc2..557c3c848cc93 100644
---- a/include/linux/kmsan-checks.h
-+++ b/include/linux/kmsan-checks.h
-@@ -14,18 +14,6 @@
- 
- #ifdef CONFIG_KMSAN
- 
--/**
-- * kmsan_poison_memory() - Mark the memory range as uninitialized.
-- * @address: address to start with.
-- * @size:    size of buffer to poison.
-- * @flags:   GFP flags for allocations done by this function.
-- *
-- * Until other data is written to this range, KMSAN will treat it as
-- * uninitialized. Error reports for this memory will reference the call site of
-- * kmsan_poison_memory() as origin.
-- */
--void kmsan_poison_memory(const void *address, size_t size, gfp_t flags);
--
- /**
-  * kmsan_unpoison_memory() -  Mark the memory range as initialized.
-  * @address: address to start with.
-@@ -74,10 +62,6 @@ void kmsan_memmove(void *to, const void *from, size_t to_copy);
- 
- #else
- 
--static inline void kmsan_poison_memory(const void *address, size_t size,
--				       gfp_t flags)
--{
--}
- static inline void kmsan_unpoison_memory(const void *address, size_t size)
- {
+diff --git a/mm/debug.c b/mm/debug.c
+index e021af9c2487c..75d6bb2edeac6 100644
+--- a/mm/debug.c
++++ b/mm/debug.c
+@@ -302,7 +302,6 @@ void dump_vmg(const struct vma_merge_struct *vmg, const char *reason)
+ 	}
+ #endif
  }
-diff --git a/mm/kmsan/hooks.c b/mm/kmsan/hooks.c
-index a706666db0973..278f0f909df79 100644
---- a/mm/kmsan/hooks.c
-+++ b/mm/kmsan/hooks.c
-@@ -380,25 +380,8 @@ void kmsan_handle_dma_sg(struct scatterlist *sg, int nents,
- /* Functions from kmsan-checks.h follow. */
+-EXPORT_SYMBOL(dump_vmg);
  
- /*
-- * To create an origin, kmsan_poison_memory() unwinds the stacks and stores it
-- * into the stack depot. This may cause deadlocks if done from within KMSAN
-- * runtime, therefore we bail out if kmsan_in_runtime().
-- */
--void kmsan_poison_memory(const void *address, size_t size, gfp_t flags)
--{
--	if (!kmsan_enabled || kmsan_in_runtime())
--		return;
--	kmsan_enter_runtime();
--	/* The users may want to poison/unpoison random memory. */
--	kmsan_internal_poison_memory((void *)address, size, flags,
--				     KMSAN_POISON_NOCHECK);
--	kmsan_leave_runtime();
--}
--EXPORT_SYMBOL(kmsan_poison_memory);
--
--/*
-- * Unlike kmsan_poison_memory(), this function can be used from within KMSAN
-- * runtime, because it does not trigger allocations or call instrumented code.
-+ * This function can be used from within KMSAN runtime, because it does not
-+ * trigger allocations or call instrumented code.
-  */
- void kmsan_unpoison_memory(const void *address, size_t size)
- {
+ static bool page_init_poisoning __read_mostly = true;
+ 
 
 -- 
 2.53.0
