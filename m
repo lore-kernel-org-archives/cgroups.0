@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660024;
-	b=Le1rN1szrJRBh0brEaf+CFplBt240LIdIfUy8uo6rlsFKd8/2t/7KV8964663/QhGpV2
-	 +XgE3XBjRBQZ9hU2du+sxerUj50sSM1m3f72KF/mqG9kWZJ4kb7gJd1uOCKAtAPzRw283
-	 cMm0YfxHJps4dXadeSc+kxkrfwpxGD8DCqS7REceuCWWChI01ha1f7B8iF7uwf9ghK8rl
-	 AXWCQBTluUYuQ4eYlIBphucJiA7dzbRJg0hjvR8SliL2z0wG2Ne4dmZHu9GwlJnu2D2Cz
-	 xNzciPmmNUTVBk49EQQSfG2Wz7UJ/3QHS79bK68A3Eigb/t6Un2eettFQqHFlgT/w3A==
+	t=1798660032;
+	b=NfI8lx+7EhPq6yZqjeorHKDQfQgaKl+75GswnnR4DNMGKoHaCwD1PdxS+So26llyRrNy
+	 PBed5RXWjL3FvcFgZ/tZ13rFYMNUlJDLUgfMoVeMCMGcDRRdoxfv5B2ydZQjrmrgu55SZ
+	 9d1k+n+Y7w0BR2Nzz2JmmxlpT8CmAvCSbl58Hc6ELL1KnHZ2NgxU8UaCIpj4XwgvVHdZt
+	 VSK2ETQqxYLfPqn5u1KoDldRrksKzx5LlZPhDxf4lCzAximXtBVdOr5/bXW4kKjkVn857
+	 qZl2mms25JnD/5Y8LelgFOtGsbB40LONmkIHW0/t3Ow/7J9DcvgNSUlrMTllvVZViLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660032;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=/tmxK2b0IlXCXIa8AoxMiQ68IHx1cAAmGnTtbmTbZHY=;
-	b=sQzpOx9qZfDyHhKE/5zrj8nyq2gW3wtlJbH3B3SLmZGeqGhCT/A+OUOuKvEQnbKHKorj
-	 0gw/dyBw4aeE/FUYM1glOBkOygxvq3NSqFcBP7LQPKBQQ20RPsskQfQEvgNy/dbKMzXtR
-	 uqFq2Eqa1E4+73t+BEXH3hutkOAAabsamf8MZN2cIlhlOs7PeBnIjUsek2vc8kcPZYj5e
-	 egOfMkXo6MIPCUr+3m9tYaAg2j7CiO1fXAqB2y8AOdeNbhcnEodIS6peaQKtseTNygdny
-	 D8FSwPg+8/dwdXK9P503JdTsv+QpZQTFUiyO09SF6WwMpgS0PHOEJAXir2NvO5Jql/g==
+	bh=pAgknGmPKmQT289EJIKpWKEF2e7CeOEOw3NUTinel1w=;
+	b=viMlI6LcRiBPT64LbRzzdBCBCB0OjSNFcD5fajBXISOnVk2aIVLRGETSn0EFF5OyfIw3
+	 MtziUVpxxDz1ZHP0bRHBNtlMR+iY0clLEoPV+B1oXe3SlhvUzsWQDTvpjn39yNKg5vdoi
+	 eqPRuk958WUhM739SufpdMEczVAQLhV1ixWpVI8644Pl0jX6XhxGkVLKOogl/uPLnw+d2
+	 W/BRwUzCuE6NoYcdggDGL382z5rlJnUKsTOh7XB/sOJSCeO6YPRWHOL3lqNc7ooqN/J51
+	 yW4kEtKwKYTr14BpugRbTgj5GgsTJnS/7Wxm4W7OrtXDzgh2p/ls7A+ZG0E6vfXregg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js9081UP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/zd6Vs5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A85E606A31F;
-	Wed, 30 Dec 2026 19:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60829606A31F;
+	Wed, 30 Dec 2026 19:47:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js9081UP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418E71F000DA;
-	Wed, 30 Dec 2026 19:46:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/zd6Vs5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE931F000DC;
+	Wed, 30 Dec 2026 19:47:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660024;
-	bh=/tmxK2b0IlXCXIa8AoxMiQ68IHx1cAAmGnTtbmTbZHY=;
+	s=k20260515; t=1798660032;
+	bh=pAgknGmPKmQT289EJIKpWKEF2e7CeOEOw3NUTinel1w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=js9081UPmCNSNEbf44osn2cWVUCXXQi17VuhQzDb5PNH41fpqhAU9FQI4A2Xt8V3g
-	 M20CIu/Q79/Z4egkcloowqHZpDX1gVm9rgu1odxjn7HIiUEJ8d15wfdlVFs9aJKN1S
-	 c1WBYvrwBvo3Ul1+FFw3t+ktHkKFlZuYpAGXdlt9ALt16mGjtB4Il0dvdNmciBroul
-	 /FCvzMUFQYa3tn7b028eBowxJMNkLoztV8SLx5UePVt0yp4/MP7MC/Nd4bZYxE2oIr
-	 MPPMFLW71QwzZP4P4AskgyEH/+KnbI75RH+rNfRxQ99sNt12itJ6QTNLFBGYs3D8ly
-	 QEHnG0lrqfKvQ==
+	b=c/zd6Vs51j3w0RuXLaay5sjOAIUVmDRoAialXxu/0RyAWgAUfsLrymZMEw9NgtmF4
+	 mTf5cCDDDHYa0cTCM1mjc2ro9Rwk88J52xX0L+jVVOBQ+FdKDVQP2kFmQHiLTvJLZe
+	 eecUyWTqk3jLO6yheyX09/TAetSwR+sVp2jd+dUkVxC5KzGg9FjiXdkgx7w+UPh82B
+	 FWnRBk/vGP8SVyL1GRYvbKi3/7TP/Fzh/x29TXvxvsQy4eILaJifDmIHCgpjm/9MxK
+	 wePZQpFcC0TRuHDQnKrdctbwm1FYwNjSsCEcn6lpMbfKSiyabZqMhW34Pydjfx31sz
+	 VxMPQhrqgrWTw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:40 +0200
-Subject: [PATCH 26/39] mm/memory_hotplug: don't export try_offline_node()
- to modules
+Date: Wed, 30 Dec 2026 21:43:41 +0200
+Subject: [PATCH 27/39] mm/mempolicy: don't export get_task_policy() to
+ modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-26-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-27-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,29 +83,35 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-The ACPI processor driver was the last modular user of try_offline_node().
-The call moved to the built-in ACPI core in commit ac212b6980d8d ("ACPI /
-processor: Use common hotplug infrastructure").
+get_task_policy() was exported for KVM in commit f634f10809ec3
+("mm/mempolicy: Export memory policy symbols").
 
-Remove EXPORT_SYMBOL(try_offline_node).
+The direct call was dropped during review of commit ed1ffa810bd60 ("KVM:
+guest_memfd: Enforce NUMA mempolicy using shared policy"). The merged
+guest_memfd code reaches the task policy through built-in MM allocation
+code, so there has never been an in-tree modular user.
+
+Link: https://lore.kernel.org/all/e9d43abc-bcdb-4f9f-9ad7-5644f714de19@amd.com/
+
+Remove EXPORT_SYMBOL_FOR_MODULES(get_task_policy, "kvm").
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/memory_hotplug.c | 1 -
+ mm/mempolicy.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index eee55e6ef52ef..08c527be66697 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -2256,7 +2256,6 @@ void try_offline_node(int nid)
- 	node_set_offline(nid);
- 	unregister_node(nid);
- }
--EXPORT_SYMBOL(try_offline_node);
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 4e08ab04909c3..367ea9bd82a86 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -409,7 +409,6 @@ struct mempolicy *get_task_policy(struct task_struct *p)
  
- static int memory_blocks_have_altmaps(u64 start, u64 size)
- {
+ 	return &default_policy;
+ }
+-EXPORT_SYMBOL_FOR_MODULES(get_task_policy, "kvm");
+ 
+ static const struct mempolicy_operations {
+ 	int (*create)(struct mempolicy *pol, const nodemask_t *nodes);
 
 -- 
 2.53.0
