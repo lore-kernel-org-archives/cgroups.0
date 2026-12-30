@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659892;
-	b=AIAa0zMEVXxDfE6dbXttOXtN9k7yFEbyJcMukHhBiX2qyGyecB3lkHQa6xX9tUwW22TO
-	 kQV5zUdrHrNbS8GmRZqp5f4+B6S/AqruiJCQDsFRHcz06pb7G4ArSTvFmKE2QAEDxs3pW
-	 dX6AxCItRcWvYHsYsB4jeYJ/H2yXumK0h8kx3kv3MHiQmIlm0upvhYwR3IU5xFU2Oh/WK
-	 PBYC1FYX1j41H4bDobCZwsmJFEYOww+fmZPv9NwHziDeeLAyPYavXTd+PUVi8IHJhugNk
-	 YOUDnw1N/4xW8nRuToq9p2BJvRUNbHhLAD9qmxrzoKbqNHMAFv9Z71QwPDx4dbfRpPg==
+	t=1798659900;
+	b=d2tjeBP8xPy/8n1woFgrxC+SAtqiX7t3OE2+uoiBDckw/oDTyY6C70TKQhrh94hl4u2G
+	 hi6xrWkUcxPfJus82MDmOoa5SOE4t3QlNoRKIkyjTmb/EJTeb4/QMVK1uKJ2BMJCZs61B
+	 052l4inIQUeNPWVYOgZ5XMhA8aWADsLuQpbkm4hQ1bhHqz7eWoSyUdwrN76DVRFwZMHDw
+	 Kx1kqHVMpL13aJDI8DzMlBguXtYICBH2E7TAGCmGXhdQjxoxbNE1Vy+UMlCongYvV9lzJ
+	 QXlCZdEODD5oIj9bYEZby1stQfz90clw8Ym1YaN2H+tAdTqDOylInOSBxNxsMexfRpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659900;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=8mgsn/wuH1UGaHhXNL2hZdtd9HyDk6XJ0wqf5uEpwig=;
-	b=Fl7VUxgqLOPMu3xW1Nv270uIgz4cTI6WhKyQ5y3HKUn0raDesasLQ6KOD2+7nXi1jDLr
-	 yziKv6Rw7gY6mFFUW84Pt7W6+WVG4MfT5Vg2a1Nf9VYtv/cmX2k9bFmiJbS1l60v1eMlB
-	 ZQUfS9xBIJu4o1q83r5bAaDQfAukScRjGctEYj10QX8gRNFKuU/FXQKJ9dLTMdb65M2Sq
-	 4dAiHbLvp0lyLMPWbtq8WnmZjFHfjlZ/Cf66hFN0V6+7to/d1UqRncdiW8tgC9jEDzDfy
-	 acXi50PZsAmNAdoXFU5kcSfGVe9Ib9kt3s0gnQqLoyZ+w/rWv6roOQJNm0uhAf47jRQ==
+	bh=4hRAewsLtlGjySPU9D+C5ABg966ugiPeIflv//tPARQ=;
+	b=3To3zyzPjtf47mzEYltWYAoEug96i1YOa5st0UMxxG2wotjGlJkY9rH6jnX3s0KfKeSH
+	 3VZsOAxYXi9PECFp4KPxOKw9HBM7BFOptLS5OM7xrw1OKysPvbTFUOMN5BAE5hWRJ9UE7
+	 4LMQG2FMAItGoSC02xTLdmkorD4eqU+gy5PZWy59rbMICtBX0JKr+f6wFbB4aeOION4zl
+	 qhhWCjzjcH6xVK2EuNSOW03m+u224olPErm0lgPs8B+7dNhbTWKetQReED3DnjHVgjY5F
+	 9cqfm2SDWcpi6KoeH6sKvWC4MwQUXLeU0uHTw8QBvOCMaAQ2+pAjQoMIfCVgr+DZ9HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khGnAzdd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGQLzBXV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E4606A31F;
-	Wed, 30 Dec 2026 19:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A144B606A31F;
+	Wed, 30 Dec 2026 19:45:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khGnAzdd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812DA1F000DB;
-	Wed, 30 Dec 2026 19:44:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGQLzBXV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0821F000DA;
+	Wed, 30 Dec 2026 19:44:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659892;
-	bh=8mgsn/wuH1UGaHhXNL2hZdtd9HyDk6XJ0wqf5uEpwig=;
+	s=k20260515; t=1798659900;
+	bh=4hRAewsLtlGjySPU9D+C5ABg966ugiPeIflv//tPARQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=khGnAzddB5vNzTBNriTvZqo69V18zDgUn2f4GAm8ldDo7D3qJfMTBrQ73YTIiqUNj
-	 XcOZ+OmoypRTB8/6ME5EiemEW6Cpd+qtiT0ihrQKXT5YGZTFFOQE7qg5tuB3g463mo
-	 aF1r8xQfnhoK5J7JRlNRatdZVi1it/1y1HaSND3YpxbI69HPELFUSXG0T6EE8miyrt
-	 jhfDeoaUqMBpPZ9J0SlVYFecF9Wnow9gN5CA0n3oFu4vC90L2DzPoe7Y2x0nzghWGg
-	 V2cwL7OGv6+wnMVbVShhHaKQCnqwTWdh/e15g4Q1yqSgfwy+21lIErxgncqDkcPO2x
-	 OX7HcW3i55gfA==
+	b=LGQLzBXVOyzlYZaPGqFFBm3656YwMZQ3YdRIgH/LrRxtaANRpvh1zegTBfuJfKfds
+	 D9UD1oQlj9fsWAoSc/yYfOjmqcH5Sjdq1tj828nyGOfYKJ5IRlTdiksoR2qH6cR3kj
+	 mVHoyqRe+rx1oYJxOTqM63T1WFvzFZG7fQV5PBTOC42RSjPMwv2PAZXZDmSG9TL7RU
+	 W545jiuMMzhHVg8QnQwwGp1cnb2XCOKuEMOd5XEpxoxXA63zLY8qnbSQW5ZN5FFs0Z
+	 f/PCrCQMV4YJ3ly3votkCqhJC31C3S38pgNuKvfeo6fte8u5WbX80FvJIfkAjcks8C
+	 nmCOrB21Azpkw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:24 +0200
-Subject: [PATCH 10/39] slab: don't export kmem_dump_obj() to modules
+Date: Wed, 30 Dec 2026 21:43:25 +0200
+Subject: [PATCH 11/39] slab: don't export kvfree_atomic() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-10-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-11-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,28 +82,28 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used kmem_dump_obj(). The rcutorture tests
-call the exported mem_dump_obj() wrapper instead.
+Neither kvfree_atomic() nor its cleanup wrapper has ever been used by
+an in-tree module.
 
-Remove EXPORT_SYMBOL_GPL(kmem_dump_obj).
+Remove EXPORT_SYMBOL(kvfree_atomic).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/slab_common.c | 1 -
+ mm/slub.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/slab_common.c b/mm/slab_common.c
-index aa173e8a4c99c..be7c24cd0c955 100644
---- a/mm/slab_common.c
-+++ b/mm/slab_common.c
-@@ -733,7 +733,6 @@ bool kmem_dump_obj(void *object)
- 
- 	return true;
+diff --git a/mm/slub.c b/mm/slub.c
+index 65196001f08b0..a48838ca3dad4 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -7278,7 +7278,6 @@ void kvfree_atomic(const void *addr)
+ 	else
+ 		kfree(addr);
  }
--EXPORT_SYMBOL_GPL(kmem_dump_obj);
- #endif
+-EXPORT_SYMBOL(kvfree_atomic);
  
- /* Create a cache during boot when no slab services are available yet */
+ /**
+  * kvfree_sensitive - Free a data object containing sensitive information.
 
 -- 
 2.53.0
