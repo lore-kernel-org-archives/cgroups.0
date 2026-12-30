@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798588112;
-	b=YHvXXxl5Whe6c/KA7WlQIqbZ6Eyw9cLdrtIFzu6n7MpER2087sR06ZQZrOCoCPTxzDW7
-	 WPxtyx9Z9yExmsexIbMefdhPMq3H1gyLFfuP1AXMutyuDE9mZuLrMXhwoMK/RZwry3cVM
-	 D7ywRNJn/yxsGTMAUOf8eb6teKjeITHWxh/9OQL2etve4igbNDWHuWR0NAPwoj29G5nqs
-	 bA4FOTPc+tLvFe7/801QmMTal5oVEqqFopVMQCcw6dJmPOeu1WYKW2EfDabJkQXeOzzs8
-	 kQhPAEBOzW8K26eUOCpqg5/V6l3x4iLdZq3dkfTI/te9ns2wE5jpQerVyrRTYCZWI0Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798588112;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G8S7Oznklk+6Doq4gbhywxnWDF2mD5+pghWmqc8xYlE=;
-	b=YS1wxI61HS5i2FZ5gYVq/Bg1cOCLI7DjsrqCW+0NnfmAtsCNnw7/0O8rehogZgs3qyKI
-	 S129fD3RbrmWQX/nO3abH36Lpyh6vDaUs4b3S5iQ1ZSirrbV2quzE2A9GcHFRx1CUkTI/
-	 Pp/w9RUQLNbxdad9Jhn6WRBa8ZoC0PbRLoBQQAorbzR1S6iR+osCq/dPHTqythXzbN9nt
-	 gmIpeddTPSoFxu99qrsNoueLF2ezN/J1KDuj5IGhETh2ZUNPh4z4dUmHKRnid5RM7v8h5
-	 q4g/mGdyMyjPQXCW+mIQol6H2pyyOm2A6/mmChOLuzkjqApy8LvGn1wYbBQFWkl9YLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxj0M81v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798592261;
+	b=CJTLxF9drkWls5Vq/3jEt3cDngaY04p0GrmhD50P3jXEn8j7WGh+YGTjqGr5jSpU+Gy4
+	 L9CcFvfq9TqMpkJZcF7B8zNkIi0CTGP0897QVDRPHxzaDxYgDLNRRntf4iD/af/WXJqhu
+	 lWBbgF2JoRhbUUvcUnf8BVKCxQm+uLOIUkD+MVwnv7sJt11sMPVWKNshjsC2NOWTZUqBl
+	 z5xOKSGRgTVXSjyImV7e/IkIrhpIRUAJyXZRr/W5DaJLb/AcXGK0EE7CIVS8rZLn9l3LA
+	 5TgX4pj8G9CbrUWVEMrWuV2EzhLP93mDBT800DRYMN0sVxG0Y9dY61vELIciZmKFRuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592261;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+	b=jv76YzwGiSE5ZyUdqMBznrnWGAbDImYSPUTnwjWMTF7OmIQASgIz7q+xu8ySpTIuJ9G7
+	 2J8owGXRvTTpJaCTfVBLHJvKZUyys8Zif7bc13H50zN7nqt9wi/JYgrFcELlMRttttHiB
+	 ZuOI6bXSQTMCAFaC1JM2QIR+yxOj0EEZEvuQT9qBr7aqB+0Ujnr5xc4oPtlMaj0GzkQ0j
+	 tYgW9JPagEgZGiK4tgSvc5+pdm9fAwLH3vGg/CjAFT5paSsyZQSO/EO4qF2mFVCL1oYPy
+	 GI9tj2YC/OJq/OnJjUAmxI0KUJ6z+SGRpS/n1hQ7SMipqU/ffHMf+xi3If1yT/ngMFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUAxAQIr;
+	arc=fail smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5B2606A31F;
-	Tue, 29 Dec 2026 23:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A48606A689
+	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 00:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A48606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxj0M81v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE8EF1F000DA;
-	Tue, 29 Dec 2026 23:48:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798588112;
-	bh=G8S7Oznklk+6Doq4gbhywxnWDF2mD5+pghWmqc8xYlE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xxj0M81vP6qHiIQxbhVLw/CW4utR3oDRL5gVZPzUrSLJdC8LCsR7vBy+YpATGPF4N
-	 5OIIwbKtNdYEbJ5sB9ib6tXoVKXu9igpaz3MWOgvco4VtGFjY0ETbXAfs10xDs35g7
-	 oETiUR4xuattQQ+3t4niBH0HkBx6k4lY9fBIwMwSCfE3F4N8dQCAEMTEdtZ5jGbHX2
-	 RtIXn6AIgqjJ85/6z6JlpWtEQg9ltxaWjBlS+kVKALGmjUsBysnwqigMVnZikMe3PW
-	 baEPZ2BhyALantKW+/ixNVtKZee7R9/Cy2WmEMq4yT7MmIMCP0akO9KynvUbbWNXag
-	 YV9VVcp79mnVg==
-Date: Tue, 29 Dec 2026 23:48:30 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Roman Gushchin <roman@kernel.org>
-Cc: Mohamed Bekheira <moha.bekh.pro@gmail.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
-	Tejun Heo <tj@kernel.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from
- kmalloc_nolock()
-Message-ID: <azRFy6hiKdhv5LKI@kernel.org>
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
- <20261229154955.141199-2-moha.bekh.pro@gmail.com>
- <7ia48q17stqa.fsf@castle.c.googlers.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUAxAQIr
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4af81963f35so3460151b6e.0
+        for <cgroups@vger.kernel.org>; Tue, 29 Dec 2026 16:57:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798592260; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dIJWlZQRhwX6awPkt6mFiMebxSZIsww/3i9okYK6lB/QUdmRx9d9rKAEWtJrG/ZDHY
+         55eLiVTQ0Lcb82K6z/EEXVDcO5Qpam4vF4gbXnAAL8FAQUmm0IRodaUje4CTBx7wUwtk
+         0zlRlY1qeZadQDdSoRTc5OEwhyReqScSbt6Im3o0f576gbwnpk7SPoSEnn/99FO7KClj
+         SHQ8bOC3nai6A0tsFOwQ3dvca5mYmHOLEiHDprVCWgItm2btNka7eE4ANPv2IdcJW40P
+         cKZJSay4opYG4sTypGedzJ6o0h5Ewfx6MUuHtzRAPPMQO2mbLHxeren/T6Xk/5aEYyG/
+         YDFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+        fh=Ei4bXgeEHv6e7e5MDmYoLjJZtBQA+5/0EHuk1rFYH4M=;
+        b=hLXvAnnNGADPK44ayL/pz8WfyDd3xI8NQVkXtfmxVoBJaFpnHsbHO1qtetsK94RA9r
+         CBIDH56fT7GtLlcKAyXhKWCVMNAotwvuv5u8zLNydOLEXyo4TrE0W40dSuIFFb7Llo8J
+         HgTPnmAqUfoNaT69IDxmq9X5TXqN9MF2y4fUvPXsw2yu+BawyRAVLA4W0A+yIfRuiv7W
+         e2Max80KwrUPhIqJZtgYZ3+vdGkAGMKx42xV7+PydQtF1HRYkF3QRukM0uD+yY9jI/cU
+         sjdRuQHHluDKSb7R5eeDsLtqyFGNnw+sxCIiod8S3V3xdK4KouM0pFT4qfA7Uzr938gC
+         6MUQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798592260; x=1799197060; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+        b=fUAxAQIr5kSBHGUJgnUvsujoNXUfnzoh8yHkykhURY7w2cyTfuNiTrR6cW+lg5yv/7
+         Q2jGvAIGPiiXCPJVINocq7hW/o2Wzny+ENAHICmM47K93ypuaPGWlVF9klGC6ruYp3QF
+         /89XnH6zI7fqEIL60akPddj0oBLbpWv0YJPV3T5el+9dFH6ccIkCOea1xVbdIqAPaKtx
+         0bdcjTdVrF5p3snBsurlfYyqc7z80RiCBMXscKYtLAlc3GvmV+vRI0d90/yfHigYQZRb
+         8/JiOSKrquD4TRb4iwN1EBXzWl6CRpDkiFxbFWHc5ZEWZ5pYd24FAs6XIuGzEW4fdehd
+         xnHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798592260; x=1799197060;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+        b=MSozwpIbIuf72w/Ypi/SUuh/S8Hcz4rRwa4D4oLxdOCaK5iMi1K4L/AD3ivOKM02FD
+         dc2nB01JWOFkd0LRUJGNcn1OOL2kwo4N9mWKFsZL/h88ExF99VIbKU4n4dsAnm6Y1xCX
+         dVlBMfaC3i4PR6Ae/YUq+2+j6cbmoWEGta76zQAXYqETUEBkR055J/p8PCmekF3To/jA
+         cy3MW7ssuzQMQ54qWR0N7JOJql0bQZamA3iTdfN+MqT5DKsDjHWdwD6AVd79yYuPna7L
+         1K+0hz2foOdG/k+jU5gnyFk406lhJ1DqJYtjVfdF18Q7z2fZ3Yu4jWMMrn8abYl7J6aD
+         KH+Q==
+X-Forwarded-Encrypted: i=1; AL+hErHyhvpH4IRDMlj/Kmim45ve/A4nz8+7ZtjZ3/tAGTULeSWyluEs0wyiPEAQGp9mt6Jr5+xKyksu@vger.kernel.org
+X-Gm-Message-State: AB4q+uEV9cbCvAFxCfMUOaHgw1thWGVXzZksgBsWjmcj1zx7uM/pZJcN
+	YFnHVnN1enWTubPDLXVs0c8onEfqq78i9xdRu9OQuZtxGJC5Ic3yHYdkRWkVHHLzO07tx1ugnqb
+	Kb99xyLiM8ec12N9fUSZr3s3zyGTog5c=
+X-Gm-Gg: AZFdTZfBi3y/hx5lb1hyzMKwMUjxADqVxpW358dhyd7d93Yhdx8vLj3CcjDxBIkTnIU
+	1KNJCdU7HQiRpCN9TqnPcSI545tL1tS+HjQ/U1pdbYp81fIGq/yFRPDafmpCtKO9vW2NWFUtO3g
+	88uTNn41sgf2ApNTUDBv3WVz8d5wr1sp/KkdLO26DxWxXaNGeQXwWnfI1zckmCOgAl++pwYPnTs
+	0PsVkH4Ahor4vsC4/c6n+V/4zN67h4qf04eNhoWdnClJGmJDX2T7qzI0cWLWBvtXLnvAxuEvqCg
+	jtYiJUxDvOlCSLyhs85RQpDuI8sfBbHgxTakDKqFl2Ydsf5ML7tXbguI00OPh4aNJhM/GYtiAPS
+	L5DWEZbVeWiqcEUbMR8gz4R03Y3GmIuXZtBBrBe5BE9mun9TlokmwFLuTjXHBBc/2Dp0+ydOLhf
+	UKmcgStnnakFZyUBZYgQvnDX+Tcfz87JBhPg+FvUfww2B6
+X-Received: by 2002:a05:6808:2205:b0:587:8ac9:675e with SMTP id
+ 5614622812f47-589a3ea3300mr19093230b6e.23.1798592260131; Tue, 29 Dec 2026
+ 16:57:40 -0800 (PST)
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -64,125 +104,39 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7ia48q17stqa.fsf@castle.c.googlers.com>
+References: <20261229154955.141199-2-moha.bekh.pro@gmail.com> <5a1a937245dd036e9d9fc51242fef9349b2be1dd9c8602f36faa9593bb1c5d28@mail.kernel.org>
+In-Reply-To: <5a1a937245dd036e9d9fc51242fef9349b2be1dd9c8602f36faa9593bb1c5d28@mail.kernel.org>
+From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Date: Wed, 30 Dec 2026 01:57:29 +0100
+X-Gm-Features: Aa3M54qU7ZCe6phZU1cG7Lcv8WpRCkMTo9lDJGVWvKwyED_vcQVOosHWJk9NFKM
+Message-ID: <CA+TGQ+p-9ZkCNgXCCCaf4+6_Q17KMtSTCfFGNJDSX_p4rU2o_Q@mail.gmail.com>
+Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from kmalloc_nolock()
+To: bot+bpf-ci@kernel.org
+Cc: hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, akpm@linux-foundation.org, muchun.song@linux.dev, 
+	vbabka@kernel.org, harry@kernel.org, hao.li@linux.dev, ast@kernel.org, 
+	tj@kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	bpf@vger.kernel.org, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	andrii@kernel.org, daniel@iogearbox.net, martin.lau@kernel.org, 
+	eddyz87@gmail.com, yonghong.song@linux.dev, mason@kernel.org, 
+	ihor.solodrai@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 29, 2026 at 08:43:41PM +0000, Roman Gushchin wrote:
-> Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
-> 
-> > kmalloc_nolock() is meant to be callable from any context, including
-> > with a raw spinlock held. BPF uses it for local storage, so it runs from
-> > sched_ext callbacks and from tracepoints with a runqueue lock held, and
-> > charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
-> >
-> > That charge can end up dropping a css reference that is the last one of
-> > an offline memcg. When the per-CPU objcg stock gets a new slot,
-> > __refill_obj_stock() may uncharge whole pages, and
-> > obj_cgroup_uncharge_pages() hands them to refill_stock(). If the memcg
-> > is not cached in the per-CPU memcg stock and there is no free slot,
-> > refill_stock() evicts another memcg from its slot and drops the stock's
-> > css reference to it. A memcg that went offline while it still had live
-> > sockets (a container that exits) can be pinned only by that stock slot,
-> > since its socket memory is charged and uncharged through the stock after
-> > rmdir. The css_put() then releases it, and css_release() queues
-> > css->destroy_work, which wakes up a worker: try_to_wake_up() takes the
-> > runqueue lock of another CPU while this CPU holds its own.
-> >
-> > This deadlocked a 24-CPU host (v7.3.7, where the eviction goes through
-> > drain_stock()) running a sched_ext scheduler whose ops.running() creates
-> > task local storage, with Docker containers being started and stopped.
-> > CPU 16 holds its rq lock:
-> >
-> >   raw_spin_rq_lock_nested+0x27/0xb0
-> >   try_to_wake_up+0x261/0x860
-> >   __queue_work+0x191/0x5c0
-> >   queue_work_on+0x91/0xb0
-> >   drain_stock+0xaa/0xb0
-> >   refill_stock+0xb3/0x1d0
-> >   obj_cgroup_uncharge_pages+0x47/0xe0
-> >   __memcg_slab_post_alloc_hook+0x405/0x540
-> >   __kmalloc_nolock_noprof+0x473/0x4c0
-> >   _kmalloc_nolock_noprof+0x4b/0x70
-> >   bpf_map_kmalloc_nolock+0x46/0x80
-> >   bpf_selem_alloc+0x6e/0x250
-> >   bpf_local_storage_update+0x3d0/0x6a0
-> >   bpf_task_storage_get+0xb8/0xd0
-> >   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
-> >   bpf__sched_ext_ops_running+0x4c/0xac
-> >   scx_start_task_running+0x10a/0x130
-> >   set_next_task_scx+0x189/0x230
-> >   __pick_next_task+0x1b1/0x230
-> >   __schedule+0x155/0x17c0
-> >
-> > while CPU 15, holding its own rq lock, waits for CPU 16's in
-> > ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
-> > other CPUs pile up behind both.
-> >
-> > The same path can be hit without sched_ext: a tp_btf/sched_switch
-> > program that creates task storage, with offline memcgs pinned by
-> > sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM running
-> > mainline, this gives on the first trigger:
-> >
-> >   WARNING: possible circular locking dependency detected
-> >   memcg_nolock/119 is trying to acquire lock:
-> >    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x10e/0x800
-> >   but task is already holding lock:
-> >    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
-> >   [...]
-> >    __queue_work+0x10e/0x800
-> >    queue_work_on+0x61/0xc0
-> >    css_put+0x11d/0x130
-> >    __refill_obj_stock+0xec/0x3e0
-> >    __memcg_slab_post_alloc_hook+0x4a8/0x6f0
-> >    __kmalloc_nolock_noprof+0x5bc/0x660
-> >    [...]
-> >    bpf_task_storage_get+0xaf/0xc0
-> >    bpf_prog_2d1adad092bd89be_mnl_switch+0x81/0xa8
-> >    bpf_trace_run4+0x205/0x4d0
-> >    __schedule+0x921/0x1d60
-> >
-> > (refill_stock() is inlined into __refill_obj_stock() and tail-calls
-> > css_put() on the evicted memcg), and the CPU then hangs in
-> > try_to_wake_up() (RCU stall).
-> >
-> > try_charge_memcg() already avoids refilling the memcg stock when
-> > spinning is not allowed. Do the same on the uncharge side:
-> >
-> > - obj_cgroup_uncharge_pages() gets an allow_spinning argument. When
-> >   spinning is not allowed, it does not touch the memcg stock and
-> >   uncharges the page counters directly, and it looks up the memcg under
-> >   RCU instead of taking and dropping a css reference.
-> >
-> > - __refill_obj_stock() does not evict another objcg from the objcg stock
-> >   when spinning is not allowed, because drain_obj_stock_slot() drops an
-> >   objcg reference and a css reference of its own. It falls back to
-> >   objcg->nr_charged_bytes, as when the stock lock cannot be taken.
-> >
-> > - The flag comes from the slab allocation flags in
-> >   __memcg_slab_post_alloc_hook() and from kfree_nolock() through
-> >   memcg_slab_free_hook().
-> >
-> > The deadlock was found while developing a sched_ext scheduler, and the
-> > analysis, the reproducer and this patch were prepared with the help of
-> > Claude (Anthropic's AI coding assistant). I reviewed the change and the
-> > test results myself.
-> >
-> > Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> > Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-> 
-> Thank you for the report and reproducer!
-> 
-> Good catch! But I believe a better fix would be something like
-> what ac6615d926a5 ("mm/memcontrol: defer obj_cgroup_release() to
-> irq_work") does applied to css_release().
+On Wed, Dec 30, 2026, bot+bpf-ci@kernel.org wrote:
+> Possible remaining css_put()/wakeup under runqueue lock via
+> free_pages_nolock(), since page uncharge hardcodes true
 
-Agreed, teaching the code 'is it okay to drop reference' complicates
-things a bit too much and that was why I switched the approach from
-the RFC.
+Right, v1 did not cover that path. v2 takes the approach Roman
+suggested instead and defers the css_release() work to irq_work, so a
+last css_put() from free_pages_nolock() is covered as well:
 
-> Thanks!
+https://lore.kernel.org/all/20261229214205.389094-1-moha.bekh.pro@gmail.com/
 
--- 
-Cheers,
-Harry / Hyeonggon
+> Would deferring the css_release() work to irq_work, as obj_cgroup_release()
+> does, be preferable to plumbing allow_spinning through the uncharge and
+> stock paths?
+
+Yes, that is what v2 does; v1 is superseded.
+
+Thanks,
+Mohamed
