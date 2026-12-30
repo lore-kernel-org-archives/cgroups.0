@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659884;
-	b=NCAznGNQ592N5Dur2fschGu3vDQHqADI+4Y08FwDDnD1tGXR8nePC1R+2UJGnITODHU1
-	 5V0tkc9HAnZphUt1N8x80s5oGqPvLSl/qtN9QP7t2mS5LvBa9mqg2Nk+91MN7/omS7jBy
-	 fFm2MMyVQS+/wcn0hfYdvK1y6mILFUH2ehA8xWUpt6Vky5VJG2FLpAqcx0Eonp8PRgmXh
-	 SrMVSsLt0KBpLeOUivzSKy5kndMmWW0N4dT+L6T2wMBWP2OAgF5/7M/e6bIDm+M6q8by9
-	 M+utFB4i95PNvkRKho9BgYOYHjYJtblwLxWA5k0bXBGkqk+JHGAwgjEs3i4xKrR86HA==
+	t=1798659892;
+	b=AIAa0zMEVXxDfE6dbXttOXtN9k7yFEbyJcMukHhBiX2qyGyecB3lkHQa6xX9tUwW22TO
+	 kQV5zUdrHrNbS8GmRZqp5f4+B6S/AqruiJCQDsFRHcz06pb7G4ArSTvFmKE2QAEDxs3pW
+	 dX6AxCItRcWvYHsYsB4jeYJ/H2yXumK0h8kx3kv3MHiQmIlm0upvhYwR3IU5xFU2Oh/WK
+	 PBYC1FYX1j41H4bDobCZwsmJFEYOww+fmZPv9NwHziDeeLAyPYavXTd+PUVi8IHJhugNk
+	 YOUDnw1N/4xW8nRuToq9p2BJvRUNbHhLAD9qmxrzoKbqNHMAFv9Z71QwPDx4dbfRpPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659892;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=xqbr15z1qy4zlg3AmDbti4Z5fGC/IJQRL7AofLTHGuw=;
-	b=lC7TvDEQkTwHU1jccsHb7l5Tu4TVLM7bX7zDx+1sPR4pYJR0tycsSb9KxJPypSbEuOnA
-	 X8SQ4K5WlDIz6OLe4cjYTYlorbXhiDfsCO4K7KYvm5cRYPB0ITMz//cT7eK6CUSkzd34L
-	 bCB2m+nbZ3lZLYcLTpwxnGo2J5BNrDqdAhfKBzXohSEU1yYOpi2Q2zsfuyhhrEIWyLNvT
-	 tjnpNt9mMNpMvXtjbNFy/Tes8S+ewmS+SwIQpQCI2e9dnI35RLcez1cG7zKSGA343orRS
-	 zpuJuf4vmrpcNhUtbXarMkImx60SDgt0io8U6sLv7CzxF8UPGsPBiwl/z4V7CEjJInw==
+	bh=8mgsn/wuH1UGaHhXNL2hZdtd9HyDk6XJ0wqf5uEpwig=;
+	b=Fl7VUxgqLOPMu3xW1Nv270uIgz4cTI6WhKyQ5y3HKUn0raDesasLQ6KOD2+7nXi1jDLr
+	 yziKv6Rw7gY6mFFUW84Pt7W6+WVG4MfT5Vg2a1Nf9VYtv/cmX2k9bFmiJbS1l60v1eMlB
+	 ZQUfS9xBIJu4o1q83r5bAaDQfAukScRjGctEYj10QX8gRNFKuU/FXQKJ9dLTMdb65M2Sq
+	 4dAiHbLvp0lyLMPWbtq8WnmZjFHfjlZ/Cf66hFN0V6+7to/d1UqRncdiW8tgC9jEDzDfy
+	 acXi50PZsAmNAdoXFU5kcSfGVe9Ib9kt3s0gnQqLoyZ+w/rWv6roOQJNm0uhAf47jRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrSove4j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khGnAzdd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECE2606A31F;
-	Wed, 30 Dec 2026 19:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E4606A31F;
+	Wed, 30 Dec 2026 19:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrSove4j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C6D1F000DB;
-	Wed, 30 Dec 2026 19:44:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khGnAzdd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812DA1F000DB;
+	Wed, 30 Dec 2026 19:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659884;
-	bh=xqbr15z1qy4zlg3AmDbti4Z5fGC/IJQRL7AofLTHGuw=;
+	s=k20260515; t=1798659892;
+	bh=8mgsn/wuH1UGaHhXNL2hZdtd9HyDk6XJ0wqf5uEpwig=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VrSove4jNV9fsYwSnlrgRo98yXkJO51i3cbFFmfmba9uwbTx5N5BWRlhEhvHExbGR
-	 q3YMK6cJbAJhSa5aJCVWLoEPBeg5NcP0pTA92g8SzLvFszTkqadOHzO1os2KjIc+ZB
-	 rq0J3s2dvL/J/fbatuFxheN6dZtssjyDaCD2wOD3OjKfH4oipmt+mgMDeQ+1IQm4xH
-	 n0IMCbuwkK3z+rQIzDoDDi71ybyq8cEMmH+wyjxlRGgZl6XJgFoCYzecnyTpnIBG60
-	 RMOzD2HGDJqcFA5D/4zdZDDl0N6BKBHdKYfBsjiSetb3lT5OXmT3SNbhJBbaeT4xPz
-	 YDKrT0nlSt/Uw==
+	b=khGnAzddB5vNzTBNriTvZqo69V18zDgUn2f4GAm8ldDo7D3qJfMTBrQ73YTIiqUNj
+	 XcOZ+OmoypRTB8/6ME5EiemEW6Cpd+qtiT0ihrQKXT5YGZTFFOQE7qg5tuB3g463mo
+	 aF1r8xQfnhoK5J7JRlNRatdZVi1it/1y1HaSND3YpxbI69HPELFUSXG0T6EE8miyrt
+	 jhfDeoaUqMBpPZ9J0SlVYFecF9Wnow9gN5CA0n3oFu4vC90L2DzPoe7Y2x0nzghWGg
+	 V2cwL7OGv6+wnMVbVShhHaKQCnqwTWdh/e15g4Q1yqSgfwy+21lIErxgncqDkcPO2x
+	 OX7HcW3i55gfA==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:23 +0200
-Subject: [PATCH 09/39] slab: don't export kmem_cache_charge() to modules
+Date: Wed, 30 Dec 2026 21:43:24 +0200
+Subject: [PATCH 10/39] slab: don't export kmem_dump_obj() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-9-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-10-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,27 +82,28 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used kmem_cache_charge().
+No in-tree module has ever used kmem_dump_obj(). The rcutorture tests
+call the exported mem_dump_obj() wrapper instead.
 
-Remove EXPORT_SYMBOL(kmem_cache_charge).
+Remove EXPORT_SYMBOL_GPL(kmem_dump_obj).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/slub.c | 1 -
+ mm/slab_common.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/slub.c b/mm/slub.c
-index b7ed6a8d172fc..65196001f08b0 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -5138,7 +5138,6 @@ bool kmem_cache_charge(void *objp, gfp_t gfpflags)
+diff --git a/mm/slab_common.c b/mm/slab_common.c
+index aa173e8a4c99c..be7c24cd0c955 100644
+--- a/mm/slab_common.c
++++ b/mm/slab_common.c
+@@ -733,7 +733,6 @@ bool kmem_dump_obj(void *object)
  
- 	return memcg_slab_post_charge(objp, gfpflags);
+ 	return true;
  }
--EXPORT_SYMBOL(kmem_cache_charge);
+-EXPORT_SYMBOL_GPL(kmem_dump_obj);
+ #endif
  
- /**
-  * kmem_cache_alloc_node - Allocate an object on the specified node
+ /* Create a cache during boot when no slab services are available yet */
 
 -- 
 2.53.0
