@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660032;
-	b=NfI8lx+7EhPq6yZqjeorHKDQfQgaKl+75GswnnR4DNMGKoHaCwD1PdxS+So26llyRrNy
-	 PBed5RXWjL3FvcFgZ/tZ13rFYMNUlJDLUgfMoVeMCMGcDRRdoxfv5B2ydZQjrmrgu55SZ
-	 9d1k+n+Y7w0BR2Nzz2JmmxlpT8CmAvCSbl58Hc6ELL1KnHZ2NgxU8UaCIpj4XwgvVHdZt
-	 VSK2ETQqxYLfPqn5u1KoDldRrksKzx5LlZPhDxf4lCzAximXtBVdOr5/bXW4kKjkVn857
-	 qZl2mms25JnD/5Y8LelgFOtGsbB40LONmkIHW0/t3Ow/7J9DcvgNSUlrMTllvVZViLQ==
+	t=1798660040;
+	b=s5UIDNiWKgxF7HZB9SOIoON/aO6Dqmszhn4mFFU99jlWWxOQ580N8k4RFlG/xpbZ88c/
+	 ah5pcNinfrtcN5jYrl1lv/+hFIywGVv+X6S+pwUD5F6SEG7OtaCsAng/qlNYfnrIwFk+W
+	 l+Q0T+RzarLYZBXB9NcJfamhiaRjRHCHojxZnggN8ZIhzmszN5sWICd6/7KeuSjMhZBuE
+	 CNZa3hw1Qa/FJAYWYEGqSinep7dBvNskGKOC47BqDqZlqH9Yij4UYtWvVLvFBqEkgcqRQ
+	 1UcLVVl5OU9tROFCcAbnI8TO7qqkT8LKusLYPSXe/CsSqeAqERLcfqzxqw6YXxBqr2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660040;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=pAgknGmPKmQT289EJIKpWKEF2e7CeOEOw3NUTinel1w=;
-	b=viMlI6LcRiBPT64LbRzzdBCBCB0OjSNFcD5fajBXISOnVk2aIVLRGETSn0EFF5OyfIw3
-	 MtziUVpxxDz1ZHP0bRHBNtlMR+iY0clLEoPV+B1oXe3SlhvUzsWQDTvpjn39yNKg5vdoi
-	 eqPRuk958WUhM739SufpdMEczVAQLhV1ixWpVI8644Pl0jX6XhxGkVLKOogl/uPLnw+d2
-	 W/BRwUzCuE6NoYcdggDGL382z5rlJnUKsTOh7XB/sOJSCeO6YPRWHOL3lqNc7ooqN/J51
-	 yW4kEtKwKYTr14BpugRbTgj5GgsTJnS/7Wxm4W7OrtXDzgh2p/ls7A+ZG0E6vfXregg==
+	bh=mI11IN+89Uf88Zi5MVDBDuWxXfoRiEum44A4/yCbpqY=;
+	b=3Th/FtKjxPo/dFWtpkU3CxQ6Y09Wz21FC4hn0AaI63WnkoBoNavxphO8ykY2k8b1OjIJ
+	 UYu4hkqjB+ynVaaW51AJXfupDEhsj3X+xXLQuYPvu+NPqTMhMwtXBPJf6Kg03i7ORFrhE
+	 iAfggSeFPl9zYvUIItNWxbdndbWa3GPeRpevXLNP4LDHmI4YyJKZWEs6b3adtQgTV1I3u
+	 20JB2dCRm3YpcIHo1kjXk4iKScJX5j4Tp31A+/829PhXqP+lvONXC07JcJdNUoEVkQjV2
+	 fryehv9V139DlRZXxKVrDKuneLl51iTJRtamcWCgDZX3boZi9a75wgzZlB8VuS4hb2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/zd6Vs5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN449NFB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60829606A31F;
-	Wed, 30 Dec 2026 19:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99679606A31F;
+	Wed, 30 Dec 2026 19:47:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/zd6Vs5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE931F000DC;
-	Wed, 30 Dec 2026 19:47:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN449NFB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3C9C1F000DA;
+	Wed, 30 Dec 2026 19:47:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660032;
-	bh=pAgknGmPKmQT289EJIKpWKEF2e7CeOEOw3NUTinel1w=;
+	s=k20260515; t=1798660040;
+	bh=mI11IN+89Uf88Zi5MVDBDuWxXfoRiEum44A4/yCbpqY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=c/zd6Vs51j3w0RuXLaay5sjOAIUVmDRoAialXxu/0RyAWgAUfsLrymZMEw9NgtmF4
-	 mTf5cCDDDHYa0cTCM1mjc2ro9Rwk88J52xX0L+jVVOBQ+FdKDVQP2kFmQHiLTvJLZe
-	 eecUyWTqk3jLO6yheyX09/TAetSwR+sVp2jd+dUkVxC5KzGg9FjiXdkgx7w+UPh82B
-	 FWnRBk/vGP8SVyL1GRYvbKi3/7TP/Fzh/x29TXvxvsQy4eILaJifDmIHCgpjm/9MxK
-	 wePZQpFcC0TRuHDQnKrdctbwm1FYwNjSsCEcn6lpMbfKSiyabZqMhW34Pydjfx31sz
-	 VxMPQhrqgrWTw==
+	b=aN449NFBJdU/AkA0lQ82oDyq8Gnr/mzU8cVG0dhw5iFqDAZQg7qV2ZylZ9jE7Lw0Z
+	 pXx8ONgXp3gjkfNSWjLvUEjSEFlw/EcDSk/d715wizkIqyiUc4FnoYhWHvB1COvVPq
+	 2Atyo4RHkiNbFxisQXS5wzuqcc0vZGfd8UuT17f7XYiJzKrOgABZCNkTwND4bcm0yT
+	 gLB4EUxBVKkoBeAquOsfMlOUaMC7slPmNV5gh4z4fdJGyY8wVLhy40PDf0mcpaSkJB
+	 vmMRwHcHeOjGxE1FucnJHx/JVZBJwPmTB+ydyqTBZBaBc0WgliP519XjmaMxpNCZg2
+	 sEhgGk01Mnuog==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:41 +0200
-Subject: [PATCH 27/39] mm/mempolicy: don't export get_task_policy() to
- modules
+Date: Wed, 30 Dec 2026 21:43:42 +0200
+Subject: [PATCH 28/39] mm/mempolicy: don't export nearest_node_nodemask()
+ to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-27-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-28-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,17 +83,9 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-get_task_policy() was exported for KVM in commit f634f10809ec3
-("mm/mempolicy: Export memory policy symbols").
+No in-tree module has ever used nearest_node_nodemask().
 
-The direct call was dropped during review of commit ed1ffa810bd60 ("KVM:
-guest_memfd: Enforce NUMA mempolicy using shared policy"). The merged
-guest_memfd code reaches the task policy through built-in MM allocation
-code, so there has never been an in-tree modular user.
-
-Link: https://lore.kernel.org/all/e9d43abc-bcdb-4f9f-9ad7-5644f714de19@amd.com/
-
-Remove EXPORT_SYMBOL_FOR_MODULES(get_task_policy, "kvm").
+Remove EXPORT_SYMBOL_GPL(nearest_node_nodemask).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
@@ -101,17 +93,17 @@ Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
  1 file changed, 1 deletion(-)
 
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 4e08ab04909c3..367ea9bd82a86 100644
+index 367ea9bd82a86..d3264a83fcf10 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
-@@ -409,7 +409,6 @@ struct mempolicy *get_task_policy(struct task_struct *p)
+@@ -389,7 +389,6 @@ int nearest_node_nodemask(int node, nodemask_t *mask)
  
- 	return &default_policy;
+ 	return min_node;
  }
--EXPORT_SYMBOL_FOR_MODULES(get_task_policy, "kvm");
+-EXPORT_SYMBOL_GPL(nearest_node_nodemask);
  
- static const struct mempolicy_operations {
- 	int (*create)(struct mempolicy *pol, const nodemask_t *nodes);
+ struct mempolicy *get_task_policy(struct task_struct *p)
+ {
 
 -- 
 2.53.0
