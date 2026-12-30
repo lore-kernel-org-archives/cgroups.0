@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659983;
-	b=uS1UsPicgsVcPm5nliM1wE/ryHlDq2UDqocK9cFFYOjQMJdUkmMFoAzgHg0IqLvgVk7z
-	 z+UCHL4kSsV2x+m7j9w0eGpPBuFZTzQ1zkHTaxsCHiYlhXytTgYaN4R5OEl9kcIr2L4bY
-	 RIsFy953P8wHtlbg9kYhVLDmSEBBSJ2OYgcWQ4fimCKxMFm5c34wJk2tq0Xtr1/jfszQb
-	 +0Q0G8tgSlS82lfnBYPsw2f4IaH7METw8TReZx8kJEeqIKaLyX9tD9vNjW8wDTgQDA7Bx
-	 cEuA+k8QCJ63wvyut8Xdy9t3qshiJ439cDhZbHlHJssyM2/udLe2Ai527ciHSgrm4Og==
+	t=1798659991;
+	b=zO5CURIQ14WOx0ghDlgLfR0etmXAVyqk2d7vdtS7eW73HJ8lSCXQ9M9Fh8E+Otjl0Bet
+	 O938YCqNODEI5g/C+5zUoqrMJbjLBjPUpxlvAUhr99gnBFFUMY1rq1NCgV/DBbwysjoDR
+	 S9siVDCD53ZcxKcREQPdzIJyUeEmWvoXzQdDyqBuzZLhEjMz6Xa7OE/ThewW+a0+qYAlh
+	 KanJcWbQhtaV6YVVj3aIBD6SvyKwlJhlgZYspA5V/wQawWVzNylROSLpTqMhiDWYcEX5y
+	 cGGx5MY4kiqWFjks7Agm7x8CYK6Lpd34f2j+GVkluAkLqb+i3BHX/K+cj8yjYtx0aHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659991;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=1Wx69+EIQ2F/IIIyygkNQWUkpvYa5X6eDhSPCLTzwus=;
-	b=ntSZg+0O0I7tXaj0kF3fQ4an3z+JynJLzTTTqOUE2oBgRhHKZKtLWo/7iElmauwe56Q2
-	 5Selqbh+QK7LXtwzwNjOUSHFIVF+YMjx88o4J5bPljbDYFf4sw1NOIVL99vRXNyyEOAIW
-	 Yx7sGK26fVToXErFD+XTWs01n8WnRdUFno3eZS/vIVbgPi7F6kue5kzvbIYrEjSPNupyL
-	 ilAWP8fjwrKkiaXRpQpKB7lD0NoFWda2chTZ/jjCgei79MEkqLQRArDQbO2gpCdZ0tmGj
-	 hJBgd3k5eorKk19HNI2OQmf238BrEM16qNgTk1vKOETiRxyzl3MySoq1N3Pfj+8yTqA==
+	bh=phktM2jQ/vzLn5lokyUobhxTs+7Vv/KzNjroFoB+wdw=;
+	b=Acu+2llSwBie9BhONGfGZ66JQFSGtKFOgyMuJKHfp5JoZ+3ajs/Fw6ZVV/b9nVaBu8h+
+	 X2lwlocmd/TfeDlSYWnuxZ8D9DlCOtbBqOrBv+4TDfGAbSdT2cpRthUGNeAx9bWyiuO/1
+	 YJNEzWQk2sQernjDKBviOz4fNin4/xZF5WFTjd+LGUnTZRpQyPzLG27w59hVshbuJCJZm
+	 OiHDfPX1DoWlMvIHFKAVkuWUoDt1Uq4CX+fNLULWHYv0KlNLpwOHkJaITct/xMztDzKR+
+	 yYE1tQIpT0wj8k7V2hDTRfWQSbWbwCPpMXwelpsc5kTA8hIDISjV8uTRi4zFfsHe4FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibaZDMmc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpYeU7of;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00030606A31F;
-	Wed, 30 Dec 2026 19:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37149606A693;
+	Wed, 30 Dec 2026 19:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibaZDMmc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18F991F000DA;
-	Wed, 30 Dec 2026 19:46:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpYeU7of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526871F000DB;
+	Wed, 30 Dec 2026 19:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659982;
-	bh=1Wx69+EIQ2F/IIIyygkNQWUkpvYa5X6eDhSPCLTzwus=;
+	s=k20260515; t=1798659991;
+	bh=phktM2jQ/vzLn5lokyUobhxTs+7Vv/KzNjroFoB+wdw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ibaZDMmczdOrzbVK6NermcZbYwWd9zmWaM3kBdSlqlOocjcpRJqmnK9NsONOwwMME
-	 1U+cmWAor6/zYVLodxfReVYzn0L7HfUaMRpIFcvedOMzcG6kwfve4x4g2qKNBmiVNn
-	 7YWMh+uHpigz/sPvPgfpaHDM4yp8Hni3nSRPm5zr7OSSJZ4Ar3lWbO/v4zUMHUm7Kw
-	 hugF6WzwtTLGnSgwegQIYiV25vsOf0m/CYRsmwsq7nGNC6eYNoQyIg0A1Hcy/od87X
-	 Q4tMwjCa5AJxkSM8QyGyAfsS3Oivk0393A/mqoBshw0Dhh1nHfxfjDI2jsM94WdoLJ
-	 2tWdXp5uFNbiw==
+	b=bpYeU7of4XmN28QMb4yXZ9cAJVTB8il8lJbuC2WH0bXXGqhr+Y38peQinf9cfQN40
+	 0mbtWUF/RENpt+5yd3UjLCKzap1MHQhj/4fB5qqQgkIbFvG+jQZ69QUeGvXV0xXx/G
+	 FT1rnlL5umOEVcfNvxP+lNieGnSn1pK+7fE67Mls4rfoC2I8EO8ReVDHX9ZoEVjP9p
+	 T8Ln0exWVaPdHW5spfhuhbnJzfh8D2PHkn68QtkgG/WQAs+UIWvYI70eZjF0IvmHtS
+	 6IloATPBOWDYyGwy+9HOPlvFw6VMldjEraGHb3FBAWR7fPYT07RgsdU0Bp+s/8Iol2
+	 gRzQFN0RUCenw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:35 +0200
-Subject: [PATCH 21/39] mm/lru: don't export folio_add_lru() to modules
+Date: Wed, 30 Dec 2026 21:43:36 +0200
+Subject: [PATCH 22/39] mm/memcontrol: don't export get_mem_cgroup_from_mm()
+ to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-21-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-22-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,29 +83,27 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-FUSE was the last modular user of folio_add_lru(). It stopped calling the
-helper in commit 80beb226de50b ("fuse: don't move pipe buffers into the
-page cache").
+No in-tree module has ever used get_mem_cgroup_from_mm().
 
-Remove EXPORT_SYMBOL(folio_add_lru).
+Remove EXPORT_SYMBOL(get_mem_cgroup_from_mm).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/folio.c | 1 -
+ mm/memcontrol.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/folio.c b/mm/folio.c
-index 9a995c209012b..76ca20fc7685a 100644
---- a/mm/folio.c
-+++ b/mm/folio.c
-@@ -503,7 +503,6 @@ void folio_add_lru(struct folio *folio)
- 
- 	folio_batch_add_and_move(folio, lru_add);
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index d2f747b0c5614..f03941b67e7d3 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1243,7 +1243,6 @@ struct mem_cgroup *get_mem_cgroup_from_mm(struct mm_struct *mm)
+ 	rcu_read_unlock();
+ 	return memcg;
  }
--EXPORT_SYMBOL(folio_add_lru);
+-EXPORT_SYMBOL(get_mem_cgroup_from_mm);
  
  /**
-  * folio_add_lru_vma() - Add a folio to the appropriate LRU list for this VMA.
+  * get_mem_cgroup_from_current - Obtain a reference on current task's memcg.
 
 -- 
 2.53.0
