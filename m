@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659900;
-	b=d2tjeBP8xPy/8n1woFgrxC+SAtqiX7t3OE2+uoiBDckw/oDTyY6C70TKQhrh94hl4u2G
-	 hi6xrWkUcxPfJus82MDmOoa5SOE4t3QlNoRKIkyjTmb/EJTeb4/QMVK1uKJ2BMJCZs61B
-	 052l4inIQUeNPWVYOgZ5XMhA8aWADsLuQpbkm4hQ1bhHqz7eWoSyUdwrN76DVRFwZMHDw
-	 Kx1kqHVMpL13aJDI8DzMlBguXtYICBH2E7TAGCmGXhdQjxoxbNE1Vy+UMlCongYvV9lzJ
-	 QXlCZdEODD5oIj9bYEZby1stQfz90clw8Ym1YaN2H+tAdTqDOylInOSBxNxsMexfRpA==
+	t=1798659908;
+	b=i/kZWRVUOcSmVzaNi3pozVyp3t2e9PMTyH/zlcL56GNduUo/Invma+R10H0Oc5bWcFM9
+	 omMhCR78TwVIyc0x1aphQf7KNcew6YKBhZpr5RMvpvHVcrHFRY0lfUwLdttbATojl8yeZ
+	 c6EqPjY3NDz572K9PCtT723WhcxGjLnk/2vVoksY91Sn9XSE4VGezvggblY+30VUx62NL
+	 iJEAonJuM20ZVpcN4kVcREdP2835zA1u6jexlk7pqMSwisQBjGmIWVuYWLzZr5aUTd6J4
+	 52DXr38/+r29Wc3RtOrB05DEBIjCIXP1Jb3MRlyluV7J0hfxx+8amMnL2rz6VuSKCbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659908;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=4hRAewsLtlGjySPU9D+C5ABg966ugiPeIflv//tPARQ=;
-	b=3To3zyzPjtf47mzEYltWYAoEug96i1YOa5st0UMxxG2wotjGlJkY9rH6jnX3s0KfKeSH
-	 3VZsOAxYXi9PECFp4KPxOKw9HBM7BFOptLS5OM7xrw1OKysPvbTFUOMN5BAE5hWRJ9UE7
-	 4LMQG2FMAItGoSC02xTLdmkorD4eqU+gy5PZWy59rbMICtBX0JKr+f6wFbB4aeOION4zl
-	 qhhWCjzjcH6xVK2EuNSOW03m+u224olPErm0lgPs8B+7dNhbTWKetQReED3DnjHVgjY5F
-	 9cqfm2SDWcpi6KoeH6sKvWC4MwQUXLeU0uHTw8QBvOCMaAQ2+pAjQoMIfCVgr+DZ9HA==
+	bh=CjE1ZUSiYyy2SpT0C0C2E/D8FjjpT1H+CxXk3ncFyYo=;
+	b=ulOeBqOKoyGSv1Asnp62ONIhYGGmeItxXMVRF0ZY/LfuBNEpOX8cMM0i+dW7xuzl6g/e
+	 8hgNBVZ5XcLZoveXC4N0aDI5DUJ1b+6u+pCPjj49r0J+Uf8mcUnsm2zlYQTZJJdcP2Eob
+	 rU/PYm9vBw/1yLb9yHneE9NhStQ4+D7v7K0pKdpjCevPv0IN0S1wV27PjIUHlyvPkVB07
+	 RyXbeuWwCFHZbp14YjVqdAYWUmz/k22jPH4Fb8rM7LZifnCgnBAZqpRQhl1W6oHV7XXJ2
+	 QmwEInQ735AVCesL+E5fzS/CtV0GycqOMdYdrVe8s26FQfH5lLOEkfXiHt85iec+F6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGQLzBXV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hz0lnC8T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A144B606A31F;
-	Wed, 30 Dec 2026 19:45:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6BC606A683;
+	Wed, 30 Dec 2026 19:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGQLzBXV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0821F000DA;
-	Wed, 30 Dec 2026 19:44:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hz0lnC8T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F40711F000DA;
+	Wed, 30 Dec 2026 19:45:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659900;
-	bh=4hRAewsLtlGjySPU9D+C5ABg966ugiPeIflv//tPARQ=;
+	s=k20260515; t=1798659908;
+	bh=CjE1ZUSiYyy2SpT0C0C2E/D8FjjpT1H+CxXk3ncFyYo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LGQLzBXVOyzlYZaPGqFFBm3656YwMZQ3YdRIgH/LrRxtaANRpvh1zegTBfuJfKfds
-	 D9UD1oQlj9fsWAoSc/yYfOjmqcH5Sjdq1tj828nyGOfYKJ5IRlTdiksoR2qH6cR3kj
-	 mVHoyqRe+rx1oYJxOTqM63T1WFvzFZG7fQV5PBTOC42RSjPMwv2PAZXZDmSG9TL7RU
-	 W545jiuMMzhHVg8QnQwwGp1cnb2XCOKuEMOd5XEpxoxXA63zLY8qnbSQW5ZN5FFs0Z
-	 f/PCrCQMV4YJ3ly3votkCqhJC31C3S38pgNuKvfeo6fte8u5WbX80FvJIfkAjcks8C
-	 nmCOrB21Azpkw==
+	b=Hz0lnC8TQKAMuTduFNH4sX7PvtiiTh3LQgnT4boxoKwTm7cnAe8ggvqNPRpN0HxRr
+	 JzP/uXQVut3SHiY4ScV99AJWJeEQgNmhyJ0LEXm8tYdFxpDM24YgllTjkOeof2jf0e
+	 znfgn/L+wl3ASV0c+Kk+/gXN6b0ww52diirsaI5SUtX5PcK5ok2pGexVt0lVP06+vO
+	 A/G4nX3cG2nOx+w5opSYi9GIVc9kfiCjPp2mby0PCf1yl8P6QDn9BOv3z1h516xINb
+	 C5k3Y+vA5w8DnQDaCz7Z52m5/wCYruk9n5yx7efBLgkjqXwIHwPS5UClYtOIeI9S5v
+	 l58SXoC3zuAbA==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:25 +0200
-Subject: [PATCH 11/39] slab: don't export kvfree_atomic() to modules
+Date: Wed, 30 Dec 2026 21:43:26 +0200
+Subject: [PATCH 12/39] mm/filemap: don't export add_to_page_cache_lru() to
+ modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-11-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-12-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -82,28 +83,31 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-Neither kvfree_atomic() nor its cleanup wrapper has ever been used by
-an in-tree module.
+SquashFS was the last modular user of add_to_page_cache_lru(). It switched
+to filemap_add_folio() in commit c9e3fb050e9cb ("squashfs: use folios in
+squashfs_bio_read_cached()").
 
-Remove EXPORT_SYMBOL(kvfree_atomic).
+The remaining caller is NOMMU ramfs, which is always built in.
+
+Remove EXPORT_SYMBOL(add_to_page_cache_lru).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/slub.c | 1 -
+ mm/folio-compat.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/slub.c b/mm/slub.c
-index 65196001f08b0..a48838ca3dad4 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -7278,7 +7278,6 @@ void kvfree_atomic(const void *addr)
- 	else
- 		kfree(addr);
+diff --git a/mm/folio-compat.c b/mm/folio-compat.c
+index 13d4d39e18961..90c4e5681f651 100644
+--- a/mm/folio-compat.c
++++ b/mm/folio-compat.c
+@@ -54,7 +54,6 @@ int add_to_page_cache_lru(struct page *page, struct address_space *mapping,
+ {
+ 	return filemap_add_folio(mapping, page_folio(page), index, gfp);
  }
--EXPORT_SYMBOL(kvfree_atomic);
+-EXPORT_SYMBOL(add_to_page_cache_lru);
  
- /**
-  * kvfree_sensitive - Free a data object containing sensitive information.
+ noinline
+ struct page *pagecache_get_page(struct address_space *mapping, pgoff_t index,
 
 -- 
 2.53.0
