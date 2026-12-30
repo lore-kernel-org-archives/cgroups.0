@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798646664;
-	b=Xj0doPMUYJg/SA/pBLcy1M5l6An4cNxQb0dCRcBK36XLTN5dWKH0S/rxzi8lEDcZcQHX
-	 KO70l6PpXzBfDEgWQIOin1AGaM1jD+PfTQlmnR83kmQEXy3S8ahFsLNM3zqHlOcva95yn
-	 S09cuycFBmGtDTivlUjVfPntr3QLNQvxN2ZSBDrpaUBsJ5FRo7zQ2Cl2AymNbIYnLbWPu
-	 SASbc5e65IAXHcALwz02uipd/8KHUO0GeLIkjoeaSqCaOxvEa9Z4CS5GhEqOmLE/kGqMA
-	 lnkYB5JKpeZFaVMoSsuRFM3LsgJcoyrW7vUGcHrPJuMuy/mb5WmrElbImAtURtVdQjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-	b=vuAZMgOK0DpKgNgtayr6gCU7kIKNLdtFLhy24QwUBIeuaTh2dXPp+QNJLS0rVM5GawDV
-	 5z2uIpp4GrLvEGO/lIfR3MdS+JQvH6fAYIBYWP9HDgx8V7TJzSJ/un9uGOtLtOJJmvQA8
-	 EfjMnaO7kgui2kaLwZof7uzqkqbZPFDmIUxaQmYj6vOVZY+uiEqc7wiB0LFAXyLN6WnUb
-	 5y315oHUJZlDC4nfc+f3vXxy874ul17SwEpXMMH0Q5KaiwhgiOjZgQgp4EBYtXjXg/je3
-	 5TqJF8QnIg7Oof34/Owlem5Y8skayROQ32gb7YQEpFXsmYQYbiaJv39GNIYD8vaNCkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfMivmbl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798657603;
+	b=xRfA9mXrZRUEIp+Bj8KJ21i2Q+DmuGg+EhQmVgcm7+1we9unSk35TBBM1F/fxiwhXO5O
+	 BWHLt3VnwoqgSsmOR4DcynUIiXfSADJxrXvMgGN8cFL5UUNxbKL6vvjAYB+mr6KeMnhlq
+	 0OPsyAkbZkYXCkEY/K3Jwh4ylPCK9jQ94LhwlwHpu/qLelT/Ts97tS2kvw2V1B87KyKK2
+	 SuYfaYw4L8QExkgoL0eDgCYcB2y0cfdRi4aW4ogTxwiHkNZm5F4e4CMC6QL3FFO4kyb5h
+	 t5QEQ7vPCx8XzPo3dmscEgvDPSb5jHtkWHorlg0s2HWZhq09X9VtTRr/Z2/ofbdHC9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657603;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
+	b=ltxWNr/4vx5qXs8h4v9K47/uxQkL8FMIWnAJSI+BWXZm+iIPuDs3eaZqCBtIXXNc/vfI
+	 8L9PWHWZht2QyzvNN5V2uH8BLrgsSffKivcooH/3th+9HDobsicSdiBlQkdtmveh2AMZi
+	 cwV50Hjrl71wZcvLHHDSiGjCiJzDZHtW4QDORi2mavD4o9Qc5i1RephBUc7QWB4J+jX/G
+	 oHtJqCwuVVsAIz19NxRzi6HtSRpVlarkIYqVuN7SR3Ward5pjq6G91qJ61YoqGsJQqGkN
+	 NMemQ0lWG2Fqg5nD14syDYxbEIsShf6AIiYvKiEmgexDFuzP5YMjP+tuxxyJTbLx6iQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieF8Wh4H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EE0606A31F
-	for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 16:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EE0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37B6606A684;
+	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfMivmbl
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-513bdb69fa2so4977951fac.3
-        for <cgroups@vger.kernel.org>; Wed, 30 Dec 2026 08:04:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798646662; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j3wDOYFmLPf9YbjmhlreHvVC97ZOk4IabI0WbfiOFgyq1HOh0ykHHGCArPYWXiewS+
-         nrS3YX/uPRqB5U6nOkmVFy9OFeCZ8EOoy8dhopi6/PDHcjlrGBvxiLqLpcemiholjhhO
-         N0G8zfNxjxBVTyxEf9Xj6Pcl274c5ZcFFA/xv5YzoH54VaOM3nr9H+JuDjtk0c5JsLAj
-         lykrNBBlu2yvdRuUMzorR5Raqt0H8zzW/nhIzS8BttQd4hlXQFUTr98w+ws/4E3whz8b
-         rI1a5e/fZ1BNz8TSsoKmNSM9snuiM6TFE9r1S5eYJTZ1hZlJxN9cb1l+1/jG5GW9Ih1X
-         0VQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-        fh=1cXwNtgOUgdUBv/D0hOwyi66okVgR1hG9xWAapsRvDg=;
-        b=TLZV4AMOCdNeejtAO79byQR7nBebOIFSrR1+bu+vwRNU0szRfzZ8nxWD1QhUBjMRYx
-         2fZjZbx9NqXF/ckzMZ+YI0qcCjo6Arbu6Z8qWl1xCGEOCmBLyco5nWKtHOHhbB4LZcP1
-         l8P/aeMyKYGuZWjODxDJJd0krhjUJ/A76sYnn6bXLwYDfZALSDLezM05o02CgTXbrj+8
-         9FuCfOMHY/03DZAjjvIkdACk+VxDLGwluozcX0GYk7LpAe25+yrswUxOWyIFS27CSZkU
-         9XrTbQJT3n+U9SQ/cSJXvnB56WPC9Lj+YdqD8P9ULASprHINLNwEGzGoL31fCDxLYJwJ
-         OgEQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798646662; x=1799251462; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-        b=FfMivmbluWYncIyHXoZxhvOxftClVfQ4m9RZujzYWYQKzCotii0cALLongMlXZcZal
-         robEReFlnFK1izpajeIcp+fPaecZP9kw+wu+AY+bj4K7NRzmz28rQ2R5hH3toEPu8jRY
-         ir4MXPnNZbpdKzwg04zqg+3v0Biq82EZUR1KdqQNGWrDtgNacL1S2t3JkClo2wOSJBUm
-         3mowfwlLogmB+w4kt1UjTmTYTS/K97y+e5p9+LkzenToqjzeAB+w7kTyW9SIw4VvlBG7
-         z7+qevXBnvl2+ow3b7pSjtqfMopLm1xO1mbWidfY9PSUHGyF7JCdF2oockjzoUVBgz26
-         SIdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646662; x=1799251462;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-        b=ERgNDVPiLduEO9TuiBWpS9QAYlEYCBWGcZA5ZXq0GhU2dBztrX2WpuisDEnIIrfiL8
-         AyOj5smaJP4Md5NXt5i3ZYBwFZ6FUQ7h4rr2crXvQZyh6RJg0+ut19UYL6JcpwTwoqxH
-         hz3DOzJI+evZhOJ3WG5DIKHx4UfV6x4F33An6Ou1xzf+qb0+Z8DXjsApVQEbHnSVZPan
-         6ZpqEaGsIUSWLF9uiftNtg2VaKTZn1WilmXuXL5q0vfYOLijSVnq1ZtbjdXxbnfxJpvr
-         b7h2+Qz3LF3x5bk7fTA9DN16qcU6LoYbsKYI45gZqX8YrVfjk5oRuqHMlqmoa0ZZhJpz
-         afjw==
-X-Forwarded-Encrypted: i=1; AL+hErEkJuLiKCOzEow356iVjmdvp9qrrwbIjepTB9RsSVNesbxEkjvqWu68K7bBjfd2Pp9ntP89Z92B@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3Tri66/dgUjgALKFoZX1x86nZ1NRk7l0ao96gl0+gI7tlvLNf
-	iHMXWMApY62oF993Um7Kgt8ePL3OFrSQe4j58ysXMqeCQ/MyC9eSgDB/1GLHgptrasgCWilIks0
-	EtBemsHhf3OprPOo1L4msDo+IB4tFhSQ=
-X-Gm-Gg: AZFdTZfacidZzzR9p7xCXLudzOpt23sZBiCeL3SU1oc/+hxk9j+/LPTfCQXTN/Xqpx4
-	LM5YrQFIFA76Xw8m5UELwzcdLMO4DP1TqbOWFLeAAvXWr6i1RCWZ3yZ2yR5poODAek0Tjjb26fD
-	E11yzqouXgeHJj9Hd2H92a+CWe9T3G2k9/K/MGPxFpxsqNcvMYnGp83QHLHn22W1fjMU0jk9hvs
-	+H97m+oWSx9pMQolFA/n1FqEn6kPHXMDhwoTUN+yIl/3NO08FFrDey1ept4iCxpvBAVnZ2wAGv2
-	XOsB5TPTTsvKTADnMcax7IUxFmmnYhTEFS821TkkwFPaJXlQCavt9bky8cWmEAXHRbBA1cxjqTj
-	H4jBgb915mNvIcrrCE9ReUIDqhCHvS5/NJbDcq5wb3E2FunDFwpCL7iBx0Ookzk62g35aByV9d+
-	O5kbY+T09MxOwc
-X-Received: by 2002:a05:6808:c236:b0:581:4c78:2927 with SMTP id
- 5614622812f47-5899cabccb5mr21861368b6e.36.1798646662659; Wed, 30 Dec 2026
- 08:04:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieF8Wh4H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 891A01F000DE;
+	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798657602;
+	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ieF8Wh4HDvskaTkroyctZXNVY3EEtcU1PWJgfdegisVXOUyaIG6TPNMZ3gh19e9Zb
+	 z5aLAJ3k8vYBHByABAPhh8EM6amA6f8fto8Ay/cHmQqsfD0yg6hlObHIMchcxfASy7
+	 6wSJgGIv/qFa9WteURCEsO9eL9GOsHvA4AvM87c8XiUYNBNZJsE/J1i+KgeIpoF0oH
+	 aNj3pYtqEYL8q/aIcZcX915YIK6NpkCGBAz0PYbz+zRImEy/v58Fh3cXvViMsXa7Id
+	 xOTd3DoN1QGktzsHgMH60ArB0Cc/jyweEnNLc7OMWGajeGZc5YpLvsmHeNvq8Iaafp
+	 tawCVLeThuHRA==
+From: Roman Gushchin <roman@kernel.org>
+To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Cc: Tejun Heo <tj@kernel.org>,  Johannes Weiner <hannes@cmpxchg.org>,
+  Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,  Roman Gushchin
+ <roman.gushchin@linux.dev>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
+ Butt <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
+  Muchun Song <muchun.song@linux.dev>,  Vlastimil Babka
+ <vbabka@kernel.org>,  Harry Yoo <harry@kernel.org>,  Hao Li
+ <hao.li@linux.dev>,  Alexei Starovoitov <ast@kernel.org>,
+  cgroups@vger.kernel.org,  linux-mm@kvack.org,  bpf@vger.kernel.org,
+  sched-ext@lists.linux.dev,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
+In-Reply-To: <20261230135934.77825-1-moha.bekh.pro@gmail.com> (Mohamed
+	Bekheira's message of "Wed, 30 Dec 2026 14:59:34 +0100")
+References: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+	<20261230135934.77825-1-moha.bekh.pro@gmail.com>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Wed, 30 Dec 2026 19:06:42 +0000
+Message-ID: <7ia48q1637wd.fsf@castle.c.googlers.com>
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -104,34 +67,66 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230135934.77825-1-moha.bekh.pro@gmail.com> <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
-In-Reply-To: <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
-From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-Date: Wed, 30 Dec 2026 17:04:10 +0100
-X-Gm-Features: Aa3M54oj_gG1LHDw5ylbeUIaHcS_efI9NWe3rAuwIYWMD8KcSz_LU3lKFmCwTxg
-Message-ID: <CA+TGQ+obgV8ez2MXT6J_mHMc=vyfz8zb_xGP+TN2d-k8mE1ZkQ@mail.gmail.com>
-Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
-To: bot+bpf-ci@kernel.org
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, 
-	roman.gushchin@linux.dev, mhocko@kernel.org, shakeel.butt@linux.dev, 
-	akpm@linux-foundation.org, muchun.song@linux.dev, vbabka@kernel.org, 
-	harry@kernel.org, hao.li@linux.dev, ast@kernel.org, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, andrii@kernel.org, daniel@iogearbox.net, 
-	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev, 
-	mason@kernel.org, ihor.solodrai@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain
 
-On Wed, Dec 30, 2026 at 16:17, bot+bpf-ci@kernel.org wrote:
-> Does that match the tree this patch applies to?
+Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
 
-No, both traces are from v7.3.7. Since ce857f202923, refill_stock()
-calls css_put() itself; same deadlock. On a79543c10b20:
+> kmalloc_nolock() can be called with a raw spinlock held. BPF local
+> storage uses it, so it runs from sched_ext callbacks and tracepoints
+> with a runqueue lock held, and charges the map's memcg there.
+>
+> That charge can drop the last reference of an offline memcg: when the
+> per-CPU memcg stock is full, refill_stock() evicts another memcg with
+> drain_stock(), which calls css_put(). An offline memcg can be pinned
+> only by that stock, for example after a container exits with live
+> sockets. css_release() then queues css->destroy_work, and waking the
+> worker takes another CPU's runqueue lock while this CPU holds its own.
+>
+> This deadlocked a 24-CPU host running a sched_ext scheduler that creates
+> task local storage in ops.running(), while Docker containers were
+> started and stopped. CPU 16 holds its rq lock:
+>
+>   raw_spin_rq_lock_nested+0x27/0xb0
+>   try_to_wake_up+0x261/0x860
+>   __queue_work+0x191/0x5c0
+>   queue_work_on+0x91/0xb0
+>   drain_stock+0xaa/0xb0
+>   refill_stock+0xb3/0x1d0
+>   obj_cgroup_uncharge_pages+0x47/0xe0
+>   __memcg_slab_post_alloc_hook+0x405/0x540
+>   __kmalloc_nolock_noprof+0x473/0x4c0
+>   [...]
+>   bpf_task_storage_get+0xb8/0xd0
+>   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
+>   [...]
+>   __schedule+0x155/0x17c0
+>
+> and CPU 15, holding its own rq lock, waits for CPU 16's in
+> ops.dispatch().
+>
+> sched_ext is not needed: a tp_btf/sched_switch program that creates
+> task storage gives, in a 4-CPU lockdep VM, on the first trigger:
+>
+>   WARNING: possible circular locking dependency detected
+>   memcg_nolock/114 is trying to acquire lock:
+>    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
+>   but task is already holding lock:
+>    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
+>
+> followed by an RCU stall in try_to_wake_up().
+>
+> Any css_put() from such a context can hit this, not only the memcg
+> stocks. Do what obj_cgroup_release() does: css_release() adds the css to
+> a lockless list and queues an irq_work, which queues css->destroy_work
+> on cgroup_release_wq as before. llist_add() and irq_work_queue() are
+> safe in any context. release_node shares storage with destroy_work,
+> which is only set up after the css has been taken off the list.
+>
+> Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
 
-  queue_work_on+0x61/0xc0
-  css_put+0x11d/0x130
-  __refill_obj_stock+0xec/0x3e0
-  __memcg_slab_post_alloc_hook+0x4a8/0x6f0
-  __kmalloc_nolock_noprof+0x5bc/0x660
+Acked-by: Roman Gushchin <roman@kernel.org>
 
-I will fix the changelog if a v4 is needed.
+Thanks!
