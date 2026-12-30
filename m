@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659867;
-	b=3CLtb+1tJCZFPSuYW1doKb16oAment5MDe6Bep6QCA7EUqYalD+0U/WfEaq3jHzyaox2
-	 +Q47T8Xrhl9Bmy9JRVE9AAq3Q+xby8Px+aoKzWAUjhakPER03mXVfeEKhR62K/EpdS5jx
-	 4mMYASszAzp3Qo2Fn0H9n4XKrk/SqJTpQw+ikclRV3Xc+4wqE0L3IEpwONYfqbUMINnX8
-	 aYoDsOf7NnfRFggpHfj50XTRTK9sS9NNtLP5Q6JTXXquTMhtbACJyO779cmAbs8mFDCim
-	 s3dqD/sVbfz750+gxyZMUW2GVJj9xyKOzlGgUHEofDpHLnPbZB9+8B2zf+/y/OlEQqA==
+	t=1798659876;
+	b=WLiINUqZ3rymmaXuPN2WRS8aboIQ9mlqe35STo7AL+ddbD7VM/mACfaW/9C/8WvAMwbo
+	 NvMB3Qs3YHjuDTCfkoujbHx/i6GbopTg8MK3J82YxJLaC4cGqob2O9FsGMSnqbFagWcDe
+	 sexNi1JdlEnFOawkDSpPmlhVS+moCGoVm2Y6GxhcTT+EWju/pASGScV14c/VdtI1GiZY6
+	 zR4yL+CErwaeyL7ggHL4ZijRp8KM1IGbLEj5LnQHWV5yUrb9wWdbjRvNB3g8V6fuUdwcz
+	 3ybOp84WlXjDWQ7FUKOj+G7TXfPKUYHRvSnp2smctnR1M7QW3bQsxCg9W7u0SdR2IdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659876;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=cJrRGD7fJ2JWsGruL0B33xvy+yqBIj0d4h8srhLHNf4=;
-	b=oTh1k7DqjkHmrrPma4XkCZa/rPJa05Z8r2rtRKLnBGpB9cAtTYqGxYEpg5oq8bwb5rfB
-	 4fNnaCmsnFOcYKmiKkq1BjmuVr7OjvuPcHdUdZDDeVUm1w9ArVE9zf2TTAdLvvkgD5jRB
-	 pRhuYRomHArvmsxLOxyTRkoi6LRPnHPSu9/q+awc9APdF/Gh3+2W7gPmmYmlMwrgX6GGn
-	 nloUS4zh8T3ZL6R98+Wr3dbla5oNIcnwDQPNHY4MWKOCUFIhMqXy0DHzpiJuM1lsiTNEL
-	 9FZZXTtq9D3YOuBolXQwpwQiV/9XJW6Hun4GgcC82ATPOQ1EZA8XStDnjBdufgwGMHQ==
+	bh=dP44tfohm5nBB27UpOApH6xV2SjkCgpJVV8GkcNkqcs=;
+	b=kTJxjgsPCW47XegAsmChZoSkC1vknfaHXOzjkbhQ74Zet8J8/xRgGd71XEmE3XTFfZky
+	 rbFBU5qtr5PLGafpuqRSInYnmlgVLXgVew31XUrbakWw9UB4iJzKCG4UE3lHzYWpWOp0r
+	 gCc3JDEFHsL1EEM95V6Go8JyPxfLaaVJpbZvqbuP8eWnUDbNv38EebkSx3Oc8Fp2wjPdN
+	 AomXg48gaUl5UvACtPzp8iDAcSGAv7OUMvUXjMfvjAxSX6ETp/+eRT5wM4tzADbNXMxLo
+	 2YvMm16ZNnu/tXmF5JfCROGifzfiE1A0w1irGYgsOj0EEVjgbGfFj4cp/ftf8sldCDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N71b5/UE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVsRu26u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B153F606A683;
-	Wed, 30 Dec 2026 19:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C13606A31F;
+	Wed, 30 Dec 2026 19:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N71b5/UE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC14B1F000DA;
-	Wed, 30 Dec 2026 19:44:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVsRu26u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 109571F000DB;
+	Wed, 30 Dec 2026 19:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659867;
-	bh=cJrRGD7fJ2JWsGruL0B33xvy+yqBIj0d4h8srhLHNf4=;
+	s=k20260515; t=1798659875;
+	bh=dP44tfohm5nBB27UpOApH6xV2SjkCgpJVV8GkcNkqcs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=N71b5/UEaFjQz8hSOhyDxpC1fROu9I1WO8NI6uTh4Xp8hNg+s5UBjv7FEDDKqDoYb
-	 D/fHnzJBBQgIqHU7X2WMll/+mJuR8q/2/pVfOeYBSFtg7vkYWO8eswSK9yscvMwQKi
-	 QtnbRnYOuWjXKQkAjzM3YZ8PYTymhsgvscaiOvPQDF9M153I3tnr7BVV/AGzcjd6+7
-	 CMNFQQObUagj9rWCn8EKU9LcFWW756r6sz0tJAfLN8BtUdcoCgPJWDwhgdLJrFNiiF
-	 R6oTSRU2AdRz7Jz5bOzI4PDW69GmF5KUZH+/AG7TrBsfv1M8FA8p7FUtba/k7cntXM
-	 TRo7zfygMzFSA==
+	b=XVsRu26uegeAljgLa6A6VKZ8ZeMeEDDBSjmPuese83JbJeG6RNIZvubaXpc6F5lyO
+	 KLdIbQeImSjbGMmHawahuIw2plCur54ooyRv8aA6IHSSGlsHV98gQ647Vs5EDKdDfE
+	 gQjGIMghivl6HFJm79p3valwbvaC+ZeO3C1EYV9ZH8p30/UICXXY4QYJrXQcDrj1lV
+	 h6PFisq+YaKpUm++RiQBIAXGKDVWZuamrDwGnBR2KZeboLN1hz7I2yOu19KtJaT5fD
+	 IjVmBao4Pd6/3CikTwYcTtrDdNTeuF8RpII+/LPl7dBk25r2MBqNCtHz4kNIArTCGh
+	 riIYA5FqDOvFw==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:21 +0200
-Subject: [PATCH 07/39] mm/page_alloc: don't export
- free_contig_frozen_range() to modules
+Date: Wed, 30 Dec 2026 21:43:22 +0200
+Subject: [PATCH 08/39] slab: don't export kmem_buckets_create() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-7-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-8-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,27 +82,27 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used free_contig_frozen_range().
+No in-tree module has ever used kmem_buckets_create().
 
-Remove EXPORT_SYMBOL(free_contig_frozen_range).
+Remove EXPORT_SYMBOL(kmem_buckets_create).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/page_alloc.c | 1 -
+ mm/slab_common.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 3a74f7959fca6..cc504c2f96823 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -7829,7 +7829,6 @@ void free_contig_frozen_range(unsigned long pfn, unsigned long nr_pages)
+diff --git a/mm/slab_common.c b/mm/slab_common.c
+index d4f1649c36bc1..aa173e8a4c99c 100644
+--- a/mm/slab_common.c
++++ b/mm/slab_common.c
+@@ -537,7 +537,6 @@ kmem_buckets *kmem_buckets_create(const char *name, slab_flags_t flags,
  
- 	__free_contig_frozen_range(pfn, nr_pages);
+ 	return NULL;
  }
--EXPORT_SYMBOL(free_contig_frozen_range);
+-EXPORT_SYMBOL(kmem_buckets_create);
  
- /**
-  * free_contig_range() -- free the contiguous range of pages
+ /*
+  * For a given kmem_cache, kmem_cache_destroy() should only be called
 
 -- 
 2.53.0
