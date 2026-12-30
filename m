@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660057;
-	b=seb1jcbgAKYXAjoqdqevtc5XagoIbRHhIi+U6GHIh+5sESPEabgCn9gbkERa16SuCkrp
-	 x+/LV0aZ2Br5KIlYwszFU13pXCpyc0S3It2QAj3X75leUWTIfi2baUcGnalEP+EHWKikM
-	 wbytOxVwIgSYCPMigvuXtPe6QQ6781mi4SDd7cemb1IEFaqVoVUyfhjwSQItXp15OVEV/
-	 +zgZkI31ePtI1YjdioN06QLDlOJP3vvdwxVpDHpGLjyHQEwFfG5wLKlu0B+yNdm0/pssv
-	 L6otdPF896Sf1TZ97I3MSzBefb8Ud8tkMXPIuw8mLPlr4vgCVfmwRVC1ZQNo1Xaq9Fw==
+	t=1798660065;
+	b=kdsLfLI6V0XY52djxu5MsTnF4wmR+vTc55JXN1T45ztQHsty54PM/xnylODvbT506dQq
+	 fJlcBrRMXYObPWGImNyZJ3CSn5tXQMwE71kp89y+NIgc1423YMVW4rzb7/2aCpBR9YR1i
+	 LNnYLm8kPsjzKupCZbMWEeEP/wtZfSDDo0CO3UDdR6+XO44OkgHIxUWPV6N2IIEPW3rEp
+	 bsCkWOGag1zkdtVuQsOCj171rXTW8Su4B+ScglGIeM9ij77oasWdwO3qBhhV1CAUNpZVz
+	 9CxC8fbNBY/7M/1f/MsdkpV+nuS00fTR4meQL4GtxQ990vMqkXhHRPzrjJ2i4m5+tkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660065;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=Ezu5CO4huVG0ZC4fEADYKoeU/uG0DVLFzMyx73InfXE=;
-	b=JyHg14udsrbFhAHA7s59ORgYGsbmSnnNIZ294gstAXZiNjfIX7TE+QQrcj/eHiV8+fNL
-	 fxyiEQwoW/FM/5A3Btdr7VnjK0sQlO3u8UIp3BkIQphFjLH3eUHNW0KIc/adc4KroKI4N
-	 Ta/nHK5UenazO7BhAmrfvxPG1Mf5iFHURJ2hoa3YN2eXpm6C0VtewifqAX6jlHy4hiAc9
-	 TF2FJS8/N/px/qw77PzwVIxN2etinQ8/N24oU+yfGK6XEBvTNnT1LN0AZYQW3qlOhEVm/
-	 Gc7aUXJNE5v3Jr++tlEFLMrKwbUeOaNTA+HTSC4JVbuzQiCwo88DIqJcIFTnTamExoQ==
+	bh=PT/wbfVWhlbQbl5mIflAneArbSLF3EWdNFTa51Wvxio=;
+	b=JGVoiSNAS6nJBsQup6AarCrJOmW3hq4U5RkOLfCgytVoPHRq598hwXUg0FPliqCCSNfQ
+	 bXqmaQ9q5BEBiQBcaaY3+wpxKPe8sUZRlHryqU2vIaB0zoyRkoWU470fG0A+WvTwKon57
+	 wxIz4DQzr6zbmvxBUS7H70SyJuBRwBYsR5BUb9qlbdv5jsLu0ofTPQyC3cs/vzTkyoPZW
+	 /+geQiy+nrmgB1Xe7qEpOqAlrbXoKEQHVLBO2EcB1tqblf25rq8Z3nY9f9SucgfdPoKsK
+	 yh+xbzB7cq8aphaJlGaGL2Y2itwXANMaN8w2rlAncrWwYruD1D7vucx/tGLh9oIuHTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0s8Dhtt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9kPSTcX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A27A606A31F;
-	Wed, 30 Dec 2026 19:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9153B606A31F;
+	Wed, 30 Dec 2026 19:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0s8Dhtt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EB61F000DA;
-	Wed, 30 Dec 2026 19:47:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9kPSTcX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC701F000DC;
+	Wed, 30 Dec 2026 19:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660056;
-	bh=Ezu5CO4huVG0ZC4fEADYKoeU/uG0DVLFzMyx73InfXE=;
+	s=k20260515; t=1798660065;
+	bh=PT/wbfVWhlbQbl5mIflAneArbSLF3EWdNFTa51Wvxio=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=n0s8DhttQRbqXImORj/w0d05j8SWJqZxdPsZHxsbGpxcuisBkE8Ea95xgX/nWeNC/
-	 y6pkIeQe/0+3BvvYsEOfzUaw87RBHWguoYrcypX2+SbhmbzqtJHTVrVOjVRNDQynWH
-	 r3lbX+dlR0eCOyebPbVs3AwfDR7zCF969uDyl+IWO9VUCenkfPdRL5pxC0ezaqROwS
-	 m8vEL1TQ4h/8+N6+QzIqQL+eqPvnTkKHhcy2bErw2Wm9hg+4YMzStjiRZZHVogovhn
-	 r8SZNNJ5IX5+6C7A3c8GsiRImHIFvL5lFnhFiLAFDjn4xgPOKulAvmv4ev6kwREVOR
-	 8OQA6dmS8VeIw==
+	b=h9kPSTcXmkR+y+b0uhCx2scdMbhjt/mvwQZB3W4D6mlNHvOmtg0OYdlx1gyeOX9ts
+	 fCh/TLX0jo5DUYH5mw35y10lNmDDqJyXqYlUdsPq8q/mb7P3OShBTcYgrWhXx9oolw
+	 pZ+GHfI608sEweuaba86ldUKbpVGMLJmoy+cDOquW0n3i8HKj9xdYnUh/mCEHvSceI
+	 c4Sa1Eyidfq/nJo3DeyzG/k087KnprbL6Ekd5gHUXpWbBX/YB5QFufVo6y6rvA8O6F
+	 vP4nAVh/Y/SggLJ4wjglwiOs03hxNVaNXO6yP9LhfBgOHvQkrEq65WZq4oQRn3WIHd
+	 lsrwHo8ztVIWg==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:44 +0200
-Subject: [PATCH 30/39] mm/memremap: don't export get_dev_pagemap() to
- modules
+Date: Wed, 30 Dec 2026 21:43:45 +0200
+Subject: [PATCH 31/39] mm/migrate: don't export folio_mc_copy() to modules
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-30-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-31-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,29 +82,27 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-DAX was the last modular caller of get_dev_pagemap(). The calls were
-removed in commit 586f61682816f ("dax: remove the pgmap sanity checks in
-generic_fsdax_supported").
+No in-tree module has ever used folio_mc_copy().
 
-Remove EXPORT_SYMBOL_GPL(get_dev_pagemap).
+Remove EXPORT_SYMBOL(folio_mc_copy).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/memremap.c | 1 -
+ mm/util.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/memremap.c b/mm/memremap.c
-index 11d1746077c5a..f705b604d7cbb 100644
---- a/mm/memremap.c
-+++ b/mm/memremap.c
-@@ -411,7 +411,6 @@ struct dev_pagemap *get_dev_pagemap(unsigned long pfn)
+diff --git a/mm/util.c b/mm/util.c
+index 8073af6708fbc..5e40f83966c69 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -789,7 +789,6 @@ int folio_mc_copy(struct folio *dst, struct folio *src)
  
- 	return pgmap;
+ 	return 0;
  }
--EXPORT_SYMBOL_GPL(get_dev_pagemap);
+-EXPORT_SYMBOL(folio_mc_copy);
  
- /**
-  * pfn_has_dev_pagemap() - does @pfn belong to a dev_pagemap, dead or alive
+ int sysctl_overcommit_memory __read_mostly = OVERCOMMIT_GUESS;
+ static int sysctl_overcommit_ratio __read_mostly = 50;
 
 -- 
 2.53.0
