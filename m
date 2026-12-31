@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706494;
-	b=CHz69dAmQFgr2UowWaYAicCfS4Epj1vZsDTXxKjAwH5Nss8k0X76B8aIkgBFtGL0T5LA
-	 Zo4HCmbhhZHtD57YXWB4535uT5WGMfxFW+yZtnQKUaAFKVV1P6Ak5mOX7WaeiOkC5qvU+
-	 KPHqfwWI8FTTaELPH9uXRxSMXJJ+eqcsRx5bthERqcz2WVC787rLKeoN8jd88wsvsLP2/
-	 Cthu+XRgJoam8857XIjDlwBf6IOFSVsRZrse3iaMt2Dw2Vf+0eBK2dbYJQDFt3IbI4UJu
-	 L1XKtO8JT2cnvUV/XnU/jCtsp1o0VS9FYvkmMEmN++OT9/hj+ErLE5CElx7yL8yZxvw==
+	t=1798728748;
+	b=rdCWdrLXalBQ7G7f1SCCveAJ+dONPb6nbpGe04fIvYi/tZYpCAM1o9zgH5GQQ4AsEViT
+	 Rrk4czofk7cQcDTB5uFnZM7KjV1XUczq4FnZRLKSzVIIGYn2KCbDgohAuZQQWbckWUaql
+	 Ba43oYNjUspPefCrTl6gFxhWwfLeZope93quMFqMNZv2hjzNKCkQVECo687TIpuaCFiyK
+	 wAEkjhv63HoWR0vNpz9jGosHAq/XnaCCjmvF6cLBccEpeyN6jP4DGLS/zmuyTqdm9ejYv
+	 SNMuQY09bknXpWTdjxLSSJEUfUFiEHuQsl6SfXeoy9gMVLn7uMfIr2FlpWtuT54OSwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706494;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
-	b=SLZibHR5v4wK96jqWDGxN8dR8bhRDn9FqMjh3GbwEGBxiK1LpEm8Tz+quRUNmxik/XDt
-	 49hducqGdH74I2Xb9bM0dBFME99ko+ml6Dkyma493ea71ORrMf/guHSw8jJRuM1uaycZG
-	 IpmVBwtwtlPzMB6ImhxWmPMn7nwUqypoB1j2YrFVcJMj28uyEPee7k2Vvds7ouNH8biXZ
-	 wcgcit7w7pdGADQTTcTWYTEwc5AJENM3ZKrJPTEmiqYZUuhNxDkFvDIRhCoMHSY5jXRqM
-	 u0HOWik3nyTW7evbtvuK3WjCPWNU0c2bLsuI7KfQTtlDGxSjMqQx/UgAwZaqHFpFbow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728748;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	b=Shdg3rJrT9wBrvdqutOUPnlJgBWLl3tf58pyQmfYPnObJe71sb8Xfn2u9CUQzgQI3b++
+	 QqYsd0BRcTkeJuNfs4gfd29ZOfhntbbp9G5dAIru/kPYi8582ah/rZF2CfASgfGk+puQK
+	 qFOdccl6umuJ4HQ3FlkmYs4ORoscjMMwDWgOTttkGu7d561TNXmJAuuPx1vGmzsidsW7N
+	 xpLbKMUpVJYvzlyJSBR0PBiY5ToBO2CR6kFLzP57cu2Si7MicYBRI1yTQvcqaWNoHEMb9
+	 oWWNp3y0rfiXMY0hiVhZvhCaE7d6UUNrgzaWXb5HNLo9PQJx2J0zX0sh1+DZrKDPRiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="YbZiQR0/";
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DC6606A683
-	for <cgroups@vger.kernel.org>; Thu, 31 Dec 2026 08:41:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6DC6606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F36606A31F;
+	Thu, 31 Dec 2026 14:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F36606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YbZiQR0/
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f1507310a7so3439189f8f.0
-        for <cgroups@vger.kernel.org>; Thu, 31 Dec 2026 00:41:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798706492; x=1799311292; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
-        b=YbZiQR0/vL7//e6GABvk1bT/Pc2qrQOW3RmqJPi0tWp6GdoMWR/qmJCUJRcYGxryci
-         oUJg6o4B0UHgU9xthjUIyFqU3k0T/ZkrgluzOX0NbgzTepaXXQ1kPYzX2AF5DecvZaR+
-         kHzWkj3OmbMyn3BCyv/uGvhi1AmKNLMtSHldcGP30VVbyYYu30EyQyP9IhRBlNpS/h6F
-         Oyt41jM/iRvRyPWZ4rMiDvjBhgI1/DYs6BAWXoV7Cb9QsXUwwcs3a+T2tyaidXfu1lcj
-         ZsCvqdEOo7ArzwAUY2XLqWKqr6PzAUvtoAEn8wFFgMx7U9uZfV98E3KJtdUgaEoOQQyC
-         PIdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706492; x=1799311292;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
-        b=j5ZIrhZ6glHx3sIGlRW+Ihlt6eP7NoCanUa94/f3JzFgPPt2qPoS1FlhspBZjyWdkv
-         da+4UcSxovFEJzNavw0nXt400AmIUrftTDIeDwjxxP0ugwCDE9DNvUkw/BexEn0zRBoo
-         pt3/Eh0ZpIGU1vvLFpvKgMlH7bgypjpZoBWp11S3IEbQ8WdrI5xpFEOIhHlsOaIyeYS3
-         7zpMTdKL8JFDORuTkigKrdVtVsXj77Dci3GuP3j22IfnLTijmD8cXMZeY8hqeLO/zysJ
-         gvodI2QTrgtLOsdm0XDZxYxnc2W2pQPJ8cYr1wvsTVHtOYGe8hRM1xAxjQmSJwCeJVs/
-         Xt4g==
-X-Forwarded-Encrypted: i=1; AL+hErGhXAQBqgX1F/OkhBJeBAb+pRPabmSybF+alKA2uaQexwJbdSqXj7EE37BKIdJ+oHzWITZMnkXj@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSXuner6vKAEwVty98PPcWuGq3kIdq4N4nOCaY00JF5K8tBkxo
-	ugBzh5t4qC0u080cNoa5MeBIlBR6WP77KmUC9F0fZFhokGHCFgw64IQTk30olYdTTMdcBTbx84s
-	zo1ckclk=
-X-Gm-Gg: AZFdTZdCmedBziICX/rUFZ8YW+qozGc2i4doVClTEHneV7lsueIyw1nMweUKFpVL8fy
-	uQFNZU+ZWClQT/clqZrTXKrlYD2s2LyEsAvan2XnCZcXzqGDKHXuU8nNDCG9R6CNOJZqdtznlQW
-	KFe1GzdHtx/6CIph8kTtxzS9ywr4SOZNbqNJXEoq2frGN0/R2vXjbjylE2hJpTjiRkiHQYelKh9
-	WEz+QyXDpMpGEVSimzQ3MTCCi8dlhadPCqh1viwo36Nrf8N0vJYa14U6RbIPpb+dWh0D0mditsw
-	GwyR793iP2AJAXMuZRUE6gfbQ6y7EWXlZ/GrqE3Ou9ENKlydaQKWSc3Pv2mIdWiGztiomNc2Rzc
-	RhMSz/PmbqupG21YtqMacjePuoy9cPu+9/oTRPafgNLXQZk8QIkcjJ+u4LtkCkm95cD8f4lofFF
-	yyTCcaz4lVT2d246Oh+zMtU+NjrCV4IZBwQ6dfViLlX6Mp+/D2zYj/Wryzv9gS6818kaCwZgJZM
-	qgD+HLZm/BDseAzEwpjxdItlWMjAqsZiAMzWH0GBHAmnQgxdp+6d0DEePhHZ7S3h4ktyYuoh768
-	zF7lXA9g1dTQBYj++Lp7mbKllmegCJXyHtIhgzrkVmGqUoU+8iF6uPaSpvflNg==
-X-Received: by 2002:a05:6000:4509:b0:4f1:6fe3:203f with SMTP id ffacd0b85a97d-4f16fe32149mr10687225f8f.3.1798706492323;
-        Thu, 31 Dec 2026 00:41:32 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm68849468f8f.42.2026.12.31.00.41.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:41:32 -0800 (PST)
-Date: Thu, 31 Dec 2026 09:41:31 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Robert Kolchmeyer <rkolchmeyer@google.com>
-Cc: linux-mm@kvack.org, cgroups@vger.kernel.org,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
-Subject: [PATCH 4/4] memcg: wait for stock draining before retrying the
- reclaim loop kernels after f735eebe55f8
-Message-ID: <azYVO9bBB32BOeqn@tiehlicka>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=wb4slkruhzajraxt7ghztvx4ni.protonmail2; t=1798728745;
+	x=1798987945; bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=hnc9hihSb+kfq24WQ1VuFVkdF14GVWzAs/IttPo2WLona4YOWq9yubPC7CWYnnR2p
+	 C2FjLNDffrUBBcSNLTQe++qG9jd8QyHD8pzIfSFjsECtpNra1FtD4+MV54HlqoKhn4
+	 9qeQ2AG1X4f6TZ+5LeqjR65KL337SU2+B1nHY6y6dzAP35s1ARothvS07+x8O5k3+H
+	 y1e7KICehCYFqzAfTLfqxtkadf/zuyVFo266+SchV0bpLVP20kgQBFakzyseVQHbPG
+	 9yMPvFsGHWpeM6LEckw1wrNZYkv+vxFe6OKVNurK9OX8KFGgiHmpzMmUfLsNC61kwW
+	 sgsSRXuzAiJJg==
+Date: Thu, 31 Dec 2026 14:52:18 +0000
+To: Ivan Bush <zzallirog@gmail.com>
+From: 24bit192khz <24bit192khz@proton.me>
+Cc: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] block, bfq: fix null pointer dereference in bfq_end_wr_async()
+Message-ID: <f31293bc-1909-4b8f-b29b-c10e6a2c247a@proton.me>
+In-Reply-To: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+References: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+Feedback-ID: 209992423:user:proton
+X-Pm-Message-ID: 4094f222a04d38add7832be68052f07fc6d192b3
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -102,94 +64,54 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228175443.1531068-1-rkolchmeyer@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-After Robert's confirmation that the batch size change alone fixes the
-issue for him I have updated the changelog also for the originally
-proposed patch to wait for draining. While we are still discussing
-details and will wait for Andrew's patches he is working on, let me just
-repost this one as 4th one in the series. I will defer to other memcg
-maintainers to decide which patches we will get merged in the end.
---- 
-From d3dd6f2037bd1f72cb6870a1ffad1d6b88537f38 Mon Sep 17 00:00:00 2001
-From: Michal Hocko <mhocko@suse.com>
-Date: Tue, 29 Dec 2026 10:16:53 +0100
-Subject: [PATCH] memcg: wait for stock draining before retrying the reclaim
- loop
+On Wed, 23 Dec 2026 10:26:40 +0200, Ivan Bush wrote:
+> Writing 0 to the low_latency attribute of bfq oopses if the queue was
+> switched to bfq while a removed cgroup had bios in flight, and these
+> bios are still not done:
 
-Robert has noticed that their workload with many small memcgs (~50MB
-limit) on a large CPU machines and 64kB pages has regressed after
-f735eebe55f8 ("memcg: multi-memcg percpu charge cache") and resulted in
-way more memcg OOMs.
+This happened to me on a real server, without trying to trigger it, so
+it is not only a theoretical case. The server runs Proxmox VE with
+kernel 7.0.14-36-pve, which carries a backport of 5e9220389920, and many
+containers. I switched a busy disk from mq-deadline to bfq and wrote 0
+to low_latency right after that:
 
-While setting NR_MEMCG_STOCK back to 1 eliminates the problem the async
-nature of the underlying draining makes the whole operation very time
-sensitive. Especially with smaller memcgs reclaim rounds turnaround migt
-be quick enough to be faster than the draining work to finish.
+  CR2: 0000000000000160
+  Call Trace:
+   <TASK>
+   bfq_end_wr_async+0x41/0x80 [bfq]
+   bfq_low_latency_store+0x1a9/0x1c0 [bfq]
+   elv_attr_store+0x85/0xa0
+   sysfs_kf_write+0x72/0x90
+   kernfs_fop_write_iter+0x153/0x200
+   vfs_write+0x274/0x490
+   ksys_write+0x6f/0xf0
 
-Fix this by waiting for draining if the reclaim path hasn't made a
-sufficient progress. Waiting for workers on (potentially) many CPUs
-might take quite some time to do this only after the reclaim has already
-been active and we checked the success. In most typical case draining
-would be done by this time already and there will be nothing to wait
-for.
+It was not the disk with the root file system, but the whole machine
+still hung and had to be reset.
 
-Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
-Signed-off-by: Michal Hocko <mhocko@suse.com>
----
- mm/memcontrol.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+I then reproduced it in a QEMU guest (2 CPUs, null_blk) in a slightly
+different way: a task in the child cgroup submits O_DIRECT AIO reads
+that the io.max of the parent holds back, and moves to the root cgroup.
+The child cgroup is removed, the disk is switched to bfq and 0 is
+written to low_latency.
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 51f6aed05df0..56bfb621034a 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -2457,6 +2457,24 @@ bool drain_all_stock(struct mem_cgroup *root_memcg)
- 	return true;
- }
- 
-+static bool wait_for_stock_drain(struct mem_cgroup *root_memcg)
-+{
-+	bool ret = false;
-+	int cpu;
-+
-+	for_each_online_cpu(cpu) {
-+		struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
-+		struct obj_stock_pcp *obj_st = &per_cpu(obj_stock, cpu);
-+
-+		if (is_memcg_drain_needed(memcg_st, root_memcg) && flush_work(&memcg_st->work))
-+			ret = true;
-+		if (obj_stock_flush_required(obj_st, root_memcg) && flush_work(&obj_st->work))
-+			ret = true;
-+	}
-+
-+	return ret;
-+}
-+
- static int memcg_hotplug_cpu_dead(unsigned int cpu)
- {
- 	struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
-@@ -2928,6 +2946,14 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
- 	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
- 		goto retry;
- 
-+	/*
-+	 * pcp stock draining is async. We are failing to make a sufficient
-+	 * progress through memory reclaim so wait for those workers to
-+	 * flush their cached charges and retry.
-+	 */
-+	if (wait_for_stock_drain(mem_over_limit))
-+		goto retry;
-+
- 	if (nr_retries--)
- 		goto retry;
- 
--- 
-2.98.0
+ - 7.0.14-37-pve: oopses, same trace as on the server
+ - 7.4 without the patch: oopses in 2 boots out of 2
+ - 7.4 with the patch: 3 boots with 3 rounds each pass, no warnings with
+   PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, all held back reads complete
+ - control, the cgroup is not removed: 3 rounds pass on 7.0.14-37-pve
+   and on 7.4 without the patch
 
+So the patch fixes it for me. I can send the reproducer (one small C
+file that runs as init of the guest) if it is useful, for example for
+blktests.
 
--- 
-Michal Hocko
-SUSE Labs
+I write under a nickname, so I leave out a Tested-by tag. An AI
+assistant helped with the test and with this mail.
+
+Thanks for the fix,
+24bit
+
