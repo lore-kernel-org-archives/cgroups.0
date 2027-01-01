@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798783970;
-	b=fARVqI+x08VUevWdUPFSEaCx8MXSerDwhnYGTJpuzZvty3y2+/XLEfda4b9Kyllsxr8J
-	 wp7kgQPz+TQMBobmRu6bg16+HeVuD3R3Sg24eBZWkZZsfvm3OFe9yT+ipujjVX55ysHxz
-	 HR0BqRd/imVlKAxgNdmrio402fyFnPFtqzzNSD4hVt1RMDdrMGe4gHnV6lQV3i24fE6o8
-	 ZJgvWzxqLnJwFLL1mR6HmVTkZYJf8egXpoU/O1gQFRRQShcow4lu4WnWx9e0QbplV7Jh6
-	 e72F9bUJjIdwElJfyE67bkBwmbOup6jTIrq/vyi0xZRYTuwf8WNPpUjP5oMvSEUjC3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798783970;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	b=uCW3DC0a3zrPZ9Od3HEok6G0LMk6S5CLs2Ctf/SYD/lCv1hwyFJmzDxrubH57eJkK/IG
-	 CzOOpYeV106tZFw5YTxNLhLwmb4zhG+4dIZYF879q+pMyFDoYskv6lU993FeiSG4tLxlI
-	 iEi9Lbo8Q6HqWZGP9zkMemrcOZRxLETyT3oQ8Rg1NaerdoK1ud1wD7kw3BG8JwWPbWJZ2
-	 OfWYsXTX0twT+jpOkpjFmNogeWHTaBEhCpyA5T77OjRVy/fG6mGbyP5UsAG/T6N2Kr5J3
-	 ZdZ67hMbu81XtKaBZMltOvc1xxdsPaF7GmpvqafXRVz061NyEIj5ZQ0K+FIt75iQObw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoT9RyyR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD4606A31F;
-	Fri,  1 Jan 2027 06:12:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoT9RyyR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798783970;
-	b=C+P9XdBClT0JscFtByycbGLN2fqQrSn9HN8pxPAP1P6HHYvc16bNdnaS0w6Ej45KSdR6
-	 HEmfhox0HDNo23schmPBxPaoxm+3hLwpDxBOD44IHkebUaa3ylJ3Gmx+kKGXUmevaCs6l
-	 ajX+uHTiY5FGt9H8CqvxjJsC7Qp/POLuN9+LdXaRHVLTkjNEcAffzw84NtWSqd9nlNP7p
-	 afte0TEC54KvaLZxxvTjDkUr7qlh+grrDQ9qVGArkucUNYk8ZL7IawDqJC2cOnv7HBqcI
-	 /RcmV+QYzb+oSHjQ60q5A88ZIwmHUkhYabQj/DYPijS38ILlp16QnhDv+9rDE6zK6Hg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798783970;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	b=NKbMusKiCaO8yTQLAA5Wv/3B26pc+DoTKX3Rb4i0RR3ZWI4ieT0g8memMM0X7S1J4TgR
-	 bT63alNmNaUNw9sUMclkuJYRgW+9+/5W6B00W9PWHBHxTFuWHY+Jy0jE1sFGEWZl717C7
-	 vPlrWR9MUk2HlGcj+mT4o0ERq2YZdyILsSZKv3kJaAn9xa4jmZDaDha+fkBDp9Gm41Pgk
-	 38ClfbrFxLebuk68HaMeZdElwurtMrjo+/BfGEoEwFKv2rIyXlk5QqQCIVwmlDI6tNBLT
-	 oLIyHO6DD+IquCu7Z2EuC1dh2f4j+OKoXy39jr8vvBU/HYwXsaQgu5NA0PB7dQ0ppJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798786531;
+	b=bE1XQF6tthZWs0Dlsiyg9dvqySJVhYWG6IdXYR2BXt1jPQnxJAwIKcOh+XvmUbE3g7P4
+	 hHbYmjFWSV5D3fY+wdou+10VGCUTdmAz8IDmwzyHq333QcUe321GOEZsZgUo39PyCETmz
+	 VZGvtJcDg/PdVpphWuNv8zHmgCesY+CdfxKKpppqtf2wfHN/8l/xDVKnYDWZPiJqVoqX2
+	 vNrxRRnSJOB1D16xz98r3vV+YYctDvzMhGXOXj3mFxp5+GF2fZFWmEjyPd0mAuRov6pJO
+	 VHr0Aze0KBWXIQEyMB+ZUjPtpo6BYowLSrwXS3itPoKp62yyBAjnl6aPL5Ba1fHx1/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786531;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
+	b=THETTN0JcFGTUW7eSdzya/lmqUYfGnOXjzQsYxI2JIEyxU/AGnYqV3QniG7vvDARUlff
+	 7PywgPOYiORVy3jfVFoRXidEKNJgGbXe882qqzPI7ifqaDzJgxilGq5cubQmk1T31qXwE
+	 5LJeGj+F34NK7j800pLLp/DqrCn29KB8YltAGSUf32tp6AVA9eeVji52zWwGcuxME0dMb
+	 wbe4W4w3+DpGip0yxcj524d+6CTg6zbtJWr2J9Vh5dwpiwmZ34Jde7Y/8tSgnvxJo6pmV
+	 IbyAtYIh4ch/mef27HduABiEgPmnBbfyNeLJQwnHmsC3UwgGJv45z/16XD8J3s9I9xA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syrytZ4y;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 80E881F000CA;
-	Fri,  1 Jan 2027 06:12:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798783969;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FoT9RyyRzJRfZqqlZwF117qWrcwkNtIXWU65Rbscfm7HyVsKRGeDxoUVcV7jaM6C3
-	 Nt0O2CXhFCdfWsY91grPMUh6D4NGycsu6QMkiHOfZ4ftO4h1cfUlTLqpmlj1KgTgb8
-	 Hv/RLIC7bNGtl216v35uaFiapFQ2aXD8RMdDRzMRj3Ip9iH4tvcUYbxrTj+ewwMfT0
-	 Ibl7KoblLRDNb1TQqFWF1HugBtLUKvGvMA67VWfkkdnHe2aEcY3jdUgtMXuuUtHXd/
-	 qFmBCI0I2UfD6K9Y/AeywCTUzmRJEdWKJRuYjT8pCDbVJt72Q6V9ZZ+xHwhYjxT80j
-	 nrmN8iZD2WEVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE9B054FDE;
-	Fri,  1 Jan 2027 06:12:48 +0000 (UTC)
-From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 11:42:47 +0530
-Subject: [PATCH] cgroup/dmem: Respect protection if only the root cgroup is
- shared
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406D5606A31F
+	for <cgroups@vger.kernel.org>; Fri,  1 Jan 2027 06:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406D5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syrytZ4y
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f7325b734cso9757715ad.0
+        for <cgroups@vger.kernel.org>; Thu, 31 Dec 2026 22:55:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798786530; x=1799391330; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
+        b=syrytZ4ywum1VU6pHv4svdIpcbWiOR4poqv01PtkhqAPuQh2Nn6w9cwGyzU50Yk4vw
+         iHEky4mpz4yeYv69PSF8VNDGSoGujPCfQ1AO4v7f8nlYRQ+G9T57qwD80I2rjFzGQasg
+         Qf1+TLPdPedSCwxAHMQ7T+JnSwQ+FVRYP4ZskAL8ELxyHcykvwc8ugt7l+CtQ8U9o8Jp
+         LXNHEra1HWrU9Xlkf69m93X9AaXTrQJ5HHpAsrHsMUhzhtXhQcrm0wjSgn+Gbu5mOOo2
+         QmcfQUWiOCZm9aYblee5Mt2rUBmaoq1ed+o/y03F7UfqKiZMuolYp+9G2beKeszinPJr
+         QmEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798786530; x=1799391330;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
+        b=hk5G/Yj+UHgjdHVHWoYwjcnnRLIGLGo0tky0jPtWJDXjJWfo7XhDeKp4kgPPkISURF
+         eOClW4tcTyZgPV7W8rPIyiRoMV6WIUz/UXUxkZuuG2jJ+LHqC6ts7fkT7W+/bELJtuu/
+         Ih6QnzMa/4PhSAn897xp2e3YcyhYx7JDEHSGRiLGJ0nq2C6JYGfhlB6UQrRMYJOnwLmH
+         t556P45JFOA9Bea+OiibyRI7UtfzyC7phs5Bx2oIX54CXneukd7gss+ufh9ltw+JuTP8
+         /aOg5Zl4VLrHLzd1ei3JVTgyJZujgqBpBwuEDrdkRnrLaUe0NuwhD+TgWVYefPQxu4FR
+         dTow==
+X-Forwarded-Encrypted: i=1; AL+hErHMh8Ev5K7eVLbDYHU60IC7iXVUpRIQdyHzMs1JbiwSYaIIGzvax64RrmuwYDhClPtX4lsom5LP@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9+OXDaxgOek7JP9MmRm1aMN8Mi3UAvHsMZixnXbXL2EmgDcPu
+	YIx7ga3yp/NXYEY7xUHzKOUjK2mSQxL9jWWY6w6Snd5lpD0cpgzDGjWo
+X-Gm-Gg: AZFdTZfhsPXNE3o78Wp7S2Pl6yGfbtpVFUZoL75dEpI8qBPD4HoB0XHl/STZMk42Irr
+	pbiMSwA2onVTi3w52THMrm6Sc3Qhe/DGtbLkiiOxPxCuAI0ddtLJJ2KXEEC3GuRWIoto1a8vi3c
+	5lU4kJ+H3E3j5vKpSphaBvuRYkCoPPElLKC+xWXOTaVX6XansOGZxWwFnGNfrMuKSSqNkVxiZiP
+	ewXohr//NaSIHehFPMzK0cgqzuB5ADGiS1RG/2OuSGuf9nHVWYhRVqJYcrDN0Dmp9kMXyX0jzmH
+	2Xj/IydPEJ0i2tpfR6kYGVZHiljOOCd2Zaekntx/f7HPgu0Qw+FXWyKZWITPNsNt1Ivw1q2PdA8
+	ffh9aBSt2WTn5MtetYXuUQ7d3WDWbyQpeVBov7GbOwhDEA1DLqX8PdaLgL3d8Jof7xzT0rugXfB
+	tagivy/mGn2V1vLY5fhM+AlEkxyguefeHBQArT3a9kOeVgj9B6B5KZtK0L/ss3agXRtnNVQUIpt
+	BUrm+LHsycO144dmGpcni5JR2zoq2WbS9B6h43s6ugehACd6S0YIg6/aW+jZ/Ri1z2c4xXaSDjS
+	YkMNSjsyEYmCzHdIIqBFJeeJcxS++HLA0C1PlGXFonlDeEJIqqlMVpLi+v1A1KakURTnA7+69Ry
+	ury/cLLZw+g8/Ep+1vOQg9w==
+X-Received: by 2002:a17:902:ef4e:b0:2f7:2cbc:754e with SMTP id d9443c01a7336-2f77233b52fmr409274365ad.3.1798786530550;
+        Thu, 31 Dec 2026 22:55:30 -0800 (PST)
+Received: from [192.168.29.105] ([49.36.209.215])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f8a62b0abcsm24598095ad.55.2026.12.31.22.55.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 22:55:30 -0800 (PST)
+Message-ID: <79f3801f-cdde-4044-8209-095d953439e7@gmail.com>
+Date: Fri, 1 Jan 2027 12:25:24 +0530
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -83,82 +93,35 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-gift-61-0101-113931-v1-1-c70e2a329dc1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ5EMBCA4VeROe8kHd0QXkX2YHQwDkiLSBrvr
- svxO/x/hCBeJUCdRfByaNBlTqBPBt3YzoOgumTITV4aMoSD9hsWhA+IbGUJmSourTC7r4NUrl5
- 6PZ9r83sddp6k2/4ruK4bNl9Jk3cAAAA=
-X-Change-ID: 20270101-gift-61-0101-113931-b19b73ebbd4d
-To: Maarten Lankhorst <dev@lankhorst.se>, 
- Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>, 
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798783967; l=1742;
- i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=VgAvhbCt+b3tIh6yYz3XoTGk3VSPfkUsbHdz63z6a0U=;
- b=XDsg7+W26UpkJw1uNCw0okynrO5uCesRvz53TASllHAZIYlq649HuEWt04+pX/B/YHttk5kzD
- zyX5hMIcQz7DIMKY8KiVKuyKhSdLoMa55tpwNROArh097SqeFONlHlj
-X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
- pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
-X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
- with auth_id=970
-X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Reply-To: learn.rahul.rai@gmail.com
+User-Agent: Mozilla Thunderbird
+To: sashiko-reviews@lists.linux.dev, nat@pixelcluster.dev, dev@lankhorst.se,
+ mripard@kernel.org
+Cc: dri-devel@lists.freedesktop.org, cgroups@vger.kernel.org, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com
+References: <sashiko-outbox-294534@kernel.org>
+Subject: Re: [PATCH] cgroup/dmem: Respect protection if only the root cgroup
+ is shared
+Content-Language: en-US
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+In-Reply-To: <sashiko-outbox-294534@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+> Does removing this early return introduce a full root CSS tree walk per
+> buffer object during TTM eviction?
 
-dmem_cgroup_state_evict_valuable() ignores dmem.min and dmem.low if the
-limit pool belongs to the root cgroup. Since commit 3d33e9c726d6 ("drm/ttm:
-Use common ancestor of evictor and evictee as limit pool") that is the case
-whenever evictor and evictee are in different top-level cgroups.
+It brings it back. Before 3d33e9c726d6, limit_pool was NULL if no limit
+was hit, and the walk started at the root as well.
 
-On Renoir with 512M of VRAM, a cgroup with dmem.min = 384M uses 307M. After
-a process in another top-level cgroup allocates 409M, it has left:
+> Since page_counter_calculate_protection() only depends on counter and
+> counter->parent, walking just the pool_parent() ancestor chain from
+> limit_pool down to test_pool would avoid both the full tree scan and the
+> unrelated cacheline writes.
 
-  7.0-rc4                     307M
-  v7.4                        0M to 59M (3 runs)
-  v7.4 with this change       307M (livepatch)
+Yes, I have a separate patch which does that and doesn't write emin and
+elow. I'd keep this one small for stable.
 
-Remove the check. The code below it handles the root cgroup as well.
+I also tested this patch with dmem.low instead of dmem.min. On v7.4, 51M
+and 60M of 307M are left in two runs, with the patch all 307M.
 
-Found, tested and written with the help of Claude Code.
-
-Fixes: 3d33e9c726d6 ("drm/ttm: Use common ancestor of evictor and evictee as limit pool")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
----
-Parallel evictions can still overwrite each other's emin and elow. I have a
-separate fix for that. I can also send the test program.
----
- kernel/cgroup/dmem.c | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/kernel/cgroup/dmem.c b/kernel/cgroup/dmem.c
-index d49ed5d4a923..ad143f45da42 100644
---- a/kernel/cgroup/dmem.c
-+++ b/kernel/cgroup/dmem.c
-@@ -365,9 +365,6 @@ bool dmem_cgroup_state_evict_valuable(struct dmem_cgroup_pool_state *limit_pool,
- 		return true;
- 
- 	if (limit_pool) {
--		if (!parent_dmemcs(limit_pool->cs))
--			return true;
--
- 		for (pool = test_pool; pool && limit_pool != pool; pool = pool_parent(pool))
- 			{}
- 
-
----
-base-commit: 956b03b2ecdd6305e204079df5d78236c049da40
-change-id: 20270101-gift-61-0101-113931-b19b73ebbd4d
-
-Best regards,
---  
-Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-
-
+Rahul
