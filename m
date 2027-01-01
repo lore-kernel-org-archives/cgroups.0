@@ -1,89 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798786531;
-	b=bE1XQF6tthZWs0Dlsiyg9dvqySJVhYWG6IdXYR2BXt1jPQnxJAwIKcOh+XvmUbE3g7P4
-	 hHbYmjFWSV5D3fY+wdou+10VGCUTdmAz8IDmwzyHq333QcUe321GOEZsZgUo39PyCETmz
-	 VZGvtJcDg/PdVpphWuNv8zHmgCesY+CdfxKKpppqtf2wfHN/8l/xDVKnYDWZPiJqVoqX2
-	 vNrxRRnSJOB1D16xz98r3vV+YYctDvzMhGXOXj3mFxp5+GF2fZFWmEjyPd0mAuRov6pJO
-	 VHr0Aze0KBWXIQEyMB+ZUjPtpo6BYowLSrwXS3itPoKp62yyBAjnl6aPL5Ba1fHx1/g==
+	t=1798836833;
+	b=byjQt4RHybNU6z4tECU1ZIz5cyzWk7u6cOIoJh624RaOP788ObANQU28BrLq5dgnhD1U
+	 hEW1hwiAQTIbSST5VeT+UWjCmwpdC4t6893PolO7TEht7JpqOUSZhQOAKJhzcMixhp3Om
+	 yL0c6q2hvGSQwgH1ruWZR+gouZ2z2cQxoPZUEd9JKXVj3JEn2Ubn/44uShrQs8l7A7/Sv
+	 90kYP+390rGqsbAnHeTLc5pmpkOgqj5pGVR0f4h9qJg8pc7Y9557Ruamwy095efh1oN1S
+	 FjNQ1uSEgPqhTqJSCIKHHRxBEsL+yyu7Zx2dFYfVN2jlBsd5zplsLqmqmdIqLYousfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798786531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
-	b=THETTN0JcFGTUW7eSdzya/lmqUYfGnOXjzQsYxI2JIEyxU/AGnYqV3QniG7vvDARUlff
-	 7PywgPOYiORVy3jfVFoRXidEKNJgGbXe882qqzPI7ifqaDzJgxilGq5cubQmk1T31qXwE
-	 5LJeGj+F34NK7j800pLLp/DqrCn29KB8YltAGSUf32tp6AVA9eeVji52zWwGcuxME0dMb
-	 wbe4W4w3+DpGip0yxcj524d+6CTg6zbtJWr2J9Vh5dwpiwmZ34Jde7Y/8tSgnvxJo6pmV
-	 IbyAtYIh4ch/mef27HduABiEgPmnBbfyNeLJQwnHmsC3UwgGJv45z/16XD8J3s9I9xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836833;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-Envelope-From;
+	bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
+	b=iKZRl7DU6HEX9MQa+dWbQgYtVq8IQmhOszOqzHeUkwaGUGjIjGfhS4sRLTFOP7TbwlOG
+	 dSJKwAiaxmUP79NimhgARpg2YMMEl82kuZdXOcDdAKPAhcrZQ/ijioqAxvWrUkNF1/4w1
+	 Byqnfjgunz3BP6IMnuRY0cwjPqWaaaoI+OpKJEu90ZYX7nEg6Kqc88OHohf9C0iw4ABqd
+	 BH8DrJRPBMQ1tIx/VGHx3tOI/zuCh4/HiIkR6gGcLXWpm/fpe5zIRr0jUF2eAXRquUtFQ
+	 6+lEBTjMqiijD0WydDeqUoEjgszy6dN5AXlW46gmqbDoTqCUBVE49dWMWRpmCHZmV0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syrytZ4y;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=KwXhkd0k;
+	arc=none smtp.remote-ip=198.54.127.78
+Received: from out-zbxj-a78.jellyfish.systems (out-zbxj-a78.jellyfish.systems [198.54.127.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406D5606A31F
-	for <cgroups@vger.kernel.org>; Fri,  1 Jan 2027 06:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406D5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27DF606A31F
+	for <cgroups@vger.kernel.org>; Fri,  1 Jan 2027 20:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E27DF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syrytZ4y
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f7325b734cso9757715ad.0
-        for <cgroups@vger.kernel.org>; Thu, 31 Dec 2026 22:55:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798786530; x=1799391330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
-        b=syrytZ4ywum1VU6pHv4svdIpcbWiOR4poqv01PtkhqAPuQh2Nn6w9cwGyzU50Yk4vw
-         iHEky4mpz4yeYv69PSF8VNDGSoGujPCfQ1AO4v7f8nlYRQ+G9T57qwD80I2rjFzGQasg
-         Qf1+TLPdPedSCwxAHMQ7T+JnSwQ+FVRYP4ZskAL8ELxyHcykvwc8ugt7l+CtQ8U9o8Jp
-         LXNHEra1HWrU9Xlkf69m93X9AaXTrQJ5HHpAsrHsMUhzhtXhQcrm0wjSgn+Gbu5mOOo2
-         QmcfQUWiOCZm9aYblee5Mt2rUBmaoq1ed+o/y03F7UfqKiZMuolYp+9G2beKeszinPJr
-         QmEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798786530; x=1799391330;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
-        b=hk5G/Yj+UHgjdHVHWoYwjcnnRLIGLGo0tky0jPtWJDXjJWfo7XhDeKp4kgPPkISURF
-         eOClW4tcTyZgPV7W8rPIyiRoMV6WIUz/UXUxkZuuG2jJ+LHqC6ts7fkT7W+/bELJtuu/
-         Ih6QnzMa/4PhSAn897xp2e3YcyhYx7JDEHSGRiLGJ0nq2C6JYGfhlB6UQrRMYJOnwLmH
-         t556P45JFOA9Bea+OiibyRI7UtfzyC7phs5Bx2oIX54CXneukd7gss+ufh9ltw+JuTP8
-         /aOg5Zl4VLrHLzd1ei3JVTgyJZujgqBpBwuEDrdkRnrLaUe0NuwhD+TgWVYefPQxu4FR
-         dTow==
-X-Forwarded-Encrypted: i=1; AL+hErHMh8Ev5K7eVLbDYHU60IC7iXVUpRIQdyHzMs1JbiwSYaIIGzvax64RrmuwYDhClPtX4lsom5LP@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9+OXDaxgOek7JP9MmRm1aMN8Mi3UAvHsMZixnXbXL2EmgDcPu
-	YIx7ga3yp/NXYEY7xUHzKOUjK2mSQxL9jWWY6w6Snd5lpD0cpgzDGjWo
-X-Gm-Gg: AZFdTZfhsPXNE3o78Wp7S2Pl6yGfbtpVFUZoL75dEpI8qBPD4HoB0XHl/STZMk42Irr
-	pbiMSwA2onVTi3w52THMrm6Sc3Qhe/DGtbLkiiOxPxCuAI0ddtLJJ2KXEEC3GuRWIoto1a8vi3c
-	5lU4kJ+H3E3j5vKpSphaBvuRYkCoPPElLKC+xWXOTaVX6XansOGZxWwFnGNfrMuKSSqNkVxiZiP
-	ewXohr//NaSIHehFPMzK0cgqzuB5ADGiS1RG/2OuSGuf9nHVWYhRVqJYcrDN0Dmp9kMXyX0jzmH
-	2Xj/IydPEJ0i2tpfR6kYGVZHiljOOCd2Zaekntx/f7HPgu0Qw+FXWyKZWITPNsNt1Ivw1q2PdA8
-	ffh9aBSt2WTn5MtetYXuUQ7d3WDWbyQpeVBov7GbOwhDEA1DLqX8PdaLgL3d8Jof7xzT0rugXfB
-	tagivy/mGn2V1vLY5fhM+AlEkxyguefeHBQArT3a9kOeVgj9B6B5KZtK0L/ss3agXRtnNVQUIpt
-	BUrm+LHsycO144dmGpcni5JR2zoq2WbS9B6h43s6ugehACd6S0YIg6/aW+jZ/Ri1z2c4xXaSDjS
-	YkMNSjsyEYmCzHdIIqBFJeeJcxS++HLA0C1PlGXFonlDeEJIqqlMVpLi+v1A1KakURTnA7+69Ry
-	ury/cLLZw+g8/Ep+1vOQg9w==
-X-Received: by 2002:a17:902:ef4e:b0:2f7:2cbc:754e with SMTP id d9443c01a7336-2f77233b52fmr409274365ad.3.1798786530550;
-        Thu, 31 Dec 2026 22:55:30 -0800 (PST)
-Received: from [192.168.29.105] ([49.36.209.215])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f8a62b0abcsm24598095ad.55.2026.12.31.22.55.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 22:55:30 -0800 (PST)
-Message-ID: <79f3801f-cdde-4044-8209-095d953439e7@gmail.com>
-Date: Fri, 1 Jan 2027 12:25:24 +0530
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=KwXhkd0k
+Received: from tychen.cc (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4k1GHY4T1Wz6tkL;
+	Fri, 01 Jan 2027 20:53:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1798836811;
+	bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=KwXhkd0kyvp0ZOsyNYVz4pIHe/Eo2spqcikz9Az4pg+tedRdXqFrklLaZGPRTKOcG
+	 +STHE6joalO8c95MC2aFBnTV+X6X5OJAF7O3mZn/i847I4TZd69nxxci8K1ckjuGK2
+	 0CgmpHCT6f10h0TVhh/qEwx8XQBD9ymemGoUfq0qu+NBfaCIy6uEJmOdbmh/dK3Ovq
+	 bGbHtD96uWj3jOutachAz+iXQiEbVh2ZiCxm3h3QLBkNU1Na5+O52r7HH2RRFjgcbY
+	 lYoopm6ThVB5eZr00u4Ppckv62QRfMV+t1NxfKj5zsXxW+S0TZy/Hkcsi98p5Ch3qz
+	 SVLm4vIVbJ7TQ==
+From: Tianyi Chen <hi@tychen.cc>
+To: Tejun Heo <tj@kernel.org>, Jan Kara <jack@suse.cz>,
+    Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Christian Brauner <brauner@kernel.org>, Liz Fong-Jones <lizf@honeycomb.io>,
+ linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ Tianyi Chen <hi@tychen.cc>
+Subject: writeback: retry cleanup when an offline wb drains?
+Date: Sat, 02 Jan 2027 05:53:26 +0900
+Message-ID: <179883680690.428300.17801155548879805005@tychen.cc>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -93,35 +69,137 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: sashiko-reviews@lists.linux.dev, nat@pixelcluster.dev, dev@lankhorst.se,
- mripard@kernel.org
-Cc: dri-devel@lists.freedesktop.org, cgroups@vger.kernel.org, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com
-References: <sashiko-outbox-294534@kernel.org>
-Subject: Re: [PATCH] cgroup/dmem: Respect protection if only the root cgroup
- is shared
-Content-Language: en-US
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-In-Reply-To: <sashiko-outbox-294534@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Envelope-From: hi@tychen.cc
 
-> Does removing this early return introduce a full root CSS tree walk per
-> buffer object during TTM eviction?
+Hi all,
 
-It brings it back. Before 3d33e9c726d6, limit_pool was NULL if no limit
-was hit, and the walk started at the root as well.
+I can cut the fsync() time for a 4 KiB append on XFS from 256.5 ms
+to 4.0 ms just by removing an unrelated empty cgroup beforehand.
+Those are medians of three KVM boots each on 4282ca8931bb.
 
-> Since page_counter_calculate_protection() only depends on counter and
-> counter->parent, walking just the pool_parent() ancestor chain from
-> limit_pool down to test_pool would avoid both the full tree scan and the
-> unrelated cacheline writes.
+The original writer was capped at 16 KiB/s. After it fsynced the
+file and exited, I removed its cgroup and ran syncfs(). The append
+came from a sibling cgroup with a 1 GiB/s limit.
 
-Yes, I have a separate patch which does that and doesn't write emin and
-elow. I'd keep this one small for stable.
+In a separate trace on ec4bfec84a86 with both writers capped at
+16 KiB/s, the new bio queued in the old group for 252 ms even though
+syncfs() had emptied the wb's dirty lists. Removing the empty group
+triggered another scan [1] and the inode moved to the parent.
 
-I also tested this patch with dmem.low instead of dmem.min. On v7.4, 51M
-and 60M of 307M are left in two runs, with the patch all 307M.
+Once the wb drains, should cleanup retry on its own or wait for
+another cgroup to go offline?
 
-Rahul
+The reproducer is below (idle vs. drop).
+
+Thanks,
+Tianyi
+
+[1] https://lore.kernel.org/all/20261015-wb-dying-cgwb-flush-v7-0-9278d9ebaf5d@honeycomb.io/
+
+--- repro.py ---
+#!/usr/bin/env python3
+"""Run once per fresh VM as root. syncfs covers the whole scratch filesystem.
+Use a directly mounted XFS virtio disk and a cgroup v2 parent with io and
+memory enabled in cgroup.subtree_control. No other cgroup churn during a run.
+
+    python3 repro.py /mnt/xfs /sys/fs/cgroup idle   # also try drop, pre
+"""
+import argparse
+import ctypes
+import os
+import tempfile
+import time
+import traceback
+from contextlib import ExitStack
+from pathlib import Path
+
+now = time.monotonic
+syncfs = ctypes.CDLL(None, use_errno=True).syncfs
+
+
+def until(deadline):
+    time.sleep(max(0, deadline - now()))
+
+
+def writer(group, path, epoch=None):
+    pid = os.fork()
+    if pid:
+        if os.waitpid(pid, 0)[1]:
+            raise SystemExit("writer failed")
+        return
+    try:
+        (group / "cgroup.procs").write_text("0")
+        old = epoch is None
+        with path.open("xb" if old else "ab", buffering=0) as f:
+            if not old:
+                until(epoch + 1.5)
+            start = now()
+            if f.write((b"H" if old else b"C") * 4096) != 4096:
+                raise IOError("short write")
+            t = now()
+            os.fsync(f.fileno())
+            end = now()
+            ino = os.fstat(f.fileno()).st_ino
+        when = "H" if old else f"C write +{1000*(start-epoch):.3f} ms"
+        print(f"{when} ino={ino} fsync={1000*(end-t):.3f} ms", flush=True)
+    except BaseException:
+        traceback.print_exc()
+        os._exit(1)
+    os._exit(0)
+
+
+def run(mount, parent, mode):
+    if not mount.is_mount() or mount.stat().st_dev == Path("/").stat().st_dev:
+        raise SystemExit("use a separate scratch mount")
+    dev = mount.stat().st_dev
+    disk = f"{os.major(dev)}:{os.minor(dev)}"
+    subtree = (parent / "cgroup.subtree_control").read_text().split()
+    if not {"memory", "io"} <= set(subtree):
+        raise SystemExit("parent needs +memory +io")
+
+    with tempfile.TemporaryDirectory(dir=mount) as tmp, ExitStack() as cleanup:
+        path = Path(tmp) / "data"
+
+        def group(base, name, wbps=None):
+            p = Path(tempfile.mkdtemp(prefix=name, dir=base))
+            cleanup.callback(lambda: p.exists() and p.rmdir())
+            if wbps:
+                (p / "io.max").write_text(f"{disk} wbps={wbps}")
+            return p
+
+        m = group(parent, "M", 1 << 30)
+        (m / "cgroup.subtree_control").write_text("+memory +io")
+        h = group(m, "H", 16384)
+        c = group(m, "C", 1 << 30)
+        u = group(parent, "U")
+
+        writer(h, path)
+        with path.open("rb") as f:
+            if mode == "pre" and syncfs(f.fileno()):
+                raise OSError(ctypes.get_errno(), "pre syncfs")
+        h.rmdir()
+        zero = now()
+        until(zero + .2)
+        with path.open("rb") as f:
+            start = now()
+            if syncfs(f.fileno()):
+                raise OSError(ctypes.get_errno(), "post syncfs")
+            end = now()
+        until(zero + 1.1)
+        action = now()
+        if mode == "drop":
+            u.rmdir()
+        print(f"{mode} syncfs +{1000*(start-zero):.3f}..{1000*(end-zero):.3f} ms"
+              f" action +{1000*(action-zero):.3f} ms", flush=True)
+        writer(c, path, zero)
+        if path.read_bytes() != b"H"*4096 + b"C"*4096:
+            raise IOError("unexpected contents")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mount", type=Path)
+    parser.add_argument("parent", type=Path)
+    parser.add_argument("mode", choices=["idle", "drop", "pre"])
+    args = parser.parse_args()
+    run(args.mount, args.parent, args.mode)
