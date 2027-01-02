@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.78
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798836833;
-	b=byjQt4RHybNU6z4tECU1ZIz5cyzWk7u6cOIoJh624RaOP788ObANQU28BrLq5dgnhD1U
-	 hEW1hwiAQTIbSST5VeT+UWjCmwpdC4t6893PolO7TEht7JpqOUSZhQOAKJhzcMixhp3Om
-	 yL0c6q2hvGSQwgH1ruWZR+gouZ2z2cQxoPZUEd9JKXVj3JEn2Ubn/44uShrQs8l7A7/Sv
-	 90kYP+390rGqsbAnHeTLc5pmpkOgqj5pGVR0f4h9qJg8pc7Y9557Ruamwy095efh1oN1S
-	 FjNQ1uSEgPqhTqJSCIKHHRxBEsL+yyu7Zx2dFYfVN2jlBsd5zplsLqmqmdIqLYousfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836833;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-Envelope-From;
-	bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
-	b=iKZRl7DU6HEX9MQa+dWbQgYtVq8IQmhOszOqzHeUkwaGUGjIjGfhS4sRLTFOP7TbwlOG
-	 dSJKwAiaxmUP79NimhgARpg2YMMEl82kuZdXOcDdAKPAhcrZQ/ijioqAxvWrUkNF1/4w1
-	 Byqnfjgunz3BP6IMnuRY0cwjPqWaaaoI+OpKJEu90ZYX7nEg6Kqc88OHohf9C0iw4ABqd
-	 BH8DrJRPBMQ1tIx/VGHx3tOI/zuCh4/HiIkR6gGcLXWpm/fpe5zIRr0jUF2eAXRquUtFQ
-	 6+lEBTjMqiijD0WydDeqUoEjgszy6dN5AXlW46gmqbDoTqCUBVE49dWMWRpmCHZmV0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=KwXhkd0k;
-	arc=none smtp.remote-ip=198.54.127.78
-Received: from out-zbxj-a78.jellyfish.systems (out-zbxj-a78.jellyfish.systems [198.54.127.78])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798871059;
+	b=rxQz+TlPOKjN/56gr9hO0BhEa3TPecOEodfStRpEncptBgKsFHIQiAm67sWBKURjtw/E
+	 qs/13DuCyW38M4K4k4ZenuFZdOrSk+rnm7H+PZJuN90PEcWAdDkkVMPEXo/xmIuF68F5W
+	 /g1/R1jzk+hiF5BiFPuWV93GX1qTCEB+4XunNXzZgS9URbiyQwGByD6fnUCrN4ibF7SNn
+	 SavAbCJ9MaFOP3wS+dYic4I0rn/XNo5XZVfw81kKHPc296onmx/ZQ/ZdnFpjtj17HGaLP
+	 axjQZAWSJtYRwJSEPFllVPjDy66Bn5BNcSKVyngTQ1TfAP4vmAgSOebY/0kL66Ons7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798871059;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q5yQM+L2QlcsrCJElA19vzVt4cZFZdXBsEaH2zF64a8=;
+	b=KsY5mNMlyWxaWmGjr6+JBPirDAwF13emy8bfEovPY8W+vKrE9nwy8ffOyrE1PoVgHRZN
+	 2+tJWdffEljEsEPjLuLZ+1uWW4LMVPcEHsBZH6DyyN2lBiORL8o3HIveGFuIbi3RW+rPR
+	 g+7qWrLJXW7hHzdzHpd1uLT7DEcBZYMzRbqvOZSo31TrHaHHRQL5yjQKFqb0teFYV2pqP
+	 QaACNBZb5bGLV3bBVEuAQOFvS7jPx5G4RA/2Zdrm0HT5WdPJnWDIpSrV8rlYXdrbvy/8w
+	 xeEFXlMgXslmwi1ilivz3pjq5/FZYFxPArNbvpRFvTeAPXWRHxKI5HGjLSEeky6cZEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEdKtIB7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC491606A683;
+	Sat,  2 Jan 2027 06:24:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEdKtIB7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798871058;
+	b=Nnr+hbYTOKLviZAw3q7eIBrrt2FczdF/8Afl4Uba9d0Bl866KOaqUSpQrX4t4RGOMqIu
+	 LlxLnvT7bzMPbOGYQGCgsVuWnga8TfV6KwpCJXqF7NVqu4I8ryHSoPW+6pi50wnSwhpPx
+	 jwKxQ/yhlCrhwqY67M7POWDdqsAoaymo43w/eTNkQrso04frVJgDbNneP7bepo1SlPql8
+	 ltow4WrLxKBHvEPiKezrqIhvhX7x4a7D1Oi7G4WGMi0lFKsAd5+P6GoWUeslEKAVDGLXh
+	 TP7sBsX9FbO37ouJfY6qpnqDAe5bOvOc11d9ME1SBT+g+rS+g3CkpSnIMAZmEGWvdsg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798871058;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q5yQM+L2QlcsrCJElA19vzVt4cZFZdXBsEaH2zF64a8=;
+	b=fAk5bWN5ESLe1Tg8Al94i/41+e3rlTxdhCtOSgBYNdEH+x/1AUa3/CghXFModoHRNoqY
+	 ob+KejLple3r3g0oWMV3hRzw61xbBFhrRYc/DMeaJtS04WZmkyJnQjBx6M/FYWq0o7mR9
+	 ZfqBa3wkHlK1a2G7eE01lxGCF2fRzGQkEj2PLSTEylSIpg/3gay9t1MX4T+roEUX4SWAl
+	 XOmTSqSM4FVHtri10OwTtA/Su7r7wBswyccK+6FRAapK2pGTIxY+P/iSa3ZYM0gVhdumz
+	 FruIM/OYtBZ7B4Ex/Cj/EZUKFY8quWqEo2XHcw9XF/hXWC6494UEEcm8i1fPE+Tn1Bw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27DF606A31F
-	for <cgroups@vger.kernel.org>; Fri,  1 Jan 2027 20:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E27DF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=KwXhkd0k
-Received: from tychen.cc (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k1GHY4T1Wz6tkL;
-	Fri, 01 Jan 2027 20:53:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1798836811;
-	bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=KwXhkd0kyvp0ZOsyNYVz4pIHe/Eo2spqcikz9Az4pg+tedRdXqFrklLaZGPRTKOcG
-	 +STHE6joalO8c95MC2aFBnTV+X6X5OJAF7O3mZn/i847I4TZd69nxxci8K1ckjuGK2
-	 0CgmpHCT6f10h0TVhh/qEwx8XQBD9ymemGoUfq0qu+NBfaCIy6uEJmOdbmh/dK3Ovq
-	 bGbHtD96uWj3jOutachAz+iXQiEbVh2ZiCxm3h3QLBkNU1Na5+O52r7HH2RRFjgcbY
-	 lYoopm6ThVB5eZr00u4Ppckv62QRfMV+t1NxfKj5zsXxW+S0TZy/Hkcsi98p5Ch3qz
-	 SVLm4vIVbJ7TQ==
-From: Tianyi Chen <hi@tychen.cc>
-To: Tejun Heo <tj@kernel.org>, Jan Kara <jack@suse.cz>,
-    Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>, Liz Fong-Jones <lizf@honeycomb.io>,
- linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org,
- Tianyi Chen <hi@tychen.cc>
-Subject: writeback: retry cleanup when an offline wb drains?
-Date: Sat, 02 Jan 2027 05:53:26 +0900
-Message-ID: <179883680690.428300.17801155548879805005@tychen.cc>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.kernel.org (Postfix) with ESMTPS id 3CB931F000C4;
+	Sat,  2 Jan 2027 06:24:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798871058;
+	bh=q5yQM+L2QlcsrCJElA19vzVt4cZFZdXBsEaH2zF64a8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EEdKtIB7TUmyjtaG/U4HiSqWYhCjlOFEjTxdx9W+eSeqbscpPso+w2mo7vnt5kc4q
+	 1Lrte10k+mqsI3VU5Ud4McMJaDkOlx5YyOVTT5ofgB2T45oI7H2Em7UGkUHT6MrVI9
+	 lkcK/WGw4ZvOyJyQapNC/reVrG4/wlWXNGEpYVV9HC+T89sVZuWJu85+mGN3LUh+nf
+	 I98HSqZ64ZrPl99NOy3dcGhM89ts8lFvHOjuTysfXW/sK5ErVw4EY18owYLWBM+nPm
+	 nXOn3Zqi78jylUmBq/GVztHt2g7RPs4YpPDDXfiVvvZ3LQWB9iQzVcw5DkmXGXH4N/
+	 4WaIAfEewAaQQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BAEDD594A3;
+	Sat,  2 Jan 2027 06:24:17 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Sat, 02 Jan 2027 00:24:17 -0600
+Subject: [PATCH 1/2] cgroup/cpuset: cache nr_effective_cpus in struct
+ cpuset
 X-Mailing-List: cgroups@vger.kernel.org
 List-Id: <cgroups.vger.kernel.org>
 List-Post: <mailto:cgroups@vger.kernel.org>
@@ -69,137 +83,198 @@ List-Unsubscribe: <mailto:cgroups+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:cgroups+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Envelope-From: hi@tychen.cc
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-sched-cpuset-concur-shares-v1-1-efd55f4441c5@gmail.com>
+References: <20270102-sched-cpuset-concur-shares-v1-0-efd55f4441c5@gmail.com>
+In-Reply-To: <20270102-sched-cpuset-concur-shares-v1-0-efd55f4441c5@gmail.com>
+To: tj@kernel.org, peterz@infradead.org, longman@redhat.com, 
+ mingo@redhat.com
+Cc: hannes@cmpxchg.org, mkoutny@suse.com, vincent.guittot@linaro.org, 
+ juri.lelli@redhat.com, linux-kernel@vger.kernel.org, kprateek.nayak@amd.com, 
+ cgroups@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798871056; l=6430;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=3gJLmvu2+ioD6WEfFZj9RvLup7hZFSjDM0NUyCBDKQQ=;
+ b=MKwpS4u80HoI9Z0wLW6XltEbGlsViRhW/TgV4dJ8JMftQ8wTrWFxdwsLDXbW6QV0taGgCEK5z
+ bAS6dVi+7dJCxwqzxg0P3I/tmZbttpse/wchqV4mz+zI6vNvjzrSYU3
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi all,
+From: Fedor Truntsev <ftruncev@gmail.com>
 
-I can cut the fsync() time for a 4 KiB append on XFS from 256.5 ms
-to 4.0 ms just by removing an unrelated empty cgroup beforehand.
-Those are medians of three KVM boots each on 4282ca8931bb.
+cpuset_num_cpus() is invoked on the scheduler hot path under rq->lock
+with IRQs disabled via calc_concur_shares() -> tg_cpus() (and also by
+scx_bpf_cgroup_nr_cpus()). Currently, on every call it reads
+num_online_cpus(), chases cs->effective_cpus (an extra offstack heap
+allocation on CONFIG_CPUMASK_OFFSTACK=y server kernels), and executes
+out-of-line cpumask_weight() scanning O(NR_CPUS) bitmap words. Reading
+multi-word cs->effective_cpus without callback_lock also races with
+concurrent cpumask_copy() updates.
 
-The original writer was capped at 16 KiB/s. After it fsynced the
-file and exited, I removed its cgroup and ran syncfs(). The append
-came from a sibling cgroup with a 1 GiB/s limit.
+Cache the effective CPU count in cs->nr_effective_cpus, updated via
+WRITE_ONCE(cs->nr_effective_cpus, cpumask_weight(cs->effective_cpus)) at
+all 11 effective_cpus write sites (9 in cpuset.c and 2 in cpuset-v1.c,
+all holding callback_lock or running during __init). In
+cpuset_num_cpus(), read READ_ONCE(cs->nr_effective_cpus) in O(1) and
+move num_online_cpus() to the fallback path.
 
-In a separate trace on ec4bfec84a86 with both writers capped at
-16 KiB/s, the new bio queued in the old group for 252 ms even though
-syncfs() had emptied the wb's dirty lists. Removing the empty group
-triggered another scan [1] and the inode moved to the parent.
+Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
+---
+ kernel/cgroup/cpuset-internal.h |  6 ++++++
+ kernel/cgroup/cpuset-v1.c       |  2 ++
+ kernel/cgroup/cpuset.c          | 18 +++++++++++++-----
+ 3 files changed, 21 insertions(+), 5 deletions(-)
 
-Once the wb drains, should cleanup retry on its own or wait for
-another cgroup to go offline?
+diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
+index 84a67bfea..780b418c1 100644
+--- a/kernel/cgroup/cpuset-internal.h
++++ b/kernel/cgroup/cpuset-internal.h
+@@ -106,6 +106,7 @@ struct cpuset {
+ 	/* effective CPUs and Memory Nodes allow to tasks */
+ 	cpumask_var_t effective_cpus;
+ 	nodemask_t effective_mems;
++	int nr_effective_cpus;
+ 
+ 	/*
+ 	 * Exclusive CPUs dedicated to current cgroup (default hierarchy only)
+@@ -269,6 +270,11 @@ static inline bool cpuset_is_populated(struct cpuset *cs)
+ 	return cgroup_is_populated(cs->css.cgroup);
+ }
+ 
++static inline void cpuset_update_nr_effective_cpus(struct cpuset *cs)
++{
++	WRITE_ONCE(cs->nr_effective_cpus, cpumask_weight(cs->effective_cpus));
++}
++
+ /**
+  * cpuset_for_each_child - traverse online children of a cpuset
+  * @child_cs: loop cursor pointing to the current child
+diff --git a/kernel/cgroup/cpuset-v1.c b/kernel/cgroup/cpuset-v1.c
+index babea80f3..03e0de279 100644
+--- a/kernel/cgroup/cpuset-v1.c
++++ b/kernel/cgroup/cpuset-v1.c
+@@ -286,6 +286,7 @@ void cpuset1_hotplug_update_tasks(struct cpuset *cs,
+ 	cpuset_callback_lock_irq();
+ 	cpumask_copy(cs->cpus_allowed, new_cpus);
+ 	cpumask_copy(cs->effective_cpus, new_cpus);
++	cpuset_update_nr_effective_cpus(cs);
+ 	cs->mems_allowed = *new_mems;
+ 	cs->effective_mems = *new_mems;
+ 	cpuset_callback_unlock_irq();
+@@ -637,6 +638,7 @@ void cpuset1_online_css(struct cgroup_subsys_state *css)
+ 	cs->effective_mems = parent->mems_allowed;
+ 	cpumask_copy(cs->cpus_allowed, parent->cpus_allowed);
+ 	cpumask_copy(cs->effective_cpus, parent->cpus_allowed);
++	cpuset_update_nr_effective_cpus(cs);
+ 	cpuset_callback_unlock_irq();
+ }
+ 
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 8a27edef4..9ef2b5840 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1199,6 +1199,7 @@ static void reset_partition_data(struct cpuset *cs)
+ 
+ 	if (!cpumask_and(cs->effective_cpus, parent->effective_cpus, cs->cpus_allowed))
+ 		cpumask_copy(cs->effective_cpus, parent->effective_cpus);
++	cpuset_update_nr_effective_cpus(cs);
+ }
+ 
+ static inline bool is_remote_partition(struct cpuset *cs)
+@@ -1279,6 +1280,7 @@ static void partition_xcpus_add(int new_prs, struct cpuset *parent,
+ 	isolated_cpus_update(new_prs, xcpus);
+ 
+ 	cpumask_andnot(parent->effective_cpus, parent->effective_cpus, xcpus);
++	cpuset_update_nr_effective_cpus(parent);
+ }
+ 
+ /*
+@@ -1309,6 +1311,7 @@ static void partition_xcpus_del(int old_prs, struct cpuset *parent,
+ 
+ 	cpumask_or(parent->effective_cpus, parent->effective_cpus, xcpus);
+ 	cpumask_and(parent->effective_cpus, parent->effective_cpus, cpu_active_mask);
++	cpuset_update_nr_effective_cpus(parent);
+ }
+ 
+ /*
+@@ -2353,6 +2356,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+ 
+ 		spin_lock_irq(&callback_lock);
+ 		cpumask_copy(cp->effective_cpus, tmp->new_cpus);
++		cpuset_update_nr_effective_cpus(cp);
+ 		cp->partition_root_state = new_prs;
+ 		/*
+ 		 * Need to compute effective_xcpus if either exclusive_cpus
+@@ -3703,6 +3707,7 @@ static int cpuset_css_online(struct cgroup_subsys_state *css)
+ 	spin_lock_irq(&callback_lock);
+ 	if (is_in_v2_mode()) {
+ 		cpumask_copy(cs->effective_cpus, parent->effective_cpus);
++		cpuset_update_nr_effective_cpus(cs);
+ 		cs->effective_mems = parent->effective_mems;
+ 	}
+ 	spin_unlock_irq(&callback_lock);
+@@ -3913,6 +3918,7 @@ int __init cpuset_init(void)
+ 	cpumask_setall(top_cpuset.cpus_allowed);
+ 	nodes_setall(top_cpuset.mems_allowed);
+ 	cpumask_setall(top_cpuset.effective_cpus);
++	cpuset_update_nr_effective_cpus(&top_cpuset);
+ 	cpumask_setall(top_cpuset.effective_xcpus);
+ 	cpumask_setall(top_cpuset.exclusive_cpus);
+ 	nodes_setall(top_cpuset.effective_mems);
+@@ -3942,6 +3948,7 @@ hotplug_update_tasks(struct cpuset *cs,
+ 
+ 	spin_lock_irq(&callback_lock);
+ 	cpumask_copy(cs->effective_cpus, new_cpus);
++	cpuset_update_nr_effective_cpus(cs);
+ 	cs->effective_mems = *new_mems;
+ 	spin_unlock_irq(&callback_lock);
+ 
+@@ -4107,6 +4114,7 @@ static void cpuset_handle_hotplug(void)
+ 			}
+ 		}
+ 		cpumask_copy(top_cpuset.effective_cpus, &new_cpus);
++		cpuset_update_nr_effective_cpus(&top_cpuset);
+ 		spin_unlock_irq(&callback_lock);
+ 		/* we don't mess with cpumasks of tasks in top_cpuset */
+ 	}
+@@ -4202,6 +4210,7 @@ void __init cpuset_init_smp(void)
+ 	top_cpuset.old_mems_allowed = top_cpuset.mems_allowed;
+ 
+ 	cpumask_copy(top_cpuset.effective_cpus, cpu_active_mask);
++	cpuset_update_nr_effective_cpus(&top_cpuset);
+ 	top_cpuset.effective_mems = node_states[N_MEMORY];
+ 
+ 	hotplug_node_notifier(cpuset_track_online_nodes, CPUSET_CALLBACK_PRI);
+@@ -4329,17 +4338,16 @@ bool cpuset_cpus_allowed_fallback(struct task_struct *tsk)
+  */
+ int cpuset_num_cpus(struct cgroup *cgrp)
+ {
+-	int nr = num_online_cpus();
+-	struct cpuset *cs;
+-
+ 	if (cpuset_v2()) {
++		struct cpuset *cs;
++
+ 		guard(rcu)();
+ 		cs = css_cs(cgroup_e_css(cgrp, &cpuset_cgrp_subsys));
+ 		if (cs)
+-			nr = cpumask_weight(cs->effective_cpus);
++			return READ_ONCE(cs->nr_effective_cpus);
+ 	}
+ 
+-	return nr;
++	return num_online_cpus();
+ }
+ 
+ void __init cpuset_init_current_mems_allowed(void)
 
-The reproducer is below (idle vs. drop).
-
-Thanks,
-Tianyi
-
-[1] https://lore.kernel.org/all/20261015-wb-dying-cgwb-flush-v7-0-9278d9ebaf5d@honeycomb.io/
-
---- repro.py ---
-#!/usr/bin/env python3
-"""Run once per fresh VM as root. syncfs covers the whole scratch filesystem.
-Use a directly mounted XFS virtio disk and a cgroup v2 parent with io and
-memory enabled in cgroup.subtree_control. No other cgroup churn during a run.
-
-    python3 repro.py /mnt/xfs /sys/fs/cgroup idle   # also try drop, pre
-"""
-import argparse
-import ctypes
-import os
-import tempfile
-import time
-import traceback
-from contextlib import ExitStack
-from pathlib import Path
-
-now = time.monotonic
-syncfs = ctypes.CDLL(None, use_errno=True).syncfs
+-- 
+2.43.0
 
 
-def until(deadline):
-    time.sleep(max(0, deadline - now()))
-
-
-def writer(group, path, epoch=None):
-    pid = os.fork()
-    if pid:
-        if os.waitpid(pid, 0)[1]:
-            raise SystemExit("writer failed")
-        return
-    try:
-        (group / "cgroup.procs").write_text("0")
-        old = epoch is None
-        with path.open("xb" if old else "ab", buffering=0) as f:
-            if not old:
-                until(epoch + 1.5)
-            start = now()
-            if f.write((b"H" if old else b"C") * 4096) != 4096:
-                raise IOError("short write")
-            t = now()
-            os.fsync(f.fileno())
-            end = now()
-            ino = os.fstat(f.fileno()).st_ino
-        when = "H" if old else f"C write +{1000*(start-epoch):.3f} ms"
-        print(f"{when} ino={ino} fsync={1000*(end-t):.3f} ms", flush=True)
-    except BaseException:
-        traceback.print_exc()
-        os._exit(1)
-    os._exit(0)
-
-
-def run(mount, parent, mode):
-    if not mount.is_mount() or mount.stat().st_dev == Path("/").stat().st_dev:
-        raise SystemExit("use a separate scratch mount")
-    dev = mount.stat().st_dev
-    disk = f"{os.major(dev)}:{os.minor(dev)}"
-    subtree = (parent / "cgroup.subtree_control").read_text().split()
-    if not {"memory", "io"} <= set(subtree):
-        raise SystemExit("parent needs +memory +io")
-
-    with tempfile.TemporaryDirectory(dir=mount) as tmp, ExitStack() as cleanup:
-        path = Path(tmp) / "data"
-
-        def group(base, name, wbps=None):
-            p = Path(tempfile.mkdtemp(prefix=name, dir=base))
-            cleanup.callback(lambda: p.exists() and p.rmdir())
-            if wbps:
-                (p / "io.max").write_text(f"{disk} wbps={wbps}")
-            return p
-
-        m = group(parent, "M", 1 << 30)
-        (m / "cgroup.subtree_control").write_text("+memory +io")
-        h = group(m, "H", 16384)
-        c = group(m, "C", 1 << 30)
-        u = group(parent, "U")
-
-        writer(h, path)
-        with path.open("rb") as f:
-            if mode == "pre" and syncfs(f.fileno()):
-                raise OSError(ctypes.get_errno(), "pre syncfs")
-        h.rmdir()
-        zero = now()
-        until(zero + .2)
-        with path.open("rb") as f:
-            start = now()
-            if syncfs(f.fileno()):
-                raise OSError(ctypes.get_errno(), "post syncfs")
-            end = now()
-        until(zero + 1.1)
-        action = now()
-        if mode == "drop":
-            u.rmdir()
-        print(f"{mode} syncfs +{1000*(start-zero):.3f}..{1000*(end-zero):.3f} ms"
-              f" action +{1000*(action-zero):.3f} ms", flush=True)
-        writer(c, path, zero)
-        if path.read_bytes() != b"H"*4096 + b"C"*4096:
-            raise IOError("unexpected contents")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mount", type=Path)
-    parser.add_argument("parent", type=Path)
-    parser.add_argument("mode", choices=["idle", "drop", "pre"])
-    args = parser.parse_args()
-    run(args.mount, args.parent, args.mode)
